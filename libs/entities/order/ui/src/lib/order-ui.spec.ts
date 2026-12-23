@@ -5,6 +5,7 @@ import { orderMother } from '@marketplace/entities/order/testing';
 import { screen } from '@testing-library/dom';
 import { OrderCard } from './order-card/order-card';
 import { OrderLabel } from './order-label/order-label';
+import { OrderRow } from './order-row/order-row';
 import { OrderTile } from './order-tile/order-tile';
 import { provideRouter } from '@angular/router';
 
@@ -18,16 +19,16 @@ describe('the views of an order', () => {
     expect(screen.getAllByText('Ordered').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([['tile', OrderTile]])(
-    'shows the amount in a %s, also without a link',
-    async (_, view) => {
-      mount(view);
+  it.each<[string, Type<unknown>]>([
+    ['row', OrderRow],
+    ['tile', OrderTile],
+  ])('shows the amount in a %s, also without a link', async (_, view) => {
+    mount(view);
 
-      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
-      expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
-      expect(screen.queryByRole('link')).toBeNull();
-    },
-  );
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 
   it('says where it stands', async () => {
     mount(OrderLabel);

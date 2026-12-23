@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/fees-rules/add-a-surcharge">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a surcharge"
+      intro="Charge for what costs more to serve."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The surcharge is drafted for approval."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/fees-rules">{{
+          'Surcharge rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

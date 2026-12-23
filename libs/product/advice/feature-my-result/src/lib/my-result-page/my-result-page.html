@@ -1,0 +1,51 @@
+<core-page-layout page="product/advice/my-result">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My result"
+      intro="What fits your answers, and why."
+    />
+
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <entity-listing-collection
+          even
+          [label]="'The newest' | text"
+          link="listing/details"
+          [listings]="list.value().items"
+        />
+      } @else {
+        <ds-empty-state
+          icon="tag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'How we choose' | text }}</h2>
+      <p>
+        {{
+          'We weigh your answers against what buyers said after a few months of use. Nobody pays to be suggested.'
+            | text
+        }}
+      </p>
+    </section>
+    <section>
+      <h2>{{ 'Not quite right' | text }}</h2>
+      <p>
+        {{ 'Answer again with one thing changed, and see what moves.' | text }}
+      </p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

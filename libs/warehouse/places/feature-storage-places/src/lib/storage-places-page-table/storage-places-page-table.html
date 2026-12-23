@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Storage places' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Storage place' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Zone' | text }}</th>
+        <th dsSortHeader="capacity" data-numeric>{{ 'Holds' | text }}</th>
+        <th scope="col">{{ 'Note' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (storagePlace of items(); track storagePlace.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(storagePlace.id)"
+              [label]="storagePlace | storagePlaceTitle"
+              (checkedChange)="choose(storagePlace.id)"
+            />
+          </td>
+          <th scope="row">
+            <warehouse-storage-places-page-item [storagePlace]="storagePlace" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-storage-place-label [storagePlace]="storagePlace" />
+          </td>
+          <td [attr.data-label]="'Zone' | text">
+            {{ storagePlace.zone | choice: zoneOptions }}
+          </td>
+          <td [attr.data-label]="'Holds' | text" data-numeric>
+            {{ storagePlace.capacity | number }}
+          </td>
+          <td [attr.data-label]="'Note' | text">
+            @if (storagePlace.note !== undefined) {
+              {{ storagePlace.note }}
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

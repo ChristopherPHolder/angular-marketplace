@@ -1,0 +1,29 @@
+<core-page-layout
+  page="personalization/recommendation-models/exclude-items"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Exclude items"
+      intro="Some things shouldn’t be pushed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="They won’t be suggested any more."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/recommendation-models">{{
+          'Recommendation strategies' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Exclude them"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

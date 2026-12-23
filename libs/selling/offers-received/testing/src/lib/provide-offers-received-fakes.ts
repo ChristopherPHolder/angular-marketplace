@@ -4,7 +4,6 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -47,7 +46,6 @@ export function provideOffersReceivedFakes(
         'selling.offers-received.manage',
       ],
     }),
-    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {

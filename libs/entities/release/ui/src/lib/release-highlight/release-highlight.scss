@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}

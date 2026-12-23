@@ -1,0 +1,57 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Client' | text }} · {{ client().id }}</p>
+    <h2>{{ client() | clientTitle }}</h2>
+    <entity-client-label [client]="client()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ client().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Contact' | text }}</th>
+        <td>{{ client().contactName }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Email' | text }}</th>
+        <td>{{ client().contactEmail }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Country' | text }}</th>
+        <td>{{ client().country }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Package' | text }}</th>
+        <td>{{ words(CLIENT_PACKAGE_OPTIONS, client().package) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Monthly fee' | text }}</th>
+        <td>{{ client().monthlyFee | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Markets' | text }}</th>
+        <td>{{ client().markets | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Of its limits used' | text }}</th>
+        <td>{{ client().usage | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Client since' | text }}</th>
+        <td>{{ client().signedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Renews' | text }}</th>
+        <td>{{ client().renewsAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

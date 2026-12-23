@@ -1,0 +1,84 @@
+<div class="figures">
+  @let totalFigure = total();
+  <section>
+    <h3>{{ 'Total' | text }}</h3>
+    @if (totalFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let monthlyFigure = monthly();
+  <section>
+    <h3>{{ 'Per month' | text }}</h3>
+    @if (monthlyFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let interestFigure = interest();
+  <section>
+    <h3>{{ 'Interest' | text }}</h3>
+    @if (interestFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }} %</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let monthsFigure = months();
+  <section>
+    <h3>{{ 'Runs for' | text }}</h3>
+    @if (monthsFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

@@ -1,0 +1,26 @@
+<core-page-layout page="field-service/customer-ratings/answer-a-rating">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Answer a rating"
+      intro="Reply calmly, and offer a way to put it right."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your answer is sent for publishing."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/customer-ratings">{{
+          'Visit ratings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Post the answer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

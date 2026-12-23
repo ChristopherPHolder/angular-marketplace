@@ -1,0 +1,28 @@
+<core-page-layout page="developers/my-apps/submit-an-app">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Submit an app"
+      intro="What it does, what it needs to see, and what it costs."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is with our reviewers. They answer within five days."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'developers/my-apps/app-details/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send it for review"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

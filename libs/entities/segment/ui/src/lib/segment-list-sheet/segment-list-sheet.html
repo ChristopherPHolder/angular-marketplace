@@ -1,0 +1,50 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Segments' | text
+      }}
+      ·
+      {{
+        segments().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Segment' | text }}</th>
+        <th scope="col">{{ 'Who belongs to it' | text }}</th>
+        <th scope="col">{{ 'People in it' | text }}</th>
+        <th scope="col">{{ 'Updated' | text }}</th>
+        <th scope="col">{{ 'People a month ago' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of segments(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | segmentTitle }}</th>
+          <td>{{ words(SEGMENT_MATCH_OPTIONS, one.match) | text }}</td>
+          <td>{{ one.size | number }}</td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>
+            @if (one.sizeBefore !== undefined) {
+              {{ one.sizeBefore | number }}
+            }
+          </td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().size | number }}</td>
+        <td></td>
+        <td>{{ sums().sizeBefore | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,22 @@
+<core-page-layout page="sourcing/supplier-discovery/describe-what-you-need">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Describe what you need"
+      intro="Tell us what you want made or delivered."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="These companies come closest."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/supplier-discovery">{{
+          'Supplier search results' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Search" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

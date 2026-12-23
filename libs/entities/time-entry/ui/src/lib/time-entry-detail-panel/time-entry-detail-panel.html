@@ -1,0 +1,40 @@
+<h3>{{ timeEntry() | timeEntryTitle }}</h3>
+<p class="muted">
+  {{ timeEntry().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Worked on' | text }}</dt>
+    <dd>{{ timeEntry().work }}</dd>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>{{ timeEntry().userName }}</dd>
+    @if (timeEntry().note !== undefined) {
+      <dt>{{ 'Note' | text }}</dt>
+      <dd>{{ timeEntry().note }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Break' | text }}</dt>
+    <dd>{{ timeEntry().breakMinutes | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Clocked in' | text }}</dt>
+    <dd>{{ timeEntry().startedAt | date }}</dd>
+    @if (timeEntry().endedAt !== undefined) {
+      <dt>{{ 'Clocked out' | text }}</dt>
+      <dd>{{ timeEntry().endedAt | date }}</dd>
+    }
+    <dt>{{ 'Recorded by' | text }}</dt>
+    <dd>{{ words(TIME_ENTRY_SOURCE_OPTIONS, timeEntry().source) | text }}</dd>
+  </dl>
+</details>

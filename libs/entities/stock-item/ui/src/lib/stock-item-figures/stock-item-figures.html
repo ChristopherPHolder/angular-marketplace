@@ -1,0 +1,116 @@
+<div class="figures">
+  @let quantityFigure = quantity();
+  <section>
+    <h3>{{ 'In stock' | text }}</h3>
+    @if (quantityFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let reservedFigure = reserved();
+  <section>
+    <h3>{{ 'Promised' | text }}</h3>
+    @if (reservedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let onOrderFigure = onOrder();
+  <section>
+    <h3>{{ 'On its way' | text }}</h3>
+    @if (onOrderFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let reorderAtFigure = reorderAt();
+  <section>
+    <h3>{{ 'Reorder at' | text }}</h3>
+    @if (reorderAtFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let reorderToFigure = reorderTo();
+  <section>
+    <h3>{{ 'Fill up to' | text }}</h3>
+    @if (reorderToFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let unitCostFigure = unitCost();
+  <section>
+    <h3>{{ 'Cost of one' | text }}</h3>
+    @if (unitCostFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

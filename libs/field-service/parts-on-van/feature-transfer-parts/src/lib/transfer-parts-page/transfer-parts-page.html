@@ -1,0 +1,22 @@
+<core-page-layout page="field-service/parts-on-van/transfer-parts">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Transfer parts"
+      intro="Pass parts from one van to another."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The transfer is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/parts-on-van">{{
+          'Van stock' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Transfer" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

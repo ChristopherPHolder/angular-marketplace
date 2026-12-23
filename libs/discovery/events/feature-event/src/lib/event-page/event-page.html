@@ -18,6 +18,15 @@
     </ng-template>
     <ng-template coreSlot="main">
       <entity-guide-story [guide]="shown" />
+
+      <entity-guide-inspector
+        [guide]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
     </ng-template>
     <ng-template coreSlot="side" use="default">
       <entity-guide-facts [guide]="shown" />

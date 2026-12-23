@@ -1,0 +1,26 @@
+<core-page-layout page="personalization/journeys-onsite/design-a-journey">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Design a journey"
+      intro="Plan what a visitor meets, step by step."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The journey is saved as a draft."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/journeys-onsite">{{
+          'Onsite journeys' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the journey"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

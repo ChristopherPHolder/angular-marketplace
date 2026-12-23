@@ -1,0 +1,84 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Event' | text }} · {{ venueEvent().id }}</p>
+    <h2>{{ venueEvent() | venueEventTitle }}</h2>
+    <entity-venue-event-label [venueEvent]="venueEvent()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ venueEvent().title }}</td>
+      </tr>
+      @if (venueEvent().subtitle !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Subtitle' | text }}</th>
+          <td>{{ venueEvent().subtitle }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(VENUE_EVENT_KIND_OPTIONS, venueEvent().kind) | text }}</td>
+      </tr>
+      @if (venueEvent().doorsAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Doors open' | text }}</th>
+          <td>{{ venueEvent().doorsAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Starts' | text }}</th>
+        <td>{{ venueEvent().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Ends' | text }}</th>
+        <td>{{ venueEvent().endsAt | date }}</td>
+      </tr>
+      @if (venueEvent().fromAge !== undefined) {
+        <tr>
+          <th scope="row">{{ 'From age' | text }}</th>
+          <td>{{ venueEvent().fromAge | number }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Tickets per person' | text }}</th>
+        <td>{{ venueEvent().ticketsEach | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Resale up to' | text }}</th>
+        <td>{{ venueEvent().resaleLimit | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Places' | text }}</th>
+        <td>{{ venueEvent().capacity | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sold' | text }}</th>
+        <td>{{ venueEvent().sold | number }}</td>
+      </tr>
+      @if (venueEvent().inside !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Inside' | text }}</th>
+          <td>{{ venueEvent().inside | number }}</td>
+        </tr>
+      }
+      @if (venueEvent().revenue !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Income' | text }}</th>
+          <td>{{ venueEvent().revenue | money }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (venueEvent().description !== undefined) {
+    <section>
+      <h3>{{ 'What happens' | text }}</h3>
+      <p>{{ venueEvent().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

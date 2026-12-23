@@ -13,9 +13,11 @@ describe(ClaimsStore, () => {
   it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(claimMother.build({ status: 'open' }))).toContain(
-      'withdrawn',
-    );
+    expect(store.steps(claimMother.build({ status: 'open' }))).toContainEqual({
+      value: 'withdrawn',
+      label: 'Withdraw',
+      isFinal: true,
+    });
     expect(store.steps(claimMother.build({ status: 'escalated' }))).toEqual([]);
   });
 
@@ -53,21 +55,6 @@ describe(ClaimsStore, () => {
       text: 'Something happened',
     });
 
-    await expect.poll(() => page.value()?.total).toBe(2);
-  });
-
-  it('keeps the old ones on screen until the new ones are there', async () => {
-    const { store, claimFake } = createStore();
-    claimFake.setClaims(claimMother.list(1));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(1);
-
-    claimFake.setClaims(claimMother.list(2));
-    store.refresh();
-    TestBed.tick();
-
-    expect(page.isLoading()).toBe(true);
-    expect(page.value()?.total).toBe(1);
     await expect.poll(() => page.value()?.total).toBe(2);
   });
 

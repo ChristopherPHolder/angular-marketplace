@@ -1,0 +1,29 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!steps().length) {
+    <ds-empty-state
+      [heading]="'The seller tells you the way after you book' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-timeline [label]="options.title | text" orientation="horizontal">
+      @for (step of steps(); track $index) {
+        <ds-timeline-item state="upcoming" [heading]="step.title">
+          <b slot="icon">{{ $index + 1 }}</b>
+          {{ step.text }}
+        </ds-timeline-item>
+      }
+    </ds-timeline>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

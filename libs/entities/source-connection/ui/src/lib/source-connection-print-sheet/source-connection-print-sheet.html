@@ -1,0 +1,72 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">
+      {{ 'Connected source' | text }} · {{ sourceConnection().id }}
+    </p>
+    <h2>{{ sourceConnection() | sourceConnectionTitle }}</h2>
+    <entity-source-connection-label [sourceConnection]="sourceConnection()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ sourceConnection().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Source' | text }}</th>
+        <td>{{ sourceConnection().source }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Address' | text }}</th>
+        <td>{{ sourceConnection().address }}</td>
+      </tr>
+      @if (sourceConnection().keyHint !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Key' | text }}</th>
+          <td>{{ sourceConnection().keyHint }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Asked' | text }}</th>
+        <td>
+          {{
+            words(
+              SOURCE_CONNECTION_SCHEDULE_OPTIONS,
+              sourceConnection().schedule
+            ) | text
+          }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Things' | text }}</th>
+        <td>{{ sourceConnection().items | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Answers' | text }}</th>
+        <td>{{ sourceConnection().successRate | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Takes' | text }}</th>
+        <td>{{ sourceConnection().milliseconds | number }}</td>
+      </tr>
+      @if (sourceConnection().lastError !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Last problem' | text }}</th>
+          <td>{{ sourceConnection().lastError }}</td>
+        </tr>
+      }
+      @if (sourceConnection().lastRunAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Last asked' | text }}</th>
+          <td>{{ sourceConnection().lastRunAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,32 @@
+<span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ invoice() | invoiceTitle }}</a>
+  } @else {
+    <span>{{ invoice() | invoiceTitle }}</span>
+  }
+  <span class="subtitle">{{ invoice().recipient }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Due' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="invoice().dueAt">{{
+        invoice().dueAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ invoice().total | money }}</strong>
+  <entity-invoice-label [invoice]="invoice()" />
+</div>
+<ng-content select="[slot=actions]" />

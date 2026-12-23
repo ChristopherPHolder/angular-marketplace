@@ -1,0 +1,64 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Events' | text
+      }}
+      ·
+      {{
+        venueEvents().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Event' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Income' | text }}</th>
+        <th scope="col">{{ 'Doors open' | text }}</th>
+        <th scope="col">{{ 'Starts' | text }}</th>
+        <th scope="col">{{ 'Ends' | text }}</th>
+        <th scope="col">{{ 'From age' | text }}</th>
+        <th scope="col">{{ 'Tickets per person' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of venueEvents(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | venueEventTitle }}</th>
+          <td>{{ words(VENUE_EVENT_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>
+            @if (one.revenue !== undefined) {
+              {{ one.revenue | money }}
+            }
+          </td>
+          <td>
+            @if (one.doorsAt !== undefined) {
+              {{ one.doorsAt | date }}
+            }
+          </td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.endsAt | date }}</td>
+          <td>
+            @if (one.fromAge !== undefined) {
+              {{ one.fromAge | number }}
+            }
+          </td>
+          <td>{{ one.ticketsEach | number }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().revenue, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().fromAge | number }}</td>
+        <td>{{ sums().ticketsEach | number }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

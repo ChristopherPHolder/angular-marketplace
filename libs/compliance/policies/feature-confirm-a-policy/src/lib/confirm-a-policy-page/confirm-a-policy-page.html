@@ -1,0 +1,26 @@
+<core-page-layout page="compliance/policies/confirm-a-policy">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Confirm a policy"
+      intro="Read it first. Your name is kept with the date."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. Your name is on it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="compliance/policies">{{
+          'Policies' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="I have read it"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

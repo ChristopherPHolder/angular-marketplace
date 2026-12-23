@@ -1,0 +1,40 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Answer' | text }} · {{ formAnswer().id }}</p>
+    <h2>{{ formAnswer() | formAnswerTitle }}</h2>
+    <entity-form-answer-label [formAnswer]="formAnswer()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'From' | text }}</th>
+        <td>{{ formAnswer().from }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Where' | text }}</th>
+        <td>
+          {{ words(FORM_ANSWER_PLACE_OPTIONS, formAnswer().place) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Time taken' | text }}</th>
+        <td>{{ formAnswer().seconds | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sent' | text }}</th>
+        <td>{{ formAnswer().sentAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (formAnswer().note !== undefined) {
+    <section>
+      <h3>{{ 'Note' | text }}</h3>
+      <p>{{ formAnswer().note }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

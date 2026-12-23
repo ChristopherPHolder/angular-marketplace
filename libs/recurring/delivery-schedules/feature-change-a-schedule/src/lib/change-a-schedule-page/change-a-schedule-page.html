@@ -1,0 +1,26 @@
+<core-page-layout page="recurring/delivery-schedules/change-a-schedule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change a schedule"
+      intro="Change the frequency or day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The next delivery follows the new plan."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/delivery-schedules">{{
+          'Delivery schedules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the schedule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

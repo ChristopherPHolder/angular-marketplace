@@ -4,6 +4,7 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { metricMother } from '@marketplace/entities/metric/testing';
 import { screen } from '@testing-library/dom';
 import { MetricCard } from './metric-card/metric-card';
+import { MetricHighlight } from './metric-highlight/metric-highlight';
 import { MetricLabel } from './metric-label/metric-label';
 import { MetricRow } from './metric-row/metric-row';
 import { MetricTile } from './metric-tile/metric-tile';

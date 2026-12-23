@@ -1,0 +1,22 @@
+<core-page-layout page="quoting/bundles/retire-a-bundle">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Retire a bundle"
+      intro="Take a bundle off the shelf."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Retired. Open quotes keep their price."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/bundles">{{
+          'Quote bundles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Retire it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

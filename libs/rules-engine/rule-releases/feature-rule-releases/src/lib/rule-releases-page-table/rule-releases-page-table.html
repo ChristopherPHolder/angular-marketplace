@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Rule releases' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Release' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'What' | text }}</th>
+        <th dsSortHeader="plannedAt">{{ 'Planned for' | text }}</th>
+        <th dsSortHeader="rolledOut" data-numeric>{{ 'Rolled out' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (release of items(); track release.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(release.id)"
+              [label]="release | releaseTitle"
+              (checkedChange)="choose(release.id)"
+            />
+          </td>
+          <th scope="row">
+            <rules-engine-rule-releases-page-item [release]="release" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-release-label [release]="release" />
+          </td>
+          <td [attr.data-label]="'What' | text">
+            {{ release.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Planned for' | text">
+            <time [attr.datetime]="release.plannedAt">{{
+              release.plannedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Rolled out' | text" data-numeric>
+            {{
+              release.rolledOut / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

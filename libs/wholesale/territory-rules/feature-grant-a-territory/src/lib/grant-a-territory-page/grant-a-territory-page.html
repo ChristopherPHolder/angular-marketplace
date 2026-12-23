@@ -1,0 +1,22 @@
+<core-page-layout page="wholesale/territory-rules/grant-a-territory">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Grant a territory"
+      intro="An exclusive region is a promise, so write down its limits."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The territory is granted and recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/territory-rules">{{
+          'Dealer territories' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Grant it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

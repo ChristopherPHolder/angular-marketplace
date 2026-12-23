@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Recall notices' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Recall' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Risk' | text }}</th>
+        <th dsSortHeader="startedAt">{{ 'Started' | text }}</th>
+        <th dsSortHeader="sold" data-numeric>{{ 'Sold' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (recall of items(); track recall.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(recall.id)"
+              [label]="recall | recallTitle"
+              (checkedChange)="choose(recall.id)"
+            />
+          </td>
+          <th scope="row">
+            <trust-safety-recall-notices-page-item [recall]="recall" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-recall-label [recall]="recall" />
+          </td>
+          <td [attr.data-label]="'Risk' | text">
+            {{ recall.risk | choice: riskOptions }}
+          </td>
+          <td [attr.data-label]="'Started' | text">
+            @if (recall.startedAt !== undefined) {
+              <time [attr.datetime]="recall.startedAt">{{
+                recall.startedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Sold' | text" data-numeric>
+            {{ recall.sold | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

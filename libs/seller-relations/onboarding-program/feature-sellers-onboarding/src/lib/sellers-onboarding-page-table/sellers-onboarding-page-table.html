@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Sellers onboarding' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Seller' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="joinedAt">{{ 'Here since' | text }}</th>
+        <th dsSortHeader="rating" data-numeric>{{ 'Rating' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (seller of items(); track seller.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(seller.id)"
+              [label]="seller | sellerTitle"
+              (checkedChange)="choose(seller.id)"
+            />
+          </td>
+          <th scope="row">
+            <seller-relations-sellers-onboarding-page-item [seller]="seller" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-seller-label [seller]="seller" />
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ seller.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Here since' | text">
+            <time [attr.datetime]="seller.joinedAt">{{
+              seller.joinedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Rating' | text" data-numeric>
+            {{ seller.rating | number }} / 5
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

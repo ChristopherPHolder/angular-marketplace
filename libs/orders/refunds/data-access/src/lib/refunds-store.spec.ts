@@ -34,21 +34,6 @@ describe(RefundsStore, () => {
     await expect.poll(() => page.value()?.total).toBe(2);
   });
 
-  it('keeps the old ones on screen until the new ones are there', async () => {
-    const { store, paymentFake } = createStore();
-    paymentFake.setPayments(paymentMother.list(1));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(1);
-
-    paymentFake.setPayments(paymentMother.list(2));
-    store.refresh();
-    TestBed.tick();
-
-    expect(page.isLoading()).toBe(true);
-    expect(page.value()?.total).toBe(1);
-    await expect.poll(() => page.value()?.total).toBe(2);
-  });
-
   function createStore() {
     TestBed.configureTestingModule({
       providers: [

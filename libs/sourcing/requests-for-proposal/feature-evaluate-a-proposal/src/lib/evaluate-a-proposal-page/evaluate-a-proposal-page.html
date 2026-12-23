@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/requests-for-proposal/evaluate-a-proposal">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Evaluate a proposal"
+      intro="Score one proposal on its own merits before comparing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your scores count towards the ranking."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/requests-for-proposal">{{
+          'Proposal requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Submit scores"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

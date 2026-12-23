@@ -1,0 +1,22 @@
+<core-page-layout page="product-data/pictures/assign-pictures">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign pictures"
+      intro="A plain background and good light sell best."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Assigned. The first one is the main picture."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="product-data/pictures">{{
+          'Item pictures' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Assign them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

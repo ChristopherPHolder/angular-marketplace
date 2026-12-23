@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -112,6 +113,7 @@ describe(SimilarListingsWidget, () => {
         provideRecommendationsFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
+        provideApiClientFake(),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

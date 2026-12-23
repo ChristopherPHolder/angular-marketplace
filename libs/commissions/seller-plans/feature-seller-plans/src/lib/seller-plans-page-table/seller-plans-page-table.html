@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Seller plans' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Plan' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Paid' | text }}</th>
+        <th dsSortHeader="trialDays" data-numeric>
+          {{ 'Free to try' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (chosenPlan of items(); track chosenPlan.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(chosenPlan.id)"
+              [label]="chosenPlan | planTitle"
+              (checkedChange)="choose(chosenPlan.id)"
+            />
+          </td>
+          <th scope="row">
+            <commissions-seller-plans-page-item [chosenPlan]="chosenPlan" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-plan-label [plan]="chosenPlan" />
+          </td>
+          <td [attr.data-label]="'Price' | text" data-numeric>
+            {{ chosenPlan.price | money }}
+          </td>
+          <td [attr.data-label]="'Paid' | text">
+            {{ chosenPlan.period | choice: periodOptions }}
+          </td>
+          <td [attr.data-label]="'Free to try' | text" data-numeric>
+            {{
+              chosenPlan.trialDays
+                | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

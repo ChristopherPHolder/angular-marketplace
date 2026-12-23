@@ -1,0 +1,35 @@
+<span class="mark icon"><ds-icon name="file" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ policy() | policyTitle }}</a>
+  } @else {
+    <span>{{ policy() | policyTitle }}</span>
+  }
+  <span class="subtitle">{{ policy().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="areaOption().tone">{{
+        areaOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Version' | text }}</dt>
+    <dd>{{ policy().version | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Applies from' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="policy().effectiveAt">{{
+        policy().effectiveAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-policy-label [policy]="policy()" />
+</div>
+<ng-content select="[slot=actions]" />

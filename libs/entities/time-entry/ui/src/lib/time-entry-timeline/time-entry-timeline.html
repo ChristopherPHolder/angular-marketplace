@@ -1,0 +1,49 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startedAt">{{
+            one.startedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | timeEntryTitle
+                }}</a>
+              } @else {
+                <span>{{ one | timeEntryTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Recorded by' | text }}:
+              {{ words(TIME_ENTRY_SOURCE_OPTIONS, one.source) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Break' | text }}: {{ one.breakMinutes | number }}</span
+            >
+            @if (one.endedAt !== undefined) {
+              <span class="muted"
+                >{{ 'Clocked out' | text }}: {{ one.endedAt | date }}</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No time entries with a date' | text }}</p>
+}

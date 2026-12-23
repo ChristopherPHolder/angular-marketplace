@@ -1,0 +1,29 @@
+<core-page-layout
+  page="documents/data-rooms/set-up-a-data-room"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set up a data room"
+      intro="What goes in, who may look, and until when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The room is open. Only the people you named can get in."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="documents/data-rooms">{{
+          'Data rooms' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Open the room"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,112 @@
+<fieldset>
+  <legend>{{ 'Choose up to four webhooks' | text }}</legend>
+  @for (one of webhooks(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | webhookTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Webhook' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | webhookTitle
+                }}</a>
+              } @else {
+                <span>{{ one | webhookTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('failuresInARow')) {
+          <tr>
+            <th scope="row">{{ 'Failures in a row' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().failuresInARow">
+                {{ one.failuresInARow | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('lastDeliveryAt')) {
+          <tr>
+            <th scope="row">{{ 'Last message' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.lastDeliveryAt !== undefined) {
+                  {{ one.lastDeliveryAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('successRate')) {
+          <tr>
+            <th scope="row">{{ 'Delivered' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().successRate">
+                {{ one.successRate | number }} %
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('createdAt')) {
+          <tr>
+            <th scope="row">{{ 'Made' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.createdAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('name')) {
+          <tr>
+            <th scope="row">{{ 'Name' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.name }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('address')) {
+          <tr>
+            <th scope="row">{{ 'Address' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.address }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('secretHint')) {
+          <tr>
+            <th scope="row">{{ 'Signed with' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.secretHint }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

@@ -66,4 +66,8 @@ export const loads: WidgetLoads = {
     import('@marketplace/selling/offers-received/widget-new-offers').then(
       (m) => m.NewOffersWidget,
     ),
+  'plans/plan-usage': () =>
+    import('@marketplace/selling/plans/widget-plan-usage').then(
+      (m) => m.PlanUsageWidget,
+    ),
 };

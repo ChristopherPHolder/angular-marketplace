@@ -1,0 +1,22 @@
+<core-page-layout
+  page="documents/signing/sign"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Sign"
+      intro="Read it, then sign with your name."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Signed. Everybody gets a copy once all are done."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Sign" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

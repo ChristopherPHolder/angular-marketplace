@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Sellers' | text
+      }}
+      ·
+      {{
+        sellers().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Seller' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Reviews' | text }}</th>
+        <th scope="col">{{ 'Here since' | text }}</th>
+        <th scope="col">{{ 'Rating' | text }}</th>
+        <th scope="col">{{ 'Sales' | text }}</th>
+        <th scope="col">{{ 'Usually answers within' | text }}</th>
+        <th scope="col">{{ 'Checked by us' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of sellers(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | sellerTitle }}</th>
+          <td>{{ words(SELLER_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.reviews | number }}</td>
+          <td>{{ one.joinedAt | date }}</td>
+          <td>{{ one.rating | number: { maximumFractionDigits: 1 } }} ★</td>
+          <td>{{ one.sales | number }}</td>
+          <td>{{ one.answersWithin | number }}</td>
+          <td>{{ (one.verified ? 'Yes' : 'No') | text }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().reviews | number }}</td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().sales | number }}</td>
+        <td>{{ sums().answersWithin | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

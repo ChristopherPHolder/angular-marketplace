@@ -1,0 +1,36 @@
+@if (vehicles.hasValue()) {
+  @if (!vehicles.value().items.length) {
+    <ds-empty-state [heading]="'There are no vehicles' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('rows') {
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-vehicle-row
+            *coreEach="let vehicle of vehicles.value().items"
+            [vehicle]="vehicle"
+            [link]="'fleet/vehicles/vehicle/' + vehicle.id"
+          />
+        </core-arrangement>
+      }
+      @default {
+        <core-arrangement even [label]="options.title | text">
+          <entity-vehicle-card
+            *coreEach="let vehicle of vehicles.value().items"
+            [vehicle]="vehicle"
+            [link]="'fleet/vehicles/vehicle/' + vehicle.id"
+          />
+        </core-arrangement>
+      }
+    }
+  }
+} @else if (vehicles.error()) {
+  <core-error-message
+    message="We couldn’t load the vehicles"
+    (retry)="vehicles.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

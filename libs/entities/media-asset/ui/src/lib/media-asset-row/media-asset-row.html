@@ -1,0 +1,42 @@
+<ds-image class="mark" ratio="1" alt="" [src]="mediaAsset().picture?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      mediaAsset() | mediaAssetTitle
+    }}</a>
+  } @else {
+    <span>{{ mediaAsset() | mediaAssetTitle }}</span>
+  }
+  <span class="subtitle">{{ mediaAsset().folder }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Size' | text }}</dt>
+    <dd>
+      {{
+        mediaAsset().bytes
+          | number: { style: 'unit', unit: 'byte', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Uploaded' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="mediaAsset().uploadedAt">{{
+        mediaAsset().uploadedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-media-asset-label [mediaAsset]="mediaAsset()" />
+</div>
+<ng-content select="[slot=actions]" />

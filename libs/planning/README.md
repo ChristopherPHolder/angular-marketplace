@@ -1,0 +1,101 @@
+# planning
+
+One library with these parts. Import each by its own path, such as `@marketplace/planning/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Forecast demand and have the right stock (home). The routes.
+- [home/feature-planning-cycles](home/feature-planning-cycles/README.md): Forecast demand and have the right stock (home). The "planning cycles" page.
+- [home/feature-planning-cycle](home/feature-planning-cycle/README.md): Forecast demand and have the right stock (home). The "planning cycle" page.
+- [home/feature-open-a-planning-cycle](home/feature-open-a-planning-cycle/README.md): Forecast demand and have the right stock (home). The "open a planning cycle" page.
+- [home/feature-planning-overview](home/feature-planning-overview/README.md): Forecast demand and have the right stock (home). The "planning overview" page.
+- [home/feature-lock-a-cycle](home/feature-lock-a-cycle/README.md): Forecast demand and have the right stock (home). The "lock a cycle" page.
+- [home/data-access](home/data-access/README.md): Forecast demand and have the right stock (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Forecast demand and have the right stock (home). Fakes and sample data for tests.
+- [demand/feature-shell](demand/feature-shell/README.md): Forecast demand and have the right stock (demand). The routes.
+- [demand/feature-demand-forecasts](demand/feature-demand-forecasts/README.md): Forecast demand and have the right stock (demand). The "demand forecasts" page.
+- [demand/feature-item-forecast](demand/feature-item-forecast/README.md): Forecast demand and have the right stock (demand). The "item forecast" page.
+- [demand/feature-override-a-forecast](demand/feature-override-a-forecast/README.md): Forecast demand and have the right stock (demand). The "override a forecast" page.
+- [demand/feature-forecast-accuracy](demand/feature-forecast-accuracy/README.md): Forecast demand and have the right stock (demand). The "forecast accuracy" page.
+- [demand/feature-add-an-event-effect](demand/feature-add-an-event-effect/README.md): Forecast demand and have the right stock (demand). The "add an event effect" page.
+- [demand/data-access](demand/data-access/README.md): Forecast demand and have the right stock (demand). Loads, keeps and changes it.
+- [demand/testing](demand/testing/README.md): Forecast demand and have the right stock (demand). Fakes and sample data for tests.
+- [supply/feature-shell](supply/feature-shell/README.md): Forecast demand and have the right stock (supply). The routes.
+- [supply/feature-supply-plans](supply/feature-supply-plans/README.md): Forecast demand and have the right stock (supply). The "supply plans" page.
+- [supply/feature-supply-plan](supply/feature-supply-plan/README.md): Forecast demand and have the right stock (supply). The "supply plan" page.
+- [supply/feature-propose-purchases](supply/feature-propose-purchases/README.md): Forecast demand and have the right stock (supply). The "propose purchases" page.
+- [supply/feature-inbound-coverage](supply/feature-inbound-coverage/README.md): Forecast demand and have the right stock (supply). The "inbound coverage" page.
+- [supply/feature-expedite-supply](supply/feature-expedite-supply/README.md): Forecast demand and have the right stock (supply). The "expedite supply" page.
+- [supply/data-access](supply/data-access/README.md): Forecast demand and have the right stock (supply). Loads, keeps and changes it.
+- [supply/testing](supply/testing/README.md): Forecast demand and have the right stock (supply). Fakes and sample data for tests.
+- [inventory-targets/feature-shell](inventory-targets/feature-shell/README.md): Forecast demand and have the right stock (inventory targets). The routes.
+- [inventory-targets/feature-stock-targets](inventory-targets/feature-stock-targets/README.md): Forecast demand and have the right stock (inventory targets). The "stock targets" page.
+- [inventory-targets/feature-stock-target](inventory-targets/feature-stock-target/README.md): Forecast demand and have the right stock (inventory targets). The "stock target" page.
+- [inventory-targets/feature-set-a-stock-target](inventory-targets/feature-set-a-stock-target/README.md): Forecast demand and have the right stock (inventory targets). The "set a stock target" page.
+- [inventory-targets/feature-target-adherence](inventory-targets/feature-target-adherence/README.md): Forecast demand and have the right stock (inventory targets). The "target adherence" page.
+- [inventory-targets/feature-apply-targets-in-bulk](inventory-targets/feature-apply-targets-in-bulk/README.md): Forecast demand and have the right stock (inventory targets). The "apply targets in bulk" page.
+- [inventory-targets/data-access](inventory-targets/data-access/README.md): Forecast demand and have the right stock (inventory targets). Loads, keeps and changes it.
+- [inventory-targets/testing](inventory-targets/testing/README.md): Forecast demand and have the right stock (inventory targets). Fakes and sample data for tests.
+- [open-to-buy/feature-shell](open-to-buy/feature-shell/README.md): Forecast demand and have the right stock (open to buy). The routes.
+- [open-to-buy/feature-buying-budgets](open-to-buy/feature-buying-budgets/README.md): Forecast demand and have the right stock (open to buy). The "buying budgets" page.
+- [open-to-buy/feature-buying-budget](open-to-buy/feature-buying-budget/README.md): Forecast demand and have the right stock (open to buy). The "buying budget" page.
+- [open-to-buy/feature-allocate-buying-budget](open-to-buy/feature-allocate-buying-budget/README.md): Forecast demand and have the right stock (open to buy). The "allocate buying budget" page.
+- [open-to-buy/feature-open-to-buy](open-to-buy/feature-open-to-buy/README.md): Forecast demand and have the right stock (open to buy). The "open to buy" page.
+- [open-to-buy/feature-move-budget-between-categories](open-to-buy/feature-move-budget-between-categories/README.md): Forecast demand and have the right stock (open to buy). The "move budget between categories" page.
+- [open-to-buy/data-access](open-to-buy/data-access/README.md): Forecast demand and have the right stock (open to buy). Loads, keeps and changes it.
+- [open-to-buy/testing](open-to-buy/testing/README.md): Forecast demand and have the right stock (open to buy). Fakes and sample data for tests.
+- [markdowns/feature-shell](markdowns/feature-shell/README.md): Forecast demand and have the right stock (markdowns). The routes.
+- [markdowns/feature-markdown-plans](markdowns/feature-markdown-plans/README.md): Forecast demand and have the right stock (markdowns). The "markdown plans" page.
+- [markdowns/feature-markdown-plan](markdowns/feature-markdown-plan/README.md): Forecast demand and have the right stock (markdowns). The "markdown plan" page.
+- [markdowns/feature-plan-a-markdown](markdowns/feature-plan-a-markdown/README.md): Forecast demand and have the right stock (markdowns). The "plan a markdown" page.
+- [markdowns/feature-sell-through](markdowns/feature-sell-through/README.md): Forecast demand and have the right stock (markdowns). The "sell through" page.
+- [markdowns/feature-approve-a-markdown](markdowns/feature-approve-a-markdown/README.md): Forecast demand and have the right stock (markdowns). The "approve a markdown" page.
+- [markdowns/data-access](markdowns/data-access/README.md): Forecast demand and have the right stock (markdowns). Loads, keeps and changes it.
+- [markdowns/testing](markdowns/testing/README.md): Forecast demand and have the right stock (markdowns). Fakes and sample data for tests.
+- [new-products/feature-shell](new-products/feature-shell/README.md): Forecast demand and have the right stock (new products). The routes.
+- [new-products/feature-product-introductions](new-products/feature-product-introductions/README.md): Forecast demand and have the right stock (new products). The "product introductions" page.
+- [new-products/feature-product-introduction](new-products/feature-product-introduction/README.md): Forecast demand and have the right stock (new products). The "product introduction" page.
+- [new-products/feature-forecast-a-new-product](new-products/feature-forecast-a-new-product/README.md): Forecast demand and have the right stock (new products). The "forecast a new product" page.
+- [new-products/feature-launch-accuracy](new-products/feature-launch-accuracy/README.md): Forecast demand and have the right stock (new products). The "launch accuracy" page.
+- [new-products/feature-pick-a-comparable-item](new-products/feature-pick-a-comparable-item/README.md): Forecast demand and have the right stock (new products). The "pick a comparable item" page.
+- [new-products/data-access](new-products/data-access/README.md): Forecast demand and have the right stock (new products). Loads, keeps and changes it.
+- [new-products/testing](new-products/testing/README.md): Forecast demand and have the right stock (new products). Fakes and sample data for tests.
+- [capacity/feature-shell](capacity/feature-shell/README.md): Forecast demand and have the right stock (capacity). The routes.
+- [capacity/feature-capacity-plans](capacity/feature-capacity-plans/README.md): Forecast demand and have the right stock (capacity). The "capacity plans" page.
+- [capacity/feature-capacity-plan](capacity/feature-capacity-plan/README.md): Forecast demand and have the right stock (capacity). The "capacity plan" page.
+- [capacity/feature-plan-warehouse-capacity](capacity/feature-plan-warehouse-capacity/README.md): Forecast demand and have the right stock (capacity). The "plan warehouse capacity" page.
+- [capacity/feature-space-outlook](capacity/feature-space-outlook/README.md): Forecast demand and have the right stock (capacity). The "space outlook" page.
+- [capacity/feature-reserve-overflow-space](capacity/feature-reserve-overflow-space/README.md): Forecast demand and have the right stock (capacity). The "reserve overflow space" page.
+- [capacity/data-access](capacity/data-access/README.md): Forecast demand and have the right stock (capacity). Loads, keeps and changes it.
+- [capacity/testing](capacity/testing/README.md): Forecast demand and have the right stock (capacity). Fakes and sample data for tests.
+- [scenarios/feature-shell](scenarios/feature-shell/README.md): Forecast demand and have the right stock (scenarios). The routes.
+- [scenarios/feature-what-if-scenarios](scenarios/feature-what-if-scenarios/README.md): Forecast demand and have the right stock (scenarios). The "what if scenarios" page.
+- [scenarios/feature-what-if-scenario](scenarios/feature-what-if-scenario/README.md): Forecast demand and have the right stock (scenarios). The "what if scenario" page.
+- [scenarios/feature-build-a-scenario](scenarios/feature-build-a-scenario/README.md): Forecast demand and have the right stock (scenarios). The "build a scenario" page.
+- [scenarios/feature-scenario-comparison](scenarios/feature-scenario-comparison/README.md): Forecast demand and have the right stock (scenarios). The "scenario comparison" page.
+- [scenarios/feature-adopt-a-scenario](scenarios/feature-adopt-a-scenario/README.md): Forecast demand and have the right stock (scenarios). The "adopt a scenario" page.
+- [scenarios/data-access](scenarios/data-access/README.md): Forecast demand and have the right stock (scenarios). Loads, keeps and changes it.
+- [scenarios/testing](scenarios/testing/README.md): Forecast demand and have the right stock (scenarios). Fakes and sample data for tests.
+- [supplier-collaboration/feature-shell](supplier-collaboration/feature-shell/README.md): Forecast demand and have the right stock (supplier collaboration). The routes.
+- [supplier-collaboration/feature-shared-forecasts](supplier-collaboration/feature-shared-forecasts/README.md): Forecast demand and have the right stock (supplier collaboration). The "shared forecasts" page.
+- [supplier-collaboration/feature-shared-forecast](supplier-collaboration/feature-shared-forecast/README.md): Forecast demand and have the right stock (supplier collaboration). The "shared forecast" page.
+- [supplier-collaboration/feature-share-a-forecast](supplier-collaboration/feature-share-a-forecast/README.md): Forecast demand and have the right stock (supplier collaboration). The "share a forecast" page.
+- [supplier-collaboration/feature-commitment-coverage](supplier-collaboration/feature-commitment-coverage/README.md): Forecast demand and have the right stock (supplier collaboration). The "commitment coverage" page.
+- [supplier-collaboration/feature-record-a-supplier-commitment](supplier-collaboration/feature-record-a-supplier-commitment/README.md): Forecast demand and have the right stock (supplier collaboration). The "record a supplier commitment" page.
+- [supplier-collaboration/data-access](supplier-collaboration/data-access/README.md): Forecast demand and have the right stock (supplier collaboration). Loads, keeps and changes it.
+- [supplier-collaboration/testing](supplier-collaboration/testing/README.md): Forecast demand and have the right stock (supplier collaboration). Fakes and sample data for tests.
+- [lead-times/feature-shell](lead-times/feature-shell/README.md): Forecast demand and have the right stock (lead times). The routes.
+- [lead-times/feature-lead-times](lead-times/feature-lead-times/README.md): Forecast demand and have the right stock (lead times). The "lead times" page.
+- [lead-times/feature-lead-time-record](lead-times/feature-lead-time-record/README.md): Forecast demand and have the right stock (lead times). The "lead time record" page.
+- [lead-times/feature-adjust-a-lead-time](lead-times/feature-adjust-a-lead-time/README.md): Forecast demand and have the right stock (lead times). The "adjust a lead time" page.
+- [lead-times/feature-lead-time-trends](lead-times/feature-lead-time-trends/README.md): Forecast demand and have the right stock (lead times). The "lead time trends" page.
+- [lead-times/feature-flag-a-disruption](lead-times/feature-flag-a-disruption/README.md): Forecast demand and have the right stock (lead times). The "flag a disruption" page.
+- [lead-times/data-access](lead-times/data-access/README.md): Forecast demand and have the right stock (lead times). Loads, keeps and changes it.
+- [lead-times/testing](lead-times/testing/README.md): Forecast demand and have the right stock (lead times). Fakes and sample data for tests.
+- [allocation-planning/feature-shell](allocation-planning/feature-shell/README.md): Forecast demand and have the right stock (allocation planning). The routes.
+- [allocation-planning/feature-store-allocations](allocation-planning/feature-store-allocations/README.md): Forecast demand and have the right stock (allocation planning). The "store allocations" page.
+- [allocation-planning/feature-store-allocation](allocation-planning/feature-store-allocation/README.md): Forecast demand and have the right stock (allocation planning). The "store allocation" page.
+- [allocation-planning/feature-plan-a-store-allocation](allocation-planning/feature-plan-a-store-allocation/README.md): Forecast demand and have the right stock (allocation planning). The "plan a store allocation" page.
+- [allocation-planning/feature-allocation-balance](allocation-planning/feature-allocation-balance/README.md): Forecast demand and have the right stock (allocation planning). The "allocation balance" page.
+- [allocation-planning/feature-transfer-between-stores](allocation-planning/feature-transfer-between-stores/README.md): Forecast demand and have the right stock (allocation planning). The "transfer between stores" page.
+- [allocation-planning/data-access](allocation-planning/data-access/README.md): Forecast demand and have the right stock (allocation planning). Loads, keeps and changes it.
+- [allocation-planning/testing](allocation-planning/testing/README.md): Forecast demand and have the right stock (allocation planning). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

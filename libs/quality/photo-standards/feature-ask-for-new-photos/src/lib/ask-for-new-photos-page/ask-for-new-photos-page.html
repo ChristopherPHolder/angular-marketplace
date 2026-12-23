@@ -1,0 +1,26 @@
+<core-page-layout page="quality/photo-standards/ask-for-new-photos">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask for new photos"
+      intro="Ask a seller to take better pictures."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The seller is asked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/photo-standards">{{
+          'Photo reviews' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the request"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

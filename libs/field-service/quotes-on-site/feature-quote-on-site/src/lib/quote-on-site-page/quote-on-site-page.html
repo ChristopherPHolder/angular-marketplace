@@ -1,0 +1,33 @@
+<core-page-layout
+  page="field-service/quotes-on-site/quote-on-site"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Quote on site"
+      intro="Price extra work while you stand in front of it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The quote is ready to show."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'field-service/quotes-on-site/on-site-quote/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the quote"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

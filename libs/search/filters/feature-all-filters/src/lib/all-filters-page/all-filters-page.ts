@@ -17,7 +17,7 @@ import {
   ListToolbar,
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { CategoryCard } from '@marketplace/entities/category/ui';
+import { CategoryCard, CategoryWays } from '@marketplace/entities/category/ui';
 import { FiltersStore } from '@marketplace/search/filters/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -32,6 +32,7 @@ const ORDERS: readonly ListOrder[] = [
   imports: [
     Arrangement,
     CategoryCard,
+    CategoryWays,
     Each,
     ErrorMessage,
     ListEmpty,

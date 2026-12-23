@@ -1,0 +1,40 @@
+<h3>{{ bid() | bidTitle }}</h3>
+<p class="muted">
+  {{ bid().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ bid().listingName }}</dd>
+    <dt>{{ 'Placed by' | text }}</dt>
+    <dd>{{ bid().bidderName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Bid' | text }}</dt>
+    <dd>{{ bid().amount | money }}</dd>
+    @if (bid().maximum !== undefined) {
+      <dt>{{ 'Goes up to' | text }}</dt>
+      <dd>{{ bid().maximum | money }}</dd>
+    }
+    <dt>{{ 'Placed automatically' | text }}</dt>
+    <dd>{{ (bid().automatic ? 'Yes' : 'No') | text }}</dd>
+    <dt>{{ 'Position' | text }}</dt>
+    <dd>{{ bid().position | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Placed' | text }}</dt>
+    <dd>{{ bid().placedAt | date }}</dd>
+    <dt>{{ 'Auction ends' | text }}</dt>
+    <dd>{{ bid().endsAt | date }}</dd>
+  </dl>
+</details>

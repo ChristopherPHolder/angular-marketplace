@@ -1,0 +1,41 @@
+<ds-table-container [label]="'Roles' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="role">{{ 'Role' | text }}</th>
+        <th dsSortHeader="people" data-numeric>{{ 'People' | text }}</th>
+        <th dsSortHeader="maySee">{{ 'May see' | text }}</th>
+        <th dsSortHeader="mayChange">{{ 'May change' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.role }}</th>
+          <td [attr.data-label]="'People' | text" data-numeric>
+            {{ row.people | number }}
+          </td>
+          <td [attr.data-label]="'May see' | text">{{ row.maySee }}</td>
+          <td [attr.data-label]="'May change' | text">{{ row.mayChange }}</td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.role }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

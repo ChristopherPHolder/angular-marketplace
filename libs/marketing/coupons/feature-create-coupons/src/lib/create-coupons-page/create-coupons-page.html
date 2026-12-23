@@ -1,0 +1,28 @@
+<core-page-layout page="marketing/coupons/create-coupons">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create coupons"
+      intro="Say until when. A code without an end gets forgotten."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The coupon exists. It works from its first day."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'marketing/coupons/coupon/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the coupon"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

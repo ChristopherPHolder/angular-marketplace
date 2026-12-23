@@ -1,0 +1,32 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = businessRule();
+<dl>
+  <div>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>{{ shown.area | choice: areaOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ shown.priority | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  @if (shown.validFrom) {
+    <div>
+      <dt>{{ 'Valid from' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.validFrom">{{
+          shown.validFrom | date
+        }}</time>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Applied' | text }}</dt>
+    <dd>{{ shown.matches | number }}</dd>
+  </div>
+</dl>

@@ -1,0 +1,48 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Cases' | text
+      }}
+      ·
+      {{
+        cases().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Case' | text }}</th>
+        <th scope="col">{{ 'Topic' | text }}</th>
+        <th scope="col">{{ 'Priority' | text }}</th>
+        <th scope="col">{{ 'How it went' | text }}</th>
+        <th scope="col">{{ 'Answer until' | text }}</th>
+        <th scope="col">{{ 'Opened' | text }}</th>
+        <th scope="col">{{ 'Updated' | text }}</th>
+        <th scope="col">{{ 'Case number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of cases(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | caseTitle }}</th>
+          <td>{{ words(CASE_TOPIC_OPTIONS, one.topic) | text }}</td>
+          <td>{{ words(CASE_PRIORITY_OPTIONS, one.priority) | text }}</td>
+          <td>
+            @if (one.satisfaction !== undefined) {
+              {{ one.satisfaction | number: { maximumFractionDigits: 1 } }} ★
+            }
+          </td>
+          <td>
+            @if (one.answerBy !== undefined) {
+              {{ one.answerBy | date }}
+            }
+          </td>
+          <td>{{ one.openedAt | date }}</td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>{{ one.number }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

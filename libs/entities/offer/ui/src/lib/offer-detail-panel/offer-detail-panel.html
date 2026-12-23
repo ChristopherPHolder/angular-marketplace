@@ -1,0 +1,44 @@
+<h3>{{ offer() | offerTitle }}</h3>
+<p class="muted">
+  {{ offer().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ offer().listingName }}</dd>
+    <dt>{{ 'Made by' | text }}</dt>
+    <dd>{{ offer().buyerName }}</dd>
+    <dt>{{ 'Seller' | text }}</dt>
+    <dd>{{ offer().sellerName }}</dd>
+    @if (offer().message !== undefined) {
+      <dt>{{ 'Message' | text }}</dt>
+      <dd>{{ offer().message }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Offer' | text }}</dt>
+    <dd>{{ offer().amount | money }}</dd>
+    <dt>{{ 'Asking price' | text }}</dt>
+    <dd>{{ offer().askingPrice | money }}</dd>
+    @if (offer().counterAmount !== undefined) {
+      <dt>{{ 'Counter-offer' | text }}</dt>
+      <dd>{{ offer().counterAmount | money }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Made' | text }}</dt>
+    <dd>{{ offer().madeAt | date }}</dd>
+    <dt>{{ 'Valid until' | text }}</dt>
+    <dd>{{ offer().expiresAt | date }}</dd>
+  </dl>
+</details>

@@ -1,0 +1,50 @@
+import { Component, computed, signal } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { injectWidget } from '@marketplace/core/widgets/util';
+import { NeedsQuizAnswers } from '../needs-quiz-answers';
+import { NeedsQuizOptions, readNeedsQuizOptions } from '../needs-quiz-options';
+import { NeedsQuizView } from '../needs-quiz-view/needs-quiz-view';
+
+/** A few questions that say what to look at first. */
+@Component({
+  selector: 'product-needs-quiz-widget',
+  imports: [NeedsQuizView, TextPipe],
+  template: `@if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <product-needs-quiz-view
+      [options]="options"
+      [answers]="answers()"
+      [advice]="advice()"
+      (answered)="answers.set($event)"
+    />`,
+  styles: `
+    :host {
+      display: block;
+      container-type: inline-size;
+    }
+    h2 {
+      margin: 0 0 calc(var(--space) * 4);
+      font: 600 1.375rem / 1.3 var(--font-heading);
+      text-wrap: balance;
+    }
+  `,
+})
+export class NeedsQuizWidget {
+  private readonly widget = injectWidget<NeedsQuizOptions>();
+  protected readonly label = this.widget.label;
+  protected readonly options = readNeedsQuizOptions(this.widget.options);
+  protected readonly answers = signal<NeedsQuizAnswers>([]);
+  /** Each answer counts the same: many large ones lead to the last advice. */
+  protected readonly advice = computed(() => {
+    const { questions, advice } = this.options;
+    const answers = this.answers();
+    if (answers.filter(Boolean).length < questions.length) return undefined;
+    const shares = questions.map((question, index) => {
+      const at = question.answers.indexOf(answers[index]);
+      return at / Math.max(1, question.answers.length - 1);
+    });
+    const share = shares.reduce((sum, one) => sum + one, 0) / shares.length;
+    return advice[Math.round(share * (advice.length - 1))];
+  });
+}

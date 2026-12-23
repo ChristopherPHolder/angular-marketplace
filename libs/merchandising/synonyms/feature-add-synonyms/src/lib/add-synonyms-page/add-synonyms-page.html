@@ -1,0 +1,22 @@
+<core-page-layout page="merchandising/synonyms/add-synonyms">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add synonyms"
+      intro="Tell the search that a sofa and a couch are one thing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Searches use these words from now on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/synonyms">{{
+          'Synonym groups' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.bookedOn">{{ one.bookedOn | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | ledgerEntryTitle
+                }}</a>
+              } @else {
+                <span>{{ one | ledgerEntryTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Side' | text }}:
+              {{ words(LEDGER_ENTRY_SIDE_OPTIONS, one.side) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Amount' | text }}: {{ one.amount | money }}</span
+            >
+            @if (one.taxRate !== undefined) {
+              <span class="muted"
+                >{{ 'Tax' | text }}: {{ one.taxRate | number }} %</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No entries with a date' | text }}</p>
+}

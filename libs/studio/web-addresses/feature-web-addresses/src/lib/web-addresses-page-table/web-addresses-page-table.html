@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Web addresses' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="address">{{ 'Address' | text }}</th>
+        <th dsSortHeader="market">{{ 'Market' | text }}</th>
+        <th dsSortHeader="certificateUntil">
+          {{ 'Certificate until' | text }}
+        </th>
+        <th dsSortHeader="mainOne">{{ 'Main one' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.address }}</th>
+          <td [attr.data-label]="'Market' | text">{{ row.market }}</td>
+          <td [attr.data-label]="'Certificate until' | text">
+            <time [attr.datetime]="row.certificateUntil">{{
+              row.certificateUntil | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Main one' | text">
+            <ds-switch
+              [checked]="row.mainOne"
+              [disabled]="!canEdit()"
+              [label]="row.address + ': ' + ('Main one' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="
+                  'Remove {name}' | text: { name: row.address }
+                "
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

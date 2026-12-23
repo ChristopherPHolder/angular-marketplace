@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = review();
+<dl>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>
+      <span>{{ shown.authorName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+        shown.listingName
+      }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Found helpful' | text }}</dt>
+    <dd>{{ shown.helpful | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Written' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.writtenAt">{{
+        shown.writtenAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

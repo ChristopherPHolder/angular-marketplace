@@ -1,0 +1,64 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = app();
+<dl>
+  <div>
+    <dt>{{ 'In one line' | text }}</dt>
+    <dd>{{ shown.summary }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ shown.category | choice: categoryOptions }}</dd>
+  </div>
+  @if (shown.permissions.length) {
+    <div>
+      <dt>{{ 'What it may do' | text }}</dt>
+      <dd>{{ shown.permissions.join(', ') }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>{{ shown.pricing | choice: pricingOptions }}</dd>
+  </div>
+  @if (shown.price?.amount) {
+    <div>
+      <dt>{{ 'Costs' | text }}</dt>
+      <dd>{{ shown.price | money }}</dd>
+    </div>
+  }
+  @if (shown.website) {
+    <div>
+      <dt>{{ 'Website' | text }}</dt>
+      <dd>{{ shown.website }}</dd>
+    </div>
+  }
+  @if (shown.privacyAddress) {
+    <div>
+      <dt>{{ 'Privacy notice' | text }}</dt>
+      <dd>{{ shown.privacyAddress }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Help by email' | text }}</dt>
+    <dd>{{ shown.supportEmail }}</dd>
+  </div>
+  @if (shown.places.length) {
+    <div>
+      <dt>{{ 'Shows up in' | text }}</dt>
+      <dd>{{ shown.places.join(', ') }}</dd>
+    </div>
+  }
+  @if (shown.version) {
+    <div>
+      <dt>{{ 'Version' | text }}</dt>
+      <dd>{{ shown.version | number }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.updatedAt">{{
+        shown.updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

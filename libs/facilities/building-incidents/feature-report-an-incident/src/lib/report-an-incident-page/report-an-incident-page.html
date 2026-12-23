@@ -1,0 +1,26 @@
+<core-page-layout page="facilities/building-incidents/report-an-incident">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report an incident"
+      intro="Say what happened while the details are clear."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The incident is logged."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'facilities/building-incidents/building-incident/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Report it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="shipping-desk/tracking/design-tracking-messages">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Design tracking messages"
+      intro="Say where the parcel is, in our voice."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Buyers get this text from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/tracking">{{
+          'Tracking events' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the message"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

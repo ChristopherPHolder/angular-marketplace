@@ -1,0 +1,28 @@
+<core-page-layout page="compliance/recalls/start-a-recall">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a recall"
+      intro="Name the item, the danger and the remedy."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is a draft. Open it when the notice is ready."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'compliance/recalls/recall/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the recall"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

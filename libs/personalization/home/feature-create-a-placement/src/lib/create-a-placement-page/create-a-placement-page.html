@@ -1,0 +1,22 @@
+<core-page-layout page="personalization/home/create-a-placement">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a placement"
+      intro="Pick a spot and who gets something special there."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The placement is set up, paused until you start it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/home">{{
+          'Personalized placements' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,54 @@
+<h3>{{ recall() | recallTitle }}</h3>
+<p class="muted">
+  {{ recall().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ recall().title }}</dd>
+    <dt>{{ 'Recall number' | text }}</dt>
+    <dd>{{ recall().number }}</dd>
+    <dt>{{ 'Item' | text }}</dt>
+    <dd>{{ recall().itemName }}</dd>
+    <dt>{{ 'What is wrong' | text }}</dt>
+    <dd>{{ recall().reason }}</dd>
+    @if (recall().instructions !== undefined) {
+      <dt>{{ 'What to do' | text }}</dt>
+      <dd>{{ recall().instructions }}</dd>
+    }
+    <dt>{{ 'Batches' | text }}</dt>
+    <dd>
+      @for (word of recall().batches; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>{{ recall().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Sold' | text }}</dt>
+    <dd>{{ recall().sold | number }}</dd>
+    <dt>{{ 'Came back' | text }}</dt>
+    <dd>{{ recall().returned | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Risk' | text }}</dt>
+    <dd>{{ words(RECALL_RISK_OPTIONS, recall().risk) | text }}</dd>
+    <dt>{{ 'What people get' | text }}</dt>
+    <dd>{{ words(RECALL_REMEDY_OPTIONS, recall().remedy) | text }}</dd>
+    @if (recall().startedAt !== undefined) {
+      <dt>{{ 'Started' | text }}</dt>
+      <dd>{{ recall().startedAt | date }}</dd>
+    }
+  </dl>
+</details>

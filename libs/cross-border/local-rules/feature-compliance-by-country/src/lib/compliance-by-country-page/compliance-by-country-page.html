@@ -1,0 +1,39 @@
+<core-page-layout page="cross-border/local-rules/compliance-by-country">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Compliance by country"
+      intro="Where we follow the rules, and where work is left."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Markets' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (markets.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (markets.value().items.length) {
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-market-card
+            *coreEach="let tradingMarket of markets.value().items"
+            [market]="tradingMarket"
+          />
+        </core-arrangement>
+      } @else {
+        <ds-empty-state
+          icon="globe"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (markets.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="markets.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

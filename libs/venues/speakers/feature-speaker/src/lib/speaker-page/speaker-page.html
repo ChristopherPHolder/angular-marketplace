@@ -1,0 +1,63 @@
+<core-page-layout
+  page="venues/speakers/speaker"
+  [context]="{ venueEventId: id() }"
+>
+  @if (venueEvent.hasValue()) {
+    @let shown = venueEvent.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | venueEventTitle"
+        back="venues/speakers"
+        backLabel="Speakers"
+        [cover]="shown.picture"
+      >
+        <entity-venue-event-label state [venueEvent]="shown" />
+        <entity-venue-event-highlight summary [venueEvent]="shown" />
+
+        <core-actions-menu [params]="{ venueEventId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <venues-speaker-page-story [venueEvent]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-venue-event-inspector
+        [venueEvent]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <venues-speaker-page-facts [venueEvent]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More events' | text }}</h2>
+        <core-arrangement even [label]="'More events' | text" small>
+          <entity-venue-event-tile
+            *coreEach="let venueEvent of others()"
+            [venueEvent]="venueEvent"
+            [link]="'venues/speakers/speaker/' + venueEvent.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (venueEvent.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="venueEvent.error()"
+        (retry)="venueEvent.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,33 @@
+<core-page-layout
+  page="product-data/items/edit-an-item"
+  [context]="{ itemId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Edit an item"
+      intro="A good name says what it is, not how great it is."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (item.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. It goes out to the shop with the next update.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the item"
+        (sent)="send()"
+      />
+    } @else if (item.error()) {
+      <core-load-failure
+        [error]="item.error()"
+        message="We couldn’t load what is there now"
+        (retry)="item.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

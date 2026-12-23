@@ -1,0 +1,71 @@
+<core-page-layout page="saleroom/lots/lots">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Lots" intro="Every lot by number." />
+    <core-list-toolbar
+      searchLabel="Search in lots"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [steps]="steps()"
+            [canRemove]="true"
+            [busy]="work.isBusy()"
+            (moved)="moveAll($event)"
+            (removed)="removeAll()"
+            (cleared)="chosen.set(nothing)"
+          />
+        }
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-lot-ways
+          [lots]="found.items"
+          link="saleroom/lots/lot"
+          [editable]="canManage()"
+          (moved)="moveThese($event.ids, $event.status)"
+        >
+          <saleroom-lots-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-lot-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="gavel"
+          heading="No lots yet"
+          hint="New lots show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the lots"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

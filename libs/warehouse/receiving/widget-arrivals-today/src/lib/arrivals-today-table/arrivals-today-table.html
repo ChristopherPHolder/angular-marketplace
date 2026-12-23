@@ -1,0 +1,26 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Purchase order' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Total' | text }}</th>
+        <th scope="col">{{ 'Expected' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of purchaseOrders(); track item.id) {
+        <tr>
+          <th scope="row">{{ item | purchaseOrderTitle }}</th>
+          <td><entity-purchase-order-label [purchaseOrder]="item" /></td>
+          <td>{{ item.total | money }}</td>
+          <td>
+            <time [attr.datetime]="item.expectedAt">{{
+              item.expectedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

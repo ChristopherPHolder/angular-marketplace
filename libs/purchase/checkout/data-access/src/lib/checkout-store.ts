@@ -58,7 +58,7 @@ export class CheckoutStore {
   private readonly notifications = inject(Notifications);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly payments = inject(PaymentsStore);
+  private readonly paymentsStore = inject(PaymentsStore);
   private readonly taxes = inject(TaxesStore);
   private readonly version = signal(0);
 
@@ -112,7 +112,7 @@ export class CheckoutStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.payments.refresh();
+    this.paymentsStore.refresh();
   }
 
   addresses(

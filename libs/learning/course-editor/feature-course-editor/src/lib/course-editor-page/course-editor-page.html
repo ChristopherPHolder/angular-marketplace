@@ -1,0 +1,27 @@
+<core-page-layout
+  page="learning/course-editor/course-editor"
+  [context]="{ courseId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Course editor"
+      intro="The title, the summary, the cover and who it is for."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (course.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'The course is saved.' | text }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    } @else if (course.error()) {
+      <core-load-failure
+        [error]="course.error()"
+        message="We couldn’t load what is there now"
+        (retry)="course.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

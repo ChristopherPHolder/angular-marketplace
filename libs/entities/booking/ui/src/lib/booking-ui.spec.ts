@@ -4,7 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { bookingMother } from '@marketplace/entities/booking/testing';
 import { screen } from '@testing-library/dom';
 import { BookingCard } from './booking-card/booking-card';
+import { BookingHighlight } from './booking-highlight/booking-highlight';
 import { BookingLabel } from './booking-label/booking-label';
+import { BookingRow } from './booking-row/booking-row';
+import { BookingTile } from './booking-tile/booking-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a booking', () => {
@@ -15,6 +18,17 @@ describe('the views of a booking', () => {
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('Requested').length).toBeGreaterThan(0);
+  });
+
+  it.each<[string, Type<unknown>]>([
+    ['row', BookingRow],
+    ['tile', BookingTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
+
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('says where it stands', async () => {

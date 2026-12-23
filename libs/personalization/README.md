@@ -1,0 +1,101 @@
+# personalization
+
+One library with these parts. Import each by its own path, such as `@marketplace/personalization/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Show each person what fits them (home). The routes.
+- [home/feature-personalized-placements](home/feature-personalized-placements/README.md): Show each person what fits them (home). The "personalized placements" page.
+- [home/feature-placement](home/feature-placement/README.md): Show each person what fits them (home). The "placement" page.
+- [home/feature-create-a-placement](home/feature-create-a-placement/README.md): Show each person what fits them (home). The "create a placement" page.
+- [home/feature-personalization-lift](home/feature-personalization-lift/README.md): Show each person what fits them (home). The "personalization lift" page.
+- [home/feature-pause-placements](home/feature-pause-placements/README.md): Show each person what fits them (home). The "pause placements" page.
+- [home/data-access](home/data-access/README.md): Show each person what fits them (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Show each person what fits them (home). Fakes and sample data for tests.
+- [audiences/feature-shell](audiences/feature-shell/README.md): Show each person what fits them (audiences). The routes.
+- [audiences/feature-audiences](audiences/feature-audiences/README.md): Show each person what fits them (audiences). The "audiences" page.
+- [audiences/feature-audience](audiences/feature-audience/README.md): Show each person what fits them (audiences). The "audience" page.
+- [audiences/feature-define-an-audience](audiences/feature-define-an-audience/README.md): Show each person what fits them (audiences). The "define an audience" page.
+- [audiences/feature-audience-sizes](audiences/feature-audience-sizes/README.md): Show each person what fits them (audiences). The "audience sizes" page.
+- [audiences/feature-combine-audiences](audiences/feature-combine-audiences/README.md): Show each person what fits them (audiences). The "combine audiences" page.
+- [audiences/data-access](audiences/data-access/README.md): Show each person what fits them (audiences). Loads, keeps and changes it.
+- [audiences/testing](audiences/testing/README.md): Show each person what fits them (audiences). Fakes and sample data for tests.
+- [signals/feature-shell](signals/feature-shell/README.md): Show each person what fits them (signals). The routes.
+- [signals/feature-behavior-signals](signals/feature-behavior-signals/README.md): Show each person what fits them (signals). The "behavior signals" page.
+- [signals/feature-behavior-signal](signals/feature-behavior-signal/README.md): Show each person what fits them (signals). The "behavior signal" page.
+- [signals/feature-add-a-signal](signals/feature-add-a-signal/README.md): Show each person what fits them (signals). The "add a signal" page.
+- [signals/feature-signal-coverage](signals/feature-signal-coverage/README.md): Show each person what fits them (signals). The "signal coverage" page.
+- [signals/feature-weigh-signals](signals/feature-weigh-signals/README.md): Show each person what fits them (signals). The "weigh signals" page.
+- [signals/data-access](signals/data-access/README.md): Show each person what fits them (signals). Loads, keeps and changes it.
+- [signals/testing](signals/testing/README.md): Show each person what fits them (signals). Fakes and sample data for tests.
+- [content-targeting/feature-shell](content-targeting/feature-shell/README.md): Show each person what fits them (content targeting). The routes.
+- [content-targeting/feature-targeted-content](content-targeting/feature-targeted-content/README.md): Show each person what fits them (content targeting). The "targeted content" page.
+- [content-targeting/feature-content-variant](content-targeting/feature-content-variant/README.md): Show each person what fits them (content targeting). The "content variant" page.
+- [content-targeting/feature-target-a-content-block](content-targeting/feature-target-a-content-block/README.md): Show each person what fits them (content targeting). The "target a content block" page.
+- [content-targeting/feature-variant-reach](content-targeting/feature-variant-reach/README.md): Show each person what fits them (content targeting). The "variant reach" page.
+- [content-targeting/feature-set-a-fallback](content-targeting/feature-set-a-fallback/README.md): Show each person what fits them (content targeting). The "set a fallback" page.
+- [content-targeting/data-access](content-targeting/data-access/README.md): Show each person what fits them (content targeting). Loads, keeps and changes it.
+- [content-targeting/testing](content-targeting/testing/README.md): Show each person what fits them (content targeting). Fakes and sample data for tests.
+- [recommendation-models/feature-shell](recommendation-models/feature-shell/README.md): Show each person what fits them (recommendation models). The routes.
+- [recommendation-models/feature-recommendation-strategies](recommendation-models/feature-recommendation-strategies/README.md): Show each person what fits them (recommendation models). The "recommendation strategies" page.
+- [recommendation-models/feature-recommendation-strategy](recommendation-models/feature-recommendation-strategy/README.md): Show each person what fits them (recommendation models). The "recommendation strategy" page.
+- [recommendation-models/feature-configure-a-strategy](recommendation-models/feature-configure-a-strategy/README.md): Show each person what fits them (recommendation models). The "configure a strategy" page.
+- [recommendation-models/feature-recommendation-revenue](recommendation-models/feature-recommendation-revenue/README.md): Show each person what fits them (recommendation models). The "recommendation revenue" page.
+- [recommendation-models/feature-exclude-items](recommendation-models/feature-exclude-items/README.md): Show each person what fits them (recommendation models). The "exclude items" page.
+- [recommendation-models/data-access](recommendation-models/data-access/README.md): Show each person what fits them (recommendation models). Loads, keeps and changes it.
+- [recommendation-models/testing](recommendation-models/testing/README.md): Show each person what fits them (recommendation models). Fakes and sample data for tests.
+- [affinities/feature-shell](affinities/feature-shell/README.md): Show each person what fits them (affinities). The routes.
+- [affinities/feature-affinity-profiles](affinities/feature-affinity-profiles/README.md): Show each person what fits them (affinities). The "affinity profiles" page.
+- [affinities/feature-affinity-profile](affinities/feature-affinity-profile/README.md): Show each person what fits them (affinities). The "affinity profile" page.
+- [affinities/feature-tune-an-affinity](affinities/feature-tune-an-affinity/README.md): Show each person what fits them (affinities). The "tune an affinity" page.
+- [affinities/feature-affinity-map](affinities/feature-affinity-map/README.md): Show each person what fits them (affinities). The "affinity map" page.
+- [affinities/feature-merge-affinities](affinities/feature-merge-affinities/README.md): Show each person what fits them (affinities). The "merge affinities" page.
+- [affinities/data-access](affinities/data-access/README.md): Show each person what fits them (affinities). Loads, keeps and changes it.
+- [affinities/testing](affinities/testing/README.md): Show each person what fits them (affinities). Fakes and sample data for tests.
+- [journeys-onsite/feature-shell](journeys-onsite/feature-shell/README.md): Show each person what fits them (journeys onsite). The routes.
+- [journeys-onsite/feature-onsite-journeys](journeys-onsite/feature-onsite-journeys/README.md): Show each person what fits them (journeys onsite). The "onsite journeys" page.
+- [journeys-onsite/feature-onsite-journey](journeys-onsite/feature-onsite-journey/README.md): Show each person what fits them (journeys onsite). The "onsite journey" page.
+- [journeys-onsite/feature-design-a-journey](journeys-onsite/feature-design-a-journey/README.md): Show each person what fits them (journeys onsite). The "design a journey" page.
+- [journeys-onsite/feature-journey-completion](journeys-onsite/feature-journey-completion/README.md): Show each person what fits them (journeys onsite). The "journey completion" page.
+- [journeys-onsite/feature-add-a-journey-step](journeys-onsite/feature-add-a-journey-step/README.md): Show each person what fits them (journeys onsite). The "add a journey step" page.
+- [journeys-onsite/data-access](journeys-onsite/data-access/README.md): Show each person what fits them (journeys onsite). Loads, keeps and changes it.
+- [journeys-onsite/testing](journeys-onsite/testing/README.md): Show each person what fits them (journeys onsite). Fakes and sample data for tests.
+- [triggered-messages/feature-shell](triggered-messages/feature-shell/README.md): Show each person what fits them (triggered messages). The routes.
+- [triggered-messages/feature-triggered-messages](triggered-messages/feature-triggered-messages/README.md): Show each person what fits them (triggered messages). The "triggered messages" page.
+- [triggered-messages/feature-triggered-message](triggered-messages/feature-triggered-message/README.md): Show each person what fits them (triggered messages). The "triggered message" page.
+- [triggered-messages/feature-set-up-a-trigger](triggered-messages/feature-set-up-a-trigger/README.md): Show each person what fits them (triggered messages). The "set up a trigger" page.
+- [triggered-messages/feature-trigger-performance](triggered-messages/feature-trigger-performance/README.md): Show each person what fits them (triggered messages). The "trigger performance" page.
+- [triggered-messages/feature-set-sending-limits](triggered-messages/feature-set-sending-limits/README.md): Show each person what fits them (triggered messages). The "set sending limits" page.
+- [triggered-messages/data-access](triggered-messages/data-access/README.md): Show each person what fits them (triggered messages). Loads, keeps and changes it.
+- [triggered-messages/testing](triggered-messages/testing/README.md): Show each person what fits them (triggered messages). Fakes and sample data for tests.
+- [consent-preferences/feature-shell](consent-preferences/feature-shell/README.md): Show each person what fits them (consent preferences). The routes.
+- [consent-preferences/feature-consent-records](consent-preferences/feature-consent-records/README.md): Show each person what fits them (consent preferences). The "consent records" page.
+- [consent-preferences/feature-consent-record](consent-preferences/feature-consent-record/README.md): Show each person what fits them (consent preferences). The "consent record" page.
+- [consent-preferences/feature-design-a-consent-choice](consent-preferences/feature-design-a-consent-choice/README.md): Show each person what fits them (consent preferences). The "design a consent choice" page.
+- [consent-preferences/feature-consent-rates](consent-preferences/feature-consent-rates/README.md): Show each person what fits them (consent preferences). The "consent rates" page.
+- [consent-preferences/feature-honor-a-withdrawal](consent-preferences/feature-honor-a-withdrawal/README.md): Show each person what fits them (consent preferences). The "honor a withdrawal" page.
+- [consent-preferences/data-access](consent-preferences/data-access/README.md): Show each person what fits them (consent preferences). Loads, keeps and changes it.
+- [consent-preferences/testing](consent-preferences/testing/README.md): Show each person what fits them (consent preferences). Fakes and sample data for tests.
+- [a-b-tests/feature-shell](a-b-tests/feature-shell/README.md): Show each person what fits them (a b tests). The routes.
+- [a-b-tests/feature-tests](a-b-tests/feature-tests/README.md): Show each person what fits them (a b tests). The "tests" page.
+- [a-b-tests/feature-test-result](a-b-tests/feature-test-result/README.md): Show each person what fits them (a b tests). The "test result" page.
+- [a-b-tests/feature-plan-a-test](a-b-tests/feature-plan-a-test/README.md): Show each person what fits them (a b tests). The "plan a test" page.
+- [a-b-tests/feature-test-calendar](a-b-tests/feature-test-calendar/README.md): Show each person what fits them (a b tests). The "test calendar" page.
+- [a-b-tests/feature-stop-a-test-early](a-b-tests/feature-stop-a-test-early/README.md): Show each person what fits them (a b tests). The "stop a test early" page.
+- [a-b-tests/data-access](a-b-tests/data-access/README.md): Show each person what fits them (a b tests). Loads, keeps and changes it.
+- [a-b-tests/testing](a-b-tests/testing/README.md): Show each person what fits them (a b tests). Fakes and sample data for tests.
+- [personal-offers/feature-shell](personal-offers/feature-shell/README.md): Show each person what fits them (personal offers). The routes.
+- [personal-offers/feature-personal-offers](personal-offers/feature-personal-offers/README.md): Show each person what fits them (personal offers). The "personal offers" page.
+- [personal-offers/feature-personal-offer](personal-offers/feature-personal-offer/README.md): Show each person what fits them (personal offers). The "personal offer" page.
+- [personal-offers/feature-create-a-personal-offer](personal-offers/feature-create-a-personal-offer/README.md): Show each person what fits them (personal offers). The "create a personal offer" page.
+- [personal-offers/feature-offer-redemption](personal-offers/feature-offer-redemption/README.md): Show each person what fits them (personal offers). The "offer redemption" page.
+- [personal-offers/feature-cap-offer-spend](personal-offers/feature-cap-offer-spend/README.md): Show each person what fits them (personal offers). The "cap offer spend" page.
+- [personal-offers/data-access](personal-offers/data-access/README.md): Show each person what fits them (personal offers). Loads, keeps and changes it.
+- [personal-offers/testing](personal-offers/testing/README.md): Show each person what fits them (personal offers). Fakes and sample data for tests.
+- [profiles/feature-shell](profiles/feature-shell/README.md): Show each person what fits them (profiles). The routes.
+- [profiles/feature-visitor-profiles](profiles/feature-visitor-profiles/README.md): Show each person what fits them (profiles). The "visitor profiles" page.
+- [profiles/feature-visitor-profile](profiles/feature-visitor-profile/README.md): Show each person what fits them (profiles). The "visitor profile" page.
+- [profiles/feature-merge-two-profiles](profiles/feature-merge-two-profiles/README.md): Show each person what fits them (profiles). The "merge two profiles" page.
+- [profiles/feature-identity-resolution](profiles/feature-identity-resolution/README.md): Show each person what fits them (profiles). The "identity resolution" page.
+- [profiles/feature-forget-a-visitor](profiles/feature-forget-a-visitor/README.md): Show each person what fits them (profiles). The "forget a visitor" page.
+- [profiles/data-access](profiles/data-access/README.md): Show each person what fits them (profiles). Loads, keeps and changes it.
+- [profiles/testing](profiles/testing/README.md): Show each person what fits them (profiles). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

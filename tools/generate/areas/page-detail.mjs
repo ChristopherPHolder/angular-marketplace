@@ -214,7 +214,7 @@ function pagePart({
   // Only the store of what a domain is about can change it.
   const edits = isMain && !SPECIAL_STORES[domain.path] && canQuickEdit(entity);
   const inspector = inspects
-    ? `<entity-${entity.name}-inspector [${variable}]="shown"${edits ? ` [editable]="${permission ? 'canEdit()' : 'true'}" (saved)="save($event)"` : ''} />
+    ? `<entity-${entity.name}-inspector [${entity.propertyName}]="shown"${edits ? ` [editable]="${permission ? 'canEdit()' : 'true'}" (saved)="save($event)"` : ''} />
       ${edits ? `@if (saving.problem(); as problem) {\n<ds-alert tone="danger">{{ problem | text }}</ds-alert>\n}` : ''}`
     : '';
   const call = isMain
@@ -407,6 +407,9 @@ function headingInputs({ domain, entity, media }) {
   const back =
     domain.pages.find((one) => one.kind === 'list') ??
     domain.pages.find((one) => one.kind === 'overview');
+  const isMany = entity.fields.some(
+    (field) => field.name === image && field.kind === 'pictures',
+  );
   return [
     `[heading]="shown | ${propertyName}Title"`,
     back &&

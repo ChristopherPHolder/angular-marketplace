@@ -1,0 +1,39 @@
+<ds-table-container [label]="'Audience rules' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="group">{{ 'Group' | text }}</th>
+        <th dsSortHeader="who">{{ 'Who' | text }}</th>
+        <th dsSortHeader="people" data-numeric>{{ 'People' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.group }}</th>
+          <td [attr.data-label]="'Who' | text">{{ row.who }}</td>
+          <td [attr.data-label]="'People' | text" data-numeric>
+            {{ row.people | number }}
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.group }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

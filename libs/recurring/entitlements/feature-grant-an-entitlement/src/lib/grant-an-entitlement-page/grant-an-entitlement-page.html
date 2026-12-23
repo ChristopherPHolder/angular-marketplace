@@ -1,0 +1,29 @@
+<core-page-layout
+  page="recurring/entitlements/grant-an-entitlement"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Grant an entitlement"
+      intro="Give a person a right outside their plan."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Access is granted."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/entitlements">{{
+          'Entitlements' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Grant access"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

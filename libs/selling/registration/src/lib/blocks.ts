@@ -112,6 +112,14 @@ export const blocks: AreaBlocks = {
       uses: [],
       isAlwaysOn: false,
     },
+    {
+      name: 'selling/plans',
+      label: 'Plans',
+      area: 'selling',
+      about: 'What selling costs.',
+      uses: ['selling/inventory'],
+      isAlwaysOn: false,
+    },
   ],
   pages: [
     {
@@ -335,6 +343,22 @@ export const blocks: AreaBlocks = {
       kind: 'workspace',
       isForStaff: false,
     },
+    {
+      name: 'selling/plans/seller-plans',
+      label: 'Seller plans',
+      module: 'selling/plans',
+      path: 'selling/plans',
+      kind: 'workspace',
+      isForStaff: false,
+    },
+    {
+      name: 'selling/plans/change-plan',
+      label: 'Change plan',
+      module: 'selling/plans',
+      path: 'selling/plans/change-plan',
+      kind: 'workspace',
+      isForStaff: false,
+    },
   ],
   widgets: [
     {
@@ -447,6 +471,13 @@ export const blocks: AreaBlocks = {
       name: 'selling/offers-received/new-offers',
       label: 'New offers',
       module: 'selling/offers-received',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'selling/plans/plan-usage',
+      label: 'Plan usage',
+      module: 'selling/plans',
       designs: [],
       isForStaff: false,
     },

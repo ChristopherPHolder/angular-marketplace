@@ -34,7 +34,7 @@ export class EscrowStore {
   private readonly paymentsLoader = inject(PaymentLoader);
   private readonly ordersLoader = inject(OrderLoader);
   private readonly repository = inject(PaymentRepository);
-  private readonly payments = inject(PaymentsStore);
+  private readonly paymentsStore = inject(PaymentsStore);
   private readonly version = signal(0);
 
   /** Payments, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -87,7 +87,7 @@ export class EscrowStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.payments.refresh();
+    this.paymentsStore.refresh();
   }
 
   orders(

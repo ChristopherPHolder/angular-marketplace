@@ -1,0 +1,26 @@
+<core-page-layout page="insurance/products/design-a-cover-product">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Design a cover product"
+      intro="Cover one risk, and say it clearly."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The draft goes to underwriting."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/products">{{
+          'Cover products' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the draft"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

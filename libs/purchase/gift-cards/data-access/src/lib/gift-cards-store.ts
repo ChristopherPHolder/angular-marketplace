@@ -37,7 +37,7 @@ export class GiftCardsStore {
   private readonly repository = inject(PaymentRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly payments = inject(PaymentsStore);
+  private readonly paymentsStore = inject(PaymentsStore);
   private readonly version = signal(0);
 
   /** Payments, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -78,7 +78,7 @@ export class GiftCardsStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.payments.refresh();
+    this.paymentsStore.refresh();
   }
 
   /**

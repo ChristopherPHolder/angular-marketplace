@@ -1,0 +1,28 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = installedApp();
+<dl>
+  <div>
+    <dt>{{ 'App' | text }}</dt>
+    <dd>
+      <span>{{ shown.appName }}</span>
+    </dd>
+  </div>
+  @if (shown.version) {
+    <div>
+      <dt>{{ 'Version' | text }}</dt>
+      <dd>{{ shown.version | number }}</dd>
+    </div>
+  }
+  @if (shown.askedFor.length) {
+    <div>
+      <dt>{{ 'What it asks for now' | text }}</dt>
+      <dd>{{ shown.askedFor.join(', ') }}</dd>
+    </div>
+  }
+  @if (shown.requests) {
+    <div>
+      <dt>{{ 'Requests this month' | text }}</dt>
+      <dd>{{ shown.requests | number }}</dd>
+    </div>
+  }
+</dl>

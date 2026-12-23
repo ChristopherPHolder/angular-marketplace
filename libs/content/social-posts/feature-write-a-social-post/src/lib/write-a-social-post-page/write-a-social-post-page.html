@@ -1,0 +1,26 @@
+<core-page-layout page="content/social-posts/write-a-social-post">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a social post"
+      intro="One thought, one picture, one link."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. It goes out when its time comes."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="content/social-posts">{{
+          'Social posts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the post"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

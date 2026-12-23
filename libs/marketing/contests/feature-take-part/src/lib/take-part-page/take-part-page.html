@@ -1,0 +1,25 @@
+<core-page-layout
+  page="marketing/contests/take-part"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Take part"
+      intro="One entry per person. Taking part costs nothing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="You are in. We write to you if you win."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="marketing/contests">{{
+          'Contests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Take part" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

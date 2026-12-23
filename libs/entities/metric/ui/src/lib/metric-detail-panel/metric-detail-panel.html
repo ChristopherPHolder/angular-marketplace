@@ -1,0 +1,48 @@
+<h3>{{ metric() | metricTitle }}</h3>
+<p class="muted">
+  {{ metric().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Technical name' | text }}</dt>
+    <dd>{{ metric().name }}</dd>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ metric().label }}</dd>
+    <dt>{{ 'What it counts' | text }}</dt>
+    <dd>{{ metric().explanation }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Now' | text }}</dt>
+    <dd>{{ metric().value | number }}</dd>
+    @if (metric().before !== undefined) {
+      <dt>{{ 'Before' | text }}</dt>
+      <dd>{{ metric().before | number }}</dd>
+    }
+    @if (metric().target !== undefined) {
+      <dt>{{ 'Goal' | text }}</dt>
+      <dd>{{ metric().target | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ words(METRIC_GROUP_OPTIONS, metric().group) | text }}</dd>
+    <dt>{{ 'Counted in' | text }}</dt>
+    <dd>{{ words(METRIC_UNIT_OPTIONS, metric().unit) | text }}</dd>
+    <dt>{{ 'Period' | text }}</dt>
+    <dd>{{ words(METRIC_PERIOD_OPTIONS, metric().period) | text }}</dd>
+    <dt>{{ 'Better when' | text }}</dt>
+    <dd>{{ words(METRIC_GOOD_WHEN_OPTIONS, metric().goodWhen) | text }}</dd>
+    <dt>{{ 'Measured' | text }}</dt>
+    <dd>{{ metric().measuredAt | date }}</dd>
+  </dl>
+</details>

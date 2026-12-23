@@ -11,6 +11,7 @@ describe('routes of studio/notification-rules', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-notification-rules-page',
+      'rule-editor': 'studio-rule-editor-page',
     });
   });
 

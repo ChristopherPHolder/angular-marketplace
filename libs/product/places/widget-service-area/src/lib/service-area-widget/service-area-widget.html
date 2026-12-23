@@ -1,0 +1,26 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!tags().length) {
+    <ds-empty-state
+      [heading]="'Ask whether we come to you' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-chip-group [label]="options.title | text">
+      @for (tag of tags(); track tag.name) {
+        <ds-chip>{{ tag.name }}</ds-chip>
+      }
+    </ds-chip-group>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
+}

@@ -1,0 +1,27 @@
+<core-page-layout
+  page="community/experts/ask-an-expert"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask an expert"
+      intro="Somebody who does this for a living answers you."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="An expert answers within two days."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'community/experts/expert/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Ask" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,25 @@
+<core-page-layout
+  page="recurring/memberships/move-members-between-tiers"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Move members between tiers"
+      intro="Shift members up or down."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Moved. They see their new benefits."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/memberships">{{
+          'Member tiers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Move them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

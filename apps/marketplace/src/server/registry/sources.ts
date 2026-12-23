@@ -37,13 +37,42 @@ import { createDemoMapsSource } from '@marketplace/sources/demo/maps';
 import { createDemoNotificationsSource } from '@marketplace/sources/demo/notifications';
 import { createDemoAuthenticationSource } from '@marketplace/sources/demo/authentication';
 import { createDemoTaskSource } from '@marketplace/sources/demo/task';
+import { createDemoDocumentSource } from '@marketplace/sources/demo/document';
+import { createDemoCompanySource } from '@marketplace/sources/demo/company';
+import { createDemoBudgetSource } from '@marketplace/sources/demo/budget';
 import { createDemoItemSource } from '@marketplace/sources/demo/item';
 import { createDemoSegmentSource } from '@marketplace/sources/demo/segment';
+import { createDemoSupplierSource } from '@marketplace/sources/demo/supplier';
+import { createDemoSupplierPriceSource } from '@marketplace/sources/demo/supplier-price';
+import { createDemoPurchaseOrderSource } from '@marketplace/sources/demo/purchase-order';
+import { createDemoStoragePlaceSource } from '@marketplace/sources/demo/storage-place';
+import { createDemoStockItemSource } from '@marketplace/sources/demo/stock-item';
+import { createDemoStockMovementSource } from '@marketplace/sources/demo/stock-movement';
+import { createDemoVehicleSource } from '@marketplace/sources/demo/vehicle';
+import { createDemoRouteSource } from '@marketplace/sources/demo/route';
+import { createDemoDeliveryAreaSource } from '@marketplace/sources/demo/delivery-area';
 import { createDemoStoreSource } from '@marketplace/sources/demo/store';
+import { createDemoTillSource } from '@marketplace/sources/demo/till';
+import { createDemoShiftSource } from '@marketplace/sources/demo/shift';
+import { createDemoTimeEntrySource } from '@marketplace/sources/demo/time-entry';
+import { createDemoAbsenceSource } from '@marketplace/sources/demo/absence';
+import { createDemoTrainingSource } from '@marketplace/sources/demo/training';
+import { createDemoLedgerAccountSource } from '@marketplace/sources/demo/ledger-account';
+import { createDemoLedgerEntrySource } from '@marketplace/sources/demo/ledger-entry';
+import { createDemoBankTransactionSource } from '@marketplace/sources/demo/bank-transaction';
+import { createDemoRequisitionSource } from '@marketplace/sources/demo/requisition';
+import { createDemoRecallSource } from '@marketplace/sources/demo/recall';
+import { createDemoRepairSource } from '@marketplace/sources/demo/repair';
+import { createDemoAuctionSaleSource } from '@marketplace/sources/demo/auction-sale';
+import { createDemoConsignmentSource } from '@marketplace/sources/demo/consignment';
+import { createDemoLotSource } from '@marketplace/sources/demo/lot';
+import { createDemoBidderSource } from '@marketplace/sources/demo/bidder';
 import { createDemoArticleSource } from '@marketplace/sources/demo/article';
 import { createDemoMessageTemplateSource } from '@marketplace/sources/demo/message-template';
 import { createDemoFormSource } from '@marketplace/sources/demo/form';
 import { createDemoFormAnswerSource } from '@marketplace/sources/demo/form-answer';
+import { createDemoMarketingCampaignSource } from '@marketplace/sources/demo/marketing-campaign';
+import { createDemoPartnerSource } from '@marketplace/sources/demo/partner';
 import { createDemoJobSource } from '@marketplace/sources/demo/job';
 import { createDemoJobApplicationSource } from '@marketplace/sources/demo/job-application';
 import { createDemoAppSource } from '@marketplace/sources/demo/app';
@@ -54,10 +83,36 @@ import { createDemoApiKeySource } from '@marketplace/sources/demo/api-key';
 import { createDemoWebhookSource } from '@marketplace/sources/demo/webhook';
 import { createDemoWebhookDeliverySource } from '@marketplace/sources/demo/webhook-delivery';
 import { createDemoApiRequestSource } from '@marketplace/sources/demo/api-request';
+import { createDemoCourseSource } from '@marketplace/sources/demo/course';
+import { createDemoCourseProgressSource } from '@marketplace/sources/demo/course-progress';
+import { createDemoLiveShowSource } from '@marketplace/sources/demo/live-show';
 import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
 import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
 import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
 import { createDemoTicketSource } from '@marketplace/sources/demo/ticket';
+import { createDemoPlanSource } from '@marketplace/sources/demo/plan';
+import { createDemoAssetSource } from '@marketplace/sources/demo/asset';
+import { createDemoCarrierSource } from '@marketplace/sources/demo/carrier';
+import { createDemoApprovalRuleSource } from '@marketplace/sources/demo/approval-rule';
+import { createDemoBusinessRuleSource } from '@marketplace/sources/demo/business-rule';
+import { createDemoCatalogSource } from '@marketplace/sources/demo/catalog';
+import { createDemoCertificateSource } from '@marketplace/sources/demo/certificate';
+import { createDemoContractSource } from '@marketplace/sources/demo/contract';
+import { createDemoCoverSource } from '@marketplace/sources/demo/cover';
+import { createDemoExperimentSource } from '@marketplace/sources/demo/experiment';
+import { createDemoGoalSource } from '@marketplace/sources/demo/goal';
+import { createDemoIncidentSource } from '@marketplace/sources/demo/incident';
+import { createDemoPolicySource } from '@marketplace/sources/demo/policy';
+import { createDemoPriceListSource } from '@marketplace/sources/demo/price-list';
+import { createDemoProjectSource } from '@marketplace/sources/demo/project';
+import { createDemoRateCardSource } from '@marketplace/sources/demo/rate-card';
+import { createDemoReleaseSource } from '@marketplace/sources/demo/release';
+import { createDemoRentalSource } from '@marketplace/sources/demo/rental';
+import { createDemoReportSource } from '@marketplace/sources/demo/report';
+import { createDemoRewardSource } from '@marketplace/sources/demo/reward';
+import { createDemoRoleSource } from '@marketplace/sources/demo/role';
+import { createDemoSubscriptionSource } from '@marketplace/sources/demo/subscription';
+import { createDemoSyncRunSource } from '@marketplace/sources/demo/sync-run';
 import { createCommercePlatformListingSource } from '@marketplace/sources/commerce-platform/listing';
 import { createCommercePlatformCategorySource } from '@marketplace/sources/commerce-platform/category';
 import { createCommercePlatformCollectionSource } from '@marketplace/sources/commerce-platform/collection';
@@ -184,9 +239,64 @@ export const sources: readonly PlannedSource[] = [
     create: createDemoAuthenticationSource,
   },
   { source: 'demo', kind: 'task', create: createDemoTaskSource },
+  { source: 'demo', kind: 'document', create: createDemoDocumentSource },
+  { source: 'demo', kind: 'company', create: createDemoCompanySource },
+  { source: 'demo', kind: 'budget', create: createDemoBudgetSource },
   { source: 'demo', kind: 'item', create: createDemoItemSource },
   { source: 'demo', kind: 'segment', create: createDemoSegmentSource },
+  { source: 'demo', kind: 'supplier', create: createDemoSupplierSource },
+  {
+    source: 'demo',
+    kind: 'supplier-price',
+    create: createDemoSupplierPriceSource,
+  },
+  {
+    source: 'demo',
+    kind: 'purchase-order',
+    create: createDemoPurchaseOrderSource,
+  },
+  {
+    source: 'demo',
+    kind: 'storage-place',
+    create: createDemoStoragePlaceSource,
+  },
+  { source: 'demo', kind: 'stock-item', create: createDemoStockItemSource },
+  {
+    source: 'demo',
+    kind: 'stock-movement',
+    create: createDemoStockMovementSource,
+  },
+  { source: 'demo', kind: 'vehicle', create: createDemoVehicleSource },
+  { source: 'demo', kind: 'route', create: createDemoRouteSource },
+  {
+    source: 'demo',
+    kind: 'delivery-area',
+    create: createDemoDeliveryAreaSource,
+  },
   { source: 'demo', kind: 'store', create: createDemoStoreSource },
+  { source: 'demo', kind: 'till', create: createDemoTillSource },
+  { source: 'demo', kind: 'shift', create: createDemoShiftSource },
+  { source: 'demo', kind: 'time-entry', create: createDemoTimeEntrySource },
+  { source: 'demo', kind: 'absence', create: createDemoAbsenceSource },
+  { source: 'demo', kind: 'training', create: createDemoTrainingSource },
+  {
+    source: 'demo',
+    kind: 'ledger-account',
+    create: createDemoLedgerAccountSource,
+  },
+  { source: 'demo', kind: 'ledger-entry', create: createDemoLedgerEntrySource },
+  {
+    source: 'demo',
+    kind: 'bank-transaction',
+    create: createDemoBankTransactionSource,
+  },
+  { source: 'demo', kind: 'requisition', create: createDemoRequisitionSource },
+  { source: 'demo', kind: 'recall', create: createDemoRecallSource },
+  { source: 'demo', kind: 'repair', create: createDemoRepairSource },
+  { source: 'demo', kind: 'auction-sale', create: createDemoAuctionSaleSource },
+  { source: 'demo', kind: 'consignment', create: createDemoConsignmentSource },
+  { source: 'demo', kind: 'lot', create: createDemoLotSource },
+  { source: 'demo', kind: 'bidder', create: createDemoBidderSource },
   { source: 'demo', kind: 'article', create: createDemoArticleSource },
   {
     source: 'demo',
@@ -195,6 +305,12 @@ export const sources: readonly PlannedSource[] = [
   },
   { source: 'demo', kind: 'form', create: createDemoFormSource },
   { source: 'demo', kind: 'form-answer', create: createDemoFormAnswerSource },
+  {
+    source: 'demo',
+    kind: 'marketing-campaign',
+    create: createDemoMarketingCampaignSource,
+  },
+  { source: 'demo', kind: 'partner', create: createDemoPartnerSource },
   { source: 'demo', kind: 'job', create: createDemoJobSource },
   {
     source: 'demo',
@@ -217,10 +333,52 @@ export const sources: readonly PlannedSource[] = [
     create: createDemoWebhookDeliverySource,
   },
   { source: 'demo', kind: 'api-request', create: createDemoApiRequestSource },
+  { source: 'demo', kind: 'course', create: createDemoCourseSource },
+  {
+    source: 'demo',
+    kind: 'course-progress',
+    create: createDemoCourseProgressSource,
+  },
+  { source: 'demo', kind: 'live-show', create: createDemoLiveShowSource },
   { source: 'demo', kind: 'venue', create: createDemoVenueSource },
   { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
   { source: 'demo', kind: 'season', create: createDemoSeasonSource },
   { source: 'demo', kind: 'ticket', create: createDemoTicketSource },
+  { source: 'demo', kind: 'plan', create: createDemoPlanSource },
+  { source: 'demo', kind: 'asset', create: createDemoAssetSource },
+  { source: 'demo', kind: 'carrier', create: createDemoCarrierSource },
+  {
+    source: 'demo',
+    kind: 'approval-rule',
+    create: createDemoApprovalRuleSource,
+  },
+  {
+    source: 'demo',
+    kind: 'business-rule',
+    create: createDemoBusinessRuleSource,
+  },
+  { source: 'demo', kind: 'catalog', create: createDemoCatalogSource },
+  { source: 'demo', kind: 'certificate', create: createDemoCertificateSource },
+  { source: 'demo', kind: 'contract', create: createDemoContractSource },
+  { source: 'demo', kind: 'cover', create: createDemoCoverSource },
+  { source: 'demo', kind: 'experiment', create: createDemoExperimentSource },
+  { source: 'demo', kind: 'goal', create: createDemoGoalSource },
+  { source: 'demo', kind: 'incident', create: createDemoIncidentSource },
+  { source: 'demo', kind: 'policy', create: createDemoPolicySource },
+  { source: 'demo', kind: 'price-list', create: createDemoPriceListSource },
+  { source: 'demo', kind: 'project', create: createDemoProjectSource },
+  { source: 'demo', kind: 'rate-card', create: createDemoRateCardSource },
+  { source: 'demo', kind: 'release', create: createDemoReleaseSource },
+  { source: 'demo', kind: 'rental', create: createDemoRentalSource },
+  { source: 'demo', kind: 'report', create: createDemoReportSource },
+  { source: 'demo', kind: 'reward', create: createDemoRewardSource },
+  { source: 'demo', kind: 'role', create: createDemoRoleSource },
+  {
+    source: 'demo',
+    kind: 'subscription',
+    create: createDemoSubscriptionSource,
+  },
+  { source: 'demo', kind: 'sync-run', create: createDemoSyncRunSource },
   {
     source: 'commerce-platform',
     kind: 'listing',

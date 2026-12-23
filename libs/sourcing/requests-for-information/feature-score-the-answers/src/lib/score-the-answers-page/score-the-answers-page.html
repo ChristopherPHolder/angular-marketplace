@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/requests-for-information/score-the-answers">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Score the answers"
+      intro="Rate one supplier’s answers against what you need."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your score is saved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/requests-for-information">{{
+          'Information requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the score"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/qualification/approve-a-supplier-for-spend">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approve a supplier for spend"
+      intro="Say what may be bought from them, and how much."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Recorded. Buyers see it at once."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/qualification">{{
+          'Qualification queue' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="seller-success/service-levels/set-handling-times">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set handling times"
+      intro="How long you need before sending."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. Buyers see the new promise.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save times" (sent)="send()" />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

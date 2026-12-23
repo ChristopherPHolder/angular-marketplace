@@ -1,0 +1,9 @@
+<span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{
+    purchaseOrder() | purchaseOrderTitle
+  }}</a>
+} @else {
+  <span>{{ purchaseOrder() | purchaseOrderTitle }}</span>
+}
+<span class="main">{{ purchaseOrder().total | money }}</span>

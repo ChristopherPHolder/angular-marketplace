@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { SeasonDraft } from '@marketplace/entities/season/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoSeasonSource } from './create-demo-season-source';
 

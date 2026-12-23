@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { MetricDraft } from '@marketplace/entities/metric/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoMetricSource } from './create-demo-metric-source';
 

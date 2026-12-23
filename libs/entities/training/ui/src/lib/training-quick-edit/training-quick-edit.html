@@ -1,0 +1,82 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Topic' | text }}</span>
+    <select (change)="set('topic', $any($event.target).value)">
+      @for (option of TRAINING_TOPIC_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['topic']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Held by' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['trainer']"
+      (input)="set('trainer', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Takes' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['hours']"
+      (input)="set('hours', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Required' | text }}</span>
+    <input
+      type="checkbox"
+      [checked]="draft()['required']"
+      (change)="set('required', $any($event.target).checked)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Due' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['dueAt']"
+      (input)="set('dueAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Passed' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['passedAt']"
+      (input)="set('passedAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Valid for' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['validMonths']"
+      (input)="set('validMonths', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

@@ -1,0 +1,28 @@
+<core-page-layout page="helpdesk/sla/set-business-hours">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set business hours"
+      intro="The clock of a promise runs only while the desk is open."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'The hours are saved.' | text }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the hours"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

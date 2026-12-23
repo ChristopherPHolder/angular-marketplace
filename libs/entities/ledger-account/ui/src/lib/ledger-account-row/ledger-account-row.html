@@ -1,0 +1,32 @@
+<span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      ledgerAccount() | ledgerAccountTitle
+    }}</a>
+  } @else {
+    <span>{{ ledgerAccount() | ledgerAccountTitle }}</span>
+  }
+  <span class="subtitle">{{ ledgerAccount().code }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Entries' | text }}</dt>
+    <dd>{{ ledgerAccount().entries | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ ledgerAccount().balance | money }}</strong>
+  @if (ledgerAccount().status !== 'open') {
+    <entity-ledger-account-label [ledgerAccount]="ledgerAccount()" />
+  }
+</div>
+<ng-content select="[slot=actions]" />

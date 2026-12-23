@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Storage places' | text
+      }}
+      ·
+      {{
+        storagePlaces().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Storage place' | text }}</th>
+        <th scope="col">{{ 'Zone' | text }}</th>
+        <th scope="col">{{ 'Holds' | text }}</th>
+        <th scope="col">{{ 'In it' | text }}</th>
+        <th scope="col">{{ 'Column on the plan' | text }}</th>
+        <th scope="col">{{ 'Row on the plan' | text }}</th>
+        <th scope="col">{{ 'Place' | text }}</th>
+        <th scope="col">{{ 'Note' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of storagePlaces(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | storagePlaceTitle }}</th>
+          <td>{{ words(STORAGE_PLACE_ZONE_OPTIONS, one.zone) | text }}</td>
+          <td>{{ one.capacity | number }}</td>
+          <td>{{ one.used | number }}</td>
+          <td>{{ one.column | number }}</td>
+          <td>{{ one.row | number }}</td>
+          <td>{{ one.code }}</td>
+          <td>
+            @if (one.note !== undefined) {
+              {{ one.note }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().capacity | number }}</td>
+        <td>{{ sums().used | number }}</td>
+        <td>{{ sums().column | number }}</td>
+        <td>{{ sums().row | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

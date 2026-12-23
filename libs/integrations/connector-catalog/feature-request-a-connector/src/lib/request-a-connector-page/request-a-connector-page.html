@@ -1,0 +1,22 @@
+<core-page-layout page="integrations/connector-catalog/request-a-connector">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request a connector"
+      intro="Tell us which system you miss."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your request is noted. Popular systems are built first."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/connector-catalog">{{
+          'Available connectors' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Ask for it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

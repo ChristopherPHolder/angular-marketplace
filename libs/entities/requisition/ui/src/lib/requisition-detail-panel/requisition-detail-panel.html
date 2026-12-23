@@ -1,0 +1,56 @@
+<h3>{{ requisition() | requisitionTitle }}</h3>
+<p class="muted">
+  {{ requisition().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'What is needed' | text }}</dt>
+    <dd>{{ requisition().title }}</dd>
+    <dt>{{ 'Asked by' | text }}</dt>
+    <dd>{{ requisition().requesterName }}</dd>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ requisition().companyName }}</dd>
+    @if (requisition().listingName !== undefined) {
+      <dt>{{ 'Offer' | text }}</dt>
+      <dd>{{ requisition().listingName }}</dd>
+    }
+    @if (requisition().reason !== undefined) {
+      <dt>{{ 'Why' | text }}</dt>
+      <dd>{{ requisition().reason }}</dd>
+    }
+    @if (requisition().approverName !== undefined) {
+      <dt>{{ 'Decided by' | text }}</dt>
+      <dd>{{ requisition().approverName }}</dd>
+    }
+    @if (requisition().answer !== undefined) {
+      <dt>{{ 'Why not' | text }}</dt>
+      <dd>{{ requisition().answer }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'How many' | text }}</dt>
+    <dd>{{ requisition().quantity | number }}</dd>
+    <dt>{{ 'Price of one' | text }}</dt>
+    <dd>{{ requisition().unitPrice | money }}</dd>
+    <dt>{{ 'Total' | text }}</dt>
+    <dd>{{ requisition().total | money }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    @if (requisition().neededBy !== undefined) {
+      <dt>{{ 'Needed by' | text }}</dt>
+      <dd>{{ requisition().neededBy | date }}</dd>
+    }
+    <dt>{{ 'Asked on' | text }}</dt>
+    <dd>{{ requisition().createdAt | date }}</dd>
+  </dl>
+</details>

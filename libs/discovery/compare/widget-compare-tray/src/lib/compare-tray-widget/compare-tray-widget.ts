@@ -18,16 +18,16 @@ import { CompareTrayOptions } from '../compare-tray-options';
   template: `@let one = counts()[0];
     <a dsButton variant="secondary" size="small" [coreMarketLink]="one.path">
       <ds-icon [name]="one.icon" /> {{ one.name | text }}
-      @if (total() > 0) {
-        <ds-notification-dot
-          [count]="total()"
-          [label]="'{count} waiting' | text: { count: total() }"
-        />
-      }
+      <ds-notification-dot
+        [count]="total()"
+        [label]="'{count} waiting' | text: { count: total() }"
+        [visible]="total() > 0"
+      />
     </a>`,
   styles: `
     :host {
       display: block;
+      container-type: inline-size;
     }
   `,
 })

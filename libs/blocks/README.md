@@ -56,11 +56,31 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [calls-to-action/widget-button-row](calls-to-action/widget-button-row/README.md): Fill any page with ready-made sections (calls to action). The "button row" widget.
 - [calls-to-action/widget-contact-card](calls-to-action/widget-contact-card/README.md): Fill any page with ready-made sections (calls to action). The "contact card" widget.
 - [calls-to-action/widget-download-card](calls-to-action/widget-download-card/README.md): Fill any page with ready-made sections (calls to action). The "download card" widget.
+- [questionnaires/widget-survey](questionnaires/widget-survey/README.md): Fill any page with ready-made sections (questionnaires). The "survey" widget.
+- [questionnaires/widget-poll](questionnaires/widget-poll/README.md): Fill any page with ready-made sections (questionnaires). The "poll" widget.
+- [questionnaires/widget-enquiry](questionnaires/widget-enquiry/README.md): Fill any page with ready-made sections (questionnaires). The "enquiry" widget.
+- [questionnaires/data-access](questionnaires/data-access/README.md): Fill any page with ready-made sections (questionnaires). Loads, keeps and changes it.
+- [questionnaires/testing](questionnaires/testing/README.md): Fill any page with ready-made sections (questionnaires). Fakes and sample data for tests.
 - [places/widget-store-locator](places/widget-store-locator/README.md): Fill any page with ready-made sections (places). The "store locator" widget.
 - [places/widget-branch-card](places/widget-branch-card/README.md): Fill any page with ready-made sections (places). The "branch card" widget.
 - [places/ui](places/ui/README.md): Fill any page with ready-made sections (places). How it looks.
 - [places/data-access](places/data-access/README.md): Fill any page with ready-made sections (places). Loads, keeps and changes it.
 - [places/testing](places/testing/README.md): Fill any page with ready-made sections (places). Fakes and sample data for tests.
+- [feeds/widget-activity-feed](feeds/widget-activity-feed/README.md): Fill any page with ready-made sections (feeds). The "activity feed" widget.
+- [feeds/widget-social-feed](feeds/widget-social-feed/README.md): Fill any page with ready-made sections (feeds). The "social feed" widget.
+- [feeds/widget-live-stream](feeds/widget-live-stream/README.md): Fill any page with ready-made sections (feeds). The "live stream" widget.
+- [feeds/data-access](feeds/data-access/README.md): Fill any page with ready-made sections (feeds). Loads, keeps and changes it.
+- [feeds/testing](feeds/testing/README.md): Fill any page with ready-made sections (feeds). Fakes and sample data for tests.
+- [numbers/widget-figure-row](numbers/widget-figure-row/README.md): Fill any page with ready-made sections (numbers). The "figure row" widget.
+- [numbers/widget-chart-block](numbers/widget-chart-block/README.md): Fill any page with ready-made sections (numbers). The "chart block" widget.
+- [numbers/data-access](numbers/data-access/README.md): Fill any page with ready-made sections (numbers). Loads, keeps and changes it.
+- [numbers/testing](numbers/testing/README.md): Fill any page with ready-made sections (numbers). Fakes and sample data for tests.
+- [shopfronts/widget-shop-header](shopfronts/widget-shop-header/README.md): Fill any page with ready-made sections (shopfronts). The "shop header" widget.
+- [shopfronts/widget-about-the-shop](shopfronts/widget-about-the-shop/README.md): Fill any page with ready-made sections (shopfronts). The "about the shop" widget.
+- [shopfronts/widget-shop-policies](shopfronts/widget-shop-policies/README.md): Fill any page with ready-made sections (shopfronts). The "shop policies" widget.
+- [shopfronts/widget-shop-hours](shopfronts/widget-shop-hours/README.md): Fill any page with ready-made sections (shopfronts). The "shop hours" widget.
+- [shopfronts/data-access](shopfronts/data-access/README.md): Fill any page with ready-made sections (shopfronts). Loads, keeps and changes it.
+- [shopfronts/testing](shopfronts/testing/README.md): Fill any page with ready-made sections (shopfronts). Fakes and sample data for tests.
 - [notices/widget-not-found](notices/widget-not-found/README.md): Fill any page with ready-made sections (notices). The "not found" widget.
 - [notices/widget-maintenance](notices/widget-maintenance/README.md): Fill any page with ready-made sections (notices). The "maintenance" widget.
 - [notices/widget-coming-soon](notices/widget-coming-soon/README.md): Fill any page with ready-made sections (notices). The "coming soon" widget.

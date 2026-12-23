@@ -37,6 +37,10 @@ export function pageFiles(at) {
         : { ...part, isPrivate: true },
     ),
     testing: [
+      // A market of the platform, before the configuration of the market one is on.
+      ...(domain.entities.some(({ name }) => name === 'market')
+        ? ['entities/market/testing']
+        : []),
       `${domain.path}/testing`,
       // Its `marketMother` is about markets, unlike the one of the configuration.
       ...(domain.entities.some(({ name }) => name === 'market')

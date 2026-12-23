@@ -113,4 +113,11 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/selling/team/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'plans',
+    canMatch: [moduleGuard('selling/plans')],
+    data: { domainPermission: 'selling.plans.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/plans/feature-shell').then((m) => m.routes),
+  },
 ];

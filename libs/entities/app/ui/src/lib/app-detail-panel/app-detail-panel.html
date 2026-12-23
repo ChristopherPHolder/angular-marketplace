@@ -1,0 +1,74 @@
+<h3>{{ app() | appTitle }}</h3>
+<p class="muted">
+  {{ app().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ app().name }}</dd>
+    <dt>{{ 'In one line' | text }}</dt>
+    <dd>{{ app().summary }}</dd>
+    <dt>{{ 'What it does' | text }}</dt>
+    <dd>{{ app().description }}</dd>
+    <dt>{{ 'Made by' | text }}</dt>
+    <dd>{{ app().developerName }}</dd>
+    <dt>{{ 'What it may do' | text }}</dt>
+    <dd>
+      @for (word of app().permissions; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    @if (app().website !== undefined) {
+      <dt>{{ 'Website' | text }}</dt>
+      <dd>{{ app().website }}</dd>
+    }
+    @if (app().privacyAddress !== undefined) {
+      <dt>{{ 'Privacy notice' | text }}</dt>
+      <dd>{{ app().privacyAddress }}</dd>
+    }
+    <dt>{{ 'Help by email' | text }}</dt>
+    <dd>{{ app().supportEmail }}</dd>
+    <dt>{{ 'Shows up in' | text }}</dt>
+    <dd>
+      @for (word of app().places; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    @if (app().reviewNote !== undefined) {
+      <dt>{{ 'What the reviewer says' | text }}</dt>
+      <dd>{{ app().reviewNote }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    @if (app().price !== undefined) {
+      <dt>{{ 'Costs' | text }}</dt>
+      <dd>{{ app().price | money }}</dd>
+    }
+    <dt>{{ 'Version' | text }}</dt>
+    <dd>{{ app().version | number }}</dd>
+    <dt>{{ 'Installed by' | text }}</dt>
+    <dd>{{ app().installs | number }}</dd>
+    <dt>{{ 'Rating' | text }}</dt>
+    <dd>{{ app().rating | number: { maximumFractionDigits: 1 } }} ★</dd>
+    <dt>{{ 'Reviews' | text }}</dt>
+    <dd>{{ app().reviews | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ words(APP_CATEGORY_OPTIONS, app().category) | text }}</dd>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>{{ words(APP_PRICING_OPTIONS, app().pricing) | text }}</dd>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>{{ app().updatedAt | date }}</dd>
+  </dl>
+</details>

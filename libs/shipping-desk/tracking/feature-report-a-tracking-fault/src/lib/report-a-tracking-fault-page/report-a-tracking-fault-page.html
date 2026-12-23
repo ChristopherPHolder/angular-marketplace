@@ -1,0 +1,22 @@
+<core-page-layout page="shipping-desk/tracking/report-a-tracking-fault">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a tracking fault"
+      intro="When the scan says one thing and the doorstep another."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We ask the carrier."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/tracking">{{
+          'Tracking events' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Report it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

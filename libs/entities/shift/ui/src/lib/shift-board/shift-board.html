@@ -1,0 +1,36 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | shiftTitle
+                }}</a>
+              } @else {
+                <span>{{ one | shiftTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.breakMinutes | number }}</span>
+            <span class="muted"
+              >{{ 'Team' | text }}:
+              {{ words(SHIFT_TEAM_OPTIONS, one.team) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Starts' | text }}: {{ one.startsAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No shifts here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

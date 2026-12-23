@@ -1,0 +1,50 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Course' | text }} · {{ course().id }}</p>
+    <h2>{{ course() | courseTitle }}</h2>
+    <entity-course-label [course]="course()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ course().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Level' | text }}</th>
+        <td>{{ words(COURSE_LEVEL_OPTIONS, course().level) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        <td>{{ course().price | money }}</td>
+      </tr>
+      @if (course().rating !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Rating' | text }}</th>
+          <td>
+            {{ course().rating | number: { maximumFractionDigits: 1 } }} ★
+          </td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Learners' | text }}</th>
+        <td>{{ course().learners | number }}</td>
+      </tr>
+      @if (course().publishedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Published' | text }}</th>
+          <td>{{ course().publishedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'About' | text }}</h3>
+    <p>{{ course().summary }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

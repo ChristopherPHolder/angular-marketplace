@@ -14,6 +14,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { OFFER_STATUSES } from '@marketplace/entities/offer/model';
+import { OfferWays } from '@marketplace/entities/offer/ui';
 import { OffersStore } from '@marketplace/purchase/offers/data-access';
 import { MyOffersPageTable } from '../my-offers-page-table/my-offers-page-table';
 
@@ -37,6 +38,7 @@ const FILTERS: readonly ListFilter[] = [
     ListToolbar,
     LoadingState,
     MyOffersPageTable,
+    OfferWays,
     PageHeading,
     PageLayout,
     Slot,

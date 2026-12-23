@@ -5,7 +5,12 @@ import {
   resource,
   untracked,
 } from '@angular/core';
-import { ListRequest, Page, toQueryParams } from '@marketplace/core/api/util';
+import {
+  ListRequest,
+  Page,
+  SharedLoads,
+  toQueryParams,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { MediaAsset } from '@marketplace/entities/media-asset/model';
 import { MediaAssetRepository } from './media-asset-repository';
@@ -19,13 +24,15 @@ import { MediaAssetRepository } from './media-asset-repository';
 export class MediaAssetLoader {
   private readonly repository = inject(MediaAssetRepository);
   private readonly market = inject(MarketStore);
+  private readonly shared = inject(SharedLoads);
 
-  /** One. Nothing is loaded while there is no id. */
+  /** One, loaded once for everybody who shows it. Nothing while there is no id. */
   one(id: () => string | undefined): ResourceRef<MediaAsset | undefined> {
-    return resource({
-      id: this.idFor(untracked(id) ?? 'none'),
-      params: id,
-      loader: ({ params }) => this.repository.get(params),
+    return this.shared.follow(() => {
+      const one = id();
+      return one === undefined
+        ? undefined
+        : { id: this.idFor(one), loader: () => this.repository.get(one) };
     });
   }
 

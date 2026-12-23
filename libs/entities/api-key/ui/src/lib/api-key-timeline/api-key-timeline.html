@@ -1,0 +1,49 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.expiresAt">{{
+            one.expiresAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | apiKeyTitle
+                }}</a>
+              } @else {
+                <span>{{ one | apiKeyTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'For' | text }}:
+              {{ words(API_KEY_MODE_OPTIONS, one.mode) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Most requests in a minute' | text }}:
+              {{ one.requestsPerMinute | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Requests this month' | text }}:
+              {{ one.requests | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No aPI keys with a date' | text }}</p>
+}

@@ -1,0 +1,54 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Season ticket' | text }} · {{ season().id }}</p>
+    <h2>{{ season() | seasonTitle }}</h2>
+    <entity-season-label [season]="season()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ season().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Less than single tickets' | text }}</th>
+        <td>{{ season().discount | number }} %</td>
+      </tr>
+      @if (season().atMost !== undefined) {
+        <tr>
+          <th scope="row">{{ 'At most' | text }}</th>
+          <td>{{ season().atMost | number }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Sold' | text }}</th>
+        <td>{{ season().sold | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sold from' | text }}</th>
+        <td>{{ season().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sold until' | text }}</th>
+        <td>{{ season().endsAt | date }}</td>
+      </tr>
+      @if (season().keepSeatUntil !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Keep your seat until' | text }}</th>
+          <td>{{ season().keepSeatUntil | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (season().description !== undefined) {
+    <section>
+      <h3>{{ 'What you get' | text }}</h3>
+      <p>{{ season().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = stockMovement();
+<dl>
+  <div>
+    <dt>{{ 'Stock' | text }}</dt>
+    <dd>
+      <span>{{ shown.stockItemName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'How many' | text }}</dt>
+    <dd>{{ shown.quantity | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Who did it' | text }}</dt>
+    <dd>
+      <span>{{ shown.byName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'When' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.movedAt">{{ shown.movedAt | date }}</time>
+    </dd>
+  </div>
+</dl>

@@ -99,7 +99,13 @@ function readDomain(path) {
     /** Buyers look at one thing at a time: no ticking of several to change them together. */
     canChooseSeveral: SIDES[areaName] !== 'buying',
     canRemove: Boolean(main) && !RECORDS.includes(content.entity),
-    verbs: isOnShow ? [] : content.verbs,
+    /** A description may offer a step the thing doesn't have. */
+    verbs: isOnShow
+      ? []
+      : content.verbs.filter(
+          (verb) =>
+            !main?.statuses || main.statuses.some(({ value }) => value === verb),
+        ),
     pages,
     /** Only those with a store to tell: a domain may have none, or one by hand with its own name. */
     get uses() {

@@ -1,0 +1,30 @@
+<core-page-layout page="quality/photo-standards/set-photo-guidelines">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set photo guidelines"
+      intro="What a good product picture looks like here."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'The guidelines are saved.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the guidelines"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

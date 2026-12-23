@@ -1,0 +1,29 @@
+<core-page-layout
+  page="repairs/trade-in/trade-in-an-item"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Trade in an item"
+      intro="Tell us about it, and we say what it is worth to us."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We look at it and name a price within a day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="repairs/trade-in/my-trade-ins">{{
+          'My trade-ins' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="See what we give"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

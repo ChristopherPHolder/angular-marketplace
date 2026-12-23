@@ -1,0 +1,63 @@
+<core-page-layout
+  page="developers/installed-apps/app-settings"
+  [context]="{ installedAppId: id() }"
+>
+  @if (installedApp.hasValue()) {
+    @let shown = installedApp.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | installedAppTitle"
+        back="developers/installed-apps"
+        backLabel="Installed apps"
+      >
+        @if (shown.status !== 'active') {
+          <entity-installed-app-label state [installedApp]="shown" />
+        }
+        <entity-installed-app-highlight summary [installedApp]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ installedAppId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-installed-app-inspector [installedApp]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <developers-app-settings-page-facts [installedApp]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More installed apps' | text }}</h2>
+        <core-arrangement even [label]="'More installed apps' | text">
+          <entity-installed-app-card
+            *coreEach="let installedApp of others()"
+            [installedApp]="installedApp"
+            [link]="'developers/installed-apps/app-settings/' + installedApp.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (installedApp.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="installedApp.error()"
+        (retry)="installedApp.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

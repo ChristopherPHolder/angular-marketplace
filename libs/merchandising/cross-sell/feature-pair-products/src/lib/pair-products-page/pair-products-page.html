@@ -1,0 +1,22 @@
+<core-page-layout page="merchandising/cross-sell/pair-products">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pair products"
+      intro="Suggest one thing to whoever looks at another."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Shoppers will see the suggestion."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/cross-sell">{{
+          'Product pairings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Pair them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

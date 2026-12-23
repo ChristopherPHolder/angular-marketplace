@@ -83,7 +83,7 @@ function readAll(items: readonly unknown[]): readonly Market[] {
 }
 
 function readOne(value: unknown): Market {
-  const market = readMarket(value);
-  if (!market) throw new ApiError(502, 'The answer made no sense');
-  return market;
+  const tradingMarket = readMarket(value);
+  if (!tradingMarket) throw new ApiError(502, 'The answer made no sense');
+  return tradingMarket;
 }

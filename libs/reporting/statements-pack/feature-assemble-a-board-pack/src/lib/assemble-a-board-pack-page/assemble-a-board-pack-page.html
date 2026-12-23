@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/statements-pack/assemble-a-board-pack">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assemble a board pack"
+      intro="Collect the figures and words for one meeting."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The pack is being put together."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/statements-pack">{{
+          'Board packs' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Assemble it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

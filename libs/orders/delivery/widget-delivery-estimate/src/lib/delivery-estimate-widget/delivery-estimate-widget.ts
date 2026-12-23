@@ -61,14 +61,8 @@ export class DeliveryEstimateWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(DeliveryStore);
   protected readonly options = readDeliveryEstimateOptions(this.widget.options);
-  /** On the page of an order, only what belongs to it. */
-  private readonly orderId = this.widget.context['orderId'];
   protected readonly shipments = this.store.list(() => ({
     sort: '-sentAt',
-    filters: {
-      direction: 'outbound',
-      ...(this.orderId && { orderId: this.orderId }),
-    },
     pageSize: 1,
   }));
 }

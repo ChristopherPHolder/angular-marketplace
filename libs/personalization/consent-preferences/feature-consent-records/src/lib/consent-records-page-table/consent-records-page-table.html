@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Consent records' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Policy' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th dsSortHeader="effectiveAt">{{ 'Applies from' | text }}</th>
+        <th dsSortHeader="version" data-numeric>{{ 'Version' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (policy of items(); track policy.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(policy.id)"
+              [label]="policy | policyTitle"
+              (checkedChange)="choose(policy.id)"
+            />
+          </td>
+          <th scope="row">
+            <personalization-consent-records-page-item [policy]="policy" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-policy-label [policy]="policy" />
+          </td>
+          <td [attr.data-label]="'Area' | text">
+            {{ policy.area | choice: areaOptions }}
+          </td>
+          <td [attr.data-label]="'Applies from' | text">
+            <time [attr.datetime]="policy.effectiveAt">{{
+              policy.effectiveAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Version' | text" data-numeric>
+            {{ policy.version | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

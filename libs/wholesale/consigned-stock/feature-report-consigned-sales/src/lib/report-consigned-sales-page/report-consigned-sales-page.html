@@ -1,0 +1,26 @@
+<core-page-layout page="wholesale/consigned-stock/report-consigned-sales">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report consigned sales"
+      intro="Tell us what left your shelves since the last report."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. The invoice for the sold pieces follows."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/consigned-stock">{{
+          'Stock at dealers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Report the sales"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

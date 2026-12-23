@@ -1,0 +1,29 @@
+<core-page-layout
+  page="saleroom/unsold/offer-after-the-sale"
+  [context]="{ offerId: offerId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Offer after the sale"
+      intro="Name your price for a lot that did not sell."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The owner is asked. You hear within two days."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="saleroom/unsold">{{
+          'Unsold lots' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the offer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

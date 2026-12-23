@@ -1,0 +1,140 @@
+<fieldset>
+  <legend>{{ 'Choose up to four payouts' | text }}</legend>
+  @for (one of payouts(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | payoutTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Payout' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | payoutTitle
+                }}</a>
+              } @else {
+                <span>{{ one | payoutTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('speed')) {
+          <tr>
+            <th scope="row">{{ 'Speed' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(PAYOUT_SPEED_OPTIONS, one.speed) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('gross')) {
+          <tr>
+            <th scope="row">{{ 'Sales' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().gross">
+                {{ one.gross | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('arrivesAt')) {
+          <tr>
+            <th scope="row">{{ 'Arrives' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.arrivesAt !== undefined) {
+                  {{ one.arrivesAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('fees')) {
+          <tr>
+            <th scope="row">{{ 'Fees' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().fees">
+                {{ one.fees | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('amount')) {
+          <tr>
+            <th scope="row">{{ 'Paid out' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().amount">
+                {{ one.amount | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('orders')) {
+          <tr>
+            <th scope="row">{{ 'Orders' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().orders">
+                {{ one.orders | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('from')) {
+          <tr>
+            <th scope="row">{{ 'Sales from' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.from | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('to')) {
+          <tr>
+            <th scope="row">{{ 'Sales until' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.to | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('createdAt')) {
+          <tr>
+            <th scope="row">{{ 'Created' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.createdAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('reference')) {
+          <tr>
+            <th scope="row">{{ 'Reference' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.reference }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

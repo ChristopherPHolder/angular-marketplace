@@ -1,0 +1,30 @@
+<core-page-layout page="helpdesk/live-chat/configure-chat-hours">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Configure chat hours"
+      intro="Show the chat only when somebody is there to answer."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'The chat hours are saved.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the hours"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

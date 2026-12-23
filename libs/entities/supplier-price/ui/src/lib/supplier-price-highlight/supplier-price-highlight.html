@@ -1,0 +1,11 @@
+<div class="highlight">
+  <strong class="figure">{{ supplierPrice().price | money }}</strong>
+  <span class="line muted">{{
+    'From {count}' | text: { count: supplierPrice().minimumQuantity }
+  }}</span>
+  @if (supplierPrice().preferred) {
+    <span class="line"
+      ><ds-icon name="check" [size]="16" /> {{ 'Buy here first' | text }}</span
+    >
+  }
+</div>

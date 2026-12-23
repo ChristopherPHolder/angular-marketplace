@@ -1,0 +1,74 @@
+<core-page-layout page="reporting/home/report-library">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report library"
+      intro="Saved reports, your favourites first."
+    />
+    <core-list-toolbar
+      searchLabel="Search in reports"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [steps]="steps()"
+            [canRemove]="true"
+            [busy]="work.isBusy()"
+            (moved)="moveAll($event)"
+            (removed)="removeAll()"
+            (cleared)="chosen.set(nothing)"
+          />
+        }
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-report-ways
+          [reports]="found.items"
+          link="reporting/home/report-view"
+          [editable]="canManage()"
+          (moved)="moveThese($event.ids, $event.status)"
+        >
+          <reporting-report-library-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-report-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="chart"
+          heading="No reports yet"
+          hint="New reports show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the reports"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

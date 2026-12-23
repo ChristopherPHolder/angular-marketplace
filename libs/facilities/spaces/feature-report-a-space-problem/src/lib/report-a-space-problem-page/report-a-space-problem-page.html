@@ -1,0 +1,22 @@
+<core-page-layout page="facilities/spaces/report-a-space-problem">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a space problem"
+      intro="A lamp, a chair or the heating."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The facilities team has it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/spaces">{{
+          'Rooms and spaces' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Report it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

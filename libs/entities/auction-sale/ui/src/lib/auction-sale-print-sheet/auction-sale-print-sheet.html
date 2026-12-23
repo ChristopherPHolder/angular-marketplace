@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Auction' | text }} · {{ auctionSale().id }}</p>
+    <h2>{{ auctionSale() | auctionSaleTitle }}</h2>
+    <entity-auction-sale-label [auctionSale]="auctionSale()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ auctionSale().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Where' | text }}</th>
+        <td>
+          {{ words(AUCTION_SALE_KIND_OPTIONS, auctionSale().kind) | text }}
+        </td>
+      </tr>
+      @if (auctionSale().city !== undefined) {
+        <tr>
+          <th scope="row">{{ 'City' | text }}</th>
+          <td>{{ auctionSale().city }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Starts' | text }}</th>
+        <td>{{ auctionSale().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Ends' | text }}</th>
+        <td>{{ auctionSale().endsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Buyer’s premium' | text }}</th>
+        <td>{{ auctionSale().premium | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Lots' | text }}</th>
+        <td>{{ auctionSale().lots | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sold for' | text }}</th>
+        <td>{{ auctionSale().total | money }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'About' | text }}</h3>
+    <p>{{ auctionSale().about }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

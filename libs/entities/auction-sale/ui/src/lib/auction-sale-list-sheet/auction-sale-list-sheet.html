@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Auctions' | text
+      }}
+      ·
+      {{
+        auctionSales().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Auction' | text }}</th>
+        <th scope="col">{{ 'Where' | text }}</th>
+        <th scope="col">{{ 'Sold for' | text }}</th>
+        <th scope="col">{{ 'Starts' | text }}</th>
+        <th scope="col">{{ 'Ends' | text }}</th>
+        <th scope="col">{{ 'Buyer’s premium' | text }}</th>
+        <th scope="col">{{ 'Lots' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of auctionSales(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | auctionSaleTitle }}</th>
+          <td>{{ words(AUCTION_SALE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.total | money }}</td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.endsAt | date }}</td>
+          <td>{{ one.premium | number }} %</td>
+          <td>{{ one.lots | number }}</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().total, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().lots | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

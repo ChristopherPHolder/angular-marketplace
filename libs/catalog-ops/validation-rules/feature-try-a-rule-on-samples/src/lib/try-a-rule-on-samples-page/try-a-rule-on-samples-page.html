@@ -1,0 +1,22 @@
+<core-page-layout page="catalog-ops/validation-rules/try-a-rule-on-samples">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Try a rule on samples"
+      intro="Check a rule against sample rows first."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Here is what would fail."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/validation-rules">{{
+          'Validation rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Run it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

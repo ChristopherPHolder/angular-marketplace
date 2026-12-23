@@ -1,0 +1,11 @@
+<div class="highlight">
+  <span class="line"
+    ><ds-icon name="activity" [size]="18" /> {{ 'Started' | text }}
+    <time [attr.datetime]="incident().startedAt">{{
+      incident().startedAt | date
+    }}</time></span
+  >
+  <span class="line muted">{{
+    '{name} reported it' | text: { name: incident().reporterName }
+  }}</span>
+</div>

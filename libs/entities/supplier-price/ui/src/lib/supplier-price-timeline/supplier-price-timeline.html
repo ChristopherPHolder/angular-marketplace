@@ -1,0 +1,48 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.validUntil">{{
+            one.validUntil | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | supplierPriceTitle
+                }}</a>
+              } @else {
+                <span>{{ one | supplierPriceTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Price of one' | text }}: {{ one.price | money }}</span
+            >
+            <span class="muted"
+              >{{ 'From this many' | text }}:
+              {{ one.minimumQuantity | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Delivers within' | text }}:
+              {{ one.deliveryDays | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No supplier prices with a date' | text }}</p>
+}

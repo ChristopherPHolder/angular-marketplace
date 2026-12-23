@@ -1,0 +1,49 @@
+<ds-table-container [label]="'Expected deliveries' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Purchase order' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="total" data-numeric>{{ 'Total' | text }}</th>
+        <th dsSortHeader="expectedAt">{{ 'Expected' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (purchaseOrder of items(); track purchaseOrder.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(purchaseOrder.id)"
+              [label]="purchaseOrder | purchaseOrderTitle"
+              (checkedChange)="choose(purchaseOrder.id)"
+            />
+          </td>
+          <th scope="row">
+            <warehouse-expected-deliveries-page-item
+              [purchaseOrder]="purchaseOrder"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-purchase-order-label [purchaseOrder]="purchaseOrder" />
+          </td>
+          <td [attr.data-label]="'Total' | text" data-numeric>
+            {{ purchaseOrder.total | money }}
+          </td>
+          <td [attr.data-label]="'Expected' | text">
+            <time [attr.datetime]="purchaseOrder.expectedAt">{{
+              purchaseOrder.expectedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

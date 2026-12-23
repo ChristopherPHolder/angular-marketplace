@@ -1,0 +1,22 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="user" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ role() | roleTitle }}</a>
+      } @else {
+        <span>{{ role() | roleTitle }}</span>
+      }
+      <span class="subtitle">{{ role().ownerName }}</span>
+    </div>
+    <entity-role-label [role]="role()" />
+  </div>
+  <entity-role-highlight [role]="role()" />
+  @let descriptionValue = role().description;
+  @if (descriptionValue !== undefined) {
+    <p class="text">{{ descriptionValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

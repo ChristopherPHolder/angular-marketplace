@@ -1,0 +1,45 @@
+<ds-table-container [label]="'Releases' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="version">{{ 'Version' | text }}</th>
+        <th dsSortHeader="from">{{ 'From' | text }}</th>
+        <th dsSortHeader="answerNew">{{ 'What is new' | text }}</th>
+        <th dsSortHeader="markets" data-numeric>{{ 'Markets' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.version }}</th>
+          <td [attr.data-label]="'From' | text">
+            <time [attr.datetime]="row.from">{{ row.from | date }}</time>
+          </td>
+          <td [attr.data-label]="'What is new' | text">{{ row.answerNew }}</td>
+          <td [attr.data-label]="'Markets' | text" data-numeric>
+            {{ row.markets | number }}
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="
+                  'Remove {name}' | text: { name: row.version }
+                "
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

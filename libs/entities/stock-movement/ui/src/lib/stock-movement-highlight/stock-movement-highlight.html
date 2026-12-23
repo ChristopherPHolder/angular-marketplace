@@ -1,0 +1,12 @@
+<div class="highlight">
+  <strong class="figure">{{
+    change() | number: { signDisplay: 'exceptZero' }
+  }}</strong>
+  @if (stockMovement().fromPlaceName || stockMovement().toPlaceName) {
+    <span class="line muted"
+      ><ds-icon name="truck" [size]="16" />
+      {{ stockMovement().fromPlaceName ?? '–' }} →
+      {{ stockMovement().toPlaceName ?? '–' }}</span
+    >
+  }
+</div>

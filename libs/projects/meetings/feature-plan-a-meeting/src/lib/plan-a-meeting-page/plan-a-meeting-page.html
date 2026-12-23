@@ -1,0 +1,26 @@
+<core-page-layout page="projects/meetings/plan-a-meeting">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a meeting"
+      intro="Set an agenda before you invite anybody."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The meeting is planned."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="projects/meetings">{{
+          'Meetings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Plan the meeting"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

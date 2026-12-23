@@ -1,0 +1,25 @@
+<core-page-layout
+  page="returns-center/exchanges/offer-an-exchange"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Offer an exchange"
+      intro="Keep the sale by offering the right size or colour."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The buyer can accept in their inbox."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/exchanges">{{
+          'Exchanges' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Offer it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

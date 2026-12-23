@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/preorders/allocate-arriving-stock"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Allocate arriving stock"
+      intro="Decide who is served first when the truck is short."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The arriving pieces are assigned."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/preorders">{{
+          'Preorder campaigns' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Allocate" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

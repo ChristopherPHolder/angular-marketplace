@@ -1,0 +1,48 @@
+import { Component, input } from '@angular/core';
+import { Image } from '@marketplace/design-system/image';
+import { Article } from '@marketplace/entities/article/model';
+import { ArticleTitlePipe } from '@marketplace/entities/article/ui';
+
+/** Tells one of the articles from the others. */
+@Component({
+  selector: 'content-social-posts-page-item',
+  imports: [ArticleTitlePipe, Image],
+  template: `<ds-image [src]="article().picture?.src" alt="" />
+    <div>
+      <strong>{{ article() | articleTitle }}</strong>
+      <small>
+        <span>{{ article().authorName }}</span>
+        @if (article().editorId) {
+          <span>{{ article().editorName }}</span>
+        }
+      </small>
+    </div>`,
+  styles: `
+    :host {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: calc(var(--space) * 3);
+      text-align: start;
+    }
+    ds-image {
+      inline-size: 3rem;
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    strong {
+      color: inherit;
+      font-weight: 600;
+    }
+    small {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: calc(var(--space) * 3);
+      color: var(--color-text-muted);
+    }
+  `,
+})
+export class SocialPostsPageItem {
+  readonly article = input.required<Article>();
+}

@@ -52,4 +52,28 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'verification',
+    canMatch: [moduleGuard('account/verification')],
+    loadChildren: () =>
+      import('@marketplace/account/verification/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'organizations',
+    canMatch: [moduleGuard('account/organizations')],
+    loadChildren: () =>
+      import('@marketplace/account/organizations/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'referrals',
+    canMatch: [moduleGuard('account/referrals')],
+    loadChildren: () =>
+      import('@marketplace/account/referrals/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

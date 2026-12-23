@@ -1,0 +1,28 @@
+<core-page-layout page="planning/markdowns/plan-a-markdown">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a markdown"
+      intro="Choose the goods and the depth of the cut."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The markdown is planned."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'planning/markdowns/markdown-plan/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

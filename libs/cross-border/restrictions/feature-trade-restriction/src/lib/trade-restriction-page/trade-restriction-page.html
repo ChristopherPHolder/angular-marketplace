@@ -1,0 +1,66 @@
+<core-page-layout
+  page="cross-border/restrictions/trade-restriction"
+  [context]="{ policyId: id() }"
+>
+  @if (policy.hasValue()) {
+    @let shown = policy.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | policyTitle"
+        back="cross-border/restrictions"
+        backLabel="Trade restrictions"
+      >
+        <entity-policy-label state [policy]="shown" />
+        <entity-policy-highlight summary [policy]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ policyId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <cross-border-trade-restriction-page-story [policy]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-policy-inspector
+        [policy]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <cross-border-trade-restriction-page-facts [policy]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More policies' | text }}</h2>
+        <core-arrangement even [label]="'More policies' | text" small>
+          <entity-policy-tile
+            *coreEach="let policy of others()"
+            [policy]="policy"
+            [link]="'cross-border/restrictions/trade-restriction/' + policy.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (policy.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="policy.error()" (retry)="policy.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

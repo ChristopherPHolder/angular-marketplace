@@ -1,0 +1,54 @@
+<ds-table-container [label]="'My shows' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Live show' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+        <th dsSortHeader="minutes" data-numeric>
+          {{ 'Planned length' | text }}
+        </th>
+        <th scope="col">{{ 'Chat open' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (liveShow of items(); track liveShow.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(liveShow.id)"
+              [label]="liveShow | liveShowTitle"
+              (checkedChange)="choose(liveShow.id)"
+            />
+          </td>
+          <th scope="row"><live-my-shows-page-item [liveShow]="liveShow" /></th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-live-show-label [liveShow]="liveShow" />
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="liveShow.startsAt">{{
+              liveShow.startsAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Planned length' | text" data-numeric>
+            {{
+              liveShow.minutes
+                | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+            }}
+          </td>
+          <td [attr.data-label]="'Chat open' | text">
+            {{ (liveShow.chat ? 'Yes' : 'No') | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

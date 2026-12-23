@@ -32,12 +32,17 @@
         @if (work.problem(); as problem) {
           <ds-alert tone="danger">{{ problem | text }}</ds-alert>
         }
-        <insights-search-terms-page-table
-          [items]="found.items"
-          [(chosen)]="chosen"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-metric-ways
+          [metrics]="found.items"
+          link="insights/search-terms/search-term"
+        >
+          <insights-search-terms-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-metric-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

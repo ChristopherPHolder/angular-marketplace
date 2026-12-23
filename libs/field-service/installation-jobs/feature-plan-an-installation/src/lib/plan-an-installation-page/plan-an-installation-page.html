@@ -1,0 +1,26 @@
+<core-page-layout page="field-service/installation-jobs/plan-an-installation">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan an installation"
+      intro="List the work and the date."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The installation is planned."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'field-service/installation-jobs/installation-job/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Plan it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

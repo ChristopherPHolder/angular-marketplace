@@ -1,0 +1,61 @@
+<core-page-layout
+  page="fulfilment/sourcing-rules/sourcing-rule"
+  [context]="{ businessRuleId: id() }"
+>
+  @if (businessRule.hasValue()) {
+    @let shown = businessRule.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | businessRuleTitle"
+        back="fulfilment/sourcing-rules"
+        backLabel="Sourcing rules"
+      >
+        <entity-business-rule-label state [businessRule]="shown" />
+        <entity-business-rule-highlight summary [businessRule]="shown" />
+
+        <core-actions-menu [params]="{ businessRuleId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <fulfilment-sourcing-rule-page-story [businessRule]="shown" />
+
+      <entity-business-rule-inspector
+        [businessRule]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <fulfilment-sourcing-rule-page-facts [businessRule]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More rules' | text }}</h2>
+        <core-arrangement even [label]="'More rules' | text" small>
+          <entity-business-rule-tile
+            *coreEach="let businessRule of others()"
+            [businessRule]="businessRule"
+            [link]="
+              'fulfilment/sourcing-rules/sourcing-rule/' + businessRule.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (businessRule.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="businessRule.error()"
+        (retry)="businessRule.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

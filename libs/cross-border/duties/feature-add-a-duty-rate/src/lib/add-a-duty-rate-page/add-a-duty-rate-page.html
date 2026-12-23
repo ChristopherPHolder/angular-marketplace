@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/duties/add-a-duty-rate">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a duty rate"
+      intro="Enter a rate with where you found it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rate is drafted for checking."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/duties">{{
+          'Duty rates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

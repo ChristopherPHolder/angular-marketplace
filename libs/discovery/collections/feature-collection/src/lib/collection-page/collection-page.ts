@@ -1,15 +1,21 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
-import { collectionTitle } from '@marketplace/entities/collection/model';
+import {
+  Collection,
+  collectionTitle,
+} from '@marketplace/entities/collection/model';
 import {
   CollectionHighlight,
+  CollectionInspector,
   CollectionLabel,
   CollectionTitlePipe,
 } from '@marketplace/entities/collection/ui';
@@ -22,7 +28,9 @@ import { CollectionPageStory } from '../collection-page-story/collection-page-st
   selector: 'discovery-collection-page',
   imports: [
     ActionsMenu,
+    Alert,
     CollectionHighlight,
+    CollectionInspector,
     CollectionLabel,
     CollectionPageFacts,
     CollectionPageStory,
@@ -46,6 +54,8 @@ import { CollectionPageStory } from '../collection-page-story/collection-page-st
 export class CollectionPage {
   private readonly store = inject(CollectionsStore);
 
+  protected readonly saving = new Attempt();
+
   protected readonly id = injectRouteId();
   protected readonly collection = this.store.one(this.id);
   private readonly around = this.store.listings(() => ({ pageSize: 4 }));
@@ -64,5 +74,13 @@ export class CollectionPage {
         image: collection?.cover?.src,
       };
     });
+  }
+
+  protected async save(changes: Partial<Collection>): Promise<void> {
+    const collection = this.collection.value();
+    if (!collection) return;
+    await this.saving.run(async () =>
+      this.collection.set(await this.store.change(collection.id, changes)),
+    );
   }
 }

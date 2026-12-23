@@ -1,0 +1,24 @@
+<core-page-layout page="finance/ledger/book-an-entry">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book an entry"
+      intro="Say what it was for, which side it goes on, and when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is in the books as a draft."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'finance/ledger/ledger-entry/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Book it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

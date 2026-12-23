@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/late-returns/waive-a-late-fee">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Waive a late fee"
+      intro="Let it go when there was a good reason."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The fee is dropped."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/late-returns">{{
+          'Late rentals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Waive the fee"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

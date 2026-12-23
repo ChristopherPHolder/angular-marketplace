@@ -1,0 +1,30 @@
+<core-page-layout page="projects/project-budgets/set-a-project-budget">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a project budget"
+      intro="Give a project an amount and a warning line."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The budget is set."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'projects/project-budgets/project-budget/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the budget"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

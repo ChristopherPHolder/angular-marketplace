@@ -1,0 +1,64 @@
+<core-page-layout
+  page="seller-success/academy/seller-lesson"
+  [context]="{ courseId: id() }"
+>
+  @if (course.hasValue()) {
+    @let shown = course.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | courseTitle"
+        back="seller-success/academy"
+        backLabel="Seller lessons"
+        [cover]="shown.cover"
+      >
+        <entity-course-label state [course]="shown" />
+        <entity-course-highlight summary [course]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ courseId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <seller-success-seller-lesson-page-story [course]="shown" />
+
+      <entity-course-inspector
+        [course]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <seller-success-seller-lesson-page-facts [course]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More courses' | text }}</h2>
+        <core-arrangement even [label]="'More courses' | text" small>
+          <entity-course-tile
+            *coreEach="let course of others()"
+            [course]="course"
+            [link]="'seller-success/academy/seller-lesson/' + course.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (course.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="course.error()" (retry)="course.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

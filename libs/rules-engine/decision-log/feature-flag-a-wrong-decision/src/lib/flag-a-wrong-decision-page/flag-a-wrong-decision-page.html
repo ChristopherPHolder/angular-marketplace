@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/decision-log/flag-a-wrong-decision">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Flag a wrong decision"
+      intro="Say when the machine got it wrong."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Somebody will look and answer."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/decision-log">{{
+          'Decisions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Flag it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

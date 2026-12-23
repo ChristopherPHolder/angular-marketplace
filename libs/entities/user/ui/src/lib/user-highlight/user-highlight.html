@@ -5,10 +5,7 @@
       {{ 'Identity checked' | text }}</span
     >
   }
-  @let purchases = user().purchases;
-  @if (purchases !== undefined) {
-    <span class="line muted">{{
-      '{count} purchases' | text: { count: purchases }
-    }}</span>
-  }
+  <span class="line muted">{{
+    '{count} purchases' | text: { count: user().purchases ?? 0 }
+  }}</span>
 </div>

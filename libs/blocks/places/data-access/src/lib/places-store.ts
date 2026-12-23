@@ -14,7 +14,7 @@ export class PlacesStore {
     return this.storesLoader.list(request);
   }
 
-  store(id: () => string | undefined): ResourceRef<Store | undefined> {
+  shop(id: () => string | undefined): ResourceRef<Store | undefined> {
     return this.storesLoader.one(id);
   }
 }

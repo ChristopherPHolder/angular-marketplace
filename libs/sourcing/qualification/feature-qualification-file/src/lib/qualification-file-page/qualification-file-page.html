@@ -1,0 +1,67 @@
+<core-page-layout
+  page="sourcing/qualification/qualification-file"
+  [context]="{ supplierId: id() }"
+>
+  @if (supplier.hasValue()) {
+    @let shown = supplier.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | supplierTitle"
+        back="sourcing/qualification"
+        backLabel="Qualification queue"
+        [mark]="shown.logo"
+      >
+        <entity-supplier-label state [supplier]="shown" />
+        <entity-supplier-highlight summary [supplier]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ supplierId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <sourcing-qualification-file-page-story [supplier]="shown" />
+
+      <entity-supplier-inspector
+        [supplier]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <sourcing-qualification-file-page-facts [supplier]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More suppliers' | text }}</h2>
+        <core-arrangement even [label]="'More suppliers' | text" small>
+          <entity-supplier-tile
+            *coreEach="let supplier of others()"
+            [supplier]="supplier"
+            [link]="'sourcing/qualification/qualification-file/' + supplier.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (supplier.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="supplier.error()"
+        (retry)="supplier.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

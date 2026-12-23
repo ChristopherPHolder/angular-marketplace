@@ -258,6 +258,27 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
     {
+      name: 'blocks/questionnaires/survey',
+      label: 'Survey',
+      module: 'blocks/questionnaires',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/questionnaires/poll',
+      label: 'Poll',
+      module: 'blocks/questionnaires',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/questionnaires/enquiry',
+      label: 'Enquiry',
+      module: 'blocks/questionnaires',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'blocks/places/store-locator',
       label: 'Store locator',
       module: 'blocks/places',
@@ -268,6 +289,69 @@ export const blocks: AreaBlocks = {
       name: 'blocks/places/branch-card',
       label: 'Branch card',
       module: 'blocks/places',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/feeds/activity-feed',
+      label: 'Activity feed',
+      module: 'blocks/feeds',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/feeds/social-feed',
+      label: 'Social feed',
+      module: 'blocks/feeds',
+      designs: ['grid', 'slider'],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/feeds/live-stream',
+      label: 'Live stream',
+      module: 'blocks/feeds',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/numbers/figure-row',
+      label: 'Figure row',
+      module: 'blocks/numbers',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/numbers/chart-block',
+      label: 'Chart block',
+      module: 'blocks/numbers',
+      designs: ['line', 'bars', 'donut'],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/shopfronts/shop-header',
+      label: 'Shop header',
+      module: 'blocks/shopfronts',
+      designs: ['cover-photo', 'video', 'logo-only'],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/shopfronts/about-the-shop',
+      label: 'About the shop',
+      module: 'blocks/shopfronts',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/shopfronts/shop-policies',
+      label: 'Shop policies',
+      module: 'blocks/shopfronts',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/shopfronts/shop-hours',
+      label: 'Shop hours',
+      module: 'blocks/shopfronts',
       designs: [],
       isForStaff: false,
     },
@@ -327,6 +411,18 @@ export const blocks: AreaBlocks = {
     'blocks/text/steps': () =>
       import('@marketplace/blocks/text/widget-steps').then(
         (m) => m.stepsSettings,
+      ),
+    'blocks/questionnaires/survey': () =>
+      import('@marketplace/blocks/questionnaires/widget-survey').then(
+        (m) => m.surveySettings,
+      ),
+    'blocks/questionnaires/poll': () =>
+      import('@marketplace/blocks/questionnaires/widget-poll').then(
+        (m) => m.pollSettings,
+      ),
+    'blocks/questionnaires/enquiry': () =>
+      import('@marketplace/blocks/questionnaires/widget-enquiry').then(
+        (m) => m.enquirySettings,
       ),
     'blocks/notices/maintenance': () =>
       import('@marketplace/blocks/notices/widget-maintenance').then(

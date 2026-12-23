@@ -1,0 +1,36 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | collectionTitle
+                }}</a>
+              } @else {
+                <span>{{ one | collectionTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.followers | number }}</span>
+            <span class="muted"
+              >{{ 'Kind' | text }}:
+              {{ words(COLLECTION_KIND_OPTIONS, one.kind) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Updated' | text }}: {{ one.updatedAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No collections here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

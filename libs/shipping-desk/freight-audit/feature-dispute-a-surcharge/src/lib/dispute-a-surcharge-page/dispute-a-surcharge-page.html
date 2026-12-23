@@ -1,0 +1,26 @@
+<core-page-layout page="shipping-desk/freight-audit/dispute-a-surcharge">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Dispute a surcharge"
+      intro="Pay what was agreed, question the rest."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The carrier has our objection."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/freight-audit">{{
+          'Carrier invoices' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Open the dispute"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

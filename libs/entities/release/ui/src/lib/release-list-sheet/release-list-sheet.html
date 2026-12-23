@@ -1,0 +1,46 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Releases' | text
+      }}
+      ·
+      {{
+        releases().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Release' | text }}</th>
+        <th scope="col">{{ 'What' | text }}</th>
+        <th scope="col">{{ 'Changes' | text }}</th>
+        <th scope="col">{{ 'Planned for' | text }}</th>
+        <th scope="col">{{ 'Rolled out' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of releases(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | releaseTitle }}</th>
+          <td>{{ words(RELEASE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.changes | number }}</td>
+          <td>{{ one.plannedAt | date }}</td>
+          <td>{{ one.rolledOut | number }} %</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().changes | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

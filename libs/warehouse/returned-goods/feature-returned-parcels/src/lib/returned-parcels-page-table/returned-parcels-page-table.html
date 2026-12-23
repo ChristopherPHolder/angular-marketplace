@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Returned parcels' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Claim' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="amount" data-numeric>{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Reason' | text }}</th>
+        <th dsSortHeader="openedAt">{{ 'Opened' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (claim of items(); track claim.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(claim.id)"
+              [label]="claim | claimTitle"
+              (checkedChange)="choose(claim.id)"
+            />
+          </td>
+          <th scope="row">
+            <warehouse-returned-parcels-page-item [claim]="claim" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-claim-label [claim]="claim" />
+          </td>
+          <td [attr.data-label]="'Amount' | text" data-numeric>
+            {{ claim.amount | money }}
+          </td>
+          <td [attr.data-label]="'Reason' | text">
+            {{ claim.reason | choice: reasonOptions }}
+          </td>
+          <td [attr.data-label]="'Opened' | text">
+            <time [attr.datetime]="claim.openedAt">{{
+              claim.openedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

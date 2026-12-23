@@ -1,0 +1,43 @@
+<core-page-layout page="merchandising/brand-stores/brand-traffic">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Brand traffic"
+      intro="Where visitors to brand stores come from and what they buy."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Collections' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (collections.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (collections.value().items.length) {
+        <ul>
+          @for (collection of collections.value().items; track collection.id) {
+            <li>
+              <entity-collection-row
+                [collection]="collection"
+                [link]="'discovery/collections/collection/' + collection.id"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="bookmark"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (collections.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="collections.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

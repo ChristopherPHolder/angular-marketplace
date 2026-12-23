@@ -1,0 +1,26 @@
+<core-page-layout page="seller-relations/announcements-desk/target-sellers">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Target sellers"
+      intro="Send news only to those it concerns."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The audience is set for this bulletin."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/announcements-desk">{{
+          'Seller bulletins' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the audience"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

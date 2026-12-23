@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Seller lessons' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Course' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Level' | text }}</th>
+        <th dsSortHeader="publishedAt">{{ 'Published' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (course of items(); track course.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(course.id)"
+              [label]="course | courseTitle"
+              (checkedChange)="choose(course.id)"
+            />
+          </td>
+          <th scope="row">
+            <seller-success-seller-lessons-page-item [course]="course" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-course-label [course]="course" />
+          </td>
+          <td [attr.data-label]="'Price' | text" data-numeric>
+            {{ course.price | money }}
+          </td>
+          <td [attr.data-label]="'Level' | text">
+            {{ course.level | choice: levelOptions }}
+          </td>
+          <td [attr.data-label]="'Published' | text">
+            @if (course.publishedAt !== undefined) {
+              <time [attr.datetime]="course.publishedAt">{{
+                course.publishedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

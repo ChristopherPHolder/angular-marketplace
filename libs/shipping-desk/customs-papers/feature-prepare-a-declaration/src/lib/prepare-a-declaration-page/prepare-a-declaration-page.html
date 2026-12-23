@@ -1,0 +1,22 @@
+<core-page-layout page="shipping-desk/customs-papers/prepare-a-declaration">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Prepare a declaration"
+      intro="Fill in once what the border will ask."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The declaration is drafted for checking."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/customs-papers">{{
+          'Customs documents' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Prepare it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/supplier-changes/request-a-data-change">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request a data change"
+      intro="Change an address, contact or bank detail."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Received. Somebody checks it before it applies."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/supplier-changes">{{
+          'Change requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the request"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

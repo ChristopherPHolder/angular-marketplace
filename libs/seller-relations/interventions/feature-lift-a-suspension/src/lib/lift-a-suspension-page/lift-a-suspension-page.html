@@ -1,0 +1,25 @@
+<core-page-layout
+  page="seller-relations/interventions/lift-a-suspension"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Lift a suspension"
+      intro="Reopen a shop once the cause is fixed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The seller can sell again from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/interventions">{{
+          'Seller warnings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Lift it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

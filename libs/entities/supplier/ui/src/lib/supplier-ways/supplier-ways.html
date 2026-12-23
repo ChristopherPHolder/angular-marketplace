@@ -1,0 +1,130 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'board'"
+    (click)="way.set('board')"
+  >
+    {{ 'Board' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'month'"
+    (click)="way.set('month')"
+  >
+    {{ 'Month' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'timeline'"
+    (click)="way.set('timeline')"
+  >
+    {{ 'Timeline' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'places'"
+    (click)="way.set('places')"
+  >
+    {{ 'Places' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'comparison'"
+    (click)="way.set('comparison')"
+  >
+    {{ 'Compare' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'breakdown'"
+    (click)="way.set('breakdown')"
+  >
+    {{ 'Breakdown' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'figures'"
+    (click)="way.set('figures')"
+  >
+    {{ 'Figures' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'wall'"
+    (click)="way.set('wall')"
+  >
+    {{ 'Pictures' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list-sheet'"
+    (click)="way.set('list-sheet')"
+  >
+    {{ 'Print list' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'bulk'"
+    (click)="way.set('bulk')"
+  >
+    {{ 'Many at once' | text }}
+  </button>
+</div>
+@switch (way()) {
+  @case ('board') {
+    <entity-supplier-board [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('month') {
+    <entity-supplier-month [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('timeline') {
+    <entity-supplier-timeline [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('places') {
+    <entity-supplier-places [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('comparison') {
+    <entity-supplier-comparison [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('breakdown') {
+    <entity-supplier-breakdown [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('figures') {
+    <entity-supplier-figures [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('wall') {
+    <entity-supplier-wall [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('list-sheet') {
+    <entity-supplier-list-sheet [suppliers]="suppliers()" [link]="link()" />
+  }
+  @case ('bulk') {
+    <entity-supplier-bulk
+      [suppliers]="suppliers()"
+      [link]="link()"
+      [editable]="editable()"
+      (moved)="moved.emit($event)"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

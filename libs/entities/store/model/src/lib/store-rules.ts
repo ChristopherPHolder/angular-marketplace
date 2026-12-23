@@ -8,8 +8,8 @@ import type { Store, StoreClosure } from './store';
 import type { StoreStatus } from './store-options';
 
 /** What to call one, in a list or a page title. */
-export function storeTitle(store: Store): string {
-  return store.name;
+export function storeTitle(shop: Store): string {
+  return shop.name;
 }
 
 /** What may come after what. Whoever keeps it checks this again. */

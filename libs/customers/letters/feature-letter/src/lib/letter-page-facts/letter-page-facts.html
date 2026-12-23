@@ -1,0 +1,64 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = document();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  @if (shown.visibility) {
+    <div>
+      <dt>{{ 'Who can see it' | text }}</dt>
+      <dd>{{ shown.visibility | choice: visibilityOptions }}</dd>
+    </div>
+  }
+  @if (shown.readerIds?.length) {
+    <div>
+      <dt>{{ 'Who else can see it' | text }}</dt>
+      <dd>{{ shown.readerIds.length | number }}</dd>
+    </div>
+  }
+  @if (shown.fileName) {
+    <div>
+      <dt>{{ 'File' | text }}</dt>
+      <dd>{{ shown.fileName }}</dd>
+    </div>
+  }
+  @if (shown.aboutKind) {
+    <div>
+      <dt>{{ 'About what' | text }}</dt>
+      <dd>{{ shown.aboutKind | choice: aboutKindOptions }}</dd>
+    </div>
+  }
+  @if (shown.aboutId) {
+    <div>
+      <dt>{{ 'About which one' | text }}</dt>
+      <dd>{{ shown.aboutId }}</dd>
+    </div>
+  }
+  @if (shown.aboutName) {
+    <div>
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ shown.aboutName }}</dd>
+    </div>
+  }
+  @if (shown.ownerId) {
+    <div>
+      <dt>{{ 'Looked after by' | text }}</dt>
+      <dd>
+        <span>{{ shown.ownerName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.amount) {
+    <div>
+      <dt>{{ 'Amount' | text }}</dt>
+      <dd>{{ shown.amount | money }}</dd>
+    </div>
+  }
+  @if (shown.confirmedByIds.length) {
+    <div>
+      <dt>{{ 'Confirmed by' | text }}</dt>
+      <dd>{{ shown.confirmedByIds.length | number }}</dd>
+    </div>
+  }
+</dl>

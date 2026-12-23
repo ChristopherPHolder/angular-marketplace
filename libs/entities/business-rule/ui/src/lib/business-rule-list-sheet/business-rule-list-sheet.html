@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Rules' | text
+      }}
+      ·
+      {{
+        businessRules().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Rule' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th scope="col">{{ 'Order' | text }}</th>
+        <th scope="col">{{ 'Valid from' | text }}</th>
+        <th scope="col">{{ 'Applied' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'When' | text }}</th>
+        <th scope="col">{{ 'Then' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of businessRules(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | businessRuleTitle }}</th>
+          <td>{{ words(BUSINESS_RULE_AREA_OPTIONS, one.area) | text }}</td>
+          <td>{{ one.priority | number }}</td>
+          <td>
+            @if (one.validFrom !== undefined) {
+              {{ one.validFrom | date }}
+            }
+          </td>
+          <td>{{ one.matches | number }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.condition }}</td>
+          <td>{{ one.outcome }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().priority | number }}</td>
+        <td></td>
+        <td>{{ sums().matches | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

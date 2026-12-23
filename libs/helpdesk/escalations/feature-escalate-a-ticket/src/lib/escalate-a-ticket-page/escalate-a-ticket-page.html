@@ -1,0 +1,25 @@
+<core-page-layout
+  page="helpdesk/escalations/escalate-a-ticket"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Escalate a ticket"
+      intro="Hand a ticket to somebody with more say."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is passed on. The owner is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/escalations">{{
+          'Escalations' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Escalate" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

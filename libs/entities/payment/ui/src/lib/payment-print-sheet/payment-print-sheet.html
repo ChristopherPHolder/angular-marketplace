@@ -1,0 +1,57 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Payment' | text }} · {{ payment().id }}</p>
+    <h2>{{ payment() | paymentTitle }}</h2>
+    <entity-payment-label [payment]="payment()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Reference' | text }}</th>
+        <td>{{ payment().reference }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'For' | text }}</th>
+        <td>{{ words(PAYMENT_PURPOSE_OPTIONS, payment().purpose) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Amount' | text }}</th>
+        <td>{{ payment().amount | money }}</td>
+      </tr>
+      @if (payment().refunded !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Refunded' | text }}</th>
+          <td>{{ payment().refunded | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Paid with' | text }}</th>
+        <td>{{ words(PAYMENT_METHOD_OPTIONS, payment().method) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Shown as' | text }}</th>
+        <td>{{ payment().methodText }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Risk' | text }}</th>
+        <td>{{ payment().risk | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Started' | text }}</th>
+        <td>{{ payment().createdAt | date }}</td>
+      </tr>
+      @if (payment().settledAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Settled' | text }}</th>
+          <td>{{ payment().settledAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

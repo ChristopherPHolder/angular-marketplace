@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/rule-library/publish-a-rule-template">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Publish a rule template"
+      intro="Share a rule that proved itself."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The template is in the library after a check."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/rule-library">{{
+          'Rule templates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Publish" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

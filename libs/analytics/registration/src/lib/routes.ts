@@ -27,10 +27,34 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'funnels',
+    data: { domainPermission: 'analytics.funnels.view' },
+    loadChildren: () =>
+      import('@marketplace/analytics/funnels/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'search-quality',
+    data: { domainPermission: 'analytics.search-quality.view' },
+    loadChildren: () =>
+      import('@marketplace/analytics/search-quality/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'supply',
     data: { domainPermission: 'analytics.supply.view' },
     loadChildren: () =>
       import('@marketplace/analytics/supply/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'cohorts',
+    data: { domainPermission: 'analytics.cohorts.view' },
+    loadChildren: () =>
+      import('@marketplace/analytics/cohorts/feature-shell').then(
         (m) => m.routes,
       ),
   },
@@ -55,6 +79,14 @@ export const domains: Routes = [
     data: { domainPermission: 'analytics.service-quality.view' },
     loadChildren: () =>
       import('@marketplace/analytics/service-quality/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'dashboards',
+    data: { domainPermission: 'analytics.dashboards.view' },
+    loadChildren: () =>
+      import('@marketplace/analytics/dashboards/feature-shell').then(
         (m) => m.routes,
       ),
   },

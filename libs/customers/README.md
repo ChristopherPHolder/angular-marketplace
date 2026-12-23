@@ -1,0 +1,64 @@
+# customers
+
+One library with these parts. Import each by its own path, such as `@marketplace/customers/today/feature-shell`.
+
+- [today/feature-shell](today/feature-shell/README.md): Know customers and look after them (today). The routes.
+- [today/feature-customers-today](today/feature-customers-today/README.md): Know customers and look after them (today). The "customers today" page.
+- [today/widget-new-customers](today/widget-new-customers/README.md): Know customers and look after them (today). The "new customers" widget.
+- [today/data-access](today/data-access/README.md): Know customers and look after them (today). Loads, keeps and changes it.
+- [today/testing](today/testing/README.md): Know customers and look after them (today). Fakes and sample data for tests.
+- [timelines/feature-shell](timelines/feature-shell/README.md): Know customers and look after them (timelines). The routes.
+- [timelines/feature-customers](timelines/feature-customers/README.md): Know customers and look after them (timelines). The "customers" page.
+- [timelines/feature-customer-timeline](timelines/feature-customer-timeline/README.md): Know customers and look after them (timelines). The "customer timeline" page.
+- [timelines/widget-customer-summary](timelines/widget-customer-summary/README.md): Know customers and look after them (timelines). The "customer summary" widget.
+- [timelines/data-access](timelines/data-access/README.md): Know customers and look after them (timelines). Loads, keeps and changes it.
+- [timelines/testing](timelines/testing/README.md): Know customers and look after them (timelines). Fakes and sample data for tests.
+- [segments/feature-shell](segments/feature-shell/README.md): Know customers and look after them (segments). The routes.
+- [segments/feature-segments](segments/feature-segments/README.md): Know customers and look after them (segments). The "segments" page.
+- [segments/feature-segment](segments/feature-segment/README.md): Know customers and look after them (segments). The "segment" page.
+- [segments/feature-build-a-segment](segments/feature-build-a-segment/README.md): Know customers and look after them (segments). The "build a segment" page.
+- [segments/widget-segment-size](segments/widget-segment-size/README.md): Know customers and look after them (segments). The "segment size" widget.
+- [segments/data-access](segments/data-access/README.md): Know customers and look after them (segments). Loads, keeps and changes it.
+- [segments/testing](segments/testing/README.md): Know customers and look after them (segments). Fakes and sample data for tests.
+- [follow-ups/feature-shell](follow-ups/feature-shell/README.md): Know customers and look after them (follow ups). The routes.
+- [follow-ups/feature-follow-ups](follow-ups/feature-follow-ups/README.md): Know customers and look after them (follow ups). The "follow ups" page.
+- [follow-ups/feature-plan-a-follow-up](follow-ups/feature-plan-a-follow-up/README.md): Know customers and look after them (follow ups). The "plan a follow up" page.
+- [follow-ups/widget-follow-ups-due](follow-ups/widget-follow-ups-due/README.md): Know customers and look after them (follow ups). The "follow ups due" widget.
+- [follow-ups/data-access](follow-ups/data-access/README.md): Know customers and look after them (follow ups). Loads, keeps and changes it.
+- [follow-ups/testing](follow-ups/testing/README.md): Know customers and look after them (follow ups). Fakes and sample data for tests.
+- [calls/feature-shell](calls/feature-shell/README.md): Know customers and look after them (calls). The routes.
+- [calls/feature-call-list](calls/feature-call-list/README.md): Know customers and look after them (calls). The "call list" page.
+- [calls/feature-log-a-call](calls/feature-log-a-call/README.md): Know customers and look after them (calls). The "log a call" page.
+- [calls/data-access](calls/data-access/README.md): Know customers and look after them (calls). Loads, keeps and changes it.
+- [calls/testing](calls/testing/README.md): Know customers and look after them (calls). Fakes and sample data for tests.
+- [win-back/feature-shell](win-back/feature-shell/README.md): Know customers and look after them (win back). The routes.
+- [win-back/feature-customers-at-risk](win-back/feature-customers-at-risk/README.md): Know customers and look after them (win back). The "customers at risk" page.
+- [win-back/feature-win-a-customer-back](win-back/feature-win-a-customer-back/README.md): Know customers and look after them (win back). The "win a customer back" page.
+- [win-back/widget-customers-at-risk](win-back/widget-customers-at-risk/README.md): Know customers and look after them (win back). The "customers at risk" widget.
+- [win-back/data-access](win-back/data-access/README.md): Know customers and look after them (win back). Loads, keeps and changes it.
+- [win-back/testing](win-back/testing/README.md): Know customers and look after them (win back). Fakes and sample data for tests.
+- [key-accounts/feature-shell](key-accounts/feature-shell/README.md): Know customers and look after them (key accounts). The routes.
+- [key-accounts/feature-key-accounts](key-accounts/feature-key-accounts/README.md): Know customers and look after them (key accounts). The "key accounts" page.
+- [key-accounts/feature-key-account](key-accounts/feature-key-account/README.md): Know customers and look after them (key accounts). The "key account" page.
+- [key-accounts/feature-account-plan](key-accounts/feature-account-plan/README.md): Know customers and look after them (key accounts). The "account plan" page.
+- [key-accounts/widget-key-account-health](key-accounts/widget-key-account-health/README.md): Know customers and look after them (key accounts). The "key account health" widget.
+- [key-accounts/data-access](key-accounts/data-access/README.md): Know customers and look after them (key accounts). Loads, keeps and changes it.
+- [key-accounts/testing](key-accounts/testing/README.md): Know customers and look after them (key accounts). Fakes and sample data for tests.
+- [goodwill/feature-shell](goodwill/feature-shell/README.md): Know customers and look after them (goodwill). The routes.
+- [goodwill/feature-goodwill](goodwill/feature-goodwill/README.md): Know customers and look after them (goodwill). The "goodwill" page.
+- [goodwill/feature-offer-goodwill](goodwill/feature-offer-goodwill/README.md): Know customers and look after them (goodwill). The "offer goodwill" page.
+- [goodwill/widget-goodwill-this-month](goodwill/widget-goodwill-this-month/README.md): Know customers and look after them (goodwill). The "goodwill this month" widget.
+- [goodwill/data-access](goodwill/data-access/README.md): Know customers and look after them (goodwill). Loads, keeps and changes it.
+- [goodwill/testing](goodwill/testing/README.md): Know customers and look after them (goodwill). Fakes and sample data for tests.
+- [portfolios/feature-shell](portfolios/feature-shell/README.md): Know customers and look after them (portfolios). The routes.
+- [portfolios/feature-my-customers](portfolios/feature-my-customers/README.md): Know customers and look after them (portfolios). The "my customers" page.
+- [portfolios/feature-hand-over-customers](portfolios/feature-hand-over-customers/README.md): Know customers and look after them (portfolios). The "hand over customers" page.
+- [portfolios/data-access](portfolios/data-access/README.md): Know customers and look after them (portfolios). Loads, keeps and changes it.
+- [portfolios/testing](portfolios/testing/README.md): Know customers and look after them (portfolios). Fakes and sample data for tests.
+- [letters/feature-shell](letters/feature-shell/README.md): Know customers and look after them (letters). The routes.
+- [letters/feature-letters](letters/feature-letters/README.md): Know customers and look after them (letters). The "letters" page.
+- [letters/feature-letter](letters/feature-letter/README.md): Know customers and look after them (letters). The "letter" page.
+- [letters/feature-write-a-letter](letters/feature-write-a-letter/README.md): Know customers and look after them (letters). The "write a letter" page.
+- [letters/data-access](letters/data-access/README.md): Know customers and look after them (letters). Loads, keeps and changes it.
+- [letters/testing](letters/testing/README.md): Know customers and look after them (letters). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

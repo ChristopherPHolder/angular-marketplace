@@ -1,0 +1,9 @@
+<span class="mark icon"><ds-icon name="workflow" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{
+    businessRule() | businessRuleTitle
+  }}</a>
+} @else {
+  <span>{{ businessRule() | businessRuleTitle }}</span>
+}
+<span class="main">{{ businessRule().priority | number }}</span>

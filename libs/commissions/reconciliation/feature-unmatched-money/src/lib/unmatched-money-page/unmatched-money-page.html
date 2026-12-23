@@ -1,0 +1,54 @@
+<core-page-layout page="commissions/reconciliation/unmatched-money">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Unmatched money"
+      intro="What arrived or left that nobody can explain yet."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (
+            bankTransaction of list.value().items;
+            track bankTransaction.id
+          ) {
+            <li>
+              <entity-bank-transaction-row
+                [bankTransaction]="bankTransaction"
+                [link]="
+                  'commissions/reconciliation/transaction-match/' +
+                  bankTransaction.id
+                "
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="credit-card"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

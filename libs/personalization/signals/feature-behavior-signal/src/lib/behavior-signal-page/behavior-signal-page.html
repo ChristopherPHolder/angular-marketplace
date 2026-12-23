@@ -1,0 +1,55 @@
+<core-page-layout
+  page="personalization/signals/behavior-signal"
+  [context]="{ metricId: id() }"
+>
+  @if (metric.hasValue()) {
+    @let shown = metric.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | metricTitle"
+        back="personalization/signals"
+        backLabel="Behavior signals"
+      >
+        <entity-metric-highlight summary [metric]="shown" />
+
+        <core-actions-menu [params]="{ metricId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <personalization-behavior-signal-page-story [metric]="shown" />
+
+      <entity-metric-inspector
+        [metric]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <personalization-behavior-signal-page-facts [metric]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More numbers' | text }}</h2>
+        <core-arrangement even [label]="'More numbers' | text" small>
+          <entity-metric-tile
+            *coreEach="let metric of others()"
+            [metric]="metric"
+            [link]="'personalization/signals/behavior-signal/' + metric.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (metric.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="metric.error()" (retry)="metric.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

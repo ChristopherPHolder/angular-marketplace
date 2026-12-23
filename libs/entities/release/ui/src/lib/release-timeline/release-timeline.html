@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.plannedAt">{{
+            one.plannedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | releaseTitle
+                }}</a>
+              } @else {
+                <span>{{ one | releaseTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'What' | text }}:
+              {{ words(RELEASE_KIND_OPTIONS, one.kind) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Changes' | text }}: {{ one.changes | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Rolled out' | text }}: {{ one.rolledOut | number }} %</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No releases with a date' | text }}</p>
+}

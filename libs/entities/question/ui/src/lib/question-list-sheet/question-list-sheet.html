@@ -1,0 +1,47 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Questions' | text
+      }}
+      ·
+      {{
+        questions().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Question' | text }}</th>
+        <th scope="col">{{ 'Found helpful' | text }}</th>
+        <th scope="col">{{ 'Asked' | text }}</th>
+        <th scope="col">{{ 'Answered' | text }}</th>
+        <th scope="col">{{ 'Question' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of questions(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | questionTitle }}</th>
+          <td>{{ one.helpful | number }}</td>
+          <td>{{ one.askedAt | date }}</td>
+          <td>
+            @if (one.answeredAt !== undefined) {
+              {{ one.answeredAt | date }}
+            }
+          </td>
+          <td>{{ one.text }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().helpful | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

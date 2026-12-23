@@ -18,6 +18,7 @@ export const sellingArea: AreaRegistration = {
     'returns-received',
     'offers-received',
     'team',
+    'plans',
   ],
   load: () => import('./routes').then((m) => m.domains),
   widgets: widgetsOf(
@@ -35,6 +36,7 @@ export const sellingArea: AreaRegistration = {
       shipping: ['labels-to-print'],
       'returns-received': ['open-returns'],
       'offers-received': ['new-offers'],
+      plans: ['plan-usage'],
     },
     () => import('./widgets').then((m) => m.loads),
   ),

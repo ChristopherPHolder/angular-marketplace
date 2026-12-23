@@ -5,6 +5,8 @@ import { conversationMother } from '@marketplace/entities/conversation/testing';
 import { screen } from '@testing-library/dom';
 import { ConversationCard } from './conversation-card/conversation-card';
 import { ConversationLabel } from './conversation-label/conversation-label';
+import { ConversationRow } from './conversation-row/conversation-row';
+import { ConversationTile } from './conversation-tile/conversation-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a conversation', () => {
@@ -15,6 +17,17 @@ describe('the views of a conversation', () => {
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('Open').length).toBeGreaterThan(0);
+  });
+
+  it.each<[string, Type<unknown>]>([
+    ['row', ConversationRow],
+    ['tile', ConversationTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
+
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('says where it stands', async () => {

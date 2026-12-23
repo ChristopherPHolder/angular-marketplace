@@ -1,0 +1,8 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ shift().startsAt | date }}</strong>
+    <span class="muted">{{
+      hours() | number: { style: 'unit', unit: 'hour', unitDisplay: 'long' }
+    }}</span>
+  </span>
+</div>

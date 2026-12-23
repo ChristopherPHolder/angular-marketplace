@@ -1,0 +1,82 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Kind' | text }}</span>
+    <select (change)="set('kind', $any($event.target).value)">
+      @for (option of SELLER_KIND_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['kind']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'About' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['about']"
+      (input)="set('about', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Registered name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['legalName']"
+      (input)="set('legalName', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Registration number' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['registrationNumber']"
+      (input)="set('registrationNumber', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Email for buyers' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['contactEmail']"
+      (input)="set('contactEmail', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Phone for buyers' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['contactPhone']"
+      (input)="set('contactPhone', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'City' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['city']"
+      (input)="set('city', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

@@ -17,11 +17,16 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <entity-listing-collection
-          [label]="'Listings' | text"
-          link="search/wanted/wanted-ad"
+        <entity-listing-ways
           [listings]="found.items"
-        />
+          link="search/wanted/wanted-ad"
+        >
+          <entity-listing-collection
+            [label]="'Listings' | text"
+            link="search/wanted/wanted-ad"
+            [listings]="found.items"
+          />
+        </entity-listing-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

@@ -1,0 +1,28 @@
+<core-page-layout page="advertising/campaigns/create-a-campaign">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a campaign"
+      intro="You only pay when somebody clicks."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Sent. We look at it within a day."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'advertising/campaigns/ad-campaign/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send it for review"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

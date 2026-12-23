@@ -1,0 +1,63 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'plot'"
+    (click)="way.set('plot')"
+  >
+    {{ 'Map' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'breakdown'"
+    (click)="way.set('breakdown')"
+  >
+    {{ 'Breakdown' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list-sheet'"
+    (click)="way.set('list-sheet')"
+  >
+    {{ 'Print list' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'bulk'"
+    (click)="way.set('bulk')"
+  >
+    {{ 'Many at once' | text }}
+  </button>
+</div>
+@switch (way()) {
+  @case ('plot') {
+    <entity-address-plot [addresses]="addresses()" [link]="link()" />
+  }
+  @case ('breakdown') {
+    <entity-address-breakdown [addresses]="addresses()" [link]="link()" />
+  }
+  @case ('list-sheet') {
+    <entity-address-list-sheet [addresses]="addresses()" [link]="link()" />
+  }
+  @case ('bulk') {
+    <entity-address-bulk
+      [addresses]="addresses()"
+      [link]="link()"
+      [editable]="editable()"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

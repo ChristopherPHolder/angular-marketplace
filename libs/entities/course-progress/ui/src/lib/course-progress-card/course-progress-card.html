@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{
+          courseProgress() | courseProgressTitle
+        }}</a>
+      } @else {
+        <span>{{ courseProgress() | courseProgressTitle }}</span>
+      }
+      <span class="subtitle">{{ courseProgress().userName }}</span>
+    </div>
+    <entity-course-progress-label [courseProgress]="courseProgress()" />
+  </div>
+  <entity-course-progress-highlight [courseProgress]="courseProgress()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Last looked' | text }}
+      <time [attr.datetime]="courseProgress().seenAt">{{
+        courseProgress().seenAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

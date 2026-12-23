@@ -4,6 +4,7 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { itemMother } from '@marketplace/entities/item/testing';
 import { screen } from '@testing-library/dom';
 import { ItemCard } from './item-card/item-card';
+import { ItemHighlight } from './item-highlight/item-highlight';
 import { ItemLabel } from './item-label/item-label';
 import { ItemRow } from './item-row/item-row';
 import { ItemTile } from './item-tile/item-tile';

@@ -1,0 +1,60 @@
+<h3>{{ promotion() | promotionTitle }}</h3>
+<p class="muted">
+  {{ promotion().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ promotion().name }}</dd>
+    @if (promotion().sellerName !== undefined) {
+      <dt>{{ 'Seller' | text }}</dt>
+      <dd>{{ promotion().sellerName }}</dd>
+    }
+    @if (promotion().code !== undefined) {
+      <dt>{{ 'Code' | text }}</dt>
+      <dd>{{ promotion().code }}</dd>
+    }
+    @if (promotion().terms !== undefined) {
+      <dt>{{ 'Terms' | text }}</dt>
+      <dd>{{ promotion().terms }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    @if (promotion().percentage !== undefined) {
+      <dt>{{ 'Off' | text }}</dt>
+      <dd>{{ promotion().percentage | number }} %</dd>
+    }
+    @if (promotion().amount !== undefined) {
+      <dt>{{ 'Amount off' | text }}</dt>
+      <dd>{{ promotion().amount | money }}</dd>
+    }
+    @if (promotion().minimum !== undefined) {
+      <dt>{{ 'From' | text }}</dt>
+      <dd>{{ promotion().minimum | money }}</dd>
+    }
+    <dt>{{ 'Used' | text }}</dt>
+    <dd>{{ promotion().used | number }}</dd>
+    @if (promotion().limit !== undefined) {
+      <dt>{{ 'Limit' | text }}</dt>
+      <dd>{{ promotion().limit | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(PROMOTION_KIND_OPTIONS, promotion().kind) | text }}</dd>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>{{ promotion().startsAt | date }}</dd>
+    <dt>{{ 'Ends' | text }}</dt>
+    <dd>{{ promotion().endsAt | date }}</dd>
+  </dl>
+</details>

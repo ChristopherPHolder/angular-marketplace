@@ -1,0 +1,88 @@
+<fieldset>
+  <legend>{{ 'Choose up to four installed apps' | text }}</legend>
+  @for (one of installedApps(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | installedAppTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Installed app' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | installedAppTitle
+                }}</a>
+              } @else {
+                <span>{{ one | installedAppTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('version')) {
+          <tr>
+            <th scope="row">{{ 'Version' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().version">
+                {{ one.version | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('installedAt')) {
+          <tr>
+            <th scope="row">{{ 'Installed' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.installedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('requests')) {
+          <tr>
+            <th scope="row">{{ 'Requests this month' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().requests">
+                {{ one.requests | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('lastUsedAt')) {
+          <tr>
+            <th scope="row">{{ 'Last used' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.lastUsedAt !== undefined) {
+                  {{ one.lastUsedAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

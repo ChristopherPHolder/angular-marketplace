@@ -1,0 +1,32 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = marketingCampaign();
+<dl>
+  <div>
+    <dt>{{ 'Sent by' | text }}</dt>
+    <dd>{{ shown.channel | choice: channelOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Subject' | text }}</dt>
+    <dd>{{ shown.subject }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'For whom' | text }}</dt>
+    <dd>{{ shown.audience }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Spent' | text }}</dt>
+    <dd>{{ shown.spent | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Sent' | text }}</dt>
+    <dd>{{ shown.sent | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>{{ shown.opened | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Clicked' | text }}</dt>
+    <dd>{{ shown.clicked | number }}</dd>
+  </div>
+</dl>

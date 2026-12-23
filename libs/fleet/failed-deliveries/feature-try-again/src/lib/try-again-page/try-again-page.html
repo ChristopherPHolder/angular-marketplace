@@ -1,0 +1,26 @@
+<core-page-layout page="fleet/failed-deliveries/try-again">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Try again"
+      intro="Ask the buyer what would work before you pick a day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Planned. We tell the buyer the new day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fleet/failed-deliveries">{{
+          'Failed deliveries' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Plan another try"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.validFrom">{{
+            one.validFrom | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | rateCardTitle
+                }}</a>
+              } @else {
+                <span>{{ one | rateCardTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Zone' | text }}:
+              {{ words(RATE_CARD_ZONE_OPTIONS, one.zone) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Per parcel' | text }}: {{ one.base | money }}</span
+            >
+            <span class="muted"
+              >{{ 'Per kilogram' | text }}: {{ one.perKilo | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No rate cards with a date' | text }}</p>
+}

@@ -1,0 +1,53 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Delivery fee' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['fee']"
+      (input)="set('fee', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Free from' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['freeFrom']"
+      (input)="set('freeFrom', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Arrives after' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['leadDays']"
+      (input)="set('leadDays', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Same day possible' | text }}</span>
+    <input
+      type="checkbox"
+      [checked]="draft()['sameDay']"
+      (change)="set('sameDay', $any($event.target).checked)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

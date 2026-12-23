@@ -9,9 +9,10 @@ import { Moment, Moments, NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { BidStatus, bidTitle } from '@marketplace/entities/bid/model';
+import { Bid, BidStatus, bidTitle } from '@marketplace/entities/bid/model';
 import {
   BidHighlight,
+  BidInspector,
   BidLabel,
   BidTitlePipe,
 } from '@marketplace/entities/bid/ui';
@@ -38,6 +39,7 @@ const ACTIONS: readonly MenuAction[] = [
     AuctionPageFacts,
     AuctionPageStory,
     BidHighlight,
+    BidInspector,
     BidLabel,
     BidTitlePipe,
     ListingCollection,
@@ -66,6 +68,8 @@ const ACTIONS: readonly MenuAction[] = [
 })
 export class AuctionPage {
   private readonly store = inject(AuctionsStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly bid = this.store.one(this.id);
@@ -102,6 +106,13 @@ export class AuctionPage {
     if (!bid) return;
     await this.moving.run(async () =>
       this.bid.set(await this.store.move(bid, status)),
+    );
+  }
+  protected async save(changes: Partial<Bid>): Promise<void> {
+    const bid = this.bid.value();
+    if (!bid) return;
+    await this.saving.run(async () =>
+      this.bid.set(await this.store.change(bid.id, changes)),
     );
   }
 }

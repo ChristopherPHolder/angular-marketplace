@@ -1,0 +1,47 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Bidder' | text }} · {{ bidder().id }}</p>
+    <h2>{{ bidder() | bidderTitle }}</h2>
+    <entity-bidder-label [bidder]="bidder()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Paddle' | text }}</th>
+        <td>{{ bidder().paddle }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Bids' | text }}</th>
+        <td>{{ words(BIDDER_WAY_OPTIONS, bidder().way) | text }}</td>
+      </tr>
+      @if (bidder().limit !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Up to' | text }}</th>
+          <td>{{ bidder().limit | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Deposit paid' | text }}</th>
+        <td>{{ (bidder().depositPaid ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Bids' | text }}</th>
+        <td>{{ bidder().bids | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Lots won' | text }}</th>
+        <td>{{ bidder().won | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Registered' | text }}</th>
+        <td>{{ bidder().registeredAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

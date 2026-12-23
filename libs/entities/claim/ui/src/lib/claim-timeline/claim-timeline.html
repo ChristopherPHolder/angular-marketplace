@@ -1,0 +1,46 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.answerBy">{{ one.answerBy | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | claimTitle
+                }}</a>
+              } @else {
+                <span>{{ one | claimTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Reason' | text }}:
+              {{ words(CLAIM_REASON_OPTIONS, one.reason) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'What they want' | text }}:
+              {{ words(CLAIM_WISH_OPTIONS, one.wish) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Amount' | text }}: {{ one.amount | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No claims with a date' | text }}</p>
+}

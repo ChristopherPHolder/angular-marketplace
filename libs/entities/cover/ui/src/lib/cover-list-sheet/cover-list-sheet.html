@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Covers' | text
+      }}
+      ·
+      {{
+        covers().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Cover' | text }}</th>
+        <th scope="col">{{ 'Premium' | text }}</th>
+        <th scope="col">{{ 'From' | text }}</th>
+        <th scope="col">{{ 'Insured up to' | text }}</th>
+        <th scope="col">{{ 'Own share' | text }}</th>
+        <th scope="col">{{ 'Until' | text }}</th>
+        <th scope="col">{{ 'Insurance' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of covers(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | coverTitle }}</th>
+          <td>{{ one.premium | money }}</td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.insured | money }}</td>
+          <td>{{ one.excess | money }}</td>
+          <td>{{ one.endsAt | date }}</td>
+          <td>{{ one.product }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().premium, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().insured, currency: currency() } | money }}</td>
+        <td>{{ { amount: sums().excess, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

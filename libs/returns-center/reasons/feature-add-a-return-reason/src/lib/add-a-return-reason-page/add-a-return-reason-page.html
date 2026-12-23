@@ -1,0 +1,22 @@
+<core-page-layout page="returns-center/reasons/add-a-return-reason">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a return reason"
+      intro="A good list of reasons tells what to fix."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Buyers can choose it from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/reasons">{{
+          'Return reasons' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

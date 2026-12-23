@@ -1,0 +1,23 @@
+<core-page-layout page="developers/sandbox/test-data">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Test data"
+      intro="Say what you want to try, and we make something to try it with."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The data is made. It disappears after a week."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the data"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ rental() | rentalTitle }}</a>
+      } @else {
+        <span>{{ rental() | rentalTitle }}</span>
+      }
+    </div>
+    <entity-rental-label [rental]="rental()" />
+  </div>
+  <entity-rental-highlight [rental]="rental()" />
+  @let damageValue = rental().damage;
+  @if (damageValue !== undefined) {
+    <p class="text">{{ damageValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'From' | text }}
+      <time [attr.datetime]="rental().from">{{
+        rental().from | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

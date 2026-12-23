@@ -1,0 +1,48 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Reward' | text }} · {{ reward().id }}</p>
+    <h2>{{ reward() | rewardTitle }}</h2>
+    <entity-reward-label [reward]="reward()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ reward().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Points needed' | text }}</th>
+        <td>{{ reward().points | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(REWARD_KIND_OPTIONS, reward().kind) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Left' | text }}</th>
+        <td>{{ reward().stock | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Redeemed' | text }}</th>
+        <td>{{ reward().redeemed | number }}</td>
+      </tr>
+      @if (reward().endsAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Ends' | text }}</th>
+          <td>{{ reward().endsAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (reward().description !== undefined) {
+    <section>
+      <h3>{{ 'What you get' | text }}</h3>
+      <p>{{ reward().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

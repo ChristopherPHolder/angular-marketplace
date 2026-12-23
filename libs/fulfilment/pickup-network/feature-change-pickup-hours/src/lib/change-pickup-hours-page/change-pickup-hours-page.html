@@ -1,0 +1,22 @@
+<core-page-layout page="fulfilment/pickup-network/change-pickup-hours">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change pickup hours"
+      intro="Holidays and new habits."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Buyers see the new hours."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/pickup-network">{{
+          'Pickup points' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Change them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

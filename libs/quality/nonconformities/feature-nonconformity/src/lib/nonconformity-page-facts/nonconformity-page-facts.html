@@ -1,0 +1,20 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = incident();
+<dl>
+  <div>
+    <dt>{{ 'How bad' | text }}</dt>
+    <dd>{{ shown.severity | choice: severityOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>{{ shown.area | choice: areaOptions }}</dd>
+  </div>
+  @if (shown.assigneeId) {
+    <div>
+      <dt>{{ 'Who takes care' | text }}</dt>
+      <dd>
+        <span>{{ shown.assigneeName }}</span>
+      </dd>
+    </div>
+  }
+</dl>

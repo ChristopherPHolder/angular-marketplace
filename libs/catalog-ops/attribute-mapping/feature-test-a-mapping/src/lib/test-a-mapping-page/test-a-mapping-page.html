@@ -1,0 +1,22 @@
+<core-page-layout page="catalog-ops/attribute-mapping/test-a-mapping">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Test a mapping"
+      intro="Try a sample before it changes real data."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Here is what comes out."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/attribute-mapping">{{
+          'Attribute maps' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Test it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

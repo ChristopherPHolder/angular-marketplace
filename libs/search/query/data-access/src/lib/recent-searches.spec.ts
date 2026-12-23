@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideConsentFake } from '@marketplace/core/consent/testing';
 import {
   BrowserStorageFake,
   provideBrowserStorageFake,
@@ -45,7 +44,6 @@ describe(RecentSearches, () => {
       providers: [
         provideMarket({ market: 'wheels' }),
         provideBrowserStorageFake(),
-        provideConsentFake(['suggestions']),
       ],
     });
     return TestBed.inject(RecentSearches);

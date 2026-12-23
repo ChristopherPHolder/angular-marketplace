@@ -1,0 +1,10 @@
+<span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ route() | routeTitle }}</a>
+} @else {
+  <span>{{ route() | routeTitle }}</span>
+}
+<span class="main">{{
+  route().distance
+    | number: { style: 'unit', unit: 'kilometer', unitDisplay: 'short' }
+}}</span>

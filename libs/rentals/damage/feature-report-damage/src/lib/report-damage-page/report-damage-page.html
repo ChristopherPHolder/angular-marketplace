@@ -1,0 +1,31 @@
+<core-page-layout
+  page="rentals/damage/report-damage"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report damage"
+      intro="Describe what broke, with pictures if you have them."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The report is filed."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'rentals/damage/damage-report/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the report"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

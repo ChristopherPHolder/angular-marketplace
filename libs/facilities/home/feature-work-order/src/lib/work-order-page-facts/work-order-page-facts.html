@@ -1,0 +1,38 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = task();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>{{ shown.priority | choice: priorityOptions }}</dd>
+  </div>
+  @if (shown.assigneeId) {
+    <div>
+      <dt>{{ 'Who does it' | text }}</dt>
+      <dd>
+        <span>{{ shown.assigneeName }}</span>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Handed out by' | text }}</dt>
+    <dd>
+      <span>{{ shown.createdByName }}</span>
+    </dd>
+  </div>
+  @if (shown.aboutKind) {
+    <div>
+      <dt>{{ 'About what' | text }}</dt>
+      <dd>{{ shown.aboutKind | choice: aboutKindOptions }}</dd>
+    </div>
+  }
+  @if (shown.aboutId) {
+    <div>
+      <dt>{{ 'About which one' | text }}</dt>
+      <dd>{{ shown.aboutId }}</dd>
+    </div>
+  }
+</dl>

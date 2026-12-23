@@ -1,0 +1,29 @@
+<core-page-layout
+  page="merchandising/category-curation/bury-listings"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Bury listings"
+      intro="Push weak offers to the end without taking them off the market."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="They now appear after everything else."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/category-curation">{{
+          'Curated categories' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Move them down"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

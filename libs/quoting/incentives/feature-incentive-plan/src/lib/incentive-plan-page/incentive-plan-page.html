@@ -1,0 +1,66 @@
+<core-page-layout
+  page="quoting/incentives/incentive-plan"
+  [context]="{ payoutId: id() }"
+>
+  @if (payout.hasValue()) {
+    @let shown = payout.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | payoutTitle"
+        back="quoting/incentives"
+        backLabel="Sales incentives"
+      >
+        <entity-payout-label state [payout]="shown" />
+        <entity-payout-highlight summary [payout]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ payoutId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <quoting-incentive-plan-page-story [payout]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-payout-inspector
+        [payout]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <quoting-incentive-plan-page-facts [payout]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More payouts' | text }}</h2>
+        <core-arrangement even [label]="'More payouts' | text">
+          <entity-payout-card
+            *coreEach="let payout of others()"
+            [payout]="payout"
+            [link]="'quoting/incentives/incentive-plan/' + payout.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (payout.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="payout.error()" (retry)="payout.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -30,6 +30,14 @@
         <h2>{{ 'What happened when' | text }}</h2>
         <core-moments [moments]="moments()" />
       </section>
+      <entity-order-inspector
+        [order]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
     </ng-template>
     <ng-template coreSlot="side" use="default">
       <purchase-subscription-page-facts [order]="shown" />

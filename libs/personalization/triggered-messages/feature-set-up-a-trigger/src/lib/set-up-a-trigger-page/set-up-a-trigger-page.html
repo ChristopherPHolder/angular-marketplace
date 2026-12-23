@@ -1,0 +1,22 @@
+<core-page-layout page="personalization/triggered-messages/set-up-a-trigger">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set up a trigger"
+      intro="When this happens, send that."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The trigger is saved. Activate it after a test."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/triggered-messages">{{
+          'Triggered messages' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Set it up" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

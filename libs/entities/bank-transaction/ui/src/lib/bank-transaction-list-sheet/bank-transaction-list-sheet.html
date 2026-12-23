@@ -1,0 +1,58 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Bank movements' | text
+      }}
+      ·
+      {{
+        bankTransactions().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Bank movement' | text }}</th>
+        <th scope="col">{{ 'How' | text }}</th>
+        <th scope="col">{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Booked' | text }}</th>
+        <th scope="col">{{ 'Who' | text }}</th>
+        <th scope="col">{{ 'What for' | text }}</th>
+        <th scope="col">{{ 'Reference' | text }}</th>
+        <th scope="col">{{ 'Our account' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of bankTransactions(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | bankTransactionTitle }}</th>
+          <td>
+            {{ words(BANK_TRANSACTION_METHOD_OPTIONS, one.method) | text }}
+          </td>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.bookedAt | date }}</td>
+          <td>{{ one.counterparty }}</td>
+          <td>{{ one.purpose }}</td>
+          <td>
+            @if (one.reference !== undefined) {
+              {{ one.reference }}
+            }
+          </td>
+          <td>{{ one.account }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

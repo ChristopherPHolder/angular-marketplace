@@ -1,0 +1,26 @@
+<core-page-layout page="seller-success/account-health/write-an-action-plan">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write an action plan"
+      intro="Show how you will stop it happening again."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Submitted. We check progress with you."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-success/account-health">{{
+          'Health issues' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Submit the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

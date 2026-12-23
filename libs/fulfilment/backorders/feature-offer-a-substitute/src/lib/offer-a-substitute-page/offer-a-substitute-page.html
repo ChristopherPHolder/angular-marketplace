@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/backorders/offer-a-substitute"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Offer a substitute"
+      intro="Something similar today beats the right thing next month."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The customer is asked to choose."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/backorders">{{
+          'Backorders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Offer it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

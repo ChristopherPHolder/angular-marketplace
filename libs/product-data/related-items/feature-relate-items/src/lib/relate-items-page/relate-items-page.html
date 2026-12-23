@@ -1,0 +1,22 @@
+<core-page-layout page="product-data/related-items/relate-items">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Relate items"
+      intro="Only relate what really helps the buyer."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Related. The shop shows it from tomorrow."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="product-data/related-items">{{
+          'Related items' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Relate them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

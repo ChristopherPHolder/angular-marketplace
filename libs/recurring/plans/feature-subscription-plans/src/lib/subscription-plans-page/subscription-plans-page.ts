@@ -1,0 +1,97 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { injectListAddress } from '@marketplace/core/navigation/data-access';
+import { Permissions } from '@marketplace/core/permissions/util';
+import { describePage } from '@marketplace/core/seo/data-access';
+import {
+  BulkActions,
+  ListEmpty,
+  ListFilters,
+  ListOrder,
+  ListPages,
+  ListToolbar,
+} from '@marketplace/core/tables/ui';
+import {
+  ListFilter,
+  NOTHING_SELECTED,
+  Selection,
+} from '@marketplace/core/tables/util';
+import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  PLAN_PERIOD_OPTIONS,
+  PLAN_STATUSES,
+} from '@marketplace/entities/plan/model';
+import { PlanWays } from '@marketplace/entities/plan/ui';
+import { PlansStore } from '@marketplace/recurring/plans/data-access';
+import { SubscriptionPlansPageTable } from '../subscription-plans-page-table/subscription-plans-page-table';
+
+const ORDERS: readonly ListOrder[] = [
+  { value: 'name', label: 'From A to Z' },
+  { value: 'price', label: 'Cheapest first' },
+  { value: '-trialDays', label: 'Free to try: highest first' },
+  { value: '-subscribers', label: 'Subscribers: highest first' },
+];
+const FILTERS: readonly ListFilter[] = [
+  { name: 'status', label: 'Status', options: PLAN_STATUSES, isMain: true },
+  { name: 'period', label: 'Paid', options: PLAN_PERIOD_OPTIONS },
+];
+
+/** Plans on sale, their price and subscribers. */
+@Component({
+  selector: 'recurring-subscription-plans-page',
+  imports: [
+    Alert,
+    BulkActions,
+    ErrorMessage,
+    ListEmpty,
+    ListFilters,
+    ListPages,
+    ListToolbar,
+    LoadingState,
+    PageHeading,
+    PageLayout,
+    PlanWays,
+    Slot,
+    SubscriptionPlansPageTable,
+    TextPipe,
+  ],
+  templateUrl: './subscription-plans-page.html',
+})
+export class SubscriptionPlansPage {
+  private readonly store = inject(PlansStore);
+  private readonly permissions = inject(Permissions);
+  protected readonly canManage = computed(() =>
+    this.permissions.can('recurring.plans.manage'),
+  );
+  protected readonly address = injectListAddress({
+    sort: 'name',
+    filters: ['status', 'period'],
+  });
+  protected readonly list = this.store.list(this.address.request);
+  protected readonly orders = ORDERS;
+  protected readonly fields = FILTERS;
+
+  protected readonly nothing = NOTHING_SELECTED;
+  protected readonly chosen = signal<Selection>(NOTHING_SELECTED);
+
+  protected readonly work = new Attempt(
+    'That didn’t work for all of them. Try again in a moment.',
+  );
+
+  constructor() {
+    describePage(() => ({
+      title: 'Subscription plans',
+      description: 'Plans on sale, their price and subscribers.',
+      isPrivate: true,
+    }));
+  }
+
+  protected async removeAll(): Promise<void> {
+    if (await this.work.run(() => this.store.remove(this.chosen())))
+      this.chosen.set(NOTHING_SELECTED);
+  }
+}

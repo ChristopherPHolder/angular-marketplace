@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { CaseDraft } from '@marketplace/entities/case/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoCaseSource } from './create-demo-case-source';
 

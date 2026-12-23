@@ -1,0 +1,26 @@
+<core-page-layout page="helpdesk/desk-settings/build-a-ticket-form">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Build a ticket form"
+      intro="Ask the right questions before the ticket is opened."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The form is ready to publish."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/desk-settings">{{
+          'Ticket forms' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Build the form"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

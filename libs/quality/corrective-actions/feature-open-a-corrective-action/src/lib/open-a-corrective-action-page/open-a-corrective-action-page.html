@@ -1,0 +1,26 @@
+<core-page-layout page="quality/corrective-actions/open-a-corrective-action">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a corrective action"
+      intro="Name the cause and what will change."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The action is open."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'quality/corrective-actions/corrective-action/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Open it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

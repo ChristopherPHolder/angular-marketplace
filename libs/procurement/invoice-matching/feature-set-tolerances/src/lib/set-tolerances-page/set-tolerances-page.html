@@ -1,0 +1,26 @@
+<core-page-layout page="procurement/invoice-matching/set-tolerances">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set tolerances"
+      intro="How far an invoice may differ and still pass."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. New invoices are checked this way.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

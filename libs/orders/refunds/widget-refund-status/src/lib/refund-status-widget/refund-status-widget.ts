@@ -55,14 +55,9 @@ export class RefundStatusWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(RefundsStore);
   protected readonly options = readRefundStatusOptions(this.widget.options);
-  /** On the page of an order, only its own. */
-  private readonly orderId = this.widget.context['orderId'];
   protected readonly payments = this.store.list(() => ({
     sort: '-createdAt',
-    filters: {
-      status: 'refunded',
-      ...(this.orderId && { orderId: this.orderId }),
-    },
+    filters: { status: 'refunded' },
     pageSize: 1,
   }));
 }

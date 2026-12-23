@@ -1,0 +1,43 @@
+<h3>{{ category() | categoryTitle }}</h3>
+<p class="muted">
+  {{ category().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ category().name }}</dd>
+    <dt>{{ 'In the address' | text }}</dt>
+    <dd>{{ category().path }}</dd>
+    @if (category().parentName !== undefined) {
+      <dt>{{ 'Part of' | text }}</dt>
+      <dd>{{ category().parentName }}</dd>
+    }
+    <dt>{{ 'Market' | text }}</dt>
+    <dd>{{ category().marketName }}</dd>
+    @if (category().description !== undefined) {
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ category().description }}</dd>
+    }
+    <dt>{{ 'What it holds' | text }}</dt>
+    <dd>
+      @for (word of category().types; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Position' | text }}</dt>
+    <dd>{{ category().position | number }}</dd>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>{{ category().listings | number }}</dd>
+    <dt>{{ 'On the home page' | text }}</dt>
+    <dd>{{ (category().featured ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>

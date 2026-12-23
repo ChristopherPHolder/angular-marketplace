@@ -1,0 +1,26 @@
+@if (guides.hasValue()) {
+  @if (!guides.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody has written anything yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement [like]="like" even [label]="options.title | text">
+      <entity-guide-card
+        *coreEach="let guide of guides.value().items"
+        [guide]="guide"
+        [link]="'discovery/guides/guide/' + guide.id"
+      />
+    </core-arrangement>
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

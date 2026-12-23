@@ -1,0 +1,25 @@
+<core-page-layout
+  page="trust-safety/account-risk/restrict-an-account"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Restrict an account"
+      intro="Limit only as much as the risk asks for."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The restriction is active and the owner is told why."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/account-risk">{{
+          'Risky accounts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Restrict it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

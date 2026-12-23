@@ -1,0 +1,23 @@
+<core-page-layout page="learning/course-editor/lesson-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Lesson editor"
+      intro="One idea for each lesson, short enough to finish."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The lesson is saved as a draft."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the lesson"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

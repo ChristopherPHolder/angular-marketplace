@@ -1,0 +1,71 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Risk' | text }}</span>
+    <select (change)="set('risk', $any($event.target).value)">
+      @for (option of RECALL_RISK_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['risk']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'What is wrong' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['reason']"
+      (input)="set('reason', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'What to do' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['instructions']"
+      (input)="set('instructions', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'What people get' | text }}</span>
+    <select (change)="set('remedy', $any($event.target).value)">
+      @for (option of RECALL_REMEDY_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['remedy']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Sold' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['sold']"
+      (input)="set('sold', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

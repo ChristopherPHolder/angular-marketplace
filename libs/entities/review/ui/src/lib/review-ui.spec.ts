@@ -4,8 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import { screen } from '@testing-library/dom';
 import { ReviewCard } from './review-card/review-card';
+import { ReviewHighlight } from './review-highlight/review-highlight';
 import { ReviewLabel } from './review-label/review-label';
 import { ReviewRow } from './review-row/review-row';
+import { ReviewTile } from './review-tile/review-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a review', () => {
@@ -18,16 +20,16 @@ describe('the views of a review', () => {
     expect(screen.getAllByText('In review').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([['row', ReviewRow]])(
-    'shows its name in a %s, also without a link',
-    async (_, view) => {
-      mount(view);
+  it.each<[string, Type<unknown>]>([
+    ['row', ReviewRow],
+    ['tile', ReviewTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
 
-      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
 
-      expect(screen.queryByRole('link')).toBeNull();
-    },
-  );
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 
   it('says where it stands', async () => {
     mount(ReviewLabel);

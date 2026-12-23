@@ -1,0 +1,30 @@
+<core-page-layout page="projects/time-on-projects/log-project-hours">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Log project hours"
+      intro="Note your time while you still remember it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The hours are recorded."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'projects/time-on-projects/hour-record/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Log the hours"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

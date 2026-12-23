@@ -1,0 +1,74 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Contact' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['contactName']"
+      (input)="set('contactName', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Email' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['contactEmail']"
+      (input)="set('contactEmail', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Country' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['country']"
+      (input)="set('country', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Package' | text }}</span>
+    <select (change)="set('package', $any($event.target).value)">
+      @for (option of CLIENT_PACKAGE_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['package']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Monthly fee' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['monthlyFee']"
+      (input)="set('monthlyFee', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Renews' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['renewsAt']"
+      (input)="set('renewsAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

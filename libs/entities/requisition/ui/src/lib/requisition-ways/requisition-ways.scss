@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+[role='tablist'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 4);
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button, var(--radius));
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 500 0.875rem / 1.4 var(--font-body);
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 3);
+}
+button[aria-selected='true'] {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media print {
+  [role='tablist'] {
+    display: none;
+  }
+}

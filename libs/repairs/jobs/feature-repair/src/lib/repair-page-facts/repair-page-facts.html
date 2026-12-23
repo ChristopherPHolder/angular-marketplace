@@ -1,0 +1,39 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = repair();
+<dl>
+  <div>
+    <dt>{{ 'Customer' | text }}</dt>
+    <dd>
+      <span>{{ shown.userName }}</span>
+    </dd>
+  </div>
+  @if (shown.itemId) {
+    <div>
+      <dt>{{ 'Item' | text }}</dt>
+      <dd>
+        <span>{{ shown.itemName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.cost) {
+    <div>
+      <dt>{{ 'To pay' | text }}</dt>
+      <dd>{{ shown.cost | money }}</dd>
+    </div>
+  }
+  @if (shown.warranty) {
+    <div>
+      <dt>{{ 'Under warranty' | text }}</dt>
+      <dd>{{ (shown.warranty ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Worked' | text }}</dt>
+    <dd>
+      {{
+        shown.minutesWorked
+          | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+</dl>

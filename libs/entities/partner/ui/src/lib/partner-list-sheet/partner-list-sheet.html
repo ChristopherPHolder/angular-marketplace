@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Partners' | text
+      }}
+      ·
+      {{
+        partners().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Partner' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Level' | text }}</th>
+        <th scope="col">{{ 'Earned' | text }}</th>
+        <th scope="col">{{ 'Partner since' | text }}</th>
+        <th scope="col">{{ 'Share of a sale' | text }}</th>
+        <th scope="col">{{ 'Orders' | text }}</th>
+        <th scope="col">{{ 'Paid' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of partners(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | partnerTitle }}</th>
+          <td>{{ words(PARTNER_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ words(PARTNER_LEVEL_OPTIONS, one.level) | text }}</td>
+          <td>{{ one.earned | money }}</td>
+          <td>{{ one.joinedAt | date }}</td>
+          <td>{{ one.commission | number }} %</td>
+          <td>{{ one.orders | number }}</td>
+          <td>{{ one.paid | money }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().earned, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().orders | number }}</td>
+        <td>{{ { amount: sums().paid, currency: currency() } | money }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

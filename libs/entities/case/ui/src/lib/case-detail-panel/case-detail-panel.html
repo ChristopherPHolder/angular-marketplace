@@ -1,0 +1,56 @@
+<h3>{{ case() | caseTitle }}</h3>
+<p class="muted">
+  {{ case().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Case number' | text }}</dt>
+    <dd>{{ case().number }}</dd>
+    <dt>{{ 'Subject' | text }}</dt>
+    <dd>{{ case().subject }}</dd>
+    <dt>{{ 'What it is about' | text }}</dt>
+    <dd>{{ case().text }}</dd>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>{{ case().openedByName }}</dd>
+    @if (case().assigneeName !== undefined) {
+      <dt>{{ 'Handled by' | text }}</dt>
+      <dd>{{ case().assigneeName }}</dd>
+    }
+    @if (case().conversationName !== undefined) {
+      <dt>{{ 'Conversation' | text }}</dt>
+      <dd>{{ case().conversationName }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    @if (case().satisfaction !== undefined) {
+      <dt>{{ 'How it went' | text }}</dt>
+      <dd>
+        {{ case().satisfaction | number: { maximumFractionDigits: 1 } }} ★
+      </dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ words(CASE_TOPIC_OPTIONS, case().topic) | text }}</dd>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>{{ words(CASE_PRIORITY_OPTIONS, case().priority) | text }}</dd>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>{{ case().openedAt | date }}</dd>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ case().updatedAt | date }}</dd>
+    @if (case().answerBy !== undefined) {
+      <dt>{{ 'Answer until' | text }}</dt>
+      <dd>{{ case().answerBy | date }}</dd>
+    }
+  </dl>
+</details>

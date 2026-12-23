@@ -1,0 +1,29 @@
+<core-page-layout
+  page="integrations/error-queue/repair-a-message"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Repair a message"
+      intro="Fix the data and let it through."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The repaired message is queued."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/error-queue">{{
+          'Failed messages' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send it again"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

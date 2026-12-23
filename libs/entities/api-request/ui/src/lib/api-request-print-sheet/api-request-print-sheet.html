@@ -1,0 +1,44 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Request' | text }} · {{ apiRequest().id }}</p>
+    <h2>{{ apiRequest() | apiRequestTitle }}</h2>
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Method' | text }}</th>
+        <td>
+          {{ words(API_REQUEST_METHOD_OPTIONS, apiRequest().method) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Path' | text }}</th>
+        <td>{{ apiRequest().path }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Answer' | text }}</th>
+        <td>{{ apiRequest().statusCode | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Took' | text }}</th>
+        <td>{{ apiRequest().milliseconds | number }}</td>
+      </tr>
+      @if (apiRequest().problem !== undefined) {
+        <tr>
+          <th scope="row">{{ 'What went wrong' | text }}</th>
+          <td>{{ apiRequest().problem }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'When' | text }}</th>
+        <td>{{ apiRequest().at | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

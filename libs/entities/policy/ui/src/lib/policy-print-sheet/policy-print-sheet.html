@@ -1,0 +1,42 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Policy' | text }} · {{ policy().id }}</p>
+    <h2>{{ policy() | policyTitle }}</h2>
+    <entity-policy-label [policy]="policy()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ policy().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Area' | text }}</th>
+        <td>{{ words(POLICY_AREA_OPTIONS, policy().area) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Version' | text }}</th>
+        <td>{{ policy().version | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Applies from' | text }}</th>
+        <td>{{ policy().effectiveAt | date }}</td>
+      </tr>
+      @if (policy().reviewAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Look at it again' | text }}</th>
+          <td>{{ policy().reviewAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'In short' | text }}</h3>
+    <p>{{ policy().summary }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { OrderDraft } from '@marketplace/entities/order/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoOrderSource } from './create-demo-order-source';
 

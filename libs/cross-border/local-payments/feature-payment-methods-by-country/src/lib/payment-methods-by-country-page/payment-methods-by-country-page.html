@@ -1,0 +1,54 @@
+<core-page-layout page="cross-border/local-payments/payment-methods-by-country">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Payment methods by country"
+      intro="What each country can use."
+    />
+    <core-list-toolbar
+      searchLabel="Search in markets"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="markets.hasValue() ? markets.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (markets.hasValue()) {
+      @let found = markets.value();
+      @if (found.items.length) {
+        <entity-market-ways [markets]="found.items">
+          <cross-border-payment-methods-by-country-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-market-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="globe"
+          heading="No markets yet"
+          hint="New markets show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (markets.error()) {
+      <core-error-message
+        message="We couldn’t load the markets"
+        (retry)="markets.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,22 @@
+<core-page-layout page="recurring/dunning/offer-a-payment-pause">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Offer a payment pause"
+      intro="Keep a customer who cannot pay right now."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The offer is sent."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/dunning">{{
+          'Failed renewals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Offer it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

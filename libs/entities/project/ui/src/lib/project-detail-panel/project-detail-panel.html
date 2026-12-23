@@ -1,0 +1,40 @@
+<h3>{{ project() | projectTitle }}</h3>
+<p class="muted">
+  {{ project().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ project().name }}</dd>
+    @if (project().summary !== undefined) {
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ project().summary }}</dd>
+    }
+    <dt>{{ 'Led by' | text }}</dt>
+    <dd>{{ project().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Budget' | text }}</dt>
+    <dd>{{ project().budget | money }}</dd>
+    <dt>{{ 'Spent' | text }}</dt>
+    <dd>{{ project().spent | money }}</dd>
+    <dt>{{ 'Done' | text }}</dt>
+    <dd>{{ project().progress | number }} %</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>{{ project().startsAt | date }}</dd>
+    <dt>{{ 'Due' | text }}</dt>
+    <dd>{{ project().dueAt | date }}</dd>
+  </dl>
+</details>

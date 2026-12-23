@@ -21,11 +21,13 @@
     @if (users.hasValue()) {
       @let found = users.value();
       @if (found.items.length) {
-        <insights-repeat-buyers-page-table
-          [items]="found.items"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-user-ways [users]="found.items">
+          <insights-repeat-buyers-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-user-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

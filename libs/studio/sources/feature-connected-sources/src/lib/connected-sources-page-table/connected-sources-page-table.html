@@ -1,0 +1,62 @@
+<ds-table-container [label]="'Connected sources' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Connected source' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Asked' | text }}</th>
+        <th dsSortHeader="lastRunAt">{{ 'Last asked' | text }}</th>
+        <th dsSortHeader="successRate" data-numeric>{{ 'Answers' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (sourceConnection of items(); track sourceConnection.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(sourceConnection.id)"
+              [label]="sourceConnection | sourceConnectionTitle"
+              (checkedChange)="choose(sourceConnection.id)"
+            />
+          </td>
+          <th scope="row">
+            <studio-connected-sources-page-item
+              [sourceConnection]="sourceConnection"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-source-connection-label
+              [sourceConnection]="sourceConnection"
+            />
+          </td>
+          <td [attr.data-label]="'Asked' | text">
+            {{ sourceConnection.schedule | choice: scheduleOptions }}
+          </td>
+          <td [attr.data-label]="'Last asked' | text">
+            @if (sourceConnection.lastRunAt !== undefined) {
+              <time [attr.datetime]="sourceConnection.lastRunAt">{{
+                sourceConnection.lastRunAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Answers' | text" data-numeric>
+            {{
+              sourceConnection.successRate / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

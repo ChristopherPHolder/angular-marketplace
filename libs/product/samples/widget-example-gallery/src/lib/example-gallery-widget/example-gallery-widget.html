@@ -1,0 +1,45 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!shots().length) {
+    <ds-empty-state
+      [heading]="'Nobody has shown anything yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('mosaic') {
+        <product-example-gallery-mosaic
+          [pictures]="pictures()"
+          (opened)="open($event)"
+        />
+      }
+      @default {
+        <product-example-gallery-strip
+          [options]="options"
+          [pictures]="pictures()"
+          (opened)="open($event)"
+        />
+      }
+    }
+    <ds-lightbox
+      [pictures]="pictures()"
+      [(open)]="isOpen"
+      [(index)]="index"
+      [label]="options.title | text"
+      [closeLabel]="'Close' | text"
+      [previousLabel]="'Previous picture' | text"
+      [nextLabel]="'Next picture' | text"
+    />
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

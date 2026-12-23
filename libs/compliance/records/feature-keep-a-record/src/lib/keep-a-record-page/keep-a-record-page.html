@@ -1,0 +1,21 @@
+<core-page-layout page="compliance/records/keep-a-record">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Keep a record"
+      intro="Give it a title, a kind and a date to keep it until."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success heading="It is kept." (again)="flow.startAgain()">
+        <a
+          dsButton
+          [coreMarketLink]="'compliance/records/record/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Keep it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

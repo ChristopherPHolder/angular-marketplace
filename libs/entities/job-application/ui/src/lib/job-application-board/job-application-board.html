@@ -1,0 +1,42 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | jobApplicationTitle
+                }}</a>
+              } @else {
+                <span>{{ one | jobApplicationTitle }}</span>
+              }
+            </strong>
+
+            <span class="muted"
+              >{{ 'Came from' | text }}:
+              {{
+                words(JOB_APPLICATION_SOURCE_OPTIONS, one.source) | text
+              }}</span
+            >
+            <span class="muted"
+              >{{ 'Applied' | text }}: {{ one.appliedAt | date }}</span
+            >
+            <span class="muted"
+              >{{ 'May ask again later' | text }}:
+              {{ (one.mayKeep ? 'Yes' : 'No') | text }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No applicants here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

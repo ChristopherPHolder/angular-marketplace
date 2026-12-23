@@ -1,0 +1,42 @@
+<span class="mark icon"><ds-icon name="warning" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ recall() | recallTitle }}</a>
+  } @else {
+    <span>{{ recall() | recallTitle }}</span>
+  }
+  <span class="subtitle">{{ recall().itemName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Risk' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="riskOption().tone">{{
+        riskOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'What people get' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="remedyOption().tone">{{
+        remedyOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let startedAtValue = recall().startedAt;
+  @if (startedAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Started' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="startedAtValue">{{
+          startedAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-recall-label [recall]="recall()" />
+</div>
+<ng-content select="[slot=actions]" />

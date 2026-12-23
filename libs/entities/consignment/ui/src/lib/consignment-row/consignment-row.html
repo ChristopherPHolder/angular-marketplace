@@ -1,0 +1,39 @@
+<span class="mark icon"><ds-icon name="package" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      consignment() | consignmentTitle
+    }}</a>
+  } @else {
+    <span>{{ consignment() | consignmentTitle }}</span>
+  }
+  <span class="subtitle">{{ consignment().consignorName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Pieces' | text }}</dt>
+    <dd>{{ consignment().pieces | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Our share' | text }}</dt>
+    <dd>
+      {{
+        consignment().commission / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Received' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="consignment().receivedAt">{{
+        consignment().receivedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ consignment().estimate | money }}</strong>
+  <entity-consignment-label [consignment]="consignment()" />
+</div>
+<ng-content select="[slot=actions]" />

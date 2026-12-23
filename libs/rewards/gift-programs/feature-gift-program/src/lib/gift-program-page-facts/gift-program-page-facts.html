@@ -1,0 +1,20 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = reward();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Left' | text }}</dt>
+    <dd>{{ shown.stock | number }}</dd>
+  </div>
+  @if (shown.endsAt) {
+    <div>
+      <dt>{{ 'Ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.endsAt">{{ shown.endsAt | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>

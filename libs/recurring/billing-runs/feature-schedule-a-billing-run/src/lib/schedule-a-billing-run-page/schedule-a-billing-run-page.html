@@ -1,0 +1,22 @@
+<core-page-layout page="recurring/billing-runs/schedule-a-billing-run">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule a billing run"
+      intro="Choose when and for whom invoices are made."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The run is scheduled."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/billing-runs">{{
+          'Billing runs' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Schedule it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

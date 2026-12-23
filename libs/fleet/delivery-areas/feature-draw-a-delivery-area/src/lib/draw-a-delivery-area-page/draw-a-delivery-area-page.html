@@ -1,0 +1,28 @@
+<core-page-layout page="fleet/delivery-areas/draw-a-delivery-area">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Draw a delivery area"
+      intro="Start small. You can add postal codes later."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. Buyers there can choose your own delivery."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'fleet/delivery-areas/delivery-area/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the area"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

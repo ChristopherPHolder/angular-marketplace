@@ -1,0 +1,29 @@
+<core-page-layout
+  page="personalization/audiences/combine-audiences"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Combine audiences"
+      intro="Join, overlap or subtract two groups."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new audience is being counted."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/audiences">{{
+          'Audiences' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Combine them"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

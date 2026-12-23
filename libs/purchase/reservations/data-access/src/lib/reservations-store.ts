@@ -34,7 +34,7 @@ export class ReservationsStore {
   private readonly bookingsLoader = inject(BookingLoader);
   private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(BookingRepository);
-  private readonly payments = inject(PaymentsStore);
+  private readonly paymentsStore = inject(PaymentsStore);
   private readonly version = signal(0);
 
   /** Bookings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -89,7 +89,7 @@ export class ReservationsStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.payments.refresh();
+    this.paymentsStore.refresh();
   }
 
   listings(

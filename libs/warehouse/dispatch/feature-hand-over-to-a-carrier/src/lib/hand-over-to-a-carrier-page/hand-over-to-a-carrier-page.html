@@ -1,0 +1,23 @@
+<core-page-layout page="warehouse/dispatch/hand-over-to-a-carrier">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hand over to a carrier"
+      intro="Count the parcels together with the driver."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Handed over. Buyers can follow their parcels now."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Hand them over"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

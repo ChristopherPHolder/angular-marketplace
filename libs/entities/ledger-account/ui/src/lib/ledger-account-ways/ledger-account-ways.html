@@ -1,0 +1,101 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'board'"
+    (click)="way.set('board')"
+  >
+    {{ 'Board' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'comparison'"
+    (click)="way.set('comparison')"
+  >
+    {{ 'Compare' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'breakdown'"
+    (click)="way.set('breakdown')"
+  >
+    {{ 'Breakdown' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'figures'"
+    (click)="way.set('figures')"
+  >
+    {{ 'Figures' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list-sheet'"
+    (click)="way.set('list-sheet')"
+  >
+    {{ 'Print list' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'bulk'"
+    (click)="way.set('bulk')"
+  >
+    {{ 'Many at once' | text }}
+  </button>
+</div>
+@switch (way()) {
+  @case ('board') {
+    <entity-ledger-account-board
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+    />
+  }
+  @case ('comparison') {
+    <entity-ledger-account-comparison
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+    />
+  }
+  @case ('breakdown') {
+    <entity-ledger-account-breakdown
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+    />
+  }
+  @case ('figures') {
+    <entity-ledger-account-figures
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+    />
+  }
+  @case ('list-sheet') {
+    <entity-ledger-account-list-sheet
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+    />
+  }
+  @case ('bulk') {
+    <entity-ledger-account-bulk
+      [ledgerAccounts]="ledgerAccounts()"
+      [link]="link()"
+      [editable]="editable()"
+      (moved)="moved.emit($event)"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

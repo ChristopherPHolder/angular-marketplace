@@ -1,0 +1,19 @@
+<core-page-layout page="documents/negotiation/suggest-a-change">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Suggest a change"
+      intro="Show the old words, write yours, and say why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your suggestion is sent. The other side sees it next to the old words."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Suggest it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

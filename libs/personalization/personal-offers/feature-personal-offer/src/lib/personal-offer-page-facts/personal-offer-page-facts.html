@@ -1,0 +1,28 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = promotion();
+<dl>
+  @if (shown.sellerId) {
+    <div>
+      <dt>{{ 'Seller' | text }}</dt>
+      <dd>
+        <a dsLink [coreMarketLink]="'listing/sellers/' + shown.sellerId">{{
+          shown.sellerName
+        }}</a>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Used' | text }}</dt>
+    <dd>{{ shown.used | number }}</dd>
+  </div>
+  @if (shown.limit !== undefined) {
+    <div>
+      <dt>{{ 'Limit' | text }}</dt>
+      <dd>{{ shown.limit | number }}</dd>
+    </div>
+  }
+</dl>

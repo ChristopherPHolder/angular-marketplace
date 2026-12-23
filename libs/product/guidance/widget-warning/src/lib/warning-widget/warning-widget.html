@@ -1,0 +1,42 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'There is nothing to warn about' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <div class="count">
+      <ds-progress
+        [label]="options.title | text"
+        [value]="done()"
+        [max]="things().length"
+      />
+      <span>{{
+        '{done} of {total}' | text: { done: done(), total: things().length }
+      }}</span>
+    </div>
+    <ul>
+      @for (thing of things(); track thing.name) {
+        <li [class.there]="thing.there">
+          <ds-checkbox
+            [checked]="thing.there"
+            (checkedChange)="toggle(thing.name)"
+            >{{ thing.name }}</ds-checkbox
+          ><small>{{ thing.text }}</small>
+        </li>
+      }
+    </ul>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

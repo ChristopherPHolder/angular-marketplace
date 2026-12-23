@@ -1,0 +1,29 @@
+<core-page-layout
+  page="operations/support-access/request-access-to-an-account"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request access to an account"
+      intro="They see who looked, when and why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We asked them. You get a message once they agree."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="operations/support-access/access-log">{{
+          'Access log' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for access"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

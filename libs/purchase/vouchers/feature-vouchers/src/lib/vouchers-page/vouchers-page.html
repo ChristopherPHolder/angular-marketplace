@@ -21,12 +21,14 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <core-arrangement [label]="'Promotions' | text">
-          <entity-promotion-card
-            *coreEach="let promotion of found.items"
-            [promotion]="promotion"
-          />
-        </core-arrangement>
+        <entity-promotion-ways [promotions]="found.items">
+          <core-arrangement [label]="'Promotions' | text">
+            <entity-promotion-card
+              *coreEach="let promotion of found.items"
+              [promotion]="promotion"
+            />
+          </core-arrangement>
+        </entity-promotion-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

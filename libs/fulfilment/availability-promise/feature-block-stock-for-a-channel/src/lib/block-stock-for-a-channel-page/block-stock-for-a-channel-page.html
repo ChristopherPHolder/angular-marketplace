@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/availability-promise/block-stock-for-a-channel"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Block stock for a channel"
+      intro="Reserve pieces for a launch or a partner."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The stock is kept for that channel."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/availability-promise">{{
+          'Availability pools' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Block it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

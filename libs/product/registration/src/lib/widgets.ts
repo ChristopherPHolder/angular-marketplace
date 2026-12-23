@@ -134,4 +134,240 @@ export const loads: WidgetLoads = {
     import('@marketplace/product/calculators/widget-scaled-amounts').then(
       (m) => m.ScaledAmountsWidget,
     ),
+  'advice/needs-quiz': () =>
+    import('@marketplace/product/advice/widget-needs-quiz').then(
+      (m) => m.NeedsQuizWidget,
+    ),
+  'advice/match-score': () =>
+    import('@marketplace/product/advice/widget-match-score').then(
+      (m) => m.MatchScoreWidget,
+    ),
+  'configurator/option-picker': () =>
+    import('@marketplace/product/configurator/widget-option-picker').then(
+      (m) => m.OptionPickerWidget,
+    ),
+  'configurator/finish-picker': () =>
+    import('@marketplace/product/configurator/widget-finish-picker').then(
+      (m) => m.FinishPickerWidget,
+    ),
+  'configurator/part-builder': () =>
+    import('@marketplace/product/configurator/widget-part-builder').then(
+      (m) => m.PartBuilderWidget,
+    ),
+  'configurator/set-builder': () =>
+    import('@marketplace/product/configurator/widget-set-builder').then(
+      (m) => m.SetBuilderWidget,
+    ),
+  'configurator/personalisation': () =>
+    import('@marketplace/product/configurator/widget-personalisation').then(
+      (m) => m.PersonalisationWidget,
+    ),
+  'plans/plan-comparison': () =>
+    import('@marketplace/product/plans/widget-plan-comparison').then(
+      (m) => m.PlanComparisonWidget,
+    ),
+  'plans/licence-picker': () =>
+    import('@marketplace/product/plans/widget-licence-picker').then(
+      (m) => m.LicencePickerWidget,
+    ),
+  'plans/hire-or-buy': () =>
+    import('@marketplace/product/plans/widget-hire-or-buy').then(
+      (m) => m.HireOrBuyWidget,
+    ),
+  'bookings/time-slots': () =>
+    import('@marketplace/product/bookings/widget-time-slots').then(
+      (m) => m.TimeSlotsWidget,
+    ),
+  'bookings/stay-calendar': () =>
+    import('@marketplace/product/bookings/widget-stay-calendar').then(
+      (m) => m.StayCalendarWidget,
+    ),
+  'bookings/timetable': () =>
+    import('@marketplace/product/bookings/widget-timetable').then(
+      (m) => m.TimetableWidget,
+    ),
+  'bookings/group-size': () =>
+    import('@marketplace/product/bookings/widget-group-size').then(
+      (m) => m.GroupSizeWidget,
+    ),
+  'requests/quote-request': () =>
+    import('@marketplace/product/requests/widget-quote-request').then(
+      (m) => m.QuoteRequestWidget,
+    ),
+  'requests/sample-request': () =>
+    import('@marketplace/product/requests/widget-sample-request').then(
+      (m) => m.SampleRequestWidget,
+    ),
+  'requests/document-request': () =>
+    import('@marketplace/product/requests/widget-document-request').then(
+      (m) => m.DocumentRequestWidget,
+    ),
+  'requests/made-to-order': () =>
+    import('@marketplace/product/requests/widget-made-to-order').then(
+      (m) => m.MadeToOrderWidget,
+    ),
+  'drawings/marked-drawing': () =>
+    import('@marketplace/product/drawings/widget-marked-drawing').then(
+      (m) => m.MarkedDrawingWidget,
+    ),
+  'drawings/dimensions': () =>
+    import('@marketplace/product/drawings/widget-dimensions').then(
+      (m) => m.DimensionsWidget,
+    ),
+  'drawings/floor-plan': () =>
+    import('@marketplace/product/drawings/widget-floor-plan').then(
+      (m) => m.FloorPlanWidget,
+    ),
+  'seating/seat-map': () =>
+    import('@marketplace/product/seating/widget-seat-map').then(
+      (m) => m.SeatMapWidget,
+    ),
+  'seating/view-from-the-seat': () =>
+    import('@marketplace/product/seating/widget-view-from-the-seat').then(
+      (m) => m.ViewFromTheSeatWidget,
+    ),
+  'seating/price-zones': () =>
+    import('@marketplace/product/seating/widget-price-zones').then(
+      (m) => m.PriceZonesWidget,
+    ),
+  'previews/in-your-room': () =>
+    import('@marketplace/product/previews/widget-in-your-room').then(
+      (m) => m.InYourRoomWidget,
+    ),
+  'previews/true-to-scale': () =>
+    import('@marketplace/product/previews/widget-true-to-scale').then(
+      (m) => m.TrueToScaleWidget,
+    ),
+  'previews/try-it-on': () =>
+    import('@marketplace/product/previews/widget-try-it-on').then(
+      (m) => m.TryItOnWidget,
+    ),
+  'previews/before-and-after': () =>
+    import('@marketplace/product/previews/widget-before-and-after').then(
+      (m) => m.BeforeAndAfterWidget,
+    ),
+  'samples/sample-pages': () =>
+    import('@marketplace/product/samples/widget-sample-pages').then(
+      (m) => m.SamplePagesWidget,
+    ),
+  'samples/listening-samples': () =>
+    import('@marketplace/product/samples/widget-listening-samples').then(
+      (m) => m.ListeningSamplesWidget,
+    ),
+  'samples/close-up': () =>
+    import('@marketplace/product/samples/widget-close-up').then(
+      (m) => m.CloseUpWidget,
+    ),
+  'samples/example-gallery': () =>
+    import('@marketplace/product/samples/widget-example-gallery').then(
+      (m) => m.ExampleGalleryWidget,
+    ),
+  'places/what-is-nearby': () =>
+    import('@marketplace/product/places/widget-what-is-nearby').then(
+      (m) => m.WhatIsNearbyWidget,
+    ),
+  'places/route-map': () =>
+    import('@marketplace/product/places/widget-route-map').then(
+      (m) => m.RouteMapWidget,
+    ),
+  'places/service-area': () =>
+    import('@marketplace/product/places/widget-service-area').then(
+      (m) => m.ServiceAreaWidget,
+    ),
+  'places/where-it-comes-from': () =>
+    import('@marketplace/product/places/widget-where-it-comes-from').then(
+      (m) => m.WhereItComesFromWidget,
+    ),
+  'measurements/measured-curve': () =>
+    import('@marketplace/product/measurements/widget-measured-curve').then(
+      (m) => m.MeasuredCurveWidget,
+    ),
+  'measurements/benchmark': () =>
+    import('@marketplace/product/measurements/widget-benchmark').then(
+      (m) => m.BenchmarkWidget,
+    ),
+  'measurements/what-it-saves': () =>
+    import('@marketplace/product/measurements/widget-what-it-saves').then(
+      (m) => m.WhatItSavesWidget,
+    ),
+  'proof/certificate-card': () =>
+    import('@marketplace/product/proof/widget-certificate-card').then(
+      (m) => m.CertificateCardWidget,
+    ),
+  'proof/approval-marks': () =>
+    import('@marketplace/product/proof/widget-approval-marks').then(
+      (m) => m.ApprovalMarksWidget,
+    ),
+  'proof/expert-opinion': () =>
+    import('@marketplace/product/proof/widget-expert-opinion').then(
+      (m) => m.ExpertOpinionWidget,
+    ),
+  'proof/licence-check': () =>
+    import('@marketplace/product/proof/widget-licence-check').then(
+      (m) => m.LicenceCheckWidget,
+    ),
+  'people/person-card': () =>
+    import('@marketplace/product/people/widget-person-card').then(
+      (m) => m.PersonCardWidget,
+    ),
+  'people/team-list': () =>
+    import('@marketplace/product/people/widget-team-list').then(
+      (m) => m.TeamListWidget,
+    ),
+  'people/qualifications': () =>
+    import('@marketplace/product/people/widget-qualifications').then(
+      (m) => m.QualificationsWidget,
+    ),
+  'seasons/month-calendar': () =>
+    import('@marketplace/product/seasons/widget-month-calendar').then(
+      (m) => m.MonthCalendarWidget,
+    ),
+  'seasons/best-period': () =>
+    import('@marketplace/product/seasons/widget-best-period').then(
+      (m) => m.BestPeriodWidget,
+    ),
+  'seasons/due-dates': () =>
+    import('@marketplace/product/seasons/widget-due-dates').then(
+      (m) => m.DueDatesWidget,
+    ),
+  'guidance/step-guide': () =>
+    import('@marketplace/product/guidance/widget-step-guide').then(
+      (m) => m.StepGuideWidget,
+    ),
+  'guidance/care-advice': () =>
+    import('@marketplace/product/guidance/widget-care-advice').then(
+      (m) => m.CareAdviceWidget,
+    ),
+  'guidance/rules-and-conditions': () =>
+    import('@marketplace/product/guidance/widget-rules-and-conditions').then(
+      (m) => m.RulesAndConditionsWidget,
+    ),
+  'guidance/warning': () =>
+    import('@marketplace/product/guidance/widget-warning').then(
+      (m) => m.WarningWidget,
+    ),
+  'progress/goal-progress': () =>
+    import('@marketplace/product/progress/widget-goal-progress').then(
+      (m) => m.GoalProgressWidget,
+    ),
+  'progress/stage-tracker': () =>
+    import('@marketplace/product/progress/widget-stage-tracker').then(
+      (m) => m.StageTrackerWidget,
+    ),
+  'progress/lead-time': () =>
+    import('@marketplace/product/progress/widget-lead-time').then(
+      (m) => m.LeadTimeWidget,
+    ),
+  'sets/goes-well-with': () =>
+    import('@marketplace/product/sets/widget-goes-well-with').then(
+      (m) => m.GoesWellWithWidget,
+    ),
+  'sets/substitutes': () =>
+    import('@marketplace/product/sets/widget-substitutes').then(
+      (m) => m.SubstitutesWidget,
+    ),
+  'sets/missing-from-my-set': () =>
+    import('@marketplace/product/sets/widget-missing-from-my-set').then(
+      (m) => m.MissingFromMySetWidget,
+    ),
 };

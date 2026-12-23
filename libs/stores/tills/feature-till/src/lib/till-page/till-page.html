@@ -1,0 +1,60 @@
+<core-page-layout page="stores/tills/till" [context]="{ tillId: id() }">
+  @if (till.hasValue()) {
+    @let shown = till.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | tillTitle"
+        back="stores/tills"
+        backLabel="Tills"
+      >
+        <entity-till-label state [till]="shown" />
+        <entity-till-highlight summary [till]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ tillId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <stores-till-page-story [till]="shown" />
+
+      <entity-till-inspector
+        [till]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <stores-till-page-facts [till]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More tills' | text }}</h2>
+        <core-arrangement even [label]="'More tills' | text" small>
+          <entity-till-tile
+            *coreEach="let till of others()"
+            [till]="till"
+            [link]="'stores/tills/till/' + till.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (till.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="till.error()" (retry)="till.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

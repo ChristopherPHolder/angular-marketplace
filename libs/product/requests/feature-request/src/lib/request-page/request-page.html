@@ -1,0 +1,62 @@
+<core-page-layout page="product/requests/request" [context]="{ quoteId: id() }">
+  @if (quote.hasValue()) {
+    @let shown = quote.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | quoteTitle"
+        back="product/requests/compare-quotes"
+        backLabel="Compare quotes"
+      >
+        <entity-quote-label state [quote]="shown" />
+        <entity-quote-highlight summary [quote]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ quoteId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <product-request-page-story [quote]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-quote-inspector
+        [quote]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <product-request-page-facts [quote]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'Listings' | text }}</h2>
+        <entity-listing-collection
+          even
+          [label]="'Listings' | text"
+          link="listing/details"
+          [listings]="others()"
+        />
+      }
+    </ng-template>
+  } @else if (quote.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="quote.error()" (retry)="quote.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

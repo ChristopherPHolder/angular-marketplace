@@ -1,0 +1,20 @@
+<core-page-layout page="saleroom/bidders/register-to-bid">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Register to bid"
+      intro="Register once for each sale."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We check it, and send your paddle number."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="saleroom/bidders">{{ 'Bidders' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Register" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

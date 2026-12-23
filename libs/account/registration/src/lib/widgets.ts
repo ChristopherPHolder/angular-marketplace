@@ -2,6 +2,10 @@
 import { WidgetLoads } from '@marketplace/core/areas/util';
 
 export const loads: WidgetLoads = {
+  'access/sign-in-prompt': () =>
+    import('@marketplace/account/access/widget-sign-in-prompt').then(
+      (m) => m.SignInPromptWidget,
+    ),
   'profile/profile-completeness': () =>
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.ProfileCompletenessWidget,
@@ -29,5 +33,13 @@ export const loads: WidgetLoads = {
   'loyalty/reward-offer': () =>
     import('@marketplace/account/loyalty/widget-reward-offer').then(
       (m) => m.RewardOfferWidget,
+    ),
+  'organizations/company-switcher': () =>
+    import('@marketplace/account/organizations/widget-company-switcher').then(
+      (m) => m.CompanySwitcherWidget,
+    ),
+  'referrals/referral-banner': () =>
+    import('@marketplace/account/referrals/widget-referral-banner').then(
+      (m) => m.ReferralBannerWidget,
     ),
 };

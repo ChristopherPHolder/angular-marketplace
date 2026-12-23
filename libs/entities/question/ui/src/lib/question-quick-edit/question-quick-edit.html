@@ -1,0 +1,29 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Question' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['text']"
+      (input)="set('text', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Answer' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['answer']"
+      (input)="set('answer', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

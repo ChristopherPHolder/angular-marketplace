@@ -1,0 +1,26 @@
+<core-page-layout page="rewards/program-terms/notify-members-of-a-change">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Notify members of a change"
+      intro="Tell members plainly what changes for them."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The notice is on its way."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/program-terms">{{
+          'Program terms' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the notice"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

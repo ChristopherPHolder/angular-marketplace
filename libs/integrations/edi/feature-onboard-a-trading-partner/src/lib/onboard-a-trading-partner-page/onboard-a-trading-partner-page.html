@@ -1,0 +1,26 @@
+<core-page-layout page="integrations/edi/onboard-a-trading-partner">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Onboard a trading partner"
+      intro="Agree on formats before real orders flow."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The partner is set up for testing."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/edi">{{
+          'Electronic documents' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start onboarding"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,62 @@
+<h3>{{ jobApplication() | jobApplicationTitle }}</h3>
+<p class="muted">
+  {{ jobApplication().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Job' | text }}</dt>
+    <dd>{{ jobApplication().jobName }}</dd>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ jobApplication().name }}</dd>
+    <dt>{{ 'Email' | text }}</dt>
+    <dd>{{ jobApplication().email }}</dd>
+    @if (jobApplication().phone !== undefined) {
+      <dt>{{ 'Phone' | text }}</dt>
+      <dd>{{ jobApplication().phone }}</dd>
+    }
+    @if (jobApplication().city !== undefined) {
+      <dt>{{ 'City' | text }}</dt>
+      <dd>{{ jobApplication().city }}</dd>
+    }
+    @if (jobApplication().letter !== undefined) {
+      <dt>{{ 'Why this job' | text }}</dt>
+      <dd>{{ jobApplication().letter }}</dd>
+    }
+    @if (jobApplication().profile !== undefined) {
+      <dt>{{ 'CV or profile' | text }}</dt>
+      <dd>{{ jobApplication().profile }}</dd>
+    }
+    @if (jobApplication().reason !== undefined) {
+      <dt>{{ 'Why not' | text }}</dt>
+      <dd>{{ jobApplication().reason }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'May ask again later' | text }}</dt>
+    <dd>{{ (jobApplication().mayKeep ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Came from' | text }}</dt>
+    <dd>
+      {{
+        words(JOB_APPLICATION_SOURCE_OPTIONS, jobApplication().source) | text
+      }}
+    </dd>
+    <dt>{{ 'Applied' | text }}</dt>
+    <dd>{{ jobApplication().appliedAt | date }}</dd>
+    <dt>{{ 'Last step' | text }}</dt>
+    <dd>{{ jobApplication().updatedAt | date }}</dd>
+    <dt>{{ 'Will be deleted' | text }}</dt>
+    <dd>{{ jobApplication().deleteAt | date }}</dd>
+  </dl>
+</details>

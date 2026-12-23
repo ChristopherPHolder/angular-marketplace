@@ -1,0 +1,33 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      subscription() | subscriptionTitle
+    }}</a>
+  } @else {
+    <span>{{ subscription() | subscriptionTitle }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Paid' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="periodOption().tone">{{
+        periodOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Next payment' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="subscription().nextAt">{{
+        subscription().nextAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ subscription().price | money }}</strong>
+  <entity-subscription-label [subscription]="subscription()" />
+</div>
+<ng-content select="[slot=actions]" />

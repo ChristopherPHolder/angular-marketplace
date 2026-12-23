@@ -1,0 +1,53 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Accounts in the books' | text
+      }}
+      ·
+      {{
+        ledgerAccounts().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Account in the books' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Balance' | text }}</th>
+        <th scope="col">{{ 'Entries' | text }}</th>
+        <th scope="col">{{ 'Number' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'What goes in here' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of ledgerAccounts(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | ledgerAccountTitle }}</th>
+          <td>{{ words(LEDGER_ACCOUNT_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.balance | money }}</td>
+          <td>{{ one.entries | number }}</td>
+          <td>{{ one.code }}</td>
+          <td>{{ one.name }}</td>
+          <td>
+            @if (one.note !== undefined) {
+              {{ one.note }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().balance, currency: currency() } | money }}</td>
+        <td>{{ sums().entries | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,25 @@
+<core-page-layout
+  page="rewards/store-credit/merge-balances"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Merge balances"
+      intro="For somebody who ended up with two accounts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The balances are on one account."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/store-credit">{{
+          'Credit balances' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Merge them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

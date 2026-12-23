@@ -1,0 +1,28 @@
+<core-page-layout page="helpdesk/desk-settings/add-a-ticket-rule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a ticket rule"
+      intro="Set urgency or queue by itself when a ticket matches."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rule runs from now on."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'helpdesk/desk-settings/ticket-form/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

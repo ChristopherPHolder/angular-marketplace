@@ -1,0 +1,130 @@
+<fieldset>
+  <legend>{{ 'Choose up to four deliveries' | text }}</legend>
+  @for (one of shipments(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | shipmentTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Delivery' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | shipmentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | shipmentTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('direction')) {
+          <tr>
+            <th scope="row">{{ 'Direction' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                {{ words(SHIPMENT_DIRECTION_OPTIONS, one.direction) | text }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('cost')) {
+          <tr>
+            <th scope="row">{{ 'Cost' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().cost">
+                @if (one.cost !== undefined) {
+                  {{ one.cost | money }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('sentAt')) {
+          <tr>
+            <th scope="row">{{ 'Sent' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.sentAt !== undefined) {
+                  {{ one.sentAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('weight')) {
+          <tr>
+            <th scope="row">{{ 'Weight' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().weight">
+                {{ one.weight | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('parcels')) {
+          <tr>
+            <th scope="row">{{ 'Parcels' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().parcels">
+                {{ one.parcels | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('expectedAt')) {
+          <tr>
+            <th scope="row">{{ 'Arrives' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.expectedAt !== undefined) {
+                  {{ one.expectedAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('trackingNumber')) {
+          <tr>
+            <th scope="row">{{ 'Tracking number' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.trackingNumber }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('carrier')) {
+          <tr>
+            <th scope="row">{{ 'Carrier' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.carrier }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

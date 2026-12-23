@@ -1,0 +1,41 @@
+<header>
+  <button
+    type="button"
+    (click)="turn(-1)"
+    [attr.aria-label]="'Month before' | text"
+  >
+    ‹
+  </button>
+  <h3 aria-live="polite">{{ first() | date: 'long' }}</h3>
+  <button
+    type="button"
+    (click)="turn(1)"
+    [attr.aria-label]="'Month after' | text"
+  >
+    ›
+  </button>
+  <span class="muted"
+    >{{ inMonth() | number }} {{ 'rentals' | text }} ·
+    {{ 'Returned' | text }}</span
+  >
+</header>
+<ol class="days">
+  @for (day of days(); track day.key) {
+    <li [class.outside]="!day.isInMonth" [class.busy]="day.all.length">
+      <time [attr.datetime]="day.key">{{ day.number }}</time>
+      <ul>
+        @for (one of day.all; track one.id) {
+          <li>
+            @if (link(); as path) {
+              <a [coreMarketLink]="path + '/' + one.id">{{
+                one | rentalTitle
+              }}</a>
+            } @else {
+              <span>{{ one | rentalTitle }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

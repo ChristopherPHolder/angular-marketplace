@@ -1,0 +1,47 @@
+<ds-table-container [label]="'Packages' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="answerPackage">{{ 'Package' | text }}</th>
+        <th dsSortHeader="markets" data-numeric>{{ 'Markets' | text }}</th>
+        <th dsSortHeader="listings" data-numeric>{{ 'Listings' | text }}</th>
+        <th dsSortHeader="perMonth" data-numeric>{{ 'Per month' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.answerPackage }}</th>
+          <td [attr.data-label]="'Markets' | text" data-numeric>
+            {{ row.markets | number }}
+          </td>
+          <td [attr.data-label]="'Listings' | text" data-numeric>
+            {{ row.listings | number }}
+          </td>
+          <td [attr.data-label]="'Per month' | text" data-numeric>
+            {{ row.perMonth | number }}
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="
+                  'Remove {name}' | text: { name: row.answerPackage }
+                "
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

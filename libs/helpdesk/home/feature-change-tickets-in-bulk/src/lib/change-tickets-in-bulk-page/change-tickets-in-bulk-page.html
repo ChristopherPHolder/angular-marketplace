@@ -1,0 +1,29 @@
+<core-page-layout
+  page="helpdesk/home/change-tickets-in-bulk"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change tickets in bulk"
+      intro="Move many tickets at once after an outage or a campaign."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The tickets are changed."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/home">{{
+          'Ticket queue' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply to all"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

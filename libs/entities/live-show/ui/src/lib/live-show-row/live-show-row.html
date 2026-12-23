@@ -1,0 +1,36 @@
+<ds-image class="mark" ratio="1" alt="" [src]="liveShow().cover?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ liveShow() | liveShowTitle }}</a>
+  } @else {
+    <span>{{ liveShow() | liveShowTitle }}</span>
+  }
+  <span class="subtitle">{{ liveShow().userName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="liveShow().startsAt">{{
+        liveShow().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Planned length' | text }}</dt>
+    <dd>
+      {{
+        liveShow().minutes
+          | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Viewers' | text }}</dt>
+    <dd>{{ liveShow().viewers | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-live-show-label [liveShow]="liveShow()" />
+</div>
+<ng-content select="[slot=actions]" />

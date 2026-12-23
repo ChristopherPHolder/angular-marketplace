@@ -1,0 +1,37 @@
+<span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      experiment() | experimentTitle
+    }}</a>
+  } @else {
+    <span>{{ experiment() | experimentTitle }}</span>
+  }
+  <span class="subtitle">{{ experiment().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Visitors in it' | text }}</dt>
+    <dd>
+      {{
+        experiment().share / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Measured by' | text }}</dt>
+    <dd>{{ experiment().measure }}</dd>
+  </div>
+  @let liftValue = experiment().lift;
+  @if (liftValue !== undefined) {
+    <div>
+      <dt>{{ 'Change in percent' | text }}</dt>
+      <dd>{{ liftValue | number }}</dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-experiment-label [experiment]="experiment()" />
+</div>
+<ng-content select="[slot=actions]" />

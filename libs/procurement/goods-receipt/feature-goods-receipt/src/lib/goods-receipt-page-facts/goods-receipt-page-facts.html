@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = shipment();
+<dl>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>
+      <span>{{ shown.orderName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Carrier' | text }}</dt>
+    <dd>{{ shown.carrier }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Direction' | text }}</dt>
+    <dd>{{ shown.direction | choice: directionOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'From' | text }}</dt>
+    <dd>
+      <span>{{ shown.fromAddressName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'To' | text }}</dt>
+    <dd>
+      <span>{{ shown.toAddressName }}</span>
+    </dd>
+  </div>
+</dl>

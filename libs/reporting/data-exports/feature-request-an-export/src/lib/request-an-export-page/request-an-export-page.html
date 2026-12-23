@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/data-exports/request-an-export">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request an export"
+      intro="Big exports run in the background."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The export is running. We tell you when it is ready."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/data-exports">{{
+          'Exports' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Request it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

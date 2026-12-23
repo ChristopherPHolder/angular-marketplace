@@ -1,0 +1,61 @@
+<div role="group" [attr.aria-label]="'Group by' | text">
+  <button
+    type="button"
+    [attr.aria-pressed]="by() === 'group'"
+    (click)="by.set('group')"
+  >
+    {{ 'Topic' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="by() === 'unit'"
+    (click)="by.set('unit')"
+  >
+    {{ 'Counted in' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="by() === 'period'"
+    (click)="by.set('period')"
+  >
+    {{ 'Period' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="by() === 'goodWhen'"
+    (click)="by.set('goodWhen')"
+  >
+    {{ 'Better when' | text }}
+  </button>
+</div>
+<div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Group' | text }}</th>
+        <th scope="col">{{ 'Count' | text }}</th>
+        <th scope="col">{{ 'Share' | text }}</th>
+        <th scope="col">{{ 'Now' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.value) {
+        <tr>
+          <th scope="row">{{ row.label | text }}</th>
+          <td>{{ row.count | number }}</td>
+          <td>
+            <meter
+              min="0"
+              max="1"
+              [value]="row.share"
+              [attr.aria-label]="row.label | text"
+            ></meter>
+            {{ row.share | number: { style: 'percent' } }}
+          </td>
+          <td>{{ row.sum | number }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="muted">{{ metrics().length | number }} {{ 'numbers' | text }}</p>

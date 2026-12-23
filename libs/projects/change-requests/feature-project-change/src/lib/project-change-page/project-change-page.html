@@ -1,0 +1,66 @@
+<core-page-layout
+  page="projects/change-requests/project-change"
+  [context]="{ formId: id() }"
+>
+  @if (form.hasValue()) {
+    @let shown = form.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | formTitle"
+        back="projects/change-requests"
+        backLabel="Project changes"
+      >
+        <entity-form-label state [form]="shown" />
+        <entity-form-highlight summary [form]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ formId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <projects-project-change-page-story [form]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-form-inspector
+        [form]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <projects-project-change-page-facts [form]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More forms' | text }}</h2>
+        <core-arrangement even [label]="'More forms' | text" small>
+          <entity-form-tile
+            *coreEach="let form of others()"
+            [form]="form"
+            [link]="'projects/change-requests/project-change/' + form.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (form.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="form.error()" (retry)="form.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

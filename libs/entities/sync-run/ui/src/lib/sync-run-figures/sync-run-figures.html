@@ -1,0 +1,56 @@
+<div class="figures">
+  @let readFigure = read();
+  <section>
+    <h3>{{ 'Read' | text }}</h3>
+    @if (readFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let changedFigure = changed();
+  <section>
+    <h3>{{ 'Changed' | text }}</h3>
+    @if (changedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let failedFigure = failed();
+  <section>
+    <h3>{{ 'Failed' | text }}</h3>
+    @if (failedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

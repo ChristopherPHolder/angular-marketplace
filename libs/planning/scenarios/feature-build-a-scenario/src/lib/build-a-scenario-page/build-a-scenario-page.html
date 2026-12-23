@@ -1,0 +1,22 @@
+<core-page-layout page="planning/scenarios/build-a-scenario">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Build a scenario"
+      intro="Change an assumption and see what follows."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The scenario is calculated."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/scenarios">{{
+          'What-if scenarios' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Build it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

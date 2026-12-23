@@ -1,0 +1,22 @@
+<core-page-layout
+  page="advertising/boosts/boost-a-listing"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Boost a listing"
+      intro="Moves your listing to the top of matching searches."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It moves up within the hour."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Boost it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

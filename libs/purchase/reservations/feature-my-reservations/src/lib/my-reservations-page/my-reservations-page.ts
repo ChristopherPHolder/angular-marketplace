@@ -14,6 +14,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BOOKING_STATUSES } from '@marketplace/entities/booking/model';
+import { BookingWays } from '@marketplace/entities/booking/ui';
 import { ReservationsStore } from '@marketplace/purchase/reservations/data-access';
 import { MyReservationsPageTable } from '../my-reservations-page-table/my-reservations-page-table';
 
@@ -30,6 +31,7 @@ const FILTERS: readonly ListFilter[] = [
 @Component({
   selector: 'purchase-my-reservations-page',
   imports: [
+    BookingWays,
     ErrorMessage,
     ListEmpty,
     ListFilters,

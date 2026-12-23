@@ -1,0 +1,50 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.updatedAt">{{
+            one.updatedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | segmentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | segmentTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Who belongs to it' | text }}:
+              {{ words(SEGMENT_MATCH_OPTIONS, one.match) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'People in it' | text }}: {{ one.size | number }}</span
+            >
+            @if (one.sizeBefore !== undefined) {
+              <span class="muted"
+                >{{ 'People a month ago' | text }}:
+                {{ one.sizeBefore | number }}</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No segments with a date' | text }}</p>
+}

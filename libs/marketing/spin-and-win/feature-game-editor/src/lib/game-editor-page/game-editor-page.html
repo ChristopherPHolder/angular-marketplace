@@ -1,0 +1,31 @@
+<core-page-layout
+  page="marketing/spin-and-win/game-editor"
+  [context]="{ promotionId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Game editor"
+      intro="Say what can be won, and how often."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (promotion.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'Saved.' | text }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the game"
+        (sent)="send()"
+      />
+    } @else if (promotion.error()) {
+      <core-load-failure
+        [error]="promotion.error()"
+        message="We couldn’t load what is there now"
+        (retry)="promotion.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

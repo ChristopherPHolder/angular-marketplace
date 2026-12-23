@@ -1,0 +1,67 @@
+<core-page-layout
+  page="personalization/triggered-messages/triggered-message"
+  [context]="{ messageTemplateId: id() }"
+>
+  @if (messageTemplate.hasValue()) {
+    @let shown = messageTemplate.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | messageTemplateTitle"
+        back="personalization/triggered-messages"
+        backLabel="Triggered messages"
+      >
+        <entity-message-template-label state [messageTemplate]="shown" />
+        <entity-message-template-highlight summary [messageTemplate]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ messageTemplateId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <entity-message-template-inspector
+        [messageTemplate]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <personalization-triggered-message-page-facts [messageTemplate]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More messages' | text }}</h2>
+        <core-arrangement even [label]="'More messages' | text" small>
+          <entity-message-template-tile
+            *coreEach="let messageTemplate of others()"
+            [messageTemplate]="messageTemplate"
+            [link]="
+              'personalization/triggered-messages/triggered-message/' +
+              messageTemplate.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (messageTemplate.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="messageTemplate.error()"
+        (retry)="messageTemplate.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,1008 @@
+# merchandising/home | listing | paused,live | What a merchandiser has to do today, and what the storefront shows.
+merchandising tasks | Listings that need a hand before shoppers see them.
+merchandising task | The listing, what is wrong with it, and what to do about it.
+create a merchandising task | ask | Add the task | The task is on the list. | Note what needs fixing, so it isn’t forgotten over the weekend.
+  Task: What needs doing?!; Where does it show?!~choice Home page/Category page/Search results/Campaign; By when~date
+  Details: Why it matters~long; Who should take it
+storefront overview | What shoppers meet first, and which parts of it pull their weight.
+plan the week | ask | Save the plan | Your week is planned. | Decide what takes the front of the shop for the next seven days.
+  Week: Week starting!~date; Theme of the week!
+  Front: Lead category!; Second category; Keep last week’s hero~yes
+  Notes: What the team should know~long
+
+# merchandising/category-curation | category | visible,hidden | What shoppers find first inside a category.
+curated categories | Categories where somebody chose the order by hand.
+curated category | What is pinned, what is buried, and what the numbers say.
+pin listings | ask | Pin them | They stay at the top until the date you gave. | Hold chosen listings at the top, whatever the ranking would do.
+  Where: Category name!; Listing numbers!~long
+  How long: From~date; Until~date; Show a “picked for you” mark~yes
+category performance | Views, sales and dead ends, category by category.
+bury listings | ask | Move them down | They now appear after everything else. | Push weak offers to the end without taking them off the market.
+  Which: Category name!; Listing numbers!~long
+  Why: Reason!~choice Poor pictures/Slow delivery/Many returns/Out of season; Note for the seller~long
+
+# merchandising/ranking-rules | business-rule | active,paused | What moves up or down in search and category lists.
+ranking rules | Boosts and penalties, in the order they are applied.
+ranking rule | What it lifts, by how much, and since when.
+  * Order matters: Rules apply from the top. A later rule works on what the earlier ones left.
+write a boost rule | ask | Save the boost | The boost is drafted. Preview it before it goes live. | Lift what deserves it, and say how much.
+  Boost: Name of the rule!; What should move up?!~choice New arrivals/Fast delivery/High rating/Chosen category
+  Strength: Lift in percent!~number 1-300; Starts~date; Ends~date
+ranking effect | How much each rule moved clicks and sales.
+preview a ranking | ask | Show the order | This is how the list would look. | Try a search as a shopper, with your rules applied.
+  Search: What a shopper types!; Market; Include draft rules~yes
+
+# merchandising/synonyms | business-rule | active,paused | Words that mean the same, so no search comes back empty.
+synonym groups | Words we treat as one when somebody searches.
+synonym group | The words in the group, and what they found.
+add synonyms | ask | Add them | Searches use these words from now on. | Tell the search that a sofa and a couch are one thing.
+  Words: First word!; Also written as!~long; Works both ways~yes
+  Where: Language!~choice English/German/French/Spanish
+zero result searches @metric | What people typed and got nothing for.
+redirect a search term | ask | Redirect it | Shoppers now land where you sent them. | Send a word straight to a page instead of a list.
+  Redirect: Search term!; Where to send it!~link
+  Time: From~date; Until~date
+
+# merchandising/collections-planning | collection | published,archived | What goes live together, and when.
+planned collections status=draft | Collections being put together for later.
+planned collection | What is in it, when it opens, and how it sells.
+plan a collection | +collection | Plan it | The collection is in the calendar. | Start a collection early, while there is still time to fill it.
+seasonal calendar @season | The seasons ahead, and what has to be ready for each.
+fill a collection by rules | ask | Fill it | Matching listings are being added. | Let conditions choose the listings, instead of picking each one.
+  Collection: Collection name!; At most how many~number 1-500
+  Conditions: Category!; Lowest price~number 0-100000; Highest price~number 0-100000; Only in stock~yes
+
+# merchandising/assortment | plan | active,retired | Which goods are carried, and how much choice there is.
+assortment plans | What is meant to be on offer, by range and season.
+assortment plan | Its ranges, its targets and how far along it is.
+build an assortment | ask | Save the draft | Your draft is saved for review. | Set out the ranges you want to carry next season.
+  Plan: Name of the plan!; Season!~choice Spring/Summer/Autumn/Winter
+  Ranges: Which ranges!~long; How many items~number 1-10000; Target margin in percent~number 1-90
+assortment breadth @item | Where the choice is wide, and where shoppers find too little.
+drop a range | ask | Drop the range | The range is marked to run out. | Stop buying a range, and decide what happens to the rest.
+  Range: Range to drop!; Last order day~date
+  Leftovers: What happens to the stock!~choice Sell through/Mark down/Return to supplier; Why~long
+
+# merchandising/visual | media-asset | ready,archived | Pictures that sell, and the looks built from them.
+lookbooks @collection | Sets of pictures that tell one story.
+lookbook @collection | The pictures in order, with what can be bought from each.
+compose a lookbook | ask | Put it together | Your lookbook is a draft now. | Choose pictures and give them a thread.
+  Lookbook: Title of the lookbook!; Mood!~choice Calm/Bold/Outdoor/Festive
+  Pictures: Picture numbers!~long; Opening line~long
+image engagement | Which pictures people open, zoom and buy from.
+tag shoppable spots | ask | Save the spot | The spot is on the picture. | Mark a thing in a picture, and link it to its listing.
+  Spot: Picture number!; Listing number!
+  Place: From the left in percent!~number 0-100; From the top in percent!~number 0-100
+
+# merchandising/slots | promotion | active,paused,ended | Places on the storefront that somebody books for a while.
+promotional slots | What is booked, what is free, and until when.
+promotional slot | Who has it, what it shows and what it brought in.
+book a slot | ask | Book it | The slot is reserved for you. | Take a place on the storefront for your promotion.
+  Slot: Which place!~choice Hero banner/Category strip/Search top/Checkout tile; From!~date; Until!~date
+  Content: Promotion code!; Note for the team~long
+slot yield @plan | What each place earned for every day it was booked.
+price a slot | ask | Set the price | The price applies to new bookings. | Say what a place costs per day.
+  Price: Which place!~choice Hero banner/Category strip/Search top/Checkout tile; Price per day!~number 1-100000; Valid from~date
+  Peaks: Surcharge in peak weeks in percent~number 0-200
+
+# merchandising/cross-sell | business-rule | active,paused | What is offered next to what.
+product pairings | Which goods are suggested together, and why.
+product pairing | The two sides, how often they sell together and when it applies.
+pair products | ask | Pair them | Shoppers will see the suggestion. | Suggest one thing to whoever looks at another.
+  Pair: Item looked at!; Item suggested!; Both directions~yes
+  Shown: Where!~choice Listing page/Bag/Checkout; Label above the suggestion
+basket affinity @item | What people buy together without being asked.
+import pairings | ask | Check the file | We read the file and list what didn’t match. | Bring pairings from a spreadsheet instead of typing each.
+  File: Link to the file!~link; Replace existing pairings~yes; Note~long
+
+# merchandising/labels-badges | business-rule | active,paused | Small marks on listings, and who earns them.
+badges | Every badge, what it says and where it appears.
+badge | How it looks, what earns it and how many carry it.
+design a badge | ask | Save the badge | The badge is ready to be assigned. | Choose a few words and a colour that say something true.
+  Badge: Text on the badge!; Colour!~choice Green/Blue/Amber/Grey
+  Meaning: What it promises!~long
+badge effect @listing | Whether a badge made people click and buy.
+assign badges by rule | ask | Save the rule | Listings get the badge as they qualify. | Let listings earn a badge, instead of handing it out.
+  Rule: Badge!; Condition!~choice Sold often/Newly listed/Ships in a day/Highly rated; At least~number 0-10000
+  Time: Check again~choice Every hour/Every day/Every week
+
+# merchandising/brand-stores | company | active,paused,ended | A corner of the market that belongs to one brand.
+brand stores | Brands with their own front door.
+brand store | Its modules, its range and its visitors.
+open a brand store | ask | Request the store | We check the brand and write within two days. | Give a brand its own page with its own order.
+  Brand: Brand name!; Company number!; Website~link
+  Store: What the brand is about~long; Wanted opening~date
+brand traffic @collection | Where visitors to brand stores come from and what they buy.
+arrange brand modules | ask | Save the order | The store shows the new order. | Decide what a visitor to the brand sees first.
+  Store: Brand name!
+  Modules: First module!~choice Story/New arrivals/Bestsellers/Offers; Second module~choice Story/New arrivals/Bestsellers/Offers; Third module~choice Story/New arrivals/Bestsellers/Offers
+
+# merchandising/launch-control | release | active,paused | Sales that open at an exact minute.
+timed launches | What opens when, and whether it is ready.
+timed launch | The goods, the clock and the checks still open.
+schedule a launch | ask | Schedule it | The launch is on the calendar. | Pick the minute, and what goes on sale then.
+  Launch: Name of the launch!; Day!~date; Time of day!
+  Goods: Listing numbers!~long; Limit per shopper~number 1-20
+launch readiness @listing | Stock, pictures and prices still missing before the doors open.
+set a queue for demand | settings | Save the queue | The queue is set. | Let shoppers in step by step when many arrive at once.
+  Queue: Shoppers let in each minute!~number 10-100000; Waiting room message~long
+  Fairness: Random order for early arrivals~yes; Hold a place for how many minutes~number 1-60
+
+# rules-engine/home | business-rule | active,paused | Sets of rules that steer the market without a release.
+rule sets | Rules that belong together and change together.
+rule set | Its rules, their order and who changed them last.
+create a rule set | ask | Create it | The set is empty and waiting for rules. | Start a set for one decision the market has to make.
+  Set: Name!; What it decides!~long
+  Start: When rules disagree!~choice First match wins/Strictest wins/All apply; Owner
+rules overview @release | How many rules run, what changed lately, and what waits.
+clone a rule set | ask | Make the copy | The copy is a draft, so nothing changes yet. | Begin from a set that works, and adjust from there.
+  Copy: Set to copy!; Name of the copy!
+  Scope: Market; Keep the test cases~yes
+
+# rules-engine/fact-models | document | review,final,archived | The things a rule is allowed to know about.
+fact types | What rules can ask about, with the meaning of each.
+fact type | Its fields, their types and the rules that read them.
+define a fact type | ask | Define it | The fact type can be used in rules. | Describe a kind of fact once, so every rule means the same.
+  Fact: Name of the fact!; What it stands for!~long
+  Shape: Kind of value!~choice Text/Number/Money/Date/Yes or no; May be empty~yes; Example value
+fact usage @business-rule | Which facts the rules lean on, and which nobody reads.
+import fact samples | ask | Import them | We check each sample against the model. | Bring real examples to test rules against.
+  Samples: Fact type!; Link to the file!~link; Remove names and addresses~yes
+
+# rules-engine/simulation | experiment | running,ended | Trying a change on old data before real people meet it.
+simulations | Trial runs, and what each would have changed.
+simulation result | What would have happened, next to what did.
+run a simulation | ask | Run it | The run has started. We tell you when it is done. | Try a rule set on past cases, safely.
+  Run: Rule set!; From!~date; Until!~date
+  Sample: Share of cases in percent~number 1-100; Compare with current rules~yes
+simulation accuracy @business-rule | How close past simulations came to what really happened.
+replay past traffic | ask | Replay | The replay is queued. | Send last week’s requests through a new rule set.
+  Traffic: Which day!~date; Rule set!
+  Speed: Speed!~choice Real time/Ten times faster/As fast as possible
+
+# rules-engine/rule-approvals | approval-rule | active,paused | A second pair of eyes before a rule takes effect.
+rules awaiting approval @business-rule | Changes waiting for somebody to say yes.
+change review @business-rule | What was there before, what is proposed, and why.
+submit a rule change | ask | Send for review | A reviewer has been asked. | Explain the change, so the reviewer doesn’t have to guess.
+  Change: Rule set!; What changes!~long
+  Risk: How risky!~choice Low/Medium/High; Needed by~date; Reviewer
+review throughput | How long changes wait, and where they get stuck.
+comment on a rule | ask | Post the comment | Your comment is attached to the rule. | Ask or warn, without changing anything.
+  Comment: Rule!; Your comment!~long; Blocks the release~yes
+
+# rules-engine/rule-releases | release | active,paused | Putting approved rules to work, and taking them back.
+rule releases | What went out, what is planned and what was rolled back.
+rule release | The rules in it, when it went live and how it behaved.
+schedule a rule release | ask | Schedule it | It goes live at the time you chose. | Choose when approved rules start to count.
+  Release: Rule set!; Day!~date; Time of day!
+  Rollout: Start with share in percent~number 1-100; Roll back by itself if errors rise~yes
+release outcomes @business-rule | What each release changed in decisions and complaints.
+roll back a release | ask | Roll it back | The previous version is running again. | Return to what worked, and note why.
+  Release: Release name!; What went wrong!~long; Tell the team~yes
+
+# rules-engine/eligibility | business-rule | active,paused | Who may use an offer, a service or a way to pay.
+eligibility rules | Conditions that open or close a door for a customer.
+eligibility rule | What it asks, whom it lets through and how often.
+define who qualifies | ask | Save the rule | The rule is a draft until approved. | Say who gets in, in words a colleague can check.
+  Offer: What it guards!~choice Pay later/Free delivery/Business prices/Early access
+  Conditions: Lowest number of orders~number 0-1000; Account older than days~number 0-3650; Verified only~yes
+eligibility hit rate @user | How many pass each rule, and how that moves.
+check one customer | ask | Check | These are the rules that applied. | See why somebody was let in or turned away.
+  Customer: E-mail of the customer!; Offer!~choice Pay later/Free delivery/Business prices/Early access; As of day~date
+
+# rules-engine/fees-rules | business-rule | active,paused | Extra charges, and who is spared them.
+surcharge rules | Fees added to a sale, and when.
+surcharge rule | The amount, the trigger and the exceptions.
+add a surcharge | ask | Add it | The surcharge is drafted for approval. | Charge for what costs more to serve.
+  Fee: Name shown to the buyer!; Kind!~choice Fixed amount/Percentage; Value!~number 0-1000
+  When: Applies to!~choice Heavy goods/Remote places/Express orders/Small baskets; From~date
+surcharge income | What the surcharges brought, and what buyers abandoned.
+exempt a group | ask | Exempt them | The group no longer pays this fee. | Spare somebody a fee, with a date it ends.
+  Exemption: Surcharge!; Group!~choice Business accounts/Loyalty members/Charities/Staff
+  Term: Until~date; Why~long
+
+# rules-engine/limits | business-rule | active,paused | How much one shopper may buy.
+purchase limits | Caps on quantity and value, and what they protect.
+purchase limit | What is capped, for how long and who hit it.
+set a purchase limit | ask | Set the limit | The limit applies from now. | Keep scarce goods from going to one buyer.
+  What: Item or category!; Most per shopper!~number 1-1000
+  Window: Counted over!~choice One order/One day/One week/The whole campaign; Message shown to the shopper
+limit effect @order | How many orders were stopped or trimmed.
+unblock a shopper | ask | Lift the block | The shopper can order again. | Let through somebody a limit caught by mistake.
+  Shopper: E-mail of the shopper!; Order number
+  Decision: Reason!~long; Only this once~yes
+
+# rules-engine/routing-rules | business-rule | active,paused | Which team gets which case.
+routing rules | How new cases find their desk.
+routing rule | What it matches, where it sends it and how much.
+write a routing rule | ask | Save the rule | New cases follow it at once. | Send each case to people who can solve it.
+  Match: Topic!~choice Account/Order/Payment/Listing/Other; Priority~choice Low/Normal/Urgent
+  Send: Team!; Order among rules~number 1-100
+routing balance @case | Which queues are full and which sit idle.
+set a fallback queue | settings | Save the queue | Cases no rule matches go there now. | Nothing should be left without a desk.
+  Fallback: Team for unmatched cases!; Alert after hours waiting!~number 1-72; Alert the lead~yes
+
+# rules-engine/notifications-logic | business-rule | active,paused | When the market writes to somebody, and when it holds back.
+sending conditions @notification | What triggers a message, and what stops it.
+sending condition | The trigger, the channel and the silences.
+define when to notify | ask | Save the condition | Messages follow this from now on. | Write less, but at the right moment.
+  Trigger: When!~choice Order shipped/Price dropped/Payment failed/Review asked
+  Delivery: Channel!~choice Inbox/E-mail/Push/Text message; Wait minutes before sending~number 0-10080; Respect quiet hours~yes
+suppression figures @notification | Messages held back, and by which rule.
+test a condition | ask | Try it | This is who would have been written to. | See who would get a message before anyone does.
+  Test: Condition!; Pretend the day is!~date; Send a sample to me~yes
+
+# rules-engine/rule-library | app | live,paused | Rule patterns others already got right.
+rule templates @business-rule | Ready-made rules to start from.
+rule template | What it does, what you fill in and who uses it.
+publish a rule template | ask | Publish | The template is in the library after a check. | Share a rule that proved itself.
+  Template: Name!; Taken from rule set!
+  Help: What it solves!~long; Category!~choice Pricing/Fraud/Delivery/Service
+template adoption | Which templates are used, and which gather dust.
+use a template | ask | Start from it | A draft rule set is ready for you. | Fill in the blanks and have a working rule.
+  Use: Template name!; New rule set name!
+  Blanks: Threshold value~number 0-1000000; Market
+
+# rules-engine/decision-log | report | | What the rules decided, and why.
+decisions | Every decision, newest first.
+decision trace | The facts read, the rules that fired and the answer.
+flag a wrong decision | ask | Flag it | Somebody will look and answer. | Say when the machine got it wrong.
+  Decision: Decision number!; What should have happened!~long; A customer is affected~yes
+decision volume @business-rule | How many decisions each set makes in a day.
+set trace retention | settings | Save | Traces are kept as you set. | Keep records long enough to explain, and no longer.
+  Keep: Keep full traces for days!~number 7-3650; Keep summaries for months!~number 1-120
+  Privacy: Blank personal facts after the first period~yes
+
+# rewards/home | user | blocked,active | Members who collect points, and what they hold.
+reward members role=member | Who collects, how much they hold and when it lapses.
+reward account @user | Balance, history and what is about to expire.
+credit points by hand | ask | Credit the points | The points are on the account. | Make good on something the system missed.
+  Member: Member e-mail!; Points to add!~number 1-100000
+  Reason: Why!~choice Missing purchase/Apology/Contest prize/Correction; Note~long
+program overview @reward | Members, points issued and points used.
+expire points in bulk | ask | Expire them | The points lapse on the day chosen. | Clear old points, with warning given first.
+  Which: Earned before!~date; Lapse on!~date
+  Care: Days of warning~number 0-90; Skip members active this month~yes
+
+# rewards/earning-rules | business-rule | active,paused | What earns points, and how many.
+earning rules | The ways members collect.
+earning rule | What counts, at what rate and until when.
+create an earning rule | ask | Save the rule | It is a draft until you activate it. | Reward the behaviour you want to see again.
+  Earn: Name!; For what!~choice Buying/Reviewing/Referring/Visiting
+  Rate: Points per euro~number 0-100; Fixed points~number 0-10000; Cap per month~number 0-100000
+points issued @reward | Points given out, rule by rule and week by week.
+run a double points day | ask | Plan the day | Members will earn double on that day. | A short push for a quiet day.
+  Day: Which day!~date; Category; Announce it beforehand~yes
+
+# rewards/catalog-of-rewards | reward | active,paused | What points can buy.
+rewards | Everything members can exchange points for.
+reward detail | What it costs in points, how many are left and who took it.
+add a reward | ask | Add it | The reward waits for approval. | Put something new within reach of members.
+  Reward: Title!; Kind!~choice Voucher/Goods/Experience/Donation
+  Cost: Points needed!~number 1-1000000; How many available~number 0-100000; Description~long
+reward popularity @item | What members want, and what nobody touches.
+restock a reward | ask | Add stock | More are available now. | Fill up a reward that ran out.
+  Stock: Reward title!; How many more!~number 1-10000; Expected on~date
+
+# rewards/redemptions | order | cancelled | Points that were turned into something.
+redemptions | Each exchange, with its state and value.
+redemption @order | What was taken, for how many points and where it is.
+reverse a redemption | ask | Reverse it | Points are back on the account. | Undo an exchange that shouldn’t have happened.
+  Which: Redemption number!; Why!~choice Not delivered/Member’s mistake/Fraud/Out of stock
+  Refund: Return the points~yes; Note~long
+redemption patterns @reward | When members spend, and on what.
+set redemption limits | settings | Save | The limits apply to new exchanges. | Keep one busy account from emptying the shelf.
+  Limits: Most exchanges per member each month!~number 1-100; Smallest balance to exchange~number 0-100000
+  Checks: Review large exchanges by hand~yes
+
+# rewards/tiers-program | plan | active,retired | Levels members climb, and what each one gives.
+loyalty levels | The steps of the programme, lowest first.
+loyalty level | Threshold, benefits and how many are there.
+design a loyalty level | ask | Save the level | The level is drafted. | Give members a next step worth reaching.
+  Level: Name of the level!; Points needed in a year!~number 0-1000000
+  Benefits: What members get!~long; Free delivery~yes
+level movement @user | Who climbed, who slipped and who is close.
+grant a level | ask | Grant it | The member has the level now. | Lift somebody for a time, as a thank you.
+  Grant: Member e-mail!; Level!; Until!~date; Why~long
+
+# rewards/challenges | campaign | running,paused,ended | Small goals with a prize.
+challenges @campaign | What members can try for right now.
+challenge | The goal, the prize and how many are on their way.
+launch a challenge | ask | Launch it | The challenge starts on its first day. | Give members a reason to come back this month.
+  Challenge: Title!; Goal!~choice Buy three times/Write two reviews/Try a new category/Visit five days
+  Prize: Points for finishing!~number 1-100000; Starts!~date; Ends!~date
+participation @campaign | Who joined, who finished and where they stopped.
+award a badge | ask | Award it | The badge shows on their profile. | Recognise a member outside any challenge.
+  Award: Member e-mail!; Badge!~choice First sale/Helpful reviewer/Early bird/Neighbour
+  Note: A few words for them~long
+
+# rewards/referral-program | campaign | paused,running | Members bringing their friends.
+referrals @user | Invitations and what became of them.
+referral @user | Who invited whom, and whether the reward is due.
+set referral terms | settings | Save the terms | New invitations follow these terms. | Say what each side gets, and what has to happen first.
+  Reward: Points for the one inviting!~number 0-100000; Voucher for the friend~number 0-1000
+  Conditions: Friend’s first order at least~number 0-10000; Days to qualify!~number 1-365
+referral growth @campaign | New members who came through a friend.
+reject a referral | ask | Reject it | The reward will not be paid. | Turn down an invitation that bends the rules.
+  Referral: Referral number!; Ground!~choice Same household/Fake account/Order cancelled/Own second account
+  Message: Tell the member why~long
+
+# rewards/partner-rewards | partner | active,paused,ended | Other firms where points count too.
+reward partners | Who accepts and issues our points.
+reward partner @reward | Terms, exchange rate and traffic in both directions.
+add a reward partner | ask | Send the offer | The partner gets our terms. | Invite a firm whose customers match ours.
+  Partner: Firm name!; Contact e-mail!
+  Terms: Our points per partner point~number 0-100; They can issue points~yes; Start~date
+partner exchange @reward | Points that moved to and from partners.
+settle with a partner | ask | Start the settlement | The statement is on its way to finance. | Square what each side owes for a period.
+  Settlement: Partner name!; From!~date; Until!~date
+  Money: Agreed rate per point~number 0-10; Attach statement~yes
+
+# rewards/store-credit | ledger-entry | posted,cancelled | Money held on account, to be spent here.
+credit balances | Entries that add to or spend credit.
+credit account @user | What somebody holds, and how it came about.
+issue store credit | ask | Issue it | The credit is available at once. | Give money back without sending it away.
+  Credit: Customer e-mail!; Amount in euros!~number 1-10000
+  Reason: Why!~choice Return/Goodwill/Gift/Price difference; Expires~date
+credit liability | What the market still owes in credit, by age.
+merge balances | ask | Merge them | The balances are on one account. | For somebody who ended up with two accounts.
+  Accounts: Keep this account!; Move from this account!; The holder agreed~yes
+
+# rewards/gift-programs | company | active,paused,ended | Firms that send gifts to their people.
+corporate gift programs | Companies with a budget for rewarding others.
+gift program @reward | Budget, choice on offer and who received.
+set up a gift program | ask | Send the request | We call you within a day. | Let your company give without choosing for each person.
+  Company: Company name!; Contact name!
+  Budget: Gifts per year~number 1-100000; Amount per person!~number 5-5000; Occasion!~choice Holidays/Anniversaries/Onboarding/Thank you
+gift spend @reward | What was spent and what is still open.
+send gifts in bulk | ask | Send the gifts | Each recipient gets a link to choose. | One list, many presents.
+  Recipients: Link to the list!~link; Value per gift!~number 5-5000
+  Message: Greeting~long; Send on~date
+
+# rewards/birthdays | campaign | running,paused,ended | Something small for a day that matters.
+milestone rewards @campaign | Presents for birthdays and anniversaries.
+milestone reward | When it goes out, what it holds and how often it is used.
+create a milestone reward | ask | Create it | It will be sent when the day comes. | Choose an occasion and a present.
+  Occasion: Name!; For!~choice Birthday/First anniversary/Tenth order/Hundredth sale
+  Present: Points~number 0-100000; Voucher value~number 0-500; Valid for days!~number 1-365
+milestone uptake @user | How many open and use their present.
+exclude members | ask | Exclude them | They get no more milestone messages. | Some people would rather not be reminded.
+  Member: Member e-mail!; Which occasion~choice All/Birthday/Anniversaries; Asked for by the member~yes
+
+# rewards/program-terms | policy | active,retired | The rules of the programme, in words members accept.
+program terms | Every version of the terms, newest on top.
+program term | The text, since when it holds and who accepted it.
+publish new terms | ask | Publish them | Members are asked to accept from the start date. | Change the deal openly, with notice.
+  Terms: Title!; Text of the terms!~long
+  Start: In force from!~date; Acceptance needed~yes
+acceptance rate @reward | How many members have said yes.
+notify members of a change | ask | Send the notice | The notice is on its way. | Tell members plainly what changes for them.
+  Notice: Terms title!; What is different!~long
+  Sending: Send to!~choice All members/Active this year/Those who haven’t accepted; Also by e-mail~yes
+
+# fulfilment/home | order | preparing,cancelled | Orders waiting to leave, and the trouble in their way.
+orders to fulfil status=paid | Paid and not yet sent, oldest first.
+fulfilment order | Lines, address, promise and where it ships from.
+create a manual order | ask | Create it | The order is queued for picking. | For a phone call or a replacement that skipped checkout.
+  Customer: Customer e-mail!; Delivery address!~long
+  Goods: Item numbers and quantities!~long; Ship by~date
+fulfilment control @shipment | Backlog, late orders and today’s cut-offs.
+reassign orders in bulk | ask | Move them | The orders are with their new location. | Shift work when one place is snowed under.
+  Move: From location!; To location!; Orders due before~date
+  Care: Only orders not yet picked~yes
+
+# fulfilment/sourcing-rules | business-rule | active,paused | Which place ships which order.
+sourcing rules @store | Priorities for choosing a location.
+sourcing rule | What it prefers, when it applies and what it cost.
+write a sourcing rule | ask | Save the rule | It is a draft until tested. | Decide what matters when two places could ship.
+  Rule: Name!; Prefer!~choice Nearest place/Cheapest parcel/Oldest stock/Fewest parcels
+  Scope: Country; Above order value~number 0-100000
+rule outcomes @store | How far parcels travelled and what that cost, per rule.
+simulate sourcing | ask | Simulate | This is where each order would have gone. | Try a rule on last month’s orders.
+  Test: Sourcing rule!; From!~date; Until!~date
+
+# fulfilment/nodes | store | open,on-a-break,closed | Warehouses and shops that send parcels.
+fulfilment locations | Every place that can ship, and whether it is open.
+fulfilment location | Its stock, opening hours and daily capacity.
+add a location | ask | Add the location | The location is planned. Open it when stock arrives. | Bring a warehouse or shop into the network.
+  Place: Name!; Street and number!; Postal code!; City!; Country!
+  Running: Who manages it; Daily capacity in parcels~number 1-100000; Opening date~date
+location capacity @stock-item | How full each place is today and this week.
+pause a location | ask | Pause it | No new orders go there until it resumes. | For a stocktake, a broken door or a storm.
+  Pause: Location name!; From!~date; Until~date
+  Why: Reason!~choice Stocktake/Staff shortage/Building work/Weather
+
+# fulfilment/availability-promise | stock-item | checking,available,blocked | What we can promise to whom, and by when.
+availability pools | Stock set aside by channel and place.
+availability pool | On hand, reserved, held back and free to sell.
+set safety stock | ask | Set it | The buffer is held back from now. | Keep a little aside against miscounts.
+  Buffer: Item number!; Location!; Pieces to hold back!~number 0-10000
+  Review: Look again on~date
+promise accuracy @order | How often the promised day was kept.
+block stock for a channel | ask | Block it | The stock is kept for that channel. | Reserve pieces for a launch or a partner.
+  Block: Item number!; Pieces!~number 1-100000
+  Channel: Channel!~choice Web shop/Marketplace/Stores/Partners; Until!~date
+
+# fulfilment/splits | shipment | sent,cancelled | Orders that travel in more than one parcel.
+split orders @order | Orders that need two or more parcels.
+split plan | Which lines go from where, and what that costs.
+split an order | ask | Split it | Two parcels are planned instead of one. | When one place can’t send it all.
+  Split: Order number!; Lines for the second parcel!~long
+  Cost: Customer pays the extra~yes
+split cost @order | What splitting added in postage and packing.
+merge parcels | ask | Merge them | They leave as one parcel. | Put together what goes to the same door.
+  Parcels: Tracking numbers!~long; Wait at most days~number 0-7
+
+# fulfilment/backorders | purchase-order | ordered,cancelled | Sold, but still on the way to us.
+backorders @order | Orders waiting for goods to arrive.
+backorder @order | What is missing, what was promised and what is expected.
+offer a substitute | ask | Offer it | The customer is asked to choose. | Something similar today beats the right thing next month.
+  Substitute: Order number!; Item offered!; Price difference~number -10000-10000
+  Message: Words to the customer~long
+backorder ageing | How long customers have been waiting.
+move a promise date | ask | Move the date | The customer is told the new day. | Better to say it early than to miss it.
+  Date: Order number!; New delivery day!~date
+  Why: Reason!~choice Supplier late/Damaged on arrival/Recount/Transport delay
+
+# fulfilment/preorders | item | approved,retired | Selling what hasn’t arrived yet.
+preorder campaigns @order | Goods people can order ahead.
+preorder campaign | The arrival day, the quantity and orders so far.
+open a preorder | ask | Open it | Customers can order from the start day. | Sell ahead, without promising more than will come.
+  Goods: Item number!; Pieces expected!~number 1-100000
+  Dates: Orders open!~date; Goods arrive!~date; Take a deposit~yes
+preorder demand @order | Orders against expected supply.
+allocate arriving stock | ask | Allocate | The arriving pieces are assigned. | Decide who is served first when the truck is short.
+  Arrival: Item number!; Pieces arrived!~number 0-100000
+  Order: Serve first!~choice Earliest orders/Loyalty members/Largest orders
+
+# fulfilment/store-fulfilment | order | ready,cancelled | Shops that pick and hand over orders.
+store orders deliveryMode=pickup | What a shop has to pick today.
+store order | The lines to pick, and who is coming for them.
+reject a store order | ask | Reject it | The order goes to another place. | Say quickly when the shelf is empty.
+  Order: Order number!; Reason!~choice Out of stock/Damaged/Closed today/Cannot find it
+  Note: What you saw~long
+store performance @store | Pick times, rejections and handovers per shop.
+hand over to a courier | ask | Confirm handover | The parcel is on its way. | Record who took the parcel and when.
+  Handover: Order number!; Courier name!; Parcels handed over!~number 1-100
+
+# fulfilment/dropship | supplier | approved,paused,blocked | Goods the supplier sends straight to the buyer.
+direct shipments @order | Orders sent on to suppliers.
+direct shipment @order | What was asked of the supplier, and what came back.
+send an order to a supplier | ask | Send it | The supplier has the order. | Pass an order on, with the day it must leave.
+  Order: Order number!; Supplier name!
+  Terms: Ship no later than!~date; Plain packaging~yes
+supplier speed @order | Days from our order to their parcel.
+chase a shipment | ask | Send the reminder | The supplier is reminded. | Ask where it is before the customer does.
+  Chase: Order number!; How urgent!~choice Polite reminder/Urgent/Cancel if no answer; Message~long
+
+# fulfilment/exceptions | case | open,solved | Orders that fell off the normal path.
+order exceptions @order | What is stuck, and why.
+order exception | The order, what went wrong and who has it.
+resolve an exception | ask | Resolve | The order is moving again. | Say what you did, so it happens less.
+  Fix: Case number!; What you did!~choice Reshipped/Refunded/Address corrected/Cancelled the order
+  Note: What caused it~long
+exception causes @order | The reasons orders get stuck, most frequent first.
+reassign exceptions | ask | Reassign | The cases have a new owner. | Share the pile when somebody is away.
+  Move: From person!; To person!; Only urgent ones~yes
+
+# fulfilment/pickup-network | store | open,on-a-break,closed | Places where buyers collect parcels.
+pickup points @address | Where parcels wait to be collected.
+pickup point | Hours, space and parcels waiting.
+register a pickup point | ask | Register it | We visit before the first parcel. | Turn a shop counter into a collection point.
+  Place: Name of the business!; Street and number!; Postal code!; City!
+  Space: Parcels it can hold!~number 5-1000; Open on Sundays~yes
+pickup usage @address | Which points are busy and which stand empty.
+change pickup hours | ask | Change them | Buyers see the new hours. | Holidays and new habits.
+  Point: Point name!; From day!~date
+  Hours: Weekdays; Saturday; Sunday
+
+# fulfilment/peak-readiness | plan | active,retired | Getting ready for the busiest weeks.
+peak plans | What is prepared for each peak.
+peak plan @task | Expected volume, capacity and open jobs.
+draft a peak plan | ask | Save the draft | The plan is ready to be worked on. | Start before the rush starts.
+  Peak: Name of the peak!; Starts!~date; Ends!~date
+  Volume: Orders expected per day!~number 10-1000000; Extra staff needed~number 0-1000
+peak readiness @task | What is done and what is still open before the peak.
+book extra capacity | ask | Request it | The request has gone to the location. | More hands, more space or a late truck.
+  Capacity: Kind!~choice Staff/Storage space/Carrier collection/Packing station; Location!
+  When: From!~date; Until!~date; How much~number 1-10000
+
+# returns-center/home | claim | decided,escalated | Goods coming back, and the decisions they wait for.
+return requests @claim | Open requests, with the deadline for an answer.
+return request | What was bought, why it comes back and what the buyer wants.
+open a return for a customer | ask | Open the return | The customer gets a return label. | For somebody who called instead of clicking.
+  Order: Order number!; Item coming back!
+  Reason: Reason!~choice Damaged/Not as described/Changed their mind/Wrong item; What they want!~choice Refund/Replacement/Repair
+returns overview @order | Returns this week, their value and the queue.
+decide returns in bulk | ask | Apply the decision | Every chosen return has its answer. | One answer for many alike.
+  Cases: Return numbers!~long; Decision!~choice Accept/Reject/Ask for pictures
+  Reason: Message to the buyers~long
+
+# returns-center/policies | policy | active,retired | What may come back, and for how long.
+return policies @category | Rules for each category and market.
+return policy | Window, conditions, costs and exceptions.
+write a return policy | ask | Save the policy | The draft awaits approval. | Say in plain words what a buyer can expect.
+  Policy: Name!; Category!
+  Terms: Days to send back!~number 14-365; Who pays the postage!~choice Buyer/Seller/Market; Opened goods accepted~yes
+policy effect @category | How each policy moves return rates and sales.
+preview a policy | ask | Show the preview | This is what a buyer would read. | Read it as a buyer before it counts.
+  Preview: Category!; Country!; Day of purchase~date
+
+# returns-center/reasons | metric | | Why people send things back.
+return reasons @item | The choices a buyer picks from, and how often.
+return reason | How often it is chosen and for which goods.
+add a return reason | ask | Add it | Buyers can choose it from now. | A good list of reasons tells what to fix.
+  Reason: Wording shown to buyers!; Group!~choice Product/Delivery/Buyer’s choice/Seller’s mistake
+  Rules: Photo needed~yes; Buyer pays postage~yes
+reason trends @item | Which reasons grow, and on which goods.
+merge reasons | ask | Merge them | Past returns count under the kept reason. | Two names for the same complaint confuse the figures.
+  Merge: Reason to keep!; Reason to remove!; Keep the old wording as a note~yes
+
+# returns-center/labels | shipment | sent,cancelled | Labels that bring parcels home.
+return labels @shipment direction=return | Labels issued and whether they were used.
+return label | The route, the carrier, the price and its state.
+issue a return label | ask | Issue it | The label is sent to the buyer. | A label by mail for somebody without a printer.
+  Label: Order number!; Buyer e-mail!
+  Parcel: Weight in kilograms!~number 0-40; Carrier~choice Cheapest/Nearest drop-off/Courier pickup
+label cost @carrier | What return postage costs, by carrier and weight.
+set label rules | settings | Save | New labels follow these rules. | Decide when the label is free.
+  Free: Free above order value~number 0-10000; Free for damaged goods~yes
+  Carrier: Preferred carrier!; Label valid for days!~number 7-90
+
+# returns-center/receiving | shipment | delayed,returned,lost | Parcels arriving at the returns dock.
+inbound returns direction=return | What is on the way back, and due when.
+inbound return | What should be inside, and what was found.
+receive a return | ask | Book it in | The parcel is booked in and waits for inspection. | Scan it, look once, move on.
+  Parcel: Tracking number!; Condition of the box!~choice Intact/Damaged/Opened
+  Contents: Pieces counted!~number 0-1000; Put it where~choice Inspection shelf/Quarantine/Straight back to stock
+inbound volume @task | Parcels expected this week against the hands available.
+flag a wrong item | ask | Flag it | The case goes to refunds with your note. | When the box holds something else.
+  Item: Tracking number!; What was inside!~long; Pictures taken~yes
+
+# returns-center/inspection | task | doing,done,cancelled | Looking at what came back and judging it.
+inspection queue | Items waiting to be checked.
+inspection result | The grade given, by whom and why.
+grade a returned item | ask | Save the grade | The item moves on according to its grade. | Look, test, decide.
+  Item: Return number!; Grade!~choice Like new/Good/Used/Defective
+  Findings: Packaging complete~yes; All parts present~yes; What you noticed~long
+grade mix @item | How returned goods split across grades.
+set grading criteria | settings | Save | Inspectors see the new criteria. | Make two inspectors reach the same grade.
+  Criteria: Like new means!~long; Good means!~long; Used means!~long
+  Photos: Photo needed below grade good~yes
+
+# returns-center/refund-decisions | payment | refunded,partly-refunded | How much money goes back.
+pending refunds status=disputed | Money that waits for a decision.
+refund decision @claim | The payment, the claim and what was decided.
+approve a partial refund | ask | Approve | The buyer is told the amount. | Give back part when part is the fair answer.
+  Refund: Claim number!; Amount in euros!~number 1-100000
+  Why: Ground!~choice Signs of use/Missing part/Late delivery/Agreed with the buyer; Message~long
+refund cost @claim | What refunds cost, and how much was held back.
+set automatic refunds | settings | Save | Small refunds are now paid without waiting. | Spare people the wait where checking costs more.
+  Limits: Refund at once up to!~number 0-500; Only for buyers with orders at least~number 0-100
+  Safety: Stop for flagged returners~yes
+
+# returns-center/exchanges | order | shipped,cancelled | Swapping instead of refunding.
+exchanges | Returns that end with another item.
+exchange | What comes back, what goes out and the difference.
+offer an exchange | ask | Offer it | The buyer can accept in their inbox. | Keep the sale by offering the right size or colour.
+  Exchange: Order number!; New item!
+  Terms: Difference to pay~number -10000-10000; Offer holds until~date
+exchange rate @item | How often an offer is taken instead of money.
+ship a replacement | ask | Send it | The replacement is in the picking queue. | Send before the old one is back, where trust allows.
+  Shipment: Order number!; Item to send!
+  Care: Wait for the return to be scanned~yes; Express delivery~yes
+
+# returns-center/disposition | stock-item | blocked,available,written-off | What happens to goods after inspection.
+disposition lots | Goods grouped by what will happen to them.
+disposition lot | What is in the lot and its expected value.
+choose a disposition | ask | Confirm | The goods move where you decided. | Resell, repair, give or throw away.
+  Goods: Lot or item number!; Route!~choice Back to stock/Sell as used/Repair/Donate/Recycle
+  Value: Expected value~number 0-100000; Note~long
+recovered value | How much of the price came back through each route.
+send to a liquidator | ask | Send the lot | The liquidator gets the list. | Clear what isn’t worth handling one by one.
+  Lot: Lot name!; Liquidator!; Lowest price accepted~number 0-1000000
+  Pickup: Collect on~date
+
+# returns-center/vendor-returns | supplier | approved,blocked | Sending faulty goods back to who made them.
+vendor returns @shipment | Goods on their way back to suppliers.
+vendor return | What goes back, why and what credit is owed.
+request a vendor return | ask | Ask the supplier | The request is with the supplier. | Claim for what they shouldn’t have sent.
+  Request: Supplier name!; Item numbers and quantities!~long
+  Ground: Reason!~choice Faulty/Wrong delivery/Overstock agreement/Recall
+vendor credits @supplier | Credit owed, credit received and what is overdue.
+record a credit note | ask | Record it | The credit is booked against the return. | Tick off what a supplier has paid back.
+  Credit: Credit note number!; Amount!~number 0-1000000; Dated!~date; Vendor return number
+
+# returns-center/abuse-screening | abuse-report | investigating,action-taken,dismissed | Returns that look like a habit, not bad luck.
+flagged returners @user | Accounts with unusual return patterns.
+return risk case @user | The history, the signals and what was decided.
+review a flagged return | ask | Record the decision | The decision is noted on the account. | Look before you judge.
+  Case: Return number!; Verdict!~choice Genuine/Watch/Abuse
+  Evidence: What you checked!~long; Tell the buyer~yes
+abuse patterns @user | Signals that turn out right, and those that don’t.
+set return limits | settings | Save the limits | The limits apply to new requests. | Slow down abuse without punishing honest buyers.
+  Limits: Returns allowed in ninety days!~number 1-100; Share of orders returned in percent~number 1-100
+  Action: Above the limit!~choice Check by hand/No free label/Block new returns
+
+# returns-center/drop-off | store | open,on-a-break,closed | Places where buyers hand returns in.
+drop-off locations @address | Where a parcel can be given in.
+drop-off location | Hours, services and parcels taken lately.
+add a drop-off location | ask | Add it | It appears on the map after a check. | More places make returning painless.
+  Where: Business name!; Street and number!; Postal code!; City!
+  Service: Accepts parcels without a box~yes; Prints labels~yes
+drop-off volume @address | Parcels taken in by place and week.
+schedule a collection | ask | Book the collection | The carrier has the booking. | Empty a full counter before it overflows.
+  Collection: Location name!; Day!~date
+  Load: Parcels waiting!~number 1-1000; Time window~choice Morning/Afternoon/Evening
+
+# shipping-desk/home | shipment | sent,cancelled | Parcels made, sent and followed.
+parcels | Every parcel with its state and carrier.
+parcel record | Route, weight, price and every scan.
+create a shipment | ask | Create it | The label is ready to print. | One parcel, one label.
+  Route: Order number!; Recipient address!~long
+  Parcel: Weight in kilograms!~number 0-1000; Parcels~number 1-99; Service!~choice Standard/Express/Freight
+shipping today @carrier | What must leave today, and what hasn’t.
+print labels in bulk | ask | Prepare the labels | The labels are collected into one file. | A whole morning’s labels in one go.
+  Which: Ready before!~date; Carrier
+  Paper: Paper!~choice Thermal roll/A4 four to a sheet; Include packing slips~yes
+
+# shipping-desk/carriers | carrier | active,paused | The firms that carry our parcels.
+carriers @contract | Who we work with and on what terms.
+carrier profile | Services, areas, contract and record.
+add a carrier | ask | Add it | The carrier is waiting for a contract. | Bring another firm to compare against.
+  Carrier: Name!; Contact e-mail!
+  Service: Kind!~choice Parcels/Freight/Courier/Postal; Countries served~long
+carrier mix | Which carrier moves how much, and how punctually.
+connect a carrier account | ask | Connect | We test the connection and tell you. | Use your own rates with a carrier.
+  Account: Carrier name!; Account number!; Test with a label first~yes
+
+# shipping-desk/rate-cards | rate-card | active,retired | What each carrier charges.
+rate cards @carrier | Price lists, current and coming.
+rate card | Bands by weight and zone, with surcharges.
+upload a rate card | ask | Upload | We read the prices and show them for checking. | Bring in a new price list without typing it.
+  Card: Carrier name!; Link to the file!~link
+  Validity: Valid from!~date; Valid until~date
+rate comparison @carrier | The same parcel priced across carriers.
+simulate new rates | ask | Simulate | This is what last month would have cost. | Know the bill before you sign.
+  Test: Rate card name!; Month of parcels!~date; Include surcharges~yes
+
+# shipping-desk/checkout-options | business-rule | active,paused | The delivery choices a buyer sees.
+delivery options @carrier | What checkout offers, and when.
+delivery option | Price, promise and where it applies.
+create a delivery option | ask | Create it | The option is a draft. | A promise you can keep, at a price you can name.
+  Option: Name shown to buyers!; Carrier!
+  Promise: Days to arrive!~number 0-30; Price!~number 0-1000; Free above~number 0-10000
+option uptake @carrier | Which choices buyers take, and what they skip.
+order options at checkout | ask | Save the order | Buyers see the new order. | What comes first is chosen most.
+  Order: First choice!~choice Cheapest/Fastest/Pickup/Greenest; Second choice~choice Cheapest/Fastest/Pickup/Greenest; Preselect the first~yes
+
+# shipping-desk/zones | delivery-area | active,paused | Areas with their own prices and days.
+shipping zones @rate-card | Areas, fees and delivery days.
+shipping zone | Postal codes, fees and weekdays.
+define a zone | +delivery-area | Define it | The zone is active. | Group postal codes that share a price.
+zone coverage @rate-card | Where we deliver, and the gaps.
+exclude an address | ask | Exclude it | Checkout stops offering delivery there. | For an island without a ferry or a road closed for months.
+  Address: Street and number!; Postal code!; City!
+  Term: Why!~choice No access/Repeated losses/Carrier refuses; Until~date
+
+# shipping-desk/packaging | item | approved,retired | Boxes and bags, and what goes in them.
+package types @item | The packaging we stock, with sizes.
+package type | Dimensions, weight, cost and what uses it.
+add a package type | ask | Add it | Packers can choose it now. | A box that fits saves postage.
+  Package: Name!; Kind!~choice Box/Padded bag/Tube/Pallet
+  Size: Length in centimetres!~number 1-300; Width in centimetres!~number 1-300; Height in centimetres!~number 1-300
+packing efficiency @shipment | How much air we ship, and what it costs.
+assign packaging rules | settings | Save the rules | Packers are now offered the right box first. | Suggest the box before someone guesses.
+  Fit: Fill at least percent of the box~number 10-100; Use padded bags under grams~number 0-5000
+  Fragile: Fragile goods always boxed~yes
+
+# shipping-desk/tracking | notification | read,archived | Following parcels and telling people.
+tracking events @notification | Scans and messages from carriers.
+tracking timeline @shipment | Every step of one parcel, newest first.
+report a tracking fault | ask | Report it | We ask the carrier. | When the scan says one thing and the doorstep another.
+  Fault: Tracking number!; Problem!~choice No scans/Wrong status/Marked delivered but missing/Wrong address
+  Detail: What the buyer says~long
+tracking coverage @shipment | Parcels with scans against parcels gone quiet.
+design tracking messages | ask | Save the message | Buyers get this text from now. | Say where the parcel is, in our voice.
+  Message: Moment!~choice Sent/Out for delivery/Delayed/Delivered; Subject line!; Text!~long
+
+# shipping-desk/carrier-claims | claim | decided,withdrawn | Getting money back for lost or broken parcels.
+carrier claims @claim | Claims filed with carriers.
+carrier claim | What happened, what was asked and what was paid.
+file a carrier claim | ask | File it | The carrier has the claim. | Claim before the deadline passes.
+  Claim: Tracking number!; What happened!~choice Lost/Damaged/Late/Stolen
+  Value: Value claimed!~number 1-100000; Description~long
+claim recovery @carrier | How much carriers pay back, and how slowly.
+add claim evidence | ask | Attach it | The evidence is with the claim. | Pictures and receipts make the difference.
+  Evidence: Claim number!; Link to the files!~link; What they show~long
+
+# shipping-desk/freight | quote | accepted,declined | Pallets and loads that don’t fit a parcel.
+freight bookings @shipment | Loads booked and on the road.
+freight booking @shipment | The load, the route, the carrier and the price.
+request a freight quote | ask | Ask for quotes | Carriers answer within a day. | Describe the load once, compare several answers.
+  Route: From!; To!; Ready on!~date
+  Load: Pallets!~number 1-100; Total weight in kilograms!~number 50-40000; Tail lift needed~yes
+freight spend @shipment | What heavy goods cost to move.
+book a freight slot | ask | Book it | The slot is held for your load. | A time at the dock, so the truck doesn’t wait.
+  Slot: Booking number!; Day!~date; Window!~choice Early morning/Morning/Afternoon; Dock
+
+# shipping-desk/freight-audit | invoice | open,paid,cancelled | Checking what carriers bill.
+carrier invoices kind=fees | Bills from carriers and their state.
+carrier invoice check | Billed against agreed, line by line.
+dispute a surcharge | ask | Open the dispute | The carrier has our objection. | Pay what was agreed, question the rest.
+  Charge: Invoice number!; Surcharge!~choice Fuel/Oversize/Remote area/Address correction
+  Argument: Amount in dispute!~number 0-100000; Why it is wrong!~long
+billing accuracy @carrier | How often carriers bill what they quoted.
+set audit rules | settings | Save the rules | New invoices are checked this way. | Let the machine find the odd lines.
+  Tolerance: Difference allowed in percent!~number 0-20; Flag duplicate tracking numbers~yes
+  Approval: Pay by itself below~number 0-100000
+
+# shipping-desk/pickups | task | doing,done,cancelled | Carriers coming to collect.
+carrier pickups | Booked collections, soonest first.
+carrier pickup @shipment | Time window, parcels and what was taken.
+book a pickup | ask | Book it | The carrier has confirmed the window. | Somebody comes and takes the parcels.
+  When: Day!~date; Window!~choice Morning/Afternoon/Late
+  What: Parcels!~number 1-10000; Location!; Carrier!
+pickup reliability @shipment | How often carriers came in their window.
+change a pickup window | ask | Change it | The new window is requested. | When the dock isn’t ready.
+  Change: Pickup number!; New day!~date; New window!~choice Morning/Afternoon/Late
+
+# shipping-desk/customs-papers | document | review,final,archived | Papers that let parcels cross borders.
+customs documents kind=record | Declarations and invoices for the border.
+customs declaration | What is declared, its value and its codes.
+prepare a declaration | ask | Prepare it | The declaration is drafted for checking. | Fill in once what the border will ask.
+  Parcel: Tracking number!; Destination country!
+  Goods: What is inside!~long; Value!~number 0-1000000; Purpose!~choice Sale/Gift/Return/Sample
+clearance time @shipment | Days at the border by country.
+add commodity codes | ask | Add the codes | The codes are saved for these goods. | The right code now saves a held parcel later.
+  Code: Item number!; Commodity code!; Country of origin!
+
+# cross-border/home | market | live,maintenance,closed | The countries we sell into, and how each is doing.
+destination countries @market | Where we sell, and where we are about to.
+country file @market | What a country needs from us, and how it performs.
+open a destination | ask | Request the opening | The team checks duties, rules and carriers. | Say which country next, and why.
+  Country: Country!; Wanted opening~date
+  Case: Why this country!~long; Expected orders per month~number 0-1000000
+cross-border overview @shipment | Sales abroad, delays and parcels held at borders.
+pause a destination | ask | Pause it | No new orders are taken for that country. | When a border closes or a rule changes overnight.
+  Pause: Country!; From!~date; Reason!~choice New rules/Carrier stopped/Payment trouble/High returns
+
+# cross-border/duties | business-rule | active,paused | Charges at the border, and the price after them.
+duty rates @category | Rates by category and country.
+duty rate | The rate, its source and since when.
+add a duty rate | ask | Add it | The rate is drafted for checking. | Enter a rate with where you found it.
+  Rate: Country!; Category!; Rate in percent!~number 0-200
+  Source: Valid from!~date; Where it comes from!~link
+landed cost @category | What goods cost the buyer once everything is added.
+simulate a landed cost | ask | Work it out | This is the price at the door. | Price, postage, duty and tax in one figure.
+  Goods: Category!; Value!~number 1-1000000
+  Route: From country!; To country!; Shipping cost~number 0-10000
+
+# cross-border/commodity-codes | item | review,approved,retired | The customs code of every product.
+classified products @item status=approved | Goods with a confirmed code.
+classification record | The code, who chose it and the reasoning.
+classify a product | ask | Save the code | The code waits for a second look. | Pick the code the border will accept.
+  Product: Item number!; Commodity code!
+  Reasoning: Material; Intended use~long
+classification coverage @category | Products still without a code, by category.
+review a suggestion | ask | Record the answer | The suggestion is dealt with. | The machine proposes, a person decides.
+  Suggestion: Item number!; Verdict!~choice Accept/Change/Reject; Better code; Why~long
+
+# cross-border/restrictions | policy | active,retired | What may not be sold where.
+trade restrictions @category | Bans and licences by country.
+trade restriction | What is restricted, on what ground and until when.
+add a restriction | ask | Add it | The restriction is drafted for legal. | Stop a sale before it becomes a problem.
+  Restriction: Country!; What is restricted!
+  Legal: Kind!~choice Banned/Needs a licence/Age limit/Special labelling; Source~link; From~date
+blocked demand @category | What buyers wanted and could not buy.
+request a license check | ask | Ask for the check | Legal answers within three days. | Ask before guessing whether you may sell it.
+  Check: Item number!; Destination!; What you know about it~long
+
+# cross-border/import-taxes | ledger-entry | posted,cancelled | Tax owed where the goods arrive.
+import tax returns | What was booked for each country.
+import tax return @market | Sales, tax due and when it was filed.
+file an import tax return | ask | File it | The return is with the tax office. | One period, one country, one return.
+  Return: Country!; Period from!~date; Period until!~date
+  Figures: Sales in the period!~number 0-100000000; Tax due!~number 0-100000000
+tax by country @market | Tax collected and tax paid, per country.
+register for a tax | ask | Send the registration | We follow it until the number arrives. | Register before the threshold, not after.
+  Register: Country!; Scheme!~choice One stop shop/Local registration/Import scheme
+  Company: Company tax number!; Expected yearly sales~number 0-1000000000
+
+# cross-border/translations | listing | paused,live | Listings in the buyer’s language.
+listing translations | Listings offered in more than one language.
+listing translation | The original beside the translation, with open questions.
+order a translation | ask | Order it | A translator has the job. | Sell to people who don’t read your language.
+  Listing: Listing number!; Into!~choice German/French/Spanish/Italian/Polish
+  Service: Quality!~choice Machine only/Machine then person/Person only; Needed by~date
+language coverage @listing | Which listings are readable in which language.
+edit a glossary term | ask | Save the term | Translators will use it from now. | Say once how a word is rendered.
+  Term: Original word!; Translation!; Language!~choice German/French/Spanish/Italian/Polish; Note~long
+
+# cross-border/local-payments | payment | authorized,paid,cancelled | How buyers in each country like to pay.
+payment methods by country @market | What each country can use.
+local payment method | Where it is offered, what it costs and how often it works.
+enable a payment method | ask | Enable it | The method shows after a test payment. | Offer what people there trust.
+  Method: Country!; Method!~choice Bank transfer/Wallet/Card scheme/Pay later/Cash on delivery
+  Terms: Fee in percent~number 0-20; Test first~yes
+method acceptance | Which methods go through, and which fail.
+set method order | settings | Save the order | Checkout shows them in this order. | The familiar one first.
+  Order: Country!; First method!~choice Card/Wallet/Bank transfer/Pay later; Second method~choice Card/Wallet/Bank transfer/Pay later
+  Care: Hide methods that fail often~yes
+
+# cross-border/brokers | partner | active,paused,ended | Agents who clear our goods at borders.
+customs brokers @partner | Who clears goods for us, where.
+customs broker | Their countries, terms and open shipments.
+appoint a broker | ask | Send the appointment | The broker gets our mandate to sign. | Choose somebody who knows that border.
+  Broker: Firm name!; Contact e-mail!
+  Scope: Countries covered!~long; Start~date; Sign the mandate~yes
+broker performance @contract | Clearance times and errors, broker by broker.
+send broker instructions | ask | Send them | The broker has your instructions. | Tell them before the truck arrives.
+  Shipment: Tracking number!; Instruction!~long; Urgent~yes
+
+# cross-border/trade-agreements | document | review,final,expired | Proof of origin, and the lower duty it earns.
+origin declarations kind=certificate | Declarations on file, and when they lapse.
+origin declaration | Who declared, for which goods and until when.
+request an origin proof | ask | Ask the supplier | The request is sent. | Without proof the full duty applies.
+  Request: Supplier name!; Goods covered!~long
+  Agreement: Agreement!; Needed by~date
+preference usage @supplier | Duty saved, and duty lost for missing proof.
+upload an agreement | ask | Upload | The agreement is filed for review. | Keep the text where people look.
+  Agreement: Name!; Link to the file!~link; In force from!~date; Countries~long
+
+# cross-border/sizing-localization | business-rule | active,paused | Sizes that mean the same in every country.
+size conversions @category | Charts from one country’s sizes to another’s.
+size conversion table | The rows of sizes, and where they apply.
+add a conversion | ask | Save it | The chart shows on matching listings. | So a medium there is a medium here.
+  Conversion: Category!; From system!~choice EU/UK/US/Japan; To system!~choice EU/UK/US/Japan
+  Rows: Size pairs, one per line!~long
+fit complaints by country @category | Where sizes disappoint most.
+test a conversion | ask | Test it | This is what a buyer would see. | Try one size before buyers do.
+  Test: Category!; Size entered!; Shopper’s country!
+
+# cross-border/local-rules | policy | active,retired | Laws on selling that differ from place to place.
+local selling rules @market | What each country asks of a seller.
+local selling rule | The rule, its source and what we do about it.
+record a local rule | ask | Record it | The rule is noted for review. | Write down what you learnt, so it stays learnt.
+  Rule: Country!; Topic!~choice Consumer rights/Labelling/Packaging/Data/Opening hours
+  Detail: What it requires!~long; Source~link
+compliance by country @market | Where we follow the rules, and where work is left.
+assess a new market | ask | Start the assessment | The checklist is being worked through. | Find the surprises before the first order.
+  Market: Country!; Categories to sell!~long; Decide by~date
+
+# cross-border/exchange-risk | bank-transaction | matched,ignored | Money in other currencies, and what it might lose.
+currency positions | Money moved in foreign currencies.
+currency position | Amount, rate then, rate now and the difference.
+record a hedge | ask | Record it | The hedge is on the books. | Fix a rate today for money due later.
+  Hedge: Currency!~choice US dollar/Pound/Swiss franc/Zloty/Krona; Amount!~number 1-100000000
+  Terms: Agreed rate!~number 0-10000; Due!~date; Bank
+exposure overview @metric | What is at risk in each currency.
+set a settlement currency | settings | Save | Payouts use this currency from now. | Choose what sellers are paid in.
+  Currency: Country!; Settle in!~choice Euro/US dollar/Pound/Local currency
+  Timing: Convert!~choice At once/Daily/Weekly
+
+# insurance/home | cover | active,cancelled | Policies sold, and what they protect.
+policies sold @cover | Covers running, lapsed and cancelled.
+cover record | Who is covered, for what and at what price.
+issue a cover | ask | Issue it | The cover starts on the day chosen. | Cover something sold outside the usual checkout.
+  Insured: Customer e-mail!; Order or listing number!
+  Cover: Product!; Starts!~date; Months!~number 1-60
+insurance overview @claim | Covers sold, premiums earned and claims open.
+cancel covers in bulk | ask | Cancel them | The covers end and refunds are prepared. | For a recalled product or a partner who left.
+  Which: Cover numbers!~long; End day!~date
+  Refund: Give back the unused premium~yes; Reason~long
+
+# insurance/products | plan | active,retired | The kinds of cover on offer.
+cover products | What buyers can add to a purchase.
+cover product | What it covers, excludes and costs.
+design a cover product | ask | Save the draft | The draft goes to underwriting. | Cover one risk, and say it clearly.
+  Product: Name!; Protects!~choice Damage/Theft/Extended warranty/Delivery/Travel
+  Price: Premium per month!~number 0-1000; Excess~number 0-1000; Term in months!~number 1-60
+product performance @cover | Sales, claims and margin per product.
+set exclusions | ask | Save the exclusions | New covers carry these exclusions. | Say what is not covered, before it matters.
+  Exclusions: Product name!; Not covered!~long; Applies from!~date
+
+# insurance/quotes | quote | offered,accepted,declined | Prices offered for a cover.
+cover quotes kind=insurance | Offers made and their answers.
+cover quote | What was asked, the price and how long it holds.
+quote a cover | ask | Ask for the price | Here is your price. It holds for two weeks. | A price before a promise.
+  Object: What is to be covered!~choice Vehicle/Home goods/Electronics/Valuables; Its value!~number 50-1000000
+  Holder: Name!; E-mail!; Claims in the last five years~number 0-20
+quote conversion @cover | How many offers become policies.
+adjust a premium | ask | Change the price | The new offer is sent. | When new facts change the risk.
+  Change: Quote number!; New premium!~number 0-10000; Why!~choice Wrong details/Added protection/Discount/Higher risk
+
+# insurance/underwriting | task | doing,done,cancelled | Risks a person has to look at.
+referred risks | Cases the rules could not decide.
+referred risk | The facts, the flags and the decision.
+decide on a risk | ask | Record the decision | The applicant gets our answer. | Accept, price higher or decline.
+  Risk: Referral number!; Decision!~choice Accept/Accept with surcharge/Decline
+  Terms: Surcharge in percent~number 0-300; Condition~long
+underwriting load @business-rule | Referrals waiting, and how long they take.
+write an underwriting rule | ask | Save the rule | The rule is drafted for approval. | Let the plain cases decide themselves.
+  Rule: Name!; Applies to product!
+  Condition: Refer when value above~number 0-10000000; Refer when earlier claims at least~number 0-20; Decline outright~yes
+
+# insurance/claims-handling | claim | decided,withdrawn,escalated | Losses reported, and what we pay.
+cover claims | Claims by state and age.
+cover claim file | The loss, the evidence and every step taken.
+report a loss | ask | Report it | Your claim is in. We answer within two working days. | Tell us what happened while it is fresh.
+  Loss: Cover number!; Day it happened!~date; Kind!~choice Damage/Theft/Loss/Breakdown
+  Story: What happened!~long; Estimated cost~number 0-1000000
+claim pipeline @cover | Claims at each stage, and the money in them.
+record a settlement | ask | Record it | The payment is queued. | Close a claim with what was agreed.
+  Settlement: Claim number!; Amount paid!~number 0-10000000
+  Terms: Method!~choice Payment/Repair/Replacement; Final settlement~yes
+
+# insurance/assessors | partner | active,paused,ended | Experts who inspect the damage.
+loss assessors @partner | Who can look, and where.
+loss assessor | Speciality, area and jobs open.
+assign an assessor | ask | Assign | The assessor has the job. | Send the right eyes to the damage.
+  Job: Claim number!; Assessor!
+  Visit: Wanted day~date; How!~choice On site/By video/From pictures
+assessor turnaround @task | Days from job to report.
+submit an assessment | ask | Submit | The report is on the claim. | What you saw and what it is worth.
+  Report: Claim number!; Estimated damage!~number 0-10000000
+  Findings: What you found!~long; Signs of prior damage~yes
+
+# insurance/premiums | payment | paid,failed,cancelled | What holders owe and have paid.
+premium invoices | Charges for covers, due and settled.
+premium invoice | Amount, due day and payment history.
+charge a premium | ask | Charge it | The charge is made. | Collect what a change or a late start left open.
+  Charge: Cover number!; Amount!~number 1-100000
+  Due: Due on!~date; Method!~choice Card/Direct debit/Bank transfer
+premium collection @cover | Money collected, late and lost.
+arrange instalments | ask | Arrange them | The plan is set up and confirmed by mail. | Split a yearly premium into smaller parts.
+  Plan: Cover number!; Instalments!~number 2-12; First payment!~date
+
+# insurance/renewals-desk | cover | active,cancelled | Covers about to run out.
+covers due | What ends soon, and who hasn’t answered.
+renewal offer @cover | The old terms beside the new.
+send a renewal offer | ask | Send it | The holder has the offer. | Ask before the cover lapses.
+  Offer: Cover number!; New premium!~number 0-10000
+  Timing: Valid until!~date; Note to the holder~long
+renewal outcomes @notification | Renewed, lapsed and why.
+change renewal terms | settings | Save | New offers use these terms. | Decide how early we ask and how much prices may move.
+  Timing: Ask days before the end!~number 7-90; Remind once more~yes
+  Price: Largest increase in percent!~number 0-50
+
+# insurance/insurer-partners | partner | active,paused,ended | Firms that carry the risk.
+insurers @contract | Insurers we place covers with.
+insurer | Products, commission and claim record.
+add an insurer | ask | Send the invitation | The insurer gets our terms. | More carriers, better prices.
+  Insurer: Company name!; Contact e-mail!
+  Business: Lines offered!~long; Licence number!
+insurer comparison @contract | Price, claims paid and speed side by side.
+agree a commission | ask | Record it | The rate applies to new covers. | Put the agreed share in writing.
+  Commission: Insurer name!; Rate in percent!~number 0-50; From!~date; Claw back on cancellation~yes
+
+# insurance/fraud-screening | abuse-report | investigating,action-taken,dismissed | Claims that don’t add up.
+suspicious claims @abuse-report | What the signals picked out.
+suspicion file | Signals, evidence and the verdict.
+investigate a claim | ask | Open the file | The investigation is recorded. | Check the facts before anybody is accused.
+  File: Claim number!; Suspicion!~choice Staged damage/Claimed twice/Bought after the loss/False documents
+  Plan: What to check!~long; Hold payment~yes
+fraud signals @claim | Which signals catch something and which only cry wolf.
+tune a signal | settings | Save the signal | New claims are scored this way. | Fewer false alarms, more real finds.
+  Signal: Signal name!; Threshold score!~number 0-100
+  Action: Then!~choice Note it/Ask for proof/Hold for review
+
+# insurance/certificates-of-cover | certificate | active,cancelled | Papers that prove somebody is covered.
+cover certificates @certificate | Certificates issued and still valid.
+cover certificate | The holder, the dates and the document.
+issue a certificate | ask | Issue it | The certificate is sent to the holder. | A paper for a landlord, a fair or a border.
+  Certificate: Cover number!; Send to!
+  Form: Language!~choice English/German/French/Spanish; Add the sum insured~yes
+certificate delivery @cover | Sent, opened and bounced.
+reissue certificates | ask | Reissue | Corrected certificates are on their way. | After a change of name, address or terms.
+  Which: Cover numbers!~long; Why!~choice Wrong name/New address/Changed terms; Void the old one~yes
+
+# insurance/reserves | ledger-entry | posted,cancelled | Money set aside for claims not yet paid.
+claim reserves @claim | What is set aside, claim by claim.
+claim reserve | The estimate, its changes and what was paid.
+adjust a reserve | ask | Adjust it | The reserve is updated and logged. | Keep the estimate honest as facts arrive.
+  Reserve: Claim number!; New amount!~number 0-10000000
+  Why: Ground!~choice New evidence/Assessor report/Settlement talks/Claim closed; Note~long
+reserve development @claim | How early estimates compare with what was paid.
+close a reserve period | ask | Close the period | The period is locked. | Freeze the figures for the books.
+  Period: Ends on!~date; Checked by!; All large claims reviewed~yes

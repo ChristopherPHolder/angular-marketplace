@@ -1,0 +1,22 @@
+<core-page-layout page="recurring/plans/compare-plan-changes">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Compare plan changes"
+      intro="See the effect before you change a plan."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Here is who would pay more or less."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/plans">{{
+          'Subscription plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Compare" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

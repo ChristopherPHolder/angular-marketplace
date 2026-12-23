@@ -1,0 +1,65 @@
+<core-page-layout
+  page="communication/messages/conversation"
+  [context]="{ conversationId: id() }"
+>
+  @if (conversation.hasValue()) {
+    @let shown = conversation.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | conversationTitle"
+        back="communication/messages"
+        backLabel="Conversations"
+      >
+        <entity-conversation-label state [conversation]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ conversationId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <communication-conversation-page-story [conversation]="shown" />
+
+      <entity-conversation-inspector
+        [conversation]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <communication-conversation-page-facts [conversation]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More conversations' | text }}</h2>
+        <core-arrangement even [label]="'More conversations' | text" small>
+          <entity-conversation-tile
+            *coreEach="let conversation of others()"
+            [conversation]="conversation"
+            [link]="'communication/messages/conversation/' + conversation.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (conversation.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="conversation.error()"
+        (retry)="conversation.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

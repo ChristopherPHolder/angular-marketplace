@@ -1,0 +1,26 @@
+<core-page-layout page="content/emails/test-an-email">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Test an email"
+      intro="Send it to yourself first. Mistakes are cheaper there."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Sent. Look into your inbox in a minute."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="content/emails">{{
+          'Email templates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the test"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

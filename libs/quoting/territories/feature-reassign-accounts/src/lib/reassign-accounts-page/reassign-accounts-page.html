@@ -1,0 +1,29 @@
+<core-page-layout
+  page="quoting/territories/reassign-accounts"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reassign accounts"
+      intro="Pass accounts from one person to another."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Moved. New owners are told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/territories">{{
+          'Sales territories' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Move the accounts"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="shield" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{
+          certificate() | certificateTitle
+        }}</a>
+      } @else {
+        <span>{{ certificate() | certificateTitle }}</span>
+      }
+      <span class="subtitle">{{ certificate().holder }}</span>
+    </div>
+    <entity-certificate-label [certificate]="certificate()" />
+  </div>
+  <entity-certificate-highlight [certificate]="certificate()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Issued' | text }}
+      <time [attr.datetime]="certificate().issuedAt">{{
+        certificate().issuedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

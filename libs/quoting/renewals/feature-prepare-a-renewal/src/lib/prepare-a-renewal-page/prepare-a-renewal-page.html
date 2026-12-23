@@ -1,0 +1,22 @@
+<core-page-layout page="quoting/renewals/prepare-a-renewal">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Prepare a renewal"
+      intro="Start early enough to talk, not to panic."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="A renewal quote is drafted."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/renewals">{{
+          'Upcoming renewals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Prepare it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,22 @@
+<core-page-layout page="insurance/claims-handling/record-a-settlement">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record a settlement"
+      intro="Close a claim with what was agreed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The payment is queued."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/claims-handling">{{
+          'Cover claims' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Record it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

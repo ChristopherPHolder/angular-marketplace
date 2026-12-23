@@ -42,6 +42,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/texts/widget-missing-translations').then(
       (m) => m.MissingTranslationsWidget,
     ),
+  'broadcasts/broadcast-status': () =>
+    import('@marketplace/studio/broadcasts/widget-broadcast-status').then(
+      (m) => m.BroadcastStatusWidget,
+    ),
+  'experiments/experiment-result': () =>
+    import('@marketplace/studio/experiments/widget-experiment-result').then(
+      (m) => m.ExperimentResultWidget,
+    ),
   'selling-rules/kinds-and-ways': () =>
     import('@marketplace/studio/selling-rules/widget-kinds-and-ways').then(
       (m) => m.KindsAndWaysWidget,
@@ -54,9 +62,21 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/selling-rules/widget-checkout-preview').then(
       (m) => m.CheckoutPreviewWidget,
     ),
+  'search-tuning/ranking-preview': () =>
+    import('@marketplace/studio/search-tuning/widget-ranking-preview').then(
+      (m) => m.RankingPreviewWidget,
+    ),
   'publishing/unpublished-changes': () =>
     import('@marketplace/studio/publishing/widget-unpublished-changes').then(
       (m) => m.UnpublishedChangesWidget,
+    ),
+  'sources/source-health': () =>
+    import('@marketplace/studio/sources/widget-source-health').then(
+      (m) => m.SourceHealthWidget,
+    ),
+  'imports/import-status': () =>
+    import('@marketplace/studio/imports/widget-import-status').then(
+      (m) => m.ImportStatusWidget,
     ),
   'modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(

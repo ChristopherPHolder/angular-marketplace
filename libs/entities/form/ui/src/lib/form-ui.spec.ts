@@ -4,8 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { formMother } from '@marketplace/entities/form/testing';
 import { screen } from '@testing-library/dom';
 import { FormCard } from './form-card/form-card';
+import { FormHighlight } from './form-highlight/form-highlight';
 import { FormLabel } from './form-label/form-label';
 import { FormRow } from './form-row/form-row';
+import { FormTile } from './form-tile/form-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a form', () => {
@@ -18,16 +20,16 @@ describe('the views of a form', () => {
     expect(screen.getAllByText('Draft').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([['row', FormRow]])(
-    'shows its name in a %s, also without a link',
-    async (_, view) => {
-      mount(view);
+  it.each<[string, Type<unknown>]>([
+    ['row', FormRow],
+    ['tile', FormTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
 
-      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
 
-      expect(screen.queryByRole('link')).toBeNull();
-    },
-  );
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 
   it('says where it stands', async () => {
     mount(FormLabel);

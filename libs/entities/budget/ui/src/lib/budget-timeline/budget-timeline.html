@@ -1,0 +1,45 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startsAt">{{ one.startsAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | budgetTitle
+                }}</a>
+              } @else {
+                <span>{{ one | budgetTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Per' | text }}:
+              {{ words(BUDGET_PERIOD_OPTIONS, one.period) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Budget' | text }}: {{ one.amount | money }}</span
+            >
+            <span class="muted"
+              >{{ 'Spent' | text }}: {{ one.spent | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No budgets with a date' | text }}</p>
+}

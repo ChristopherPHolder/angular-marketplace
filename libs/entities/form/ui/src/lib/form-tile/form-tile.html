@@ -1,0 +1,7 @@
+<span class="mark icon"><ds-icon name="edit" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ form() | formTitle }}</a>
+} @else {
+  <span>{{ form() | formTitle }}</span>
+}
+<span class="main">{{ form().answers | number }}</span>

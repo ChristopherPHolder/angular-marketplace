@@ -5,6 +5,7 @@ import { sourceConnectionMother } from '@marketplace/entities/source-connection/
 import { screen } from '@testing-library/dom';
 import { SourceConnectionCard } from './source-connection-card/source-connection-card';
 import { SourceConnectionLabel } from './source-connection-label/source-connection-label';
+import { SourceConnectionRow } from './source-connection-row/source-connection-row';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a connected source', () => {
@@ -16,6 +17,17 @@ describe('the views of a connected source', () => {
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('Being set up').length).toBeGreaterThan(0);
   });
+
+  it.each<[string, Type<unknown>]>([['row', SourceConnectionRow]])(
+    'shows its name in a %s, also without a link',
+    async (_, view) => {
+      mount(view);
+
+      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+
+      expect(screen.queryByRole('link')).toBeNull();
+    },
+  );
 
   it('says where it stands', async () => {
     mount(SourceConnectionLabel);

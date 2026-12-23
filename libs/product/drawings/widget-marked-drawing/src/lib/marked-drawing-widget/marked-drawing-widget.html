@@ -1,0 +1,50 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!points().length) {
+    <ds-empty-state [heading]="'Nobody has drawn it yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (listing.value().pictures[0]; as picture) {
+      <div class="beside">
+        <div class="picture">
+          <core-media-image
+            ratio="4 / 3"
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '50vw' }"
+          />
+          @for (point of points(); track point.name) {
+            <span
+              class="pin"
+              aria-hidden="true"
+              [style.inset-inline-start.%]="point.x"
+              [style.inset-block-start.%]="point.y"
+              >{{ $index + 1 }}</span
+            >
+          }
+        </div>
+        <ol>
+          @for (point of points(); track point.name) {
+            <li>
+              <strong>{{ point.name }}</strong> <span>{{ point.text }}</span>
+            </li>
+          }
+        </ol>
+      </div>
+    } @else {
+      <ds-empty-state
+        [heading]="'There is no picture yet' | text"
+        [level]="3"
+      />
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
+}

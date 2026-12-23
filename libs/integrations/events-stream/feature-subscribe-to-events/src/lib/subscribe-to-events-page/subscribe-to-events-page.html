@@ -1,0 +1,26 @@
+<core-page-layout page="integrations/events-stream/subscribe-to-events">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Subscribe to events"
+      intro="Give an address, and we call it when things happen."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The subscription is saved. A test event follows."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'integrations/events-stream/event-type/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Subscribe" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

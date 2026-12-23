@@ -1,0 +1,33 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!facts().length) {
+    <ds-empty-state
+      [heading]="'The seller hasn’t said anything about this yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable striped>
+        <tbody>
+          @for (fact of facts(); track fact.name) {
+            <tr>
+              <th scope="row">{{ fact.name }}</th>
+              <td>{{ fact.value }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

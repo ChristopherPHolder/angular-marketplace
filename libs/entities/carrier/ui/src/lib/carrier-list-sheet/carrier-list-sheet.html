@@ -1,0 +1,46 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Carriers' | text
+      }}
+      ·
+      {{
+        carriers().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Carrier' | text }}</th>
+        <th scope="col">{{ 'Heaviest parcel' | text }}</th>
+        <th scope="col">{{ 'On time' | text }}</th>
+        <th scope="col">{{ 'Parcels can be followed' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Short code' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of carriers(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | carrierTitle }}</th>
+          <td>{{ one.maxWeight | number }}</td>
+          <td>{{ one.onTime | number }} %</td>
+          <td>{{ (one.tracking ? 'Yes' : 'No') | text }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.code }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().maxWeight | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

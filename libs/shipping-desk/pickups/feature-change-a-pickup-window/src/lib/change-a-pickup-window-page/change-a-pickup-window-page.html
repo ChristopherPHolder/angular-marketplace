@@ -1,0 +1,22 @@
+<core-page-layout page="shipping-desk/pickups/change-a-pickup-window">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change a pickup window"
+      intro="When the dock isn’t ready."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new window is requested."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/pickups">{{
+          'Carrier pickups' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Change it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

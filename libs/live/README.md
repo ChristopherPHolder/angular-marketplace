@@ -1,0 +1,53 @@
+# live
+
+One library with these parts. Import each by its own path, such as `@marketplace/live/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Sell and entertain in live shows (home). The routes.
+- [home/feature-live-now](home/feature-live-now/README.md): Sell and entertain in live shows (home). The "live now" page.
+- [home/data-access](home/data-access/README.md): Sell and entertain in live shows (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Sell and entertain in live shows (home). Fakes and sample data for tests.
+- [shows/feature-shell](shows/feature-shell/README.md): Sell and entertain in live shows (shows). The routes.
+- [shows/feature-shows](shows/feature-shows/README.md): Sell and entertain in live shows (shows). The "shows" page.
+- [shows/feature-show](shows/feature-show/README.md): Sell and entertain in live shows (shows). The "show" page.
+- [shows/data-access](shows/data-access/README.md): Sell and entertain in live shows (shows). Loads, keeps and changes it.
+- [shows/testing](shows/testing/README.md): Sell and entertain in live shows (shows). Fakes and sample data for tests.
+- [room/feature-shell](room/feature-shell/README.md): Sell and entertain in live shows (room). The routes.
+- [room/feature-watch-a-show](room/feature-watch-a-show/README.md): Sell and entertain in live shows (room). The "watch a show" page.
+- [room/data-access](room/data-access/README.md): Sell and entertain in live shows (room). Loads, keeps and changes it.
+- [room/testing](room/testing/README.md): Sell and entertain in live shows (room). Fakes and sample data for tests.
+- [replays/feature-shell](replays/feature-shell/README.md): Sell and entertain in live shows (replays). The routes.
+- [replays/feature-replays](replays/feature-replays/README.md): Sell and entertain in live shows (replays). The "replays" page.
+- [replays/feature-replay](replays/feature-replay/README.md): Sell and entertain in live shows (replays). The "replay" page.
+- [replays/data-access](replays/data-access/README.md): Sell and entertain in live shows (replays). Loads, keeps and changes it.
+- [replays/testing](replays/testing/README.md): Sell and entertain in live shows (replays). Fakes and sample data for tests.
+- [planning/feature-shell](planning/feature-shell/README.md): Sell and entertain in live shows (planning). The routes.
+- [planning/feature-my-shows](planning/feature-my-shows/README.md): Sell and entertain in live shows (planning). The "my shows" page.
+- [planning/feature-plan-a-show](planning/feature-plan-a-show/README.md): Sell and entertain in live shows (planning). The "plan a show" page.
+- [planning/feature-show-script](planning/feature-show-script/README.md): Sell and entertain in live shows (planning). The "show script" page.
+- [planning/data-access](planning/data-access/README.md): Sell and entertain in live shows (planning). Loads, keeps and changes it.
+- [planning/testing](planning/testing/README.md): Sell and entertain in live shows (planning). Fakes and sample data for tests.
+- [control-room/feature-shell](control-room/feature-shell/README.md): Sell and entertain in live shows (control room). The routes.
+- [control-room/feature-control-room](control-room/feature-control-room/README.md): Sell and entertain in live shows (control room). The "control room" page.
+- [control-room/feature-camera-check](control-room/feature-camera-check/README.md): Sell and entertain in live shows (control room). The "camera check" page.
+- [control-room/data-access](control-room/data-access/README.md): Sell and entertain in live shows (control room). Loads, keeps and changes it.
+- [control-room/testing](control-room/testing/README.md): Sell and entertain in live shows (control room). Fakes and sample data for tests.
+- [audience/feature-shell](audience/feature-shell/README.md): Sell and entertain in live shows (audience). The routes.
+- [audience/feature-audience-questions](audience/feature-audience-questions/README.md): Sell and entertain in live shows (audience). The "audience questions" page.
+- [audience/feature-audience-vote](audience/feature-audience-vote/README.md): Sell and entertain in live shows (audience). The "audience vote" page.
+- [audience/data-access](audience/data-access/README.md): Sell and entertain in live shows (audience). Loads, keeps and changes it.
+- [audience/testing](audience/testing/README.md): Sell and entertain in live shows (audience). Fakes and sample data for tests.
+- [moderation/feature-shell](moderation/feature-shell/README.md): Sell and entertain in live shows (moderation). The routes.
+- [moderation/feature-show-moderation](moderation/feature-show-moderation/README.md): Sell and entertain in live shows (moderation). The "show moderation" page.
+- [moderation/data-access](moderation/data-access/README.md): Sell and entertain in live shows (moderation). Loads, keeps and changes it.
+- [moderation/testing](moderation/testing/README.md): Sell and entertain in live shows (moderation). Fakes and sample data for tests.
+- [results/feature-shell](results/feature-shell/README.md): Sell and entertain in live shows (results). The routes.
+- [results/feature-show-results](results/feature-show-results/README.md): Sell and entertain in live shows (results). The "show results" page.
+- [results/data-access](results/data-access/README.md): Sell and entertain in live shows (results). Loads, keeps and changes it.
+- [results/testing](results/testing/README.md): Sell and entertain in live shows (results). Fakes and sample data for tests.
+- [hosts/feature-shell](hosts/feature-shell/README.md): Sell and entertain in live shows (hosts). The routes.
+- [hosts/feature-hosts](hosts/feature-hosts/README.md): Sell and entertain in live shows (hosts). The "hosts" page.
+- [hosts/feature-host](hosts/feature-host/README.md): Sell and entertain in live shows (hosts). The "host" page.
+- [hosts/feature-become-a-host](hosts/feature-become-a-host/README.md): Sell and entertain in live shows (hosts). The "become a host" page.
+- [hosts/data-access](hosts/data-access/README.md): Sell and entertain in live shows (hosts). Loads, keeps and changes it.
+- [hosts/testing](hosts/testing/README.md): Sell and entertain in live shows (hosts). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

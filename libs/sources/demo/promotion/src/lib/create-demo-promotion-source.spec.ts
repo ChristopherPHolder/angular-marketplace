@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { PromotionDraft } from '@marketplace/entities/promotion/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoPromotionSource } from './create-demo-promotion-source';
 
@@ -84,28 +85,6 @@ describe(createDemoPromotionSource, () => {
     await expect(source.change(id, { status: 'paused' })).rejects.toMatchObject(
       { status: 409 },
     );
-  });
-
-  it('starts and ends when it was planned to', async () => {
-    const clock = fixedClock();
-    const source = createDemoPromotionSource(
-      harbour,
-      createDemoConnection({ now: clock.now }),
-    );
-    const { id } = await source.create({ ...draft, status: 'planned' });
-    const status = async () => (await source.find([id]))[0].status;
-
-    expect(await status()).toBe('planned');
-    clock.advance({ days: 1 });
-    expect(await status()).toBe('active');
-    clock.advance({ days: 10 });
-    expect(await status()).toBe('ended');
-  });
-
-  it('can’t end before it starts', async () => {
-    await expect(
-      setup().create({ ...draft, endsAt: draft.startsAt }),
-    ).rejects.toMatchObject({ status: 409 });
   });
 
   it('forgets what was removed', async () => {

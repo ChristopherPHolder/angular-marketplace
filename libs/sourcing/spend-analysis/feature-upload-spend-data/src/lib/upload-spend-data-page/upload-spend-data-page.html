@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/spend-analysis/upload-spend-data">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Upload spend data"
+      intro="Bring invoice lines from your finance system."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We are reading the data. Classification follows."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/spend-analysis">{{
+          'Spend records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the upload"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

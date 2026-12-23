@@ -27,6 +27,7 @@ import {
   NOTIFICATION_TONE_OPTIONS,
   NotificationStatus,
 } from '@marketplace/entities/notification/model';
+import { NotificationWays } from '@marketplace/entities/notification/ui';
 import { SavedSearchesStore } from '@marketplace/search/saved-searches/data-access';
 import { SavedSearchesPageTable } from '../saved-searches-page-table/saved-searches-page-table';
 
@@ -57,6 +58,7 @@ const FILTERS: readonly ListFilter[] = [
     ListPages,
     ListToolbar,
     LoadingState,
+    NotificationWays,
     PageHeading,
     PageLayout,
     SavedSearchesPageTable,
@@ -111,5 +113,12 @@ export class SavedSearchesPage {
   protected async removeAll(): Promise<void> {
     if (await this.work.run(() => this.store.remove(this.chosen())))
       this.chosen.set(NOTHING_SELECTED);
+  }
+  protected moveThese(
+    ids: readonly string[],
+    status: NotificationStatus,
+  ): Promise<void> {
+    this.chosen.set(new Set(ids));
+    return this.moveAll(status);
   }
 }

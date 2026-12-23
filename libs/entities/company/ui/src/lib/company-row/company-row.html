@@ -1,0 +1,44 @@
+<ds-avatar
+  class="mark"
+  [name]="company() | companyTitle"
+  [image]="company().logo?.src ?? ''"
+  size="medium"
+  shape="square"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ company() | companyTitle }}</a>
+  } @else {
+    <span>{{ company() | companyTitle }}</span>
+  }
+  <span class="subtitle">{{ company().contactName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Industry' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="industryOption().tone">{{
+        industryOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let managerNameValue = company().managerName;
+  @if (managerNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Looked after by' | text }}</dt>
+      <dd>{{ managerNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'With us since' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="company().since">{{
+        company().since | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-company-label [company]="company()" />
+</div>
+<ng-content select="[slot=actions]" />

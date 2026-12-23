@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="shield" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ cover() | coverTitle }}</a>
+      } @else {
+        <span>{{ cover() | coverTitle }}</span>
+      }
+      @let listingNameValue = cover().listingName;
+      @if (listingNameValue !== undefined) {
+        <span class="subtitle">{{ listingNameValue }}</span>
+      }
+    </div>
+    <entity-cover-label [cover]="cover()" />
+  </div>
+  <entity-cover-highlight [cover]="cover()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'From' | text }}
+      <time [attr.datetime]="cover().startsAt">{{
+        cover().startsAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

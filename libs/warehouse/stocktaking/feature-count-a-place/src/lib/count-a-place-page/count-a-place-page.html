@@ -1,0 +1,26 @@
+<core-page-layout page="warehouse/stocktaking/count-a-place">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Count a place"
+      intro="Count without looking at what the system says."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. Differences appear in their own list."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="warehouse/stocktaking">{{
+          'Stock counts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the count"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

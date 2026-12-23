@@ -1,0 +1,101 @@
+# reporting
+
+One library with these parts. Import each by its own path, such as `@marketplace/reporting/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Build reports and send them where they are needed (home). The routes.
+- [home/feature-report-library](home/feature-report-library/README.md): Build reports and send them where they are needed (home). The "report library" page.
+- [home/feature-report-view](home/feature-report-view/README.md): Build reports and send them where they are needed (home). The "report view" page.
+- [home/feature-create-a-report](home/feature-create-a-report/README.md): Build reports and send them where they are needed (home). The "create a report" page.
+- [home/feature-reporting-overview](home/feature-reporting-overview/README.md): Build reports and send them where they are needed (home). The "reporting overview" page.
+- [home/feature-organise-folders](home/feature-organise-folders/README.md): Build reports and send them where they are needed (home). The "organise folders" page.
+- [home/data-access](home/data-access/README.md): Build reports and send them where they are needed (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Build reports and send them where they are needed (home). Fakes and sample data for tests.
+- [builder/feature-shell](builder/feature-shell/README.md): Build reports and send them where they are needed (builder). The routes.
+- [builder/feature-report-drafts](builder/feature-report-drafts/README.md): Build reports and send them where they are needed (builder). The "report drafts" page.
+- [builder/feature-report-draft](builder/feature-report-draft/README.md): Build reports and send them where they are needed (builder). The "report draft" page.
+- [builder/feature-pick-columns-and-filters](builder/feature-pick-columns-and-filters/README.md): Build reports and send them where they are needed (builder). The "pick columns and filters" page.
+- [builder/feature-column-usage](builder/feature-column-usage/README.md): Build reports and send them where they are needed (builder). The "column usage" page.
+- [builder/feature-add-a-calculated-field](builder/feature-add-a-calculated-field/README.md): Build reports and send them where they are needed (builder). The "add a calculated field" page.
+- [builder/data-access](builder/data-access/README.md): Build reports and send them where they are needed (builder). Loads, keeps and changes it.
+- [builder/testing](builder/testing/README.md): Build reports and send them where they are needed (builder). Fakes and sample data for tests.
+- [dashboards-studio/feature-shell](dashboards-studio/feature-shell/README.md): Build reports and send them where they are needed (dashboards studio). The routes.
+- [dashboards-studio/feature-custom-dashboards](dashboards-studio/feature-custom-dashboards/README.md): Build reports and send them where they are needed (dashboards studio). The "custom dashboards" page.
+- [dashboards-studio/feature-custom-dashboard](dashboards-studio/feature-custom-dashboard/README.md): Build reports and send them where they are needed (dashboards studio). The "custom dashboard" page.
+- [dashboards-studio/feature-design-a-dashboard](dashboards-studio/feature-design-a-dashboard/README.md): Build reports and send them where they are needed (dashboards studio). The "design a dashboard" page.
+- [dashboards-studio/feature-dashboard-adoption](dashboards-studio/feature-dashboard-adoption/README.md): Build reports and send them where they are needed (dashboards studio). The "dashboard adoption" page.
+- [dashboards-studio/feature-share-a-dashboard](dashboards-studio/feature-share-a-dashboard/README.md): Build reports and send them where they are needed (dashboards studio). The "share a dashboard" page.
+- [dashboards-studio/data-access](dashboards-studio/data-access/README.md): Build reports and send them where they are needed (dashboards studio). Loads, keeps and changes it.
+- [dashboards-studio/testing](dashboards-studio/testing/README.md): Build reports and send them where they are needed (dashboards studio). Fakes and sample data for tests.
+- [schedules/feature-shell](schedules/feature-shell/README.md): Build reports and send them where they are needed (schedules). The routes.
+- [schedules/feature-scheduled-reports](schedules/feature-scheduled-reports/README.md): Build reports and send them where they are needed (schedules). The "scheduled reports" page.
+- [schedules/feature-scheduled-report](schedules/feature-scheduled-report/README.md): Build reports and send them where they are needed (schedules). The "scheduled report" page.
+- [schedules/feature-schedule-a-report](schedules/feature-schedule-a-report/README.md): Build reports and send them where they are needed (schedules). The "schedule a report" page.
+- [schedules/feature-delivery-success](schedules/feature-delivery-success/README.md): Build reports and send them where they are needed (schedules). The "delivery success" page.
+- [schedules/feature-add-recipients](schedules/feature-add-recipients/README.md): Build reports and send them where they are needed (schedules). The "add recipients" page.
+- [schedules/data-access](schedules/data-access/README.md): Build reports and send them where they are needed (schedules). Loads, keeps and changes it.
+- [schedules/testing](schedules/testing/README.md): Build reports and send them where they are needed (schedules). Fakes and sample data for tests.
+- [data-exports/feature-shell](data-exports/feature-shell/README.md): Build reports and send them where they are needed (data exports). The routes.
+- [data-exports/feature-exports](data-exports/feature-exports/README.md): Build reports and send them where they are needed (data exports). The "exports" page.
+- [data-exports/feature-export-job](data-exports/feature-export-job/README.md): Build reports and send them where they are needed (data exports). The "export job" page.
+- [data-exports/feature-request-an-export](data-exports/feature-request-an-export/README.md): Build reports and send them where they are needed (data exports). The "request an export" page.
+- [data-exports/feature-export-volume](data-exports/feature-export-volume/README.md): Build reports and send them where they are needed (data exports). The "export volume" page.
+- [data-exports/feature-choose-an-export-format](data-exports/feature-choose-an-export-format/README.md): Build reports and send them where they are needed (data exports). The "choose an export format" page.
+- [data-exports/data-access](data-exports/data-access/README.md): Build reports and send them where they are needed (data exports). Loads, keeps and changes it.
+- [data-exports/testing](data-exports/testing/README.md): Build reports and send them where they are needed (data exports). Fakes and sample data for tests.
+- [data-sources/feature-shell](data-sources/feature-shell/README.md): Build reports and send them where they are needed (data sources). The routes.
+- [data-sources/feature-report-datasets](data-sources/feature-report-datasets/README.md): Build reports and send them where they are needed (data sources). The "report datasets" page.
+- [data-sources/feature-report-dataset](data-sources/feature-report-dataset/README.md): Build reports and send them where they are needed (data sources). The "report dataset" page.
+- [data-sources/feature-add-a-dataset](data-sources/feature-add-a-dataset/README.md): Build reports and send them where they are needed (data sources). The "add a dataset" page.
+- [data-sources/feature-dataset-freshness](data-sources/feature-dataset-freshness/README.md): Build reports and send them where they are needed (data sources). The "dataset freshness" page.
+- [data-sources/feature-join-two-datasets](data-sources/feature-join-two-datasets/README.md): Build reports and send them where they are needed (data sources). The "join two datasets" page.
+- [data-sources/data-access](data-sources/data-access/README.md): Build reports and send them where they are needed (data sources). Loads, keeps and changes it.
+- [data-sources/testing](data-sources/testing/README.md): Build reports and send them where they are needed (data sources). Fakes and sample data for tests.
+- [metric-definitions/feature-shell](metric-definitions/feature-shell/README.md): Build reports and send them where they are needed (metric definitions). The routes.
+- [metric-definitions/feature-defined-figures](metric-definitions/feature-defined-figures/README.md): Build reports and send them where they are needed (metric definitions). The "defined figures" page.
+- [metric-definitions/feature-defined-figure](metric-definitions/feature-defined-figure/README.md): Build reports and send them where they are needed (metric definitions). The "defined figure" page.
+- [metric-definitions/feature-define-a-figure](metric-definitions/feature-define-a-figure/README.md): Build reports and send them where they are needed (metric definitions). The "define a figure" page.
+- [metric-definitions/feature-figure-usage](metric-definitions/feature-figure-usage/README.md): Build reports and send them where they are needed (metric definitions). The "figure usage" page.
+- [metric-definitions/feature-propose-a-change-to-a-figure](metric-definitions/feature-propose-a-change-to-a-figure/README.md): Build reports and send them where they are needed (metric definitions). The "propose a change to a figure" page.
+- [metric-definitions/data-access](metric-definitions/data-access/README.md): Build reports and send them where they are needed (metric definitions). Loads, keeps and changes it.
+- [metric-definitions/testing](metric-definitions/testing/README.md): Build reports and send them where they are needed (metric definitions). Fakes and sample data for tests.
+- [targets/feature-shell](targets/feature-shell/README.md): Build reports and send them where they are needed (targets). The routes.
+- [targets/feature-targets](targets/feature-targets/README.md): Build reports and send them where they are needed (targets). The "targets" page.
+- [targets/feature-target](targets/feature-target/README.md): Build reports and send them where they are needed (targets). The "target" page.
+- [targets/feature-set-a-target](targets/feature-set-a-target/README.md): Build reports and send them where they are needed (targets). The "set a target" page.
+- [targets/feature-target-progress](targets/feature-target-progress/README.md): Build reports and send them where they are needed (targets). The "target progress" page.
+- [targets/feature-revise-a-target](targets/feature-revise-a-target/README.md): Build reports and send them where they are needed (targets). The "revise a target" page.
+- [targets/data-access](targets/data-access/README.md): Build reports and send them where they are needed (targets). Loads, keeps and changes it.
+- [targets/testing](targets/testing/README.md): Build reports and send them where they are needed (targets). Fakes and sample data for tests.
+- [alerts-on-data/feature-shell](alerts-on-data/feature-shell/README.md): Build reports and send them where they are needed (alerts on data). The routes.
+- [alerts-on-data/feature-data-alerts](alerts-on-data/feature-data-alerts/README.md): Build reports and send them where they are needed (alerts on data). The "data alerts" page.
+- [alerts-on-data/feature-data-alert](alerts-on-data/feature-data-alert/README.md): Build reports and send them where they are needed (alerts on data). The "data alert" page.
+- [alerts-on-data/feature-watch-a-figure](alerts-on-data/feature-watch-a-figure/README.md): Build reports and send them where they are needed (alerts on data). The "watch a figure" page.
+- [alerts-on-data/feature-alert-activity](alerts-on-data/feature-alert-activity/README.md): Build reports and send them where they are needed (alerts on data). The "alert activity" page.
+- [alerts-on-data/feature-tune-a-threshold](alerts-on-data/feature-tune-a-threshold/README.md): Build reports and send them where they are needed (alerts on data). The "tune a threshold" page.
+- [alerts-on-data/data-access](alerts-on-data/data-access/README.md): Build reports and send them where they are needed (alerts on data). Loads, keeps and changes it.
+- [alerts-on-data/testing](alerts-on-data/testing/README.md): Build reports and send them where they are needed (alerts on data). Fakes and sample data for tests.
+- [commentary/feature-shell](commentary/feature-shell/README.md): Build reports and send them where they are needed (commentary). The routes.
+- [commentary/feature-report-notes](commentary/feature-report-notes/README.md): Build reports and send them where they are needed (commentary). The "report notes" page.
+- [commentary/feature-report-note](commentary/feature-report-note/README.md): Build reports and send them where they are needed (commentary). The "report note" page.
+- [commentary/feature-annotate-a-report](commentary/feature-annotate-a-report/README.md): Build reports and send them where they are needed (commentary). The "annotate a report" page.
+- [commentary/feature-discussion-activity](commentary/feature-discussion-activity/README.md): Build reports and send them where they are needed (commentary). The "discussion activity" page.
+- [commentary/feature-ask-about-a-figure](commentary/feature-ask-about-a-figure/README.md): Build reports and send them where they are needed (commentary). The "ask about a figure" page.
+- [commentary/data-access](commentary/data-access/README.md): Build reports and send them where they are needed (commentary). Loads, keeps and changes it.
+- [commentary/testing](commentary/testing/README.md): Build reports and send them where they are needed (commentary). Fakes and sample data for tests.
+- [statements-pack/feature-shell](statements-pack/feature-shell/README.md): Build reports and send them where they are needed (statements pack). The routes.
+- [statements-pack/feature-board-packs](statements-pack/feature-board-packs/README.md): Build reports and send them where they are needed (statements pack). The "board packs" page.
+- [statements-pack/feature-board-pack](statements-pack/feature-board-pack/README.md): Build reports and send them where they are needed (statements pack). The "board pack" page.
+- [statements-pack/feature-assemble-a-board-pack](statements-pack/feature-assemble-a-board-pack/README.md): Build reports and send them where they are needed (statements pack). The "assemble a board pack" page.
+- [statements-pack/feature-pack-readiness](statements-pack/feature-pack-readiness/README.md): Build reports and send them where they are needed (statements pack). The "pack readiness" page.
+- [statements-pack/feature-add-commentary](statements-pack/feature-add-commentary/README.md): Build reports and send them where they are needed (statements pack). The "add commentary" page.
+- [statements-pack/data-access](statements-pack/data-access/README.md): Build reports and send them where they are needed (statements pack). Loads, keeps and changes it.
+- [statements-pack/testing](statements-pack/testing/README.md): Build reports and send them where they are needed (statements pack). Fakes and sample data for tests.
+- [access-to-data/feature-shell](access-to-data/feature-shell/README.md): Build reports and send them where they are needed (access to data). The routes.
+- [access-to-data/feature-report-permissions](access-to-data/feature-report-permissions/README.md): Build reports and send them where they are needed (access to data). The "report permissions" page.
+- [access-to-data/feature-report-permission](access-to-data/feature-report-permission/README.md): Build reports and send them where they are needed (access to data). The "report permission" page.
+- [access-to-data/feature-grant-report-access](access-to-data/feature-grant-report-access/README.md): Build reports and send them where they are needed (access to data). The "grant report access" page.
+- [access-to-data/feature-sensitive-data-reach](access-to-data/feature-sensitive-data-reach/README.md): Build reports and send them where they are needed (access to data). The "sensitive data reach" page.
+- [access-to-data/feature-mask-a-column](access-to-data/feature-mask-a-column/README.md): Build reports and send them where they are needed (access to data). The "mask a column" page.
+- [access-to-data/data-access](access-to-data/data-access/README.md): Build reports and send them where they are needed (access to data). Loads, keeps and changes it.
+- [access-to-data/testing](access-to-data/testing/README.md): Build reports and send them where they are needed (access to data). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

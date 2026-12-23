@@ -1,0 +1,25 @@
+<core-page-layout
+  page="procurement/blanket-orders/call-off-a-quantity"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Call off a quantity"
+      intro="Take a part of what was agreed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The call is sent to the supplier."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/blanket-orders">{{
+          'Blanket orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Call it off" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

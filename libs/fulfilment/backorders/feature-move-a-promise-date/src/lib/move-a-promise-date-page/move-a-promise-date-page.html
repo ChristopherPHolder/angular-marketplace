@@ -1,0 +1,29 @@
+<core-page-layout
+  page="fulfilment/backorders/move-a-promise-date"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Move a promise date"
+      intro="Better to say it early than to miss it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The customer is told the new day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/backorders">{{
+          'Backorders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Move the date"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

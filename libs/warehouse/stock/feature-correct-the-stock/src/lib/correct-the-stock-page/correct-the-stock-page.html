@@ -1,0 +1,20 @@
+<core-page-layout page="warehouse/stock/correct-the-stock">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Correct the stock"
+      intro="Only for what you have counted yourself."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Corrected. The change is noted with your name."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="warehouse/stock">{{ 'Stock' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Correct it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

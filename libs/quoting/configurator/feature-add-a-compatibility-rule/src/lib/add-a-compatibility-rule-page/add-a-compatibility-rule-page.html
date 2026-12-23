@@ -1,0 +1,26 @@
+<core-page-layout page="quoting/configurator/add-a-compatibility-rule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a compatibility rule"
+      intro="Stop combinations that cannot be built."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The configurator now checks it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/configurator">{{
+          'Configurable offers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

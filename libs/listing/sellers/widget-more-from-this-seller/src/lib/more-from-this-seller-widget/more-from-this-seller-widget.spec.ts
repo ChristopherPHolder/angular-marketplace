@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   ListingRepositoryFake,
@@ -96,6 +97,7 @@ describe(MoreFromThisSellerWidget, () => {
         provideWidget({ context: { listingId: 'demo:4' }, ...placed }),
         provideSellersFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

@@ -1,0 +1,42 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Live show' | text }} · {{ liveShow().id }}</p>
+    <h2>{{ liveShow() | liveShowTitle }}</h2>
+    <entity-live-show-label [liveShow]="liveShow()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ liveShow().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Starts' | text }}</th>
+        <td>{{ liveShow().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Planned length' | text }}</th>
+        <td>{{ liveShow().minutes | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Chat open' | text }}</th>
+        <td>{{ (liveShow().chat ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Viewers' | text }}</th>
+        <td>{{ liveShow().viewers | number }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (liveShow().description !== undefined) {
+    <section>
+      <h3>{{ 'What it is about' | text }}</h3>
+      <p>{{ liveShow().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

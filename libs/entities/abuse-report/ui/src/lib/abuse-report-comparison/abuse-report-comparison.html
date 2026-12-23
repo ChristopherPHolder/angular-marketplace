@@ -1,0 +1,94 @@
+<fieldset>
+  <legend>{{ 'Choose up to four reports' | text }}</legend>
+  @for (one of abuseReports(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | abuseReportTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Report' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | abuseReportTitle
+                }}</a>
+              } @else {
+                <span>{{ one | abuseReportTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('subject')) {
+          <tr>
+            <th scope="row">{{ 'Reported' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                {{ words(ABUSE_REPORT_SUBJECT_OPTIONS, one.subject) | text }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('reason')) {
+          <tr>
+            <th scope="row">{{ 'Reason' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                {{ words(ABUSE_REPORT_REASON_OPTIONS, one.reason) | text }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('reportedAt')) {
+          <tr>
+            <th scope="row">{{ 'Reported' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.reportedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('priority')) {
+          <tr>
+            <th scope="row">{{ 'Priority' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                {{ words(ABUSE_REPORT_PRIORITY_OPTIONS, one.priority) | text }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('subjectText')) {
+          <tr>
+            <th scope="row">{{ 'What is reported' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.subjectText }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

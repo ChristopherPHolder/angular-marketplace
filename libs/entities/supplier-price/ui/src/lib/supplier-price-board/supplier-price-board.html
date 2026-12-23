@@ -1,0 +1,40 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">
+        {{ { amount: column.sum, currency: currency() } | money }}
+      </p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | supplierPriceTitle
+                }}</a>
+              } @else {
+                <span>{{ one | supplierPriceTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.price | money }}</span>
+            @if (one.validUntil !== undefined) {
+              <span class="muted"
+                >{{ 'Valid until' | text }}: {{ one.validUntil | date }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'From this many' | text }}:
+              {{ one.minimumQuantity | number }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No supplier prices here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

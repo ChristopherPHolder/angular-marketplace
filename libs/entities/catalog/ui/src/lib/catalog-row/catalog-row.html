@@ -1,0 +1,38 @@
+<span class="mark icon"><ds-icon name="file" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ catalog() | catalogTitle }}</a>
+  } @else {
+    <span>{{ catalog() | catalogTitle }}</span>
+  }
+  @let companyNameValue = catalog().companyName;
+  @if (companyNameValue !== undefined) {
+    <span class="subtitle">{{ companyNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'What is in it' | text }}</dt>
+    <dd>{{ catalog().listingIds.length | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="languageOption().tone">{{
+        languageOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="catalog().updatedAt">{{
+        catalog().updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-catalog-label [catalog]="catalog()" />
+</div>
+<ng-content select="[slot=actions]" />

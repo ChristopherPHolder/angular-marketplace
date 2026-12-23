@@ -9,8 +9,8 @@ import { PlacesStore } from './places-store';
 
 describe(PlacesStore, () => {
   it('lists what is there, and nothing while there is no request', async () => {
-    const { store, storeFake } = createStore();
-    storeFake.setStores(storeMother.list(3));
+    const { store, shopFake } = createStore();
+    shopFake.setStores(storeMother.list(3));
 
     const page = TestBed.runInInjectionContext(() =>
       store.stores(() => ({ pageSize: 2 })),
@@ -32,7 +32,7 @@ describe(PlacesStore, () => {
     });
     return {
       store: TestBed.inject(PlacesStore),
-      storeFake: TestBed.inject(StoreRepositoryFake),
+      shopFake: TestBed.inject(StoreRepositoryFake),
     };
   }
 });

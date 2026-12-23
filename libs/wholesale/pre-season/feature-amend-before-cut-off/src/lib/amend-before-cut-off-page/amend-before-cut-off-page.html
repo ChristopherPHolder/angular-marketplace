@@ -1,0 +1,29 @@
+<core-page-layout
+  page="wholesale/pre-season/amend-before-cut-off"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Amend before cut-off"
+      intro="Quantities can move until production starts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The change is recorded on your season order."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/pre-season">{{
+          'Season orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the change"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

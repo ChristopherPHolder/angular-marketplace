@@ -1,0 +1,24 @@
+@if (shipments.hasValue()) {
+  @if (!shipments.value().items.length) {
+    <ds-empty-state [heading]="'You have no stops left' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="truck" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ shipments.value().items[0] | shipmentTitle }}</h2>
+
+        <a dsButton size="large" [coreMarketLink]="'fleet/my-tour'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (shipments.error()) {
+  <core-error-message
+    message="We couldn’t load the deliveries"
+    (retry)="shipments.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

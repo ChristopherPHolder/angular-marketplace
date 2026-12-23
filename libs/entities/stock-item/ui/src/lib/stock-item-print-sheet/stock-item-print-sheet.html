@@ -1,0 +1,67 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Stock item' | text }} · {{ stockItem().id }}</p>
+    <h2>{{ stockItem() | stockItemTitle }}</h2>
+    <entity-stock-item-label [stockItem]="stockItem()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Item number' | text }}</th>
+        <td>{{ stockItem().itemNumber }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'In stock' | text }}</th>
+        <td>{{ stockItem().quantity | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Promised' | text }}</th>
+        <td>{{ stockItem().reserved | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'On its way' | text }}</th>
+        <td>{{ stockItem().onOrder | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Reorder at' | text }}</th>
+        <td>{{ stockItem().reorderAt | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Fill up to' | text }}</th>
+        <td>{{ stockItem().reorderTo | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Cost of one' | text }}</th>
+        <td>{{ stockItem().unitCost | money }}</td>
+      </tr>
+      @if (stockItem().batch !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Batch' | text }}</th>
+          <td>{{ stockItem().batch }}</td>
+        </tr>
+      }
+      @if (stockItem().bestBefore !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Best before' | text }}</th>
+          <td>{{ stockItem().bestBefore | date }}</td>
+        </tr>
+      }
+      @if (stockItem().countedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Last counted' | text }}</th>
+          <td>{{ stockItem().countedAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Updated' | text }}</th>
+        <td>{{ stockItem().updatedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

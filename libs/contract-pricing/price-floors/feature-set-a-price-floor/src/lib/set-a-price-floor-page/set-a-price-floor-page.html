@@ -1,0 +1,26 @@
+<core-page-layout page="contract-pricing/price-floors/set-a-price-floor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a price floor"
+      intro="Protect the margin with a hard lower limit."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Quotes below it are stopped from now on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/price-floors">{{
+          'Price floors' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the floor"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

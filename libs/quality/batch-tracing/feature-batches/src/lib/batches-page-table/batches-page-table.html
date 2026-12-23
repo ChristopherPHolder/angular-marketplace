@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Batches' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Stock movement' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="movedAt">{{ 'When' | text }}</th>
+        <th dsSortHeader="quantity" data-numeric>{{ 'How many' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (stockMovement of items(); track stockMovement.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(stockMovement.id)"
+              [label]="stockMovement | stockMovementTitle"
+              (checkedChange)="choose(stockMovement.id)"
+            />
+          </td>
+          <th scope="row">
+            <quality-batches-page-item [stockMovement]="stockMovement" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-stock-movement-label [stockMovement]="stockMovement" />
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ stockMovement.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'When' | text">
+            <time [attr.datetime]="stockMovement.movedAt">{{
+              stockMovement.movedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'How many' | text" data-numeric>
+            {{ stockMovement.quantity | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,33 @@
+<core-page-layout
+  page="contract-pricing/discount-agreements/draft-a-discount-agreement"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Draft a discount agreement"
+      intro="Put a promised discount on paper."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The draft is saved for review."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'contract-pricing/discount-agreements/discount-agreement/' +
+            createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the draft"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

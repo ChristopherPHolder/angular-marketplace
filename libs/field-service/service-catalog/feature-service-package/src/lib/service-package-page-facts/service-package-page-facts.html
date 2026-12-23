@@ -1,0 +1,25 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = chosenPlan();
+<dl>
+  <div>
+    <dt>{{ 'Paid' | text }}</dt>
+    <dd>{{ shown.period | choice: periodOptions }}</dd>
+  </div>
+  @if (shown.features.length) {
+    <div>
+      <dt>{{ 'What is in it' | text }}</dt>
+      <dd>{{ shown.features.join(', ') }}</dd>
+    </div>
+  }
+  @if (shown.trialDays) {
+    <div>
+      <dt>{{ 'Free to try' | text }}</dt>
+      <dd>
+        {{
+          shown.trialDays
+            | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+</dl>

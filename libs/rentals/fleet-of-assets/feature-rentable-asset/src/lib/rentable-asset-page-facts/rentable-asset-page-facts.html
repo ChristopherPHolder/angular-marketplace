@@ -1,0 +1,40 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = asset();
+<dl>
+  <div>
+    <dt>{{ 'Label number' | text }}</dt>
+    <dd>{{ shown.tag }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  @if (shown.storeId) {
+    <div>
+      <dt>{{ 'Kept at' | text }}</dt>
+      <dd>
+        <span>{{ shown.storeName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.deposit.amount) {
+    <div>
+      <dt>{{ 'Deposit' | text }}</dt>
+      <dd>{{ shown.deposit | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Condition' | text }}</dt>
+    <dd>{{ shown.condition | choice: conditionOptions }}</dd>
+  </div>
+  @if (shown.serviceDueAt) {
+    <div>
+      <dt>{{ 'Service due' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.serviceDueAt">{{
+          shown.serviceDueAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/availability-calendar/block-dates">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Block dates"
+      intro="Keep an asset off the calendar, for repairs or your own use."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The days are blocked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/availability-calendar">{{
+          'Reservations ahead' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Block these days"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

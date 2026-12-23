@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+import { pageLayout } from '@marketplace/core/layout/data-access';
+import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { signedInGuard } from '@marketplace/core/session/data-access';
+
+/**
+ * Things that belong together.
+ * Where a market switched it off, these pages don’t exist.
+ */
+export const routes: Routes = [
+  {
+    path: '',
+    canMatch: [moduleGuard('product/sets')],
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'My collection',
+        canMatch: [signedInGuard],
+        resolve: { page: pageLayout('product/sets/my-collection') },
+        loadComponent: async () =>
+          (await import('@marketplace/product/sets/feature-my-collection'))
+            .MyCollectionPage,
+      },
+    ],
+  },
+];

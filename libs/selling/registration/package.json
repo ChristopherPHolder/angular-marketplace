@@ -10,6 +10,7 @@
     "@marketplace/selling/offers-received": "0.0.1",
     "@marketplace/selling/onboarding": "0.0.1",
     "@marketplace/selling/overview": "0.0.1",
+    "@marketplace/selling/plans": "0.0.1",
     "@marketplace/selling/promotions": "0.0.1",
     "@marketplace/selling/repricing": "0.0.1",
     "@marketplace/selling/reputation": "0.0.1",

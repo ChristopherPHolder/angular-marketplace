@@ -1,0 +1,22 @@
+<core-page-layout page="integrations/field-mappings/add-a-value-translation">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a value translation"
+      intro="Their ”XL” may be our ”Extra large”."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The translation applies from the next run."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/field-mappings">{{
+          'Field mappings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

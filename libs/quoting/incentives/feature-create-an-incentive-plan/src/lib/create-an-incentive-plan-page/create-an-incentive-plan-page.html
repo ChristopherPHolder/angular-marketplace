@@ -1,0 +1,26 @@
+<core-page-layout page="quoting/incentives/create-an-incentive-plan">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create an incentive plan"
+      intro="Say which results are rewarded."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The plan is ready. Announce it next."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/incentives">{{
+          'Sales incentives' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

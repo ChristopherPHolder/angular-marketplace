@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Data rooms' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="room">{{ 'Room' | text }}</th>
+        <th dsSortHeader="papers" data-numeric>{{ 'Papers' | text }}</th>
+        <th dsSortHeader="people" data-numeric>{{ 'People' | text }}</th>
+        <th dsSortHeader="closes">{{ 'Closes' | text }}</th>
+        <th dsSortHeader="open">{{ 'Open' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.room }}</th>
+          <td [attr.data-label]="'Papers' | text" data-numeric>
+            {{ row.papers | number }}
+          </td>
+          <td [attr.data-label]="'People' | text" data-numeric>
+            {{ row.people | number }}
+          </td>
+          <td [attr.data-label]="'Closes' | text">
+            <time [attr.datetime]="row.closes">{{ row.closes | date }}</time>
+          </td>
+          <td [attr.data-label]="'Open' | text">
+            <ds-switch
+              [checked]="row.open"
+              [disabled]="!canEdit()"
+              [label]="row.room + ': ' + ('Open' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.room }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

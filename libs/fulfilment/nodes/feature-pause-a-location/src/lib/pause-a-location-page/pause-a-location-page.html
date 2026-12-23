@@ -1,0 +1,22 @@
+<core-page-layout page="fulfilment/nodes/pause-a-location">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pause a location"
+      intro="For a stocktake, a broken door or a storm."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="No new orders go there until it resumes."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/nodes">{{
+          'Fulfilment locations' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Pause it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

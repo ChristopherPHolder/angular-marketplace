@@ -1,0 +1,29 @@
+<span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ goal() | goalTitle }}</a>
+  } @else {
+    <span>{{ goal() | goalTitle }}</span>
+  }
+  <span class="subtitle">{{ goal().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'So far' | text }}</dt>
+    <dd>{{ goal().current | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Target' | text }}</dt>
+    <dd>{{ goal().target | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Until' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="goal().dueAt">{{ goal().dueAt | date }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-goal-label [goal]="goal()" />
+</div>
+<ng-content select="[slot=actions]" />

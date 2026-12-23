@@ -1,0 +1,72 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Documents' | text
+      }}
+      ·
+      {{
+        documents().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Document' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Who can see it' | text }}</th>
+        <th scope="col">{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Valid from' | text }}</th>
+        <th scope="col">{{ 'About what' | text }}</th>
+        <th scope="col">{{ 'Version' | text }}</th>
+        <th scope="col">{{ 'Valid until' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of documents(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | documentTitle }}</th>
+          <td>{{ words(DOCUMENT_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>
+            @if (one.visibility !== undefined) {
+              {{ words(DOCUMENT_VISIBILITY_OPTIONS, one.visibility) | text }}
+            }
+          </td>
+          <td>
+            @if (one.amount !== undefined) {
+              {{ one.amount | money }}
+            }
+          </td>
+          <td>
+            @if (one.startsAt !== undefined) {
+              {{ one.startsAt | date }}
+            }
+          </td>
+          <td>
+            @if (one.aboutKind !== undefined) {
+              {{ words(DOCUMENT_ABOUT_KIND_OPTIONS, one.aboutKind) | text }}
+            }
+          </td>
+          <td>{{ one.version | number }}</td>
+          <td>
+            @if (one.endsAt !== undefined) {
+              {{ one.endsAt | date }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().version | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

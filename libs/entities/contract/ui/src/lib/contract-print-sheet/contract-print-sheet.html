@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Contract' | text }} · {{ contract().id }}</p>
+    <h2>{{ contract() | contractTitle }}</h2>
+    <entity-contract-label [contract]="contract()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ contract().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Contract number' | text }}</th>
+        <td>{{ contract().number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(CONTRACT_KIND_OPTIONS, contract().kind) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Worth' | text }}</th>
+        <td>{{ contract().value | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Starts' | text }}</th>
+        <td>{{ contract().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Ends' | text }}</th>
+        <td>{{ contract().endsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Notice' | text }}</th>
+        <td>{{ contract().noticeDays | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Renews by itself' | text }}</th>
+        <td>{{ (contract().renews ? 'Yes' : 'No') | text }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

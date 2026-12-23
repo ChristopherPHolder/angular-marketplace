@@ -1,0 +1,24 @@
+<core-page-layout page="communication/cases/contact-us">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Contact us"
+      intro="A person reads it, and answers within a day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We have your message, and answer within a day."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'communication/cases/case/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Send it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

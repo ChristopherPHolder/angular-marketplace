@@ -1,0 +1,26 @@
+<core-page-layout
+  page="account/verification/business-check"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Business check"
+      intro="For those who sell as a company."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We have everything. The check takes about two days."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send for checking"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

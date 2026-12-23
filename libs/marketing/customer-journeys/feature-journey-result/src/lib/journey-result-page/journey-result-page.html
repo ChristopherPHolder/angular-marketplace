@@ -1,0 +1,76 @@
+<core-page-layout
+  page="marketing/customer-journeys/journey-result"
+  [context]="{ marketingCampaignId: id() }"
+>
+  @if (marketingCampaign.hasValue()) {
+    @let shown = marketingCampaign.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | marketingCampaignTitle"
+        back="marketing/customer-journeys"
+        backLabel="Customer journeys"
+        [cover]="shown.picture"
+      >
+        <entity-marketing-campaign-label state [marketingCampaign]="shown" />
+        <entity-marketing-campaign-highlight
+          summary
+          [marketingCampaign]="shown"
+        />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ marketingCampaignId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <marketing-journey-result-page-story [marketingCampaign]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-marketing-campaign-inspector
+        [marketingCampaign]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <marketing-journey-result-page-facts [marketingCampaign]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More marketing campaigns' | text }}</h2>
+        <core-arrangement even [label]="'More marketing campaigns' | text">
+          <entity-marketing-campaign-card
+            *coreEach="let marketingCampaign of others()"
+            [marketingCampaign]="marketingCampaign"
+            [link]="
+              'marketing/customer-journeys/journey-result/' +
+              marketingCampaign.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (marketingCampaign.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="marketingCampaign.error()"
+        (retry)="marketingCampaign.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

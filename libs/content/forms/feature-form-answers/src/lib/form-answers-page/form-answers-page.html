@@ -1,0 +1,54 @@
+<core-page-layout page="content/forms/form-answers">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Form answers"
+      intro="What people sent in, newest first."
+    />
+    <core-list-toolbar
+      searchLabel="Search in answers"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="formAnswers.hasValue() ? formAnswers.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (formAnswers.hasValue()) {
+      @let found = formAnswers.value();
+      @if (found.items.length) {
+        <entity-form-answer-ways [formAnswers]="found.items">
+          <content-form-answers-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-form-answer-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="message"
+          heading="No answers yet"
+          hint="New answers show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (formAnswers.error()) {
+      <core-error-message
+        message="We couldn’t load the answers"
+        (retry)="formAnswers.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Van stock' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Stock item' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="unitCost" data-numeric>{{ 'Cost of one' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Updated' | text }}</th>
+        <th dsSortHeader="quantity" data-numeric>{{ 'In stock' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (stockItem of items(); track stockItem.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(stockItem.id)"
+              [label]="stockItem | stockItemTitle"
+              (checkedChange)="choose(stockItem.id)"
+            />
+          </td>
+          <th scope="row">
+            <field-service-van-stock-page-item [stockItem]="stockItem" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-stock-item-label [stockItem]="stockItem" />
+          </td>
+          <td [attr.data-label]="'Cost of one' | text" data-numeric>
+            {{ stockItem.unitCost | money }}
+          </td>
+          <td [attr.data-label]="'Updated' | text">
+            <time [attr.datetime]="stockItem.updatedAt">{{
+              stockItem.updatedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'In stock' | text" data-numeric>
+            {{ stockItem.quantity | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

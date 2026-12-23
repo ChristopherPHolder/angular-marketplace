@@ -1,0 +1,26 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = certificate();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Issued to' | text }}</dt>
+    <dd>{{ shown.holder }}</dd>
+  </div>
+  @if (shown.companyId) {
+    <div>
+      <dt>{{ 'Company' | text }}</dt>
+      <dd>
+        <span>{{ shown.companyName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.fileName) {
+    <div>
+      <dt>{{ 'File' | text }}</dt>
+      <dd>{{ shown.fileName }}</dd>
+    </div>
+  }
+</dl>

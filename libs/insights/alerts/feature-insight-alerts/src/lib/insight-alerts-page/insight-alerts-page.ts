@@ -28,6 +28,7 @@ import {
   NOTIFICATION_TONE_OPTIONS,
   NotificationStatus,
 } from '@marketplace/entities/notification/model';
+import { NotificationWays } from '@marketplace/entities/notification/ui';
 import { AlertsStore } from '@marketplace/insights/alerts/data-access';
 import { InsightAlertsPageTable } from '../insight-alerts-page-table/insight-alerts-page-table';
 
@@ -59,6 +60,7 @@ const FILTERS: readonly ListFilter[] = [
     ListPages,
     ListToolbar,
     LoadingState,
+    NotificationWays,
     PageHeading,
     PageLayout,
     Slot,
@@ -115,5 +117,12 @@ export class InsightAlertsPage {
   protected async removeAll(): Promise<void> {
     if (await this.work.run(() => this.store.remove(this.chosen())))
       this.chosen.set(NOTHING_SELECTED);
+  }
+  protected moveThese(
+    ids: readonly string[],
+    status: NotificationStatus,
+  ): Promise<void> {
+    this.chosen.set(new Set(ids));
+    return this.moveAll(status);
   }
 }

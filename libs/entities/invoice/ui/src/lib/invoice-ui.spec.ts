@@ -5,6 +5,8 @@ import { invoiceMother } from '@marketplace/entities/invoice/testing';
 import { screen } from '@testing-library/dom';
 import { InvoiceCard } from './invoice-card/invoice-card';
 import { InvoiceLabel } from './invoice-label/invoice-label';
+import { InvoiceRow } from './invoice-row/invoice-row';
+import { InvoiceTile } from './invoice-tile/invoice-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an invoice', () => {
@@ -15,6 +17,17 @@ describe('the views of an invoice', () => {
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('Draft').length).toBeGreaterThan(0);
+  });
+
+  it.each<[string, Type<unknown>]>([
+    ['row', InvoiceRow],
+    ['tile', InvoiceTile],
+  ])('shows the amount in a %s, also without a link', async (_, view) => {
+    mount(view);
+
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('says where it stands', async () => {

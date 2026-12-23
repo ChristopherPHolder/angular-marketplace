@@ -1,0 +1,52 @@
+<core-page-layout page="live/hosts/hosts">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hosts"
+      intro="Who presents shows, and what they sell."
+    />
+    <core-list-toolbar
+      searchLabel="Search in people"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <entity-user-ways [users]="found.items" link="live/hosts/host">
+          <core-arrangement [label]="'People' | text">
+            <entity-user-card
+              *coreEach="let user of found.items"
+              [user]="user"
+              [link]="'live/hosts/host/' + user.id"
+            />
+          </core-arrangement>
+        </entity-user-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="user"
+          heading="No people yet"
+          hint="New people show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the people"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

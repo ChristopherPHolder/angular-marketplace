@@ -1,0 +1,39 @@
+<ds-table-container [label]="'Form answers' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Answer' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Where' | text }}</th>
+        <th dsSortHeader="sentAt">{{ 'Sent' | text }}</th>
+        <th dsSortHeader="seconds" data-numeric>{{ 'Time taken' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (formAnswer of items(); track formAnswer.id) {
+        <tr>
+          <th scope="row">
+            <content-form-answers-page-item [formAnswer]="formAnswer" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-form-answer-label [formAnswer]="formAnswer" />
+          </td>
+          <td [attr.data-label]="'Where' | text">
+            {{ formAnswer.place | choice: placeOptions }}
+          </td>
+          <td [attr.data-label]="'Sent' | text">
+            <time [attr.datetime]="formAnswer.sentAt">{{
+              formAnswer.sentAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Time taken' | text" data-numeric>
+            {{
+              formAnswer.seconds
+                | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

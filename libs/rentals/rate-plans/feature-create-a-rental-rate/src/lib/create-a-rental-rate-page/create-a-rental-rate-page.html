@@ -1,0 +1,28 @@
+<core-page-layout page="rentals/rate-plans/create-a-rental-rate">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a rental rate"
+      intro="Set the price for a day, and what longer costs less."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rate is ready to use."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'rentals/rate-plans/rental-rate/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the rate"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

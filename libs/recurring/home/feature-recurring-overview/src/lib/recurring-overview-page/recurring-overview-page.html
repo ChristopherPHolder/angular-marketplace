@@ -1,0 +1,41 @@
+<core-page-layout page="recurring/home/recurring-overview">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Recurring overview"
+      intro="Recurring revenue, new starts and departures."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Plans' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (plans.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (plans.value().items.length) {
+        <ul>
+          @for (chosenPlan of plans.value().items; track chosenPlan.id) {
+            <li><entity-plan-row [plan]="chosenPlan" /></li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="tag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (plans.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="plans.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Net change' | text }}</h2>
+      <p>{{ 'Watch new and lost together. Either alone misleads.' | text }}</p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

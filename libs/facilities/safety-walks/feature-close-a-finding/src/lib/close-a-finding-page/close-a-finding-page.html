@@ -1,0 +1,22 @@
+<core-page-layout page="facilities/safety-walks/close-a-finding">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Close a finding"
+      intro="Confirm that a hazard has been removed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The finding is closed."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/safety-walks">{{
+          'Safety inspections' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Close it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

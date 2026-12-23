@@ -1,0 +1,26 @@
+<core-page-layout page="seller-success/policy-center/ask-about-a-policy">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask about a policy"
+      intro="Not sure what a rule means for you?"
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We answer within two working days."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-success/policy-center">{{
+          'Selling policies' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the question"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

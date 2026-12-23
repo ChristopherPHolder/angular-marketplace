@@ -14,4 +14,20 @@ export const loads: WidgetLoads = {
     import('@marketplace/operations/fraud/widget-risk-score').then(
       (m) => m.RiskScoreWidget,
     ),
+  'support-desk/open-cases': () =>
+    import('@marketplace/operations/support-desk/widget-open-cases').then(
+      (m) => m.OpenCasesWidget,
+    ),
+  'people/person-summary': () =>
+    import('@marketplace/operations/people/widget-person-summary').then(
+      (m) => m.PersonSummaryWidget,
+    ),
+  'support-access/support-access-banner': () =>
+    import(
+      '@marketplace/operations/support-access/widget-support-access-banner'
+    ).then((m) => m.SupportAccessBannerWidget),
+  'system/health-light': () =>
+    import('@marketplace/operations/system/widget-health-light').then(
+      (m) => m.HealthLightWidget,
+    ),
 };

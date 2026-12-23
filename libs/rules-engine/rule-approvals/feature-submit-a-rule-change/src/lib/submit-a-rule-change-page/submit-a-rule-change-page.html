@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/rule-approvals/submit-a-rule-change">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Submit a rule change"
+      intro="Explain the change, so the reviewer doesn’t have to guess."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="A reviewer has been asked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/rule-approvals">{{
+          'Rules awaiting approval' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send for review"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

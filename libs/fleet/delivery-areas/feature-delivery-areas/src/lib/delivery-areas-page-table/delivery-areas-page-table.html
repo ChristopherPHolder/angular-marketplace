@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Delivery areas' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Delivery area' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="fee" data-numeric>{{ 'Delivery fee' | text }}</th>
+        <th dsSortHeader="leadDays" data-numeric>
+          {{ 'Arrives after' | text }}
+        </th>
+        <th scope="col">{{ 'Same day possible' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (deliveryArea of items(); track deliveryArea.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(deliveryArea.id)"
+              [label]="deliveryArea | deliveryAreaTitle"
+              (checkedChange)="choose(deliveryArea.id)"
+            />
+          </td>
+          <th scope="row">
+            <fleet-delivery-areas-page-item [deliveryArea]="deliveryArea" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-delivery-area-label [deliveryArea]="deliveryArea" />
+          </td>
+          <td [attr.data-label]="'Delivery fee' | text" data-numeric>
+            {{ deliveryArea.fee | money }}
+          </td>
+          <td [attr.data-label]="'Arrives after' | text" data-numeric>
+            {{
+              deliveryArea.leadDays
+                | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+            }}
+          </td>
+          <td [attr.data-label]="'Same day possible' | text">
+            {{ (deliveryArea.sameDay ? 'Yes' : 'No') | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

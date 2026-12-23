@@ -1,0 +1,61 @@
+<core-page-layout
+  page="commissions/revenue-planning/revenue-scenario"
+  [context]="{ goalId: id() }"
+>
+  @if (goal.hasValue()) {
+    @let shown = goal.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | goalTitle"
+        back="commissions/revenue-planning"
+        backLabel="Revenue scenarios"
+      >
+        <entity-goal-label state [goal]="shown" />
+        <entity-goal-highlight summary [goal]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ goalId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <entity-goal-inspector
+        [goal]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <commissions-revenue-scenario-page-facts [goal]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More goals' | text }}</h2>
+        <core-arrangement even [label]="'More goals' | text" small>
+          <entity-goal-tile
+            *coreEach="let goal of others()"
+            [goal]="goal"
+            [link]="'commissions/revenue-planning/revenue-scenario/' + goal.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (goal.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="goal.error()" (retry)="goal.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

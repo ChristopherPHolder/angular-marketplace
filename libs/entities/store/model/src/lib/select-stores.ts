@@ -6,8 +6,8 @@ import type { Store } from './store';
 export const STANDARD_STORE_SORT = 'name';
 
 /** The words one is found by. */
-export function storeWords(store: Store): string {
-  return [store.name, store.street, store.city, ...store.services]
+export function storeWords(shop: Store): string {
+  return [shop.name, shop.street, shop.city, ...shop.services]
     .filter(Boolean)
     .join(' ');
 }
@@ -34,7 +34,7 @@ export function selectStores(
       page,
       filters: askedFilters(filters),
     },
-    { text: storeWords, values: (store) => ({ ...store }), pageSize },
+    { text: storeWords, values: (shop) => ({ ...shop }), pageSize },
   );
   return { items, total, page, pageSize };
 }

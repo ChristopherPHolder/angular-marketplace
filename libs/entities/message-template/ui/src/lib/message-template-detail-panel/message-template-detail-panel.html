@@ -1,0 +1,64 @@
+<h3>{{ messageTemplate() | messageTemplateTitle }}</h3>
+<p class="muted">
+  {{ messageTemplate().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ messageTemplate().name }}</dd>
+    <dt>{{ 'Sent when' | text }}</dt>
+    <dd>{{ messageTemplate().topic }}</dd>
+    <dt>{{ 'Subject' | text }}</dt>
+    <dd>{{ messageTemplate().subject }}</dd>
+    @if (messageTemplate().preview !== undefined) {
+      <dt>{{ 'Preview line' | text }}</dt>
+      <dd>{{ messageTemplate().preview }}</dd>
+    }
+    <dt>{{ 'Sender' | text }}</dt>
+    <dd>{{ messageTemplate().senderName }}</dd>
+    @if (messageTemplate().replyTo !== undefined) {
+      <dt>{{ 'Answers go to' | text }}</dt>
+      <dd>{{ messageTemplate().replyTo }}</dd>
+    }
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ messageTemplate().language }}</dd>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>{{ messageTemplate().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Sent' | text }}</dt>
+    <dd>{{ messageTemplate().sent | number }}</dd>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>{{ messageTemplate().opened | number }} %</dd>
+    <dt>{{ 'Clicked' | text }}</dt>
+    <dd>{{ messageTemplate().clicked | number }} %</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'What it is for' | text }}</dt>
+    <dd>
+      {{
+        words(MESSAGE_TEMPLATE_PURPOSE_OPTIONS, messageTemplate().purpose)
+          | text
+      }}
+    </dd>
+    <dt>{{ 'Sent by' | text }}</dt>
+    <dd>
+      {{
+        words(MESSAGE_TEMPLATE_CHANNEL_OPTIONS, messageTemplate().channel)
+          | text
+      }}
+    </dd>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>{{ messageTemplate().updatedAt | date }}</dd>
+  </dl>
+</details>

@@ -1,0 +1,28 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = booking();
+<dl>
+  <div>
+    <dt>{{ 'What' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+        shown.listingName
+      }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Booked by' | text }}</dt>
+    <dd>
+      <span>{{ shown.guestName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  @if (shown.deposit) {
+    <div>
+      <dt>{{ 'Deposit' | text }}</dt>
+      <dd>{{ shown.deposit | money }}</dd>
+    </div>
+  }
+</dl>

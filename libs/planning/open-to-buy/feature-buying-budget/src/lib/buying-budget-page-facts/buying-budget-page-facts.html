@@ -1,0 +1,35 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = budget();
+<dl>
+  <div>
+    <dt>{{ 'Company' | text }}</dt>
+    <dd>
+      <span>{{ shown.companyName }}</span>
+    </dd>
+  </div>
+  @if (shown.team) {
+    <div>
+      <dt>{{ 'Team' | text }}</dt>
+      <dd>{{ shown.team }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Per' | text }}</dt>
+    <dd>{{ shown.period | choice: periodOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Warn at' | text }}</dt>
+    <dd>
+      {{
+        shown.warnAt / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+</dl>

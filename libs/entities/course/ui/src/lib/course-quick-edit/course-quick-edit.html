@@ -1,0 +1,50 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'About' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['summary']"
+      (input)="set('summary', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Level' | text }}</span>
+    <select (change)="set('level', $any($event.target).value)">
+      @for (option of COURSE_LEVEL_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['level']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Price' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['price']"
+      (input)="set('price', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

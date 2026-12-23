@@ -1,0 +1,25 @@
+<core-page-layout
+  page="trust-safety/appeals/decide-an-appeal"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Decide an appeal"
+      intro="Look at it fresh before you confirm or reverse."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The decision is recorded and the person is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/appeals">{{
+          'Appeals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Decide" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

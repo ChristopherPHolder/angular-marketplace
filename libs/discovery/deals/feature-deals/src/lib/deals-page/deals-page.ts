@@ -32,9 +32,9 @@ const ORDERS: readonly ListOrder[] = [
   imports: [
     ErrorMessage,
     ListEmpty,
-    ListingCollection,
     ListPages,
     ListToolbar,
+    ListingCollection,
     LoadingState,
     PageHeading,
     PageLayout,

@@ -1,0 +1,26 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = requisition();
+<dl>
+  <div>
+    <dt>{{ 'Asked by' | text }}</dt>
+    <dd>
+      <span>{{ shown.requesterName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>
+      <span>{{ shown.companyName }}</span>
+    </dd>
+  </div>
+  @if (shown.listingId) {
+    <div>
+      <dt>{{ 'Offer' | text }}</dt>
+      <dd>
+        <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+          shown.listingName
+        }}</a>
+      </dd>
+    </div>
+  }
+</dl>

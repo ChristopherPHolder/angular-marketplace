@@ -1,0 +1,62 @@
+<core-page-layout page="purchasing/reordering/what-to-reorder">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="What to reorder"
+      intro="What is at or below its reorder level."
+    />
+    <core-list-toolbar
+      searchLabel="Search in stock"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [busy]="work.isBusy()"
+            (removed)="removeAll()"
+            (cleared)="chosen.set(nothing)"
+          />
+        }
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-stock-item-ways [stockItems]="found.items">
+          <purchasing-what-to-reorder-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-stock-item-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="package"
+          heading="No stock yet"
+          hint="New stock show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the stock"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -8,7 +8,7 @@ import {
   storeProblem,
 } from './store-rules';
 
-const store: Store = {
+const shop: Store = {
   id: 'demo:1',
   status: 'planned',
   name: 'Eastmere store',
@@ -27,7 +27,7 @@ const store: Store = {
   area: 60,
 };
 const create = (changes: Partial<Store> = {}): Store => ({
-  ...store,
+  ...shop,
   ...changes,
 });
 

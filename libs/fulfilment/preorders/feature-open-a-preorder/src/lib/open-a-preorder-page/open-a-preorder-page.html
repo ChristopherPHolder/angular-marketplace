@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/preorders/open-a-preorder"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a preorder"
+      intro="Sell ahead, without promising more than will come."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Customers can order from the start day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/preorders">{{
+          'Preorder campaigns' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Open it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,5 +1,5 @@
 export * from './lib/date-display/date-display';
-export { DateComparisonCell as DateCardLabel } from './lib/date-comparison-cell/date-comparison-cell';
+export * from './lib/date-card-label/date-card-label';
 export * from './lib/date-filter/date-filter';
 export * from './lib/date-form-input/date-form-input';
 export * from './lib/date-comparison-cell/date-comparison-cell';

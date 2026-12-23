@@ -1,0 +1,29 @@
+<core-page-layout
+  page="merchandising/home/plan-the-week"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan the week"
+      intro="Decide what takes the front of the shop for the next seven days."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your week is planned."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/home">{{
+          'Merchandising tasks' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

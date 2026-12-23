@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/collections-agency/record-a-repayment-plan">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record a repayment plan"
+      intro="Note agreed instalments."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The plan is on file."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/collections-agency">{{
+          'Collection cases' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

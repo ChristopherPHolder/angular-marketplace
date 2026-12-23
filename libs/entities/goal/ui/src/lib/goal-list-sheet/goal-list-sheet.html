@@ -1,0 +1,46 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Goals' | text
+      }}
+      ·
+      {{
+        goals().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Goal' | text }}</th>
+        <th scope="col">{{ 'Target' | text }}</th>
+        <th scope="col">{{ 'Until' | text }}</th>
+        <th scope="col">{{ 'So far' | text }}</th>
+        <th scope="col">{{ 'Goal' | text }}</th>
+        <th scope="col">{{ 'Counted in' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of goals(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | goalTitle }}</th>
+          <td>{{ one.target | number }}</td>
+          <td>{{ one.dueAt | date }}</td>
+          <td>{{ one.current | number }}</td>
+          <td>{{ one.title }}</td>
+          <td>{{ one.measure }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().target | number }}</td>
+        <td></td>
+        <td>{{ sums().current | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,40 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Incidents' | text
+      }}
+      ·
+      {{
+        incidents().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Incident' | text }}</th>
+        <th scope="col">{{ 'How bad' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th scope="col">{{ 'Started' | text }}</th>
+        <th scope="col">{{ 'Solved' | text }}</th>
+        <th scope="col">{{ 'What happened' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of incidents(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | incidentTitle }}</th>
+          <td>{{ words(INCIDENT_SEVERITY_OPTIONS, one.severity) | text }}</td>
+          <td>{{ words(INCIDENT_AREA_OPTIONS, one.area) | text }}</td>
+          <td>{{ one.startedAt | date }}</td>
+          <td>
+            @if (one.resolvedAt !== undefined) {
+              {{ one.resolvedAt | date }}
+            }
+          </td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

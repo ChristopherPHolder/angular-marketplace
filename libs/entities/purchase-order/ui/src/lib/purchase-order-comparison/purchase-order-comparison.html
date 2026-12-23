@@ -1,0 +1,94 @@
+<fieldset>
+  <legend>{{ 'Choose up to four purchase orders' | text }}</legend>
+  @for (one of purchaseOrders(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | purchaseOrderTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Purchase order' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | purchaseOrderTitle
+                }}</a>
+              } @else {
+                <span>{{ one | purchaseOrderTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('total')) {
+          <tr>
+            <th scope="row">{{ 'Total' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().total">
+                {{ one.total | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('expectedAt')) {
+          <tr>
+            <th scope="row">{{ 'Expected' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.expectedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('createdAt')) {
+          <tr>
+            <th scope="row">{{ 'Made' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.createdAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('receivedAt')) {
+          <tr>
+            <th scope="row">{{ 'Arrived on' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.receivedAt !== undefined) {
+                  {{ one.receivedAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('number')) {
+          <tr>
+            <th scope="row">{{ 'Order number' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.number }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

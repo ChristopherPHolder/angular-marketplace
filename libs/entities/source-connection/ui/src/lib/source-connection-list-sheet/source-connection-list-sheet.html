@@ -1,0 +1,58 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Connected sources' | text
+      }}
+      ·
+      {{
+        sourceConnections().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Connected source' | text }}</th>
+        <th scope="col">{{ 'Asked' | text }}</th>
+        <th scope="col">{{ 'Things' | text }}</th>
+        <th scope="col">{{ 'Last asked' | text }}</th>
+        <th scope="col">{{ 'Answers' | text }}</th>
+        <th scope="col">{{ 'Takes' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Source' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of sourceConnections(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | sourceConnectionTitle }}</th>
+          <td>
+            {{ words(SOURCE_CONNECTION_SCHEDULE_OPTIONS, one.schedule) | text }}
+          </td>
+          <td>{{ one.items | number }}</td>
+          <td>
+            @if (one.lastRunAt !== undefined) {
+              {{ one.lastRunAt | date }}
+            }
+          </td>
+          <td>{{ one.successRate | number }} %</td>
+          <td>{{ one.milliseconds | number }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.source }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().items | number }}</td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().milliseconds | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -4,8 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { taskMother } from '@marketplace/entities/task/testing';
 import { screen } from '@testing-library/dom';
 import { TaskCard } from './task-card/task-card';
+import { TaskHighlight } from './task-highlight/task-highlight';
 import { TaskLabel } from './task-label/task-label';
 import { TaskRow } from './task-row/task-row';
+import { TaskTile } from './task-tile/task-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a task', () => {
@@ -18,16 +20,16 @@ describe('the views of a task', () => {
     expect(screen.getAllByText('Open').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([['row', TaskRow]])(
-    'shows its name in a %s, also without a link',
-    async (_, view) => {
-      mount(view);
+  it.each<[string, Type<unknown>]>([
+    ['row', TaskRow],
+    ['tile', TaskTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
 
-      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
 
-      expect(screen.queryByRole('link')).toBeNull();
-    },
-  );
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 
   it('says where it stands', async () => {
     mount(TaskLabel);

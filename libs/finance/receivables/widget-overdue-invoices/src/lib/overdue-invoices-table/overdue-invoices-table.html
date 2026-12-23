@@ -1,0 +1,28 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Invoice' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Before tax' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of invoices(); track item.id) {
+        <tr>
+          <th scope="row">
+            <a
+              dsLink
+              [coreMarketLink]="'finance/receivables/open-invoice/' + item.id"
+              >{{ item | invoiceTitle }}</a
+            >
+          </th>
+          <td><entity-invoice-label [invoice]="item" /></td>
+          <td>{{ item.net | money }}</td>
+          <td>{{ item.kind | choice: kindOptions }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

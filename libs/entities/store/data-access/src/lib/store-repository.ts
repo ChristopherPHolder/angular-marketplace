@@ -83,7 +83,7 @@ function readAll(items: readonly unknown[]): readonly Store[] {
 }
 
 function readOne(value: unknown): Store {
-  const store = readStore(value);
-  if (!store) throw new ApiError(502, 'The answer made no sense');
-  return store;
+  const shop = readStore(value);
+  if (!shop) throw new ApiError(502, 'The answer made no sense');
+  return shop;
 }

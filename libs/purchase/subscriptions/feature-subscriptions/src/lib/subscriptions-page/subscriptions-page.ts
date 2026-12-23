@@ -17,6 +17,7 @@ import {
   ORDER_DELIVERY_MODE_OPTIONS,
   ORDER_STATUSES,
 } from '@marketplace/entities/order/model';
+import { OrderWays } from '@marketplace/entities/order/ui';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
 import { SubscriptionsPageTable } from '../subscriptions-page-table/subscriptions-page-table';
 
@@ -44,6 +45,7 @@ const FILTERS: readonly ListFilter[] = [
     ListPages,
     ListToolbar,
     LoadingState,
+    OrderWays,
     PageHeading,
     PageLayout,
     Slot,

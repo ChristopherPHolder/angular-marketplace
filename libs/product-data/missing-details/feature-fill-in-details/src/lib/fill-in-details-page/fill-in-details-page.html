@@ -1,0 +1,26 @@
+<core-page-layout page="product-data/missing-details/fill-in-details">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Fill in details"
+      intro="Fill in what you know. Leave the rest for the next person."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. The item is a step closer to the shop."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="product-data/missing-details">{{
+          'Missing details' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the details"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

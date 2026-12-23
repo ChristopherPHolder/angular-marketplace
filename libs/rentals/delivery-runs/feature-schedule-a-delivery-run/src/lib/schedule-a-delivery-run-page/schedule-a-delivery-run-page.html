@@ -1,0 +1,30 @@
+<core-page-layout page="rentals/delivery-runs/schedule-a-delivery-run">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule a delivery run"
+      intro="Put deliveries and pickups on one trip."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The run is planned."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'rentals/delivery-runs/rental-delivery/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Schedule the run"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

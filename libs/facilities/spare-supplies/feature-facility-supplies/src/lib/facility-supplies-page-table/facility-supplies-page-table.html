@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Facility supplies' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Requisition' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="unitPrice" data-numeric>
+          {{ 'Price of one' | text }}
+        </th>
+        <th dsSortHeader="createdAt">{{ 'Asked on' | text }}</th>
+        <th dsSortHeader="quantity" data-numeric>{{ 'How many' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (requisition of items(); track requisition.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(requisition.id)"
+              [label]="requisition | requisitionTitle"
+              (checkedChange)="choose(requisition.id)"
+            />
+          </td>
+          <th scope="row">
+            <facilities-facility-supplies-page-item
+              [requisition]="requisition"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-requisition-label [requisition]="requisition" />
+          </td>
+          <td [attr.data-label]="'Price of one' | text" data-numeric>
+            {{ requisition.unitPrice | money }}
+          </td>
+          <td [attr.data-label]="'Asked on' | text">
+            <time [attr.datetime]="requisition.createdAt">{{
+              requisition.createdAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'How many' | text" data-numeric>
+            {{ requisition.quantity | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

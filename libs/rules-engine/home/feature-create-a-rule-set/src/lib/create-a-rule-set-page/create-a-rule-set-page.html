@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/home/create-a-rule-set">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a rule set"
+      intro="Start a set for one decision the market has to make."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The set is empty and waiting for rules."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/home">{{
+          'Rule sets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

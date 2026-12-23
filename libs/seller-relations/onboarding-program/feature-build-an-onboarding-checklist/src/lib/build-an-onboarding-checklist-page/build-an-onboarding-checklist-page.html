@@ -1,0 +1,32 @@
+<core-page-layout
+  page="seller-relations/onboarding-program/build-an-onboarding-checklist"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Build an onboarding checklist"
+      intro="Decide what has to happen before the first sale."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'New sellers see these steps from now on.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the checklist"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

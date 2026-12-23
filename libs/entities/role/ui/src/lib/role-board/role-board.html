@@ -1,0 +1,34 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | roleTitle
+                }}</a>
+              } @else {
+                <span>{{ one | roleTitle }}</span>
+              }
+            </strong>
+
+            <span class="muted"
+              >{{ 'Needs a second look' | text }}:
+              {{ (one.sensitive ? 'Yes' : 'No') | text }}</span
+            >
+            <span class="muted">{{ 'Name' | text }}: {{ one.name }}</span>
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No roles here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

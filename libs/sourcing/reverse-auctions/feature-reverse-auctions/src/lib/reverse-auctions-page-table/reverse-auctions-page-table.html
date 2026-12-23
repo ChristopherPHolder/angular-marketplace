@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Reverse auctions' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Auction' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="total" data-numeric>{{ 'Sold for' | text }}</th>
+        <th scope="col">{{ 'Where' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (auctionSale of items(); track auctionSale.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(auctionSale.id)"
+              [label]="auctionSale | auctionSaleTitle"
+              (checkedChange)="choose(auctionSale.id)"
+            />
+          </td>
+          <th scope="row">
+            <sourcing-reverse-auctions-page-item [auctionSale]="auctionSale" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-auction-sale-label [auctionSale]="auctionSale" />
+          </td>
+          <td [attr.data-label]="'Sold for' | text" data-numeric>
+            {{ auctionSale.total | money }}
+          </td>
+          <td [attr.data-label]="'Where' | text">
+            {{ auctionSale.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="auctionSale.startsAt">{{
+              auctionSale.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

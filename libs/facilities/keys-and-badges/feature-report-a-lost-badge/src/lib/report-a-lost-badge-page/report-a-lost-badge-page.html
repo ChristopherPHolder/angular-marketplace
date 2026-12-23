@@ -1,0 +1,25 @@
+<core-page-layout
+  page="facilities/keys-and-badges/report-a-lost-badge"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a lost badge"
+      intro="Say so at once, and it stops opening doors."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The badge is blocked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/keys-and-badges">{{
+          'Access badges' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Block it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

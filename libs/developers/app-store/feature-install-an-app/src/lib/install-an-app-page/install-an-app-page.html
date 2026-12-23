@@ -1,0 +1,22 @@
+<core-page-layout page="developers/app-store/install-an-app">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Install an app"
+      intro="Look at what it may see before you say yes."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is installed. Its settings are with your installed apps."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="developers/app-store">{{
+          'App store' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Install it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

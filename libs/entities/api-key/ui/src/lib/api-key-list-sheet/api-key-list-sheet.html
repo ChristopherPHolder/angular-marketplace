@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'API keys' | text
+      }}
+      ·
+      {{
+        apiKeys().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'API key' | text }}</th>
+        <th scope="col">{{ 'For' | text }}</th>
+        <th scope="col">{{ 'Most requests in a minute' | text }}</th>
+        <th scope="col">{{ 'Valid until' | text }}</th>
+        <th scope="col">{{ 'Requests this month' | text }}</th>
+        <th scope="col">{{ 'Made' | text }}</th>
+        <th scope="col">{{ 'Last used' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of apiKeys(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | apiKeyTitle }}</th>
+          <td>{{ words(API_KEY_MODE_OPTIONS, one.mode) | text }}</td>
+          <td>{{ one.requestsPerMinute | number }}</td>
+          <td>
+            @if (one.expiresAt !== undefined) {
+              {{ one.expiresAt | date }}
+            }
+          </td>
+          <td>{{ one.requests | number }}</td>
+          <td>{{ one.createdAt | date }}</td>
+          <td>
+            @if (one.lastUsedAt !== undefined) {
+              {{ one.lastUsedAt | date }}
+            }
+          </td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().requestsPerMinute | number }}</td>
+        <td></td>
+        <td>{{ sums().requests | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

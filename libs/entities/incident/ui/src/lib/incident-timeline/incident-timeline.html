@@ -1,0 +1,50 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startedAt">{{
+            one.startedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | incidentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | incidentTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'How bad' | text }}:
+              {{ words(INCIDENT_SEVERITY_OPTIONS, one.severity) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Area' | text }}:
+              {{ words(INCIDENT_AREA_OPTIONS, one.area) | text }}</span
+            >
+            @if (one.resolvedAt !== undefined) {
+              <span class="muted"
+                >{{ 'Solved' | text }}: {{ one.resolvedAt | date }}</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No incidents with a date' | text }}</p>
+}

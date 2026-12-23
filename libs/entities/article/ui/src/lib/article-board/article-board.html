@@ -1,0 +1,39 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | articleTitle
+                }}</a>
+              } @else {
+                <span>{{ one | articleTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.views | number }}</span>
+            <span class="muted"
+              >{{ 'Kind' | text }}:
+              {{ words(ARTICLE_KIND_OPTIONS, one.kind) | text }}</span
+            >
+            @if (one.stage !== undefined) {
+              <span class="muted"
+                >{{ 'Stage' | text }}:
+                {{ words(ARTICLE_STAGE_OPTIONS, one.stage) | text }}</span
+              >
+            }
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No articles here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

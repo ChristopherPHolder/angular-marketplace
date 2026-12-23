@@ -1,0 +1,26 @@
+<core-page-layout page="quality/audits-supplier/record-audit-findings">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record audit findings"
+      intro="Write up what you saw at the site."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The findings are on file."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/audits-supplier">{{
+          'Supplier audits' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the findings"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

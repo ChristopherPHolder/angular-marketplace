@@ -1,0 +1,42 @@
+<h3>{{ contract() | contractTitle }}</h3>
+<p class="muted">
+  {{ contract().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ contract().title }}</dd>
+    <dt>{{ 'Contract number' | text }}</dt>
+    <dd>{{ contract().number }}</dd>
+    <dt>{{ 'With' | text }}</dt>
+    <dd>{{ contract().companyName }}</dd>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>{{ contract().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Worth' | text }}</dt>
+    <dd>{{ contract().value | money }}</dd>
+    <dt>{{ 'Notice' | text }}</dt>
+    <dd>{{ contract().noticeDays | number }}</dd>
+    <dt>{{ 'Renews by itself' | text }}</dt>
+    <dd>{{ (contract().renews ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(CONTRACT_KIND_OPTIONS, contract().kind) | text }}</dd>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>{{ contract().startsAt | date }}</dd>
+    <dt>{{ 'Ends' | text }}</dt>
+    <dd>{{ contract().endsAt | date }}</dd>
+  </dl>
+</details>

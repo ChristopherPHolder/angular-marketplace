@@ -1,0 +1,30 @@
+<core-page-layout page="helpdesk/macros/organise-reply-folders">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Organise reply folders"
+      intro="Keep replies where agents will look for them."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'The folders are saved.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the folders"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

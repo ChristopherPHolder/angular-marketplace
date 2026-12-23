@@ -1,0 +1,26 @@
+<core-page-layout page="sustainability/supplier-footprint/score-a-disclosure">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Score a disclosure"
+      intro="Judge how complete and believable an answer is."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The score is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/supplier-footprint">{{
+          'Supplier disclosures' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the score"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

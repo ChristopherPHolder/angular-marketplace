@@ -1,0 +1,26 @@
+<core-page-layout page="identity/access-requests/ask-for-access">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask for access"
+      intro="Say what you need and for how long."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your request is with the owner of the role."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/access-requests">{{
+          'Access requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for access"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

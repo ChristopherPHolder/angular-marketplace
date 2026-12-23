@@ -1,0 +1,128 @@
+<fieldset>
+  <legend>{{ 'Choose up to four lots' | text }}</legend>
+  @for (one of lots(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | lotTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Lot' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | lotTitle
+                }}</a>
+              } @else {
+                <span>{{ one | lotTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('estimate')) {
+          <tr>
+            <th scope="row">{{ 'Estimate' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().estimate">
+                {{ one.estimate | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('closesAt')) {
+          <tr>
+            <th scope="row">{{ 'Closes' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.closesAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('number')) {
+          <tr>
+            <th scope="row">{{ 'Lot number' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().number">
+                {{ one.number | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('startingPrice')) {
+          <tr>
+            <th scope="row">{{ 'Starts at' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().startingPrice">
+                {{ one.startingPrice | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('reserve')) {
+          <tr>
+            <th scope="row">{{ 'Not below' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().reserve">
+                @if (one.reserve !== undefined) {
+                  {{ one.reserve | money }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('highest')) {
+          <tr>
+            <th scope="row">{{ 'Highest bid' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().highest">
+                @if (one.highest !== undefined) {
+                  {{ one.highest | money }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('bids')) {
+          <tr>
+            <th scope="row">{{ 'Bids' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().bids">
+                {{ one.bids | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('title')) {
+          <tr>
+            <th scope="row">{{ 'Title' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.title }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

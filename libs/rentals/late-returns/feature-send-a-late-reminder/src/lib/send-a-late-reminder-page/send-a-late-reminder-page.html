@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/late-returns/send-a-late-reminder">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Send a late reminder"
+      intro="A friendly word usually brings things back the same day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The reminder is out."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/late-returns">{{
+          'Late rentals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the reminder"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

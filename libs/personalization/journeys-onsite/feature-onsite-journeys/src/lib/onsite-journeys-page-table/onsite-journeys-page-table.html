@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Onsite journeys' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Campaign' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="budget" data-numeric>{{ 'Budget' | text }}</th>
+        <th scope="col">{{ 'Goal' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (campaign of items(); track campaign.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(campaign.id)"
+              [label]="campaign | campaignTitle"
+              (checkedChange)="choose(campaign.id)"
+            />
+          </td>
+          <th scope="row">
+            <personalization-onsite-journeys-page-item [campaign]="campaign" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-campaign-label [campaign]="campaign" />
+          </td>
+          <td [attr.data-label]="'Budget' | text" data-numeric>
+            @if (campaign.budget !== undefined) {
+              {{ campaign.budget | money }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Goal' | text">
+            {{ campaign.goal | choice: goalOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="campaign.startsAt">{{
+              campaign.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

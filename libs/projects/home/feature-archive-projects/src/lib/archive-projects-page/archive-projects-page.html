@@ -1,0 +1,24 @@
+<core-page-layout page="projects/home/archive-projects">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Archive projects"
+      intro="Clear finished work out of the daily view."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The projects are put away."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="projects/home">{{ 'Projects' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Archive them"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,25 @@
+<core-page-layout
+  page="commissions/listing-fees/refund-a-fee"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Refund a fee"
+      intro="Give back a fee that should not have been charged."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The fee is credited on the seller’s next invoice."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="commissions/listing-fees">{{
+          'Listing fees' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Refund it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

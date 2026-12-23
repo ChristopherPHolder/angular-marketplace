@@ -1,0 +1,33 @@
+<core-page-layout
+  page="business/requisitions/ask-to-buy-something"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask to buy something"
+      intro="Say what you need, how many, and why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is with the person who decides."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'business/requisitions/purchase-request/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the request"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

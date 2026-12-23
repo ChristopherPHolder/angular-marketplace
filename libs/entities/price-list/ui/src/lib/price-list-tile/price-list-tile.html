@@ -1,0 +1,10 @@
+<span class="mark icon"><ds-icon name="tag" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ priceList() | priceListTitle }}</a>
+} @else {
+  <span>{{ priceList() | priceListTitle }}</span>
+}
+<span class="main">{{
+  priceList().discount / 100
+    | number: { style: 'percent', maximumFractionDigits: 1 }
+}}</span>

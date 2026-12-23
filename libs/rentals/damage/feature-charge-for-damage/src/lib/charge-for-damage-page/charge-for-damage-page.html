@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/damage/charge-for-damage">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Charge for damage"
+      intro="Bill the renter for what insurance does not cover."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The renter gets the charge with the pictures."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/damage">{{
+          'Damage reports' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the charge"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

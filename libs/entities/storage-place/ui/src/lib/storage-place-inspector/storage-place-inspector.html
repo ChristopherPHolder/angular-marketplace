@@ -1,0 +1,56 @@
+<div role="tablist" [attr.aria-label]="'More about it' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'detail-panel'"
+    (click)="way.set('detail-panel')"
+  >
+    {{ 'Details' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'print-sheet'"
+    (click)="way.set('print-sheet')"
+  >
+    {{ 'Print' | text }}
+  </button>
+  @if (editable()) {
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="way() === 'quick-edit'"
+      (click)="way.set('quick-edit')"
+    >
+      {{ 'Quick edit' | text }}
+    </button>
+  }
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'flow'"
+    (click)="way.set('flow')"
+  >
+    {{ 'Progress' | text }}
+  </button>
+  @if (way()) {
+    <button type="button" (click)="way.set('')">{{ 'Close' | text }}</button>
+  }
+</div>
+@switch (way()) {
+  @case ('detail-panel') {
+    <entity-storage-place-detail-panel [storagePlace]="storagePlace()" />
+  }
+  @case ('print-sheet') {
+    <entity-storage-place-print-sheet [storagePlace]="storagePlace()" />
+  }
+  @case ('quick-edit') {
+    <entity-storage-place-quick-edit
+      [storagePlace]="storagePlace()"
+      (saved)="saved.emit($event)"
+    />
+  }
+  @case ('flow') {
+    <entity-storage-place-flow [storagePlace]="storagePlace()" />
+  }
+}

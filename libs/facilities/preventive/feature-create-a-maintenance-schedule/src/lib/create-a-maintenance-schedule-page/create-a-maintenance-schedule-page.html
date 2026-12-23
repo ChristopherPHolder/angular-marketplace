@@ -1,0 +1,26 @@
+<core-page-layout page="facilities/preventive/create-a-maintenance-schedule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a maintenance schedule"
+      intro="Set what is checked and how often."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The schedule is running."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'facilities/preventive/maintenance-schedule/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

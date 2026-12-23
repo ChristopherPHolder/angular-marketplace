@@ -1,0 +1,22 @@
+<core-page-layout page="facilities/preventive/skip-a-service">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Skip a service"
+      intro="Leave one visit out, and say why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The service is skipped, with your reason."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/preventive">{{
+          'Maintenance schedules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Skip it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

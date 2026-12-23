@@ -1,0 +1,29 @@
+<core-page-layout
+  page="rentals/availability-calendar/reserve-an-asset"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reserve an asset"
+      intro="Hold something for the days you need it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is reserved for you."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'rentals/availability-calendar/reservation/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reserve" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

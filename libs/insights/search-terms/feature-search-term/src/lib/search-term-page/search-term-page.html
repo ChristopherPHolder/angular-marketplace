@@ -18,6 +18,15 @@
     </ng-template>
     <ng-template coreSlot="main">
       <insights-search-term-page-story [metric]="shown" />
+
+      <entity-metric-inspector
+        [metric]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
     </ng-template>
     <ng-template coreSlot="side" use="default">
       <insights-search-term-page-facts [metric]="shown" />

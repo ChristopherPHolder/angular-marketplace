@@ -1,0 +1,55 @@
+<div role="tablist" [attr.aria-label]="'More about it' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'detail-panel'"
+    (click)="way.set('detail-panel')"
+  >
+    {{ 'Details' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'print-sheet'"
+    (click)="way.set('print-sheet')"
+  >
+    {{ 'Print' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'activity'"
+    (click)="way.set('activity')"
+  >
+    {{ 'Activity' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'flow'"
+    (click)="way.set('flow')"
+  >
+    {{ 'Progress' | text }}
+  </button>
+  @if (way()) {
+    <button type="button" (click)="way.set('')">{{ 'Close' | text }}</button>
+  }
+</div>
+@switch (way()) {
+  @case ('detail-panel') {
+    <entity-webhook-delivery-detail-panel
+      [webhookDelivery]="webhookDelivery()"
+    />
+  }
+  @case ('print-sheet') {
+    <entity-webhook-delivery-print-sheet
+      [webhookDelivery]="webhookDelivery()"
+    />
+  }
+  @case ('activity') {
+    <entity-webhook-delivery-activity [webhookDelivery]="webhookDelivery()" />
+  }
+  @case ('flow') {
+    <entity-webhook-delivery-flow [webhookDelivery]="webhookDelivery()" />
+  }
+}

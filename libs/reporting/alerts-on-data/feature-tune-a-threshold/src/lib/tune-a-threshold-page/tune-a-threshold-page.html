@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/alerts-on-data/tune-a-threshold">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Tune a threshold"
+      intro="An alert that always fires is ignored."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new limit applies from the next check."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/alerts-on-data">{{
+          'Data alerts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Tune it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

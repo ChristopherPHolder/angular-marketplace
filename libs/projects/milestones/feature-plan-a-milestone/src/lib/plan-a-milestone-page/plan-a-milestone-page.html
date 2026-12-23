@@ -1,0 +1,24 @@
+<core-page-layout page="projects/milestones/plan-a-milestone">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a milestone"
+      intro="Name a date and what will be finished by it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The milestone is on the plan."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'projects/milestones/milestone/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Plan it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

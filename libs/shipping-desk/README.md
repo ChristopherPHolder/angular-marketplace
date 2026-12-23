@@ -1,0 +1,101 @@
+# shipping-desk
+
+One library with these parts. Import each by its own path, such as `@marketplace/shipping-desk/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Choose carriers, price postage and follow parcels (home). The routes.
+- [home/feature-parcels](home/feature-parcels/README.md): Choose carriers, price postage and follow parcels (home). The "parcels" page.
+- [home/feature-parcel-record](home/feature-parcel-record/README.md): Choose carriers, price postage and follow parcels (home). The "parcel record" page.
+- [home/feature-create-a-shipment](home/feature-create-a-shipment/README.md): Choose carriers, price postage and follow parcels (home). The "create a shipment" page.
+- [home/feature-shipping-today](home/feature-shipping-today/README.md): Choose carriers, price postage and follow parcels (home). The "shipping today" page.
+- [home/feature-print-labels-in-bulk](home/feature-print-labels-in-bulk/README.md): Choose carriers, price postage and follow parcels (home). The "print labels in bulk" page.
+- [home/data-access](home/data-access/README.md): Choose carriers, price postage and follow parcels (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Choose carriers, price postage and follow parcels (home). Fakes and sample data for tests.
+- [carriers/feature-shell](carriers/feature-shell/README.md): Choose carriers, price postage and follow parcels (carriers). The routes.
+- [carriers/feature-carriers](carriers/feature-carriers/README.md): Choose carriers, price postage and follow parcels (carriers). The "carriers" page.
+- [carriers/feature-carrier-profile](carriers/feature-carrier-profile/README.md): Choose carriers, price postage and follow parcels (carriers). The "carrier profile" page.
+- [carriers/feature-add-a-carrier](carriers/feature-add-a-carrier/README.md): Choose carriers, price postage and follow parcels (carriers). The "add a carrier" page.
+- [carriers/feature-carrier-mix](carriers/feature-carrier-mix/README.md): Choose carriers, price postage and follow parcels (carriers). The "carrier mix" page.
+- [carriers/feature-connect-a-carrier-account](carriers/feature-connect-a-carrier-account/README.md): Choose carriers, price postage and follow parcels (carriers). The "connect a carrier account" page.
+- [carriers/data-access](carriers/data-access/README.md): Choose carriers, price postage and follow parcels (carriers). Loads, keeps and changes it.
+- [carriers/testing](carriers/testing/README.md): Choose carriers, price postage and follow parcels (carriers). Fakes and sample data for tests.
+- [rate-cards/feature-shell](rate-cards/feature-shell/README.md): Choose carriers, price postage and follow parcels (rate cards). The routes.
+- [rate-cards/feature-rate-cards](rate-cards/feature-rate-cards/README.md): Choose carriers, price postage and follow parcels (rate cards). The "rate cards" page.
+- [rate-cards/feature-rate-card](rate-cards/feature-rate-card/README.md): Choose carriers, price postage and follow parcels (rate cards). The "rate card" page.
+- [rate-cards/feature-upload-a-rate-card](rate-cards/feature-upload-a-rate-card/README.md): Choose carriers, price postage and follow parcels (rate cards). The "upload a rate card" page.
+- [rate-cards/feature-rate-comparison](rate-cards/feature-rate-comparison/README.md): Choose carriers, price postage and follow parcels (rate cards). The "rate comparison" page.
+- [rate-cards/feature-simulate-new-rates](rate-cards/feature-simulate-new-rates/README.md): Choose carriers, price postage and follow parcels (rate cards). The "simulate new rates" page.
+- [rate-cards/data-access](rate-cards/data-access/README.md): Choose carriers, price postage and follow parcels (rate cards). Loads, keeps and changes it.
+- [rate-cards/testing](rate-cards/testing/README.md): Choose carriers, price postage and follow parcels (rate cards). Fakes and sample data for tests.
+- [checkout-options/feature-shell](checkout-options/feature-shell/README.md): Choose carriers, price postage and follow parcels (checkout options). The routes.
+- [checkout-options/feature-delivery-options](checkout-options/feature-delivery-options/README.md): Choose carriers, price postage and follow parcels (checkout options). The "delivery options" page.
+- [checkout-options/feature-delivery-option](checkout-options/feature-delivery-option/README.md): Choose carriers, price postage and follow parcels (checkout options). The "delivery option" page.
+- [checkout-options/feature-create-a-delivery-option](checkout-options/feature-create-a-delivery-option/README.md): Choose carriers, price postage and follow parcels (checkout options). The "create a delivery option" page.
+- [checkout-options/feature-option-uptake](checkout-options/feature-option-uptake/README.md): Choose carriers, price postage and follow parcels (checkout options). The "option uptake" page.
+- [checkout-options/feature-order-options-at-checkout](checkout-options/feature-order-options-at-checkout/README.md): Choose carriers, price postage and follow parcels (checkout options). The "order options at checkout" page.
+- [checkout-options/data-access](checkout-options/data-access/README.md): Choose carriers, price postage and follow parcels (checkout options). Loads, keeps and changes it.
+- [checkout-options/testing](checkout-options/testing/README.md): Choose carriers, price postage and follow parcels (checkout options). Fakes and sample data for tests.
+- [zones/feature-shell](zones/feature-shell/README.md): Choose carriers, price postage and follow parcels (zones). The routes.
+- [zones/feature-shipping-zones](zones/feature-shipping-zones/README.md): Choose carriers, price postage and follow parcels (zones). The "shipping zones" page.
+- [zones/feature-shipping-zone](zones/feature-shipping-zone/README.md): Choose carriers, price postage and follow parcels (zones). The "shipping zone" page.
+- [zones/feature-define-a-zone](zones/feature-define-a-zone/README.md): Choose carriers, price postage and follow parcels (zones). The "define a zone" page.
+- [zones/feature-zone-coverage](zones/feature-zone-coverage/README.md): Choose carriers, price postage and follow parcels (zones). The "zone coverage" page.
+- [zones/feature-exclude-an-address](zones/feature-exclude-an-address/README.md): Choose carriers, price postage and follow parcels (zones). The "exclude an address" page.
+- [zones/data-access](zones/data-access/README.md): Choose carriers, price postage and follow parcels (zones). Loads, keeps and changes it.
+- [zones/testing](zones/testing/README.md): Choose carriers, price postage and follow parcels (zones). Fakes and sample data for tests.
+- [packaging/feature-shell](packaging/feature-shell/README.md): Choose carriers, price postage and follow parcels (packaging). The routes.
+- [packaging/feature-package-types](packaging/feature-package-types/README.md): Choose carriers, price postage and follow parcels (packaging). The "package types" page.
+- [packaging/feature-package-type](packaging/feature-package-type/README.md): Choose carriers, price postage and follow parcels (packaging). The "package type" page.
+- [packaging/feature-add-a-package-type](packaging/feature-add-a-package-type/README.md): Choose carriers, price postage and follow parcels (packaging). The "add a package type" page.
+- [packaging/feature-packing-efficiency](packaging/feature-packing-efficiency/README.md): Choose carriers, price postage and follow parcels (packaging). The "packing efficiency" page.
+- [packaging/feature-assign-packaging-rules](packaging/feature-assign-packaging-rules/README.md): Choose carriers, price postage and follow parcels (packaging). The "assign packaging rules" page.
+- [packaging/data-access](packaging/data-access/README.md): Choose carriers, price postage and follow parcels (packaging). Loads, keeps and changes it.
+- [packaging/testing](packaging/testing/README.md): Choose carriers, price postage and follow parcels (packaging). Fakes and sample data for tests.
+- [tracking/feature-shell](tracking/feature-shell/README.md): Choose carriers, price postage and follow parcels (tracking). The routes.
+- [tracking/feature-tracking-events](tracking/feature-tracking-events/README.md): Choose carriers, price postage and follow parcels (tracking). The "tracking events" page.
+- [tracking/feature-tracking-timeline](tracking/feature-tracking-timeline/README.md): Choose carriers, price postage and follow parcels (tracking). The "tracking timeline" page.
+- [tracking/feature-report-a-tracking-fault](tracking/feature-report-a-tracking-fault/README.md): Choose carriers, price postage and follow parcels (tracking). The "report a tracking fault" page.
+- [tracking/feature-tracking-coverage](tracking/feature-tracking-coverage/README.md): Choose carriers, price postage and follow parcels (tracking). The "tracking coverage" page.
+- [tracking/feature-design-tracking-messages](tracking/feature-design-tracking-messages/README.md): Choose carriers, price postage and follow parcels (tracking). The "design tracking messages" page.
+- [tracking/data-access](tracking/data-access/README.md): Choose carriers, price postage and follow parcels (tracking). Loads, keeps and changes it.
+- [tracking/testing](tracking/testing/README.md): Choose carriers, price postage and follow parcels (tracking). Fakes and sample data for tests.
+- [carrier-claims/feature-shell](carrier-claims/feature-shell/README.md): Choose carriers, price postage and follow parcels (carrier claims). The routes.
+- [carrier-claims/feature-carrier-claims](carrier-claims/feature-carrier-claims/README.md): Choose carriers, price postage and follow parcels (carrier claims). The "carrier claims" page.
+- [carrier-claims/feature-carrier-claim](carrier-claims/feature-carrier-claim/README.md): Choose carriers, price postage and follow parcels (carrier claims). The "carrier claim" page.
+- [carrier-claims/feature-file-a-carrier-claim](carrier-claims/feature-file-a-carrier-claim/README.md): Choose carriers, price postage and follow parcels (carrier claims). The "file a carrier claim" page.
+- [carrier-claims/feature-claim-recovery](carrier-claims/feature-claim-recovery/README.md): Choose carriers, price postage and follow parcels (carrier claims). The "claim recovery" page.
+- [carrier-claims/feature-add-claim-evidence](carrier-claims/feature-add-claim-evidence/README.md): Choose carriers, price postage and follow parcels (carrier claims). The "add claim evidence" page.
+- [carrier-claims/data-access](carrier-claims/data-access/README.md): Choose carriers, price postage and follow parcels (carrier claims). Loads, keeps and changes it.
+- [carrier-claims/testing](carrier-claims/testing/README.md): Choose carriers, price postage and follow parcels (carrier claims). Fakes and sample data for tests.
+- [freight/feature-shell](freight/feature-shell/README.md): Choose carriers, price postage and follow parcels (freight). The routes.
+- [freight/feature-freight-bookings](freight/feature-freight-bookings/README.md): Choose carriers, price postage and follow parcels (freight). The "freight bookings" page.
+- [freight/feature-freight-booking](freight/feature-freight-booking/README.md): Choose carriers, price postage and follow parcels (freight). The "freight booking" page.
+- [freight/feature-request-a-freight-quote](freight/feature-request-a-freight-quote/README.md): Choose carriers, price postage and follow parcels (freight). The "request a freight quote" page.
+- [freight/feature-freight-spend](freight/feature-freight-spend/README.md): Choose carriers, price postage and follow parcels (freight). The "freight spend" page.
+- [freight/feature-book-a-freight-slot](freight/feature-book-a-freight-slot/README.md): Choose carriers, price postage and follow parcels (freight). The "book a freight slot" page.
+- [freight/data-access](freight/data-access/README.md): Choose carriers, price postage and follow parcels (freight). Loads, keeps and changes it.
+- [freight/testing](freight/testing/README.md): Choose carriers, price postage and follow parcels (freight). Fakes and sample data for tests.
+- [freight-audit/feature-shell](freight-audit/feature-shell/README.md): Choose carriers, price postage and follow parcels (freight audit). The routes.
+- [freight-audit/feature-carrier-invoices](freight-audit/feature-carrier-invoices/README.md): Choose carriers, price postage and follow parcels (freight audit). The "carrier invoices" page.
+- [freight-audit/feature-carrier-invoice-check](freight-audit/feature-carrier-invoice-check/README.md): Choose carriers, price postage and follow parcels (freight audit). The "carrier invoice check" page.
+- [freight-audit/feature-dispute-a-surcharge](freight-audit/feature-dispute-a-surcharge/README.md): Choose carriers, price postage and follow parcels (freight audit). The "dispute a surcharge" page.
+- [freight-audit/feature-billing-accuracy](freight-audit/feature-billing-accuracy/README.md): Choose carriers, price postage and follow parcels (freight audit). The "billing accuracy" page.
+- [freight-audit/feature-set-audit-rules](freight-audit/feature-set-audit-rules/README.md): Choose carriers, price postage and follow parcels (freight audit). The "set audit rules" page.
+- [freight-audit/data-access](freight-audit/data-access/README.md): Choose carriers, price postage and follow parcels (freight audit). Loads, keeps and changes it.
+- [freight-audit/testing](freight-audit/testing/README.md): Choose carriers, price postage and follow parcels (freight audit). Fakes and sample data for tests.
+- [pickups/feature-shell](pickups/feature-shell/README.md): Choose carriers, price postage and follow parcels (pickups). The routes.
+- [pickups/feature-carrier-pickups](pickups/feature-carrier-pickups/README.md): Choose carriers, price postage and follow parcels (pickups). The "carrier pickups" page.
+- [pickups/feature-carrier-pickup](pickups/feature-carrier-pickup/README.md): Choose carriers, price postage and follow parcels (pickups). The "carrier pickup" page.
+- [pickups/feature-book-a-pickup](pickups/feature-book-a-pickup/README.md): Choose carriers, price postage and follow parcels (pickups). The "book a pickup" page.
+- [pickups/feature-pickup-reliability](pickups/feature-pickup-reliability/README.md): Choose carriers, price postage and follow parcels (pickups). The "pickup reliability" page.
+- [pickups/feature-change-a-pickup-window](pickups/feature-change-a-pickup-window/README.md): Choose carriers, price postage and follow parcels (pickups). The "change a pickup window" page.
+- [pickups/data-access](pickups/data-access/README.md): Choose carriers, price postage and follow parcels (pickups). Loads, keeps and changes it.
+- [pickups/testing](pickups/testing/README.md): Choose carriers, price postage and follow parcels (pickups). Fakes and sample data for tests.
+- [customs-papers/feature-shell](customs-papers/feature-shell/README.md): Choose carriers, price postage and follow parcels (customs papers). The routes.
+- [customs-papers/feature-customs-documents](customs-papers/feature-customs-documents/README.md): Choose carriers, price postage and follow parcels (customs papers). The "customs documents" page.
+- [customs-papers/feature-customs-declaration](customs-papers/feature-customs-declaration/README.md): Choose carriers, price postage and follow parcels (customs papers). The "customs declaration" page.
+- [customs-papers/feature-prepare-a-declaration](customs-papers/feature-prepare-a-declaration/README.md): Choose carriers, price postage and follow parcels (customs papers). The "prepare a declaration" page.
+- [customs-papers/feature-clearance-time](customs-papers/feature-clearance-time/README.md): Choose carriers, price postage and follow parcels (customs papers). The "clearance time" page.
+- [customs-papers/feature-add-commodity-codes](customs-papers/feature-add-commodity-codes/README.md): Choose carriers, price postage and follow parcels (customs papers). The "add commodity codes" page.
+- [customs-papers/data-access](customs-papers/data-access/README.md): Choose carriers, price postage and follow parcels (customs papers). Loads, keeps and changes it.
+- [customs-papers/testing](customs-papers/testing/README.md): Choose carriers, price postage and follow parcels (customs papers). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

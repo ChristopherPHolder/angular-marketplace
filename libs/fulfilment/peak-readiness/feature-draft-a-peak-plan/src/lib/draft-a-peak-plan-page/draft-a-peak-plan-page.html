@@ -1,0 +1,26 @@
+<core-page-layout page="fulfilment/peak-readiness/draft-a-peak-plan">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Draft a peak plan"
+      intro="Start before the rush starts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The plan is ready to be worked on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/peak-readiness">{{
+          'Peak plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the draft"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

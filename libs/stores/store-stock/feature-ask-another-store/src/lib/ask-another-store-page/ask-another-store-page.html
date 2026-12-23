@@ -1,0 +1,22 @@
+<core-page-layout page="stores/store-stock/ask-another-store">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask another store"
+      intro="Say who it is for, so they know how urgent it is."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Asked. They answer within a day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="stores/store-stock">{{
+          'Stock in this store' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Ask for it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

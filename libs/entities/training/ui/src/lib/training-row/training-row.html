@@ -1,0 +1,40 @@
+<ds-image class="mark" ratio="1" alt="" [src]="training().picture?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ training() | trainingTitle }}</a>
+  } @else {
+    <span>{{ training() | trainingTitle }}</span>
+  }
+  <span class="subtitle">{{ training().userName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="topicOption().tone">{{
+        topicOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Takes' | text }}</dt>
+    <dd>
+      {{
+        training().hours
+          | number: { style: 'unit', unit: 'hour', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Due' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="training().dueAt">{{
+        training().dueAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-training-label [training]="training()" />
+</div>
+<ng-content select="[slot=actions]" />

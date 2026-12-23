@@ -1,0 +1,37 @@
+<span class="mark icon"><ds-icon name="truck" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      stockMovement() | stockMovementTitle
+    }}</a>
+  } @else {
+    <span>{{ stockMovement() | stockMovementTitle }}</span>
+  }
+  <span class="subtitle">{{ stockMovement().byName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'How many' | text }}</dt>
+    <dd>{{ stockMovement().quantity | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'When' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="stockMovement().movedAt">{{
+        stockMovement().movedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-stock-movement-label [stockMovement]="stockMovement()" />
+</div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,31 @@
+<core-page-layout
+  page="content/print/print-editor"
+  [context]="{ documentId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Print editor"
+      intro="Check names and prices before it goes to print."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (document.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'Saved.' | text }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the layout"
+        (sent)="send()"
+      />
+    } @else if (document.error()) {
+      <core-load-failure
+        [error]="document.error()"
+        message="We couldn’t load what is there now"
+        (retry)="document.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

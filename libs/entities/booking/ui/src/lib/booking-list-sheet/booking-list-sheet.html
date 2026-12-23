@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Bookings' | text
+      }}
+      ·
+      {{
+        bookings().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Booking' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Total' | text }}</th>
+        <th scope="col">{{ 'Starts' | text }}</th>
+        <th scope="col">{{ 'Ends' | text }}</th>
+        <th scope="col">{{ 'People' | text }}</th>
+        <th scope="col">{{ 'Deposit' | text }}</th>
+        <th scope="col">{{ 'Booked' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of bookings(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | bookingTitle }}</th>
+          <td>{{ words(BOOKING_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>
+            @if (one.total !== undefined) {
+              {{ one.total | money }}
+            }
+          </td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.endsAt | date }}</td>
+          <td>{{ one.people | number }}</td>
+          <td>
+            @if (one.deposit !== undefined) {
+              {{ one.deposit | money }}
+            }
+          </td>
+          <td>{{ one.bookedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().total, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().people | number }}</td>
+        <td>{{ { amount: sums().deposit, currency: currency() } | money }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

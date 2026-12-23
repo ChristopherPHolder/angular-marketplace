@@ -1,0 +1,29 @@
+<core-page-layout
+  page="returns-center/home/open-a-return-for-a-customer"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a return for a customer"
+      intro="For somebody who called instead of clicking."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The customer gets a return label."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/home">{{
+          'Return requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Open the return"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -95,9 +95,7 @@ export const STEPS: readonly FormStep[] = [
       (step) => `{
     name: ${JSON.stringify(said(step.name))},
     schema: {
-      fields: [
-        ${fieldsOf(step.fields)},
-      ],
+      fields: [${fieldsOf(step.fields)}],
     },
   }`,
     )

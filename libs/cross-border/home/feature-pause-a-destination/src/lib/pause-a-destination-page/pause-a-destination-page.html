@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/home/pause-a-destination">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pause a destination"
+      intro="When a border closes or a rule changes overnight."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="No new orders are taken for that country."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/home">{{
+          'Destination countries' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Pause it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

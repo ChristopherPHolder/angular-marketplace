@@ -1,0 +1,53 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Rewards' | text
+      }}
+      ·
+      {{
+        rewards().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Reward' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Points needed' | text }}</th>
+        <th scope="col">{{ 'Ends' | text }}</th>
+        <th scope="col">{{ 'Left' | text }}</th>
+        <th scope="col">{{ 'Redeemed' | text }}</th>
+        <th scope="col">{{ 'Title' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of rewards(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | rewardTitle }}</th>
+          <td>{{ words(REWARD_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.points | number }}</td>
+          <td>
+            @if (one.endsAt !== undefined) {
+              {{ one.endsAt | date }}
+            }
+          </td>
+          <td>{{ one.stock | number }}</td>
+          <td>{{ one.redeemed | number }}</td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().points | number }}</td>
+        <td></td>
+        <td>{{ sums().stock | number }}</td>
+        <td>{{ sums().redeemed | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

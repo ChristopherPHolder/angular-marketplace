@@ -1,0 +1,40 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!months().length) {
+    <ds-empty-state
+      [heading]="'The price is the same all year' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ol>
+      @for (month of months(); track month.name) {
+        <li [attr.aria-current]="$index === now() || null">
+          <span class="bar" [style.block-size.%]="10 + month.level * 30"></span>
+          <abbr>{{ month.name }}</abbr>
+          <span class="hidden">{{ words[month.level] | text }}</span>
+        </li>
+      }
+    </ol>
+    @if (months()[now()]; as month) {
+      <p class="now">
+        <strong>{{ month.name }}</strong> {{ month.text }}
+      </p>
+    }
+    <p>
+      {{
+        '{level} in {months}' | text: { level: words[3] | text, months: best() }
+      }}
+    </p>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
+}

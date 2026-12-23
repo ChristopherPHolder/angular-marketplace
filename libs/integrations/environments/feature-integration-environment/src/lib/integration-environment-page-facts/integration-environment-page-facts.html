@@ -1,0 +1,26 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = release();
+<dl>
+  <div>
+    <dt>{{ 'What' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Planned for' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.plannedAt">{{
+        shown.plannedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Changes' | text }}</dt>
+    <dd>{{ shown.changes | number }}</dd>
+  </div>
+</dl>

@@ -1,0 +1,26 @@
+<core-page-layout page="merchandising/assortment/drop-a-range">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Drop a range"
+      intro="Stop buying a range, and decide what happens to the rest."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The range is marked to run out."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/assortment">{{
+          'Assortment plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Drop the range"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

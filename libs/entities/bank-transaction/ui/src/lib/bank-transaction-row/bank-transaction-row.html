@@ -1,0 +1,38 @@
+<span class="mark icon"><ds-icon name="credit-card" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      bankTransaction() | bankTransactionTitle
+    }}</a>
+  } @else {
+    <span>{{ bankTransaction() | bankTransactionTitle }}</span>
+  }
+  <span class="subtitle">{{ bankTransaction().purpose }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Booked' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="bankTransaction().bookedAt">{{
+        bankTransaction().bookedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'How' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="methodOption().tone">{{
+        methodOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Our account' | text }}</dt>
+    <dd>{{ bankTransaction().account }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ bankTransaction().amount | money }}</strong>
+  <entity-bank-transaction-label [bankTransaction]="bankTransaction()" />
+</div>
+<ng-content select="[slot=actions]" />

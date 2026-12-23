@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Ticket forms' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Rule' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th dsSortHeader="validFrom">{{ 'Valid from' | text }}</th>
+        <th dsSortHeader="priority" data-numeric>{{ 'Order' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (businessRule of items(); track businessRule.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(businessRule.id)"
+              [label]="businessRule | businessRuleTitle"
+              (checkedChange)="choose(businessRule.id)"
+            />
+          </td>
+          <th scope="row">
+            <helpdesk-ticket-forms-page-item [businessRule]="businessRule" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-business-rule-label [businessRule]="businessRule" />
+          </td>
+          <td [attr.data-label]="'Area' | text">
+            {{ businessRule.area | choice: areaOptions }}
+          </td>
+          <td [attr.data-label]="'Valid from' | text">
+            @if (businessRule.validFrom !== undefined) {
+              <time [attr.datetime]="businessRule.validFrom">{{
+                businessRule.validFrom | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Order' | text" data-numeric>
+            {{ businessRule.priority | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

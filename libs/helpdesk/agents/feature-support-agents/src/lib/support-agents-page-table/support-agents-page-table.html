@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Support agents' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Person' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Role' | text }}</th>
+        <th dsSortHeader="joinedAt">{{ 'Member since' | text }}</th>
+        <th dsSortHeader="purchases" data-numeric>{{ 'Purchases' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of items(); track user.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(user.id)"
+              [label]="user | userTitle"
+              (checkedChange)="choose(user.id)"
+            />
+          </td>
+          <th scope="row">
+            <helpdesk-support-agents-page-item [user]="user" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-user-label [user]="user" />
+          </td>
+          <td [attr.data-label]="'Role' | text">
+            {{ user.role | choice: roleOptions }}
+          </td>
+          <td [attr.data-label]="'Member since' | text">
+            <time [attr.datetime]="user.joinedAt">{{
+              user.joinedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Purchases' | text" data-numeric>
+            @if (user.purchases !== undefined) {
+              {{ user.purchases | number }}
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

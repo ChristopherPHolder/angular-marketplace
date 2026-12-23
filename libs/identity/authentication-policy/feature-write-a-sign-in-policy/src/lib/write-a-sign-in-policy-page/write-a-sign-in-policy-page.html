@@ -1,0 +1,30 @@
+<core-page-layout page="identity/authentication-policy/write-a-sign-in-policy">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a sign-in policy"
+      intro="State what is required, from whom and from when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The policy is saved as a draft."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'identity/authentication-policy/sign-in-policy/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the policy"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

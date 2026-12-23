@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = experiment();
+<dl>
+  <div>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Measured by' | text }}</dt>
+    <dd>{{ shown.measure }}</dd>
+  </div>
+  @if (shown.lift !== undefined) {
+    <div>
+      <dt>{{ 'Change in percent' | text }}</dt>
+      <dd>{{ shown.lift | number }}</dd>
+    </div>
+  }
+  @if (shown.startedAt) {
+    <div>
+      <dt>{{ 'Started' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.startedAt">{{
+          shown.startedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

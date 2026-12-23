@@ -1,0 +1,64 @@
+<ds-table-container [label]="'Tests' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Experiment' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="startedAt">{{ 'Started' | text }}</th>
+        <th dsSortHeader="share" data-numeric>{{ 'Visitors in it' | text }}</th>
+        <th dsSortHeader="lift" data-numeric>
+          {{ 'Change in percent' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (experiment of items(); track experiment.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(experiment.id)"
+              [label]="experiment | experimentTitle"
+              (checkedChange)="choose(experiment.id)"
+            />
+          </td>
+          <th scope="row">
+            <personalization-tests-page-item [experiment]="experiment" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-experiment-label [experiment]="experiment" />
+          </td>
+          <td [attr.data-label]="'Started' | text">
+            @if (experiment.startedAt !== undefined) {
+              <time [attr.datetime]="experiment.startedAt">{{
+                experiment.startedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Visitors in it' | text" data-numeric>
+            {{
+              experiment.share / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+          <td [attr.data-label]="'Change in percent' | text" data-numeric>
+            @if (experiment.lift !== undefined) {
+              {{ experiment.lift | number }}
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

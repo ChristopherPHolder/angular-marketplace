@@ -1,0 +1,58 @@
+<ds-table-container [label]="'Webhooks' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Webhook' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="createdAt">{{ 'Made' | text }}</th>
+        <th dsSortHeader="successRate" data-numeric>
+          {{ 'Delivered' | text }}
+        </th>
+        <th dsSortHeader="failuresInARow" data-numeric>
+          {{ 'Failures in a row' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (webhook of items(); track webhook.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(webhook.id)"
+              [label]="webhook | webhookTitle"
+              (checkedChange)="choose(webhook.id)"
+            />
+          </td>
+          <th scope="row">
+            <developers-webhooks-page-item [webhook]="webhook" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-webhook-label [webhook]="webhook" />
+          </td>
+          <td [attr.data-label]="'Made' | text">
+            <time [attr.datetime]="webhook.createdAt">{{
+              webhook.createdAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Delivered' | text" data-numeric>
+            {{
+              webhook.successRate / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+          <td [attr.data-label]="'Failures in a row' | text" data-numeric>
+            {{ webhook.failuresInARow | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

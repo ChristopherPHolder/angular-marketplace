@@ -21,6 +21,15 @@
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <entity-listing-story [listing]="shown" />
+
+      <entity-listing-inspector
+        [listing]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
     </ng-template>
     <ng-template coreSlot="summary" use="default">
       <entity-listing-facts [listing]="shown" />

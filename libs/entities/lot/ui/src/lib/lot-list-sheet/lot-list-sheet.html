@@ -1,0 +1,62 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Lots' | text
+      }}
+      ·
+      {{
+        lots().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Lot' | text }}</th>
+        <th scope="col">{{ 'Estimate' | text }}</th>
+        <th scope="col">{{ 'Closes' | text }}</th>
+        <th scope="col">{{ 'Lot number' | text }}</th>
+        <th scope="col">{{ 'Starts at' | text }}</th>
+        <th scope="col">{{ 'Not below' | text }}</th>
+        <th scope="col">{{ 'Highest bid' | text }}</th>
+        <th scope="col">{{ 'Bids' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of lots(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | lotTitle }}</th>
+          <td>{{ one.estimate | money }}</td>
+          <td>{{ one.closesAt | date }}</td>
+          <td>{{ one.number | number }}</td>
+          <td>{{ one.startingPrice | money }}</td>
+          <td>
+            @if (one.reserve !== undefined) {
+              {{ one.reserve | money }}
+            }
+          </td>
+          <td>
+            @if (one.highest !== undefined) {
+              {{ one.highest | money }}
+            }
+          </td>
+          <td>{{ one.bids | number }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().estimate, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().number | number }}</td>
+        <td>
+          {{ { amount: sums().startingPrice, currency: currency() } | money }}
+        </td>
+        <td>{{ { amount: sums().reserve, currency: currency() } | money }}</td>
+        <td>{{ { amount: sums().highest, currency: currency() } | money }}</td>
+        <td>{{ sums().bids | number }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,64 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Forms' | text
+      }}
+      ·
+      {{
+        forms().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Form' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Closes after' | text }}</th>
+        <th scope="col">{{ 'Opens' | text }}</th>
+        <th scope="col">{{ 'Only with an account' | text }}</th>
+        <th scope="col">{{ 'Only once per person' | text }}</th>
+        <th scope="col">{{ 'Closes' | text }}</th>
+        <th scope="col">{{ 'Answers' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of forms(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | formTitle }}</th>
+          <td>{{ words(FORM_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>
+            @if (one.most !== undefined) {
+              {{ one.most | number }}
+            }
+          </td>
+          <td>
+            @if (one.opensAt !== undefined) {
+              {{ one.opensAt | date }}
+            }
+          </td>
+          <td>{{ (one.needsAccount ? 'Yes' : 'No') | text }}</td>
+          <td>{{ (one.once ? 'Yes' : 'No') | text }}</td>
+          <td>
+            @if (one.closesAt !== undefined) {
+              {{ one.closesAt | date }}
+            }
+          </td>
+          <td>{{ one.answers | number }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().most | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>{{ sums().answers | number }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

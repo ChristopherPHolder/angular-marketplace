@@ -1,0 +1,26 @@
+<core-page-layout page="wholesale/dealer-finance/request-a-credit-extension">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request a credit extension"
+      intro="Say how much more room you need and for how long."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your request is with our credit team."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/dealer-finance">{{
+          'Dealer accounts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for more credit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,54 @@
+<core-page-layout page="studio/search-tuning/synonyms">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Synonyms" intro="Words that mean the same." />
+    @if (kept.hasValue()) {
+      <core-list-toolbar
+        searchLabel="Search in this list"
+        live
+        [total]="shown().length"
+        [text]="words()"
+        (textChange)="words.set($event)"
+      />
+      @if (keeping.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (shown().length) {
+        <studio-synonyms-page-table
+          [rows]="shown()"
+          [canEdit]="canManage()"
+          (removed)="remove($event)"
+          (switched)="flip($event)"
+        />
+      } @else {
+        <core-list-empty
+          icon="list"
+          heading="Nothing here yet"
+          hint="Words that mean the same."
+          [isNarrowed]="words() !== ''"
+          (cleared)="words.set('')"
+        />
+      }
+      @if (lastRemoved(); as row) {
+        <p class="undo" role="status">
+          {{ '“{name}” is gone.' | text: { name: row.word } }}
+          <button
+            type="button"
+            dsButton
+            size="small"
+            variant="ghost"
+            (click)="bringBack()"
+          >
+            {{ 'Bring it back' | text }}
+          </button>
+        </p>
+      }
+    } @else if (kept.error()) {
+      <core-error-message
+        message="We couldn’t load this list"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="table" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

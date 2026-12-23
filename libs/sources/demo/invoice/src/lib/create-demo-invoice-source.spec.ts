@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { InvoiceDraft } from '@marketplace/entities/invoice/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoInvoiceSource } from './create-demo-invoice-source';
 

@@ -1,0 +1,24 @@
+<core-page-layout page="shipping-desk/zones/define-a-zone">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Define a zone"
+      intro="Group postal codes that share a price."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The zone is active."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'shipping-desk/zones/shipping-zone/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Define it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,28 @@
+<core-page-layout page="documents/contracts/contract-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Contract editor"
+      intro="Start with the parts you know, and add the rest later."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The draft is saved."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'documents/contracts/contract/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the draft"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

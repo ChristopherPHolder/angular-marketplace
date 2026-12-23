@@ -1,0 +1,30 @@
+<core-page-layout page="personalization/triggered-messages/set-sending-limits">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set sending limits"
+      intro="Too many messages make people leave."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'No visitor gets more than this.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Keep the limits"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

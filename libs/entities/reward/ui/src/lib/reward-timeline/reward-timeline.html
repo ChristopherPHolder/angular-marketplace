@@ -1,0 +1,45 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.endsAt">{{ one.endsAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | rewardTitle
+                }}</a>
+              } @else {
+                <span>{{ one | rewardTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Kind' | text }}:
+              {{ words(REWARD_KIND_OPTIONS, one.kind) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Points needed' | text }}: {{ one.points | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Left' | text }}: {{ one.stock | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No rewards with a date' | text }}</p>
+}

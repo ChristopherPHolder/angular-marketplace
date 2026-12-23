@@ -1,0 +1,26 @@
+<core-page-layout page="cross-border/exchange-risk/set-a-settlement-currency">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a settlement currency"
+      intro="Choose what sellers are paid in."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Payouts use this currency from now.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

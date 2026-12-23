@@ -1,0 +1,22 @@
+<core-page-layout page="automation/robots/try-the-assistant">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Try the assistant"
+      intro="Write what a buyer might write, and see what it says."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="This is what it would answer. Nothing was sent."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="automation/robots">{{
+          'Assistants at work' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Ask it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

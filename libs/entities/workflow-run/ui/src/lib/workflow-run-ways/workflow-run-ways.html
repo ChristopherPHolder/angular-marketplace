@@ -1,0 +1,129 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'board'"
+    (click)="way.set('board')"
+  >
+    {{ 'Board' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'month'"
+    (click)="way.set('month')"
+  >
+    {{ 'Month' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'timeline'"
+    (click)="way.set('timeline')"
+  >
+    {{ 'Timeline' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'comparison'"
+    (click)="way.set('comparison')"
+  >
+    {{ 'Compare' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'breakdown'"
+    (click)="way.set('breakdown')"
+  >
+    {{ 'Breakdown' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'figures'"
+    (click)="way.set('figures')"
+  >
+    {{ 'Figures' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list-sheet'"
+    (click)="way.set('list-sheet')"
+  >
+    {{ 'Print list' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'bulk'"
+    (click)="way.set('bulk')"
+  >
+    {{ 'Many at once' | text }}
+  </button>
+</div>
+@switch (way()) {
+  @case ('board') {
+    <entity-workflow-run-board
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('month') {
+    <entity-workflow-run-month
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('timeline') {
+    <entity-workflow-run-timeline
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('comparison') {
+    <entity-workflow-run-comparison
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('breakdown') {
+    <entity-workflow-run-breakdown
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('figures') {
+    <entity-workflow-run-figures
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('list-sheet') {
+    <entity-workflow-run-list-sheet
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+    />
+  }
+  @case ('bulk') {
+    <entity-workflow-run-bulk
+      [workflowRuns]="workflowRuns()"
+      [link]="link()"
+      [editable]="editable()"
+      (moved)="moved.emit($event)"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

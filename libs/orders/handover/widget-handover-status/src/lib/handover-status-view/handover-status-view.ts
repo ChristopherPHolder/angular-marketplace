@@ -24,12 +24,9 @@ const NEXT: Readonly<Partial<Record<OrderStatus, string>>> = {
   imports: [Link, MarketLink, Moments, OrderTitlePipe, StatusWay, TextPipe],
   template: `<div class="head">
       <strong>{{ one() | orderTitle }}</strong>
-      <a
-        dsLink
-        coreMarketLink="orders/handover"
-        [marketLinkParams]="{ orderId: one().id }"
-        >{{ 'What to check' | text }}</a
-      >
+      <a dsLink [coreMarketLink]="'orders/handover'">{{
+        'What to check' | text
+      }}</a>
     </div>
     <core-status-way
       [status]="one().status"

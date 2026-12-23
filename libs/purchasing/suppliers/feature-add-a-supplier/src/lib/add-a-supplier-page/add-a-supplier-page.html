@@ -1,0 +1,24 @@
+<core-page-layout page="purchasing/suppliers/add-a-supplier">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a supplier"
+      intro="Name a contact who answers."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Added. Check their papers before the first order."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'purchasing/suppliers/supplier/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="trust-safety/product-recalls/notify-affected-buyers"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Notify affected buyers"
+      intro="Reach people who already have the product at home."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The warning is on its way to every buyer we found."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/product-recalls">{{
+          'Recall notices' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the warning"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

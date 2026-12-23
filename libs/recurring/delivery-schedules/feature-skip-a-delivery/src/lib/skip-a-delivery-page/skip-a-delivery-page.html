@@ -1,0 +1,22 @@
+<core-page-layout page="recurring/delivery-schedules/skip-a-delivery">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Skip a delivery"
+      intro="Going away? Miss one delivery and carry on."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Skipped. You will not be charged for it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/delivery-schedules">{{
+          'Delivery schedules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Skip it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

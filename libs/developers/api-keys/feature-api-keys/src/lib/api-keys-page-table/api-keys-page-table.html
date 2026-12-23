@@ -1,0 +1,56 @@
+<ds-table-container [label]="'Api keys' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'API key' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'For' | text }}</th>
+        <th dsSortHeader="createdAt">{{ 'Made' | text }}</th>
+        <th dsSortHeader="requestsPerMinute" data-numeric>
+          {{ 'Most requests in a minute' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (apiKey of items(); track apiKey.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(apiKey.id)"
+              [label]="apiKey | apiKeyTitle"
+              (checkedChange)="choose(apiKey.id)"
+            />
+          </td>
+          <th scope="row">
+            <developers-api-keys-page-item [apiKey]="apiKey" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-api-key-label [apiKey]="apiKey" />
+          </td>
+          <td [attr.data-label]="'For' | text">
+            {{ apiKey.mode | choice: modeOptions }}
+          </td>
+          <td [attr.data-label]="'Made' | text">
+            <time [attr.datetime]="apiKey.createdAt">{{
+              apiKey.createdAt | date
+            }}</time>
+          </td>
+          <td
+            [attr.data-label]="'Most requests in a minute' | text"
+            data-numeric
+          >
+            {{ apiKey.requestsPerMinute | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,27 @@
+<core-page-layout
+  page="venues/programs/program-editor"
+  [context]="{ venueEventId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Program editor"
+      intro="Move talks and acts around until nothing overlaps."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (venueEvent.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'The program is saved.' | text }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    } @else if (venueEvent.error()) {
+      <core-load-failure
+        [error]="venueEvent.error()"
+        message="We couldn’t load what is there now"
+        (retry)="venueEvent.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

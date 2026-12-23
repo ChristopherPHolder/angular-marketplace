@@ -557,7 +557,8 @@ export function wayOf(entity) {
 export const progress = family((at, say) => {
   const entity = entityOf(say.entity);
   const { variable, plural, typeName, propertyName } = namesOf(entity);
-  const id = say.of && `${entityOf(say.of).variable}Id`;
+  const id =
+    say.of && `${entityOf(say.of).variable.replace(/^shop$/, 'store')}Id`;
   const filters = [
     say.filters,
     id && `...(this.${id} && { ${id}: this.${id} })`,

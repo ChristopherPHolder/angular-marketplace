@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.lastDeliveryAt">{{
+            one.lastDeliveryAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | webhookTitle
+                }}</a>
+              } @else {
+                <span>{{ one | webhookTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Failures in a row' | text }}:
+              {{ one.failuresInARow | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Delivered' | text }}: {{ one.successRate | number }} %</span
+            >
+            <span class="muted"
+              >{{ 'Made' | text }}: {{ one.createdAt | date }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No webhooks with a date' | text }}</p>
+}

@@ -1,0 +1,54 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">
+      {{ 'Bank movement' | text }} · {{ bankTransaction().id }}
+    </p>
+    <h2>{{ bankTransaction() | bankTransactionTitle }}</h2>
+    <entity-bank-transaction-label [bankTransaction]="bankTransaction()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Who' | text }}</th>
+        <td>{{ bankTransaction().counterparty }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'What for' | text }}</th>
+        <td>{{ bankTransaction().purpose }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Amount' | text }}</th>
+        <td>{{ bankTransaction().amount | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'How' | text }}</th>
+        <td>
+          {{
+            words(BANK_TRANSACTION_METHOD_OPTIONS, bankTransaction().method)
+              | text
+          }}
+        </td>
+      </tr>
+      @if (bankTransaction().reference !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Reference' | text }}</th>
+          <td>{{ bankTransaction().reference }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Our account' | text }}</th>
+        <td>{{ bankTransaction().account }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Booked' | text }}</th>
+        <td>{{ bankTransaction().bookedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

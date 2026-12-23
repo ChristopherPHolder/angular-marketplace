@@ -1,0 +1,24 @@
+<core-page-layout page="reporting/home/create-a-report">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a report"
+      intro="Start with a name and the figures you want."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The report is saved in your library."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'reporting/home/report-view/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

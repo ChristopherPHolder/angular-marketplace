@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Consignments' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Consignment' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="estimate" data-numeric>{{ 'Estimate' | text }}</th>
+        <th dsSortHeader="receivedAt">{{ 'Received' | text }}</th>
+        <th dsSortHeader="commission" data-numeric>{{ 'Our share' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (consignment of items(); track consignment.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(consignment.id)"
+              [label]="consignment | consignmentTitle"
+              (checkedChange)="choose(consignment.id)"
+            />
+          </td>
+          <th scope="row">
+            <saleroom-consignments-page-item [consignment]="consignment" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-consignment-label [consignment]="consignment" />
+          </td>
+          <td [attr.data-label]="'Estimate' | text" data-numeric>
+            {{ consignment.estimate | money }}
+          </td>
+          <td [attr.data-label]="'Received' | text">
+            <time [attr.datetime]="consignment.receivedAt">{{
+              consignment.receivedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Our share' | text" data-numeric>
+            {{
+              consignment.commission / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

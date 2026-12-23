@@ -1,0 +1,25 @@
+@if (repairs.hasValue()) {
+  @if (!repairs.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing waits to be looked at' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-repair-row
+        *coreEach="let repair of repairs.value().items"
+        [repair]="repair"
+      />
+    </core-arrangement>
+  }
+} @else if (repairs.error()) {
+  <core-error-message
+    message="We couldn’t load the repairs"
+    (retry)="repairs.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

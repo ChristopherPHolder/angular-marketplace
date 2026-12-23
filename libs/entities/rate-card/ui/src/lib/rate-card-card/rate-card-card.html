@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="wallet" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{
+          rateCard() | rateCardTitle
+        }}</a>
+      } @else {
+        <span>{{ rateCard() | rateCardTitle }}</span>
+      }
+      <span class="subtitle">{{ rateCard().carrierName }}</span>
+    </div>
+    <entity-rate-card-label [rateCard]="rateCard()" />
+  </div>
+  <entity-rate-card-highlight [rateCard]="rateCard()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Valid from' | text }}
+      <time [attr.datetime]="rateCard().validFrom">{{
+        rateCard().validFrom | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

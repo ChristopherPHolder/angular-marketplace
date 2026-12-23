@@ -1,0 +1,22 @@
+<core-page-layout page="insurance/insurer-partners/agree-a-commission">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Agree a commission"
+      intro="Put the agreed share in writing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rate applies to new covers."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/insurer-partners">{{
+          'Insurers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Record it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

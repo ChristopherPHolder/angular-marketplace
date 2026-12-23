@@ -1740,10 +1740,14 @@ export const ENTITIES = Object.fromEntries(
       typeName: pascal(name),
       /** `abuseReport` */
       propertyName: camel(name),
-      /** For a variable: `case` can't be one, and pages use `store` and `market` themselves. */
+      /** For a variable: `case` can't be one, and stores have these words taken. */
       variable:
-        { case: 'supportCase', store: 'shop', market: 'tradingPlace' }[name] ??
-        camel(name),
+        {
+          case: 'supportCase',
+          market: 'tradingMarket',
+          plan: 'chosenPlan',
+          store: 'shop',
+        }[name] ?? camel(name),
       /** What a page about one passes to its widgets: `{ abuseReportId: 'demo:3' }`. */
       contextKey: `${camel(name)}Id`,
       ...description,

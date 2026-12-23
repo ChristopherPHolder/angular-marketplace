@@ -1,0 +1,94 @@
+<fieldset>
+  <legend>{{ 'Choose up to four segments' | text }}</legend>
+  @for (one of segments(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | segmentTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Segment' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | segmentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | segmentTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('match')) {
+          <tr>
+            <th scope="row">{{ 'Who belongs to it' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(SEGMENT_MATCH_OPTIONS, one.match) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('size')) {
+          <tr>
+            <th scope="row">{{ 'People in it' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().size">
+                {{ one.size | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('updatedAt')) {
+          <tr>
+            <th scope="row">{{ 'Updated' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.updatedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('sizeBefore')) {
+          <tr>
+            <th scope="row">{{ 'People a month ago' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().sizeBefore">
+                @if (one.sizeBefore !== undefined) {
+                  {{ one.sizeBefore | number }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('name')) {
+          <tr>
+            <th scope="row">{{ 'Name' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.name }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

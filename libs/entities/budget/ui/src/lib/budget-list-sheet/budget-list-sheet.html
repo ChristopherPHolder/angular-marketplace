@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Budgets' | text
+      }}
+      ·
+      {{
+        budgets().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Budget' | text }}</th>
+        <th scope="col">{{ 'Per' | text }}</th>
+        <th scope="col">{{ 'Budget' | text }}</th>
+        <th scope="col">{{ 'From' | text }}</th>
+        <th scope="col">{{ 'Spent' | text }}</th>
+        <th scope="col">{{ 'Warn at' | text }}</th>
+        <th scope="col">{{ 'Until' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of budgets(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | budgetTitle }}</th>
+          <td>{{ words(BUDGET_PERIOD_OPTIONS, one.period) | text }}</td>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.spent | money }}</td>
+          <td>{{ one.warnAt | number }} %</td>
+          <td>{{ one.endsAt | date }}</td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().spent, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,41 @@
+<ds-image class="mark" ratio="1" alt="" [src]="auctionSale().cover?.src" />
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      auctionSale() | auctionSaleTitle
+    }}</a>
+  } @else {
+    <span>{{ auctionSale() | auctionSaleTitle }}</span>
+  }
+  @let cityValue = auctionSale().city;
+  @if (cityValue !== undefined) {
+    <span class="subtitle">{{ cityValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="auctionSale().startsAt">{{
+        auctionSale().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Where' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Lots' | text }}</dt>
+    <dd>{{ auctionSale().lots | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ auctionSale().total | money }}</strong>
+  <entity-auction-sale-label [auctionSale]="auctionSale()" />
+</div>
+<ng-content select="[slot=actions]" />

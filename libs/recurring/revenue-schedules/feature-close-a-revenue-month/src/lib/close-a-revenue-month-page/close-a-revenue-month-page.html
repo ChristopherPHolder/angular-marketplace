@@ -1,0 +1,26 @@
+<core-page-layout page="recurring/revenue-schedules/close-a-revenue-month">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Close a revenue month"
+      intro="Lock entries once they are checked."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The month is closed. Entries are locked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/revenue-schedules">{{
+          'Revenue schedules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Close the month"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

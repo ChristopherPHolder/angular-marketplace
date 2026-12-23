@@ -1,0 +1,68 @@
+<core-page-layout
+  page="shipping-desk/freight-audit/carrier-invoice-check"
+  [context]="{ invoiceId: id() }"
+>
+  @if (invoice.hasValue()) {
+    @let shown = invoice.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | invoiceTitle"
+        back="shipping-desk/freight-audit"
+        backLabel="Carrier invoices"
+      >
+        <entity-invoice-label state [invoice]="shown" />
+        <p summary class="amount">{{ shown.total | money }}</p>
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ invoiceId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <shipping-desk-carrier-invoice-check-page-story [invoice]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-invoice-inspector
+        [invoice]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <shipping-desk-carrier-invoice-check-page-facts [invoice]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More invoices' | text }}</h2>
+        <core-arrangement even [label]="'More invoices' | text" small>
+          <entity-invoice-tile
+            *coreEach="let invoice of others()"
+            [invoice]="invoice"
+            [link]="
+              'shipping-desk/freight-audit/carrier-invoice-check/' + invoice.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (invoice.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="invoice.error()" (retry)="invoice.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

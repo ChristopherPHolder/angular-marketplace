@@ -1,13 +1,16 @@
 import { Component, computed, inject, viewChild } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_VARIANT,
+  Listing,
   asVariant,
   chosenVariant,
   listingPrice,
@@ -16,6 +19,7 @@ import {
 import {
   ListingCollection,
   ListingFacts,
+  ListingInspector,
   ListingLabel,
   ListingPictures,
   ListingStory,
@@ -29,9 +33,11 @@ import { DetailsStore } from '@marketplace/listing/details/data-access';
   selector: 'listing-listing-preview-page',
   imports: [
     ActionsMenu,
+    Alert,
     ListingCollection,
-    ListingLabel,
     ListingFacts,
+    ListingInspector,
+    ListingLabel,
     ListingPictures,
     ListingStory,
     ListingTitlePipe,
@@ -57,6 +63,8 @@ import { DetailsStore } from '@marketplace/listing/details/data-access';
 })
 export class ListingPreviewPage {
   private readonly store = inject(DetailsStore);
+
+  protected readonly saving = new Attempt();
 
   private readonly layout = viewChild.required(PageLayout);
 
@@ -90,5 +98,13 @@ export class ListingPreviewPage {
         image: listing?.pictures[0]?.src,
       };
     });
+  }
+
+  protected async save(changes: Partial<Listing>): Promise<void> {
+    const listing = this.listing.value();
+    if (!listing) return;
+    await this.saving.run(async () =>
+      this.listing.set(await this.store.change(listing.id, changes)),
+    );
   }
 }

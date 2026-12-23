@@ -1,0 +1,41 @@
+<core-page-layout page="recurring/retention/retention-results">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Retention results"
+      intro="Which offers keep people, and which do not."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Segments' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (segments.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (segments.value().items.length) {
+        <ul>
+          @for (segment of segments.value().items; track segment.id) {
+            <li><entity-segment-row [segment]="segment" /></li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="users"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (segments.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="segments.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Listen first' | text }}</h2>
+      <p>{{ 'An offer that ignores the reason rarely works.' | text }}</p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

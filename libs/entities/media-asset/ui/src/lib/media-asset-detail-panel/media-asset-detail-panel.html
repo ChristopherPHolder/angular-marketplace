@@ -1,0 +1,62 @@
+<h3>{{ mediaAsset() | mediaAssetTitle }}</h3>
+<p class="muted">
+  {{ mediaAsset().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'File name' | text }}</dt>
+    <dd>{{ mediaAsset().name }}</dd>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ mediaAsset().address }}</dd>
+    @if (mediaAsset().alt !== undefined) {
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ mediaAsset().alt }}</dd>
+    }
+    @if (mediaAsset().credit !== undefined) {
+      <dt>{{ 'Made by' | text }}</dt>
+      <dd>{{ mediaAsset().credit }}</dd>
+    }
+    <dt>{{ 'Folder' | text }}</dt>
+    <dd>{{ mediaAsset().folder }}</dd>
+    <dt>{{ 'Tags' | text }}</dt>
+    <dd>
+      @for (word of mediaAsset().tags; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Uploaded by' | text }}</dt>
+    <dd>{{ mediaAsset().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Size' | text }}</dt>
+    <dd>{{ mediaAsset().bytes | number }}</dd>
+    @if (mediaAsset().seconds !== undefined) {
+      <dt>{{ 'Length' | text }}</dt>
+      <dd>{{ mediaAsset().seconds | number }}</dd>
+    }
+    @if (mediaAsset().clipStart !== undefined) {
+      <dt>{{ 'Starts at' | text }}</dt>
+      <dd>{{ mediaAsset().clipStart | number }}</dd>
+    }
+    @if (mediaAsset().clipEnd !== undefined) {
+      <dt>{{ 'Stops at' | text }}</dt>
+      <dd>{{ mediaAsset().clipEnd | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(MEDIA_ASSET_KIND_OPTIONS, mediaAsset().kind) | text }}</dd>
+    <dt>{{ 'Uploaded' | text }}</dt>
+    <dd>{{ mediaAsset().uploadedAt | date }}</dd>
+  </dl>
+</details>

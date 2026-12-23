@@ -1,0 +1,39 @@
+<div role="group" [attr.aria-label]="'Size' | text">
+  <button
+    type="button"
+    [attr.aria-pressed]="!isLarge()"
+    (click)="isLarge.set(false)"
+  >
+    {{ 'Small' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="isLarge()"
+    (click)="isLarge.set(true)"
+  >
+    {{ 'Large' | text }}
+  </button>
+</div>
+<ul [class.large]="isLarge()">
+  @for (one of pictured(); track one.id) {
+    <li>
+      <figure>
+        <img [src]="one.logo?.src" [alt]="one.logo?.alt ?? ''" loading="lazy" />
+        <figcaption>
+          @if (link(); as path) {
+            <a [coreMarketLink]="path + '/' + one.id">{{
+              one | partnerTitle
+            }}</a>
+          } @else {
+            <span>{{ one | partnerTitle }}</span>
+          }
+        </figcaption>
+      </figure>
+    </li>
+  }
+</ul>
+@if (without(); as count) {
+  <p class="muted">
+    {{ count | number }} {{ 'partners without a picture' | text }}
+  </p>
+}

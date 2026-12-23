@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Messages' | text
+      }}
+      ·
+      {{
+        messageTemplates().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Message' | text }}</th>
+        <th scope="col">{{ 'What it is for' | text }}</th>
+        <th scope="col">{{ 'Sent by' | text }}</th>
+        <th scope="col">{{ 'Sent' | text }}</th>
+        <th scope="col">{{ 'Changed' | text }}</th>
+        <th scope="col">{{ 'Opened' | text }}</th>
+        <th scope="col">{{ 'Clicked' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of messageTemplates(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | messageTemplateTitle }}</th>
+          <td>
+            {{ words(MESSAGE_TEMPLATE_PURPOSE_OPTIONS, one.purpose) | text }}
+          </td>
+          <td>
+            {{ words(MESSAGE_TEMPLATE_CHANNEL_OPTIONS, one.channel) | text }}
+          </td>
+          <td>{{ one.sent | number }}</td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>{{ one.opened | number }} %</td>
+          <td>{{ one.clicked | number }} %</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ sums().sent | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

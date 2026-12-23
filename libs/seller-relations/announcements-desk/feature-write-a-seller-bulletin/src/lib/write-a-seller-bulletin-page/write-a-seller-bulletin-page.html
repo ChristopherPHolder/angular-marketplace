@@ -1,0 +1,28 @@
+<core-page-layout
+  page="seller-relations/announcements-desk/write-a-seller-bulletin"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a seller bulletin"
+      intro="One clear message with one thing to do."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The bulletin is saved. Choose who gets it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/announcements-desk">{{
+          'Seller bulletins' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the bulletin"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

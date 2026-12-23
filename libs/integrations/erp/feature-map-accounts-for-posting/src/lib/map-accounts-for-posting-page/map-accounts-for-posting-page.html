@@ -1,0 +1,29 @@
+<core-page-layout
+  page="integrations/erp/map-accounts-for-posting"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Map accounts for posting"
+      intro="Revenue, tax and fees each need their account."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The accounts are used for new postings."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/erp">{{
+          'Ledger sync records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the accounts"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

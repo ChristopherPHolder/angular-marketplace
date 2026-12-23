@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Things to lend' | text
+      }}
+      ·
+      {{
+        assets().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Thing to lend' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Condition' | text }}</th>
+        <th scope="col">{{ 'Per day' | text }}</th>
+        <th scope="col">{{ 'Service due' | text }}</th>
+        <th scope="col">{{ 'Deposit' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Label number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of assets(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | assetTitle }}</th>
+          <td>{{ words(ASSET_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ words(ASSET_CONDITION_OPTIONS, one.condition) | text }}</td>
+          <td>{{ one.dayRate | money }}</td>
+          <td>
+            @if (one.serviceDueAt !== undefined) {
+              {{ one.serviceDueAt | date }}
+            }
+          </td>
+          <td>{{ one.deposit | money }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.tag }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().dayRate, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().deposit, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,42 @@
+<ds-table-container [label]="'Currency price books' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Market' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="publishedAt">{{ 'Last published' | text }}</th>
+        <th dsSortHeader="listings" data-numeric>{{ 'Listings' | text }}</th>
+        <th scope="col">{{ 'Country' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tradingMarket of items(); track tradingMarket.id) {
+        <tr>
+          <th scope="row">
+            <contract-pricing-currency-price-books-page-item
+              [tradingMarket]="tradingMarket"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-market-label [market]="tradingMarket" />
+          </td>
+          <td [attr.data-label]="'Last published' | text">
+            @if (tradingMarket.publishedAt !== undefined) {
+              <time [attr.datetime]="tradingMarket.publishedAt">{{
+                tradingMarket.publishedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Listings' | text" data-numeric>
+            {{ tradingMarket.listings | number }}
+          </td>
+          <td [attr.data-label]="'Country' | text">
+            {{ tradingMarket.country }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

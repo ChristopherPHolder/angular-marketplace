@@ -1,0 +1,26 @@
+<core-page-layout page="returns-center/policies/write-a-return-policy">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a return policy"
+      intro="Say in plain words what a buyer can expect."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The draft awaits approval."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/policies">{{
+          'Return policies' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the policy"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

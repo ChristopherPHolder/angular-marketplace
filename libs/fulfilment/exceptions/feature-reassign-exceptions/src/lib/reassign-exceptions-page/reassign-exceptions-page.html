@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/exceptions/reassign-exceptions"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reassign exceptions"
+      intro="Share the pile when somebody is away."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The cases have a new owner."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/exceptions">{{
+          'Order exceptions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reassign" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -6,8 +6,13 @@ import type { Market } from './market';
 export const STANDARD_MARKET_SORT = 'name';
 
 /** The words one is found by. */
-export function marketWords(market: Market): string {
-  return [market.name, market.address, market.clientName, market.country]
+export function marketWords(tradingMarket: Market): string {
+  return [
+    tradingMarket.name,
+    tradingMarket.address,
+    tradingMarket.clientName,
+    tradingMarket.country,
+  ]
     .filter(Boolean)
     .join(' ');
 }
@@ -34,7 +39,11 @@ export function selectMarkets(
       page,
       filters: askedFilters(filters),
     },
-    { text: marketWords, values: (market) => ({ ...market }), pageSize },
+    {
+      text: marketWords,
+      values: (tradingMarket) => ({ ...tradingMarket }),
+      pageSize,
+    },
   );
   return { items, total, page, pageSize };
 }

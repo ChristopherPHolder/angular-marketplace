@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Webhooks' | text
+      }}
+      ·
+      {{
+        webhooks().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Webhook' | text }}</th>
+        <th scope="col">{{ 'Failures in a row' | text }}</th>
+        <th scope="col">{{ 'Last message' | text }}</th>
+        <th scope="col">{{ 'Delivered' | text }}</th>
+        <th scope="col">{{ 'Made' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Address' | text }}</th>
+        <th scope="col">{{ 'Signed with' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of webhooks(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | webhookTitle }}</th>
+          <td>{{ one.failuresInARow | number }}</td>
+          <td>
+            @if (one.lastDeliveryAt !== undefined) {
+              {{ one.lastDeliveryAt | date }}
+            }
+          </td>
+          <td>{{ one.successRate | number }} %</td>
+          <td>{{ one.createdAt | date }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.address }}</td>
+          <td>{{ one.secretHint }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().failuresInARow | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

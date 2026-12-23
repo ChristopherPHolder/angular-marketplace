@@ -58,6 +58,7 @@ export function createDemoBidSource(
       }
     },
     canBecome: canBidBecome,
+
     made: (bid) => {
       for (const other of on(bid.listingId)) {
         if (other.id === bid.id || other.status === 'withdrawn') continue;

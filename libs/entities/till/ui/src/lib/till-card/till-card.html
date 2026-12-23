@@ -1,0 +1,31 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="wallet" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ till() | tillTitle }}</a>
+      } @else {
+        <span>{{ till() | tillTitle }}</span>
+      }
+      <span class="subtitle">{{ till().storeName }}</span>
+    </div>
+    <entity-till-label [till]="till()" />
+  </div>
+  <entity-till-highlight [till]="till()" />
+  @let noteValue = till().note;
+  @if (noteValue !== undefined) {
+    <p class="text">{{ noteValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    @let openedAtValue = till().openedAt;
+    @if (openedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Opened' | text }}
+        <time [attr.datetime]="openedAtValue">{{
+          openedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

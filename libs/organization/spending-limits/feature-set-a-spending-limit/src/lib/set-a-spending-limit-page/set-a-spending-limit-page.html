@@ -1,0 +1,30 @@
+<core-page-layout page="organization/spending-limits/set-a-spending-limit">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a spending limit"
+      intro="Put a ceiling on a person or team."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The limit is in place."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'organization/spending-limits/spending-limit/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the limit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

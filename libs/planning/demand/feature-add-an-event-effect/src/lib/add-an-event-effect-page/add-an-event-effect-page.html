@@ -1,0 +1,26 @@
+<core-page-layout page="planning/demand/add-an-event-effect">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add an event effect"
+      intro="Holidays, campaigns and fairs move demand."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The event is part of the forecast."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/demand">{{
+          'Demand forecasts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the effect"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

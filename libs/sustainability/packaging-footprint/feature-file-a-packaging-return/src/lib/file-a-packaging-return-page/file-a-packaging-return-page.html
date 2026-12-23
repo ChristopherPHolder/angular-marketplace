@@ -1,0 +1,24 @@
+<core-page-layout
+  page="sustainability/packaging-footprint/file-a-packaging-return"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="File a packaging return"
+      intro="The yearly statement to the authorities."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The return is filed."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/packaging-footprint">{{
+          'Packaging materials' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="File it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,82 @@
+<fieldset>
+  <legend>{{ 'Choose up to four answers' | text }}</legend>
+  @for (one of formAnswers(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | formAnswerTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Answer' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | formAnswerTitle
+                }}</a>
+              } @else {
+                <span>{{ one | formAnswerTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('place')) {
+          <tr>
+            <th scope="row">{{ 'Where' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(FORM_ANSWER_PLACE_OPTIONS, one.place) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('seconds')) {
+          <tr>
+            <th scope="row">{{ 'Time taken' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().seconds">
+                {{ one.seconds | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('sentAt')) {
+          <tr>
+            <th scope="row">{{ 'Sent' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.sentAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('from')) {
+          <tr>
+            <th scope="row">{{ 'From' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.from }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

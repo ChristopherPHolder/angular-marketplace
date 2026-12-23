@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/asset-returns/schedule-cleaning">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule cleaning"
+      intro="Get an asset ready for the next renter."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The cleaning is on the list."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/asset-returns">{{
+          'Assets to check in' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Book the cleaning"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

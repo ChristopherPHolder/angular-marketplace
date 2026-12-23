@@ -1,0 +1,63 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Number' | text }} · {{ metric().id }}</p>
+    <h2>{{ metric() | metricTitle }}</h2>
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Technical name' | text }}</th>
+        <td>{{ metric().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ metric().label }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Topic' | text }}</th>
+        <td>{{ words(METRIC_GROUP_OPTIONS, metric().group) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Counted in' | text }}</th>
+        <td>{{ words(METRIC_UNIT_OPTIONS, metric().unit) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Now' | text }}</th>
+        <td>{{ metric().value | number }}</td>
+      </tr>
+      @if (metric().before !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Before' | text }}</th>
+          <td>{{ metric().before | number }}</td>
+        </tr>
+      }
+      @if (metric().target !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Goal' | text }}</th>
+          <td>{{ metric().target | number }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Period' | text }}</th>
+        <td>{{ words(METRIC_PERIOD_OPTIONS, metric().period) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Better when' | text }}</th>
+        <td>{{ words(METRIC_GOOD_WHEN_OPTIONS, metric().goodWhen) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Measured' | text }}</th>
+        <td>{{ metric().measuredAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'What it counts' | text }}</h3>
+    <p>{{ metric().explanation }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

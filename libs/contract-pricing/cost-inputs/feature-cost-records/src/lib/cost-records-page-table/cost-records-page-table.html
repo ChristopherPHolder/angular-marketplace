@@ -1,0 +1,40 @@
+<ds-table-container [label]="'Cost records' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Supplier price' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price of one' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Updated' | text }}</th>
+        <th dsSortHeader="minimumQuantity" data-numeric>
+          {{ 'From this many' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (supplierPrice of items(); track supplierPrice.id) {
+        <tr>
+          <th scope="row">
+            <contract-pricing-cost-records-page-item
+              [supplierPrice]="supplierPrice"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-supplier-price-label [supplierPrice]="supplierPrice" />
+          </td>
+          <td [attr.data-label]="'Price of one' | text" data-numeric>
+            {{ supplierPrice.price | money }}
+          </td>
+          <td [attr.data-label]="'Updated' | text">
+            <time [attr.datetime]="supplierPrice.updatedAt">{{
+              supplierPrice.updatedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'From this many' | text" data-numeric>
+            {{ supplierPrice.minimumQuantity | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

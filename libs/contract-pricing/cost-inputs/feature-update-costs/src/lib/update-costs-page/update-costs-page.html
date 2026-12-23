@@ -1,0 +1,22 @@
+<core-page-layout page="contract-pricing/cost-inputs/update-costs">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Update costs"
+      intro="Change what a product costs you."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Updated. Margins are recalculated."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/cost-inputs">{{
+          'Cost records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Update" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

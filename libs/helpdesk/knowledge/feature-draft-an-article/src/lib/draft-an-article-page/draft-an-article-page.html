@@ -1,0 +1,30 @@
+<core-page-layout page="helpdesk/knowledge/draft-an-article">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Draft an article"
+      intro="Write down an answer so nobody has to ask again."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The draft is saved."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'helpdesk/knowledge/knowledge-article/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the draft"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

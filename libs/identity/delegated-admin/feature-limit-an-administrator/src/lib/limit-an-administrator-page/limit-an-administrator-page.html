@@ -1,0 +1,26 @@
+<core-page-layout page="identity/delegated-admin/limit-an-administrator">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Limit an administrator"
+      intro="Narrow what an administrator may do."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The limits apply right away."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/delegated-admin">{{
+          'Delegated administrators' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply the limits"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

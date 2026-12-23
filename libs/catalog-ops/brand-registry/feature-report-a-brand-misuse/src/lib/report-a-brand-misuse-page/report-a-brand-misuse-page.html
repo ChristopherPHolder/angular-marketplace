@@ -1,0 +1,26 @@
+<core-page-layout page="catalog-ops/brand-registry/report-a-brand-misuse">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a brand misuse"
+      intro="Spotted a fake or an unauthorised seller?"
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Received. We look at it within a day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/brand-registry">{{
+          'Registered brands' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the report"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

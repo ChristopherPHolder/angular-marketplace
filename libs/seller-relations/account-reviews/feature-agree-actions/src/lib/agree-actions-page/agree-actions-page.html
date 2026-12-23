@@ -1,0 +1,26 @@
+<core-page-layout page="seller-relations/account-reviews/agree-actions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Agree actions"
+      intro="A review counts for what happens afterwards."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Both sides get the list with dates."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/account-reviews">{{
+          'Business reviews' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Keep the actions"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

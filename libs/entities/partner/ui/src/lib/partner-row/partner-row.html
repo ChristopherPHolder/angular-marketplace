@@ -1,0 +1,42 @@
+<ds-avatar
+  class="mark"
+  [name]="partner() | partnerTitle"
+  [image]="partner().logo?.src ?? ''"
+  size="medium"
+  shape="square"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ partner() | partnerTitle }}</a>
+  } @else {
+    <span>{{ partner() | partnerTitle }}</span>
+  }
+  <span class="subtitle">{{ partner().city }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Level' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="levelOption().tone">{{
+        levelOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Orders' | text }}</dt>
+    <dd>{{ partner().orders | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ partner().earned | money }}</strong>
+  <entity-partner-label [partner]="partner()" />
+</div>
+<ng-content select="[slot=actions]" />

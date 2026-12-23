@@ -1,0 +1,41 @@
+<core-page-layout page="live/moderation/show-moderation">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Show moderation"
+      intro="Reports from the chat, and what was done about them."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (abuseReport of list.value().items; track abuseReport.id) {
+            <li><entity-abuse-report-row [abuseReport]="abuseReport" /></li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="flag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,55 @@
+<core-page-layout page="community/forums/forums">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Forums"
+      intro="Ask, show and argue, in a friendly way."
+    />
+    <core-list-toolbar
+      searchLabel="Search in conversations"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <entity-conversation-ways
+          [conversations]="found.items"
+          link="community/forums/thread"
+        >
+          <core-arrangement [label]="'Conversations' | text">
+            <entity-conversation-card
+              *coreEach="let conversation of found.items"
+              [conversation]="conversation"
+              [link]="'community/forums/thread/' + conversation.id"
+            />
+          </core-arrangement>
+        </entity-conversation-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="message"
+          heading="No conversations yet"
+          hint="New conversations show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the conversations"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

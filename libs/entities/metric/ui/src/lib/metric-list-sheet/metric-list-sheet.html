@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Numbers' | text
+      }}
+      ·
+      {{
+        metrics().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Number' | text }}</th>
+        <th scope="col">{{ 'Topic' | text }}</th>
+        <th scope="col">{{ 'Counted in' | text }}</th>
+        <th scope="col">{{ 'Now' | text }}</th>
+        <th scope="col">{{ 'Measured' | text }}</th>
+        <th scope="col">{{ 'Before' | text }}</th>
+        <th scope="col">{{ 'Goal' | text }}</th>
+        <th scope="col">{{ 'Period' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of metrics(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | metricTitle }}</th>
+          <td>{{ words(METRIC_GROUP_OPTIONS, one.group) | text }}</td>
+          <td>{{ words(METRIC_UNIT_OPTIONS, one.unit) | text }}</td>
+          <td>{{ one.value | number }}</td>
+          <td>{{ one.measuredAt | date }}</td>
+          <td>
+            @if (one.before !== undefined) {
+              {{ one.before | number }}
+            }
+          </td>
+          <td>
+            @if (one.target !== undefined) {
+              {{ one.target | number }}
+            }
+          </td>
+          <td>{{ words(METRIC_PERIOD_OPTIONS, one.period) | text }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ sums().value | number }}</td>
+        <td></td>
+        <td>{{ sums().before | number }}</td>
+        <td>{{ sums().target | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

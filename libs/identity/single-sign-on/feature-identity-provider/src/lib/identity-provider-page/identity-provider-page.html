@@ -1,0 +1,71 @@
+<core-page-layout
+  page="identity/single-sign-on/identity-provider"
+  [context]="{ sourceConnectionId: id() }"
+>
+  @if (sourceConnection.hasValue()) {
+    @let shown = sourceConnection.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | sourceConnectionTitle"
+        back="identity/single-sign-on"
+        backLabel="Identity providers"
+      >
+        <entity-source-connection-label state [sourceConnection]="shown" />
+        <entity-source-connection-highlight
+          summary
+          [sourceConnection]="shown"
+        />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ sourceConnectionId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <identity-identity-provider-page-story [sourceConnection]="shown" />
+
+      <entity-source-connection-inspector
+        [sourceConnection]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <identity-identity-provider-page-facts [sourceConnection]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More connected sources' | text }}</h2>
+        <core-arrangement even [label]="'More connected sources' | text">
+          <entity-source-connection-card
+            *coreEach="let sourceConnection of others()"
+            [sourceConnection]="sourceConnection"
+            [link]="
+              'identity/single-sign-on/identity-provider/' + sourceConnection.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (sourceConnection.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="sourceConnection.error()"
+        (retry)="sourceConnection.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

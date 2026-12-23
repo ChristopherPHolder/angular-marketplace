@@ -1,0 +1,40 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | incidentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | incidentTitle }}</span>
+              }
+            </strong>
+
+            <span class="muted"
+              >{{ 'How bad' | text }}:
+              {{ words(INCIDENT_SEVERITY_OPTIONS, one.severity) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Area' | text }}:
+              {{ words(INCIDENT_AREA_OPTIONS, one.area) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Started' | text }}: {{ one.startedAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No incidents here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

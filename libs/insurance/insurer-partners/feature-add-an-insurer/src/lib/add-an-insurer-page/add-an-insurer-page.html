@@ -1,0 +1,26 @@
+<core-page-layout page="insurance/insurer-partners/add-an-insurer">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add an insurer"
+      intro="More carriers, better prices."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The insurer gets our terms."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/insurer-partners">{{
+          'Insurers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the invitation"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,22 @@
+<core-page-layout page="product-data/duplicates/merge-items">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Merge items"
+      intro="Merging cannot be undone. Look twice."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Merged. Old numbers lead to the item you kept."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="product-data/duplicates">{{
+          'Possible duplicates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Merge them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

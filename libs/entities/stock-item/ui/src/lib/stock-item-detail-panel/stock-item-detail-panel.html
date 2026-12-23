@@ -1,0 +1,58 @@
+<h3>{{ stockItem() | stockItemTitle }}</h3>
+<p class="muted">
+  {{ stockItem().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Item' | text }}</dt>
+    <dd>{{ stockItem().itemName }}</dd>
+    <dt>{{ 'Item number' | text }}</dt>
+    <dd>{{ stockItem().itemNumber }}</dd>
+    <dt>{{ 'Place' | text }}</dt>
+    <dd>{{ stockItem().placeName }}</dd>
+    @if (stockItem().storeName !== undefined) {
+      <dt>{{ 'Store' | text }}</dt>
+      <dd>{{ stockItem().storeName }}</dd>
+    }
+    @if (stockItem().batch !== undefined) {
+      <dt>{{ 'Batch' | text }}</dt>
+      <dd>{{ stockItem().batch }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'In stock' | text }}</dt>
+    <dd>{{ stockItem().quantity | number }}</dd>
+    <dt>{{ 'Promised' | text }}</dt>
+    <dd>{{ stockItem().reserved | number }}</dd>
+    <dt>{{ 'On its way' | text }}</dt>
+    <dd>{{ stockItem().onOrder | number }}</dd>
+    <dt>{{ 'Reorder at' | text }}</dt>
+    <dd>{{ stockItem().reorderAt | number }}</dd>
+    <dt>{{ 'Fill up to' | text }}</dt>
+    <dd>{{ stockItem().reorderTo | number }}</dd>
+    <dt>{{ 'Cost of one' | text }}</dt>
+    <dd>{{ stockItem().unitCost | money }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    @if (stockItem().bestBefore !== undefined) {
+      <dt>{{ 'Best before' | text }}</dt>
+      <dd>{{ stockItem().bestBefore | date }}</dd>
+    }
+    @if (stockItem().countedAt !== undefined) {
+      <dt>{{ 'Last counted' | text }}</dt>
+      <dd>{{ stockItem().countedAt | date }}</dd>
+    }
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ stockItem().updatedAt | date }}</dd>
+  </dl>
+</details>

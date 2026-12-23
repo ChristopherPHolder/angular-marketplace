@@ -1,0 +1,98 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Listing' | text }} · {{ listing().id }}</p>
+    <h2>{{ listing() | listingTitle }}</h2>
+    <entity-listing-label [listing]="listing()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Type' | text }}</th>
+        <td>{{ listing().type }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ listing().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        <td>{{ listing().price | money }}</td>
+      </tr>
+      @if (listing().previousPrice !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Before' | text }}</th>
+          <td>{{ listing().previousPrice | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Priced per' | text }}</th>
+        <td>{{ words(LISTING_PER_OPTIONS, listing().per) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sold by' | text }}</th>
+        <td>
+          {{ words(LISTING_SALE_MODE_OPTIONS, listing().saleMode) | text }}
+        </td>
+      </tr>
+      @if (listing().videoAddress !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Video' | text }}</th>
+          <td>{{ listing().videoAddress }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Available' | text }}</th>
+        <td>{{ listing().quantity | number }}</td>
+      </tr>
+      @if (listing().rating !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Rating' | text }}</th>
+          <td>
+            {{ listing().rating | number: { maximumFractionDigits: 1 } }} ★
+          </td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Reviews' | text }}</th>
+        <td>{{ listing().reviews | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Views' | text }}</th>
+        <td>{{ listing().views | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Saved' | text }}</th>
+        <td>{{ listing().favorites | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Bids' | text }}</th>
+        <td>{{ listing().bids | number }}</td>
+      </tr>
+      @if (listing().endsAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Ends' | text }}</th>
+          <td>{{ listing().endsAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Sponsored' | text }}</th>
+        <td>{{ (listing().sponsored ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Published' | text }}</th>
+        <td>{{ listing().publishedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (listing().description !== undefined) {
+    <section>
+      <h3>{{ 'Description' | text }}</h3>
+      <p>{{ listing().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

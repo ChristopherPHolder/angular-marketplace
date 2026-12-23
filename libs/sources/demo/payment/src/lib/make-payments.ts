@@ -1,5 +1,5 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
-import { type Chance, pursesOf } from '@marketplace/sources/made-up/world';
+import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Payment } from '@marketplace/entities/payment/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
@@ -16,7 +16,9 @@ const STATUS = {
   cancelled: 'cancelled',
 } as const;
 const SHOWN = {
+  card: 'Card ending in 4207',
   wallet: 'Wallet',
+  'bank-transfer': 'Account ending in 0119',
   installments: 'Four payments',
   'gift-card': 'Gift card',
 };
@@ -26,10 +28,9 @@ export function makePayments(
   demo: DemoStart,
   chance: Chance,
 ): readonly PaymentRecord[] {
-  const orders = demo.world.orders.slice(0, 110);
-  const purseOf = pursesOf(orders.map(({ buyerId }) => buyerId));
-  return orders.map(
-    ({ id, number, buyerId, status, total, placedAt }, index) => {
+  return demo.world.orders
+    .slice(0, 110)
+    .map(({ id, number, buyerId, status, total, placedAt }, index) => {
       const method = chance.weighted({
         card: 6,
         wallet: 3,
@@ -37,18 +38,7 @@ export function makePayments(
         installments: 1,
         'gift-card': 1,
       });
-      const { digits, isStolen } = purseOf(buyerId);
-      const shown = {
-        ...SHOWN,
-        card: `Card ending in ${digits}`,
-        'bank-transfer': `Account ending in ${digits}`,
-      };
-      const wasFine = STATUS[status];
-      // Whoever the card belongs to had some of it taken back.
-      const state =
-        wasFine === 'paid' && (isStolen || index % 29 === 11)
-          ? ('disputed' as const)
-          : wasFine;
+      const state = STATUS[status];
       const isPartly = state === 'paid' && index % 17 === 0;
       return {
         id: `demo:${index + 1}`,
@@ -65,12 +55,11 @@ export function makePayments(
               ? demo.money(total.amount / 4)
               : undefined,
         method,
-        methodText: shown[method],
-        risk: isStolen ? 88 : Math.round(chance.mostlyLow(0, 95)),
+        methodText: SHOWN[method],
+        risk: Math.round(chance.mostlyLow(0, 95)),
         createdAt: placedAt,
         settledAt:
           state === 'pending' || state === 'cancelled' ? undefined : placedAt,
       };
-    },
-  );
+    });
 }

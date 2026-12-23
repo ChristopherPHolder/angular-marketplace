@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/scorecards/plan-an-improvement">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan an improvement"
+      intro="Turn a weak score into dates and actions."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The plan is shared with the supplier."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/scorecards">{{
+          'Supplier scorecards' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Agree the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

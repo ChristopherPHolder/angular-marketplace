@@ -1,0 +1,28 @@
+<core-page-layout page="helpdesk/home/log-a-ticket">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Log a ticket"
+      intro="Write down a request that came by phone or in person."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The ticket is in the queue."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'helpdesk/home/ticket-file/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Log the ticket"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

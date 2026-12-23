@@ -16,7 +16,7 @@ describe(ProtectionBadgeWidget, () => {
 
     expect(
       await screen.findByText(
-        'Tell us when it isn’t there a day after it was promised.',
+        'When nothing has arrived a week after the last day we named, tell us.',
       ),
     ).toBeInstanceOf(HTMLElement);
   });

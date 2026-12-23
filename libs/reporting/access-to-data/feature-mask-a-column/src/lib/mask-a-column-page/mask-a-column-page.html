@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/access-to-data/mask-a-column">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Mask a column"
+      intro="Show the total without showing the person."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The column is hidden from those without clearance."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/access-to-data">{{
+          'Report permissions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Mask it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

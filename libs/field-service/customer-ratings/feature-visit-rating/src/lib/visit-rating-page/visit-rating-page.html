@@ -1,0 +1,65 @@
+<core-page-layout
+  page="field-service/customer-ratings/visit-rating"
+  [context]="{ reviewId: id() }"
+>
+  @if (review.hasValue()) {
+    @let shown = review.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | reviewTitle"
+        back="field-service/customer-ratings"
+        backLabel="Visit ratings"
+      >
+        @if (shown.status !== 'published') {
+          <entity-review-label state [review]="shown" />
+        }
+        <entity-review-highlight summary [review]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ reviewId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <field-service-visit-rating-page-story [review]="shown" />
+
+      <entity-review-inspector
+        [review]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <field-service-visit-rating-page-facts [review]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More reviews' | text }}</h2>
+        <core-arrangement even [label]="'More reviews' | text" small>
+          <entity-review-tile
+            *coreEach="let review of others()"
+            [review]="review"
+            [link]="'field-service/customer-ratings/visit-rating/' + review.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (review.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="review.error()" (retry)="review.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

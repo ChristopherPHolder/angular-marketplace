@@ -1,0 +1,26 @@
+<core-page-layout page="projects/milestones/move-a-milestone">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Move a milestone"
+      intro="Change a date openly, and say why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new date is set and the team is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="projects/milestones">{{
+          'Milestones' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Move the date"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

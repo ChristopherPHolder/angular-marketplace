@@ -1,0 +1,29 @@
+<core-page-layout
+  page="identity/activity-trail/export-the-trail"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Export the trail"
+      intro="Give auditors the records they ask for."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The export is being built. We tell you when it is ready."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/activity-trail">{{
+          'Audit events' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Prepare the export"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,33 @@
+<core-page-layout
+  page="stores/directory/edit-a-store"
+  [context]="{ storeId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Edit a store"
+      intro="Keep the opening hours and the phone number current."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (shop.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. Visitors see it right away.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the store"
+        (sent)="send()"
+      />
+    } @else if (shop.error()) {
+      <core-load-failure
+        [error]="shop.error()"
+        message="We couldn’t load what is there now"
+        (retry)="shop.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

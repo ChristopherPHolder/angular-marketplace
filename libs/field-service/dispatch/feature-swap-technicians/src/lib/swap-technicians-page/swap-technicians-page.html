@@ -1,0 +1,22 @@
+<core-page-layout page="field-service/dispatch/swap-technicians">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Swap technicians"
+      intro="Exchange two people’s work for a day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The routes are exchanged."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/dispatch">{{
+          'Dispatch board' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Swap" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

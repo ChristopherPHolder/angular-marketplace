@@ -1,0 +1,22 @@
+<core-page-layout page="facilities/spaces/book-a-room">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a room"
+      intro="Find a free room for your meeting."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The room is yours."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/spaces">{{
+          'Rooms and spaces' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Book it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

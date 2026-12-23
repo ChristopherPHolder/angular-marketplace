@@ -1,0 +1,67 @@
+<core-page-layout page="staff/training/course" [context]="{ trainingId: id() }">
+  @if (training.hasValue()) {
+    @let shown = training.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | trainingTitle"
+        back="staff/training"
+        backLabel="Courses"
+        [cover]="shown.picture"
+      >
+        <entity-training-label state [training]="shown" />
+        <entity-training-highlight summary [training]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ trainingId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <staff-course-page-story [training]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-training-inspector
+        [training]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <staff-course-page-facts [training]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More trainings' | text }}</h2>
+        <core-arrangement even [label]="'More trainings' | text">
+          <entity-training-card
+            *coreEach="let training of others()"
+            [training]="training"
+            [link]="'staff/training/course/' + training.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (training.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="training.error()"
+        (retry)="training.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

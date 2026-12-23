@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Rule' | text }} · {{ businessRule().id }}</p>
+    <h2>{{ businessRule() | businessRuleTitle }}</h2>
+    <entity-business-rule-label [businessRule]="businessRule()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ businessRule().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Area' | text }}</th>
+        <td>
+          {{ words(BUSINESS_RULE_AREA_OPTIONS, businessRule().area) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'When' | text }}</th>
+        <td>{{ businessRule().condition }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Then' | text }}</th>
+        <td>{{ businessRule().outcome }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Order' | text }}</th>
+        <td>{{ businessRule().priority | number }}</td>
+      </tr>
+      @if (businessRule().validFrom !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Valid from' | text }}</th>
+          <td>{{ businessRule().validFrom | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Applied' | text }}</th>
+        <td>{{ businessRule().matches | number }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

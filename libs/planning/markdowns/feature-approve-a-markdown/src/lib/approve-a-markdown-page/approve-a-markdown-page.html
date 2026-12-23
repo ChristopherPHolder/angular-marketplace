@@ -1,0 +1,22 @@
+<core-page-layout page="planning/markdowns/approve-a-markdown">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approve a markdown"
+      intro="Check the margin before prices change."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new prices go live on the date."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/markdowns">{{
+          'Markdown plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Approve it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

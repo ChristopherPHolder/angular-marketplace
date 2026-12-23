@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="settings" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ repair() | repairTitle }}</a>
+      } @else {
+        <span>{{ repair() | repairTitle }}</span>
+      }
+      <span class="subtitle">{{ repair().userName }}</span>
+    </div>
+    <entity-repair-label [repair]="repair()" />
+  </div>
+  <entity-repair-highlight [repair]="repair()" />
+  @let diagnosisValue = repair().diagnosis;
+  @if (diagnosisValue !== undefined) {
+    <p class="text">{{ diagnosisValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Received' | text }}
+      <time [attr.datetime]="repair().receivedAt">{{
+        repair().receivedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

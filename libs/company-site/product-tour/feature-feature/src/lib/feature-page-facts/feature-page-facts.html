@@ -1,0 +1,108 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = article();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ shown.slug }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ shown.topic }}</dd>
+  </div>
+  @if (shown.tags.length) {
+    <div>
+      <dt>{{ 'Tags' | text }}</dt>
+      <dd>{{ shown.tags.join(', ') }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ shown.language }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Written by' | text }}</dt>
+    <dd>
+      <span>{{ shown.authorName }}</span>
+    </dd>
+  </div>
+  @if (shown.editorId) {
+    <div>
+      <dt>{{ 'Last changed by' | text }}</dt>
+      <dd>
+        <span>{{ shown.editorName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.reviewerId) {
+    <div>
+      <dt>{{ 'Reviewed by' | text }}</dt>
+      <dd>
+        <span>{{ shown.reviewerName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.stage) {
+    <div>
+      <dt>{{ 'Stage' | text }}</dt>
+      <dd>{{ shown.stage | choice: stageOptions }}</dd>
+    </div>
+  }
+  @if (shown.searchTitle) {
+    <div>
+      <dt>{{ 'Title for search engines' | text }}</dt>
+      <dd>{{ shown.searchTitle }}</dd>
+    </div>
+  }
+  @if (shown.searchDescription) {
+    <div>
+      <dt>{{ 'Description for search engines' | text }}</dt>
+      <dd>{{ shown.searchDescription }}</dd>
+    </div>
+  }
+  @if (shown.keyword) {
+    <div>
+      <dt>{{ 'What people search for' | text }}</dt>
+      <dd>{{ shown.keyword }}</dd>
+    </div>
+  }
+  @if (shown.unlisted) {
+    <div>
+      <dt>{{ 'Hidden from search engines' | text }}</dt>
+      <dd>{{ (shown.unlisted ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+  @if (shown.publishedAt) {
+    <div>
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.publishedAt">{{
+          shown.publishedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.updatedAt">{{
+        shown.updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+  @if (shown.views) {
+    <div>
+      <dt>{{ 'Views' | text }}</dt>
+      <dd>{{ shown.views | number }}</dd>
+    </div>
+  }
+  @if (shown.guideId) {
+    <div>
+      <dt>{{ 'The guide people read' | text }}</dt>
+      <dd>{{ shown.guideId }}</dd>
+    </div>
+  }
+</dl>

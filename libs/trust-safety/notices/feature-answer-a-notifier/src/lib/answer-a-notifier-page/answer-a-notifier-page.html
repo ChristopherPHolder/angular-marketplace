@@ -1,0 +1,26 @@
+<core-page-layout page="trust-safety/notices/answer-a-notifier">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Answer a notifier"
+      intro="Explain what we decided and how to object."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The answer is sent and filed with the notice."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/notices">{{
+          'Legal notices' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the answer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

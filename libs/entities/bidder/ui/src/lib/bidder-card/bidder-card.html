@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="user" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ bidder() | bidderTitle }}</a>
+      } @else {
+        <span>{{ bidder() | bidderTitle }}</span>
+      }
+      <span class="subtitle">{{ bidder().userName }}</span>
+    </div>
+    @if (bidder().status !== 'approved') {
+      <entity-bidder-label [bidder]="bidder()" />
+    }
+  </div>
+  <entity-bidder-highlight [bidder]="bidder()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Registered' | text }}
+      <time [attr.datetime]="bidder().registeredAt">{{
+        bidder().registeredAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

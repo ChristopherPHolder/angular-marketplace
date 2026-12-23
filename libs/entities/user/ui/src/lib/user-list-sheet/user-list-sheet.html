@@ -1,0 +1,64 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'People' | text
+      }}
+      ·
+      {{
+        users().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Person' | text }}</th>
+        <th scope="col">{{ 'Role' | text }}</th>
+        <th scope="col">{{ 'Purchases' | text }}</th>
+        <th scope="col">{{ 'Member since' | text }}</th>
+        <th scope="col">{{ 'Identity checked' | text }}</th>
+        <th scope="col">{{ 'Last seen' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Email' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of users(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | userTitle }}</th>
+          <td>{{ words(USER_ROLE_OPTIONS, one.role) | text }}</td>
+          <td>
+            @if (one.purchases !== undefined) {
+              {{ one.purchases | number }}
+            }
+          </td>
+          <td>{{ one.joinedAt | date }}</td>
+          <td>{{ (one.verified ? 'Yes' : 'No') | text }}</td>
+          <td>
+            @if (one.lastSeenAt !== undefined) {
+              {{ one.lastSeenAt | date }}
+            }
+          </td>
+          <td>{{ one.name }}</td>
+          <td>
+            @if (one.email !== undefined) {
+              {{ one.email }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().purchases | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="merchandising/labels-badges/assign-badges-by-rule"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign badges by rule"
+      intro="Let listings earn a badge, instead of handing it out."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Listings get the badge as they qualify."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/labels-badges">{{
+          'Badges' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

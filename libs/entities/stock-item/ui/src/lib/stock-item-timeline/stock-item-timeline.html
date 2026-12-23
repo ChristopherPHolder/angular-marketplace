@@ -1,0 +1,46 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.bestBefore">{{
+            one.bestBefore | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | stockItemTitle
+                }}</a>
+              } @else {
+                <span>{{ one | stockItemTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Cost of one' | text }}: {{ one.unitCost | money }}</span
+            >
+            <span class="muted"
+              >{{ 'In stock' | text }}: {{ one.quantity | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Promised' | text }}: {{ one.reserved | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No stock with a date' | text }}</p>
+}

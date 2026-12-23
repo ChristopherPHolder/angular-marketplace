@@ -1,0 +1,42 @@
+<h3>{{ absence() | absenceTitle }}</h3>
+<p class="muted">
+  {{ absence().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'In short' | text }}</dt>
+    <dd>{{ absence().summary }}</dd>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>{{ absence().userName }}</dd>
+    @if (absence().standInName !== undefined) {
+      <dt>{{ 'Stands in' | text }}</dt>
+      <dd>{{ absence().standInName }}</dd>
+    }
+    @if (absence().note !== undefined) {
+      <dt>{{ 'Note' | text }}</dt>
+      <dd>{{ absence().note }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Half a day' | text }}</dt>
+    <dd>{{ (absence().halfDay ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(ABSENCE_KIND_OPTIONS, absence().kind) | text }}</dd>
+    <dt>{{ 'First day' | text }}</dt>
+    <dd>{{ absence().from | date }}</dd>
+    <dt>{{ 'Last day' | text }}</dt>
+    <dd>{{ absence().until | date }}</dd>
+  </dl>
+</details>

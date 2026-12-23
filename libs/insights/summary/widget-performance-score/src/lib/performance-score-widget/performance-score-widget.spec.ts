@@ -27,9 +27,9 @@ describe(PerformanceScoreWidget, () => {
   it('weighs all parts the same', async () => {
     mountPerformanceScore();
 
-    expect(
-      (await screen.findByRole('progressbar')).getAttribute('aria-valuenow'),
-    ).toBe('90');
+    const ring = await screen.findByRole('progressbar');
+
+    await expect.poll(() => ring.getAttribute('aria-valuenow')).toBe('90');
   });
 
   it('disappears when there is nothing to show', async () => {

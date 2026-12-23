@@ -1,0 +1,82 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Connection' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['connectionName']"
+      (input)="set('connectionName', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Job' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['job']"
+      (input)="set('job', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Direction' | text }}</span>
+    <select (change)="set('direction', $any($event.target).value)">
+      @for (option of SYNC_RUN_DIRECTION_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['direction']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Started' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['startedAt']"
+      (input)="set('startedAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Finished' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['finishedAt']"
+      (input)="set('finishedAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Read' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['read']"
+      (input)="set('read', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Changed' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['changed']"
+      (input)="set('changed', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Failed' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['failed']"
+      (input)="set('failed', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

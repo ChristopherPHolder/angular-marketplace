@@ -1,0 +1,70 @@
+<core-page-layout
+  page="merchandising/collections-planning/planned-collection"
+  [context]="{ collectionId: id() }"
+>
+  @if (collection.hasValue()) {
+    @let shown = collection.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | collectionTitle"
+        back="merchandising/collections-planning"
+        backLabel="Planned collections"
+        [cover]="shown.cover"
+      >
+        <entity-collection-label state [collection]="shown" />
+        <entity-collection-highlight summary [collection]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ collectionId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <merchandising-planned-collection-page-story [collection]="shown" />
+
+      <entity-collection-inspector
+        [collection]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <merchandising-planned-collection-page-facts [collection]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More collections' | text }}</h2>
+        <core-arrangement even [label]="'More collections' | text" small>
+          <entity-collection-tile
+            *coreEach="let collection of others()"
+            [collection]="collection"
+            [link]="
+              'merchandising/collections-planning/planned-collection/' +
+              collection.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (collection.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="collection.error()"
+        (retry)="collection.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

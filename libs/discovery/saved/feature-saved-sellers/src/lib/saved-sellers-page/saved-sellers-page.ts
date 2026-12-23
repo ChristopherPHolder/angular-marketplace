@@ -17,7 +17,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { sellerTitle } from '@marketplace/entities/seller/model';
-import { SellerCard } from '@marketplace/entities/seller/ui';
+import { SellerCard, SellerWays } from '@marketplace/entities/seller/ui';
 
 /** The sellers you follow. We tell you when they add something. */
 @Component({
@@ -35,6 +35,7 @@ import { SellerCard } from '@marketplace/entities/seller/ui';
     PageHeading,
     PageLayout,
     SellerCard,
+    SellerWays,
     Slot,
     TextPipe,
   ],

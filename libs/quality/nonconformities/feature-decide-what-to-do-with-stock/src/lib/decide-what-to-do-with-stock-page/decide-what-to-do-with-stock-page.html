@@ -1,0 +1,26 @@
+<core-page-layout page="quality/nonconformities/decide-what-to-do-with-stock">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Decide what to do with stock"
+      intro="Rework, return, sell as second or scrap."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The stock is marked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/nonconformities">{{
+          'Nonconformities' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

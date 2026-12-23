@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Items to approve' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Item' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Updated' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(item.id)"
+              [label]="item | itemTitle"
+              (checkedChange)="choose(item.id)"
+            />
+          </td>
+          <th scope="row">
+            <product-data-items-to-approve-page-item [item]="item" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-item-label [item]="item" />
+          </td>
+          <td [attr.data-label]="'Price' | text" data-numeric>
+            {{ item.price | money }}
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ item.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Updated' | text">
+            <time [attr.datetime]="item.updatedAt">{{
+              item.updatedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

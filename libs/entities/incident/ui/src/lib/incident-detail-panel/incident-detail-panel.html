@@ -1,0 +1,39 @@
+<h3>{{ incident() | incidentTitle }}</h3>
+<p class="muted">
+  {{ incident().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'What happened' | text }}</dt>
+    <dd>{{ incident().title }}</dd>
+    <dt>{{ 'Reported by' | text }}</dt>
+    <dd>{{ incident().reporterName }}</dd>
+    @if (incident().assigneeName !== undefined) {
+      <dt>{{ 'Who takes care' | text }}</dt>
+      <dd>{{ incident().assigneeName }}</dd>
+    }
+    @if (incident().summary !== undefined) {
+      <dt>{{ 'What we know' | text }}</dt>
+      <dd>{{ incident().summary }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'How bad' | text }}</dt>
+    <dd>{{ words(INCIDENT_SEVERITY_OPTIONS, incident().severity) | text }}</dd>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>{{ words(INCIDENT_AREA_OPTIONS, incident().area) | text }}</dd>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>{{ incident().startedAt | date }}</dd>
+    @if (incident().resolvedAt !== undefined) {
+      <dt>{{ 'Solved' | text }}</dt>
+      <dd>{{ incident().resolvedAt | date }}</dd>
+    }
+  </dl>
+</details>

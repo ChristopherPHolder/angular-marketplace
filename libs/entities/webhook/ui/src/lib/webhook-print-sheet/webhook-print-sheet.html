@@ -1,0 +1,47 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Webhook' | text }} · {{ webhook().id }}</p>
+    <h2>{{ webhook() | webhookTitle }}</h2>
+    <entity-webhook-label [webhook]="webhook()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ webhook().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Address' | text }}</th>
+        <td>{{ webhook().address }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Signed with' | text }}</th>
+        <td>{{ webhook().secretHint }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Failures in a row' | text }}</th>
+        <td>{{ webhook().failuresInARow | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Delivered' | text }}</th>
+        <td>{{ webhook().successRate | number }} %</td>
+      </tr>
+      @if (webhook().lastDeliveryAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Last message' | text }}</th>
+          <td>{{ webhook().lastDeliveryAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Made' | text }}</th>
+        <td>{{ webhook().createdAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

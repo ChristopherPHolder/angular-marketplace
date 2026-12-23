@@ -1,0 +1,101 @@
+# procurement
+
+One library with these parts. Import each by its own path, such as `@marketplace/procurement/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Buy for a company under its rules (home). The routes.
+- [home/feature-my-buying](home/feature-my-buying/README.md): Buy for a company under its rules (home). The "my buying" page.
+- [home/feature-buying-task](home/feature-buying-task/README.md): Buy for a company under its rules (home). The "buying task" page.
+- [home/feature-start-a-purchase](home/feature-start-a-purchase/README.md): Buy for a company under its rules (home). The "start a purchase" page.
+- [home/feature-buying-today](home/feature-buying-today/README.md): Buy for a company under its rules (home). The "buying today" page.
+- [home/feature-hand-over-my-tasks](home/feature-hand-over-my-tasks/README.md): Buy for a company under its rules (home). The "hand over my tasks" page.
+- [home/data-access](home/data-access/README.md): Buy for a company under its rules (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Buy for a company under its rules (home). Fakes and sample data for tests.
+- [guided-buying/feature-shell](guided-buying/feature-shell/README.md): Buy for a company under its rules (guided buying). The routes.
+- [guided-buying/feature-buying-guides](guided-buying/feature-buying-guides/README.md): Buy for a company under its rules (guided buying). The "buying guides" page.
+- [guided-buying/feature-buying-guide](guided-buying/feature-buying-guide/README.md): Buy for a company under its rules (guided buying). The "buying guide" page.
+- [guided-buying/feature-ask-for-something-new](guided-buying/feature-ask-for-something-new/README.md): Buy for a company under its rules (guided buying). The "ask for something new" page.
+- [guided-buying/feature-where-to-buy-it](guided-buying/feature-where-to-buy-it/README.md): Buy for a company under its rules (guided buying). The "where to buy it" page.
+- [guided-buying/feature-suggest-a-guide](guided-buying/feature-suggest-a-guide/README.md): Buy for a company under its rules (guided buying). The "suggest a guide" page.
+- [guided-buying/data-access](guided-buying/data-access/README.md): Buy for a company under its rules (guided buying). Loads, keeps and changes it.
+- [guided-buying/testing](guided-buying/testing/README.md): Buy for a company under its rules (guided buying). Fakes and sample data for tests.
+- [punchout/feature-shell](punchout/feature-shell/README.md): Buy for a company under its rules (punchout). The routes.
+- [punchout/feature-punchout-sessions](punchout/feature-punchout-sessions/README.md): Buy for a company under its rules (punchout). The "punchout sessions" page.
+- [punchout/feature-punchout-session](punchout/feature-punchout-session/README.md): Buy for a company under its rules (punchout). The "punchout session" page.
+- [punchout/feature-connect-a-buying-system](punchout/feature-connect-a-buying-system/README.md): Buy for a company under its rules (punchout). The "connect a buying system" page.
+- [punchout/feature-punchout-health](punchout/feature-punchout-health/README.md): Buy for a company under its rules (punchout). The "punchout health" page.
+- [punchout/feature-map-buyer-fields](punchout/feature-map-buyer-fields/README.md): Buy for a company under its rules (punchout). The "map buyer fields" page.
+- [punchout/data-access](punchout/data-access/README.md): Buy for a company under its rules (punchout). Loads, keeps and changes it.
+- [punchout/testing](punchout/testing/README.md): Buy for a company under its rules (punchout). Fakes and sample data for tests.
+- [hosted-catalogs/feature-shell](hosted-catalogs/feature-shell/README.md): Buy for a company under its rules (hosted catalogs). The routes.
+- [hosted-catalogs/feature-hosted-catalogs](hosted-catalogs/feature-hosted-catalogs/README.md): Buy for a company under its rules (hosted catalogs). The "hosted catalogs" page.
+- [hosted-catalogs/feature-hosted-catalog](hosted-catalogs/feature-hosted-catalog/README.md): Buy for a company under its rules (hosted catalogs). The "hosted catalog" page.
+- [hosted-catalogs/feature-upload-a-catalog](hosted-catalogs/feature-upload-a-catalog/README.md): Buy for a company under its rules (hosted catalogs). The "upload a catalog" page.
+- [hosted-catalogs/feature-catalog-coverage](hosted-catalogs/feature-catalog-coverage/README.md): Buy for a company under its rules (hosted catalogs). The "catalog coverage" page.
+- [hosted-catalogs/feature-map-catalog-columns](hosted-catalogs/feature-map-catalog-columns/README.md): Buy for a company under its rules (hosted catalogs). The "map catalog columns" page.
+- [hosted-catalogs/data-access](hosted-catalogs/data-access/README.md): Buy for a company under its rules (hosted catalogs). Loads, keeps and changes it.
+- [hosted-catalogs/testing](hosted-catalogs/testing/README.md): Buy for a company under its rules (hosted catalogs). Fakes and sample data for tests.
+- [purchase-lists/feature-shell](purchase-lists/feature-shell/README.md): Buy for a company under its rules (purchase lists). The routes.
+- [purchase-lists/feature-shared-purchase-lists](purchase-lists/feature-shared-purchase-lists/README.md): Buy for a company under its rules (purchase lists). The "shared purchase lists" page.
+- [purchase-lists/feature-purchase-list](purchase-lists/feature-purchase-list/README.md): Buy for a company under its rules (purchase lists). The "purchase list" page.
+- [purchase-lists/feature-build-a-purchase-list](purchase-lists/feature-build-a-purchase-list/README.md): Buy for a company under its rules (purchase lists). The "build a purchase list" page.
+- [purchase-lists/feature-list-usage](purchase-lists/feature-list-usage/README.md): Buy for a company under its rules (purchase lists). The "list usage" page.
+- [purchase-lists/feature-share-a-purchase-list](purchase-lists/feature-share-a-purchase-list/README.md): Buy for a company under its rules (purchase lists). The "share a purchase list" page.
+- [purchase-lists/data-access](purchase-lists/data-access/README.md): Buy for a company under its rules (purchase lists). Loads, keeps and changes it.
+- [purchase-lists/testing](purchase-lists/testing/README.md): Buy for a company under its rules (purchase lists). Fakes and sample data for tests.
+- [blanket-orders/feature-shell](blanket-orders/feature-shell/README.md): Buy for a company under its rules (blanket orders). The routes.
+- [blanket-orders/feature-blanket-orders](blanket-orders/feature-blanket-orders/README.md): Buy for a company under its rules (blanket orders). The "blanket orders" page.
+- [blanket-orders/feature-blanket-order](blanket-orders/feature-blanket-order/README.md): Buy for a company under its rules (blanket orders). The "blanket order" page.
+- [blanket-orders/feature-set-up-a-blanket-order](blanket-orders/feature-set-up-a-blanket-order/README.md): Buy for a company under its rules (blanket orders). The "set up a blanket order" page.
+- [blanket-orders/feature-blanket-consumption](blanket-orders/feature-blanket-consumption/README.md): Buy for a company under its rules (blanket orders). The "blanket consumption" page.
+- [blanket-orders/feature-call-off-a-quantity](blanket-orders/feature-call-off-a-quantity/README.md): Buy for a company under its rules (blanket orders). The "call off a quantity" page.
+- [blanket-orders/data-access](blanket-orders/data-access/README.md): Buy for a company under its rules (blanket orders). Loads, keeps and changes it.
+- [blanket-orders/testing](blanket-orders/testing/README.md): Buy for a company under its rules (blanket orders). Fakes and sample data for tests.
+- [goods-receipt/feature-shell](goods-receipt/feature-shell/README.md): Buy for a company under its rules (goods receipt). The routes.
+- [goods-receipt/feature-expected-receipts](goods-receipt/feature-expected-receipts/README.md): Buy for a company under its rules (goods receipt). The "expected receipts" page.
+- [goods-receipt/feature-goods-receipt](goods-receipt/feature-goods-receipt/README.md): Buy for a company under its rules (goods receipt). The "goods receipt" page.
+- [goods-receipt/feature-record-a-receipt](goods-receipt/feature-record-a-receipt/README.md): Buy for a company under its rules (goods receipt). The "record a receipt" page.
+- [goods-receipt/feature-receiving-accuracy](goods-receipt/feature-receiving-accuracy/README.md): Buy for a company under its rules (goods receipt). The "receiving accuracy" page.
+- [goods-receipt/feature-report-a-short-delivery](goods-receipt/feature-report-a-short-delivery/README.md): Buy for a company under its rules (goods receipt). The "report a short delivery" page.
+- [goods-receipt/data-access](goods-receipt/data-access/README.md): Buy for a company under its rules (goods receipt). Loads, keeps and changes it.
+- [goods-receipt/testing](goods-receipt/testing/README.md): Buy for a company under its rules (goods receipt). Fakes and sample data for tests.
+- [invoice-matching/feature-shell](invoice-matching/feature-shell/README.md): Buy for a company under its rules (invoice matching). The routes.
+- [invoice-matching/feature-invoices-to-match](invoice-matching/feature-invoices-to-match/README.md): Buy for a company under its rules (invoice matching). The "invoices to match" page.
+- [invoice-matching/feature-match-result](invoice-matching/feature-match-result/README.md): Buy for a company under its rules (invoice matching). The "match result" page.
+- [invoice-matching/feature-resolve-a-mismatch](invoice-matching/feature-resolve-a-mismatch/README.md): Buy for a company under its rules (invoice matching). The "resolve a mismatch" page.
+- [invoice-matching/feature-matching-rate](invoice-matching/feature-matching-rate/README.md): Buy for a company under its rules (invoice matching). The "matching rate" page.
+- [invoice-matching/feature-set-tolerances](invoice-matching/feature-set-tolerances/README.md): Buy for a company under its rules (invoice matching). The "set tolerances" page.
+- [invoice-matching/data-access](invoice-matching/data-access/README.md): Buy for a company under its rules (invoice matching). Loads, keeps and changes it.
+- [invoice-matching/testing](invoice-matching/testing/README.md): Buy for a company under its rules (invoice matching). Fakes and sample data for tests.
+- [purchase-cards/feature-shell](purchase-cards/feature-shell/README.md): Buy for a company under its rules (purchase cards). The routes.
+- [purchase-cards/feature-purchase-cards](purchase-cards/feature-purchase-cards/README.md): Buy for a company under its rules (purchase cards). The "purchase cards" page.
+- [purchase-cards/feature-purchase-card](purchase-cards/feature-purchase-card/README.md): Buy for a company under its rules (purchase cards). The "purchase card" page.
+- [purchase-cards/feature-request-a-card](purchase-cards/feature-request-a-card/README.md): Buy for a company under its rules (purchase cards). The "request a card" page.
+- [purchase-cards/feature-card-spending](purchase-cards/feature-card-spending/README.md): Buy for a company under its rules (purchase cards). The "card spending" page.
+- [purchase-cards/feature-change-a-card-limit](purchase-cards/feature-change-a-card-limit/README.md): Buy for a company under its rules (purchase cards). The "change a card limit" page.
+- [purchase-cards/data-access](purchase-cards/data-access/README.md): Buy for a company under its rules (purchase cards). Loads, keeps and changes it.
+- [purchase-cards/testing](purchase-cards/testing/README.md): Buy for a company under its rules (purchase cards). Fakes and sample data for tests.
+- [delivery-points/feature-shell](delivery-points/feature-shell/README.md): Buy for a company under its rules (delivery points). The routes.
+- [delivery-points/feature-delivery-points](delivery-points/feature-delivery-points/README.md): Buy for a company under its rules (delivery points). The "delivery points" page.
+- [delivery-points/feature-delivery-point](delivery-points/feature-delivery-point/README.md): Buy for a company under its rules (delivery points). The "delivery point" page.
+- [delivery-points/feature-add-a-delivery-point](delivery-points/feature-add-a-delivery-point/README.md): Buy for a company under its rules (delivery points). The "add a delivery point" page.
+- [delivery-points/feature-delivery-point-usage](delivery-points/feature-delivery-point-usage/README.md): Buy for a company under its rules (delivery points). The "delivery point usage" page.
+- [delivery-points/feature-book-a-delivery-slot](delivery-points/feature-book-a-delivery-slot/README.md): Buy for a company under its rules (delivery points). The "book a delivery slot" page.
+- [delivery-points/data-access](delivery-points/data-access/README.md): Buy for a company under its rules (delivery points). Loads, keeps and changes it.
+- [delivery-points/testing](delivery-points/testing/README.md): Buy for a company under its rules (delivery points). Fakes and sample data for tests.
+- [buyer-intake/feature-shell](buyer-intake/feature-shell/README.md): Buy for a company under its rules (buyer intake). The routes.
+- [buyer-intake/feature-intake-requests](buyer-intake/feature-intake-requests/README.md): Buy for a company under its rules (buyer intake). The "intake requests" page.
+- [buyer-intake/feature-intake-request](buyer-intake/feature-intake-request/README.md): Buy for a company under its rules (buyer intake). The "intake request" page.
+- [buyer-intake/feature-new-intake-request](buyer-intake/feature-new-intake-request/README.md): Buy for a company under its rules (buyer intake). The "new intake request" page.
+- [buyer-intake/feature-intake-turnaround](buyer-intake/feature-intake-turnaround/README.md): Buy for a company under its rules (buyer intake). The "intake turnaround" page.
+- [buyer-intake/feature-route-an-intake-request](buyer-intake/feature-route-an-intake-request/README.md): Buy for a company under its rules (buyer intake). The "route an intake request" page.
+- [buyer-intake/data-access](buyer-intake/data-access/README.md): Buy for a company under its rules (buyer intake). Loads, keeps and changes it.
+- [buyer-intake/testing](buyer-intake/testing/README.md): Buy for a company under its rules (buyer intake). Fakes and sample data for tests.
+- [savings/feature-shell](savings/feature-shell/README.md): Buy for a company under its rules (savings). The routes.
+- [savings/feature-savings-projects](savings/feature-savings-projects/README.md): Buy for a company under its rules (savings). The "savings projects" page.
+- [savings/feature-savings-project](savings/feature-savings-project/README.md): Buy for a company under its rules (savings). The "savings project" page.
+- [savings/feature-log-a-saving](savings/feature-log-a-saving/README.md): Buy for a company under its rules (savings). The "log a saving" page.
+- [savings/feature-savings-pipeline](savings/feature-savings-pipeline/README.md): Buy for a company under its rules (savings). The "savings pipeline" page.
+- [savings/feature-validate-a-saving](savings/feature-validate-a-saving/README.md): Buy for a company under its rules (savings). The "validate a saving" page.
+- [savings/data-access](savings/data-access/README.md): Buy for a company under its rules (savings). Loads, keeps and changes it.
+- [savings/testing](savings/testing/README.md): Buy for a company under its rules (savings). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

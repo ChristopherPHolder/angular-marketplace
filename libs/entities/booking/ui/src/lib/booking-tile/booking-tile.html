@@ -1,0 +1,10 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ booking() | bookingTitle }}</a>
+} @else {
+  <span>{{ booking() | bookingTitle }}</span>
+}
+@let totalValue = booking().total;
+@if (totalValue !== undefined) {
+  <span class="main">{{ totalValue | money }}</span>
+}

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="organization/roles/assign-a-role-in-bulk"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign a role in bulk"
+      intro="Give many people the same role in one go."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Assigned. They see the change at once."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="organization/roles">{{
+          'Company roles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Assign the role"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

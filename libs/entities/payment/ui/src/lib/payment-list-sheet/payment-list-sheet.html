@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Payments' | text
+      }}
+      ·
+      {{
+        payments().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Payment' | text }}</th>
+        <th scope="col">{{ 'For' | text }}</th>
+        <th scope="col">{{ 'Paid with' | text }}</th>
+        <th scope="col">{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Started' | text }}</th>
+        <th scope="col">{{ 'Refunded' | text }}</th>
+        <th scope="col">{{ 'Risk' | text }}</th>
+        <th scope="col">{{ 'Settled' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of payments(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | paymentTitle }}</th>
+          <td>{{ words(PAYMENT_PURPOSE_OPTIONS, one.purpose) | text }}</td>
+          <td>{{ words(PAYMENT_METHOD_OPTIONS, one.method) | text }}</td>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.createdAt | date }}</td>
+          <td>
+            @if (one.refunded !== undefined) {
+              {{ one.refunded | money }}
+            }
+          </td>
+          <td>{{ one.risk | number }} %</td>
+          <td>
+            @if (one.settledAt !== undefined) {
+              {{ one.settledAt | date }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().refunded, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

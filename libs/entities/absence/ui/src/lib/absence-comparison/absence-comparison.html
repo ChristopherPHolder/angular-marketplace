@@ -1,0 +1,88 @@
+<fieldset>
+  <legend>{{ 'Choose up to four absences' | text }}</legend>
+  @for (one of absences(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | absenceTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Absence' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | absenceTitle
+                }}</a>
+              } @else {
+                <span>{{ one | absenceTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('kind')) {
+          <tr>
+            <th scope="row">{{ 'Kind' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(ABSENCE_KIND_OPTIONS, one.kind) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('from')) {
+          <tr>
+            <th scope="row">{{ 'First day' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.from | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('until')) {
+          <tr>
+            <th scope="row">{{ 'Last day' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.until | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('halfDay')) {
+          <tr>
+            <th scope="row">{{ 'Half a day' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ (one.halfDay ? 'Yes' : 'No') | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('summary')) {
+          <tr>
+            <th scope="row">{{ 'In short' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.summary }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

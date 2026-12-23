@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/local-rules/record-a-local-rule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record a local rule"
+      intro="Write down what you learnt, so it stays learnt."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rule is noted for review."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/local-rules">{{
+          'Local selling rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Record it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

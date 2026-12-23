@@ -1,0 +1,77 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">
+      {{ 'Marketing campaign' | text }} · {{ marketingCampaign().id }}
+    </p>
+    <h2>{{ marketingCampaign() | marketingCampaignTitle }}</h2>
+    <entity-marketing-campaign-label
+      [marketingCampaign]="marketingCampaign()"
+    />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ marketingCampaign().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sent by' | text }}</th>
+        <td>
+          {{
+            words(
+              MARKETING_CAMPAIGN_CHANNEL_OPTIONS,
+              marketingCampaign().channel
+            ) | text
+          }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Subject' | text }}</th>
+        <td>{{ marketingCampaign().subject }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'For whom' | text }}</th>
+        <td>{{ marketingCampaign().audience }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Budget' | text }}</th>
+        <td>{{ marketingCampaign().budget | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Spent' | text }}</th>
+        <td>{{ marketingCampaign().spent | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Sent' | text }}</th>
+        <td>{{ marketingCampaign().sent | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Opened' | text }}</th>
+        <td>{{ marketingCampaign().opened | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Clicked' | text }}</th>
+        <td>{{ marketingCampaign().clicked | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Starts' | text }}</th>
+        <td>{{ marketingCampaign().startsAt | date }}</td>
+      </tr>
+      @if (marketingCampaign().endsAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Ends' | text }}</th>
+          <td>{{ marketingCampaign().endsAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'Message' | text }}</h3>
+    <p>{{ marketingCampaign().message }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

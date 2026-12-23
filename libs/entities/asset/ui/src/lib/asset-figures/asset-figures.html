@@ -1,0 +1,50 @@
+<div class="figures">
+  @let dayRateFigure = dayRate();
+  <section>
+    <h3>{{ 'Per day' | text }}</h3>
+    @if (dayRateFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let depositFigure = deposit();
+  <section>
+    <h3>{{ 'Deposit' | text }}</h3>
+    @if (depositFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

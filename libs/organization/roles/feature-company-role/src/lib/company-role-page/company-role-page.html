@@ -1,0 +1,56 @@
+<core-page-layout
+  page="organization/roles/company-role"
+  [context]="{ roleId: id() }"
+>
+  @if (role.hasValue()) {
+    @let shown = role.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | roleTitle"
+        back="organization/roles"
+        backLabel="Company roles"
+      >
+        <entity-role-label state [role]="shown" />
+        <entity-role-highlight summary [role]="shown" />
+
+        <core-actions-menu [params]="{ roleId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <organization-company-role-page-story [role]="shown" />
+
+      <entity-role-inspector
+        [role]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <organization-company-role-page-facts [role]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More roles' | text }}</h2>
+        <core-arrangement even [label]="'More roles' | text" small>
+          <entity-role-tile
+            *coreEach="let role of others()"
+            [role]="role"
+            [link]="'organization/roles/company-role/' + role.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (role.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="role.error()" (retry)="role.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="quality/incoming/inspect-a-delivery">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Inspect a delivery"
+      intro="Check a sample before goods go on the shelf."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The result is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/incoming">{{
+          'Incoming inspections' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the result"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

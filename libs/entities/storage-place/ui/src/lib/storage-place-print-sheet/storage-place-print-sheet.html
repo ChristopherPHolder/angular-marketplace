@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Storage place' | text }} · {{ storagePlace().id }}</p>
+    <h2>{{ storagePlace() | storagePlaceTitle }}</h2>
+    <entity-storage-place-label [storagePlace]="storagePlace()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Place' | text }}</th>
+        <td>{{ storagePlace().code }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Zone' | text }}</th>
+        <td>
+          {{ words(STORAGE_PLACE_ZONE_OPTIONS, storagePlace().zone) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Holds' | text }}</th>
+        <td>{{ storagePlace().capacity | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'In it' | text }}</th>
+        <td>{{ storagePlace().used | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Column on the plan' | text }}</th>
+        <td>{{ storagePlace().column | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Row on the plan' | text }}</th>
+        <td>{{ storagePlace().row | number }}</td>
+      </tr>
+      @if (storagePlace().note !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Note' | text }}</th>
+          <td>{{ storagePlace().note }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

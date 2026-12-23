@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { PaymentDraft } from '@marketplace/entities/payment/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoPaymentSource } from './create-demo-payment-source';
 

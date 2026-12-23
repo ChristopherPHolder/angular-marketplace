@@ -1,0 +1,46 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Consignment' | text }} · {{ consignment().id }}</p>
+    <h2>{{ consignment() | consignmentTitle }}</h2>
+    <entity-consignment-label [consignment]="consignment()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'What it is' | text }}</th>
+        <td>{{ consignment().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Estimate' | text }}</th>
+        <td>{{ consignment().estimate | money }}</td>
+      </tr>
+      @if (consignment().reserve !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Not below' | text }}</th>
+          <td>{{ consignment().reserve | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Our share' | text }}</th>
+        <td>{{ consignment().commission | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Pieces' | text }}</th>
+        <td>{{ consignment().pieces | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Received' | text }}</th>
+        <td>{{ consignment().receivedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'Description' | text }}</h3>
+    <p>{{ consignment().description }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

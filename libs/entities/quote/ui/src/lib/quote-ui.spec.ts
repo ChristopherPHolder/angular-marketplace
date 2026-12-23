@@ -4,7 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { quoteMother } from '@marketplace/entities/quote/testing';
 import { screen } from '@testing-library/dom';
 import { QuoteCard } from './quote-card/quote-card';
+import { QuoteHighlight } from './quote-highlight/quote-highlight';
 import { QuoteLabel } from './quote-label/quote-label';
+import { QuoteRow } from './quote-row/quote-row';
+import { QuoteTile } from './quote-tile/quote-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a quote', () => {
@@ -15,6 +18,17 @@ describe('the views of a quote', () => {
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('Requested').length).toBeGreaterThan(0);
+  });
+
+  it.each<[string, Type<unknown>]>([
+    ['row', QuoteRow],
+    ['tile', QuoteTile],
+  ])('shows the amount in a %s, also without a link', async (_, view) => {
+    mount(view);
+
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('says where it stands', async () => {

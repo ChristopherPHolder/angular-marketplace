@@ -1,0 +1,26 @@
+<core-page-layout page="automation/approvals/approval-chain-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approval chain editor"
+      intro="Say who decides, and what happens when nobody answers."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The chain is saved. It applies from the next request on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="automation/approvals">{{
+          'Approval chains' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the chain"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,22 @@
+<core-page-layout page="sourcing/supplier-portal/announce-a-shipment">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Announce a shipment"
+      intro="Say what you sent and when it arrives."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The buyer knows it is on the way."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/supplier-portal">{{
+          'Orders from buyers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Announce it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

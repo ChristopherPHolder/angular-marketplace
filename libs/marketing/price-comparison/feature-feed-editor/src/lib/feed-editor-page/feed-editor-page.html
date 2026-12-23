@@ -1,0 +1,26 @@
+<core-page-layout page="marketing/price-comparison/feed-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Feed editor"
+      intro="Where to send listings, and how often."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The feed is set up. The first run starts tonight."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="marketing/price-comparison">{{
+          'Product feeds' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the feed"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

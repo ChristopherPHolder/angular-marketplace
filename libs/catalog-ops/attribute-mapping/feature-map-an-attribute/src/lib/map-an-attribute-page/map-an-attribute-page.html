@@ -1,0 +1,26 @@
+<core-page-layout page="catalog-ops/attribute-mapping/map-an-attribute">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Map an attribute"
+      intro="Teach us what a supplier’s word means."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. Matching values convert now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/attribute-mapping">{{
+          'Attribute maps' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save mapping"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

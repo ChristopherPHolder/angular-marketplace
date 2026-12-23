@@ -1,0 +1,22 @@
+<core-page-layout
+  page="business/quick-order/quick-order"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Quick order"
+      intro="Paste numbers and amounts, one line each."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is in your bag."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add to bag" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

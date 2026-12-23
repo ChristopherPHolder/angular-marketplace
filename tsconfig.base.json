@@ -16,11 +16,56 @@
     "strict": true,
     "paths": {
       "@marketplace/account/*": ["./libs/account/*/src/index.ts"],
+      "@marketplace/advertising/*": ["./libs/advertising/*/src/index.ts"],
       "@marketplace/analytics/*": ["./libs/analytics/*/src/index.ts"],
       "@marketplace/automation/*": ["./libs/automation/*/src/index.ts"],
       "@marketplace/blocks/*": ["./libs/blocks/*/src/index.ts"],
+      "@marketplace/business/*": ["./libs/business/*/src/index.ts"],
+      "@marketplace/catalog-ops/*": ["./libs/catalog-ops/*/src/index.ts"],
+      "@marketplace/commissions/*": ["./libs/commissions/*/src/index.ts"],
+      "@marketplace/communication/*": ["./libs/communication/*/src/index.ts"],
+      "@marketplace/community/*": ["./libs/community/*/src/index.ts"],
       "@marketplace/company-site/*": ["./libs/company-site/*/src/index.ts"],
-      "@marketplace/content/*": ["./libs/content/*/src/index.ts"],
+      "@marketplace/compliance/*": ["./libs/compliance/*/src/index.ts"],
+      "@marketplace/content/approvals/*": [
+        "./libs/content/approvals/*/src/index.ts"
+      ],
+      "@marketplace/content/articles/*": [
+        "./libs/content/articles/*/src/index.ts"
+      ],
+      "@marketplace/content/calendar/*": [
+        "./libs/content/calendar/*/src/index.ts"
+      ],
+      "@marketplace/content/content-types/*": [
+        "./libs/content/content-types/*/src/index.ts"
+      ],
+      "@marketplace/content/emails/*": ["./libs/content/emails/*/src/index.ts"],
+      "@marketplace/content/forms/*": ["./libs/content/forms/*/src/index.ts"],
+      "@marketplace/content/home/*": ["./libs/content/home/*/src/index.ts"],
+      "@marketplace/content/media/*": ["./libs/content/media/*/src/index.ts"],
+      "@marketplace/content/page-builder/*": [
+        "./libs/content/page-builder/*/src/index.ts"
+      ],
+      "@marketplace/content/pages/*": ["./libs/content/pages/*/src/index.ts"],
+      "@marketplace/content/print/*": ["./libs/content/print/*/src/index.ts"],
+      "@marketplace/content/registration": [
+        "./libs/content/registration/src/index.ts"
+      ],
+      "@marketplace/content/search-engines/*": [
+        "./libs/content/search-engines/*/src/index.ts"
+      ],
+      "@marketplace/content/social-posts/*": [
+        "./libs/content/social-posts/*/src/index.ts"
+      ],
+      "@marketplace/content/surveys/*": [
+        "./libs/content/surveys/*/src/index.ts"
+      ],
+      "@marketplace/content/translation-desk/*": [
+        "./libs/content/translation-desk/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/*": [
+        "./libs/contract-pricing/*/src/index.ts"
+      ],
       "@marketplace/core/actions/*": ["./libs/core/actions/*/src/index.ts"],
       "@marketplace/core/activity/*": ["./libs/core/activity/*/src/index.ts"],
       "@marketplace/core/api/*": ["./libs/core/api/*/src/index.ts"],
@@ -79,8 +124,16 @@
       "@marketplace/core/theming/*": ["./libs/core/theming/*/src/index.ts"],
       "@marketplace/core/tracking/*": ["./libs/core/tracking/*/src/index.ts"],
       "@marketplace/core/widgets/*": ["./libs/core/widgets/*/src/index.ts"],
+      "@marketplace/cross-border/*": ["./libs/cross-border/*/src/index.ts"],
+      "@marketplace/customers/*": ["./libs/customers/*/src/index.ts"],
       "@marketplace/design-system/*": ["./libs/design-system/*/src/index.ts"],
+      "@marketplace/developers/*": ["./libs/developers/*/src/index.ts"],
       "@marketplace/discovery/*": ["./libs/discovery/*/src/index.ts"],
+      "@marketplace/documents/*": ["./libs/documents/*/src/index.ts"],
+      "@marketplace/earnings/*": ["./libs/earnings/*/src/index.ts"],
+      "@marketplace/entities/absence/*": [
+        "./libs/entities/absence/*/src/index.ts"
+      ],
       "@marketplace/entities/abuse-report/*": [
         "./libs/entities/abuse-report/*/src/index.ts"
       ],
@@ -94,19 +147,47 @@
         "./libs/entities/api-request/*/src/index.ts"
       ],
       "@marketplace/entities/app/*": ["./libs/entities/app/*/src/index.ts"],
+      "@marketplace/entities/approval-rule/*": [
+        "./libs/entities/approval-rule/*/src/index.ts"
+      ],
       "@marketplace/entities/article/*": [
         "./libs/entities/article/*/src/index.ts"
       ],
+      "@marketplace/entities/asset/*": ["./libs/entities/asset/*/src/index.ts"],
+      "@marketplace/entities/auction-sale/*": [
+        "./libs/entities/auction-sale/*/src/index.ts"
+      ],
+      "@marketplace/entities/bank-transaction/*": [
+        "./libs/entities/bank-transaction/*/src/index.ts"
+      ],
       "@marketplace/entities/bid/*": ["./libs/entities/bid/*/src/index.ts"],
+      "@marketplace/entities/bidder/*": [
+        "./libs/entities/bidder/*/src/index.ts"
+      ],
       "@marketplace/entities/booking/*": [
         "./libs/entities/booking/*/src/index.ts"
+      ],
+      "@marketplace/entities/budget/*": [
+        "./libs/entities/budget/*/src/index.ts"
+      ],
+      "@marketplace/entities/business-rule/*": [
+        "./libs/entities/business-rule/*/src/index.ts"
       ],
       "@marketplace/entities/campaign/*": [
         "./libs/entities/campaign/*/src/index.ts"
       ],
+      "@marketplace/entities/carrier/*": [
+        "./libs/entities/carrier/*/src/index.ts"
+      ],
       "@marketplace/entities/case/*": ["./libs/entities/case/*/src/index.ts"],
+      "@marketplace/entities/catalog/*": [
+        "./libs/entities/catalog/*/src/index.ts"
+      ],
       "@marketplace/entities/category/*": [
         "./libs/entities/category/*/src/index.ts"
+      ],
+      "@marketplace/entities/certificate/*": [
+        "./libs/entities/certificate/*/src/index.ts"
       ],
       "@marketplace/entities/claim/*": ["./libs/entities/claim/*/src/index.ts"],
       "@marketplace/entities/client/*": [
@@ -115,14 +196,43 @@
       "@marketplace/entities/collection/*": [
         "./libs/entities/collection/*/src/index.ts"
       ],
+      "@marketplace/entities/company/*": [
+        "./libs/entities/company/*/src/index.ts"
+      ],
+      "@marketplace/entities/consignment/*": [
+        "./libs/entities/consignment/*/src/index.ts"
+      ],
+      "@marketplace/entities/contract/*": [
+        "./libs/entities/contract/*/src/index.ts"
+      ],
       "@marketplace/entities/conversation/*": [
         "./libs/entities/conversation/*/src/index.ts"
+      ],
+      "@marketplace/entities/course-progress/*": [
+        "./libs/entities/course-progress/*/src/index.ts"
+      ],
+      "@marketplace/entities/course/*": [
+        "./libs/entities/course/*/src/index.ts"
+      ],
+      "@marketplace/entities/cover/*": ["./libs/entities/cover/*/src/index.ts"],
+      "@marketplace/entities/delivery-area/*": [
+        "./libs/entities/delivery-area/*/src/index.ts"
+      ],
+      "@marketplace/entities/document/*": [
+        "./libs/entities/document/*/src/index.ts"
+      ],
+      "@marketplace/entities/experiment/*": [
+        "./libs/entities/experiment/*/src/index.ts"
       ],
       "@marketplace/entities/form-answer/*": [
         "./libs/entities/form-answer/*/src/index.ts"
       ],
       "@marketplace/entities/form/*": ["./libs/entities/form/*/src/index.ts"],
+      "@marketplace/entities/goal/*": ["./libs/entities/goal/*/src/index.ts"],
       "@marketplace/entities/guide/*": ["./libs/entities/guide/*/src/index.ts"],
+      "@marketplace/entities/incident/*": [
+        "./libs/entities/incident/*/src/index.ts"
+      ],
       "@marketplace/entities/installed-app/*": [
         "./libs/entities/installed-app/*/src/index.ts"
       ],
@@ -134,11 +244,24 @@
         "./libs/entities/job-application/*/src/index.ts"
       ],
       "@marketplace/entities/job/*": ["./libs/entities/job/*/src/index.ts"],
+      "@marketplace/entities/ledger-account/*": [
+        "./libs/entities/ledger-account/*/src/index.ts"
+      ],
+      "@marketplace/entities/ledger-entry/*": [
+        "./libs/entities/ledger-entry/*/src/index.ts"
+      ],
       "@marketplace/entities/listing/*": [
         "./libs/entities/listing/*/src/index.ts"
       ],
+      "@marketplace/entities/live-show/*": [
+        "./libs/entities/live-show/*/src/index.ts"
+      ],
+      "@marketplace/entities/lot/*": ["./libs/entities/lot/*/src/index.ts"],
       "@marketplace/entities/market/*": [
         "./libs/entities/market/*/src/index.ts"
+      ],
+      "@marketplace/entities/marketing-campaign/*": [
+        "./libs/entities/marketing-campaign/*/src/index.ts"
       ],
       "@marketplace/entities/media-asset/*": [
         "./libs/entities/media-asset/*/src/index.ts"
@@ -154,23 +277,65 @@
       ],
       "@marketplace/entities/offer/*": ["./libs/entities/offer/*/src/index.ts"],
       "@marketplace/entities/order/*": ["./libs/entities/order/*/src/index.ts"],
+      "@marketplace/entities/partner/*": [
+        "./libs/entities/partner/*/src/index.ts"
+      ],
       "@marketplace/entities/payment/*": [
         "./libs/entities/payment/*/src/index.ts"
       ],
       "@marketplace/entities/payout/*": [
         "./libs/entities/payout/*/src/index.ts"
       ],
+      "@marketplace/entities/plan/*": ["./libs/entities/plan/*/src/index.ts"],
+      "@marketplace/entities/policy/*": [
+        "./libs/entities/policy/*/src/index.ts"
+      ],
+      "@marketplace/entities/price-list/*": [
+        "./libs/entities/price-list/*/src/index.ts"
+      ],
       "@marketplace/entities/price/*": ["./libs/entities/price/*/src/index.ts"],
+      "@marketplace/entities/project/*": [
+        "./libs/entities/project/*/src/index.ts"
+      ],
       "@marketplace/entities/promotion/*": [
         "./libs/entities/promotion/*/src/index.ts"
+      ],
+      "@marketplace/entities/purchase-order/*": [
+        "./libs/entities/purchase-order/*/src/index.ts"
       ],
       "@marketplace/entities/question/*": [
         "./libs/entities/question/*/src/index.ts"
       ],
       "@marketplace/entities/quote/*": ["./libs/entities/quote/*/src/index.ts"],
+      "@marketplace/entities/rate-card/*": [
+        "./libs/entities/rate-card/*/src/index.ts"
+      ],
+      "@marketplace/entities/recall/*": [
+        "./libs/entities/recall/*/src/index.ts"
+      ],
+      "@marketplace/entities/release/*": [
+        "./libs/entities/release/*/src/index.ts"
+      ],
+      "@marketplace/entities/rental/*": [
+        "./libs/entities/rental/*/src/index.ts"
+      ],
+      "@marketplace/entities/repair/*": [
+        "./libs/entities/repair/*/src/index.ts"
+      ],
+      "@marketplace/entities/report/*": [
+        "./libs/entities/report/*/src/index.ts"
+      ],
+      "@marketplace/entities/requisition/*": [
+        "./libs/entities/requisition/*/src/index.ts"
+      ],
       "@marketplace/entities/review/*": [
         "./libs/entities/review/*/src/index.ts"
       ],
+      "@marketplace/entities/reward/*": [
+        "./libs/entities/reward/*/src/index.ts"
+      ],
+      "@marketplace/entities/role/*": ["./libs/entities/role/*/src/index.ts"],
+      "@marketplace/entities/route/*": ["./libs/entities/route/*/src/index.ts"],
       "@marketplace/entities/season/*": [
         "./libs/entities/season/*/src/index.ts"
       ],
@@ -180,18 +345,50 @@
       "@marketplace/entities/seller/*": [
         "./libs/entities/seller/*/src/index.ts"
       ],
+      "@marketplace/entities/shift/*": ["./libs/entities/shift/*/src/index.ts"],
       "@marketplace/entities/shipment/*": [
         "./libs/entities/shipment/*/src/index.ts"
       ],
       "@marketplace/entities/source-connection/*": [
         "./libs/entities/source-connection/*/src/index.ts"
       ],
+      "@marketplace/entities/stock-item/*": [
+        "./libs/entities/stock-item/*/src/index.ts"
+      ],
+      "@marketplace/entities/stock-movement/*": [
+        "./libs/entities/stock-movement/*/src/index.ts"
+      ],
+      "@marketplace/entities/storage-place/*": [
+        "./libs/entities/storage-place/*/src/index.ts"
+      ],
       "@marketplace/entities/store/*": ["./libs/entities/store/*/src/index.ts"],
+      "@marketplace/entities/subscription/*": [
+        "./libs/entities/subscription/*/src/index.ts"
+      ],
+      "@marketplace/entities/supplier-price/*": [
+        "./libs/entities/supplier-price/*/src/index.ts"
+      ],
+      "@marketplace/entities/supplier/*": [
+        "./libs/entities/supplier/*/src/index.ts"
+      ],
+      "@marketplace/entities/sync-run/*": [
+        "./libs/entities/sync-run/*/src/index.ts"
+      ],
       "@marketplace/entities/task/*": ["./libs/entities/task/*/src/index.ts"],
       "@marketplace/entities/ticket/*": [
         "./libs/entities/ticket/*/src/index.ts"
       ],
+      "@marketplace/entities/till/*": ["./libs/entities/till/*/src/index.ts"],
+      "@marketplace/entities/time-entry/*": [
+        "./libs/entities/time-entry/*/src/index.ts"
+      ],
+      "@marketplace/entities/training/*": [
+        "./libs/entities/training/*/src/index.ts"
+      ],
       "@marketplace/entities/user/*": ["./libs/entities/user/*/src/index.ts"],
+      "@marketplace/entities/vehicle/*": [
+        "./libs/entities/vehicle/*/src/index.ts"
+      ],
       "@marketplace/entities/venue-event/*": [
         "./libs/entities/venue-event/*/src/index.ts"
       ],
@@ -208,16 +405,111 @@
       "@marketplace/entities/workflow/*": [
         "./libs/entities/workflow/*/src/index.ts"
       ],
+      "@marketplace/facilities/*": ["./libs/facilities/*/src/index.ts"],
+      "@marketplace/field-service/*": ["./libs/field-service/*/src/index.ts"],
       "@marketplace/fields/*": ["./libs/fields/*/src/index.ts"],
+      "@marketplace/finance/*": ["./libs/finance/*/src/index.ts"],
+      "@marketplace/fleet/*": ["./libs/fleet/*/src/index.ts"],
+      "@marketplace/fulfilment/*": ["./libs/fulfilment/*/src/index.ts"],
+      "@marketplace/helpdesk/*": ["./libs/helpdesk/*/src/index.ts"],
+      "@marketplace/identity/*": ["./libs/identity/*/src/index.ts"],
       "@marketplace/insights/*": ["./libs/insights/*/src/index.ts"],
+      "@marketplace/insurance/*": ["./libs/insurance/*/src/index.ts"],
+      "@marketplace/integrations/*": ["./libs/integrations/*/src/index.ts"],
       "@marketplace/interactions/*": ["./libs/interactions/*/src/index.ts"],
       "@marketplace/layouts/*": ["./libs/layouts/*/src/index.ts"],
+      "@marketplace/learning/*": ["./libs/learning/*/src/index.ts"],
       "@marketplace/listing/*": ["./libs/listing/*/src/index.ts"],
+      "@marketplace/live/*": ["./libs/live/*/src/index.ts"],
+      "@marketplace/marketing/*": ["./libs/marketing/*/src/index.ts"],
+      "@marketplace/merchandising/*": ["./libs/merchandising/*/src/index.ts"],
       "@marketplace/operations/*": ["./libs/operations/*/src/index.ts"],
       "@marketplace/orders/*": ["./libs/orders/*/src/index.ts"],
-      "@marketplace/product/*": ["./libs/product/*/src/index.ts"],
+      "@marketplace/organization/*": ["./libs/organization/*/src/index.ts"],
+      "@marketplace/personalization/*": [
+        "./libs/personalization/*/src/index.ts"
+      ],
+      "@marketplace/planning/*": ["./libs/planning/*/src/index.ts"],
+      "@marketplace/platform/*": ["./libs/platform/*/src/index.ts"],
+      "@marketplace/procurement/*": ["./libs/procurement/*/src/index.ts"],
+      "@marketplace/product-data/*": ["./libs/product-data/*/src/index.ts"],
+      "@marketplace/product/advice/*": ["./libs/product/advice/*/src/index.ts"],
+      "@marketplace/product/basics/*": ["./libs/product/basics/*/src/index.ts"],
+      "@marketplace/product/bookings/*": [
+        "./libs/product/bookings/*/src/index.ts"
+      ],
+      "@marketplace/product/calculators/*": [
+        "./libs/product/calculators/*/src/index.ts"
+      ],
+      "@marketplace/product/checklists/*": [
+        "./libs/product/checklists/*/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/*": [
+        "./libs/product/compatibility/*/src/index.ts"
+      ],
+      "@marketplace/product/configurator/*": [
+        "./libs/product/configurator/*/src/index.ts"
+      ],
+      "@marketplace/product/drawings/*": [
+        "./libs/product/drawings/*/src/index.ts"
+      ],
+      "@marketplace/product/facts/*": ["./libs/product/facts/*/src/index.ts"],
+      "@marketplace/product/guidance/*": [
+        "./libs/product/guidance/*/src/index.ts"
+      ],
+      "@marketplace/product/labels/*": ["./libs/product/labels/*/src/index.ts"],
+      "@marketplace/product/measurements/*": [
+        "./libs/product/measurements/*/src/index.ts"
+      ],
+      "@marketplace/product/people/*": ["./libs/product/people/*/src/index.ts"],
+      "@marketplace/product/places/*": ["./libs/product/places/*/src/index.ts"],
+      "@marketplace/product/plans/*": ["./libs/product/plans/*/src/index.ts"],
+      "@marketplace/product/previews/*": [
+        "./libs/product/previews/*/src/index.ts"
+      ],
+      "@marketplace/product/progress/*": [
+        "./libs/product/progress/*/src/index.ts"
+      ],
+      "@marketplace/product/proof/*": ["./libs/product/proof/*/src/index.ts"],
+      "@marketplace/product/records/*": [
+        "./libs/product/records/*/src/index.ts"
+      ],
+      "@marketplace/product/registration": [
+        "./libs/product/registration/src/index.ts"
+      ],
+      "@marketplace/product/requests/*": [
+        "./libs/product/requests/*/src/index.ts"
+      ],
+      "@marketplace/product/samples/*": [
+        "./libs/product/samples/*/src/index.ts"
+      ],
+      "@marketplace/product/scales/*": ["./libs/product/scales/*/src/index.ts"],
+      "@marketplace/product/seasons/*": [
+        "./libs/product/seasons/*/src/index.ts"
+      ],
+      "@marketplace/product/seating/*": [
+        "./libs/product/seating/*/src/index.ts"
+      ],
+      "@marketplace/product/sets/*": ["./libs/product/sets/*/src/index.ts"],
+      "@marketplace/product/sizes/*": ["./libs/product/sizes/*/src/index.ts"],
+      "@marketplace/projects/*": ["./libs/projects/*/src/index.ts"],
       "@marketplace/purchase/*": ["./libs/purchase/*/src/index.ts"],
+      "@marketplace/purchasing/*": ["./libs/purchasing/*/src/index.ts"],
+      "@marketplace/quality/*": ["./libs/quality/*/src/index.ts"],
+      "@marketplace/quoting/*": ["./libs/quoting/*/src/index.ts"],
+      "@marketplace/recurring/*": ["./libs/recurring/*/src/index.ts"],
+      "@marketplace/rentals/*": ["./libs/rentals/*/src/index.ts"],
+      "@marketplace/repairs/*": ["./libs/repairs/*/src/index.ts"],
+      "@marketplace/reporting/*": ["./libs/reporting/*/src/index.ts"],
+      "@marketplace/returns-center/*": ["./libs/returns-center/*/src/index.ts"],
+      "@marketplace/rewards/*": ["./libs/rewards/*/src/index.ts"],
+      "@marketplace/rules-engine/*": ["./libs/rules-engine/*/src/index.ts"],
+      "@marketplace/saleroom/*": ["./libs/saleroom/*/src/index.ts"],
       "@marketplace/search/*": ["./libs/search/*/src/index.ts"],
+      "@marketplace/seller-relations/*": [
+        "./libs/seller-relations/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/*": ["./libs/seller-success/*/src/index.ts"],
       "@marketplace/selling/editor/*": ["./libs/selling/editor/*/src/index.ts"],
       "@marketplace/selling/inventory/*": [
         "./libs/selling/inventory/*/src/index.ts"
@@ -232,6 +524,7 @@
         "./libs/selling/overview/*/src/index.ts"
       ],
       "@marketplace/selling/parts/*": ["./libs/selling/parts/*/src/index.ts"],
+      "@marketplace/selling/plans/*": ["./libs/selling/plans/*/src/index.ts"],
       "@marketplace/selling/promotions/*": [
         "./libs/selling/promotions/*/src/index.ts"
       ],
@@ -258,6 +551,7 @@
       "@marketplace/server/*": ["./libs/server/*/src/index.ts"],
       "@marketplace/services/*": ["./libs/services/*/src/index.ts"],
       "@marketplace/shell/*": ["./libs/shell/*/src/index.ts"],
+      "@marketplace/shipping-desk/*": ["./libs/shipping-desk/*/src/index.ts"],
       "@marketplace/sources/commerce-platform/*": [
         "./libs/sources/commerce-platform/*/src/index.ts"
       ],
@@ -307,11 +601,25 @@
       "@marketplace/sources/support-tool/*": [
         "./libs/sources/support-tool/*/src/index.ts"
       ],
+      "@marketplace/sourcing/*": ["./libs/sourcing/*/src/index.ts"],
+      "@marketplace/staff/*": ["./libs/staff/*/src/index.ts"],
+      "@marketplace/stores/*": ["./libs/stores/*/src/index.ts"],
+      "@marketplace/studio/audience-rules/*": [
+        "./libs/studio/audience-rules/*/src/index.ts"
+      ],
+      "@marketplace/studio/broadcasts/*": [
+        "./libs/studio/broadcasts/*/src/index.ts"
+      ],
       "@marketplace/studio/catalog/*": ["./libs/studio/catalog/*/src/index.ts"],
+      "@marketplace/studio/experiments/*": [
+        "./libs/studio/experiments/*/src/index.ts"
+      ],
+      "@marketplace/studio/imports/*": ["./libs/studio/imports/*/src/index.ts"],
       "@marketplace/studio/interactions/*": [
         "./libs/studio/interactions/*/src/index.ts"
       ],
       "@marketplace/studio/layouts/*": ["./libs/studio/layouts/*/src/index.ts"],
+      "@marketplace/studio/legal/*": ["./libs/studio/legal/*/src/index.ts"],
       "@marketplace/studio/markets/*": ["./libs/studio/markets/*/src/index.ts"],
       "@marketplace/studio/modules/*": ["./libs/studio/modules/*/src/index.ts"],
       "@marketplace/studio/navigation/*": [
@@ -327,16 +635,28 @@
       "@marketplace/studio/registration": [
         "./libs/studio/registration/src/index.ts"
       ],
+      "@marketplace/studio/search-tuning/*": [
+        "./libs/studio/search-tuning/*/src/index.ts"
+      ],
       "@marketplace/studio/selling-rules/*": [
         "./libs/studio/selling-rules/*/src/index.ts"
       ],
+      "@marketplace/studio/sources/*": ["./libs/studio/sources/*/src/index.ts"],
       "@marketplace/studio/texts/*": ["./libs/studio/texts/*/src/index.ts"],
       "@marketplace/studio/themes/*": ["./libs/studio/themes/*/src/index.ts"],
+      "@marketplace/studio/web-addresses/*": [
+        "./libs/studio/web-addresses/*/src/index.ts"
+      ],
       "@marketplace/studio/widget-library/*": [
         "./libs/studio/widget-library/*/src/index.ts"
       ],
+      "@marketplace/sustainability/*": ["./libs/sustainability/*/src/index.ts"],
       "@marketplace/toolkit/*": ["./libs/toolkit/*/src/index.ts"],
-      "@marketplace/venues/*": ["./libs/venues/*/src/index.ts"]
+      "@marketplace/treasury/*": ["./libs/treasury/*/src/index.ts"],
+      "@marketplace/trust-safety/*": ["./libs/trust-safety/*/src/index.ts"],
+      "@marketplace/venues/*": ["./libs/venues/*/src/index.ts"],
+      "@marketplace/warehouse/*": ["./libs/warehouse/*/src/index.ts"],
+      "@marketplace/wholesale/*": ["./libs/wholesale/*/src/index.ts"]
     },
     "isolatedModules": true,
     "noImplicitOverride": true,

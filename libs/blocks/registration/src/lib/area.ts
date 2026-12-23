@@ -38,7 +38,16 @@ export const blocksArea: AreaRegistration = {
         'contents-list',
       ],
       'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      questionnaires: ['survey', 'poll', 'enquiry'],
       places: ['store-locator', 'branch-card'],
+      feeds: ['activity-feed', 'social-feed', 'live-stream'],
+      numbers: ['figure-row', 'chart-block'],
+      shopfronts: [
+        'shop-header',
+        'about-the-shop',
+        'shop-policies',
+        'shop-hours',
+      ],
       notices: [
         'not-found',
         'maintenance',

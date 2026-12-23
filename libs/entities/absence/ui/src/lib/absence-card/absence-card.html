@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ absence() | absenceTitle }}</a>
+      } @else {
+        <span>{{ absence() | absenceTitle }}</span>
+      }
+      <span class="subtitle">{{ absence().userName }}</span>
+    </div>
+    <entity-absence-label [absence]="absence()" />
+  </div>
+  <entity-absence-highlight [absence]="absence()" />
+  @let noteValue = absence().note;
+  @if (noteValue !== undefined) {
+    <p class="text">{{ noteValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'First day' | text }}
+      <time [attr.datetime]="absence().from">{{
+        absence().from | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

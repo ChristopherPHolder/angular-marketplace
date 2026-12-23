@@ -1,0 +1,26 @@
+<core-page-layout page="helpdesk/satisfaction/follow-up-a-bad-score">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Follow up a bad score"
+      intro="Call or write when somebody left unhappy."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Noted on the ticket."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/satisfaction">{{
+          'Survey answers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the follow-up"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

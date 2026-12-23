@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Blanket orders' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Order' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="subtotal" data-numeric>{{ 'Items' | text }}</th>
+        <th scope="col">{{ 'Handover' | text }}</th>
+        <th dsSortHeader="placedAt">{{ 'Ordered' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of items(); track order.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(order.id)"
+              [label]="order | orderTitle"
+              (checkedChange)="choose(order.id)"
+            />
+          </td>
+          <th scope="row">
+            <procurement-blanket-orders-page-item [order]="order" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-order-label [order]="order" />
+          </td>
+          <td [attr.data-label]="'Items' | text" data-numeric>
+            {{ order.subtotal | money }}
+          </td>
+          <td [attr.data-label]="'Handover' | text">
+            {{ order.deliveryMode | choice: deliveryModeOptions }}
+          </td>
+          <td [attr.data-label]="'Ordered' | text">
+            <time [attr.datetime]="order.placedAt">{{
+              order.placedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,52 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.updatedAt">{{
+            one.updatedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | messageTemplateTitle
+                }}</a>
+              } @else {
+                <span>{{ one | messageTemplateTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'What it is for' | text }}:
+              {{
+                words(MESSAGE_TEMPLATE_PURPOSE_OPTIONS, one.purpose) | text
+              }}</span
+            >
+            <span class="muted"
+              >{{ 'Sent by' | text }}:
+              {{
+                words(MESSAGE_TEMPLATE_CHANNEL_OPTIONS, one.channel) | text
+              }}</span
+            >
+            <span class="muted"
+              >{{ 'Sent' | text }}: {{ one.sent | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No messages with a date' | text }}</p>
+}
