@@ -21,6 +21,12 @@ import { examplesOf } from './examples/examples-of';
 import { WORLD_APPS, WORLD_KEYS, WORLD_WEBHOOKS } from './developers';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
 import { InEveryLanguage, Language, languageOf } from './languages';
+import {
+  MarketingKind,
+  MarketingWorld,
+  isMarketingKind,
+  makeMarketing,
+} from './marketing';
 import { exampleValue, fits, shownValue } from './shown-attributes';
 import {
   BRANDS,
@@ -151,6 +157,8 @@ export interface World {
   readonly conversations: readonly NamedThing[];
   /** Halls and events. Made when somebody first asks: most markets have none. */
   readonly venues: VenueWorld;
+  /** Jobs and who applied. Made when somebody first asks, like the halls. */
+  readonly marketing: MarketingWorld;
   /** What visitors can fill in. */
   readonly forms: readonly NamedThing[];
   /** Behind the shop. Made when somebody first asks: most markets never do. */
@@ -176,6 +184,7 @@ export type WorldKind =
   | 'app'
   | 'api-key'
   | 'webhook'
+  | MarketingKind
   | VenueKind;
 
 const DAY = 86_400_000;
@@ -311,11 +320,16 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
   let venues: VenueWorld | undefined;
   const halls = () =>
     (venues ??= makeVenues(people, market.market, market.currency, now));
+  let marketing: MarketingWorld | undefined;
+  const jobs = () => (marketing ??= makeMarketing(world, market.market));
   return {
     ...world,
     somebody,
     get company() {
       return behindTheShop();
+    },
+    get marketing() {
+      return jobs();
     },
     get venues() {
       return halls();
@@ -324,6 +338,7 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
       const whole = id.includes(':') ? id : `demo:${id}`;
       const known = names[kind];
       if (known) return known.get(whole);
+      if (isMarketingKind(kind)) return jobs().nameOf(kind, whole);
       return isCompanyKind(kind)
         ? behindTheShop().nameOf(kind, whole)
         : halls().nameOf(kind as VenueKind, whole);
