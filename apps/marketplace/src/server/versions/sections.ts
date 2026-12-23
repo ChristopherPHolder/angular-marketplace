@@ -140,7 +140,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   translations: byName(byName(text(2000), 3000), 20),
   modules: list(path, 500),
   catalog: kinds({ slots }),
-  things: kinds(),
+  things: kinds({ goesWith: list(path, 60) }),
   navigation: list(menuItem, 30),
   frame: path,
   frameOptions: options,

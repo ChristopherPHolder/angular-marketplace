@@ -183,6 +183,7 @@ describe('versionRoutes', () => {
     const bike = {
       label: 'Bike',
       attributes: [{ name: 'make', label: 'Make', type: 'text' }],
+      goesWith: ['tyre'],
     };
 
     const saved = await elif.post(DRAFT, {
