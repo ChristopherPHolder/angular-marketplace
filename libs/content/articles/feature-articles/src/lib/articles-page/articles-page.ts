@@ -52,7 +52,7 @@ import {
   canArticleBecome,
   hasUnpublishedChanges,
 } from '@marketplace/entities/article/model';
-import { ArticleMarks } from '../article-marks/article-marks';
+import { ArticleMarks } from '@marketplace/content/articles/ui';
 import { NewArticle } from '../new-article/new-article';
 
 type Step = 'published' | 'archived';
