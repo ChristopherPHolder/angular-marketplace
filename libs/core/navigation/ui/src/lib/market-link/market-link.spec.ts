@@ -17,6 +17,12 @@ describe(MarketLink, () => {
     await expect.poll(getAddress).toBe('/homes/search?type=house&from=home');
   });
 
+  it('leaves out what nobody chose', async () => {
+    mountLink('search');
+
+    await expect.poll(getAddress).toBe('/homes/search?from=home');
+  });
+
   it('follows another path and another market', async () => {
     const { path } = mountLink('search');
     await expect.poll(getAddress).toBe('/homes/search?from=home');
@@ -91,7 +97,11 @@ describe(MarketLink, () => {
   selector: 'core-page',
   imports: [MarketLink],
   template: `
-    <a [coreMarketLink]="path()" [marketLinkParams]="{ from: 'home' }">Go</a>
+    <a
+      [coreMarketLink]="path()"
+      [marketLinkParams]="{ from: 'home', brand: undefined }"
+      >Go</a
+    >
   `,
 })
 class Page {
