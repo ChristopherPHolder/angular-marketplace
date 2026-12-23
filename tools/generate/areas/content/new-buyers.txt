@@ -553,7 +553,7 @@ change a subscription in bulk | ask | Apply the change | The changes are being a
 subscription plans | Plans on sale, their price and subscribers.
 subscription plan | What is included and how it is billed.
 design a plan | +plan | Save the plan | The plan is saved as a draft. | Set the price, period and what is included.
-plan mix @price | Which plans people choose.
+plan mix | Which plans people choose.
   * Three is enough: Too many plans make choosing harder.
 compare plan changes | ask | Compare | Here is who would pay more or less. | See the effect before you change a plan.
   Change: Plan!; New monthly price!~number 0-100000; Keep old price for current members~yes
