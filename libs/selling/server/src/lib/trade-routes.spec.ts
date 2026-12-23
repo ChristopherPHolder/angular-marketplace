@@ -10,6 +10,7 @@ const lamp = {
   saleMode: 'fixed-price',
   status: 'live',
   quantity: 1,
+  price: euros(80),
 };
 const order = {
   id: 'demo:1',
@@ -34,15 +35,18 @@ const payment = {
 };
 const seller = { id: 'demo:kicks', userId: 'demo:ben', addressId: 'demo:3' };
 
+type Item = { readonly id: string; readonly [field: string]: unknown };
+
+const openServer = (items: Readonly<Record<string, readonly Item[]>>) =>
+  createPluginServer(tradeRoutes, { items });
+
 describe('trade routes', () => {
   describe('what is left', () => {
     async function openShop(quantity = 1) {
-      const server = await createPluginServer(tradeRoutes, {
-        items: {
-          listing: [{ ...lamp, quantity }],
-          order: [],
-          seller: [seller],
-        },
+      const server = await openServer({
+        listing: [{ ...lamp, quantity }],
+        order: [],
+        seller: [seller],
       });
       const { data, told } = server;
       const stock = async () => {
@@ -90,15 +94,13 @@ describe('trade routes', () => {
 
   describe('deciding about a return', () => {
     const openCase = () =>
-      createPluginServer(tradeRoutes, {
-        items: {
-          claim: [claim],
-          order: [order],
-          payment: [payment],
-          listing: [{ ...lamp, quantity: 0 }],
-          seller: [seller],
-          shipment: [],
-        },
+      openServer({
+        claim: [claim],
+        order: [order],
+        payment: [payment],
+        listing: [{ ...lamp, quantity: 0 }],
+        seller: [seller],
+        shipment: [],
       });
     const decide = '/returns/demo:5/decision';
     const MANAGE = 'selling.returns-received.manage';
@@ -176,36 +178,34 @@ describe('trade routes', () => {
       country: 'NL',
     });
     const openOffice = () =>
-      createPluginServer(tradeRoutes, {
-        items: {
-          order: [
-            { ...order, status: 'preparing', buyerName: 'Ada' },
-            { ...order, id: 'demo:2', number: 'A-2' },
-            { ...order, id: 'demo:3', sellerId: 'demo:other' },
-          ],
-          shipment: [
-            {
-              id: 'demo:s1',
-              orderId: 'demo:1',
-              status: 'preparing',
-              direction: 'outbound',
-              carrier: 'Pellworth Post',
-              trackingNumber: 'HH1',
-              fromAddressId: 'demo:3',
-              toAddressId: 'demo:9',
-              weight: 1,
-              parcels: 1,
-            },
-            {
-              id: 'demo:s3',
-              orderId: 'demo:3',
-              status: 'preparing',
-              direction: 'outbound',
-              toAddressId: 'demo:9',
-            },
-          ],
-          address: [address('demo:9', 'Ada Field'), address('demo:3', 'Ben')],
-        },
+      openServer({
+        order: [
+          { ...order, status: 'preparing', buyerName: 'Ada' },
+          { ...order, id: 'demo:2', number: 'A-2' },
+          { ...order, id: 'demo:3', sellerId: 'demo:other' },
+        ],
+        shipment: [
+          {
+            id: 'demo:s1',
+            orderId: 'demo:1',
+            status: 'preparing',
+            direction: 'outbound',
+            carrier: 'Pellworth Post',
+            trackingNumber: 'HH1',
+            fromAddressId: 'demo:3',
+            toAddressId: 'demo:9',
+            weight: 1,
+            parcels: 1,
+          },
+          {
+            id: 'demo:s3',
+            orderId: 'demo:3',
+            status: 'preparing',
+            direction: 'outbound',
+            toAddressId: 'demo:9',
+          },
+        ],
+        address: [address('demo:9', 'Ada Field'), address('demo:3', 'Ben')],
       });
 
     it('gives the address of a buyer to whoever packs for them', async () => {
@@ -287,23 +287,21 @@ describe('trade routes', () => {
       publishedAt: '2026-05-01T12:00:00Z',
     });
     const openMarket = () =>
-      createPluginServer(tradeRoutes, {
-        items: {
-          listing: [
-            priced('demo:lamp', 'demo:kicks', 100),
-            priced('demo:2', 'demo:other', 70),
-            priced('demo:3', 'demo:other', 80),
-            priced('demo:4', 'demo:other', 90),
-          ],
-          offer: [
-            {
-              id: 'demo:o1',
-              status: 'open',
-              listingId: 'demo:lamp',
-              buyerId: 'demo:ada',
-            },
-          ],
-        },
+      openServer({
+        listing: [
+          priced('demo:lamp', 'demo:kicks', 100),
+          priced('demo:2', 'demo:other', 70),
+          priced('demo:3', 'demo:other', 80),
+          priced('demo:4', 'demo:other', 90),
+        ],
+        offer: [
+          {
+            id: 'demo:o1',
+            status: 'open',
+            listingId: 'demo:lamp',
+            buyerId: 'demo:ada',
+          },
+        ],
       });
 
     it('knows what others ask', async () => {

@@ -46,8 +46,12 @@ export class PricingRules {
         !person.permissions?.includes(MANAGE_PRICES)
       )
         continue;
-      const { sellerId: _, ...user } = person;
-      changed += await applyRules(market, rules, { user, sellerId }, now);
+      changed += await applyRules(
+        market,
+        rules,
+        { user: person, sellerId },
+        now,
+      );
     }
     return changed;
   }
