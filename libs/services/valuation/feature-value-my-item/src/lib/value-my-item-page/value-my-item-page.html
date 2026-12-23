@@ -1,0 +1,115 @@
+<core-page-layout page="services/valuation/value-my-item">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="What is it worth?"
+      intro="What similar things cost, and a price for yours in two answers."
+    />
+    <core-with-summary>
+      <div class="questions">
+        @if (item(); as item) {
+          <entity-listing-row [listing]="item" />
+        } @else {
+          <ds-search-field
+            size="large"
+            [label]="'What do you want to sell?' | text"
+            [placeholder]="'Its name, make or model' | text"
+            [clearLabel]="'Clear' | text"
+            [value]="values().words"
+            (searched)="change({ words: $event })"
+          />
+        }
+        <services-condition-choice
+          [condition]="condition()"
+          (changed)="change({ condition: $event })"
+        />
+        <ds-switch
+          [checked]="!!values().soon"
+          (checkedChange)="change({ soon: $event ? 1 : 0 })"
+          >{{ 'I want to sell it within two weeks' | text }}</ds-switch
+        >
+      </div>
+      <div slot="summary" class="summary" aria-live="polite">
+        @if (ask(); as ask) {
+          <h2>{{ 'We would ask for' | text }}</h2>
+          <strong>{{ ask | amount: 'money' }}</strong>
+          @if (range(); as range) {
+            <p>
+              {{
+                'From the prices of {count} similar things. This is a guide, not a promise.'
+                  | text: { count: range.count }
+              }}
+            </p>
+          }
+          @if (item()) {
+            <a dsButton coreMarketLink="selling/inventory">{{
+              'To your listings' | text
+            }}</a>
+          } @else {
+            <a
+              dsButton
+              coreMarketLink="selling/editor"
+              [marketLinkParams]="{ title: values().words }"
+              >{{ 'Sell it here' | text }}</a
+            >
+          }
+        } @else if (similar.isLoading() || listing.isLoading()) {
+          <ds-skeleton shape="block" height="8rem" />
+        } @else if (isAsked()) {
+          <h2>{{ 'Too few to compare' | text }}</h2>
+          <p>
+            {{
+              'Fewer than three similar things are here. An expert knows more, or try other words.'
+                | text
+            }}
+          </p>
+        } @else {
+          <h2>{{ 'Start with its name' | text }}</h2>
+          <p>
+            {{ 'The more exact it is, the closer the price gets.' | text }}
+          </p>
+        }
+        <hr />
+        <h3>{{ 'Do you need it on paper?' | text }}</h3>
+        <p>
+          {{
+            'An expert has a look and signs what it is worth, for an insurance or an inheritance.'
+              | text
+          }}
+        </p>
+        @if (asking.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <button
+          type="button"
+          dsButton
+          variant="secondary"
+          [loading]="asking.isBusy()"
+          (click)="askExpert()"
+        >
+          {{ 'Ask an expert' | text }}
+        </button>
+      </div>
+      <ng-container slot="more">
+        @if (range(); as range) {
+          <core-page-section heading="Where your price stands" name="prices">
+            <services-price-spread
+              [prices]="prices()"
+              [range]="range"
+              [ask]="ask() ?? range.middle"
+            />
+          </core-page-section>
+          <core-page-section heading="They cost about as much" name="similar">
+            <div class="similar">
+              @for (one of closest(); track one.id) {
+                <entity-listing-row
+                  [listing]="one"
+                  [link]="'listing/details/listing-details/' + one.id"
+                />
+              }
+            </div>
+          </core-page-section>
+        }
+      </ng-container>
+    </core-with-summary>
+  </ng-template>
+</core-page-layout>
