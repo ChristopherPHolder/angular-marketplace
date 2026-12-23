@@ -38,7 +38,11 @@ export const PRODUCT = [
 ] as const;
 
 /** Who is behind the market. */
-export const COMPANY = ['company-site/home', 'company-site/about'] as const;
+export const COMPANY = [
+  'company-site/home',
+  'company-site/about',
+  'company-site/press',
+] as const;
 
 /** Everything for people who sell. */
 export const SELLING = ['selling/*', 'insights/*'] as const;
