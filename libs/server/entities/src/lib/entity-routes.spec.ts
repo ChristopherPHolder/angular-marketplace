@@ -218,6 +218,23 @@ describe('entityRoutes', () => {
     expect(await nameIt(ben, 'demo:3')).toBe(403);
   });
 
+  it('counts how often a promotion was used, whatever its seller says', async () => {
+    const promotion = promotionMother.build({
+      id: 'demo:1',
+      sellerId: 'demo:kicks',
+      used: 100,
+      limit: 100,
+    });
+    const ben = await (await setup({ promotion: [promotion] })).signedIn('ben');
+
+    const changed = await ben.put(`${MARKET}/promotions/demo:1`, {
+      used: 0,
+      limit: 200,
+    });
+
+    expect(changed.json()).toMatchObject({ used: 100, limit: 200 });
+  });
+
   it('signs a promotion with the seller who makes it, and needs one', async () => {
     const server = await setup({ promotion: [] });
     const make = async (name: 'ben' | 'hana') =>

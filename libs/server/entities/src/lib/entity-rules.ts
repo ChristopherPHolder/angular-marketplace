@@ -376,6 +376,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     // One without a seller is from the market itself, and only staff changes it.
     seller: 'sellerId',
     hiddenWithSeller: true,
+    // Counted at the checkout. Setting it back would undo the limit.
+    staffFields: ['used'],
   },
   campaign: {
     plural: 'campaigns',
