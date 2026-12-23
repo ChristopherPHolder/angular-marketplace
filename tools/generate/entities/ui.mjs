@@ -46,6 +46,7 @@ const PIPES = [
 
 /** Parts of these libraries that somebody wrote. They stay as they are. */
 const BY_HAND = {
+  order: ['order-choice'],
   guide: ['guide-facts', 'guide-story'],
   listing: [
     'listing-collection',
