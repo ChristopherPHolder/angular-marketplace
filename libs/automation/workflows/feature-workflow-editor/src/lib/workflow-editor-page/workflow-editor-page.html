@@ -48,6 +48,11 @@
       @if (news(); as text) {
         <ds-alert tone="success">
           {{ text | text }}
+          @if (startedRun(); as run) {
+            <a [coreMarketLink]="'automation/runs/' + run">{{
+              'Look at the run' | text
+            }}</a>
+          }
         </ds-alert>
       }
       @if (changing.problem(); as problem) {
@@ -98,6 +103,12 @@
             dsToolbarItem
             [coreMarketLink]="'automation/workflows/' + one.id + '/versions'"
             >{{ 'Versions' | text }}</a
+          >
+          <a
+            dsToolbarItem
+            coreMarketLink="automation/runs"
+            [marketLinkParams]="{ workflowId: one.id }"
+            >{{ 'Runs' | text }}</a
           >
         </ds-toolbar>
         @if (canManage()) {
