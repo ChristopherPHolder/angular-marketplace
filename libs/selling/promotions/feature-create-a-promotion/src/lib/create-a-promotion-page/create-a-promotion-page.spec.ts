@@ -85,7 +85,7 @@ describe(CreateAPromotionPage, () => {
         name: 'Only for people with a code',
       }),
     );
-    await press('Plan it');
+    await press('Plan the promotion');
 
     await expect
       .poll(() => fake.getPromotions())

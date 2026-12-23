@@ -22,11 +22,14 @@ const steps = (
 
 describe(promotionSteps, () => {
   it('waits for the first day, or starts now', () => {
-    expect(steps('draft', '2026-03-20')).toEqual(['Plan it', 'Start now']);
+    expect(steps('draft', '2026-03-20')).toEqual([
+      'Plan the promotion',
+      'Start now',
+    ]);
     expect(steps('draft')).toEqual(['Start now']);
     expect(steps('planned', '2026-03-20')).toEqual([
       'Start now',
-      'Call it off',
+      'Cancel the promotion',
     ]);
   });
 

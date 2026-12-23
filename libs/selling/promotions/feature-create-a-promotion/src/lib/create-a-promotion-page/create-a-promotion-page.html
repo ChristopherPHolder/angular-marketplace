@@ -30,7 +30,9 @@
           @if (canManage()) {
             <div class="buttons">
               <button dsButton type="submit" [loading]="work.isBusy()">
-                {{ (startsLater() ? 'Plan it' : 'Start now') | text }}
+                {{
+                  (startsLater() ? 'Plan the promotion' : 'Start now') | text
+                }}
               </button>
               <button
                 dsButton

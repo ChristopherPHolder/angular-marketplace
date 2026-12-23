@@ -91,7 +91,7 @@ export const selling: Words = {
   'At the same time you have:': 'Al mismo tiempo tienes:',
   'Buyers see it, such as “Spring clearance”.':
     'Lo ven los compradores, por ejemplo «Limpieza de primavera».',
-  'Call it off': 'Cancelarla',
+  'Cancel the promotion': 'Cancelar la promoción',
   'Change it': 'Cambiarla',
   'Change this promotion': 'Cambiar esta promoción',
   'Copy the code': 'Copiar el código',
@@ -118,7 +118,7 @@ export const selling: Words = {
   'Nothing runs in the next weeks. A few days with free delivery are a good start.':
     'No hay nada en las próximas semanas. Unos días con envío gratis son un buen comienzo.',
   'Only for people with a code': 'Solo para quien tenga un código',
-  'Plan it': 'Programarla',
+  'Plan the promotion': 'Programar la promoción',
   'Prices stay as they are. You pay for the delivery.':
     'Los precios no cambian. Tú pagas el envío.',
   'Running as well: {count}': 'También en marcha: {count}',

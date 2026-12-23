@@ -18,10 +18,13 @@ export function promotionSteps(
     case 'draft':
       if (Date.parse(endsAt) < now.getTime()) return [];
       return Date.parse(startsAt) > now.getTime()
-        ? [{ value: 'planned', label: 'Plan it' }, START]
+        ? [{ value: 'planned', label: 'Plan the promotion' }, START]
         : [START];
     case 'planned':
-      return [START, { value: 'ended', label: 'Call it off', isFinal: true }];
+      return [
+        START,
+        { value: 'ended', label: 'Cancel the promotion', isFinal: true },
+      ];
     case 'active':
       return [{ value: 'paused', label: 'Pause' }, END];
     case 'paused':

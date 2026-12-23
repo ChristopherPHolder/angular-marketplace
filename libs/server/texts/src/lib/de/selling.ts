@@ -90,7 +90,7 @@ export const selling: Words = {
   'At the same time you have:': 'Gleichzeitig läuft bei dir:',
   'Buyers see it, such as “Spring clearance”.':
     'Käufer sehen ihn, etwa „Frühjahrsputz“.',
-  'Call it off': 'Absagen',
+  'Cancel the promotion': 'Aktion absagen',
   'Change it': 'Ändern',
   'Change this promotion': 'Diese Aktion ändern',
   'Copy the code': 'Code kopieren',
@@ -117,7 +117,7 @@ export const selling: Words = {
   'Nothing runs in the next weeks. A few days with free delivery are a good start.':
     'In den nächsten Wochen läuft nichts. Ein paar Tage mit kostenlosem Versand sind ein guter Anfang.',
   'Only for people with a code': 'Nur für Leute mit einem Code',
-  'Plan it': 'Einplanen',
+  'Plan the promotion': 'Aktion einplanen',
   'Prices stay as they are. You pay for the delivery.':
     'Die Preise bleiben, wie sie sind. Du zahlst den Versand.',
   'Running as well: {count}': 'Außerdem aktiv: {count}',
