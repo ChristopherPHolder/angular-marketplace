@@ -703,7 +703,8 @@
           "widgets": ["shopfront status"],
           "uses": ["inventory"],
           "entities": ["seller", "listing"],
-          "util": true
+          "util": true,
+          "needs": ["localization", "media", "permissions", "tables"]
         },
         {
           "name": "reputation",
