@@ -123,7 +123,7 @@ export const MARKETING_ENTITIES = {
         ...optional,
         examples: ['I have run a small workshop for six years and like it when things are in their place.'],
       }),
-      text('fileName', 'File', { ...optional, examples: ['tamsin-marsh.pdf'] }),
+      text('profile', 'CV or profile', { ...optional, examples: ['https://people.invalid/tamsin-marsh'] }),
       items('answers', 'Answers', 'ApplicationAnswer', [
         text('question', 'Question', { examples: ['When could you start?'] }),
         text('answer', 'Answer', { examples: ['In March', 'Yes'] }),

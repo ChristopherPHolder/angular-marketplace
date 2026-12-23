@@ -88,7 +88,7 @@ export const MARKETING_DEMO_ENTITIES = {
         phone: chance.happens(0.6) ? \`+447700900\${300 + index}\` : undefined,
         city: chance.pick(CITIES).name,
         letter: chance.happens(0.8) ? letters[index % letters.length] : undefined,
-        fileName: chance.happens(0.7) ? \`\${name.toLowerCase().replace(' ', '-')}.pdf\` : undefined,
+        profile: chance.happens(0.7) ? \`https://people.invalid/\${name.toLowerCase().replace(' ', '-')}\` : undefined,
         answers: [
           { question: start, answer: chance.pick(ANSWERS[language].start) },
           ...(chance.happens(0.5) ? [{ question: saturdays, answer: ANSWERS[language].yes }] : []),

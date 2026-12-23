@@ -83,7 +83,10 @@ function create(n: number): JobApplication {
             ],
             n,
           ),
-    fileName: n % 4 === 3 ? undefined : pick(['tamsin-marsh.pdf'], n),
+    profile:
+      n % 4 === 3
+        ? undefined
+        : pick(['https://people.invalid/tamsin-marsh'], n),
     answers: Array.from({ length: 2 }, (_, index) => index + n).map((n) => ({
       question: pick(['When could you start?'], n),
       answer: pick(['In March', 'Yes'], n),

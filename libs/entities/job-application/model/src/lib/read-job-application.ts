@@ -60,7 +60,7 @@ const read = object<JobApplication>(
     phone: text,
     city: text,
     letter: text,
-    fileName: text,
+    profile: text,
     interviews: listOf(readApplicationInterview),
     scores: listOf(readApplicationScore),
     reason: text,

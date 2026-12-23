@@ -71,8 +71,8 @@ export function makeJobApplications(
         letter: chance.happens(0.8)
           ? letters[index % letters.length]
           : undefined,
-        fileName: chance.happens(0.7)
-          ? `${name.toLowerCase().replace(' ', '-')}.pdf`
+        profile: chance.happens(0.7)
+          ? `https://people.invalid/${name.toLowerCase().replace(' ', '-')}`
           : undefined,
         answers: [
           { question: start, answer: chance.pick(ANSWERS[language].start) },

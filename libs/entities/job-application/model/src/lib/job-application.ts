@@ -36,7 +36,7 @@ export interface JobApplication {
   readonly phone?: string;
   readonly city?: string;
   readonly letter?: string;
-  readonly fileName?: string;
+  readonly profile?: string;
   readonly answers: readonly ApplicationAnswer[];
   readonly source: JobApplicationSource;
   readonly interviews?: readonly ApplicationInterview[];
