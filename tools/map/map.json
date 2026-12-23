@@ -1030,7 +1030,8 @@
           "entities": ["campaign", "listing", "seller"],
           "designs": {
             "sponsored listings": ["in a grid", "carousel"]
-          }
+          },
+          "presets": ["sponsored sellers"]
         },
         {
           "name": "creatives",
@@ -1346,7 +1347,8 @@
           "widgets": ["notification bell", "latest notifications"],
           "uses": [],
           "entities": ["notification"],
-          "alwaysOn": true
+          "alwaysOn": true,
+          "presets": ["latest notifications"]
         },
         {
           "name": "announcements",
@@ -1362,7 +1364,8 @@
           "widgets": ["help search", "suggested articles"],
           "uses": [],
           "entities": ["guide"],
-          "access": "anyone"
+          "access": "anyone",
+          "presets": ["suggested articles"]
         },
         {
           "name": "cases",
@@ -1410,7 +1413,8 @@
           "widgets": ["latest threads"],
           "uses": ["members"],
           "entities": ["conversation"],
-          "signedInPages": ["start a thread"]
+          "signedInPages": ["start a thread"],
+          "presets": ["latest threads"]
         },
         {
           "name": "groups",
@@ -1600,7 +1604,8 @@
           "widgets": ["activity feed", "social feed", "live stream"],
           "designs": {
             "social feed": ["grid", "slider"]
-          }
+          },
+          "presets": ["activity feed"]
         },
         {
           "name": "numbers",
@@ -2003,7 +2008,8 @@
           "pages": ["pick lists", "pick a list"],
           "widgets": ["waiting picks"],
           "uses": ["stock"],
-          "entities": ["task", "order"]
+          "entities": ["task", "order"],
+          "presets": ["waiting picks"]
         },
         {
           "name": "packing",
@@ -2017,7 +2023,8 @@
           "pages": ["loading dock", "hand over to a carrier"],
           "widgets": ["next pickups"],
           "uses": ["packing"],
-          "entities": ["shipment"]
+          "entities": ["shipment"],
+          "presets": ["next pickups"]
         },
         {
           "name": "stocktaking",
@@ -2031,7 +2038,8 @@
           "pages": ["returned parcels", "check a returned item"],
           "widgets": ["returns to check"],
           "uses": ["stock"],
-          "entities": ["claim", "stock-item"]
+          "entities": ["claim", "stock-item"],
+          "presets": ["returns to check"]
         }
       ],
       "access": "permission",
@@ -2047,7 +2055,8 @@
           "pages": ["deliveries today"],
           "widgets": ["drivers on the road"],
           "uses": [],
-          "entities": ["route", "shipment"]
+          "entities": ["route", "shipment"],
+          "presets": ["drivers on the road"]
         },
         {
           "name": "routes",
@@ -2088,7 +2097,8 @@
           "pages": ["maintenance plan", "report a defect"],
           "widgets": ["next inspections"],
           "uses": ["vehicles"],
-          "entities": ["vehicle", "task"]
+          "entities": ["vehicle", "task"],
+          "presets": ["next inspections"]
         },
         {
           "name": "delivery-areas",
@@ -2109,7 +2119,8 @@
           "pages": ["failed deliveries", "try again"],
           "widgets": ["failed today"],
           "uses": ["routes"],
-          "entities": ["shipment"]
+          "entities": ["shipment"],
+          "presets": ["failed today"]
         },
         {
           "name": "costs",
@@ -2156,14 +2167,16 @@
           "pages": ["tills", "till", "close the till"],
           "widgets": ["cash difference"],
           "uses": ["directory"],
-          "entities": ["till"]
+          "entities": ["till"],
+          "presets": ["cash difference"]
         },
         {
           "name": "pickup-desk",
           "pages": ["orders to pick up", "hand over an order"],
           "widgets": ["waiting pickups"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order"],
+          "presets": ["waiting pickups"]
         },
         {
           "name": "counter-returns",
@@ -2177,7 +2190,8 @@
           "pages": ["stock in this store", "ask another store"],
           "widgets": ["stock in stores"],
           "uses": ["directory"],
-          "entities": ["stock-item", "store"]
+          "entities": ["stock-item", "store"],
+          "presets": ["stock in stores"]
         },
         {
           "name": "appointments",
@@ -2259,7 +2273,8 @@
           "pages": ["supplier bills", "check a supplier bill"],
           "widgets": ["bills to check"],
           "uses": ["purchase-orders"],
-          "entities": ["invoice", "purchase-order"]
+          "entities": ["invoice", "purchase-order"],
+          "presets": ["bills to check"]
         },
         {
           "name": "complaints",
@@ -2277,7 +2292,8 @@
           ],
           "widgets": ["agreements that end soon"],
           "uses": ["suppliers"],
-          "entities": ["document", "supplier"]
+          "entities": ["document", "supplier"],
+          "presets": ["agreements that end soon"]
         },
         {
           "name": "supplier-quality",
@@ -2409,7 +2425,8 @@
           "pages": ["follow-ups", "plan a follow-up"],
           "widgets": ["follow-ups due"],
           "uses": ["timelines"],
-          "entities": ["task", "user"]
+          "entities": ["task", "user"],
+          "presets": ["follow-ups due"]
         },
         {
           "name": "calls",
@@ -2430,7 +2447,8 @@
           "pages": ["key accounts", "key account", "account plan"],
           "widgets": ["key account health"],
           "uses": [],
-          "entities": ["company", "order"]
+          "entities": ["company", "order"],
+          "presets": ["key account health"]
         },
         {
           "name": "goodwill",
@@ -2494,7 +2512,8 @@
           "pages": ["bank transactions", "match a payment"],
           "widgets": ["unmatched payments"],
           "uses": ["ledger"],
-          "entities": ["bank-transaction", "invoice"]
+          "entities": ["bank-transaction", "invoice"],
+          "presets": ["unmatched payments"]
         },
         {
           "name": "receivables",
@@ -2539,7 +2558,8 @@
           "pages": ["budgets", "budget", "plan a budget"],
           "widgets": ["budget used"],
           "uses": [],
-          "entities": ["budget"]
+          "entities": ["budget"],
+          "presets": ["budget used"]
         }
       ],
       "access": "permission",
@@ -2555,7 +2575,8 @@
           "pages": ["company purchasing"],
           "widgets": ["company spending"],
           "uses": [],
-          "entities": ["company", "order"]
+          "entities": ["company", "order"],
+          "presets": ["company spending"]
         },
         {
           "name": "requisitions",
@@ -2566,7 +2587,8 @@
           ],
           "widgets": ["my purchase requests"],
           "uses": ["cost-centers"],
-          "entities": ["requisition", "listing"]
+          "entities": ["requisition", "listing"],
+          "presets": ["my purchase requests"]
         },
         {
           "name": "approvals",
@@ -2615,7 +2637,8 @@
           "pages": ["spending report"],
           "widgets": ["spending by team"],
           "uses": ["cost-centers"],
-          "entities": ["metric", "company"]
+          "entities": ["metric", "company"],
+          "presets": ["spending by team"]
         }
       ],
       "access": "signed-in",
@@ -2631,21 +2654,24 @@
           "pages": ["compliance today"],
           "widgets": ["open duties"],
           "uses": [],
-          "entities": ["task"]
+          "entities": ["task"],
+          "presets": ["open duties"]
         },
         {
           "name": "recalls",
           "pages": ["recalls", "recall", "start a recall"],
           "widgets": ["recall notice"],
           "uses": [],
-          "entities": ["recall", "item"]
+          "entities": ["recall", "item"],
+          "presets": ["recall notice"]
         },
         {
           "name": "privacy-requests",
           "pages": ["privacy requests", "privacy request"],
           "widgets": ["privacy requests due"],
           "uses": [],
-          "entities": ["case", "user"]
+          "entities": ["case", "user"],
+          "presets": ["privacy requests due"]
         },
         {
           "name": "records",
@@ -2659,7 +2685,8 @@
           "pages": ["retention rules", "edit a retention rule"],
           "widgets": ["records to delete"],
           "uses": ["records"],
-          "entities": ["document"]
+          "entities": ["document"],
+          "presets": ["records to delete"]
         },
         {
           "name": "product-safety",
@@ -2673,7 +2700,8 @@
           "pages": ["name checks", "name check"],
           "widgets": ["hits to check"],
           "uses": [],
-          "entities": ["user", "case"]
+          "entities": ["user", "case"],
+          "presets": ["hits to check"]
         },
         {
           "name": "data-incidents",
@@ -2721,7 +2749,8 @@
           "pages": ["shift plan", "shift", "plan a shift"],
           "widgets": ["open shifts"],
           "uses": [],
-          "entities": ["shift", "user"]
+          "entities": ["shift", "user"],
+          "presets": ["open shifts"]
         },
         {
           "name": "swaps",
@@ -2749,7 +2778,8 @@
           "pages": ["courses", "course"],
           "widgets": ["training due"],
           "uses": [],
-          "entities": ["training", "user"]
+          "entities": ["training", "user"],
+          "presets": ["training due"]
         },
         {
           "name": "tasks",
@@ -2770,7 +2800,8 @@
           "pages": ["colleagues", "colleague"],
           "widgets": ["who is here"],
           "uses": ["shifts"],
-          "entities": ["user", "shift"]
+          "entities": ["user", "shift"],
+          "presets": ["who is here"]
         },
         {
           "name": "first-days",
@@ -2793,14 +2824,16 @@
           "pages": ["workshop today"],
           "widgets": ["workshop load"],
           "uses": [],
-          "entities": ["repair", "task"]
+          "entities": ["repair", "task"],
+          "presets": ["workshop load"]
         },
         {
           "name": "intake",
           "pages": ["items taken in", "take in an item"],
           "widgets": ["waiting items"],
           "uses": [],
-          "entities": ["repair"]
+          "entities": ["repair"],
+          "presets": ["waiting items"]
         },
         {
           "name": "grading",
@@ -2821,7 +2854,8 @@
           "pages": ["repair estimates", "estimate a repair"],
           "widgets": ["estimates to approve"],
           "uses": ["jobs"],
-          "entities": ["quote", "repair"]
+          "entities": ["quote", "repair"],
+          "presets": ["estimates to approve"]
         },
         {
           "name": "spare-parts",
@@ -2887,7 +2921,8 @@
           "pages": ["consignments", "consignment", "take in a consignment"],
           "widgets": ["consignments to answer"],
           "uses": [],
-          "entities": ["consignment", "user"]
+          "entities": ["consignment", "user"],
+          "presets": ["consignments to answer"]
         },
         {
           "name": "lots",
@@ -2902,14 +2937,16 @@
           "widgets": ["catalog preview"],
           "uses": ["sales"],
           "entities": ["auction-sale", "lot"],
-          "access": "anyone"
+          "access": "anyone",
+          "presets": ["catalog preview"]
         },
         {
           "name": "bidders",
           "pages": ["bidders", "bidder", "register to bid"],
           "widgets": ["bidders to approve"],
           "uses": [],
-          "entities": ["bidder", "auction-sale"]
+          "entities": ["bidder", "auction-sale"],
+          "presets": ["bidders to approve"]
         },
         {
           "name": "live",
@@ -2930,7 +2967,8 @@
           "pages": ["sale results", "settle a lot"],
           "widgets": ["sale total"],
           "uses": ["lots"],
-          "entities": ["lot", "invoice"]
+          "entities": ["lot", "invoice"],
+          "presets": ["sale total"]
         },
         {
           "name": "unsold",
@@ -2956,7 +2994,8 @@
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
-          "entities": ["article", "task"]
+          "entities": ["article", "task"],
+          "presets": ["waiting for me"]
         },
         {
           "name": "articles",
@@ -3023,7 +3062,8 @@
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
-          "entities": ["form", "form-answer"]
+          "entities": ["form", "form-answer"],
+          "presets": ["form answers today"]
         },
         {
           "name": "surveys",
@@ -3053,14 +3093,16 @@
           "pages": ["social posts", "write a social post"],
           "widgets": ["next posts"],
           "uses": ["media"],
-          "entities": ["article", "media-asset"]
+          "entities": ["article", "media-asset"],
+          "presets": ["next posts"]
         },
         {
           "name": "calendar",
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
-          "entities": ["article"]
+          "entities": ["article"],
+          "presets": ["published this week"]
         },
         {
           "name": "approvals",
@@ -3116,14 +3158,16 @@
           "pages": ["marketing calendar", "marketing budget"],
           "widgets": ["running campaigns"],
           "uses": [],
-          "entities": ["marketing-campaign"]
+          "entities": ["marketing-campaign"],
+          "presets": ["running campaigns"]
         },
         {
           "name": "campaigns",
           "pages": ["campaigns", "campaign", "campaign planner"],
           "widgets": ["campaign result"],
           "uses": [],
-          "entities": ["marketing-campaign", "segment"]
+          "entities": ["marketing-campaign", "segment"],
+          "presets": ["campaign result"]
         },
         {
           "name": "landing-pages",
@@ -3137,7 +3181,8 @@
           "pages": ["newsletters", "newsletter", "write a newsletter"],
           "widgets": ["newsletter result"],
           "uses": ["campaigns"],
-          "entities": ["message-template", "segment"]
+          "entities": ["message-template", "segment"],
+          "presets": ["newsletter result"]
         },
         {
           "name": "customer-journeys",
@@ -3151,7 +3196,8 @@
           "pages": ["coupon codes", "coupon", "create coupons"],
           "widgets": ["coupons used"],
           "uses": [],
-          "entities": ["promotion"]
+          "entities": ["promotion"],
+          "presets": ["coupons used"]
         },
         {
           "name": "contests",
@@ -3207,7 +3253,8 @@
           "pages": ["product feeds", "feed editor", "feed errors"],
           "widgets": ["feed health"],
           "uses": [],
-          "entities": ["listing", "source-connection"]
+          "entities": ["listing", "source-connection"],
+          "presets": ["feed health"]
         },
         {
           "name": "brand-kit",
@@ -3395,7 +3442,8 @@
           "pages": ["developer home"],
           "widgets": ["requests today"],
           "uses": [],
-          "entities": ["app", "api-request", "webhook"]
+          "entities": ["app", "api-request", "webhook"],
+          "presets": ["requests today"]
         },
         {
           "name": "docs",
@@ -3425,14 +3473,16 @@
           "pages": ["webhooks", "webhook", "add a webhook"],
           "widgets": ["failed webhooks"],
           "uses": [],
-          "entities": ["webhook", "webhook-delivery"]
+          "entities": ["webhook", "webhook-delivery"],
+          "presets": ["failed webhooks"]
         },
         {
           "name": "request-log",
           "pages": ["request log", "request details"],
           "widgets": ["error rate"],
           "uses": [],
-          "entities": ["api-request", "api-key"]
+          "entities": ["api-request", "api-key"],
+          "presets": ["error rate"]
         },
         {
           "name": "my-apps",
@@ -3446,14 +3496,16 @@
           "pages": ["app store", "app page", "install an app"],
           "widgets": ["featured apps"],
           "uses": [],
-          "entities": ["app", "installed-app"]
+          "entities": ["app", "installed-app"],
+          "presets": ["featured apps"]
         },
         {
           "name": "installed-apps",
           "pages": ["installed apps", "app settings"],
           "widgets": ["app updates"],
           "uses": ["app-store"],
-          "entities": ["installed-app", "app"]
+          "entities": ["installed-app", "app"],
+          "presets": ["app updates"]
         },
         {
           "name": "app-review",
@@ -3494,7 +3546,8 @@
           "pages": ["automation home"],
           "widgets": ["time saved"],
           "uses": ["workflows"],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "presets": ["time saved"]
         },
         {
           "name": "workflows",
@@ -3548,7 +3601,8 @@
           "uses": ["workflows"],
           "entities": ["workflow"],
           "util": true,
-          "needs": ["localization"]
+          "needs": ["localization"],
+          "presets": ["next runs"]
         },
         {
           "name": "decision-tables",
@@ -3564,7 +3618,8 @@
           "pages": ["connectors", "connector", "connect an account"],
           "widgets": ["connector health"],
           "uses": [],
-          "entities": ["source-connection"]
+          "entities": ["source-connection"],
+          "presets": ["connector health"]
         },
         {
           "name": "data-flows",
@@ -3667,7 +3722,8 @@
           "widgets": ["overdue courses"],
           "uses": [],
           "entities": ["course-progress", "user"],
-          "access": "permission"
+          "access": "permission",
+          "presets": ["overdue courses"]
         }
       ],
       "access": "signed-in",
@@ -3683,7 +3739,8 @@
           "pages": ["documents home"],
           "widgets": ["papers to sign"],
           "uses": [],
-          "entities": ["document"]
+          "entities": ["document"],
+          "presets": ["papers to sign"]
         },
         {
           "name": "library",
@@ -3722,7 +3779,8 @@
           "pages": ["sign", "signing order", "signing status"],
           "widgets": ["waiting for signature"],
           "uses": ["library"],
-          "entities": ["document", "user"]
+          "entities": ["document", "user"],
+          "presets": ["waiting for signature"]
         },
         {
           "name": "negotiation",
@@ -3787,7 +3845,8 @@
           "pages": ["replays", "replay"],
           "widgets": ["best moments"],
           "uses": [],
-          "entities": ["live-show"]
+          "entities": ["live-show"],
+          "presets": ["best moments"]
         },
         {
           "name": "planning",
@@ -3810,7 +3869,8 @@
           "pages": ["audience questions", "audience vote"],
           "widgets": ["live vote"],
           "uses": [],
-          "entities": ["live-show", "question"]
+          "entities": ["live-show", "question"],
+          "presets": ["live vote"]
         },
         {
           "name": "moderation",
@@ -3826,7 +3886,8 @@
           "widgets": ["show sales"],
           "uses": [],
           "entities": ["live-show", "metric"],
-          "access": "permission"
+          "access": "permission",
+          "presets": ["show sales"]
         },
         {
           "name": "hosts",
@@ -3850,7 +3911,8 @@
           "pages": ["events today"],
           "widgets": ["tickets sold"],
           "uses": [],
-          "entities": ["venue-event"]
+          "entities": ["venue-event"],
+          "presets": ["tickets sold"]
         },
         {
           "name": "events",
@@ -3938,7 +4000,8 @@
           "pages": ["program", "program editor"],
           "widgets": ["program today"],
           "uses": ["events"],
-          "entities": ["venue-event"]
+          "entities": ["venue-event"],
+          "presets": ["program today"]
         },
         {
           "name": "speakers",
@@ -4141,7 +4204,8 @@
           "pages": ["broadcasts", "create a broadcast"],
           "widgets": ["broadcast status"],
           "uses": ["audience-rules"],
-          "entities": ["notification"]
+          "entities": ["notification"],
+          "presets": ["broadcast status"]
         },
         {
           "name": "notification-rules",
@@ -4224,14 +4288,16 @@
           ],
           "widgets": ["source health"],
           "uses": ["markets"],
-          "entities": ["source-connection"]
+          "entities": ["source-connection"],
+          "presets": ["source health"]
         },
         {
           "name": "imports",
           "pages": ["import runs", "import run"],
           "widgets": ["import status"],
           "uses": ["sources"],
-          "entities": ["source-connection"]
+          "entities": ["source-connection"],
+          "presets": ["import status"]
         },
         {
           "name": "modules",
@@ -4482,14 +4548,16 @@
           "pages": ["case queue", "case", "reply templates"],
           "widgets": ["open cases"],
           "uses": ["people"],
-          "entities": ["case", "conversation"]
+          "entities": ["case", "conversation"],
+          "presets": ["open cases"]
         },
         {
           "name": "people",
           "pages": ["people", "person"],
           "widgets": ["person summary"],
           "uses": [],
-          "entities": ["user"]
+          "entities": ["user"],
+          "presets": ["person summary"]
         },
         {
           "name": "roles",
@@ -4562,7 +4630,8 @@
           "pages": ["clients", "client", "set up a client"],
           "widgets": ["client status"],
           "uses": ["packages"],
-          "entities": ["client", "market"]
+          "entities": ["client", "market"],
+          "presets": ["client status"]
         },
         {
           "name": "packages",
@@ -4592,7 +4661,8 @@
           "pages": ["client bills", "client bill"],
           "widgets": ["open bills"],
           "uses": ["packages"],
-          "entities": ["client", "invoice"]
+          "entities": ["client", "invoice"],
+          "presets": ["open bills"]
         },
         {
           "name": "incidents",
@@ -4627,7 +4697,8 @@
             "buying shortcuts"
           ],
           "uses": [],
-          "entities": ["requisition", "order"]
+          "entities": ["requisition", "order"],
+          "presets": ["waiting for me", "my open purchases"]
         },
         {
           "name": "guided-buying",
@@ -4644,7 +4715,8 @@
             "guide finder"
           ],
           "uses": [],
-          "entities": ["catalog", "listing"]
+          "entities": ["catalog", "listing"],
+          "presets": ["preferred choice"]
         },
         {
           "name": "punchout",
@@ -4657,7 +4729,8 @@
           ],
           "widgets": ["failed transfers", "connected buyers", "last session"],
           "uses": [],
-          "entities": ["source-connection", "order"]
+          "entities": ["source-connection", "order"],
+          "presets": ["failed transfers", "connected buyers"]
         },
         {
           "name": "hosted-catalogs",
@@ -4670,7 +4743,8 @@
           ],
           "widgets": ["catalogs to renew", "price changes", "upload state"],
           "uses": [],
-          "entities": ["catalog", "item"]
+          "entities": ["catalog", "item"],
+          "presets": ["catalogs to renew", "price changes", "upload state"]
         },
         {
           "name": "purchase-lists",
@@ -4696,7 +4770,8 @@
           ],
           "widgets": ["quantity left", "next call-off", "expiring blankets"],
           "uses": [],
-          "entities": ["order", "contract"]
+          "entities": ["order", "contract"],
+          "presets": ["expiring blankets"]
         },
         {
           "name": "goods-receipt",
@@ -4713,7 +4788,8 @@
             "damaged goods"
           ],
           "uses": [],
-          "entities": ["shipment", "purchase-order"]
+          "entities": ["shipment", "purchase-order"],
+          "presets": ["arriving today", "unconfirmed receipts"]
         },
         {
           "name": "invoice-matching",
@@ -4726,7 +4802,8 @@
           ],
           "widgets": ["mismatch count", "discount deadlines", "blocked value"],
           "uses": [],
-          "entities": ["invoice", "purchase-order"]
+          "entities": ["invoice", "purchase-order"],
+          "presets": ["mismatch count", "blocked value"]
         },
         {
           "name": "purchase-cards",
@@ -4739,7 +4816,8 @@
           ],
           "widgets": ["card balance", "missing receipts", "declined payments"],
           "uses": [],
-          "entities": ["payment", "user"]
+          "entities": ["payment", "user"],
+          "presets": ["missing receipts", "declined payments"]
         },
         {
           "name": "delivery-points",
@@ -4756,7 +4834,8 @@
             "next arrivals"
           ],
           "uses": [],
-          "entities": ["address", "company"]
+          "entities": ["address", "company"],
+          "presets": ["my delivery point", "next arrivals"]
         },
         {
           "name": "buyer-intake",
@@ -4769,7 +4848,8 @@
           ],
           "widgets": ["request status", "stuck requests", "request types"],
           "uses": [],
-          "entities": ["requisition", "form"]
+          "entities": ["requisition", "form"],
+          "presets": ["request status", "stuck requests"]
         },
         {
           "name": "savings",
@@ -4782,7 +4862,8 @@
           ],
           "widgets": ["savings this year", "target gap", "top categories"],
           "uses": [],
-          "entities": ["metric", "contract"]
+          "entities": ["metric", "contract"],
+          "presets": ["top categories"]
         }
       ],
       "access": "signed-in",
@@ -4809,7 +4890,8 @@
             "my events"
           ],
           "uses": [],
-          "entities": ["quote", "supplier"]
+          "entities": ["quote", "supplier"],
+          "presets": ["unanswered suppliers"]
         },
         {
           "name": "requests-for-information",
@@ -4822,7 +4904,8 @@
           ],
           "widgets": ["answers pending", "top respondents", "closing date"],
           "uses": [],
-          "entities": ["form", "supplier"]
+          "entities": ["form", "supplier"],
+          "presets": ["answers pending"]
         },
         {
           "name": "requests-for-proposal",
@@ -4839,7 +4922,8 @@
             "clarification queue"
           ],
           "uses": [],
-          "entities": ["quote", "document"]
+          "entities": ["quote", "document"],
+          "presets": ["clarification queue"]
         },
         {
           "name": "reverse-auctions",
@@ -4856,7 +4940,8 @@
             "participants online"
           ],
           "uses": [],
-          "entities": ["auction-sale", "bid"]
+          "entities": ["auction-sale", "bid"],
+          "presets": ["live lowest bid", "participants online"]
         },
         {
           "name": "supplier-discovery",
@@ -4869,7 +4954,8 @@
           ],
           "widgets": ["new candidates", "shortlist size", "regional spread"],
           "uses": [],
-          "entities": ["supplier", "company"]
+          "entities": ["supplier", "company"],
+          "presets": ["new candidates", "regional spread"]
         },
         {
           "name": "qualification",
@@ -4886,7 +4972,8 @@
             "approved share"
           ],
           "uses": [],
-          "entities": ["supplier", "certificate"]
+          "entities": ["supplier", "certificate"],
+          "presets": ["expiring certificates", "files to review"]
         },
         {
           "name": "scorecards",
@@ -4899,7 +4986,8 @@
           ],
           "widgets": ["lowest scores", "score movement", "reviews due"],
           "uses": [],
-          "entities": ["supplier", "metric"]
+          "entities": ["supplier", "metric"],
+          "presets": ["lowest scores", "score movement"]
         },
         {
           "name": "awards",
@@ -4916,7 +5004,8 @@
             "unsuccessful bidders"
           ],
           "uses": [],
-          "entities": ["quote", "contract"]
+          "entities": ["quote", "contract"],
+          "presets": ["awaiting sign-off", "unsuccessful bidders"]
         },
         {
           "name": "category-plans",
@@ -4929,7 +5018,8 @@
           ],
           "widgets": ["plans due", "category spend", "supplier concentration"],
           "uses": [],
-          "entities": ["category", "goal"]
+          "entities": ["category", "goal"],
+          "presets": ["category spend"]
         },
         {
           "name": "supplier-portal",
@@ -4946,7 +5036,8 @@
             "document requests"
           ],
           "uses": [],
-          "entities": ["supplier", "purchase-order"]
+          "entities": ["supplier", "purchase-order"],
+          "presets": ["unconfirmed orders", "payment status"]
         },
         {
           "name": "supplier-changes",
@@ -4963,7 +5054,8 @@
             "turnaround time"
           ],
           "uses": [],
-          "entities": ["supplier", "task"]
+          "entities": ["supplier", "task"],
+          "presets": ["pending verification"]
         },
         {
           "name": "spend-analysis",
@@ -4976,7 +5068,8 @@
           ],
           "widgets": ["maverick spend", "top suppliers", "classified share"],
           "uses": [],
-          "entities": ["metric", "supplier"]
+          "entities": ["metric", "supplier"],
+          "presets": ["top suppliers", "classified share"]
         }
       ],
       "access": "permission",
@@ -4999,7 +5092,8 @@
           ],
           "widgets": ["members joining", "account health", "setup steps"],
           "uses": [],
-          "entities": ["company", "user"]
+          "entities": ["company", "user"],
+          "presets": ["account health"]
         },
         {
           "name": "units",
@@ -5016,7 +5110,8 @@
             "unit spending"
           ],
           "uses": [],
-          "entities": ["company", "address"]
+          "entities": ["company", "address"],
+          "presets": ["units without approver", "unit spending"]
         },
         {
           "name": "members",
@@ -5029,7 +5124,8 @@
           ],
           "widgets": ["my colleagues", "inactive members", "invite status"],
           "uses": [],
-          "entities": ["user", "role"]
+          "entities": ["user", "role"],
+          "presets": ["my colleagues", "inactive members", "invite status"]
         },
         {
           "name": "roles",
@@ -5046,7 +5142,8 @@
             "risky combinations"
           ],
           "uses": [],
-          "entities": ["role", "user"]
+          "entities": ["role", "user"],
+          "presets": ["my permissions", "roles without holders"]
         },
         {
           "name": "approval-rules",
@@ -5059,7 +5156,8 @@
           ],
           "widgets": ["who approves this", "rule conflicts", "slow approvals"],
           "uses": [],
-          "entities": ["approval-rule", "user"]
+          "entities": ["approval-rule", "user"],
+          "presets": ["rule conflicts"]
         },
         {
           "name": "spending-limits",
@@ -5072,7 +5170,8 @@
           ],
           "widgets": ["my remaining limit", "near the limit", "raise requests"],
           "uses": [],
-          "entities": ["budget", "user"]
+          "entities": ["budget", "user"],
+          "presets": ["near the limit"]
         },
         {
           "name": "delegations",
@@ -5085,7 +5184,8 @@
           ],
           "widgets": ["who covers for whom", "starting soon", "my delegation"],
           "uses": [],
-          "entities": ["user", "approval-rule"]
+          "entities": ["user", "approval-rule"],
+          "presets": ["who covers for whom", "starting soon"]
         },
         {
           "name": "payment-terms",
@@ -5098,7 +5198,8 @@
           ],
           "widgets": ["credit left", "overdue total", "next due date"],
           "uses": [],
-          "entities": ["company", "invoice"]
+          "entities": ["company", "invoice"],
+          "presets": ["overdue total"]
         },
         {
           "name": "tax-exemptions",
@@ -5115,7 +5216,12 @@
             "review state"
           ],
           "uses": [],
-          "entities": ["certificate", "company"]
+          "entities": ["certificate", "company"],
+          "presets": [
+            "certificates expiring",
+            "covered regions",
+            "review state"
+          ]
         },
         {
           "name": "account-contacts",
@@ -5132,7 +5238,8 @@
             "open conversations"
           ],
           "uses": [],
-          "entities": ["user", "conversation"]
+          "entities": ["user", "conversation"],
+          "presets": ["my account manager", "open conversations"]
         },
         {
           "name": "standing-instructions",
@@ -5149,7 +5256,8 @@
             "unit exceptions"
           ],
           "uses": [],
-          "entities": ["company", "document"]
+          "entities": ["company", "document"],
+          "presets": ["active instructions"]
         },
         {
           "name": "account-documents",
@@ -5166,7 +5274,8 @@
             "signature requests"
           ],
           "uses": [],
-          "entities": ["document", "company"]
+          "entities": ["document", "company"],
+          "presets": ["recently filed", "signature requests"]
         }
       ],
       "access": "signed-in",
@@ -5193,7 +5302,8 @@
             "price list reach"
           ],
           "uses": [],
-          "entities": ["price-list", "contract"]
+          "entities": ["price-list", "contract"],
+          "presets": ["price list reach"]
         },
         {
           "name": "tiers",
@@ -5206,7 +5316,8 @@
           ],
           "widgets": ["next tier", "tier revenue", "unused tiers"],
           "uses": [],
-          "entities": ["price-list", "item"]
+          "entities": ["price-list", "item"],
+          "presets": ["tier revenue", "unused tiers"]
         },
         {
           "name": "customer-prices",
@@ -5219,7 +5330,8 @@
           ],
           "widgets": ["prices expiring", "below floor", "recent overrides"],
           "uses": [],
-          "entities": ["price-list", "company"]
+          "entities": ["price-list", "company"],
+          "presets": ["prices expiring", "below floor"]
         },
         {
           "name": "catalogs",
@@ -5236,7 +5348,12 @@
             "new items"
           ],
           "uses": [],
-          "entities": ["catalog", "company"]
+          "entities": ["catalog", "company"],
+          "presets": [
+            "catalog preview",
+            "accounts without catalog",
+            "new items"
+          ]
         },
         {
           "name": "discount-agreements",
@@ -5253,7 +5370,12 @@
             "pending amendments"
           ],
           "uses": [],
-          "entities": ["contract", "promotion"]
+          "entities": ["contract", "promotion"],
+          "presets": [
+            "agreements ending",
+            "discount earned",
+            "pending amendments"
+          ]
         },
         {
           "name": "rebates",
@@ -5266,7 +5388,8 @@
           ],
           "widgets": ["rebate progress", "accrued total", "due settlements"],
           "uses": [],
-          "entities": ["contract", "payout"]
+          "entities": ["contract", "payout"],
+          "presets": ["accrued total"]
         },
         {
           "name": "price-floors",
@@ -5279,7 +5402,8 @@
           ],
           "widgets": ["blocked quotes", "exceptions waiting", "floor coverage"],
           "uses": [],
-          "entities": ["business-rule", "item"]
+          "entities": ["business-rule", "item"],
+          "presets": ["blocked quotes", "exceptions waiting"]
         },
         {
           "name": "price-changes",
@@ -5296,7 +5420,8 @@
             "rollback ready"
           ],
           "uses": [],
-          "entities": ["price-list", "task"]
+          "entities": ["price-list", "task"],
+          "presets": ["changes this week"]
         },
         {
           "name": "currencies",
@@ -5309,7 +5434,8 @@
           ],
           "widgets": ["rate movement", "unpriced currencies", "next refresh"],
           "uses": [],
-          "entities": ["price-list", "market"]
+          "entities": ["price-list", "market"],
+          "presets": ["unpriced currencies", "next refresh"]
         },
         {
           "name": "cost-inputs",
@@ -5322,7 +5448,8 @@
           ],
           "widgets": ["margin at risk", "stale costs", "largest increases"],
           "uses": [],
-          "entities": ["item", "supplier-price"]
+          "entities": ["item", "supplier-price"],
+          "presets": ["stale costs", "largest increases"]
         },
         {
           "name": "competitor-watch",
@@ -5348,7 +5475,8 @@
           ],
           "widgets": ["budget remaining", "overspend risk", "campaign split"],
           "uses": [],
-          "entities": ["budget", "promotion"]
+          "entities": ["budget", "promotion"],
+          "presets": ["overspend risk", "campaign split"]
         }
       ],
       "access": "permission",
@@ -5371,7 +5499,8 @@
           ],
           "widgets": ["quotes expiring", "my quotes", "win rate"],
           "uses": [],
-          "entities": ["quote", "company"]
+          "entities": ["quote", "company"],
+          "presets": ["my quotes"]
         },
         {
           "name": "configurator",
@@ -5384,7 +5513,8 @@
           ],
           "widgets": ["configuration check", "popular options", "broken rules"],
           "uses": [],
-          "entities": ["item", "business-rule"]
+          "entities": ["item", "business-rule"],
+          "presets": ["popular options", "broken rules"]
         },
         {
           "name": "templates",
@@ -5397,7 +5527,8 @@
           ],
           "widgets": ["default template", "outdated clauses", "top templates"],
           "uses": [],
-          "entities": ["document", "quote"]
+          "entities": ["document", "quote"],
+          "presets": ["default template", "outdated clauses"]
         },
         {
           "name": "negotiations",
@@ -5414,7 +5545,8 @@
             "deal temperature"
           ],
           "uses": [],
-          "entities": ["quote", "conversation"]
+          "entities": ["quote", "conversation"],
+          "presets": ["awaiting our reply", "deal temperature"]
         },
         {
           "name": "deal-desk",
@@ -5427,7 +5559,8 @@
           ],
           "widgets": ["deals waiting", "approval time", "largest deals"],
           "uses": [],
-          "entities": ["quote", "approval-rule"]
+          "entities": ["quote", "approval-rule"],
+          "presets": ["deals waiting", "largest deals"]
         },
         {
           "name": "bundles",
@@ -5440,7 +5573,8 @@
           ],
           "widgets": ["best bundle", "bundle savings", "missing stock"],
           "uses": [],
-          "entities": ["item", "price-list"]
+          "entities": ["item", "price-list"],
+          "presets": ["best bundle", "missing stock"]
         },
         {
           "name": "opportunities",
@@ -5457,7 +5591,12 @@
             "forecast value"
           ],
           "uses": [],
-          "entities": ["company", "quote"]
+          "entities": ["company", "quote"],
+          "presets": [
+            "closing this month",
+            "stalled opportunities",
+            "forecast value"
+          ]
         },
         {
           "name": "territories",
@@ -5470,7 +5609,8 @@
           ],
           "widgets": ["my territory", "coverage gaps", "account count"],
           "uses": [],
-          "entities": ["user", "company"]
+          "entities": ["user", "company"],
+          "presets": ["my territory", "account count"]
         },
         {
           "name": "quotas",
@@ -5483,7 +5623,8 @@
           ],
           "widgets": ["my attainment", "team leaders", "days remaining"],
           "uses": [],
-          "entities": ["goal", "user"]
+          "entities": ["goal", "user"],
+          "presets": ["team leaders"]
         },
         {
           "name": "incentives",
@@ -5496,7 +5637,8 @@
           ],
           "widgets": ["earned so far", "next threshold", "open disputes"],
           "uses": [],
-          "entities": ["payout", "goal"]
+          "entities": ["payout", "goal"],
+          "presets": ["open disputes"]
         },
         {
           "name": "renewals",
@@ -5509,7 +5651,8 @@
           ],
           "widgets": ["renewals at risk", "renewal value", "owner workload"],
           "uses": [],
-          "entities": ["contract", "quote"]
+          "entities": ["contract", "quote"],
+          "presets": ["renewals at risk", "renewal value", "owner workload"]
         },
         {
           "name": "order-conversion",
@@ -5526,7 +5669,8 @@
             "converted today"
           ],
           "uses": [],
-          "entities": ["quote", "order"]
+          "entities": ["quote", "order"],
+          "presets": ["ready to convert"]
         }
       ],
       "access": "permission",
@@ -5549,7 +5693,8 @@
           ],
           "widgets": ["recurring revenue", "new this week", "churn today"],
           "uses": [],
-          "entities": ["subscription", "plan"]
+          "entities": ["subscription", "plan"],
+          "presets": ["recurring revenue", "churn today"]
         },
         {
           "name": "plans",
@@ -5562,7 +5707,8 @@
           ],
           "widgets": ["popular plan", "trial conversion", "plan margin"],
           "uses": [],
-          "entities": ["plan", "price"]
+          "entities": ["plan", "price"],
+          "presets": ["popular plan"]
         },
         {
           "name": "usage",
@@ -5575,7 +5721,8 @@
           ],
           "widgets": ["usage spikes", "unbilled usage", "meter status"],
           "uses": [],
-          "entities": ["subscription", "metric"]
+          "entities": ["subscription", "metric"],
+          "presets": ["usage spikes", "unbilled usage", "meter status"]
         },
         {
           "name": "billing-runs",
@@ -5588,7 +5735,8 @@
           ],
           "widgets": ["next run", "invoices held", "run duration"],
           "uses": [],
-          "entities": ["invoice", "subscription"]
+          "entities": ["invoice", "subscription"],
+          "presets": ["invoices held"]
         },
         {
           "name": "dunning",
@@ -5601,7 +5749,8 @@
           ],
           "widgets": ["at-risk revenue", "retry queue", "expiring cards"],
           "uses": [],
-          "entities": ["payment", "subscription"]
+          "entities": ["payment", "subscription"],
+          "presets": ["at-risk revenue", "retry queue"]
         },
         {
           "name": "delivery-schedules",
@@ -5614,7 +5763,8 @@
           ],
           "widgets": ["next boxes", "packing demand", "paused schedules"],
           "uses": [],
-          "entities": ["subscription", "shipment"]
+          "entities": ["subscription", "shipment"],
+          "presets": ["packing demand", "paused schedules"]
         },
         {
           "name": "boxes",
@@ -5627,7 +5777,8 @@
           ],
           "widgets": ["this month's box", "swap deadline", "stock for boxes"],
           "uses": [],
-          "entities": ["subscription", "item"]
+          "entities": ["subscription", "item"],
+          "presets": ["this month's box"]
         },
         {
           "name": "retention",
@@ -5640,7 +5791,8 @@
           ],
           "widgets": ["save rate", "cancel reasons", "offers running"],
           "uses": [],
-          "entities": ["subscription", "segment"]
+          "entities": ["subscription", "segment"],
+          "presets": ["offers running"]
         },
         {
           "name": "entitlements",
@@ -5653,7 +5805,8 @@
           ],
           "widgets": ["seats in use", "expiring access", "over-used"],
           "uses": [],
-          "entities": ["subscription", "user"]
+          "entities": ["subscription", "user"],
+          "presets": ["expiring access"]
         },
         {
           "name": "trials",
@@ -5666,7 +5819,8 @@
           ],
           "widgets": ["trials ending", "activation rate", "extension requests"],
           "uses": [],
-          "entities": ["subscription", "user"]
+          "entities": ["subscription", "user"],
+          "presets": ["trials ending", "activation rate"]
         },
         {
           "name": "memberships",
@@ -5679,7 +5833,8 @@
           ],
           "widgets": ["member count", "benefit use", "renewals due"],
           "uses": [],
-          "entities": ["plan", "user"]
+          "entities": ["plan", "user"],
+          "presets": ["member count", "renewals due"]
         },
         {
           "name": "revenue-schedules",
@@ -5696,7 +5851,8 @@
             "unposted lines"
           ],
           "uses": [],
-          "entities": ["ledger-entry", "subscription"]
+          "entities": ["ledger-entry", "subscription"],
+          "presets": ["deferred balance", "unposted lines"]
         }
       ],
       "access": "permission",
@@ -5719,7 +5875,8 @@
           ],
           "widgets": ["health score", "next best action", "policy news"],
           "uses": [],
-          "entities": ["seller", "task"]
+          "entities": ["seller", "task"],
+          "presets": ["next best action"]
         },
         {
           "name": "account-health",
@@ -5732,7 +5889,8 @@
           ],
           "widgets": ["standing", "metric at risk", "appeal status"],
           "uses": [],
-          "entities": ["seller", "metric"]
+          "entities": ["seller", "metric"],
+          "presets": ["standing", "metric at risk"]
         },
         {
           "name": "service-levels",
@@ -5745,7 +5903,8 @@
           ],
           "widgets": ["ship on time", "response time", "cancellation rate"],
           "uses": [],
-          "entities": ["metric", "order"]
+          "entities": ["metric", "order"],
+          "presets": ["cancellation rate"]
         },
         {
           "name": "policy-center",
@@ -5762,7 +5921,8 @@
             "my acknowledgements"
           ],
           "uses": [],
-          "entities": ["policy", "seller"]
+          "entities": ["policy", "seller"],
+          "presets": ["unread policies"]
         },
         {
           "name": "verification",
@@ -5775,7 +5935,8 @@
           ],
           "widgets": ["what is missing", "review time", "payout hold"],
           "uses": [],
-          "entities": ["certificate", "seller"]
+          "entities": ["certificate", "seller"],
+          "presets": ["payout hold"]
         },
         {
           "name": "permits",
@@ -5792,7 +5953,12 @@
             "application state"
           ],
           "uses": [],
-          "entities": ["certificate", "category"]
+          "entities": ["certificate", "category"],
+          "presets": [
+            "open categories",
+            "permits expiring",
+            "application state"
+          ]
         },
         {
           "name": "listing-quality",
@@ -5805,7 +5971,8 @@
           ],
           "widgets": ["worst listings", "score trend", "quick fixes"],
           "uses": [],
-          "entities": ["listing", "metric"]
+          "entities": ["listing", "metric"],
+          "presets": ["score trend"]
         },
         {
           "name": "growth-advisor",
@@ -5835,7 +6002,8 @@
             "next webinar"
           ],
           "uses": [],
-          "entities": ["course", "seller"]
+          "entities": ["course", "seller"],
+          "presets": ["recommended lesson", "next webinar"]
         },
         {
           "name": "holidays",
@@ -5861,7 +6029,8 @@
           ],
           "widgets": ["open cases", "suggested answers", "callback slot"],
           "uses": [],
-          "entities": ["case", "seller"]
+          "entities": ["case", "seller"],
+          "presets": ["open cases"]
         },
         {
           "name": "fee-estimator",
@@ -5874,7 +6043,8 @@
           ],
           "widgets": ["fee preview", "take rate", "upcoming fee changes"],
           "uses": [],
-          "entities": ["price", "category"]
+          "entities": ["price", "category"],
+          "presets": ["take rate"]
         }
       ],
       "access": "signed-in",
@@ -5910,7 +6080,8 @@
           ],
           "widgets": ["stale feeds", "last import", "rows rejected"],
           "uses": [],
-          "entities": ["source-connection", "sync-run"]
+          "entities": ["source-connection", "sync-run"],
+          "presets": ["stale feeds", "last import", "rows rejected"]
         },
         {
           "name": "matching",
@@ -5923,7 +6094,8 @@
           ],
           "widgets": ["to review", "confident matches", "unmatched offers"],
           "uses": [],
-          "entities": ["item", "listing"]
+          "entities": ["item", "listing"],
+          "presets": ["to review"]
         },
         {
           "name": "offers",
@@ -5949,7 +6121,8 @@
           ],
           "widgets": ["broken families", "missing sizes", "merge suggestions"],
           "uses": [],
-          "entities": ["item", "category"]
+          "entities": ["item", "category"],
+          "presets": ["broken families", "missing sizes"]
         },
         {
           "name": "attribute-mapping",
@@ -5962,7 +6135,8 @@
           ],
           "widgets": ["unmapped count", "new source values", "auto mapped"],
           "uses": [],
-          "entities": ["category", "business-rule"]
+          "entities": ["category", "business-rule"],
+          "presets": ["new source values"]
         },
         {
           "name": "media-intake",
@@ -5979,7 +6153,8 @@
             "background problems"
           ],
           "uses": [],
-          "entities": ["media-asset", "item"]
+          "entities": ["media-asset", "item"],
+          "presets": ["low resolution"]
         },
         {
           "name": "content-enrichment",
@@ -5992,7 +6167,8 @@
           ],
           "widgets": ["drafts to check", "language gaps", "lift estimate"],
           "uses": [],
-          "entities": ["item", "task"]
+          "entities": ["item", "task"],
+          "presets": ["drafts to check", "language gaps"]
         },
         {
           "name": "identifiers",
@@ -6005,7 +6181,8 @@
           ],
           "widgets": ["duplicates found", "invalid codes", "free numbers"],
           "uses": [],
-          "entities": ["item", "certificate"]
+          "entities": ["item", "certificate"],
+          "presets": ["duplicates found", "free numbers"]
         },
         {
           "name": "brand-registry",
@@ -6018,7 +6195,8 @@
           ],
           "widgets": ["my brands", "unauthorised sellers", "claim status"],
           "uses": [],
-          "entities": ["company", "item"]
+          "entities": ["company", "item"],
+          "presets": ["unauthorised sellers"]
         },
         {
           "name": "lifecycle",
@@ -6031,7 +6209,8 @@
           ],
           "widgets": ["ending soon", "stock of retiring", "successor gaps"],
           "uses": [],
-          "entities": ["item", "task"]
+          "entities": ["item", "task"],
+          "presets": ["ending soon", "stock of retiring"]
         },
         {
           "name": "validation-rules",
@@ -6044,7 +6223,8 @@
           ],
           "widgets": ["noisiest rule", "blocked rows", "draft rules"],
           "uses": [],
-          "entities": ["business-rule", "category"]
+          "entities": ["business-rule", "category"],
+          "presets": ["noisiest rule", "blocked rows", "draft rules"]
         }
       ],
       "access": "permission",
@@ -6232,7 +6412,8 @@
           ],
           "widgets": ["urgent cases", "queue age", "repeat offenders"],
           "uses": [],
-          "entities": ["abuse-report", "task"]
+          "entities": ["abuse-report", "task"],
+          "presets": ["repeat offenders"]
         },
         {
           "name": "notices",
@@ -6245,7 +6426,8 @@
           ],
           "widgets": ["deadlines", "trusted flaggers", "pending replies"],
           "uses": [],
-          "entities": ["abuse-report", "document"]
+          "entities": ["abuse-report", "document"],
+          "presets": ["deadlines", "pending replies"]
         },
         {
           "name": "statements-of-reasons",
@@ -6258,7 +6440,8 @@
           ],
           "widgets": ["unsent statements", "automated share", "appeal rate"],
           "uses": [],
-          "entities": ["document", "policy"]
+          "entities": ["document", "policy"],
+          "presets": ["unsent statements"]
         },
         {
           "name": "appeals",
@@ -6271,7 +6454,8 @@
           ],
           "widgets": ["appeals waiting", "overturned share", "oldest appeal"],
           "uses": [],
-          "entities": ["case", "user"]
+          "entities": ["case", "user"],
+          "presets": ["appeals waiting"]
         },
         {
           "name": "trader-checks",
@@ -6284,7 +6468,8 @@
           ],
           "widgets": ["incomplete traders", "expiring proof", "checks today"],
           "uses": [],
-          "entities": ["seller", "certificate"]
+          "entities": ["seller", "certificate"],
+          "presets": ["incomplete traders", "expiring proof"]
         },
         {
           "name": "listing-screening",
@@ -6297,7 +6482,8 @@
           ],
           "widgets": ["held listings", "false alarms", "new terms"],
           "uses": [],
-          "entities": ["listing", "business-rule"]
+          "entities": ["listing", "business-rule"],
+          "presets": ["new terms"]
         },
         {
           "name": "counterfeits",
@@ -6310,7 +6496,8 @@
           ],
           "widgets": ["fakes removed", "rights to verify", "hot brands"],
           "uses": [],
-          "entities": ["listing", "company"]
+          "entities": ["listing", "company"],
+          "presets": ["rights to verify"]
         },
         {
           "name": "product-recalls",
@@ -6323,7 +6510,8 @@
           ],
           "widgets": ["buyers to tell", "listings pulled", "new recalls"],
           "uses": [],
-          "entities": ["recall", "listing"]
+          "entities": ["recall", "listing"],
+          "presets": ["buyers to tell", "listings pulled"]
         },
         {
           "name": "account-risk",
@@ -6336,7 +6524,8 @@
           ],
           "widgets": ["risk spikes", "linked accounts", "blocked logins"],
           "uses": [],
-          "entities": ["user", "metric"]
+          "entities": ["user", "metric"],
+          "presets": ["risk spikes", "blocked logins"]
         },
         {
           "name": "review-integrity",
@@ -6353,7 +6542,8 @@
             "waiting reviews"
           ],
           "uses": [],
-          "entities": ["review", "abuse-report"]
+          "entities": ["review", "abuse-report"],
+          "presets": ["waiting reviews"]
         },
         {
           "name": "transparency",
@@ -6383,7 +6573,8 @@
             "comments received"
           ],
           "uses": [],
-          "entities": ["policy", "experiment"]
+          "entities": ["policy", "experiment"],
+          "presets": ["rules changing", "violations by rule"]
         }
       ],
       "access": "permission",
@@ -6406,7 +6597,8 @@
           ],
           "widgets": ["earned today", "effective rate", "disputes open"],
           "uses": [],
-          "entities": ["business-rule", "ledger-entry"]
+          "entities": ["business-rule", "ledger-entry"],
+          "presets": ["disputes open"]
         },
         {
           "name": "schedules",
@@ -6419,7 +6611,8 @@
           ],
           "widgets": ["unrated categories", "upcoming change", "average rate"],
           "uses": [],
-          "entities": ["rate-card", "category"]
+          "entities": ["rate-card", "category"],
+          "presets": ["unrated categories"]
         },
         {
           "name": "seller-plans",
@@ -6432,7 +6625,8 @@
           ],
           "widgets": ["upgrades", "downgrade risk", "plan revenue"],
           "uses": [],
-          "entities": ["plan", "seller"]
+          "entities": ["plan", "seller"],
+          "presets": ["downgrade risk", "plan revenue"]
         },
         {
           "name": "listing-fees",
@@ -6445,7 +6639,8 @@
           ],
           "widgets": ["fees today", "free allowance", "unpaid fees"],
           "uses": [],
-          "entities": ["invoice", "listing"]
+          "entities": ["invoice", "listing"],
+          "presets": ["fees today", "unpaid fees"]
         },
         {
           "name": "incentive-offers",
@@ -6458,7 +6653,8 @@
           ],
           "widgets": ["cost this month", "expiring waivers", "activation"],
           "uses": [],
-          "entities": ["promotion", "seller"]
+          "entities": ["promotion", "seller"],
+          "presets": ["cost this month", "expiring waivers"]
         },
         {
           "name": "seller-invoices",
@@ -6471,7 +6667,8 @@
           ],
           "widgets": ["cycle status", "unpaid invoices", "disputed lines"],
           "uses": [],
-          "entities": ["invoice", "seller"]
+          "entities": ["invoice", "seller"],
+          "presets": ["unpaid invoices"]
         },
         {
           "name": "payout-runs",
@@ -6484,7 +6681,8 @@
           ],
           "widgets": ["next payout", "held amount", "failed transfers"],
           "uses": [],
-          "entities": ["payout", "seller"]
+          "entities": ["payout", "seller"],
+          "presets": ["held amount", "failed transfers"]
         },
         {
           "name": "reserves-holds",
@@ -6497,7 +6695,8 @@
           ],
           "widgets": ["negative balances", "release queue", "exposure"],
           "uses": [],
-          "entities": ["payment", "seller"]
+          "entities": ["payment", "seller"],
+          "presets": ["negative balances", "release queue"]
         },
         {
           "name": "reconciliation",
@@ -6510,7 +6709,8 @@
           ],
           "widgets": ["difference today", "unmatched lines", "last file"],
           "uses": [],
-          "entities": ["bank-transaction", "payment"]
+          "entities": ["bank-transaction", "payment"],
+          "presets": ["unmatched lines", "last file"]
         },
         {
           "name": "tax-collection",
@@ -6523,7 +6723,8 @@
           ],
           "widgets": ["due to authorities", "missing tax ids", "next filing"],
           "uses": [],
-          "entities": ["ledger-entry", "market"]
+          "entities": ["ledger-entry", "market"],
+          "presets": ["due to authorities"]
         },
         {
           "name": "negotiated-terms",
@@ -6536,7 +6737,8 @@
           ],
           "widgets": ["terms expiring", "rate exceptions", "approval queue"],
           "uses": [],
-          "entities": ["contract", "seller"]
+          "entities": ["contract", "seller"],
+          "presets": ["terms expiring", "approval queue"]
         },
         {
           "name": "revenue-planning",
@@ -6549,7 +6751,8 @@
           ],
           "widgets": ["forecast gap", "best scenario", "driver changes"],
           "uses": [],
-          "entities": ["goal", "metric"]
+          "entities": ["goal", "metric"],
+          "presets": ["forecast gap", "driver changes"]
         }
       ],
       "access": "permission",
@@ -6572,7 +6775,8 @@
           ],
           "widgets": ["my sellers", "at-risk sellers", "new this month"],
           "uses": [],
-          "entities": ["seller", "partner"]
+          "entities": ["seller", "partner"],
+          "presets": ["my sellers", "at-risk sellers", "new this month"]
         },
         {
           "name": "recruitment",
@@ -6585,7 +6789,8 @@
           ],
           "widgets": ["response rate", "hot prospects", "category gaps"],
           "uses": [],
-          "entities": ["company", "campaign"]
+          "entities": ["company", "campaign"],
+          "presets": ["hot prospects"]
         },
         {
           "name": "onboarding-program",
@@ -6598,7 +6803,8 @@
           ],
           "widgets": ["stuck sellers", "days to first sale", "steps failing"],
           "uses": [],
-          "entities": ["seller", "task"]
+          "entities": ["seller", "task"],
+          "presets": ["stuck sellers", "steps failing"]
         },
         {
           "name": "applications-review",
@@ -6611,7 +6817,8 @@
           ],
           "widgets": ["awaiting review", "approval rate", "missing answers"],
           "uses": [],
-          "entities": ["form", "seller"]
+          "entities": ["form", "seller"],
+          "presets": ["awaiting review"]
         },
         {
           "name": "account-reviews",
@@ -6624,7 +6831,8 @@
           ],
           "widgets": ["reviews due", "open actions", "growth versus plan"],
           "uses": [],
-          "entities": ["report", "seller"]
+          "entities": ["report", "seller"],
+          "presets": ["reviews due", "open actions"]
         },
         {
           "name": "assortment-gaps",
@@ -6637,7 +6845,8 @@
           ],
           "widgets": ["unmet searches", "biggest gap", "gaps closed"],
           "uses": [],
-          "entities": ["category", "goal"]
+          "entities": ["category", "goal"],
+          "presets": ["biggest gap"]
         },
         {
           "name": "announcements-desk",
@@ -6650,7 +6859,8 @@
           ],
           "widgets": ["unread bulletins", "next send", "feedback received"],
           "uses": [],
-          "entities": ["message-template", "segment"]
+          "entities": ["message-template", "segment"],
+          "presets": ["next send", "feedback received"]
         },
         {
           "name": "seller-tiers",
@@ -6663,7 +6873,8 @@
           ],
           "widgets": ["promoted sellers", "about to drop", "benefit cost"],
           "uses": [],
-          "entities": ["plan", "metric"]
+          "entities": ["plan", "metric"],
+          "presets": ["promoted sellers", "benefit cost"]
         },
         {
           "name": "interventions",
@@ -6676,7 +6887,8 @@
           ],
           "widgets": ["follow-ups due", "improved sellers", "repeat warnings"],
           "uses": [],
-          "entities": ["case", "seller"]
+          "entities": ["case", "seller"],
+          "presets": ["follow-ups due", "repeat warnings"]
         },
         {
           "name": "seller-surveys",
@@ -6706,7 +6918,12 @@
             "requests waiting"
           ],
           "uses": [],
-          "entities": ["partner", "quote"]
+          "entities": ["partner", "quote"],
+          "presets": [
+            "popular services",
+            "provider ratings",
+            "requests waiting"
+          ]
         },
         {
           "name": "expansion",
@@ -6719,7 +6936,8 @@
           ],
           "widgets": ["ready sellers", "blocked expansions", "new revenue"],
           "uses": [],
-          "entities": ["market", "seller"]
+          "entities": ["market", "seller"],
+          "presets": ["blocked expansions"]
         }
       ],
       "access": "permission",
@@ -6742,7 +6960,8 @@
           ],
           "widgets": ["failing now", "sync volume", "expiring credentials"],
           "uses": [],
-          "entities": ["source-connection", "sync-run"]
+          "entities": ["source-connection", "sync-run"],
+          "presets": ["failing now", "sync volume"]
         },
         {
           "name": "connector-catalog",
@@ -6755,7 +6974,8 @@
           ],
           "widgets": ["new connectors", "most used", "deprecated"],
           "uses": [],
-          "entities": ["app", "source-connection"]
+          "entities": ["app", "source-connection"],
+          "presets": ["new connectors", "most used", "deprecated"]
         },
         {
           "name": "sync-jobs",
@@ -6768,7 +6988,8 @@
           ],
           "widgets": ["running now", "next run", "slowest job"],
           "uses": [],
-          "entities": ["sync-run", "task"]
+          "entities": ["sync-run", "task"],
+          "presets": ["running now"]
         },
         {
           "name": "field-mappings",
@@ -6781,7 +7002,8 @@
           ],
           "widgets": ["unmapped fields", "broken mappings", "last change"],
           "uses": [],
-          "entities": ["business-rule", "source-connection"]
+          "entities": ["business-rule", "source-connection"],
+          "presets": ["broken mappings", "last change"]
         },
         {
           "name": "error-queue",
@@ -6794,7 +7016,8 @@
           ],
           "widgets": ["queue depth", "oldest error", "error spike"],
           "uses": [],
-          "entities": ["case", "sync-run"]
+          "entities": ["case", "sync-run"],
+          "presets": ["queue depth"]
         },
         {
           "name": "erp",
@@ -6807,7 +7030,8 @@
           ],
           "widgets": ["unposted orders", "last posting", "mismatched totals"],
           "uses": [],
-          "entities": ["source-connection", "order"]
+          "entities": ["source-connection", "order"],
+          "presets": ["unposted orders", "last posting"]
         },
         {
           "name": "edi",
@@ -6820,7 +7044,8 @@
           ],
           "widgets": ["unacknowledged", "rejected messages", "partner status"],
           "uses": [],
-          "entities": ["document", "company"]
+          "entities": ["document", "company"],
+          "presets": ["unacknowledged", "partner status"]
         },
         {
           "name": "files",
@@ -6846,7 +7071,8 @@
           ],
           "widgets": ["lagging consumers", "events per minute", "dead letters"],
           "uses": [],
-          "entities": ["webhook", "notification"]
+          "entities": ["webhook", "notification"],
+          "presets": ["lagging consumers", "dead letters"]
         },
         {
           "name": "api-usage",
@@ -6859,7 +7085,8 @@
           ],
           "widgets": ["top consumer", "near quota", "error share"],
           "uses": [],
-          "entities": ["api-request", "api-key"]
+          "entities": ["api-request", "api-key"],
+          "presets": ["error share"]
         },
         {
           "name": "environments",
@@ -6872,7 +7099,8 @@
           ],
           "widgets": ["drift found", "pending promotion", "last release"],
           "uses": [],
-          "entities": ["release", "source-connection"]
+          "entities": ["release", "source-connection"],
+          "presets": ["pending promotion", "last release"]
         },
         {
           "name": "monitoring",
@@ -6885,7 +7113,8 @@
           ],
           "widgets": ["open alerts", "uptime today", "on call"],
           "uses": [],
-          "entities": ["incident", "metric"]
+          "entities": ["incident", "metric"],
+          "presets": ["open alerts"]
         }
       ],
       "access": "permission",
@@ -6908,7 +7137,8 @@
           ],
           "widgets": ["sign-ins today", "locked accounts", "dormant accounts"],
           "uses": [],
-          "entities": ["user", "role"]
+          "entities": ["user", "role"],
+          "presets": ["locked accounts", "dormant accounts"]
         },
         {
           "name": "single-sign-on",
@@ -6921,7 +7151,8 @@
           ],
           "widgets": ["failing provider", "certificate expiry", "fallback use"],
           "uses": [],
-          "entities": ["source-connection", "company"]
+          "entities": ["source-connection", "company"],
+          "presets": ["failing provider"]
         },
         {
           "name": "provisioning",
@@ -6934,7 +7165,8 @@
           ],
           "widgets": ["pending changes", "orphan accounts", "last sync"],
           "uses": [],
-          "entities": ["sync-run", "user"]
+          "entities": ["sync-run", "user"],
+          "presets": ["pending changes", "orphan accounts", "last sync"]
         },
         {
           "name": "role-catalog",
@@ -6947,7 +7179,8 @@
           ],
           "widgets": ["unused permissions", "wide roles", "recent changes"],
           "uses": [],
-          "entities": ["role", "policy"]
+          "entities": ["role", "policy"],
+          "presets": ["recent changes"]
         },
         {
           "name": "access-requests",
@@ -6960,7 +7193,8 @@
           ],
           "widgets": ["waiting on me", "expiring grants", "my access"],
           "uses": [],
-          "entities": ["task", "role"]
+          "entities": ["task", "role"],
+          "presets": ["waiting on me", "expiring grants", "my access"]
         },
         {
           "name": "access-reviews",
@@ -6973,7 +7207,8 @@
           ],
           "widgets": ["reviews overdue", "items left", "risky grants"],
           "uses": [],
-          "entities": ["report", "role"]
+          "entities": ["report", "role"],
+          "presets": ["reviews overdue", "risky grants"]
         },
         {
           "name": "separation-of-duties",
@@ -6986,7 +7221,8 @@
           ],
           "widgets": ["open conflicts", "exceptions ending", "top conflict"],
           "uses": [],
-          "entities": ["business-rule", "role"]
+          "entities": ["business-rule", "role"],
+          "presets": ["exceptions ending"]
         },
         {
           "name": "sessions",
@@ -6999,7 +7235,8 @@
           ],
           "widgets": ["concurrent now", "odd locations", "long sessions"],
           "uses": [],
-          "entities": ["user", "metric"]
+          "entities": ["user", "metric"],
+          "presets": ["long sessions"]
         },
         {
           "name": "authentication-policy",
@@ -7016,7 +7253,8 @@
             "policy exceptions"
           ],
           "uses": [],
-          "entities": ["policy", "user"]
+          "entities": ["policy", "user"],
+          "presets": ["policy exceptions"]
         },
         {
           "name": "service-accounts",
@@ -7029,7 +7267,8 @@
           ],
           "widgets": ["secrets ageing", "unowned accounts", "last used"],
           "uses": [],
-          "entities": ["api-key", "user"]
+          "entities": ["api-key", "user"],
+          "presets": ["secrets ageing", "last used"]
         },
         {
           "name": "delegated-admin",
@@ -7046,7 +7285,8 @@
             "admin actions"
           ],
           "uses": [],
-          "entities": ["company", "role"]
+          "entities": ["company", "role"],
+          "presets": ["recent appointments", "admin actions"]
         },
         {
           "name": "activity-trail",
@@ -7082,7 +7322,8 @@
           ],
           "widgets": ["favourite reports", "shared with me", "broken reports"],
           "uses": [],
-          "entities": ["report", "user"]
+          "entities": ["report", "user"],
+          "presets": ["favourite reports", "shared with me"]
         },
         {
           "name": "builder",
@@ -7095,7 +7336,8 @@
           ],
           "widgets": ["preview rows", "query cost", "field suggestions"],
           "uses": [],
-          "entities": ["report", "metric"]
+          "entities": ["report", "metric"],
+          "presets": ["field suggestions"]
         },
         {
           "name": "dashboards-studio",
@@ -7108,7 +7350,8 @@
           ],
           "widgets": ["my dashboard", "stale tiles", "most viewed"],
           "uses": [],
-          "entities": ["report", "role"]
+          "entities": ["report", "role"],
+          "presets": ["my dashboard", "stale tiles"]
         },
         {
           "name": "schedules",
@@ -7121,7 +7364,8 @@
           ],
           "widgets": ["next delivery", "failed deliveries", "recipient count"],
           "uses": [],
-          "entities": ["report", "notification"]
+          "entities": ["report", "notification"],
+          "presets": ["failed deliveries", "recipient count"]
         },
         {
           "name": "data-exports",
@@ -7134,7 +7378,8 @@
           ],
           "widgets": ["ready downloads", "running exports", "large exports"],
           "uses": [],
-          "entities": ["document", "report"]
+          "entities": ["document", "report"],
+          "presets": ["ready downloads", "running exports"]
         },
         {
           "name": "data-sources",
@@ -7147,7 +7392,8 @@
           ],
           "widgets": ["out of date", "row counts", "sensitive columns"],
           "uses": [],
-          "entities": ["source-connection", "report"]
+          "entities": ["source-connection", "report"],
+          "presets": ["out of date", "row counts"]
         },
         {
           "name": "metric-definitions",
@@ -7160,7 +7406,8 @@
           ],
           "widgets": ["disputed figures", "owners missing", "new figures"],
           "uses": [],
-          "entities": ["metric", "policy"]
+          "entities": ["metric", "policy"],
+          "presets": ["new figures"]
         },
         {
           "name": "targets",
@@ -7173,7 +7420,8 @@
           ],
           "widgets": ["off track", "nearly there", "owner list"],
           "uses": [],
-          "entities": ["goal", "metric"]
+          "entities": ["goal", "metric"],
+          "presets": ["off track", "owner list"]
         },
         {
           "name": "alerts-on-data",
@@ -7186,7 +7434,8 @@
           ],
           "widgets": ["fired today", "noisy alerts", "muted"],
           "uses": [],
-          "entities": ["metric", "notification"]
+          "entities": ["metric", "notification"],
+          "presets": ["fired today", "muted"]
         },
         {
           "name": "commentary",
@@ -7199,7 +7448,8 @@
           ],
           "widgets": ["unanswered", "latest notes", "mentions of me"],
           "uses": [],
-          "entities": ["report", "conversation"]
+          "entities": ["report", "conversation"],
+          "presets": ["unanswered", "latest notes"]
         },
         {
           "name": "statements-pack",
@@ -7225,7 +7475,8 @@
           ],
           "widgets": ["who can see", "external shares", "access changes"],
           "uses": [],
-          "entities": ["role", "report"]
+          "entities": ["role", "report"],
+          "presets": ["who can see", "access changes"]
         }
       ],
       "access": "permission",
@@ -7248,7 +7499,8 @@
           ],
           "widgets": ["lift today", "traffic covered", "conflicts"],
           "uses": [],
-          "entities": ["segment", "experiment"]
+          "entities": ["segment", "experiment"],
+          "presets": ["conflicts"]
         },
         {
           "name": "audiences",
@@ -7261,7 +7513,8 @@
           ],
           "widgets": ["growing audiences", "overlap", "empty audiences"],
           "uses": [],
-          "entities": ["segment", "user"]
+          "entities": ["segment", "user"],
+          "presets": ["growing audiences"]
         },
         {
           "name": "signals",
@@ -7287,7 +7540,8 @@
           ],
           "widgets": ["winning variant", "unseen variants", "expiring targets"],
           "uses": [],
-          "entities": ["article", "segment"]
+          "entities": ["article", "segment"],
+          "presets": ["winning variant", "expiring targets"]
         },
         {
           "name": "recommendation-models",
@@ -7300,7 +7554,8 @@
           ],
           "widgets": ["click rate", "cold items", "strategy mix"],
           "uses": [],
-          "entities": ["business-rule", "listing"]
+          "entities": ["business-rule", "listing"],
+          "presets": ["strategy mix"]
         },
         {
           "name": "affinities",
@@ -7313,7 +7568,8 @@
           ],
           "widgets": ["rising interests", "fading interests", "cross sell"],
           "uses": [],
-          "entities": ["category", "segment"]
+          "entities": ["category", "segment"],
+          "presets": ["rising interests"]
         },
         {
           "name": "journeys-onsite",
@@ -7326,7 +7582,8 @@
           ],
           "widgets": ["drop-off step", "people inside", "journey revenue"],
           "uses": [],
-          "entities": ["campaign", "segment"]
+          "entities": ["campaign", "segment"],
+          "presets": ["people inside", "journey revenue"]
         },
         {
           "name": "triggered-messages",
@@ -7339,7 +7596,8 @@
           ],
           "widgets": ["sent today", "fatigue risk", "top trigger"],
           "uses": [],
-          "entities": ["message-template", "segment"]
+          "entities": ["message-template", "segment"],
+          "presets": ["sent today", "fatigue risk", "top trigger"]
         },
         {
           "name": "consent-preferences",
@@ -7369,7 +7627,8 @@
             "sample progress"
           ],
           "uses": [],
-          "entities": ["experiment", "metric"]
+          "entities": ["experiment", "metric"],
+          "presets": ["running tests"]
         },
         {
           "name": "personal-offers",
@@ -7382,7 +7641,8 @@
           ],
           "widgets": ["redeemed today", "spend left", "best segment"],
           "uses": [],
-          "entities": ["promotion", "segment"]
+          "entities": ["promotion", "segment"],
+          "presets": ["redeemed today", "best segment"]
         },
         {
           "name": "profiles",
@@ -7395,7 +7655,8 @@
           ],
           "widgets": ["known share", "duplicate profiles", "recent merges"],
           "uses": [],
-          "entities": ["user", "segment"]
+          "entities": ["user", "segment"],
+          "presets": ["duplicate profiles", "recent merges"]
         }
       ],
       "access": "permission",
@@ -7431,7 +7692,8 @@
           ],
           "widgets": ["pinned items", "dead ends", "conversion by rank"],
           "uses": [],
-          "entities": ["category", "listing"]
+          "entities": ["category", "listing"],
+          "presets": ["dead ends"]
         },
         {
           "name": "ranking-rules",
@@ -7444,7 +7706,8 @@
           ],
           "widgets": ["active boosts", "clashing rules", "biggest mover"],
           "uses": [],
-          "entities": ["business-rule", "listing"]
+          "entities": ["business-rule", "listing"],
+          "presets": ["active boosts", "clashing rules"]
         },
         {
           "name": "synonyms",
@@ -7457,7 +7720,8 @@
           ],
           "widgets": ["no results today", "new terms", "helpful synonyms"],
           "uses": [],
-          "entities": ["business-rule", "metric"]
+          "entities": ["business-rule", "metric"],
+          "presets": ["new terms"]
         },
         {
           "name": "collections-planning",
@@ -7470,7 +7734,8 @@
           ],
           "widgets": ["going live", "thin collections", "sold-out share"],
           "uses": [],
-          "entities": ["collection", "season"]
+          "entities": ["collection", "season"],
+          "presets": ["thin collections"]
         },
         {
           "name": "assortment",
@@ -7483,7 +7748,8 @@
           ],
           "widgets": ["range health", "gaps", "long tail"],
           "uses": [],
-          "entities": ["item", "plan"]
+          "entities": ["item", "plan"],
+          "presets": ["range health", "gaps"]
         },
         {
           "name": "visual",
@@ -7496,7 +7762,8 @@
           ],
           "widgets": ["top image", "spots missing", "fresh looks"],
           "uses": [],
-          "entities": ["media-asset", "collection"]
+          "entities": ["media-asset", "collection"],
+          "presets": ["fresh looks"]
         },
         {
           "name": "slots",
@@ -7509,7 +7776,8 @@
           ],
           "widgets": ["unsold slots", "next change", "yield today"],
           "uses": [],
-          "entities": ["promotion", "plan"]
+          "entities": ["promotion", "plan"],
+          "presets": ["unsold slots"]
         },
         {
           "name": "cross-sell",
@@ -7522,7 +7790,8 @@
           ],
           "widgets": ["suggested pairs", "attach rate", "stale pairs"],
           "uses": [],
-          "entities": ["item", "business-rule"]
+          "entities": ["item", "business-rule"],
+          "presets": ["suggested pairs"]
         },
         {
           "name": "labels-badges",
@@ -7535,7 +7804,8 @@
           ],
           "widgets": ["over-badged", "expiring badges", "click uplift"],
           "uses": [],
-          "entities": ["business-rule", "listing"]
+          "entities": ["business-rule", "listing"],
+          "presets": ["expiring badges"]
         },
         {
           "name": "brand-stores",
@@ -7548,7 +7818,8 @@
           ],
           "widgets": ["brand visits", "followers gained", "stale stores"],
           "uses": [],
-          "entities": ["company", "collection"]
+          "entities": ["company", "collection"],
+          "presets": ["stale stores"]
         },
         {
           "name": "launch-control",
@@ -7588,7 +7859,8 @@
             "evaluations today"
           ],
           "uses": [],
-          "entities": ["business-rule", "release"]
+          "entities": ["business-rule", "release"],
+          "presets": ["errors in rules"]
         },
         {
           "name": "fact-models",
@@ -7601,7 +7873,8 @@
           ],
           "widgets": ["unused facts", "missing values", "schema changes"],
           "uses": [],
-          "entities": ["business-rule", "document"]
+          "entities": ["business-rule", "document"],
+          "presets": ["unused facts", "missing values", "schema changes"]
         },
         {
           "name": "simulation",
@@ -7627,7 +7900,8 @@
           ],
           "widgets": ["waiting for me", "stale reviews", "rejected changes"],
           "uses": [],
-          "entities": ["approval-rule", "business-rule"]
+          "entities": ["approval-rule", "business-rule"],
+          "presets": ["waiting for me", "stale reviews"]
         },
         {
           "name": "rule-releases",
@@ -7640,7 +7914,8 @@
           ],
           "widgets": ["next release", "live version", "failed checks"],
           "uses": [],
-          "entities": ["release", "business-rule"]
+          "entities": ["release", "business-rule"],
+          "presets": ["failed checks"]
         },
         {
           "name": "eligibility",
@@ -7653,7 +7928,8 @@
           ],
           "widgets": ["refused today", "borderline cases", "rule reach"],
           "uses": [],
-          "entities": ["business-rule", "user"]
+          "entities": ["business-rule", "user"],
+          "presets": ["refused today"]
         },
         {
           "name": "fees-rules",
@@ -7666,7 +7942,8 @@
           ],
           "widgets": ["applied today", "complaints", "stacked charges"],
           "uses": [],
-          "entities": ["business-rule", "price"]
+          "entities": ["business-rule", "price"],
+          "presets": ["applied today", "stacked charges"]
         },
         {
           "name": "limits",
@@ -7692,7 +7969,8 @@
           ],
           "widgets": ["misrouted", "rule order", "queue share"],
           "uses": [],
-          "entities": ["business-rule", "case"]
+          "entities": ["business-rule", "case"],
+          "presets": ["misrouted", "rule order", "queue share"]
         },
         {
           "name": "notifications-logic",
@@ -7705,7 +7983,8 @@
           ],
           "widgets": ["muted by rule", "duplicate risk", "channel mix"],
           "uses": [],
-          "entities": ["business-rule", "notification"]
+          "entities": ["business-rule", "notification"],
+          "presets": ["muted by rule", "duplicate risk", "channel mix"]
         },
         {
           "name": "rule-library",
@@ -7718,7 +7997,8 @@
           ],
           "widgets": ["popular templates", "new this month", "outdated copies"],
           "uses": [],
-          "entities": ["business-rule", "app"]
+          "entities": ["business-rule", "app"],
+          "presets": ["new this month", "outdated copies"]
         },
         {
           "name": "decision-log",
@@ -7731,7 +8011,8 @@
           ],
           "widgets": ["unexpected results", "slow rules", "traces stored"],
           "uses": [],
-          "entities": ["report", "business-rule"]
+          "entities": ["report", "business-rule"],
+          "presets": ["unexpected results"]
         }
       ],
       "access": "permission",
@@ -7758,7 +8039,8 @@
             "redemptions today"
           ],
           "uses": [],
-          "entities": ["reward", "user"]
+          "entities": ["reward", "user"],
+          "presets": ["points liability"]
         },
         {
           "name": "earning-rules",
@@ -7771,7 +8053,8 @@
           ],
           "widgets": ["cost of points", "top action", "upcoming bonus"],
           "uses": [],
-          "entities": ["business-rule", "reward"]
+          "entities": ["business-rule", "reward"],
+          "presets": ["upcoming bonus"]
         },
         {
           "name": "catalog-of-rewards",
@@ -7784,7 +8067,8 @@
           ],
           "widgets": ["most wanted", "stock of rewards", "new rewards"],
           "uses": [],
-          "entities": ["reward", "item"]
+          "entities": ["reward", "item"],
+          "presets": ["most wanted", "stock of rewards", "new rewards"]
         },
         {
           "name": "redemptions",
@@ -7797,7 +8081,8 @@
           ],
           "widgets": ["pending", "unusual activity", "average value"],
           "uses": [],
-          "entities": ["reward", "order"]
+          "entities": ["reward", "order"],
+          "presets": ["pending", "average value"]
         },
         {
           "name": "tiers-program",
@@ -7810,7 +8095,8 @@
           ],
           "widgets": ["near next level", "downgrades", "perk use"],
           "uses": [],
-          "entities": ["plan", "user"]
+          "entities": ["plan", "user"],
+          "presets": ["downgrades"]
         },
         {
           "name": "challenges",
@@ -7836,7 +8122,8 @@
           ],
           "widgets": ["top advocates", "pending rewards", "fraud flags"],
           "uses": [],
-          "entities": ["campaign", "user"]
+          "entities": ["campaign", "user"],
+          "presets": ["top advocates", "pending rewards", "fraud flags"]
         },
         {
           "name": "partner-rewards",
@@ -7849,7 +8136,8 @@
           ],
           "widgets": ["points in", "points out", "due amount"],
           "uses": [],
-          "entities": ["partner", "reward"]
+          "entities": ["partner", "reward"],
+          "presets": ["points out", "due amount"]
         },
         {
           "name": "store-credit",
@@ -7862,7 +8150,8 @@
           ],
           "widgets": ["unused credit", "issued today", "breakage"],
           "uses": [],
-          "entities": ["ledger-entry", "user"]
+          "entities": ["ledger-entry", "user"],
+          "presets": ["unused credit"]
         },
         {
           "name": "gift-programs",
@@ -7875,7 +8164,8 @@
           ],
           "widgets": ["unopened gifts", "budget used", "popular choice"],
           "uses": [],
-          "entities": ["reward", "company"]
+          "entities": ["reward", "company"],
+          "presets": ["unopened gifts"]
         },
         {
           "name": "birthdays",
@@ -7888,7 +8178,8 @@
           ],
           "widgets": ["celebrating today", "redeemed", "cost"],
           "uses": [],
-          "entities": ["campaign", "user"]
+          "entities": ["campaign", "user"],
+          "presets": ["celebrating today", "cost"]
         },
         {
           "name": "program-terms",
@@ -7901,7 +8192,8 @@
           ],
           "widgets": ["unaccepted", "next change", "complaints"],
           "uses": [],
-          "entities": ["policy", "reward"]
+          "entities": ["policy", "reward"],
+          "presets": ["unaccepted"]
         }
       ],
       "access": "permission",
@@ -7924,7 +8216,8 @@
           ],
           "widgets": ["at-risk orders", "backlog", "cut-off clock"],
           "uses": [],
-          "entities": ["order", "shipment"]
+          "entities": ["order", "shipment"],
+          "presets": ["at-risk orders", "backlog"]
         },
         {
           "name": "sourcing-rules",
@@ -7950,7 +8243,8 @@
           ],
           "widgets": ["capacity today", "full locations", "opening hours"],
           "uses": [],
-          "entities": ["store", "stock-item"]
+          "entities": ["store", "stock-item"],
+          "presets": ["full locations", "opening hours"]
         },
         {
           "name": "availability-promise",
@@ -7967,7 +8261,8 @@
             "next replenishment"
           ],
           "uses": [],
-          "entities": ["stock-item", "order"]
+          "entities": ["stock-item", "order"],
+          "presets": ["low availability"]
         },
         {
           "name": "splits",
@@ -7980,7 +8275,8 @@
           ],
           "widgets": ["parcels per order", "avoidable splits", "waiting lines"],
           "uses": [],
-          "entities": ["order", "shipment"]
+          "entities": ["order", "shipment"],
+          "presets": ["parcels per order", "avoidable splits", "waiting lines"]
         },
         {
           "name": "backorders",
@@ -7997,7 +8293,8 @@
             "customers to tell"
           ],
           "uses": [],
-          "entities": ["order", "purchase-order"]
+          "entities": ["order", "purchase-order"],
+          "presets": ["incoming stock"]
         },
         {
           "name": "preorders",
@@ -8010,7 +8307,8 @@
           ],
           "widgets": ["units reserved", "launch countdown", "allocation gap"],
           "uses": [],
-          "entities": ["order", "item"]
+          "entities": ["order", "item"],
+          "presets": ["allocation gap"]
         },
         {
           "name": "store-fulfilment",
@@ -8023,7 +8321,8 @@
           ],
           "widgets": ["waiting in store", "pick time", "rejected share"],
           "uses": [],
-          "entities": ["order", "store"]
+          "entities": ["order", "store"],
+          "presets": ["waiting in store", "pick time"]
         },
         {
           "name": "dropship",
@@ -8036,7 +8335,8 @@
           ],
           "widgets": ["unacknowledged", "supplier delay", "tracking gaps"],
           "uses": [],
-          "entities": ["supplier", "order"]
+          "entities": ["supplier", "order"],
+          "presets": ["unacknowledged"]
         },
         {
           "name": "exceptions",
@@ -8049,7 +8349,8 @@
           ],
           "widgets": ["new exceptions", "oldest open", "cause of the day"],
           "uses": [],
-          "entities": ["case", "order"]
+          "entities": ["case", "order"],
+          "presets": ["cause of the day"]
         },
         {
           "name": "pickup-network",
@@ -8062,7 +8363,8 @@
           ],
           "widgets": ["nearest point", "shelf space", "expiring holds"],
           "uses": [],
-          "entities": ["store", "address"]
+          "entities": ["store", "address"],
+          "presets": ["nearest point", "expiring holds"]
         },
         {
           "name": "peak-readiness",
@@ -8075,7 +8377,8 @@
           ],
           "widgets": ["forecast load", "open actions", "capacity gap"],
           "uses": [],
-          "entities": ["plan", "task"]
+          "entities": ["plan", "task"],
+          "presets": ["open actions"]
         }
       ],
       "access": "permission",
@@ -8098,7 +8401,8 @@
           ],
           "widgets": ["returns today", "awaiting decision", "refund backlog"],
           "uses": [],
-          "entities": ["order", "claim"]
+          "entities": ["order", "claim"],
+          "presets": ["returns today", "awaiting decision", "refund backlog"]
         },
         {
           "name": "policies",
@@ -8111,7 +8415,8 @@
           ],
           "widgets": ["exceptions made", "window length", "policy gaps"],
           "uses": [],
-          "entities": ["policy", "category"]
+          "entities": ["policy", "category"],
+          "presets": ["policy gaps"]
         },
         {
           "name": "reasons",
@@ -8124,7 +8429,8 @@
           ],
           "widgets": ["top reason", "rising reason", "product hotspots"],
           "uses": [],
-          "entities": ["metric", "item"]
+          "entities": ["metric", "item"],
+          "presets": ["product hotspots"]
         },
         {
           "name": "labels",
@@ -8137,7 +8443,8 @@
           ],
           "widgets": ["labels this week", "cost per return", "unused spend"],
           "uses": [],
-          "entities": ["shipment", "carrier"]
+          "entities": ["shipment", "carrier"],
+          "presets": ["unused spend"]
         },
         {
           "name": "receiving",
@@ -8150,7 +8457,8 @@
           ],
           "widgets": ["arriving today", "unmatched parcels", "dock queue"],
           "uses": [],
-          "entities": ["shipment", "task"]
+          "entities": ["shipment", "task"],
+          "presets": ["unmatched parcels", "dock queue"]
         },
         {
           "name": "inspection",
@@ -8163,7 +8471,8 @@
           ],
           "widgets": ["to inspect", "disposal share", "inspector pace"],
           "uses": [],
-          "entities": ["task", "item"]
+          "entities": ["task", "item"],
+          "presets": ["to inspect"]
         },
         {
           "name": "refund-decisions",
@@ -8176,7 +8485,8 @@
           ],
           "widgets": ["refunds waiting", "auto refund share", "large refunds"],
           "uses": [],
-          "entities": ["payment", "claim"]
+          "entities": ["payment", "claim"],
+          "presets": ["refunds waiting", "large refunds"]
         },
         {
           "name": "exchanges",
@@ -8189,7 +8499,8 @@
           ],
           "widgets": ["kept revenue", "popular swaps", "stock for swaps"],
           "uses": [],
-          "entities": ["order", "item"]
+          "entities": ["order", "item"],
+          "presets": ["kept revenue", "stock for swaps"]
         },
         {
           "name": "disposition",
@@ -8202,7 +8513,8 @@
           ],
           "widgets": ["recovery rate", "lots waiting", "write-off total"],
           "uses": [],
-          "entities": ["stock-item", "task"]
+          "entities": ["stock-item", "task"],
+          "presets": ["write-off total"]
         },
         {
           "name": "vendor-returns",
@@ -8215,7 +8527,8 @@
           ],
           "widgets": ["credits due", "vendor disputes", "aging returns"],
           "uses": [],
-          "entities": ["supplier", "shipment"]
+          "entities": ["supplier", "shipment"],
+          "presets": ["credits due", "vendor disputes", "aging returns"]
         },
         {
           "name": "abuse-screening",
@@ -8228,7 +8541,8 @@
           ],
           "widgets": ["high risk today", "pattern alerts", "blocked returns"],
           "uses": [],
-          "entities": ["abuse-report", "user"]
+          "entities": ["abuse-report", "user"],
+          "presets": ["high risk today", "pattern alerts"]
         },
         {
           "name": "drop-off",
@@ -8241,7 +8555,8 @@
           ],
           "widgets": ["nearest drop-off", "bins full", "next collection"],
           "uses": [],
-          "entities": ["store", "address"]
+          "entities": ["store", "address"],
+          "presets": ["nearest drop-off"]
         }
       ],
       "access": "permission",
@@ -8264,7 +8579,8 @@
           ],
           "widgets": ["in transit", "delivery problems", "labels to print"],
           "uses": [],
-          "entities": ["shipment", "carrier"]
+          "entities": ["shipment", "carrier"],
+          "presets": ["in transit", "delivery problems"]
         },
         {
           "name": "carriers",
@@ -8290,7 +8606,8 @@
           ],
           "widgets": ["cheapest lane", "rate increase", "surcharges"],
           "uses": [],
-          "entities": ["rate-card", "carrier"]
+          "entities": ["rate-card", "carrier"],
+          "presets": ["cheapest lane", "surcharges"]
         },
         {
           "name": "checkout-options",
@@ -8316,7 +8633,8 @@
           ],
           "widgets": ["uncovered regions", "zone demand", "island surcharges"],
           "uses": [],
-          "entities": ["delivery-area", "rate-card"]
+          "entities": ["delivery-area", "rate-card"],
+          "presets": ["uncovered regions", "island surcharges"]
         },
         {
           "name": "packaging",
@@ -8329,7 +8647,8 @@
           ],
           "widgets": ["void space", "box stock", "dimension gaps"],
           "uses": [],
-          "entities": ["item", "shipment"]
+          "entities": ["item", "shipment"],
+          "presets": ["box stock", "dimension gaps"]
         },
         {
           "name": "tracking",
@@ -8342,7 +8661,8 @@
           ],
           "widgets": ["stuck parcels", "message opens", "exception feed"],
           "uses": [],
-          "entities": ["shipment", "notification"]
+          "entities": ["shipment", "notification"],
+          "presets": ["stuck parcels", "exception feed"]
         },
         {
           "name": "carrier-claims",
@@ -8355,7 +8675,8 @@
           ],
           "widgets": ["claim deadline", "recovered money", "open claims"],
           "uses": [],
-          "entities": ["claim", "carrier"]
+          "entities": ["claim", "carrier"],
+          "presets": ["recovered money", "open claims"]
         },
         {
           "name": "freight",
@@ -8368,7 +8689,8 @@
           ],
           "widgets": ["awaiting quotes", "next loading", "lane cost"],
           "uses": [],
-          "entities": ["shipment", "quote"]
+          "entities": ["shipment", "quote"],
+          "presets": ["awaiting quotes", "lane cost"]
         },
         {
           "name": "freight-audit",
@@ -8381,7 +8703,8 @@
           ],
           "widgets": ["overcharges found", "credits pending", "audit coverage"],
           "uses": [],
-          "entities": ["invoice", "carrier"]
+          "entities": ["invoice", "carrier"],
+          "presets": ["overcharges found", "credits pending"]
         },
         {
           "name": "pickups",
@@ -8394,7 +8717,8 @@
           ],
           "widgets": ["next pickup", "parcels staged", "missed today"],
           "uses": [],
-          "entities": ["shipment", "task"]
+          "entities": ["shipment", "task"],
+          "presets": ["missed today"]
         },
         {
           "name": "customs-papers",
@@ -8407,7 +8731,8 @@
           ],
           "widgets": ["held at border", "missing codes", "duty estimate"],
           "uses": [],
-          "entities": ["document", "shipment"]
+          "entities": ["document", "shipment"],
+          "presets": ["held at border", "duty estimate"]
         }
       ],
       "access": "permission",
@@ -8430,7 +8755,8 @@
           ],
           "widgets": ["top destinations", "readiness", "new restrictions"],
           "uses": [],
-          "entities": ["market", "shipment"]
+          "entities": ["market", "shipment"],
+          "presets": ["new restrictions"]
         },
         {
           "name": "duties",
@@ -8443,7 +8769,8 @@
           ],
           "widgets": ["duty share", "changed rates", "unclassified goods"],
           "uses": [],
-          "entities": ["business-rule", "category"]
+          "entities": ["business-rule", "category"],
+          "presets": ["duty share", "changed rates", "unclassified goods"]
         },
         {
           "name": "commodity-codes",
@@ -8456,7 +8783,8 @@
           ],
           "widgets": ["to classify", "confidence", "code changes"],
           "uses": [],
-          "entities": ["item", "category"]
+          "entities": ["item", "category"],
+          "presets": ["to classify"]
         },
         {
           "name": "restrictions",
@@ -8469,7 +8797,8 @@
           ],
           "widgets": ["blocked orders", "new bans", "affected listings"],
           "uses": [],
-          "entities": ["policy", "category"]
+          "entities": ["policy", "category"],
+          "presets": ["blocked orders"]
         },
         {
           "name": "import-taxes",
@@ -8482,7 +8811,8 @@
           ],
           "widgets": ["next filing", "thresholds near", "unpaid tax"],
           "uses": [],
-          "entities": ["ledger-entry", "market"]
+          "entities": ["ledger-entry", "market"],
+          "presets": ["unpaid tax"]
         },
         {
           "name": "translations",
@@ -8495,7 +8825,8 @@
           ],
           "widgets": ["missing languages", "review queue", "word budget"],
           "uses": [],
-          "entities": ["listing", "task"]
+          "entities": ["listing", "task"],
+          "presets": ["review queue"]
         },
         {
           "name": "local-payments",
@@ -8508,7 +8839,8 @@
           ],
           "widgets": ["preferred method", "declines abroad", "fee per method"],
           "uses": [],
-          "entities": ["payment", "market"]
+          "entities": ["payment", "market"],
+          "presets": ["preferred method", "declines abroad", "fee per method"]
         },
         {
           "name": "brokers",
@@ -8521,7 +8853,8 @@
           ],
           "widgets": ["shipments with broker", "broker response", "fee total"],
           "uses": [],
-          "entities": ["partner", "contract"]
+          "entities": ["partner", "contract"],
+          "presets": ["fee total"]
         },
         {
           "name": "trade-agreements",
@@ -8534,7 +8867,8 @@
           ],
           "widgets": ["missing proofs", "saved duty", "expiring proofs"],
           "uses": [],
-          "entities": ["document", "supplier"]
+          "entities": ["document", "supplier"],
+          "presets": ["missing proofs", "saved duty"]
         },
         {
           "name": "sizing-localization",
@@ -8547,7 +8881,8 @@
           ],
           "widgets": ["wrong size returns", "table gaps", "unit mismatch"],
           "uses": [],
-          "entities": ["business-rule", "category"]
+          "entities": ["business-rule", "category"],
+          "presets": ["unit mismatch"]
         },
         {
           "name": "local-rules",
@@ -8560,7 +8895,8 @@
           ],
           "widgets": ["deadlines ahead", "open gaps", "rule owners"],
           "uses": [],
-          "entities": ["policy", "market"]
+          "entities": ["policy", "market"],
+          "presets": ["open gaps", "rule owners"]
         },
         {
           "name": "exchange-risk",
@@ -8573,7 +8909,8 @@
           ],
           "widgets": ["exposure today", "rate alert", "hedged share"],
           "uses": [],
-          "entities": ["bank-transaction", "metric"]
+          "entities": ["bank-transaction", "metric"],
+          "presets": ["exposure today"]
         }
       ],
       "access": "permission",
@@ -8596,7 +8933,8 @@
           ],
           "widgets": ["covers active", "premium today", "claims open"],
           "uses": [],
-          "entities": ["cover", "claim"]
+          "entities": ["cover", "claim"],
+          "presets": ["premium today", "claims open"]
         },
         {
           "name": "products",
@@ -8609,7 +8947,8 @@
           ],
           "widgets": ["best seller", "loss ratio", "attach rate"],
           "uses": [],
-          "entities": ["cover", "plan"]
+          "entities": ["cover", "plan"],
+          "presets": ["loss ratio"]
         },
         {
           "name": "quotes",
@@ -8622,7 +8961,8 @@
           ],
           "widgets": ["quotes open", "conversion today", "referrals"],
           "uses": [],
-          "entities": ["quote", "cover"]
+          "entities": ["quote", "cover"],
+          "presets": ["quotes open"]
         },
         {
           "name": "underwriting",
@@ -8635,7 +8975,8 @@
           ],
           "widgets": ["waiting risks", "decision time", "declined share"],
           "uses": [],
-          "entities": ["business-rule", "task"]
+          "entities": ["business-rule", "task"],
+          "presets": ["waiting risks"]
         },
         {
           "name": "claims-handling",
@@ -8648,7 +8989,8 @@
           ],
           "widgets": ["new losses", "reserve total", "oldest claim"],
           "uses": [],
-          "entities": ["claim", "cover"]
+          "entities": ["claim", "cover"],
+          "presets": ["reserve total"]
         },
         {
           "name": "assessors",
@@ -8665,7 +9007,8 @@
             "average estimate"
           ],
           "uses": [],
-          "entities": ["partner", "task"]
+          "entities": ["partner", "task"],
+          "presets": ["assessments due", "available assessors"]
         },
         {
           "name": "premiums",
@@ -8678,7 +9021,8 @@
           ],
           "widgets": ["overdue premiums", "collected share", "refunds due"],
           "uses": [],
-          "entities": ["payment", "cover"]
+          "entities": ["payment", "cover"],
+          "presets": ["overdue premiums", "refunds due"]
         },
         {
           "name": "renewals-desk",
@@ -8691,7 +9035,8 @@
           ],
           "widgets": ["due this week", "retention", "price complaints"],
           "uses": [],
-          "entities": ["cover", "notification"]
+          "entities": ["cover", "notification"],
+          "presets": ["price complaints"]
         },
         {
           "name": "insurer-partners",
@@ -8704,7 +9049,8 @@
           ],
           "widgets": ["capacity left", "commission due", "contract renewals"],
           "uses": [],
-          "entities": ["partner", "contract"]
+          "entities": ["partner", "contract"],
+          "presets": ["commission due"]
         },
         {
           "name": "fraud-screening",
@@ -8717,7 +9063,8 @@
           ],
           "widgets": ["alerts today", "saved amount", "linked claims"],
           "uses": [],
-          "entities": ["abuse-report", "claim"]
+          "entities": ["abuse-report", "claim"],
+          "presets": ["alerts today", "linked claims"]
         },
         {
           "name": "certificates-of-cover",
@@ -8734,7 +9081,8 @@
             "verification checks"
           ],
           "uses": [],
-          "entities": ["certificate", "cover"]
+          "entities": ["certificate", "cover"],
+          "presets": ["unsent certificates", "downloads", "verification checks"]
         },
         {
           "name": "reserves",
@@ -8747,7 +9095,8 @@
           ],
           "widgets": ["reserve change", "shortfall risk", "large losses"],
           "uses": [],
-          "entities": ["ledger-entry", "claim"]
+          "entities": ["ledger-entry", "claim"],
+          "presets": ["reserve change", "large losses"]
         }
       ],
       "access": "permission",
@@ -8770,7 +9119,8 @@
           ],
           "widgets": ["out now", "due back", "overdue rentals"],
           "uses": [],
-          "entities": ["rental", "asset"]
+          "entities": ["rental", "asset"],
+          "presets": ["out now", "overdue rentals"]
         },
         {
           "name": "fleet-of-assets",
@@ -8783,7 +9133,8 @@
           ],
           "widgets": ["idle assets", "most rented", "in repair"],
           "uses": [],
-          "entities": ["asset", "item"]
+          "entities": ["asset", "item"],
+          "presets": ["idle assets", "most rented"]
         },
         {
           "name": "rate-plans",
@@ -8796,7 +9147,8 @@
           ],
           "widgets": ["weekend uplift", "average day rate", "rate gaps"],
           "uses": [],
-          "entities": ["rate-card", "asset"]
+          "entities": ["rate-card", "asset"],
+          "presets": ["weekend uplift", "rate gaps"]
         },
         {
           "name": "availability-calendar",
@@ -8809,7 +9161,8 @@
           ],
           "widgets": ["free this week", "conflicts", "next handover"],
           "uses": [],
-          "entities": ["booking", "asset"]
+          "entities": ["booking", "asset"],
+          "presets": ["free this week", "conflicts"]
         },
         {
           "name": "handovers",
@@ -8822,7 +9175,8 @@
           ],
           "widgets": ["next pickup", "unsigned handovers", "photos missing"],
           "uses": [],
-          "entities": ["rental", "task"]
+          "entities": ["rental", "task"],
+          "presets": ["unsigned handovers"]
         },
         {
           "name": "damage",
@@ -8835,7 +9189,8 @@
           ],
           "widgets": ["open damage", "repair time", "charges disputed"],
           "uses": [],
-          "entities": ["claim", "asset"]
+          "entities": ["claim", "asset"],
+          "presets": ["open damage", "repair time", "charges disputed"]
         },
         {
           "name": "deposits",
@@ -8848,7 +9203,8 @@
           ],
           "widgets": ["to release", "held total", "disputed deposits"],
           "uses": [],
-          "entities": ["payment", "rental"]
+          "entities": ["payment", "rental"],
+          "presets": ["to release", "held total", "disputed deposits"]
         },
         {
           "name": "late-returns",
@@ -8861,7 +9217,8 @@
           ],
           "widgets": ["overdue today", "fees earned", "repeat latecomers"],
           "uses": [],
-          "entities": ["rental", "notification"]
+          "entities": ["rental", "notification"],
+          "presets": ["overdue today", "fees earned", "repeat latecomers"]
         },
         {
           "name": "renter-checks",
@@ -8874,7 +9231,8 @@
           ],
           "widgets": ["checks waiting", "licences expiring", "trusted renters"],
           "uses": [],
-          "entities": ["user", "certificate"]
+          "entities": ["user", "certificate"],
+          "presets": ["checks waiting", "trusted renters"]
         },
         {
           "name": "delivery-runs",
@@ -8887,7 +9245,8 @@
           ],
           "widgets": ["runs today", "unassigned", "distance today"],
           "uses": [],
-          "entities": ["route", "rental"]
+          "entities": ["route", "rental"],
+          "presets": ["runs today", "unassigned", "distance today"]
         },
         {
           "name": "long-term",
@@ -8900,7 +9259,8 @@
           ],
           "widgets": ["renewals due", "monthly billing", "mileage limits"],
           "uses": [],
-          "entities": ["contract", "rental"]
+          "entities": ["contract", "rental"],
+          "presets": ["monthly billing", "mileage limits"]
         },
         {
           "name": "asset-returns",
@@ -8913,7 +9273,8 @@
           ],
           "widgets": ["arriving back", "ready to rent", "cleaning queue"],
           "uses": [],
-          "entities": ["rental", "asset"]
+          "entities": ["rental", "asset"],
+          "presets": ["arriving back", "ready to rent", "cleaning queue"]
         }
       ],
       "access": "signed-in",
@@ -8936,7 +9297,8 @@
           ],
           "widgets": ["breaching soon", "unassigned", "my queue"],
           "uses": [],
-          "entities": ["case", "user"]
+          "entities": ["case", "user"],
+          "presets": ["unassigned", "my queue"]
         },
         {
           "name": "queues",
@@ -8949,7 +9311,8 @@
           ],
           "widgets": ["longest wait", "agents free", "overflow"],
           "uses": [],
-          "entities": ["case", "role"]
+          "entities": ["case", "role"],
+          "presets": ["longest wait", "agents free", "overflow"]
         },
         {
           "name": "agents",
@@ -8962,7 +9325,8 @@
           ],
           "widgets": ["on duty", "resolved today", "skill gaps"],
           "uses": [],
-          "entities": ["user", "metric"]
+          "entities": ["user", "metric"],
+          "presets": ["on duty", "resolved today", "skill gaps"]
         },
         {
           "name": "sla",
@@ -8975,7 +9339,8 @@
           ],
           "widgets": ["clock running", "attainment today", "paused clocks"],
           "uses": [],
-          "entities": ["policy", "case"]
+          "entities": ["policy", "case"],
+          "presets": ["paused clocks"]
         },
         {
           "name": "macros",
@@ -8988,7 +9353,8 @@
           ],
           "widgets": ["suggested reply", "top replies", "stale replies"],
           "uses": [],
-          "entities": ["message-template", "case"]
+          "entities": ["message-template", "case"],
+          "presets": ["top replies"]
         },
         {
           "name": "knowledge",
@@ -9001,7 +9367,8 @@
           ],
           "widgets": ["top searches", "gaps found", "due for review"],
           "uses": [],
-          "entities": ["article", "case"]
+          "entities": ["article", "case"],
+          "presets": ["top searches", "gaps found", "due for review"]
         },
         {
           "name": "calls",
@@ -9014,7 +9381,8 @@
           ],
           "widgets": ["waiting callers", "callback due", "average talk"],
           "uses": [],
-          "entities": ["conversation", "case"]
+          "entities": ["conversation", "case"],
+          "presets": ["waiting callers", "callback due", "average talk"]
         },
         {
           "name": "live-chat",
@@ -9027,7 +9395,8 @@
           ],
           "widgets": ["visitors waiting", "chats active", "offline messages"],
           "uses": [],
-          "entities": ["conversation", "user"]
+          "entities": ["conversation", "user"],
+          "presets": ["visitors waiting"]
         },
         {
           "name": "satisfaction",
@@ -9040,7 +9409,8 @@
           ],
           "widgets": ["score today", "unhappy customers", "comment themes"],
           "uses": [],
-          "entities": ["form", "metric"]
+          "entities": ["form", "metric"],
+          "presets": ["score today", "unhappy customers", "comment themes"]
         },
         {
           "name": "escalations",
@@ -9053,7 +9423,8 @@
           ],
           "widgets": ["open escalations", "executive cases", "time open"],
           "uses": [],
-          "entities": ["case", "task"]
+          "entities": ["case", "task"],
+          "presets": ["open escalations", "time open"]
         },
         {
           "name": "problem-records",
@@ -9066,7 +9437,8 @@
           ],
           "widgets": ["affected customers", "workaround", "fix status"],
           "uses": [],
-          "entities": ["incident", "case"]
+          "entities": ["incident", "case"],
+          "presets": ["affected customers"]
         },
         {
           "name": "desk-settings",
@@ -9079,7 +9451,8 @@
           ],
           "widgets": ["broken rules", "unused fields", "form drop-off"],
           "uses": [],
-          "entities": ["business-rule", "form"]
+          "entities": ["business-rule", "form"],
+          "presets": ["broken rules", "unused fields", "form drop-off"]
         }
       ],
       "access": "permission",
@@ -9102,7 +9475,8 @@
           ],
           "widgets": ["my projects", "at risk", "due this week"],
           "uses": [],
-          "entities": ["project", "task"]
+          "entities": ["project", "task"],
+          "presets": ["at risk"]
         },
         {
           "name": "boards",
@@ -9115,7 +9489,8 @@
           ],
           "widgets": ["in progress", "blocked cards", "cycle time"],
           "uses": [],
-          "entities": ["task", "project"]
+          "entities": ["task", "project"],
+          "presets": ["in progress", "blocked cards", "cycle time"]
         },
         {
           "name": "milestones",
@@ -9128,7 +9503,8 @@
           ],
           "widgets": ["next milestone", "slipping", "completed"],
           "uses": [],
-          "entities": ["goal", "project"]
+          "entities": ["goal", "project"],
+          "presets": ["slipping"]
         },
         {
           "name": "resources",
@@ -9141,7 +9517,8 @@
           ],
           "widgets": ["overbooked", "free capacity", "upcoming leave"],
           "uses": [],
-          "entities": ["user", "project"]
+          "entities": ["user", "project"],
+          "presets": ["overbooked", "free capacity", "upcoming leave"]
         },
         {
           "name": "time-on-projects",
@@ -9154,7 +9531,8 @@
           ],
           "widgets": ["unlogged days", "budget of hours", "top projects"],
           "uses": [],
-          "entities": ["time-entry", "project"]
+          "entities": ["time-entry", "project"],
+          "presets": ["unlogged days", "top projects"]
         },
         {
           "name": "risks",
@@ -9167,7 +9545,8 @@
           ],
           "widgets": ["high risks", "overdue actions", "new risks"],
           "uses": [],
-          "entities": ["case", "project"]
+          "entities": ["case", "project"],
+          "presets": ["high risks", "overdue actions"]
         },
         {
           "name": "change-requests",
@@ -9180,7 +9559,8 @@
           ],
           "widgets": ["waiting decision", "cost added", "time added"],
           "uses": [],
-          "entities": ["form", "project"]
+          "entities": ["form", "project"],
+          "presets": ["waiting decision", "cost added", "time added"]
         },
         {
           "name": "project-budgets",
@@ -9193,7 +9573,8 @@
           ],
           "widgets": ["over budget", "remaining", "commitments"],
           "uses": [],
-          "entities": ["budget", "project"]
+          "entities": ["budget", "project"],
+          "presets": ["over budget", "commitments"]
         },
         {
           "name": "meetings",
@@ -9206,7 +9587,8 @@
           ],
           "widgets": ["next meeting", "open actions", "missing minutes"],
           "uses": [],
-          "entities": ["document", "task"]
+          "entities": ["document", "task"],
+          "presets": ["open actions", "missing minutes"]
         },
         {
           "name": "templates",
@@ -9219,7 +9601,8 @@
           ],
           "widgets": ["popular template", "average duration", "checklists"],
           "uses": [],
-          "entities": ["project", "task"]
+          "entities": ["project", "task"],
+          "presets": ["average duration"]
         },
         {
           "name": "vendors-on-projects",
@@ -9232,7 +9615,8 @@
           ],
           "widgets": ["deliverables due", "unpaid work", "vendor rating"],
           "uses": [],
-          "entities": ["supplier", "contract"]
+          "entities": ["supplier", "contract"],
+          "presets": ["unpaid work", "vendor rating"]
         },
         {
           "name": "lessons",
@@ -9245,7 +9629,8 @@
           ],
           "widgets": ["recent lessons", "themes", "unreviewed"],
           "uses": [],
-          "entities": ["article", "project"]
+          "entities": ["article", "project"],
+          "presets": ["themes", "unreviewed"]
         }
       ],
       "access": "permission",
@@ -9268,7 +9653,8 @@
           ],
           "widgets": ["cycle deadline", "inputs missing", "forecast headline"],
           "uses": [],
-          "entities": ["plan", "metric"]
+          "entities": ["plan", "metric"],
+          "presets": ["inputs missing"]
         },
         {
           "name": "demand",
@@ -9281,7 +9667,8 @@
           ],
           "widgets": ["biggest error", "spiking items", "overrides"],
           "uses": [],
-          "entities": ["metric", "item"]
+          "entities": ["metric", "item"],
+          "presets": ["biggest error", "spiking items", "overrides"]
         },
         {
           "name": "supply",
@@ -9294,7 +9681,8 @@
           ],
           "widgets": ["shortfall ahead", "late inbound", "cover in weeks"],
           "uses": [],
-          "entities": ["purchase-order", "plan"]
+          "entities": ["purchase-order", "plan"],
+          "presets": ["shortfall ahead", "cover in weeks"]
         },
         {
           "name": "inventory-targets",
@@ -9307,7 +9695,8 @@
           ],
           "widgets": ["overstock", "understock", "target changes"],
           "uses": [],
-          "entities": ["stock-item", "goal"]
+          "entities": ["stock-item", "goal"],
+          "presets": ["overstock", "understock", "target changes"]
         },
         {
           "name": "open-to-buy",
@@ -9320,7 +9709,8 @@
           ],
           "widgets": ["left to spend", "committed", "overbought"],
           "uses": [],
-          "entities": ["budget", "category"]
+          "entities": ["budget", "category"],
+          "presets": ["committed", "overbought"]
         },
         {
           "name": "markdowns",
@@ -9333,7 +9723,8 @@
           ],
           "widgets": ["aging stock", "next wave", "margin given"],
           "uses": [],
-          "entities": ["price-list", "plan"]
+          "entities": ["price-list", "plan"],
+          "presets": ["aging stock", "margin given"]
         },
         {
           "name": "new-products",
@@ -9346,7 +9737,8 @@
           ],
           "widgets": ["launches ahead", "early sales", "forecast gap"],
           "uses": [],
-          "entities": ["item", "plan"]
+          "entities": ["item", "plan"],
+          "presets": ["launches ahead"]
         },
         {
           "name": "capacity",
@@ -9359,7 +9751,8 @@
           ],
           "widgets": ["space left", "peak week", "labour need"],
           "uses": [],
-          "entities": ["store", "plan"]
+          "entities": ["store", "plan"],
+          "presets": ["space left", "peak week", "labour need"]
         },
         {
           "name": "scenarios",
@@ -9372,7 +9765,8 @@
           ],
           "widgets": ["best case", "worst case", "key assumption"],
           "uses": [],
-          "entities": ["experiment", "plan"]
+          "entities": ["experiment", "plan"],
+          "presets": ["key assumption"]
         },
         {
           "name": "supplier-collaboration",
@@ -9385,7 +9779,8 @@
           ],
           "widgets": ["unconfirmed", "capacity warnings", "lead time shifts"],
           "uses": [],
-          "entities": ["supplier", "plan"]
+          "entities": ["supplier", "plan"],
+          "presets": ["unconfirmed", "capacity warnings", "lead time shifts"]
         },
         {
           "name": "lead-times",
@@ -9398,7 +9793,8 @@
           ],
           "widgets": ["longest lead", "getting worse", "disruption news"],
           "uses": [],
-          "entities": ["metric", "supplier"]
+          "entities": ["metric", "supplier"],
+          "presets": ["longest lead", "getting worse"]
         },
         {
           "name": "allocation-planning",
@@ -9411,7 +9807,8 @@
           ],
           "widgets": ["starved stores", "surplus stores", "transfers due"],
           "uses": [],
-          "entities": ["stock-item", "store"]
+          "entities": ["stock-item", "store"],
+          "presets": ["starved stores", "surplus stores", "transfers due"]
         }
       ],
       "access": "permission",
@@ -9434,7 +9831,8 @@
           ],
           "widgets": ["urgent jobs", "waiting parts", "technicians out"],
           "uses": [],
-          "entities": ["asset", "task"]
+          "entities": ["asset", "task"],
+          "presets": ["urgent jobs", "waiting parts", "technicians out"]
         },
         {
           "name": "equipment",
@@ -9447,7 +9845,8 @@
           ],
           "widgets": ["warranty ending", "frequent failures", "downtime"],
           "uses": [],
-          "entities": ["asset"]
+          "entities": ["asset"],
+          "presets": ["frequent failures"]
         },
         {
           "name": "preventive",
@@ -9460,7 +9859,8 @@
           ],
           "widgets": ["due service", "overdue", "next month load"],
           "uses": [],
-          "entities": ["plan", "asset"]
+          "entities": ["plan", "asset"],
+          "presets": ["overdue", "next month load"]
         },
         {
           "name": "contractors",
@@ -9473,7 +9873,8 @@
           ],
           "widgets": ["on site now", "expiring insurance", "response time"],
           "uses": [],
-          "entities": ["supplier", "contract"]
+          "entities": ["supplier", "contract"],
+          "presets": ["on site now", "response time"]
         },
         {
           "name": "spaces",
@@ -9486,7 +9887,8 @@
           ],
           "widgets": ["free now", "my booking", "crowded floors"],
           "uses": [],
-          "entities": ["asset", "booking"]
+          "entities": ["asset", "booking"],
+          "presets": ["free now", "crowded floors"]
         },
         {
           "name": "energy",
@@ -9499,7 +9901,8 @@
           ],
           "widgets": ["use today", "unusual use", "cost forecast"],
           "uses": [],
-          "entities": ["metric", "store"]
+          "entities": ["metric", "store"],
+          "presets": ["use today", "unusual use", "cost forecast"]
         },
         {
           "name": "safety-walks",
@@ -9512,7 +9915,8 @@
           ],
           "widgets": ["open findings", "next inspection", "repeat issues"],
           "uses": [],
-          "entities": ["task", "document"]
+          "entities": ["task", "document"],
+          "presets": ["open findings", "repeat issues"]
         },
         {
           "name": "keys-and-badges",
@@ -9525,7 +9929,8 @@
           ],
           "widgets": ["unreturned", "expiring", "visitors today"],
           "uses": [],
-          "entities": ["asset", "user"]
+          "entities": ["asset", "user"],
+          "presets": ["unreturned", "visitors today"]
         },
         {
           "name": "visitors-log",
@@ -9538,7 +9943,8 @@
           ],
           "widgets": ["expected today", "still inside", "hosts to tell"],
           "uses": [],
-          "entities": ["user", "booking"]
+          "entities": ["user", "booking"],
+          "presets": ["expected today", "still inside", "hosts to tell"]
         },
         {
           "name": "cleaning",
@@ -9551,7 +9957,8 @@
           ],
           "widgets": ["next round", "missed areas", "supplies low"],
           "uses": [],
-          "entities": ["task", "plan"]
+          "entities": ["task", "plan"],
+          "presets": ["supplies low"]
         },
         {
           "name": "spare-supplies",
@@ -9564,7 +9971,8 @@
           ],
           "widgets": ["running out", "pending requests", "monthly spend"],
           "uses": [],
-          "entities": ["stock-item", "requisition"]
+          "entities": ["stock-item", "requisition"],
+          "presets": ["running out", "pending requests", "monthly spend"]
         },
         {
           "name": "building-incidents",
@@ -9577,7 +9985,8 @@
           ],
           "widgets": ["open incidents", "days since", "near misses"],
           "uses": [],
-          "entities": ["incident", "document"]
+          "entities": ["incident", "document"],
+          "presets": ["open incidents", "near misses"]
         }
       ],
       "access": "permission",
@@ -9600,7 +10009,8 @@
           ],
           "widgets": ["open findings", "severity mix", "actions overdue"],
           "uses": [],
-          "entities": ["task", "incident"]
+          "entities": ["task", "incident"],
+          "presets": ["open findings", "severity mix", "actions overdue"]
         },
         {
           "name": "inspection-plans",
@@ -9617,7 +10027,8 @@
             "new versions"
           ],
           "uses": [],
-          "entities": ["plan", "category"]
+          "entities": ["plan", "category"],
+          "presets": ["uncovered categories", "due inspections"]
         },
         {
           "name": "incoming",
@@ -9630,7 +10041,8 @@
           ],
           "widgets": ["batches waiting", "failing supplier", "hold area"],
           "uses": [],
-          "entities": ["shipment", "supplier"]
+          "entities": ["shipment", "supplier"],
+          "presets": ["batches waiting", "failing supplier", "hold area"]
         },
         {
           "name": "nonconformities",
@@ -9643,7 +10055,8 @@
           ],
           "widgets": ["cost of quality", "top defect", "repeat defects"],
           "uses": [],
-          "entities": ["incident", "item"]
+          "entities": ["incident", "item"],
+          "presets": ["cost of quality", "top defect", "repeat defects"]
         },
         {
           "name": "corrective-actions",
@@ -9656,7 +10069,8 @@
           ],
           "widgets": ["overdue actions", "awaiting verification", "owners"],
           "uses": [],
-          "entities": ["task", "incident"]
+          "entities": ["task", "incident"],
+          "presets": ["overdue actions", "awaiting verification", "owners"]
         },
         {
           "name": "audits-supplier",
@@ -9669,7 +10083,8 @@
           ],
           "widgets": ["next audit", "low scores", "open findings"],
           "uses": [],
-          "entities": ["report", "supplier"]
+          "entities": ["report", "supplier"],
+          "presets": ["low scores", "open findings"]
         },
         {
           "name": "lab-tests",
@@ -9682,7 +10097,8 @@
           ],
           "widgets": ["failed tests", "expiring reports", "lab turnaround"],
           "uses": [],
-          "entities": ["certificate", "item"]
+          "entities": ["certificate", "item"],
+          "presets": ["failed tests", "lab turnaround"]
         },
         {
           "name": "standards",
@@ -9695,7 +10111,8 @@
           ],
           "widgets": ["changes ahead", "non-covered", "owners"],
           "uses": [],
-          "entities": ["policy", "category"]
+          "entities": ["policy", "category"],
+          "presets": ["non-covered", "owners"]
         },
         {
           "name": "complaint-analysis",
@@ -9712,7 +10129,8 @@
             "open investigations"
           ],
           "uses": [],
-          "entities": ["case", "item"]
+          "entities": ["case", "item"],
+          "presets": ["rising complaints", "open investigations"]
         },
         {
           "name": "batch-tracing",
@@ -9725,7 +10143,8 @@
           ],
           "widgets": ["expiring batches", "traced units", "quarantine"],
           "uses": [],
-          "entities": ["stock-movement", "item"]
+          "entities": ["stock-movement", "item"],
+          "presets": ["expiring batches", "traced units", "quarantine"]
         },
         {
           "name": "authentication-lab",
@@ -9738,7 +10157,8 @@
           ],
           "widgets": ["in the queue", "fakes found", "turnaround"],
           "uses": [],
-          "entities": ["item", "certificate"]
+          "entities": ["item", "certificate"],
+          "presets": ["in the queue", "fakes found"]
         },
         {
           "name": "photo-standards",
@@ -9751,7 +10171,8 @@
           ],
           "widgets": ["failing photos", "guideline views", "resubmitted"],
           "uses": [],
-          "entities": ["media-asset", "policy"]
+          "entities": ["media-asset", "policy"],
+          "presets": ["failing photos", "resubmitted"]
         }
       ],
       "access": "permission",
@@ -9774,7 +10195,8 @@
           ],
           "widgets": ["emissions trend", "goal gap", "next report"],
           "uses": [],
-          "entities": ["metric", "goal"]
+          "entities": ["metric", "goal"],
+          "presets": ["emissions trend"]
         },
         {
           "name": "emissions",
@@ -9787,7 +10209,8 @@
           ],
           "widgets": ["largest source", "data gaps", "year to date"],
           "uses": [],
-          "entities": ["metric", "shipment"]
+          "entities": ["metric", "shipment"],
+          "presets": ["largest source", "data gaps", "year to date"]
         },
         {
           "name": "product-footprint",
@@ -9800,7 +10223,8 @@
           ],
           "widgets": ["missing data", "best in class", "claims to check"],
           "uses": [],
-          "entities": ["item", "certificate"]
+          "entities": ["item", "certificate"],
+          "presets": ["missing data", "best in class", "claims to check"]
         },
         {
           "name": "green-claims",
@@ -9813,7 +10237,8 @@
           ],
           "widgets": ["unproven claims", "expiring proof", "flagged listings"],
           "uses": [],
-          "entities": ["certificate", "listing"]
+          "entities": ["certificate", "listing"],
+          "presets": ["unproven claims"]
         },
         {
           "name": "packaging-footprint",
@@ -9826,7 +10251,8 @@
           ],
           "widgets": ["fees due", "recyclable share", "overpacked"],
           "uses": [],
-          "entities": ["item", "report"]
+          "entities": ["item", "report"],
+          "presets": ["fees due", "recyclable share", "overpacked"]
         },
         {
           "name": "circular",
@@ -9839,7 +10265,8 @@
           ],
           "widgets": ["waiting valuation", "resale value", "items diverted"],
           "uses": [],
-          "entities": ["item", "order"]
+          "entities": ["item", "order"],
+          "presets": ["waiting valuation", "resale value"]
         },
         {
           "name": "supplier-footprint",
@@ -9852,7 +10279,8 @@
           ],
           "widgets": ["overdue suppliers", "highest impact", "improved"],
           "uses": [],
-          "entities": ["supplier", "form"]
+          "entities": ["supplier", "form"],
+          "presets": ["overdue suppliers", "highest impact"]
         },
         {
           "name": "offsets",
@@ -9865,7 +10293,8 @@
           ],
           "widgets": ["balance left", "project mix", "customer contributions"],
           "uses": [],
-          "entities": ["payment", "certificate"]
+          "entities": ["payment", "certificate"],
+          "presets": ["balance left", "project mix", "customer contributions"]
         },
         {
           "name": "low-impact-delivery",
@@ -9878,7 +10307,8 @@
           ],
           "widgets": ["chosen green", "saved emissions", "eligible lanes"],
           "uses": [],
-          "entities": ["carrier", "business-rule"]
+          "entities": ["carrier", "business-rule"],
+          "presets": ["chosen green", "saved emissions", "eligible lanes"]
         },
         {
           "name": "repairability",
@@ -9891,7 +10321,8 @@
           ],
           "widgets": ["parts available", "low scores", "requests"],
           "uses": [],
-          "entities": ["item", "document"]
+          "entities": ["item", "document"],
+          "presets": ["low scores", "requests"]
         },
         {
           "name": "waste",
@@ -9904,7 +10335,8 @@
           ],
           "widgets": ["sorting errors", "next collection", "cost of waste"],
           "uses": [],
-          "entities": ["metric", "store"]
+          "entities": ["metric", "store"],
+          "presets": ["sorting errors", "cost of waste"]
         },
         {
           "name": "disclosures",
@@ -9917,7 +10349,8 @@
           ],
           "widgets": ["missing data points", "due date", "assurance state"],
           "uses": [],
-          "entities": ["report", "document"]
+          "entities": ["report", "document"],
+          "presets": ["missing data points", "assurance state"]
         }
       ],
       "access": "permission",
@@ -9940,7 +10373,8 @@
           ],
           "widgets": ["cash today", "low balances", "pending moves"],
           "uses": [],
-          "entities": ["bank-transaction", "metric"]
+          "entities": ["bank-transaction", "metric"],
+          "presets": ["cash today", "low balances", "pending moves"]
         },
         {
           "name": "cash-forecast",
@@ -9953,7 +10387,8 @@
           ],
           "widgets": ["next shortfall", "inflows", "outflows"],
           "uses": [],
-          "entities": ["plan", "ledger-entry"]
+          "entities": ["plan", "ledger-entry"],
+          "presets": ["inflows", "outflows"]
         },
         {
           "name": "payment-approvals",
@@ -9966,7 +10401,8 @@
           ],
           "widgets": ["awaiting two signatures", "cut-off time", "batch total"],
           "uses": [],
-          "entities": ["payment", "approval-rule"]
+          "entities": ["payment", "approval-rule"],
+          "presets": ["awaiting two signatures", "batch total"]
         },
         {
           "name": "credit-risk",
@@ -9979,7 +10415,8 @@
           ],
           "widgets": ["watch list", "overdue exposure", "reviews due"],
           "uses": [],
-          "entities": ["company", "metric"]
+          "entities": ["company", "metric"],
+          "presets": ["watch list", "overdue exposure", "reviews due"]
         },
         {
           "name": "collections-agency",
@@ -9992,7 +10429,8 @@
           ],
           "widgets": ["promises due", "recovered", "write-offs"],
           "uses": [],
-          "entities": ["invoice", "partner"]
+          "entities": ["invoice", "partner"],
+          "presets": ["write-offs"]
         },
         {
           "name": "chargebacks",
@@ -10005,7 +10443,8 @@
           ],
           "widgets": ["respond by", "at-risk amount", "ratio alert"],
           "uses": [],
-          "entities": ["payment", "claim"]
+          "entities": ["payment", "claim"],
+          "presets": ["at-risk amount"]
         },
         {
           "name": "payment-providers",
@@ -10018,7 +10457,8 @@
           ],
           "widgets": ["cheapest route", "decline rate", "outages"],
           "uses": [],
-          "entities": ["partner", "rate-card"]
+          "entities": ["partner", "rate-card"],
+          "presets": ["cheapest route", "decline rate", "outages"]
         },
         {
           "name": "loans",
@@ -10031,7 +10471,8 @@
           ],
           "widgets": ["headroom", "next interest", "covenants"],
           "uses": [],
-          "entities": ["contract", "ledger-entry"]
+          "entities": ["contract", "ledger-entry"],
+          "presets": ["headroom", "covenants"]
         },
         {
           "name": "guarantees",
@@ -10044,7 +10485,8 @@
           ],
           "widgets": ["expiring", "committed amount", "claims"],
           "uses": [],
-          "entities": ["document", "company"]
+          "entities": ["document", "company"],
+          "presets": ["committed amount", "claims"]
         },
         {
           "name": "currency-conversion",
@@ -10057,7 +10499,8 @@
           ],
           "widgets": ["best rate today", "spread paid", "scheduled"],
           "uses": [],
-          "entities": ["bank-transaction", "market"]
+          "entities": ["bank-transaction", "market"],
+          "presets": ["spread paid", "scheduled"]
         },
         {
           "name": "fraud-payments",
@@ -10070,7 +10513,8 @@
           ],
           "widgets": ["held payments", "false declines", "loss rate"],
           "uses": [],
-          "entities": ["abuse-report", "payment"]
+          "entities": ["abuse-report", "payment"],
+          "presets": ["held payments", "false declines"]
         },
         {
           "name": "period-close",
@@ -10083,7 +10527,8 @@
           ],
           "widgets": ["days to close", "blockers", "my tasks"],
           "uses": [],
-          "entities": ["task", "ledger-account"]
+          "entities": ["task", "ledger-account"],
+          "presets": ["blockers", "my tasks"]
         }
       ],
       "access": "permission",
@@ -10106,7 +10551,8 @@
           ],
           "widgets": ["next visit", "technician on the way", "visit history"],
           "uses": [],
-          "entities": ["booking", "task"]
+          "entities": ["booking", "task"],
+          "presets": ["technician on the way", "visit history"]
         },
         {
           "name": "dispatch",
@@ -10119,7 +10565,8 @@
           ],
           "widgets": ["gaps today", "running late", "travel time"],
           "uses": [],
-          "entities": ["route", "booking"]
+          "entities": ["route", "booking"],
+          "presets": ["gaps today", "running late", "travel time"]
         },
         {
           "name": "technicians",
@@ -10132,7 +10579,8 @@
           ],
           "widgets": ["available now", "expiring skills", "ratings"],
           "uses": [],
-          "entities": ["user", "certificate"]
+          "entities": ["user", "certificate"],
+          "presets": ["available now", "ratings"]
         },
         {
           "name": "service-catalog",
@@ -10145,7 +10593,8 @@
           ],
           "widgets": ["popular service", "duration accuracy", "add-ons"],
           "uses": [],
-          "entities": ["plan", "price"]
+          "entities": ["plan", "price"],
+          "presets": ["duration accuracy", "add-ons"]
         },
         {
           "name": "site-surveys",
@@ -10158,7 +10607,8 @@
           ],
           "widgets": ["surveys pending", "access notes", "hazards"],
           "uses": [],
-          "entities": ["form", "address"]
+          "entities": ["form", "address"],
+          "presets": ["surveys pending", "access notes"]
         },
         {
           "name": "installation-jobs",
@@ -10171,7 +10621,8 @@
           ],
           "widgets": ["today's installs", "missing parts", "sign-off pending"],
           "uses": [],
-          "entities": ["task", "order"]
+          "entities": ["task", "order"],
+          "presets": ["today's installs", "missing parts", "sign-off pending"]
         },
         {
           "name": "parts-on-van",
@@ -10184,7 +10635,8 @@
           ],
           "widgets": ["low on van", "parts used", "reorder"],
           "uses": [],
-          "entities": ["stock-item", "vehicle"]
+          "entities": ["stock-item", "vehicle"],
+          "presets": ["low on van", "parts used", "reorder"]
         },
         {
           "name": "service-contracts",
@@ -10210,7 +10662,8 @@
           ],
           "widgets": ["quotes today", "acceptance", "follow-ups"],
           "uses": [],
-          "entities": ["quote", "task"]
+          "entities": ["quote", "task"],
+          "presets": ["quotes today", "follow-ups"]
         },
         {
           "name": "visit-payments",
@@ -10223,7 +10676,8 @@
           ],
           "widgets": ["unpaid visits", "taken today", "disputes"],
           "uses": [],
-          "entities": ["payment", "invoice"]
+          "entities": ["payment", "invoice"],
+          "presets": ["unpaid visits", "taken today", "disputes"]
         },
         {
           "name": "customer-ratings",
@@ -10236,7 +10690,8 @@
           ],
           "widgets": ["average score", "low ratings", "praise"],
           "uses": [],
-          "entities": ["review", "booking"]
+          "entities": ["review", "booking"],
+          "presets": ["low ratings"]
         },
         {
           "name": "remote-help",
@@ -10249,7 +10704,8 @@
           ],
           "widgets": ["waiting customers", "saved visits", "session length"],
           "uses": [],
-          "entities": ["conversation", "booking"]
+          "entities": ["conversation", "booking"],
+          "presets": ["waiting customers", "saved visits", "session length"]
         }
       ],
       "access": "signed-in",

@@ -73,13 +73,14 @@ for (const library of plan.values()) {
 
 if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
 console.log(`${written} libraries generated`);
-// What a source says is data, not something to translate.
-writeTexts([...touched].filter((folder) => folder !== 'sources'));
 // The map can already plan a page that nobody has described yet.
 await writeFirstRows(root).catch(({ message }) =>
   console.warn(`The first rows of lists stay as they are: ${message}`),
 );
 await import('../libraries/sync.mjs');
+// After the registrations, which hold the texts of presets. What a source says is
+// data, not something to translate.
+writeTexts([...touched].filter((folder) => folder !== 'sources'));
 
 /** An empty `index.ts` from `npm run libraries` counts as new. */
 function stateOf(folder) {

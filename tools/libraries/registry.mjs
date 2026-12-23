@@ -7,6 +7,7 @@
  * changes its own area and nothing else.
  */
 import { dirname, join } from 'node:path';
+import { presetOf } from '../generate/areas/widgets.mjs';
 import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
 import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
 import { studioBlocks } from './blocks.mjs';
@@ -65,7 +66,21 @@ export function registryFiles(root) {
     })),
   );
 
-  const { modules, pages, widgets, ...sharedBlocks } = studioBlocks(libraries);
+  /** A preset is there as soon as the plan says so. There is nothing to build. */
+  const presetIn = (area, domain, widget) => {
+    if (!domain.presets?.includes(widget)) return undefined;
+    const found = presetOf(area.name, domain.name, widget);
+    if (!found)
+      problems.push(
+        `${area.name}/${domain.name}/${slug(widget)} is a preset, but does more than one can`,
+      );
+    return found;
+  };
+
+  const { modules, pages, widgets, ...sharedBlocks } = studioBlocks({
+    ...libraries,
+    presetIn,
+  });
   const registered = map.areas.filter((area) => {
     const file = areaFiles(area);
     Object.assign(files, file);
@@ -87,25 +102,27 @@ export const areas: readonly AreaRegistration[] = [${registered.map(areaName).jo
     const loads = [];
     for (const domain of area.domains) {
       const path = `${area.name}/${domain.name}`;
-      const found = domain.widgets.filter((widget) =>
-        has(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`),
+      const found = domain.widgets.filter(
+        (widget) =>
+          presetIn(area, domain, widget) ??
+          has(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`),
       );
       if (!found.length) continue;
       widgets.push(
         `'${domain.name}': [${found.map((widget) => `'${slug(widget)}'`)}]`,
       );
       for (const widget of found) {
-        const from = load(
-          `${path}/widget-${slug(widget)}`,
-          `${pascal(widget)}Widget`,
-        );
+        const like = presetIn(area, domain, widget);
+        const from = like
+          ? `preset('${like.like}', ${JSON.stringify(like.options)})`
+          : load(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`);
         loads.push(`'${domain.name}/${slug(widget)}': ${from}`);
       }
     }
     if (loads.length) {
       own[`${src}/lib/widgets.ts`] =
         `${HEADER}import { WidgetLoads } from '@marketplace/core/areas/util';
-
+${loads.some((one) => one.includes(': preset(')) ? "import { preset } from '@marketplace/core/widgets/util';\n" : ''}
 export const loads: WidgetLoads = {${loads.join(',\n')}};
 `;
     }

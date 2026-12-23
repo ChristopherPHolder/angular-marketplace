@@ -7,6 +7,7 @@ import { arrange } from '../looks.mjs';
 import { number, quote, text } from '../options.mjs';
 import { namesOf, several } from './about.mjs';
 import { WITH_HEADING, family } from './dress.mjs';
+import { listPreset } from './presets.mjs';
 
 const VIEWS = {
   card: 'card',
@@ -96,7 +97,10 @@ function inOrder(entity, { sort = '', with: own = '' }) {
  * @param say.views by design: a view of the entity instead of the usual one
  * @param say.arrangements by design: the look to use instead of the one with its name
  */
-export const collection = family((at, say) => {
+export const collection = (say) =>
+  Object.assign(collected(say), { preset: (at) => listPreset(at, say) });
+
+const collected = family((at, say) => {
   const entity = entityOf(say.entity);
   const { plural, variable } = namesOf(entity);
   const id =

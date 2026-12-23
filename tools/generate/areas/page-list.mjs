@@ -166,7 +166,11 @@ function pagePart(at) {
     'found.items',
     link,
     isBrowsing
-      ? arranged(entity, 'grid', { items: 'found.items', label: `'${entity.labelMany}'`, link })
+      ? arranged(entity, 'grid', {
+          items: 'found.items',
+          label: `'${entity.labelMany}'`,
+          link,
+        })
       : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`,
   );
   const settings = [

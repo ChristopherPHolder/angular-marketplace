@@ -55,6 +55,10 @@ export const hasView = ({ name }, view) =>
 
 export const isArrangement = (look) => look in USUAL;
 
+/** The arrangement behind a look, unless it takes another view than a row or a card. */
+export const arrangementOf = (look) =>
+  ['row', 'card'].includes(USUAL[look]?.view) ? USUAL[look].like : undefined;
+
 /**
  * @param look a name from `USUAL`
  * @param of.items the expression for them, such as `listings()`

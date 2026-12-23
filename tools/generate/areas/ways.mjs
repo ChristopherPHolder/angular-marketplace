@@ -4,7 +4,9 @@ import { waysOf } from '../entities/ways.mjs';
 import { many } from './stores.mjs';
 
 const has = (entity) =>
-  ENTITIES[entity.name] && !entity.labelOnly ? waysOf(entityOf(entity.name)) : undefined;
+  ENTITIES[entity.name] && !entity.labelOnly
+    ? waysOf(entityOf(entity.name))
+    : undefined;
 
 /**
  * Around a list, so the usual one is the first way of looking.
