@@ -744,8 +744,6 @@ export const selling: Words = {
   'Leaves on the same day': 'Sale el mismo día',
   'Copy {name}': 'Copiar {name}',
   'Add a profile': 'Añadir un perfil',
-  'Say once how you send small parcels, furniture or letters. Your listings take it from here.':
-    'Di una vez cómo envías paquetes pequeños, muebles o cartas. Tus anuncios lo toman de aquí.',
   'Copy of {name}': 'Copia de {name}',
   'Where they live': 'Dónde viven',
   'An order of {amount}': 'Un pedido de {amount}',
@@ -867,4 +865,7 @@ export const selling: Words = {
   'They can ask us to look at it. Then we decide.':
     'Puede pedirnos que lo revisemos. Entonces decidimos.',
   'Give it a name you find again': 'Dale un nombre que vuelvas a encontrar',
+  'Write down once how you send small parcels, furniture or letters, and where to.':
+    'Apunta una vez cómo envías paquetes pequeños, muebles o cartas, y adónde.',
+  'Usual: {low} to {high}': 'Habitual: de {low} a {high}',
 };
