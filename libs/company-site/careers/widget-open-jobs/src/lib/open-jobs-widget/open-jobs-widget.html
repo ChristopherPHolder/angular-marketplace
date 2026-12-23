@@ -98,10 +98,10 @@
                 </div>
                 <div class="facts">
                   <p>
-                    {{ job.city }}, {{ job.workplace | choice: workplaces }}
+                    {{ job.city }} · {{ job.workplace | choice: workplaces }}
                   </p>
                   <p>
-                    {{ job.kind | choice: kinds }}, {{ job.payFrom | money }}–{{
+                    {{ job.kind | choice: kinds }} · {{ job.payFrom | money }}–{{
                       job.payTo | money
                     }}
                   </p>
