@@ -704,4 +704,6 @@ export const orders: Words = {
   'What you get': 'Was Sie bekommen',
   'What you spent lately': 'Was Sie zuletzt ausgegeben haben',
   'Your claims': 'Ihre Beschwerden',
+  'days left': 'Tage übrig',
+  'months left': 'Monate übrig',
 };

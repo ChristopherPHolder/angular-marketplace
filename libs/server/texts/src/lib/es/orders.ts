@@ -680,4 +680,6 @@ export const orders: Words = {
   'What you get': 'Lo que recibes',
   'What you spent lately': 'Lo que gastaste últimamente',
   'Your claims': 'Tus reclamaciones',
+  'days left': 'días restantes',
+  'months left': 'meses restantes',
 };
