@@ -1,0 +1,116 @@
+<core-page-layout page="selling/sales/sale" [context]="{ orderId: id() }">
+  @if (order.hasValue()) {
+    @let shown = order.value();
+    <ng-template coreSlot="summary">
+      <a class="back" coreMarketLink="selling/sales">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ 'Sales' | text }}
+      </a>
+      <div class="names">
+        <h1>{{ shown.number }}</h1>
+        <entity-order-label [order]="shown" />
+        @if (by(); as day) {
+          <selling-due [at]="day" />
+        }
+      </div>
+      <core-status-way
+        [status]="shown.status"
+        [statuses]="statuses"
+        [way]="way()"
+      />
+      @if (steps().length) {
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="work.isBusy()"
+          (chosen)="move($event)"
+        />
+      }
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (problems().length) {
+        <section class="problems">
+          <h2>{{ 'Your buyer isn’t happy with it' | text }}</h2>
+          <ul>
+            @for (claim of problems(); track claim.id) {
+              <li>
+                @if (canDecide()) {
+                  <a
+                    dsLink
+                    [coreMarketLink]="
+                      'selling/returns-received/return-decision/' + claim.id
+                    "
+                    >{{ claim | claimTitle }}</a
+                  >
+                } @else {
+                  {{ claim | claimTitle }}
+                }
+                <entity-claim-label [claim]="claim" />
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <section>
+        <h2>{{ (isPacking() ? 'What goes into the box' : 'Items') | text }}</h2>
+        <ul class="lines">
+          @for (line of shown.lines; track $index) {
+            <li>
+              <selling-sale-line
+                [line]="line"
+                [packing]="isPacking()"
+                [isPacked]="packed().has($index)"
+                (isPackedChange)="pack($index, $event)"
+              />
+            </li>
+          }
+        </ul>
+        @if (isPacking() && packed().size === shown.lines.length) {
+          <p role="status">
+            {{ 'Everything is in. Put the packing slip on top.' | text }}
+          </p>
+        }
+      </section>
+      <div class="papers">
+        <button dsButton variant="secondary" type="button" (click)="print()">
+          {{ 'Print the packing slip' | text }}
+        </button>
+        @if (canLabel()) {
+          <a
+            dsButton
+            coreMarketLink="selling/shipping/shipping-labels"
+            [marketLinkParams]="{ orders: shown.id }"
+            >{{ 'Make the shipping label' | text }}</a
+          >
+        }
+      </div>
+      @if (paper(); as slip) {
+        <core-packing-slip class="slip" [document]="slip" />
+      }
+      @if (parcels().length) {
+        <section>
+          <h2>{{ 'Parcels' | text }}</h2>
+          <div class="parcels">
+            @for (parcel of parcels(); track parcel.id) {
+              <entity-shipment-card [shipment]="parcel" />
+            }
+          </div>
+        </section>
+      }
+    </ng-template>
+    <ng-template coreSlot="side">
+      <selling-sale-about [order]="shown" />
+      <selling-sale-money [order]="shown" [arrivedAt]="arrivedAt()" />
+    </ng-template>
+  } @else if (order.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>
