@@ -4352,10 +4352,22 @@
         },
         {
           "name": "fraud",
-          "pages": ["fraud alerts", "fraud case"],
+          "pages": ["fraud alerts", "fraud case", "fraud rules"],
           "widgets": ["risk score"],
-          "uses": ["people"],
-          "entities": ["user", "payment"]
+          "uses": [],
+          "entities": ["user", "payment", "order", "address"],
+          "util": true,
+          "needs": [
+            "activity",
+            "charts",
+            "editor",
+            "localization",
+            "notifications",
+            "permissions",
+            "processes",
+            "session",
+            "tables"
+          ]
         },
         {
           "name": "support-desk",
