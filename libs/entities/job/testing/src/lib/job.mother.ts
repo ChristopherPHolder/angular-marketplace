@@ -108,7 +108,7 @@ function create(n: number): Job {
     managerId: `demo:${(n % 7) + 1}`,
     managerName: pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
     places: between(1, 3, n),
-    applicants: between(0, 40, n),
+    applicants: n % 4 === 3 ? undefined : between(0, 40, n),
     startsAt: n % 4 === 3 ? undefined : daysFromStart(between(1, 90, n)),
     publishedAt: n % 4 === 3 ? undefined : daysFromStart(between(-60, 0, n)),
     closesAt: n % 4 === 3 ? undefined : daysFromStart(between(1, 45, n)),

@@ -31,7 +31,6 @@ const job: Job = {
   managerId: 'demo:1',
   managerName: 'Somebody',
   places: 1,
-  applicants: 0,
 };
 
 describe(readJob, () => {
@@ -46,7 +45,7 @@ describe(readJob, () => {
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readJob({ ...job, startsAt: Symbol() })).toEqual(job);
+    expect(readJob({ ...job, applicants: Symbol() })).toEqual(job);
   });
 });
 

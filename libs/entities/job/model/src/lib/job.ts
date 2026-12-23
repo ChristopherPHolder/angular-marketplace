@@ -40,7 +40,7 @@ export interface Job {
   readonly managerId: string;
   readonly managerName: string;
   readonly places: number;
-  readonly applicants: number;
+  readonly applicants?: number;
   readonly startsAt?: string;
   readonly publishedAt?: string;
   readonly closesAt?: string;

@@ -51,9 +51,9 @@ const read = object<Job>(
     managerId: text,
     managerName: text,
     places: number,
-    applicants: number,
   },
   {
+    applicants: number,
     startsAt: moment,
     publishedAt: moment,
     closesAt: moment,

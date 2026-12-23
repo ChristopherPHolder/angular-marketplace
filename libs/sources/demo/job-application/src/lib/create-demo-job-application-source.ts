@@ -70,7 +70,7 @@ export function createDemoJobApplicationSource(
     made: (jobApplication) => {
       const jobs = demo.opened<Job>('job');
       const job = jobs?.get(jobApplication.jobId);
-      if (job) jobs?.put({ ...job, applicants: job.applicants + 1 });
+      if (job) jobs?.put({ ...job, applicants: (job.applicants ?? 0) + 1 });
     },
   });
 }

@@ -89,7 +89,7 @@ export const MARKETING_ENTITIES = {
       ]),
       reference('managerId', 'Who decides', 'user'),
       number('places', 'How many people', { range: [1, 3] }),
-      number('applicants', 'Applicants', { ...system, range: [0, 40] }),
+      number('applicants', 'Applicants', { ...system, ...optional, range: [0, 40] }),
       date('startsAt', 'Starts', { ...optional, ...future(90) }),
       date('publishedAt', 'Published', { ...own, ...past(60) }),
       date('closesAt', 'Apply until', { ...optional, ...future(45) }),

@@ -123,7 +123,7 @@ export const MARKETING_DEMO_ENTITIES = {
       if (wanted && !isJobTaking(wanted, demo.now())) throw new ApiError(409, 'Nobody can apply for this job any more');`,
     made: `const jobs = demo.opened<Job>('job');
       const job = jobs?.get(jobApplication.jobId);
-      if (job) jobs?.put({ ...job, applicants: job.applicants + 1 });`,
+      if (job) jobs?.put({ ...job, applicants: (job.applicants ?? 0) + 1 });`,
     imports: [`import { isJobTaking, type Job } from '@marketplace/entities/job/model';`],
     problem: 'applicationProblem(after)',
     uses: ['applicationProblem'],

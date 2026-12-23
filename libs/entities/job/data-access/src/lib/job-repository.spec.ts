@@ -40,7 +40,6 @@ const job: Job = {
   managerId: 'demo:1',
   managerName: 'Somebody',
   places: 1,
-  applicants: 0,
 };
 const createMany = (count: number) =>
   Array.from({ length: count }, (_, index) => ({

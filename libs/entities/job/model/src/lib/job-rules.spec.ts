@@ -38,7 +38,6 @@ const job: Job = {
   managerId: 'demo:1',
   managerName: 'Somebody',
   places: 1,
-  applicants: 0,
 };
 const create = (changes: Partial<Job> = {}): Job => ({ ...job, ...changes });
 
