@@ -4,7 +4,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Build on top of the platform (home). The routes.
 - [home/feature-developer-home](home/feature-developer-home/README.md): Build on top of the platform (home). The "developer home" page.
-- [home/widget-requests-today](home/widget-requests-today/README.md): Build on top of the platform (home). The "requests today" widget.
 - [home/data-access](home/data-access/README.md): Build on top of the platform (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Build on top of the platform (home). Fakes and sample data for tests.
 - [docs/feature-shell](docs/feature-shell/README.md): Build on top of the platform (docs). The routes.
@@ -28,13 +27,11 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [webhooks/feature-webhooks](webhooks/feature-webhooks/README.md): Build on top of the platform (webhooks). The "webhooks" page.
 - [webhooks/feature-webhook](webhooks/feature-webhook/README.md): Build on top of the platform (webhooks). The "webhook" page.
 - [webhooks/feature-add-a-webhook](webhooks/feature-add-a-webhook/README.md): Build on top of the platform (webhooks). The "add a webhook" page.
-- [webhooks/widget-failed-webhooks](webhooks/widget-failed-webhooks/README.md): Build on top of the platform (webhooks). The "failed webhooks" widget.
 - [webhooks/data-access](webhooks/data-access/README.md): Build on top of the platform (webhooks). Loads, keeps and changes it.
 - [webhooks/testing](webhooks/testing/README.md): Build on top of the platform (webhooks). Fakes and sample data for tests.
 - [request-log/feature-shell](request-log/feature-shell/README.md): Build on top of the platform (request log). The routes.
 - [request-log/feature-request-log](request-log/feature-request-log/README.md): Build on top of the platform (request log). The "request log" page.
 - [request-log/feature-request-details](request-log/feature-request-details/README.md): Build on top of the platform (request log). The "request details" page.
-- [request-log/widget-error-rate](request-log/widget-error-rate/README.md): Build on top of the platform (request log). The "error rate" widget.
 - [request-log/data-access](request-log/data-access/README.md): Build on top of the platform (request log). Loads, keeps and changes it.
 - [request-log/testing](request-log/testing/README.md): Build on top of the platform (request log). Fakes and sample data for tests.
 - [my-apps/feature-shell](my-apps/feature-shell/README.md): Build on top of the platform (my apps). The routes.
@@ -47,13 +44,11 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [app-store/feature-app-store](app-store/feature-app-store/README.md): Build on top of the platform (app store). The "app store" page.
 - [app-store/feature-app-page](app-store/feature-app-page/README.md): Build on top of the platform (app store). The "app page" page.
 - [app-store/feature-install-an-app](app-store/feature-install-an-app/README.md): Build on top of the platform (app store). The "install an app" page.
-- [app-store/widget-featured-apps](app-store/widget-featured-apps/README.md): Build on top of the platform (app store). The "featured apps" widget.
 - [app-store/data-access](app-store/data-access/README.md): Build on top of the platform (app store). Loads, keeps and changes it.
 - [app-store/testing](app-store/testing/README.md): Build on top of the platform (app store). Fakes and sample data for tests.
 - [installed-apps/feature-shell](installed-apps/feature-shell/README.md): Build on top of the platform (installed apps). The routes.
 - [installed-apps/feature-installed-apps](installed-apps/feature-installed-apps/README.md): Build on top of the platform (installed apps). The "installed apps" page.
 - [installed-apps/feature-app-settings](installed-apps/feature-app-settings/README.md): Build on top of the platform (installed apps). The "app settings" page.
-- [installed-apps/widget-app-updates](installed-apps/widget-app-updates/README.md): Build on top of the platform (installed apps). The "app updates" widget.
 - [installed-apps/data-access](installed-apps/data-access/README.md): Build on top of the platform (installed apps). Loads, keeps and changes it.
 - [installed-apps/testing](installed-apps/testing/README.md): Build on top of the platform (installed apps). Fakes and sample data for tests.
 - [app-review/feature-shell](app-review/feature-shell/README.md): Build on top of the platform (app review). The routes.

@@ -104,7 +104,7 @@ function textsInTemplate(template) {
 
 /** What the value of such a property says is for people. */
 const FOR_PEOPLE =
-  /^(answer|by|done|empty|heading|help|hint|label|message|name|note|placeholder|says|submit|submitLabel|text|title|what|why|work)$/i;
+  /^(answer|by|done|empty|heading|help|hint|label|message|name|note|partLabel|placeholder|says|submit|submitLabel|text|title|valueLabel|what|why|work)$/i;
 /** These hold names of other things, also when they look like words. */
 const FOR_CODE =
   /^(attribute|design|icon|kind|link|path|page|selector|sort|status|styles|template|tone|type|value|whenEmpty)$/;

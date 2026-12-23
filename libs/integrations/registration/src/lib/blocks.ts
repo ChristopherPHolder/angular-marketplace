@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/home/sync-volume',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'integrations/home/expiring-credentials',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/connector-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/connector-catalog/most-used',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/connector-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/connector-catalog/deprecated',
@@ -636,6 +640,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/connector-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/sync-jobs/running-now',
@@ -643,6 +648,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/sync-jobs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/sync-jobs/next-run',
@@ -671,6 +677,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/field-mappings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/field-mappings/last-change',
@@ -678,6 +685,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/field-mappings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/error-queue/queue-depth',
@@ -685,6 +693,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/error-queue',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'integrations/error-queue/oldest-error',
@@ -706,6 +715,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/erp',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/erp/last-posting',
@@ -713,6 +723,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/erp',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/erp/mismatched-totals',
@@ -727,6 +738,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/edi',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/edi/rejected-messages',
@@ -741,6 +753,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/edi',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/files/missing-file',
@@ -769,6 +782,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/events-stream',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/events-stream/events-per-minute',
@@ -783,6 +797,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/events-stream',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/api-usage/top-consumer',
@@ -804,6 +819,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/api-usage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'integrations/environments/drift-found',
@@ -818,6 +834,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/environments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/environments/last-release',
@@ -825,6 +842,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/environments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/monitoring/open-alerts',
@@ -832,6 +850,7 @@ export const blocks: AreaBlocks = {
       module: 'integrations/monitoring',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'integrations/monitoring/uptime-today',
@@ -848,14 +867,5 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgetSettings: {
-    'integrations/connector-catalog/deprecated': () =>
-      import(
-        '@marketplace/integrations/connector-catalog/widget-deprecated'
-      ).then((m) => m.deprecatedSettings),
-    'integrations/edi/unacknowledged': () =>
-      import('@marketplace/integrations/edi/widget-unacknowledged').then(
-        (m) => m.unacknowledgedSettings,
-      ),
-  },
+  widgetSettings: {},
 };

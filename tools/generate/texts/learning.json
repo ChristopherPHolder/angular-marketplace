@@ -98,7 +98,7 @@
     "No courses yet": "catalog/feature-all-courses",
     "No progress in courses yet": "certificates/feature-my-certificates",
     "No webinar is planned": "webinars/widget-next-webinar",
-    "Nobody is behind": "groups/widget-overdue-courses",
+    "Nobody is behind": "registration",
     "Note": "webinars/feature-webinar",
     "Nothing here yet": "groups/feature-learning-groups",
     "Nothing to practise": "exercises/widget-question-of-the-day",
@@ -107,7 +107,7 @@
     "One answer": "course-editor/feature-question-editor",
     "One idea for each lesson, short enough to finish.": "course-editor/feature-lesson-editor",
     "One lesson at a time.": "registration",
-    "Overdue courses": "groups/widget-overdue-courses",
+    "Overdue courses": "registration",
     "Part one": "exams/feature-exam",
     "Part two": "exams/feature-exam",
     "Path progress": "paths/widget-path-progress",
@@ -197,7 +197,7 @@
   },
   "studio": {
     "Heading": "catalog/widget-course-tip",
-    "How many at most": "groups/widget-overdue-courses",
+    "How many at most": "home/widget-continue-learning",
     "Text of the link": "catalog/widget-course-tip",
     "When there is nothing to show": "catalog/widget-course-tip"
   }

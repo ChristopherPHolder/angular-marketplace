@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-expansion-results](feature-expansion-results/README.md): Recruit sellers, bring them on and help them grow (expansion). The "expansion results" page.
 - [feature-copy-listings-to-a-market](feature-copy-listings-to-a-market/README.md): Recruit sellers, bring them on and help them grow (expansion). The "copy listings to a market" page.
 - [widget-ready-sellers](widget-ready-sellers/README.md): Recruit sellers, bring them on and help them grow (expansion). The "ready sellers" widget.
-- [widget-blocked-expansions](widget-blocked-expansions/README.md): Recruit sellers, bring them on and help them grow (expansion). The "blocked expansions" widget.
 - [widget-new-revenue](widget-new-revenue/README.md): Recruit sellers, bring them on and help them grow (expansion). The "new revenue" widget.
 - [data-access](data-access/README.md): Recruit sellers, bring them on and help them grow (expansion). Loads, keeps and changes it.
 - [testing](testing/README.md): Recruit sellers, bring them on and help them grow (expansion). Fakes and sample data for tests.

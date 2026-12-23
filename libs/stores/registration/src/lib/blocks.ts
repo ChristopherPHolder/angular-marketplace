@@ -287,6 +287,7 @@ export const blocks: AreaBlocks = {
       module: 'stores/tills',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'stores/pickup-desk/waiting-pickups',
@@ -294,6 +295,7 @@ export const blocks: AreaBlocks = {
       module: 'stores/pickup-desk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'stores/store-stock/stock-in-stores',
@@ -301,6 +303,7 @@ export const blocks: AreaBlocks = {
       module: 'stores/store-stock',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'stores/appointments/next-appointments',

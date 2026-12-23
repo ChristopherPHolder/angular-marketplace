@@ -23,7 +23,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [bank-matching/feature-shell](bank-matching/feature-shell/README.md): Know what is owed, paid and left (bank matching). The routes.
 - [bank-matching/feature-bank-transactions](bank-matching/feature-bank-transactions/README.md): Know what is owed, paid and left (bank matching). The "bank transactions" page.
 - [bank-matching/feature-match-a-payment](bank-matching/feature-match-a-payment/README.md): Know what is owed, paid and left (bank matching). The "match a payment" page.
-- [bank-matching/widget-unmatched-payments](bank-matching/widget-unmatched-payments/README.md): Know what is owed, paid and left (bank matching). The "unmatched payments" widget.
 - [bank-matching/data-access](bank-matching/data-access/README.md): Know what is owed, paid and left (bank matching). Loads, keeps and changes it.
 - [bank-matching/testing](bank-matching/testing/README.md): Know what is owed, paid and left (bank matching). Fakes and sample data for tests.
 - [receivables/feature-shell](receivables/feature-shell/README.md): Know what is owed, paid and left (receivables). The routes.
@@ -60,7 +59,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [budgets/feature-budgets](budgets/feature-budgets/README.md): Know what is owed, paid and left (budgets). The "budgets" page.
 - [budgets/feature-budget](budgets/feature-budget/README.md): Know what is owed, paid and left (budgets). The "budget" page.
 - [budgets/feature-plan-a-budget](budgets/feature-plan-a-budget/README.md): Know what is owed, paid and left (budgets). The "plan a budget" page.
-- [budgets/widget-budget-used](budgets/widget-budget-used/README.md): Know what is owed, paid and left (budgets). The "budget used" widget.
 - [budgets/data-access](budgets/data-access/README.md): Know what is owed, paid and left (budgets). Loads, keeps and changes it.
 - [budgets/testing](budgets/testing/README.md): Know what is owed, paid and left (budgets). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

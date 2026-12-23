@@ -4,14 +4,12 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [today/feature-shell](today/feature-shell/README.md): Buy for a company (today). The routes.
 - [today/feature-company-purchasing](today/feature-company-purchasing/README.md): Buy for a company (today). The "company purchasing" page.
-- [today/widget-company-spending](today/widget-company-spending/README.md): Buy for a company (today). The "company spending" widget.
 - [today/data-access](today/data-access/README.md): Buy for a company (today). Loads, keeps and changes it.
 - [today/testing](today/testing/README.md): Buy for a company (today). Fakes and sample data for tests.
 - [requisitions/feature-shell](requisitions/feature-shell/README.md): Buy for a company (requisitions). The routes.
 - [requisitions/feature-purchase-requests](requisitions/feature-purchase-requests/README.md): Buy for a company (requisitions). The "purchase requests" page.
 - [requisitions/feature-purchase-request](requisitions/feature-purchase-request/README.md): Buy for a company (requisitions). The "purchase request" page.
 - [requisitions/feature-ask-to-buy-something](requisitions/feature-ask-to-buy-something/README.md): Buy for a company (requisitions). The "ask to buy something" page.
-- [requisitions/widget-my-purchase-requests](requisitions/widget-my-purchase-requests/README.md): Buy for a company (requisitions). The "my purchase requests" widget.
 - [requisitions/data-access](requisitions/data-access/README.md): Buy for a company (requisitions). Loads, keeps and changes it.
 - [requisitions/testing](requisitions/testing/README.md): Buy for a company (requisitions). Fakes and sample data for tests.
 - [approvals/feature-shell](approvals/feature-shell/README.md): Buy for a company (approvals). The routes.
@@ -51,7 +49,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [cost-centers/testing](cost-centers/testing/README.md): Buy for a company (cost centers). Fakes and sample data for tests.
 - [spending/feature-shell](spending/feature-shell/README.md): Buy for a company (spending). The routes.
 - [spending/feature-spending-report](spending/feature-spending-report/README.md): Buy for a company (spending). The "spending report" page.
-- [spending/widget-spending-by-team](spending/widget-spending-by-team/README.md): Buy for a company (spending). The "spending by team" widget.
 - [spending/data-access](spending/data-access/README.md): Buy for a company (spending). Loads, keeps and changes it.
 - [spending/testing](spending/testing/README.md): Buy for a company (spending). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

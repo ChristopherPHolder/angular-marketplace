@@ -151,6 +151,22 @@ A widget:
 - never assumes which page, slot or neighbour it has
 - asks for things to happen through actions
 
+### Widgets that are another one with other options
+
+Most lists and counts of records differ only in what they show. They are **presets**: a name, and options for `records/explorer/record-list` or `records/explorer/record-breakdown`.
+
+```ts
+'seller-plans/plan-revenue': preset('records/explorer/record-breakdown', {
+  kind: 'plan',
+  by: 'period',
+  sum: 'price',
+}),
+```
+
+A layout uses a preset like any other widget, and its own options win over those of the preset. In the studio it has the settings of the widget behind it. `"presets"` in [`map.json`](../tools/map/map.json) says which widgets are presets, and `npm run libraries` writes them.
+
+A preset loads in the browser after the page, and doesn't reload when something else on the page changes its records. A widget that needs more than that keeps its own code.
+
 The same page in two markets:
 
 ```mermaid

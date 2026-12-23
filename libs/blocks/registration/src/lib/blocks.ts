@@ -298,6 +298,7 @@ export const blocks: AreaBlocks = {
       module: 'blocks/feeds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'blocks/feeds/social-feed',

@@ -11,7 +11,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [shifts/feature-shift-plan](shifts/feature-shift-plan/README.md): Plan the work and look after the team (shifts). The "shift plan" page.
 - [shifts/feature-shift](shifts/feature-shift/README.md): Plan the work and look after the team (shifts). The "shift" page.
 - [shifts/feature-plan-a-shift](shifts/feature-plan-a-shift/README.md): Plan the work and look after the team (shifts). The "plan a shift" page.
-- [shifts/widget-open-shifts](shifts/widget-open-shifts/README.md): Plan the work and look after the team (shifts). The "open shifts" widget.
 - [shifts/data-access](shifts/data-access/README.md): Plan the work and look after the team (shifts). Loads, keeps and changes it.
 - [shifts/testing](shifts/testing/README.md): Plan the work and look after the team (shifts). Fakes and sample data for tests.
 - [swaps/feature-shell](swaps/feature-shell/README.md): Plan the work and look after the team (swaps). The routes.
@@ -35,7 +34,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [training/feature-shell](training/feature-shell/README.md): Plan the work and look after the team (training). The routes.
 - [training/feature-courses](training/feature-courses/README.md): Plan the work and look after the team (training). The "courses" page.
 - [training/feature-course](training/feature-course/README.md): Plan the work and look after the team (training). The "course" page.
-- [training/widget-training-due](training/widget-training-due/README.md): Plan the work and look after the team (training). The "training due" widget.
 - [training/data-access](training/data-access/README.md): Plan the work and look after the team (training). Loads, keeps and changes it.
 - [training/testing](training/testing/README.md): Plan the work and look after the team (training). Fakes and sample data for tests.
 - [tasks/feature-shell](tasks/feature-shell/README.md): Plan the work and look after the team (tasks). The routes.
@@ -53,7 +51,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [colleagues/feature-shell](colleagues/feature-shell/README.md): Plan the work and look after the team (colleagues). The routes.
 - [colleagues/feature-colleagues](colleagues/feature-colleagues/README.md): Plan the work and look after the team (colleagues). The "colleagues" page.
 - [colleagues/feature-colleague](colleagues/feature-colleague/README.md): Plan the work and look after the team (colleagues). The "colleague" page.
-- [colleagues/widget-who-is-here](colleagues/widget-who-is-here/README.md): Plan the work and look after the team (colleagues). The "who is here" widget.
 - [colleagues/data-access](colleagues/data-access/README.md): Plan the work and look after the team (colleagues). Loads, keeps and changes it.
 - [colleagues/testing](colleagues/testing/README.md): Plan the work and look after the team (colleagues). Fakes and sample data for tests.
 - [first-days/feature-shell](first-days/feature-shell/README.md): Plan the work and look after the team (first days). The routes.

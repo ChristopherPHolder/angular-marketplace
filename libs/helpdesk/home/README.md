@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-desk-today](feature-desk-today/README.md): Answer every question and keep the promise on time (home). The "desk today" page.
 - [feature-change-tickets-in-bulk](feature-change-tickets-in-bulk/README.md): Answer every question and keep the promise on time (home). The "change tickets in bulk" page.
 - [widget-breaching-soon](widget-breaching-soon/README.md): Answer every question and keep the promise on time (home). The "breaching soon" widget.
-- [widget-unassigned](widget-unassigned/README.md): Answer every question and keep the promise on time (home). The "unassigned" widget.
-- [widget-my-queue](widget-my-queue/README.md): Answer every question and keep the promise on time (home). The "my queue" widget.
 - [data-access](data-access/README.md): Answer every question and keep the promise on time (home). Loads, keeps and changes it.
 - [testing](testing/README.md): Answer every question and keep the promise on time (home). Fakes and sample data for tests.

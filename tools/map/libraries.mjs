@@ -683,6 +683,48 @@ export function planLibraries() {
         core('seo', 'data-access'),
       ]);
     }
+    /** Every kind of record shares two pages and two widgets, and only says how it differs. */
+    const recordPages = `${area.name}/parts/feature-record`;
+    const recordRules = `${area.name}/parts/util`;
+    const recordParts = [
+      recordRules,
+      `${area.name}/parts/ui`,
+      `${area.name}/kinds/data-access`,
+      `${area.name}/kinds/ui`,
+    ];
+    if (area.records) {
+      const [rules, ui, loads, views] = recordParts;
+      const ofEach = (...libraries) =>
+        [...new Set(area.domains.flatMap(({ entities }) => entities))].flatMap(
+          (entity) => libraries.map((one) => `entities/${entity}/${one}`),
+        );
+      add(rules, 'area', 'util', [core('api', 'util')]);
+      add(ui, 'area', 'ui', [
+        rules,
+        core('localization', 'ui'),
+        core('localization', 'util'),
+        core('navigation', 'ui'),
+      ]);
+      add(loads, 'area', 'data-access', [
+        rules,
+        ...ofEach('data-access', 'model'),
+      ]);
+      add(views, 'area', 'ui', [rules, ...ofEach('ui')]);
+      add(recordPages, 'area', 'feature', [
+        ...recordParts,
+        core('errors', 'ui'),
+        core('errors', 'util'),
+        core('layout', 'data-access'),
+        core('layout', 'ui'),
+        core('localization', 'ui'),
+        core('navigation', 'data-access'),
+        core('navigation', 'ui'),
+        core('permissions', 'data-access'),
+        core('permissions', 'util'),
+        core('seo', 'data-access'),
+        core('tables', 'ui'),
+      ]);
+    }
     /** Those that come later have rules only, for whoever knows them. */
     const withRules = [...area.domains, ...(area.known ?? [])];
     for (const domain of withRules) {
@@ -744,6 +786,7 @@ export function planLibraries() {
             ? [core('reporting', 'feature'), core('reporting', 'util')]
             : []),
           ...(domain.arranged ? [arrangedPage, arrangedStart] : []),
+          ...(domain.sharesPages ? [recordPages, recordRules] : []),
           core('layout', 'data-access'),
           core('layout', 'util'),
           // Asks before somebody leaves what they didn't save.
@@ -780,8 +823,6 @@ export function planLibraries() {
             ...rules,
             ...entities('ui'),
             ...entities('model'),
-            // A records explorer loads each kind of thing on its own page.
-            ...(area.records ? entities('data-access') : []),
             core('localization', 'ui'),
             core('layout', 'ui'),
             core('seo', 'data-access'),
@@ -857,6 +898,8 @@ export function planLibraries() {
         );
       }
       for (const widget of domain.widgets) {
+        // Another widget with options of its own: nothing to build.
+        if (domain.presets?.includes(widget)) continue;
         const choices = designsOf(area, domain, widget);
         const designs = choices.length ? choices : [widget];
         const family = domain.designs?.[widget]
@@ -879,7 +922,17 @@ export function planLibraries() {
             core('page-state', 'util'),
             core('actions', 'util'),
             // Several things in one of the usual arrangements.
-            ...(domain.entities.length ? [core('layout', 'ui')] : []),
+            ...(domain.entities.length || area.records
+              ? [core('layout', 'ui')]
+              : []),
+            // They show any kind of record.
+            ...(area.records
+              ? [
+                  ...recordParts,
+                  core('charts', 'util'),
+                  core('reporting', 'ui'),
+                ]
+              : []),
             core('errors', 'ui'),
             core('navigation', 'ui'),
             core('navigation', 'util'),
@@ -1063,6 +1116,8 @@ export function planLibraries() {
       .map(({ to }) => `${to}/data-access`)
       .filter((path) => libraries.has(path));
     add(`${name}/registration`, 'area', 'registration', [
+      // For those that are another widget with options of its own.
+      core('widgets', 'util'),
       core('areas', 'util'),
       core('modules', 'data-access'),
       ...under(name, 'shell', 'widget'),
@@ -1152,10 +1207,12 @@ export const needsAnId = (kind) =>
  * thing that always change together can share one, such as a list and its detail
  * page: `"together": { "orders": ["orders", "order"] }` in the domain.
  * Reports have none: they are all the same page. Neither have pages that are
- * nothing but their arrangement: `"arranged": ["about us"]`.
+ * nothing but their arrangement: `"arranged": ["about us"]`. With `"sharesPages": true`
+ * all of them are in the parts of the area.
  */
 export function featuresOf(domain, area) {
-  const { name, pages, together = {}, arranged = [] } = domain;
+  const { name, pages, together = {}, arranged = [], sharesPages } = domain;
+  if (sharesPages) return [];
   const shared = Object.entries(together);
   const isAlone = (page) =>
     !arranged.includes(page) &&
@@ -1283,7 +1340,10 @@ export function findProblems(libraries) {
           );
         }
       }
-      for (const widget of Object.keys(domain.designs ?? {})) {
+      for (const widget of [
+        ...Object.keys(domain.designs ?? {}),
+        ...(domain.presets ?? []),
+      ]) {
         if (!domain.widgets.includes(widget)) {
           problems.push(`${area.name}/${domain.name} has no "${widget}"`);
         }
@@ -1348,7 +1408,15 @@ export function findProblems(libraries) {
         problems.push(`The ${via} "${name}" names ${end}, which doesn't exist`);
       }
     }
-    if (via === 'widget' && !libraries.has(`${from}/widget-${slug(name)}`)) {
+    const isPreset = find(
+      find(map.areas, from.split('/')[0])?.domains ?? [],
+      from.split('/')[1],
+    )?.presets?.includes(name);
+    if (
+      via === 'widget' &&
+      !isPreset &&
+      !libraries.has(`${from}/widget-${slug(name)}`)
+    ) {
       problems.push(`${from} has no widget "${name}"`);
     }
   }

@@ -213,7 +213,7 @@
     "New here, and a lot of money": "fraud/util",
     "New listings appear here by themselves.": "moderation/feature-review-queue",
     "New payments show up here by themselves.": "payment-admin/feature-payment-lookup",
-    "New people": "people/widget-person-summary",
+    "New people": "registration",
     "New people show up here by themselves.": "people/feature-people",
     "New sellers show up here by themselves.": "seller-admin/feature-sellers",
     "Newest first": "order-admin/feature-order-lookup",
@@ -221,7 +221,7 @@
     "Next": "moderation/feature-review-queue",
     "Next picture": "disputes/feature-dispute",
     "No": "fraud/util",
-    "No case is open": "support-desk/widget-open-cases",
+    "No case is open": "registration",
     "No cases yet": "support-desk/feature-case-queue",
     "No description": "moderation/util",
     "No groups yet.": "personalisation/feature-groups",
@@ -231,7 +231,7 @@
     "No sellers yet": "seller-admin/feature-sellers",
     "Nobody checked who they are": "fraud/feature-fraud-case",
     "Nobody else uses their card, address or number.": "fraud/feature-fraud-case",
-    "Nobody new": "people/widget-person-summary",
+    "Nobody new": "registration",
     "Nobody stands out right now.": "fraud/widget-risk-score",
     "Nobody would look for it there. Please choose a category that fits, and send it to us again.": "moderation/util",
     "Nobody yet": "fraud/feature-fraud-alerts",
@@ -584,7 +584,6 @@
   "studio": {
     "Can be closed": "support-access/widget-support-access-banner",
     "How many": "disputes/widget-open-disputes",
-    "How many at most": "people/widget-person-summary",
     "Nothing is set for them.": "personalisation/feature-person-settings",
     "Only for them": "personalisation/feature-person-settings",
     "Text of the link": "support-access/widget-support-access-banner",
@@ -593,7 +592,6 @@
     "What is on the list": "system/widget-health-light",
     "What it says": "support-access/widget-support-access-banner",
     "What they get": "personalisation/feature-person-settings",
-    "When there is nothing to show": "people/widget-person-summary",
     "Where it leads": "support-access/widget-support-access-banner",
     "hours": "moderation/widget-queue-size"
   }

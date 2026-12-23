@@ -10,6 +10,7 @@ export const projects: Words = {
   'Board name': 'Name des Boards',
   'Cap how much is started, so more gets finished.':
     'Begrenzen Sie das Angefangene, damit mehr fertig wird.',
+  Cards: 'Karten',
   'Cards by state': 'Karten nach Status',
   'Create a board': 'Board erstellen',
   'Create the board': 'Das Board erstellen',

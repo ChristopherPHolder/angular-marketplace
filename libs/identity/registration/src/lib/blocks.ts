@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/home/dormant-accounts',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/single-sign-on/failing-provider',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/single-sign-on',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/single-sign-on/certificate-expiry',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/provisioning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/provisioning/orphan-accounts',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/provisioning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/provisioning/last-sync',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/provisioning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/role-catalog/unused-permissions',
@@ -678,6 +684,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/role-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/access-requests/waiting-on-me',
@@ -685,6 +692,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/access-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/access-requests/expiring-grants',
@@ -692,6 +700,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/access-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/access-requests/my-access',
@@ -699,6 +708,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/access-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/access-reviews/reviews-overdue',
@@ -706,6 +716,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/access-reviews',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/access-reviews/items-left',
@@ -720,6 +731,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/access-reviews',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/separation-of-duties/open-conflicts',
@@ -734,6 +746,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/separation-of-duties',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/separation-of-duties/top-conflict',
@@ -762,6 +775,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/sessions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/authentication-policy/without-second-factor',
@@ -783,6 +797,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/authentication-policy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/service-accounts/secrets-ageing',
@@ -790,6 +805,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/service-accounts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/service-accounts/unowned-accounts',
@@ -804,6 +820,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/service-accounts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/delegated-admin/companies-without-admin',
@@ -818,6 +835,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/delegated-admin',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'identity/delegated-admin/admin-actions',
@@ -825,6 +843,7 @@ export const blocks: AreaBlocks = {
       module: 'identity/delegated-admin',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'identity/activity-trail/sensitive-actions',

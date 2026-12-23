@@ -5,6 +5,7 @@ import {
   makeEnvironmentProviders,
   signal,
 } from '@angular/core';
+import { Options } from '@marketplace/core/configuration/util';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 
 /** Holds the widgets a test gives it, and remembers what was asked for. */
@@ -13,11 +14,17 @@ export class WidgetRegistryFake extends WidgetRegistry {
   private readonly widgets = signal<Readonly<Record<string, Type<unknown>>>>(
     {},
   );
+  private readonly presets = new Map<string, Options>();
   private readonly asked = new Set<string>();
 
   /** Found at once, without preloading. */
   setWidgets(widgets: Readonly<Record<string, Type<unknown>>>): void {
     this.widgets.set(widgets);
+  }
+
+  /** What a widget starts with, as a preset of another one does. */
+  setOptions(name: string, options: Options): void {
+    this.presets.set(name, options);
   }
 
   getPreloaded(): readonly string[] {
@@ -30,6 +37,10 @@ export class WidgetRegistryFake extends WidgetRegistry {
 
   find(name: string): Type<unknown> | undefined {
     return this.widgets()[name];
+  }
+
+  override optionsOf(name: string): Options {
+    return this.presets.get(name) ?? {};
   }
 }
 

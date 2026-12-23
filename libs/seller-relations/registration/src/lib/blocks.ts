@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/home/at-risk-sellers',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/home/new-this-month',
@@ -615,6 +617,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/recruitment/response-rate',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/recruitment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/recruitment/category-gaps',
@@ -643,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/onboarding-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/onboarding-program/days-to-first-sale',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/onboarding-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/applications-review/awaiting-review',
@@ -664,6 +670,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/applications-review',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/applications-review/approval-rate',
@@ -685,6 +692,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/account-reviews',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/account-reviews/open-actions',
@@ -692,6 +700,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/account-reviews',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/account-reviews/growth-versus-plan',
@@ -713,6 +722,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/assortment-gaps',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/assortment-gaps/gaps-closed',
@@ -734,6 +744,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/announcements-desk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/announcements-desk/feedback-received',
@@ -741,6 +752,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/announcements-desk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-relations/seller-tiers/promoted-sellers',
@@ -748,6 +760,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/seller-tiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/seller-tiers/about-to-drop',
@@ -762,6 +775,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/seller-tiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-relations/interventions/follow-ups-due',
@@ -769,6 +783,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/interventions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/interventions/improved-sellers',
@@ -783,6 +798,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/interventions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-relations/seller-surveys/sentiment-score',
@@ -811,6 +827,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/managed-services',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-relations/managed-services/provider-ratings',
@@ -818,6 +835,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/managed-services',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/managed-services/requests-waiting',
@@ -825,6 +843,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/managed-services',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/expansion/ready-sellers',
@@ -839,6 +858,7 @@ export const blocks: AreaBlocks = {
       module: 'seller-relations/expansion',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-relations/expansion/new-revenue',

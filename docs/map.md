@@ -45,72 +45,72 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`selling`](#selling)                                       | Selling              |       14 |       29 |       17 |        16 |       107 |        157 |
 | [`insights`](#insights)                                     | Selling              |       13 |       22 |       17 |         1 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |        6 |       13 |        4 |         1 |        36 |         62 |
-| [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        30 |         38 |
+| [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        29 |         37 |
 | [`services`](#services)                                     | For everyone         |        8 |       15 |        9 |         1 |        64 |         94 |
 | [`account`](#account)                                       | For everyone         |       10 |       24 |       10 |         1 |        69 |        116 |
-| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        52 |         80 |
-| [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        33 |         54 |
-| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        87 |         87 |
+| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        50 |         78 |
+| [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        32 |         53 |
+| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         86 |
 | [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
-| [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        62 |        108 |
-| [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        107 |
-| [`stores`](#stores)                                         | Running the company  |       10 |       21 |        8 |         1 |        60 |        102 |
-| [`purchasing`](#purchasing)                                 | Running the company  |       10 |       22 |        9 |         1 |        62 |        107 |
+| [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        59 |        105 |
+| [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        58 |        104 |
+| [`stores`](#stores)                                         | Running the company  |       10 |       21 |        8 |         1 |        57 |         99 |
+| [`purchasing`](#purchasing)                                 | Running the company  |       10 |       22 |        9 |         1 |        60 |        105 |
 | [`product-data`](#product-data)                             | Running the company  |       10 |       21 |        7 |         1 |        59 |         96 |
-| [`customers`](#customers)                                   | Running the company  |       10 |       22 |        7 |         1 |        60 |         99 |
-| [`finance`](#finance)                                       | Running the company  |       10 |       21 |       10 |         1 |        62 |        103 |
-| [`business`](#business)                                     | Buying               |        9 |       17 |        8 |         1 |        53 |         82 |
-| [`compliance`](#compliance)                                 | Running the company  |       10 |       24 |        8 |         1 |        63 |        107 |
-| [`staff`](#staff)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        105 |
-| [`repairs`](#repairs)                                       | Running the company  |       10 |       20 |        8 |         1 |        59 |         91 |
-| [`saleroom`](#saleroom)                                     | Running the company  |       10 |       23 |        8 |         1 |        62 |        112 |
-| [`content`](#content)                                       | Running the company  |       15 |       36 |        7 |        16 |        94 |        172 |
-| [`marketing`](#marketing)                                   | Running the company  |       14 |       40 |       11 |         1 |        94 |        183 |
+| [`customers`](#customers)                                   | Running the company  |       10 |       22 |        7 |         1 |        58 |         97 |
+| [`finance`](#finance)                                       | Running the company  |       10 |       21 |       10 |         1 |        60 |        101 |
+| [`business`](#business)                                     | Buying               |        9 |       17 |        8 |         1 |        50 |         79 |
+| [`compliance`](#compliance)                                 | Running the company  |       10 |       24 |        8 |         1 |        58 |        102 |
+| [`staff`](#staff)                                           | Running the company  |       10 |       22 |        8 |         1 |        58 |        102 |
+| [`repairs`](#repairs)                                       | Running the company  |       10 |       20 |        8 |         1 |        56 |         88 |
+| [`saleroom`](#saleroom)                                     | Running the company  |       10 |       23 |        8 |         1 |        58 |        108 |
+| [`content`](#content)                                       | Running the company  |       15 |       36 |        7 |        16 |        90 |        168 |
+| [`marketing`](#marketing)                                   | Running the company  |       14 |       40 |       11 |         1 |        89 |        178 |
 | [`company-site`](#company-site)                             | For everyone         |       14 |       36 |       31 |         1 |        96 |        139 |
-| [`developers`](#developers)                                 | Running the platform |       12 |       27 |        6 |         1 |        70 |        123 |
-| [`automation`](#automation)                                 | Running the company  |       10 |       23 |        5 |         1 |        66 |        108 |
-| [`learning`](#learning)                                     | For everyone         |       10 |       21 |        6 |         1 |        58 |         96 |
-| [`documents`](#documents)                                   | Running the company  |       10 |       24 |        3 |         1 |        58 |        108 |
-| [`live`](#live)                                             | For everyone         |       10 |       18 |        5 |         1 |        54 |         92 |
-| [`venues`](#venues)                                         | Running the company  |       14 |       32 |        4 |         1 |        85 |        155 |
-| [`studio`](#studio)                                         | Running a market     |       21 |       55 |       22 |        22 |       141 |        292 |
+| [`developers`](#developers)                                 | Running the platform |       12 |       27 |        6 |         1 |        65 |        118 |
+| [`automation`](#automation)                                 | Running the company  |       10 |       23 |        5 |         1 |        63 |        105 |
+| [`learning`](#learning)                                     | For everyone         |       10 |       21 |        6 |         1 |        57 |         95 |
+| [`documents`](#documents)                                   | Running the company  |       10 |       24 |        3 |         1 |        56 |        106 |
+| [`live`](#live)                                             | For everyone         |       10 |       18 |        5 |         1 |        51 |         89 |
+| [`venues`](#venues)                                         | Running the company  |       14 |       32 |        4 |         1 |        83 |        153 |
+| [`studio`](#studio)                                         | Running a market     |       21 |       55 |       22 |        22 |       138 |        289 |
 | [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        53 |         40 |
-| [`operations`](#operations)                                 | Running a market     |       15 |       32 |        7 |         1 |        92 |        160 |
-| [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        35 |         46 |
-| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`operations`](#operations)                                 | Running a market     |       15 |       32 |        7 |         1 |        90 |        158 |
+| [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        33 |         44 |
+| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |        13 |       112 |        291 |
+| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |        13 |       112 |        291 |
+| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |        13 |       111 |        290 |
+| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |        13 |       119 |        298 |
+| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |        13 |       115 |        294 |
 | [`wholesale`](#wholesale)                                   | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`trust-safety`](#trust-safety)                             | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`commissions`](#commissions)                               | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`seller-relations`](#seller-relations)                     | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`integrations`](#integrations)                             | Running the platform |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`identity`](#identity)                                     | Running the platform |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`reporting`](#reporting)                                   | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`personalization`](#personalization)                       | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`merchandising`](#merchandising)                           | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`rules-engine`](#rules-engine)                             | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`rewards`](#rewards)                                       | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`fulfilment`](#fulfilment)                                 | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`returns-center`](#returns-center)                         | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`shipping-desk`](#shipping-desk)                           | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`cross-border`](#cross-border)                             | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`insurance`](#insurance)                                   | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`rentals`](#rentals)                                       | For everyone         |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`helpdesk`](#helpdesk)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`projects`](#projects)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`planning`](#planning)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`facilities`](#facilities)                                 | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`quality`](#quality)                                       | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |        13 |       133 |        312 |
-| [`records`](#records)                                       | Running a market     |       11 |      214 |        0 |        12 |       226 |        856 |
+| [`trust-safety`](#trust-safety)                             | Running a market     |       12 |       60 |       36 |        13 |       117 |        296 |
+| [`commissions`](#commissions)                               | Running a market     |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`seller-relations`](#seller-relations)                     | Running a market     |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`integrations`](#integrations)                             | Running the platform |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`identity`](#identity)                                     | Running the platform |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`reporting`](#reporting)                                   | Running a market     |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`personalization`](#personalization)                       | Running a market     |       12 |       60 |       36 |        13 |       117 |        296 |
+| [`merchandising`](#merchandising)                           | Running a market     |       12 |       60 |       36 |        13 |       121 |        300 |
+| [`rules-engine`](#rules-engine)                             | Running a market     |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`rewards`](#rewards)                                       | Running a market     |       12 |       60 |       36 |        13 |       115 |        294 |
+| [`fulfilment`](#fulfilment)                                 | Running the company  |       12 |       60 |       36 |        13 |       116 |        295 |
+| [`returns-center`](#returns-center)                         | Running the company  |       12 |       60 |       36 |        13 |       113 |        292 |
+| [`shipping-desk`](#shipping-desk)                           | Running the company  |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`cross-border`](#cross-border)                             | Running the company  |       12 |       60 |       36 |        13 |       115 |        294 |
+| [`insurance`](#insurance)                                   | Running the company  |       12 |       60 |       36 |        13 |       114 |        293 |
+| [`rentals`](#rentals)                                       | For everyone         |       12 |       60 |       36 |        13 |       105 |        284 |
+| [`helpdesk`](#helpdesk)                                     | Running the company  |       12 |       60 |       36 |        13 |       107 |        286 |
+| [`projects`](#projects)                                     | Running the company  |       12 |       60 |       36 |        13 |       109 |        288 |
+| [`planning`](#planning)                                     | Running the company  |       12 |       60 |       36 |        13 |       107 |        286 |
+| [`facilities`](#facilities)                                 | Running the company  |       12 |       60 |       36 |        13 |       107 |        286 |
+| [`quality`](#quality)                                       | Running the company  |       12 |       60 |       36 |        13 |       104 |        283 |
+| [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |        13 |       106 |        285 |
+| [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |        13 |       108 |        287 |
+| [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |        13 |       107 |        286 |
+| [`records`](#records)                                       | Running a market     |       12 |      214 |        2 |         1 |        19 |          2 |
 | [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2002 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
@@ -121,20 +121,20 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1059** | **3072** | **1751** |   **718** | **8,550** | **18,440** |
+| **Total**                                                   |                      | **1060** | **3072** | **1019** |   **707** | **7,609** | **16,852** |
 
-The parts import each other 138,505 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 114,148 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
-| `feature`      |  3043 | A page opened by a route, or a few that always change together                   |
-| `widget`       |  1751 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   384 | Presentational components                                                        |
-| `data-access`  |   975 | State and API calls                                                              |
+| `feature`      |  2830 | A page opened by a route, or a few that always change together                   |
+| `widget`       |  1019 | A self-contained piece that a layout can place on any page                       |
+| `ui`           |   386 | Presentational components                                                        |
+| `data-access`  |   976 | State and API calls                                                              |
 | `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    76 | The names of what an area has, and where to load it                              |
-| `util`         |   224 | Types and plain functions                                                        |
+| `util`         |   225 | Types and plain functions                                                        |
 | `server`       |   202 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
 
@@ -3507,6 +3507,8 @@ flowchart LR
   records_governance --- records_governance_pages["abuse reports<br/>abuse report record<br/>cases<br/>case record<br/>approval rules<br/>approval rule record<br/>business rules<br/>business rule record<br/>policies<br/>policy record<br/>certificates<br/>certificate record<br/>incidents<br/>incident record<br/>forms<br/>form record<br/>form answers<br/>form answer record"]:::pages
   records --- records_technology["<b>technology</b>"]
   records_technology --- records_technology_pages["markets<br/>market record<br/>metrics<br/>metric record<br/>source connections<br/>source connection record<br/>apps<br/>app record<br/>installed apps<br/>installed app record<br/>api keys<br/>api key record<br/>webhooks<br/>webhook record<br/>webhook deliveries<br/>webhook delivery record<br/>api requests<br/>api request record<br/>workflows<br/>workflow record<br/>workflow runs<br/>workflow run record<br/>sync runs<br/>sync run record<br/>releases<br/>release record"]:::pages
+  records --- records_explorer["<b>explorer</b>"]
+  records_explorer --- records_explorer_widgets["record list<br/>record breakdown"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```

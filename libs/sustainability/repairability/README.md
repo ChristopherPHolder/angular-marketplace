@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-repairability-scores](feature-repairability-scores/README.md): Measure the footprint and shrink it (repairability). The "repairability scores" page.
 - [feature-add-spare-part-links](feature-add-spare-part-links/README.md): Measure the footprint and shrink it (repairability). The "add spare part links" page.
 - [widget-parts-available](widget-parts-available/README.md): Measure the footprint and shrink it (repairability). The "parts available" widget.
-- [widget-low-scores](widget-low-scores/README.md): Measure the footprint and shrink it (repairability). The "low scores" widget.
-- [widget-requests](widget-requests/README.md): Measure the footprint and shrink it (repairability). The "requests" widget.
 - [data-access](data-access/README.md): Measure the footprint and shrink it (repairability). Loads, keeps and changes it.
 - [testing](testing/README.md): Measure the footprint and shrink it (repairability). Fakes and sample data for tests.

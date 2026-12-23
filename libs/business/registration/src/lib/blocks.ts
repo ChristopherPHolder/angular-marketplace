@@ -225,6 +225,7 @@ export const blocks: AreaBlocks = {
       module: 'business/today',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'business/requisitions/my-purchase-requests',
@@ -232,6 +233,7 @@ export const blocks: AreaBlocks = {
       module: 'business/requisitions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'business/approvals/requests-to-approve',
@@ -274,6 +276,7 @@ export const blocks: AreaBlocks = {
       module: 'business/spending',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},

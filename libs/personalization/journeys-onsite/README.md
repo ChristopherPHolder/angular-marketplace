@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-journey-completion](feature-journey-completion/README.md): Show each person what fits them (journeys onsite). The "journey completion" page.
 - [feature-add-a-journey-step](feature-add-a-journey-step/README.md): Show each person what fits them (journeys onsite). The "add a journey step" page.
 - [widget-drop-off-step](widget-drop-off-step/README.md): Show each person what fits them (journeys onsite). The "drop off step" widget.
-- [widget-people-inside](widget-people-inside/README.md): Show each person what fits them (journeys onsite). The "people inside" widget.
-- [widget-journey-revenue](widget-journey-revenue/README.md): Show each person what fits them (journeys onsite). The "journey revenue" widget.
 - [data-access](data-access/README.md): Show each person what fits them (journeys onsite). Loads, keeps and changes it.
 - [testing](testing/README.md): Show each person what fits them (journeys onsite). Fakes and sample data for tests.

@@ -615,6 +615,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'trust-safety/notices/deadlines',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/notices',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/notices/trusted-flaggers',
@@ -636,6 +638,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/notices',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/statements-of-reasons/unsent-statements',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/statements-of-reasons',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/statements-of-reasons/automated-share',
@@ -664,6 +668,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/appeals',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/appeals/overturned-share',
@@ -685,6 +690,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/trader-checks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/trader-checks/expiring-proof',
@@ -692,6 +698,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/trader-checks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/trader-checks/checks-today',
@@ -720,6 +727,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/listing-screening',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/counterfeits/fakes-removed',
@@ -734,6 +742,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/counterfeits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/counterfeits/hot-brands',
@@ -748,6 +757,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/product-recalls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/product-recalls/listings-pulled',
@@ -755,6 +765,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/product-recalls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'trust-safety/product-recalls/new-recalls',
@@ -769,6 +780,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/account-risk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/account-risk/linked-accounts',
@@ -783,6 +795,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/account-risk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/review-integrity/bursts-detected',
@@ -804,6 +817,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/review-integrity',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/transparency/next-report',
@@ -832,6 +846,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/policy-lab',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'trust-safety/policy-lab/violations-by-rule',
@@ -839,6 +854,7 @@ export const blocks: AreaBlocks = {
       module: 'trust-safety/policy-lab',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'trust-safety/policy-lab/comments-received',
@@ -848,10 +864,5 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgetSettings: {
-    'trust-safety/notices/deadlines': () =>
-      import('@marketplace/trust-safety/notices/widget-deadlines').then(
-        (m) => m.deadlinesSettings,
-      ),
-  },
+  widgetSettings: {},
 };

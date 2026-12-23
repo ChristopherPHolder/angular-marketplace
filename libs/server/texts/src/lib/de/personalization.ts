@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What the area `personalization` says, in German. */
 export const personalization: Words = {
+  Aim: 'Ziel',
   'Experiments running and finished.': 'Laufende und beendete Experimente.',
   'More experiments': 'Weitere Experimente',
   'No clear result yet': 'Noch kein klares Ergebnis',

@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-open-a-support-case](feature-open-a-support-case/README.md): Help sellers start well and stay in good standing (seller support). The "open a support case" page.
 - [feature-support-response](feature-support-response/README.md): Help sellers start well and stay in good standing (seller support). The "support response" page.
 - [feature-escalate-a-case](feature-escalate-a-case/README.md): Help sellers start well and stay in good standing (seller support). The "escalate a case" page.
-- [widget-open-cases](widget-open-cases/README.md): Help sellers start well and stay in good standing (seller support). The "open cases" widget.
 - [widget-suggested-answers](widget-suggested-answers/README.md): Help sellers start well and stay in good standing (seller support). The "suggested answers" widget.
 - [widget-callback-slot](widget-callback-slot/README.md): Help sellers start well and stay in good standing (seller support). The "callback slot" widget.
 - [data-access](data-access/README.md): Help sellers start well and stay in good standing (seller support). Loads, keeps and changes it.

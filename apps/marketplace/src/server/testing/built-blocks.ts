@@ -1,3 +1,4 @@
+import { WidgetPreset, withPreset } from '@marketplace/core/widgets/util';
 import { areas } from '../../app/registry/areas';
 
 const all = await Promise.all(areas.map((area) => area.loadBlocks()));
@@ -8,8 +9,31 @@ export const blocks = {
   widgets: all.flatMap(({ widgets }) => widgets),
 };
 
-/** What can be chosen about each widget. */
-export const widgetSettings = Object.assign(
+type Settings = (typeof all)[number]['widgetSettings'];
+
+const own: Settings = Object.assign(
   {},
   ...all.map((one) => one.widgetSettings),
-) as (typeof all)[number]['widgetSettings'];
+);
+
+/** Every widget that is another one with options of its own. */
+export const presets = await Promise.all(
+  areas
+    .flatMap(({ widgets }) => widgets)
+    .filter(({ name }) => blocks.widgets.find((one) => one.name === name)?.like)
+    .map(async ({ name, load }) => ({
+      name,
+      ...((await load()) as WidgetPreset),
+    })),
+);
+
+/** What can be chosen about each widget. */
+export const widgetSettings: Settings = {
+  ...own,
+  ...Object.fromEntries(
+    presets.map(({ name, like, options }) => [
+      name,
+      async () => withPreset(await own[like](), options),
+    ]),
+  ),
+};

@@ -47,7 +47,7 @@
     "E-mail of each person, one for each line": "data-rooms/feature-set-up-a-data-room",
     "Every paper in one place.": "registration",
     "Everybody has to sign in this order": "signing/feature-signing-order",
-    "Everything is signed": "signing/widget-waiting-for-signature",
+    "Everything is signed": "registration",
     "Expired": "home/feature-documents-home",
     "Extra line": "labels/feature-label-designer",
     "File": "contracts/feature-contract-editor",
@@ -92,7 +92,7 @@
     "No contract ends soon": "contracts/widget-contracts-that-end-soon",
     "No documents yet": "clauses/feature-clauses",
     "Nothing here yet": "data-rooms/feature-data-rooms",
-    "Nothing waits for your signature": "home/widget-papers-to-sign",
+    "Nothing waits for your signature": "registration",
     "Oldest first": "clauses/feature-clauses",
     "On it": "labels/feature-label-designer",
     "One part of a contract, written so anybody understands it.": "clauses/feature-clause-editor",
@@ -102,7 +102,7 @@
     "Papers": "data-rooms/feature-data-rooms",
     "Papers that matter, and what waits for you.": "registration",
     "Papers to fill in.": "registration",
-    "Papers to sign": "home/widget-papers-to-sign",
+    "Papers to sign": "registration",
     "People": "data-rooms/feature-data-rooms",
     "Per sheet": "labels/feature-label-layouts",
     "Place": "signing/feature-sign",
@@ -202,7 +202,6 @@
   },
   "studio": {
     "Heading": "contracts/widget-contracts-that-end-soon",
-    "How many at most": "home/widget-papers-to-sign",
     "Text of the link": "contracts/widget-contracts-that-end-soon",
     "When there is nothing to show": "contracts/widget-contracts-that-end-soon"
   }

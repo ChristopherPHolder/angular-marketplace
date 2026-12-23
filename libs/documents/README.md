@@ -4,7 +4,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Write, sign and keep contracts and papers (home). The routes.
 - [home/feature-documents-home](home/feature-documents-home/README.md): Write, sign and keep contracts and papers (home). The "documents home" page.
-- [home/widget-papers-to-sign](home/widget-papers-to-sign/README.md): Write, sign and keep contracts and papers (home). The "papers to sign" widget.
 - [home/data-access](home/data-access/README.md): Write, sign and keep contracts and papers (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Write, sign and keep contracts and papers (home). Fakes and sample data for tests.
 - [library/feature-shell](library/feature-shell/README.md): Write, sign and keep contracts and papers (library). The routes.
@@ -35,7 +34,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [signing/feature-sign](signing/feature-sign/README.md): Write, sign and keep contracts and papers (signing). The "sign" page.
 - [signing/feature-signing-order](signing/feature-signing-order/README.md): Write, sign and keep contracts and papers (signing). The "signing order" page.
 - [signing/feature-signing-status](signing/feature-signing-status/README.md): Write, sign and keep contracts and papers (signing). The "signing status" page.
-- [signing/widget-waiting-for-signature](signing/widget-waiting-for-signature/README.md): Write, sign and keep contracts and papers (signing). The "waiting for signature" widget.
 - [signing/data-access](signing/data-access/README.md): Write, sign and keep contracts and papers (signing). Loads, keeps and changes it.
 - [signing/testing](signing/testing/README.md): Write, sign and keep contracts and papers (signing). Fakes and sample data for tests.
 - [negotiation/feature-shell](negotiation/feature-shell/README.md): Write, sign and keep contracts and papers (negotiation). The routes.

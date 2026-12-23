@@ -333,6 +333,7 @@ export const blocks: AreaBlocks = {
       module: 'developers/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'developers/api-explorer/try-a-request',
@@ -347,6 +348,7 @@ export const blocks: AreaBlocks = {
       module: 'developers/webhooks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'developers/request-log/error-rate',
@@ -354,6 +356,7 @@ export const blocks: AreaBlocks = {
       module: 'developers/request-log',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'developers/app-store/featured-apps',
@@ -361,6 +364,7 @@ export const blocks: AreaBlocks = {
       module: 'developers/app-store',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'developers/installed-apps/app-updates',
@@ -368,6 +372,7 @@ export const blocks: AreaBlocks = {
       module: 'developers/installed-apps',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

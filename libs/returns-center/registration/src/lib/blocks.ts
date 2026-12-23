@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/home/awaiting-decision',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/home/refund-backlog',
@@ -615,6 +617,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'returns-center/policies/exceptions-made',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/policies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/reasons/top-reason',
@@ -657,6 +661,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/reasons',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/labels/labels-this-week',
@@ -678,6 +683,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/labels',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'returns-center/receiving/arriving-today',
@@ -692,6 +698,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/receiving',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/receiving/dock-queue',
@@ -699,6 +706,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/receiving',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/inspection/to-inspect',
@@ -706,6 +714,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/inspection',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/inspection/disposal-share',
@@ -727,6 +736,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/refund-decisions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/refund-decisions/auto-refund-share',
@@ -741,6 +751,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/refund-decisions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/exchanges/kept-revenue',
@@ -748,6 +759,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/exchanges',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'returns-center/exchanges/popular-swaps',
@@ -762,6 +774,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/exchanges',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/disposition/recovery-rate',
@@ -783,6 +796,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/disposition',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'returns-center/vendor-returns/credits-due',
@@ -790,6 +804,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/vendor-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/vendor-returns/vendor-disputes',
@@ -797,6 +812,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/vendor-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/vendor-returns/aging-returns',
@@ -804,6 +820,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/vendor-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/abuse-screening/high-risk-today',
@@ -811,6 +828,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/abuse-screening',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/abuse-screening/pattern-alerts',
@@ -818,6 +836,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/abuse-screening',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'returns-center/abuse-screening/blocked-returns',
@@ -832,6 +851,7 @@ export const blocks: AreaBlocks = {
       module: 'returns-center/drop-off',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'returns-center/drop-off/bins-full',

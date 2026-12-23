@@ -255,6 +255,7 @@ export const blocks: AreaBlocks = {
       module: 'repairs/today',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'repairs/intake/waiting-items',
@@ -262,6 +263,7 @@ export const blocks: AreaBlocks = {
       module: 'repairs/intake',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'repairs/grading/grades-this-month',
@@ -283,6 +285,7 @@ export const blocks: AreaBlocks = {
       module: 'repairs/estimates',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'repairs/spare-parts/missing-parts',

@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/home/delivery-problems',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/home/labels-to-print',
@@ -643,6 +645,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/rate-cards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/rate-cards/rate-increase',
@@ -657,6 +660,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/rate-cards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'shipping-desk/checkout-options/chosen-option',
@@ -685,6 +689,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/zones',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/zones/zone-demand',
@@ -699,6 +704,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/zones',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/packaging/void-space',
@@ -713,6 +719,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/packaging',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/packaging/dimension-gaps',
@@ -720,6 +727,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/packaging',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/tracking/stuck-parcels',
@@ -727,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/tracking',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/tracking/message-opens',
@@ -741,6 +750,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/tracking',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/carrier-claims/claim-deadline',
@@ -755,6 +765,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/carrier-claims',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'shipping-desk/carrier-claims/open-claims',
@@ -762,6 +773,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/carrier-claims',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/freight/awaiting-quotes',
@@ -769,6 +781,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/freight',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/freight/next-loading',
@@ -783,6 +796,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/freight',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'shipping-desk/freight-audit/overcharges-found',
@@ -790,6 +804,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/freight-audit',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/freight-audit/credits-pending',
@@ -797,6 +812,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/freight-audit',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/freight-audit/audit-coverage',
@@ -825,6 +841,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/pickups',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/customs-papers/held-at-border',
@@ -832,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/customs-papers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'shipping-desk/customs-papers/missing-codes',
@@ -846,12 +864,8 @@ export const blocks: AreaBlocks = {
       module: 'shipping-desk/customs-papers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {
-    'shipping-desk/rate-cards/surcharges': () =>
-      import('@marketplace/shipping-desk/rate-cards/widget-surcharges').then(
-        (m) => m.surchargesSettings,
-      ),
-  },
+  widgetSettings: {},
 };

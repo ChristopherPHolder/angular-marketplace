@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-pause-placements](feature-pause-placements/README.md): Show each person what fits them (home). The "pause placements" page.
 - [widget-lift-today](widget-lift-today/README.md): Show each person what fits them (home). The "lift today" widget.
 - [widget-traffic-covered](widget-traffic-covered/README.md): Show each person what fits them (home). The "traffic covered" widget.
-- [widget-conflicts](widget-conflicts/README.md): Show each person what fits them (home). The "conflicts" widget.
 - [data-access](data-access/README.md): Show each person what fits them (home). Loads, keeps and changes it.
 - [testing](testing/README.md): Show each person what fits them (home). Fakes and sample data for tests.

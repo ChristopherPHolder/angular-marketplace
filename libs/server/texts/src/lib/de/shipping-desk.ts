@@ -19,6 +19,7 @@ export const shippingDesk: Words = {
   'Next claim deadline': 'Nächste Reklamationsfrist',
   'No claims are open': 'Keine Reklamationen offen',
   'No deadline runs': 'Keine Frist läuft',
+  'Per kilo': 'Pro Kilo',
   'Pictures and receipts make the difference.':
     'Fotos und Belege machen den Unterschied.',
   'The carrier has the claim.': 'Der Versanddienst hat die Reklamation.',

@@ -287,6 +287,7 @@ export const blocks: AreaBlocks = {
       module: 'finance/bank-matching',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/receivables/overdue-invoices',
@@ -329,6 +330,7 @@ export const blocks: AreaBlocks = {
       module: 'finance/budgets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

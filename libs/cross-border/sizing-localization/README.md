@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-test-a-conversion](feature-test-a-conversion/README.md): Sell into other countries without surprises (sizing localization). The "test a conversion" page.
 - [widget-wrong-size-returns](widget-wrong-size-returns/README.md): Sell into other countries without surprises (sizing localization). The "wrong size returns" widget.
 - [widget-table-gaps](widget-table-gaps/README.md): Sell into other countries without surprises (sizing localization). The "table gaps" widget.
-- [widget-unit-mismatch](widget-unit-mismatch/README.md): Sell into other countries without surprises (sizing localization). The "unit mismatch" widget.
 - [data-access](data-access/README.md): Sell into other countries without surprises (sizing localization). Loads, keeps and changes it.
 - [testing](testing/README.md): Sell into other countries without surprises (sizing localization). Fakes and sample data for tests.

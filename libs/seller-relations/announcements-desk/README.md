@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-bulletin-reach](feature-bulletin-reach/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "bulletin reach" page.
 - [feature-target-sellers](feature-target-sellers/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "target sellers" page.
 - [widget-unread-bulletins](widget-unread-bulletins/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "unread bulletins" widget.
-- [widget-next-send](widget-next-send/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "next send" widget.
-- [widget-feedback-received](widget-feedback-received/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "feedback received" widget.
 - [data-access](data-access/README.md): Recruit sellers, bring them on and help them grow (announcements desk). Loads, keeps and changes it.
 - [testing](testing/README.md): Recruit sellers, bring them on and help them grow (announcements desk). Fakes and sample data for tests.

@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-set-up-a-gift-program](feature-set-up-a-gift-program/README.md): Reward people for coming back (gift programs). The "set up a gift program" page.
 - [feature-gift-spend](feature-gift-spend/README.md): Reward people for coming back (gift programs). The "gift spend" page.
 - [feature-send-gifts-in-bulk](feature-send-gifts-in-bulk/README.md): Reward people for coming back (gift programs). The "send gifts in bulk" page.
-- [widget-unopened-gifts](widget-unopened-gifts/README.md): Reward people for coming back (gift programs). The "unopened gifts" widget.
 - [widget-budget-used](widget-budget-used/README.md): Reward people for coming back (gift programs). The "budget used" widget.
 - [widget-popular-choice](widget-popular-choice/README.md): Reward people for coming back (gift programs). The "popular choice" widget.
 - [data-access](data-access/README.md): Reward people for coming back (gift programs). Loads, keeps and changes it.

@@ -35,7 +35,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [picking/feature-shell](picking/feature-shell/README.md): Keep goods and get them out of the door (picking). The routes.
 - [picking/feature-pick-lists](picking/feature-pick-lists/README.md): Keep goods and get them out of the door (picking). The "pick lists" page.
 - [picking/feature-pick-a-list](picking/feature-pick-a-list/README.md): Keep goods and get them out of the door (picking). The "pick a list" page.
-- [picking/widget-waiting-picks](picking/widget-waiting-picks/README.md): Keep goods and get them out of the door (picking). The "waiting picks" widget.
 - [picking/data-access](picking/data-access/README.md): Keep goods and get them out of the door (picking). Loads, keeps and changes it.
 - [picking/testing](picking/testing/README.md): Keep goods and get them out of the door (picking). Fakes and sample data for tests.
 - [packing/feature-shell](packing/feature-shell/README.md): Keep goods and get them out of the door (packing). The routes.
@@ -47,7 +46,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [dispatch/feature-shell](dispatch/feature-shell/README.md): Keep goods and get them out of the door (dispatch). The routes.
 - [dispatch/feature-loading-dock](dispatch/feature-loading-dock/README.md): Keep goods and get them out of the door (dispatch). The "loading dock" page.
 - [dispatch/feature-hand-over-to-a-carrier](dispatch/feature-hand-over-to-a-carrier/README.md): Keep goods and get them out of the door (dispatch). The "hand over to a carrier" page.
-- [dispatch/widget-next-pickups](dispatch/widget-next-pickups/README.md): Keep goods and get them out of the door (dispatch). The "next pickups" widget.
 - [dispatch/data-access](dispatch/data-access/README.md): Keep goods and get them out of the door (dispatch). Loads, keeps and changes it.
 - [dispatch/testing](dispatch/testing/README.md): Keep goods and get them out of the door (dispatch). Fakes and sample data for tests.
 - [stocktaking/feature-shell](stocktaking/feature-shell/README.md): Keep goods and get them out of the door (stocktaking). The routes.
@@ -60,7 +58,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [returned-goods/feature-shell](returned-goods/feature-shell/README.md): Keep goods and get them out of the door (returned goods). The routes.
 - [returned-goods/feature-returned-parcels](returned-goods/feature-returned-parcels/README.md): Keep goods and get them out of the door (returned goods). The "returned parcels" page.
 - [returned-goods/feature-check-a-returned-item](returned-goods/feature-check-a-returned-item/README.md): Keep goods and get them out of the door (returned goods). The "check a returned item" page.
-- [returned-goods/widget-returns-to-check](returned-goods/widget-returns-to-check/README.md): Keep goods and get them out of the door (returned goods). The "returns to check" widget.
 - [returned-goods/data-access](returned-goods/data-access/README.md): Keep goods and get them out of the door (returned goods). Loads, keeps and changes it.
 - [returned-goods/testing](returned-goods/testing/README.md): Keep goods and get them out of the door (returned goods). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

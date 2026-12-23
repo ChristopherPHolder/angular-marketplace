@@ -18,8 +18,10 @@ export const rulesEngine: Words = {
     'Bewahren Sie Einträge lange genug zum Erklären auf, aber nicht länger.',
   'Keep summaries for months': 'Zusammenfassungen aufbewahren (Monate)',
   Lines: 'Zeilen',
+  Models: 'Modelle',
   'No traces yet': 'Noch keine Verläufe',
   'Nothing unexpected': 'Nichts Unerwartetes',
+  Queue: 'Warteschlange',
   'Results to look at': 'Zu prüfende Ergebnisse',
   'Say when the machine got it wrong.':
     'Melden Sie, wenn die Maschine falschlag.',

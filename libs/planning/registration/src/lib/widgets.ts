@@ -1,83 +1,163 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'home/cycle-deadline': () =>
     import('@marketplace/planning/home/widget-cycle-deadline').then(
       (m) => m.CycleDeadlineWidget,
     ),
-  'home/inputs-missing': () =>
-    import('@marketplace/planning/home/widget-inputs-missing').then(
-      (m) => m.InputsMissingWidget,
-    ),
+  'home/inputs-missing': preset('records/explorer/record-list', {
+    kind: 'plan',
+    title: 'Inputs missing',
+    empty: 'Every input is in',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'planning/home/planning-cycle',
+    whenEmpty: 'say',
+  }),
   'home/forecast-headline': () =>
     import('@marketplace/planning/home/widget-forecast-headline').then(
       (m) => m.ForecastHeadlineWidget,
     ),
-  'demand/biggest-error': () =>
-    import('@marketplace/planning/demand/widget-biggest-error').then(
-      (m) => m.BiggestErrorWidget,
-    ),
-  'demand/spiking-items': () =>
-    import('@marketplace/planning/demand/widget-spiking-items').then(
-      (m) => m.SpikingItemsWidget,
-    ),
-  'demand/overrides': () =>
-    import('@marketplace/planning/demand/widget-overrides').then(
-      (m) => m.OverridesWidget,
-    ),
-  'supply/shortfall-ahead': () =>
-    import('@marketplace/planning/supply/widget-shortfall-ahead').then(
-      (m) => m.ShortfallAheadWidget,
-    ),
+  'demand/biggest-error': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Furthest from plan',
+    empty: 'Every forecast is right',
+    as: 'table',
+    sort: '-value',
+    filters: [],
+    link: 'planning/demand/item-forecast',
+    whenEmpty: 'say',
+  }),
+  'demand/spiking-items': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Items to watch',
+    empty: 'No item stands out',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'approved' }],
+    whenEmpty: 'say',
+  }),
+  'demand/overrides': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Forecasts by group',
+    empty: 'There are no forecasts',
+    by: 'group',
+    partLabel: 'Group',
+    valueLabel: 'Numbers',
+    whenEmpty: 'say',
+  }),
+  'supply/shortfall-ahead': preset('records/explorer/record-list', {
+    kind: 'purchase-order',
+    title: 'Shortfall ahead',
+    empty: 'Supply covers demand',
+    as: 'table',
+    sort: 'expectedAt',
+    filters: [{ name: 'status', value: 'waiting' }],
+    link: 'planning/supply/supply-plan',
+    whenEmpty: 'say',
+  }),
   'supply/late-inbound': () =>
     import('@marketplace/planning/supply/widget-late-inbound').then(
       (m) => m.LateInboundWidget,
     ),
-  'supply/cover-in-weeks': () =>
-    import('@marketplace/planning/supply/widget-cover-in-weeks').then(
-      (m) => m.CoverInWeeksWidget,
-    ),
-  'inventory-targets/overstock': () =>
-    import('@marketplace/planning/inventory-targets/widget-overstock').then(
-      (m) => m.OverstockWidget,
-    ),
-  'inventory-targets/understock': () =>
-    import('@marketplace/planning/inventory-targets/widget-understock').then(
-      (m) => m.UnderstockWidget,
-    ),
-  'inventory-targets/target-changes': () =>
-    import(
-      '@marketplace/planning/inventory-targets/widget-target-changes'
-    ).then((m) => m.TargetChangesWidget),
+  'supply/cover-in-weeks': preset('records/explorer/record-breakdown', {
+    kind: 'purchase-order',
+    title: 'Order value by state',
+    empty: 'Nothing was ordered',
+    by: 'status',
+    sum: 'total',
+    partLabel: 'State',
+    valueLabel: 'Value',
+    whenEmpty: 'say',
+  }),
+  'inventory-targets/overstock': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Overstock',
+    empty: 'No shelf is too full',
+    as: 'table',
+    sort: '-quantity',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'inventory-targets/understock': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Understock',
+    empty: 'Every shelf is full enough',
+    as: 'rows',
+    sort: 'quantity',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'inventory-targets/target-changes': preset('records/explorer/record-list', {
+    kind: 'goal',
+    title: 'Target changes',
+    empty: 'No target was changed',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'at-risk' }],
+    link: 'planning/inventory-targets/stock-target',
+    whenEmpty: 'say',
+  }),
   'open-to-buy/left-to-spend': () =>
     import('@marketplace/planning/open-to-buy/widget-left-to-spend').then(
       (m) => m.LeftToSpendWidget,
     ),
-  'open-to-buy/committed': () =>
-    import('@marketplace/planning/open-to-buy/widget-committed').then(
-      (m) => m.CommittedWidget,
-    ),
-  'open-to-buy/overbought': () =>
-    import('@marketplace/planning/open-to-buy/widget-overbought').then(
-      (m) => m.OverboughtWidget,
-    ),
-  'markdowns/aging-stock': () =>
-    import('@marketplace/planning/markdowns/widget-aging-stock').then(
-      (m) => m.AgingStockWidget,
-    ),
+  'open-to-buy/committed': preset('records/explorer/record-breakdown', {
+    kind: 'budget',
+    title: 'Committed by period',
+    empty: 'Nothing is committed',
+    by: 'period',
+    sum: 'spent',
+    partLabel: 'Period',
+    valueLabel: 'Spent',
+    whenEmpty: 'say',
+  }),
+  'open-to-buy/overbought': preset('records/explorer/record-list', {
+    kind: 'budget',
+    title: 'Overbought',
+    empty: 'No budget is overdrawn',
+    as: 'rows',
+    sort: '-spent',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'planning/open-to-buy/buying-budget',
+    whenEmpty: 'say',
+  }),
+  'markdowns/aging-stock': preset('records/explorer/record-list', {
+    kind: 'price-list',
+    title: 'Price lists in force',
+    empty: 'No markdown is running',
+    as: 'table',
+    sort: 'validUntil',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'planning/markdowns/markdown-plan',
+    whenEmpty: 'say',
+  }),
   'markdowns/next-wave': () =>
     import('@marketplace/planning/markdowns/widget-next-wave').then(
       (m) => m.NextWaveWidget,
     ),
-  'markdowns/margin-given': () =>
-    import('@marketplace/planning/markdowns/widget-margin-given').then(
-      (m) => m.MarginGivenWidget,
-    ),
-  'new-products/launches-ahead': () =>
-    import('@marketplace/planning/new-products/widget-launches-ahead').then(
-      (m) => m.LaunchesAheadWidget,
-    ),
+  'markdowns/margin-given': preset('records/explorer/record-breakdown', {
+    kind: 'plan',
+    title: 'Plans by period',
+    empty: 'There are no plans',
+    by: 'period',
+    partLabel: 'Period',
+    valueLabel: 'Plans',
+    whenEmpty: 'say',
+  }),
+  'new-products/launches-ahead': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Launches ahead',
+    empty: 'Nothing is about to launch',
+    as: 'grid',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'planning/new-products/product-introduction',
+    whenEmpty: 'say',
+  }),
   'new-products/early-sales': () =>
     import('@marketplace/planning/new-products/widget-early-sales').then(
       (m) => m.EarlySalesWidget,
@@ -86,18 +166,35 @@ export const loads: WidgetLoads = {
     import('@marketplace/planning/new-products/widget-forecast-gap').then(
       (m) => m.ForecastGapWidget,
     ),
-  'capacity/space-left': () =>
-    import('@marketplace/planning/capacity/widget-space-left').then(
-      (m) => m.SpaceLeftWidget,
-    ),
-  'capacity/peak-week': () =>
-    import('@marketplace/planning/capacity/widget-peak-week').then(
-      (m) => m.PeakWeekWidget,
-    ),
-  'capacity/labour-need': () =>
-    import('@marketplace/planning/capacity/widget-labour-need').then(
-      (m) => m.LabourNeedWidget,
-    ),
+  'capacity/space-left': preset('records/explorer/record-breakdown', {
+    kind: 'store',
+    title: 'Floor by store state',
+    empty: 'There are no stores',
+    by: 'status',
+    sum: 'area',
+    partLabel: 'State',
+    valueLabel: 'Area',
+    whenEmpty: 'say',
+  }),
+  'capacity/peak-week': preset('records/explorer/record-list', {
+    kind: 'plan',
+    title: 'Peak weeks planned',
+    empty: 'No peak is planned',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'offered' }],
+    whenEmpty: 'say',
+  }),
+  'capacity/labour-need': preset('records/explorer/record-list', {
+    kind: 'store',
+    title: 'Stores to staff',
+    empty: 'Every store is staffed',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'planned' }],
+    link: 'planning/capacity/capacity-plan',
+    whenEmpty: 'say',
+  }),
   'scenarios/best-case': () =>
     import('@marketplace/planning/scenarios/widget-best-case').then(
       (m) => m.BestCaseWidget,
@@ -106,44 +203,102 @@ export const loads: WidgetLoads = {
     import('@marketplace/planning/scenarios/widget-worst-case').then(
       (m) => m.WorstCaseWidget,
     ),
-  'scenarios/key-assumption': () =>
-    import('@marketplace/planning/scenarios/widget-key-assumption').then(
-      (m) => m.KeyAssumptionWidget,
-    ),
-  'supplier-collaboration/unconfirmed': () =>
-    import(
-      '@marketplace/planning/supplier-collaboration/widget-unconfirmed'
-    ).then((m) => m.UnconfirmedWidget),
-  'supplier-collaboration/capacity-warnings': () =>
-    import(
-      '@marketplace/planning/supplier-collaboration/widget-capacity-warnings'
-    ).then((m) => m.CapacityWarningsWidget),
-  'supplier-collaboration/lead-time-shifts': () =>
-    import(
-      '@marketplace/planning/supplier-collaboration/widget-lead-time-shifts'
-    ).then((m) => m.LeadTimeShiftsWidget),
-  'lead-times/longest-lead': () =>
-    import('@marketplace/planning/lead-times/widget-longest-lead').then(
-      (m) => m.LongestLeadWidget,
-    ),
-  'lead-times/getting-worse': () =>
-    import('@marketplace/planning/lead-times/widget-getting-worse').then(
-      (m) => m.GettingWorseWidget,
-    ),
+  'scenarios/key-assumption': preset('records/explorer/record-list', {
+    kind: 'experiment',
+    title: 'Assumptions under test',
+    empty: 'Nothing is being tested',
+    as: 'table',
+    sort: '-startedAt',
+    filters: [{ name: 'status', value: 'running' }],
+    link: 'planning/scenarios/what-if-scenario',
+    whenEmpty: 'say',
+  }),
+  'supplier-collaboration/unconfirmed': preset('records/explorer/record-list', {
+    kind: 'supplier',
+    title: 'Not yet confirmed',
+    empty: 'Everybody has confirmed',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'proposed' }],
+    link: 'planning/supplier-collaboration/shared-forecast',
+    whenEmpty: 'say',
+  }),
+  'supplier-collaboration/capacity-warnings': preset(
+    'records/explorer/record-list',
+    {
+      kind: 'supplier',
+      title: 'Capacity warnings',
+      empty: 'No supplier warns',
+      as: 'rows',
+      sort: 'name',
+      filters: [{ name: 'status', value: 'paused' }],
+      link: 'planning/supplier-collaboration/shared-forecast',
+      whenEmpty: 'say',
+    },
+  ),
+  'supplier-collaboration/lead-time-shifts': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'supplier',
+      title: 'Suppliers by state',
+      empty: 'There are no suppliers',
+      by: 'status',
+      partLabel: 'State',
+      valueLabel: 'Suppliers',
+      whenEmpty: 'say',
+    },
+  ),
+  'lead-times/longest-lead': preset('records/explorer/record-list', {
+    kind: 'supplier',
+    title: 'Longest lead times',
+    empty: 'No lead time is known',
+    as: 'table',
+    sort: '-deliveryDays',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'lead-times/getting-worse': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Getting worse',
+    empty: 'Nothing is getting worse',
+    as: 'rows',
+    sort: '-value',
+    filters: [],
+    link: 'planning/lead-times/lead-time-record',
+    whenEmpty: 'say',
+  }),
   'lead-times/disruption-news': () =>
     import('@marketplace/planning/lead-times/widget-disruption-news').then(
       (m) => m.DisruptionNewsWidget,
     ),
-  'allocation-planning/starved-stores': () =>
-    import(
-      '@marketplace/planning/allocation-planning/widget-starved-stores'
-    ).then((m) => m.StarvedStoresWidget),
-  'allocation-planning/surplus-stores': () =>
-    import(
-      '@marketplace/planning/allocation-planning/widget-surplus-stores'
-    ).then((m) => m.SurplusStoresWidget),
-  'allocation-planning/transfers-due': () =>
-    import(
-      '@marketplace/planning/allocation-planning/widget-transfers-due'
-    ).then((m) => m.TransfersDueWidget),
+  'allocation-planning/starved-stores': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Starved of stock',
+    empty: 'No store runs dry',
+    as: 'table',
+    sort: 'quantity',
+    filters: [{ name: 'status', value: 'available' }],
+    link: 'planning/allocation-planning/store-allocation',
+    whenEmpty: 'say',
+  }),
+  'allocation-planning/surplus-stores': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Surplus to move',
+    empty: 'No store has too much',
+    as: 'rows',
+    sort: '-quantity',
+    filters: [{ name: 'status', value: 'available' }],
+    link: 'planning/allocation-planning/store-allocation',
+    whenEmpty: 'say',
+  }),
+  'allocation-planning/transfers-due': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Waiting to be checked',
+    empty: 'No transfer is due',
+    as: 'rows',
+    sort: 'itemName',
+    filters: [{ name: 'status', value: 'checking' }],
+    link: 'planning/allocation-planning/store-allocation',
+    whenEmpty: 'say',
+  }),
 };

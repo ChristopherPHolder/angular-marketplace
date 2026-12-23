@@ -60,6 +60,15 @@ describe(WidgetHost, () => {
     await expect.poll(readPage).toBe('Papers: none');
   });
 
+  it('starts a preset with its options, and a placement can say otherwise', async () => {
+    mountHost({
+      widget: 'listing/details/papers',
+      options: { empty: 'nothing signed' },
+    });
+
+    await expect.poll(readPage).toBe('Contracts: nothing signed');
+  });
+
   it('reports a widget that breaks and shows nothing instead', async () => {
     const { reported } = mountHost({ widget: 'listing/details/broken' });
 
@@ -136,6 +145,11 @@ describe(WidgetHost, () => {
       'listing/details/gallery': Gallery,
       'listing/details/broken': Broken,
       'listing/details/documents': Documents,
+      'listing/details/papers': Papers,
+    });
+    TestBed.inject(WidgetRegistryFake).setOptions('listing/details/papers', {
+      title: 'Contracts',
+      empty: 'none',
     });
     const context = signal<PageContext>({ listingId: 'demo:1' });
     const { nativeElement } = TestBed.createComponent(WidgetHost, {
@@ -196,5 +210,13 @@ class Late {}
     {{ widget.options['whenEmpty'] === 'say' ? 'none' : '' }}`,
 })
 class Documents {
+  protected readonly widget = injectWidget();
+}
+
+@Component({
+  selector: 'core-papers',
+  template: "{{ widget.options['title'] }}: {{ widget.options['empty'] }}",
+})
+class Papers {
   protected readonly widget = injectWidget();
 }

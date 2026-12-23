@@ -622,6 +622,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/feeds/last-import',
@@ -629,6 +630,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/feeds/rows-rejected',
@@ -636,6 +638,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/matching/to-review',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/matching',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/matching/confident-matches',
@@ -685,6 +689,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/variants/missing-sizes',
@@ -692,6 +697,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/variants/merge-suggestions',
@@ -713,6 +719,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/attribute-mapping',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/attribute-mapping/auto-mapped',
@@ -734,6 +741,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/media-intake',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/media-intake/background-problems',
@@ -748,6 +756,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/content-enrichment/language-gaps',
@@ -755,6 +764,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/content-enrichment/lift-estimate',
@@ -769,6 +779,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/identifiers/invalid-codes',
@@ -783,6 +794,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/brand-registry/my-brands',
@@ -797,6 +809,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/brand-registry',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/brand-registry/claim-status',
@@ -811,6 +824,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/lifecycle/stock-of-retiring',
@@ -818,6 +832,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/lifecycle/successor-gaps',
@@ -832,6 +847,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/validation-rules/blocked-rows',
@@ -839,6 +855,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/validation-rules/draft-rules',
@@ -846,6 +863,7 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

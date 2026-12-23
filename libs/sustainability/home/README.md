@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-start-an-initiative](feature-start-an-initiative/README.md): Measure the footprint and shrink it (home). The "start an initiative" page.
 - [feature-footprint-overview](feature-footprint-overview/README.md): Measure the footprint and shrink it (home). The "footprint overview" page.
 - [feature-report-progress](feature-report-progress/README.md): Measure the footprint and shrink it (home). The "report progress" page.
-- [widget-emissions-trend](widget-emissions-trend/README.md): Measure the footprint and shrink it (home). The "emissions trend" widget.
 - [widget-goal-gap](widget-goal-gap/README.md): Measure the footprint and shrink it (home). The "goal gap" widget.
 - [widget-next-report](widget-next-report/README.md): Measure the footprint and shrink it (home). The "next report" widget.
 - [data-access](data-access/README.md): Measure the footprint and shrink it (home). Loads, keeps and changes it.

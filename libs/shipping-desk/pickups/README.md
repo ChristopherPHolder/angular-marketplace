@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-change-a-pickup-window](feature-change-a-pickup-window/README.md): Choose carriers, price postage and follow parcels (pickups). The "change a pickup window" page.
 - [widget-next-pickup](widget-next-pickup/README.md): Choose carriers, price postage and follow parcels (pickups). The "next pickup" widget.
 - [widget-parcels-staged](widget-parcels-staged/README.md): Choose carriers, price postage and follow parcels (pickups). The "parcels staged" widget.
-- [widget-missed-today](widget-missed-today/README.md): Choose carriers, price postage and follow parcels (pickups). The "missed today" widget.
 - [data-access](data-access/README.md): Choose carriers, price postage and follow parcels (pickups). Loads, keeps and changes it.
 - [testing](testing/README.md): Choose carriers, price postage and follow parcels (pickups). Fakes and sample data for tests.
