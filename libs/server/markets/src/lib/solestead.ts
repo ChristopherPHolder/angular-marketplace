@@ -8,7 +8,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import {
   DETAILS,
@@ -54,7 +53,6 @@ export const solestead: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/deals',

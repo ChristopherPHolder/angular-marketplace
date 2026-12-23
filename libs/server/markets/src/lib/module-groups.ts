@@ -50,22 +50,14 @@ export const COMPANY = [
 /** Everything for people who sell. */
 export const SELLING = ['selling/*', 'insights/*'] as const;
 
-export const TALKING = ['communication/*'] as const;
-
 /** More about an account than signing in. */
-export const MEMBERS = ['account/addresses', 'account/verification'] as const;
+export const MEMBERS = ['account/addresses'] as const;
 
 /** What people read. Not `content/*`: only some markets want approvals. */
 export const CONTENT = [
-  'content/home',
   'content/articles',
   'content/page-builder',
-  'content/emails',
-  'content/forms',
   'content/media',
-  'content/calendar',
-  'content/translation-desk',
-  'content/search-engines',
 ] as const;
 
 /** Nothing goes online before somebody else has read it. */

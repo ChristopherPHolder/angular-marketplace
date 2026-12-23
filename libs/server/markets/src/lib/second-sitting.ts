@@ -8,7 +8,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import {
   DETAILS,
@@ -53,7 +52,6 @@ export const secondSitting: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/deals',
@@ -109,12 +107,6 @@ export const secondSitting: MarketDefinition = {
         path: 'discovery/saved',
         icon: 'heart',
         module: 'discovery/saved',
-      },
-      {
-        label: 'Chat',
-        path: 'communication/messages',
-        icon: 'message',
-        module: 'communication/messages',
       },
     ],
     pages: {

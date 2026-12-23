@@ -11,7 +11,6 @@ import {
   PRODUCT,
   RUNNING,
   SELLING,
-  TALKING,
 } from './module-groups';
 import {
   DETAILS,
@@ -56,7 +55,6 @@ export const tierraYMotor: MarketDefinition = {
       ...COMPANY,
       ...PRODUCT,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/deals',
@@ -68,7 +66,6 @@ export const tierraYMotor: MarketDefinition = {
       'listing/pricing',
       'purchase/offers',
       'purchase/reservations',
-      'account/organizations',
     ],
     catalog: {
       tractor,

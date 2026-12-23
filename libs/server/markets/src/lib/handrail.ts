@@ -1,13 +1,6 @@
 import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
-import {
-  BROWSING,
-  COMPANY,
-  MEMBERS,
-  RUNNING,
-  SELLING,
-  TALKING,
-} from './module-groups';
+import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
   DETAILS,
   HOW_IT_WORKS,
@@ -49,7 +42,6 @@ export const handrail: MarketDefinition = {
       ...BROWSING,
       ...COMPANY,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'search/map-search',
@@ -117,12 +109,6 @@ export const handrail: MarketDefinition = {
         icon: 'info',
         module: 'discovery/guides',
       },
-      {
-        label: 'Messages',
-        path: 'communication/messages',
-        icon: 'message',
-        module: 'communication/messages',
-      },
     ],
     pages: {
       [LANDING]: greeting({
@@ -132,12 +118,7 @@ export const handrail: MarketDefinition = {
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {
-          summary: [
-            section('stack', [
-              'listing/details/key-facts',
-              'communication/messages/contact-seller',
-            ]),
-          ],
+          summary: [section('stack', ['listing/details/key-facts'])],
           main: [
             section('stack', [
               'listing/details/description',

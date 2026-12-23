@@ -1,13 +1,6 @@
 import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
-import {
-  BROWSING,
-  COMPANY,
-  MEMBERS,
-  RUNNING,
-  SELLING,
-  TALKING,
-} from './module-groups';
+import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
   DETAILS,
   HOW_IT_WORKS,
@@ -53,7 +46,6 @@ export const wohnhafen: MarketDefinition = {
       ...BROWSING,
       ...COMPANY,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'search/map-search',

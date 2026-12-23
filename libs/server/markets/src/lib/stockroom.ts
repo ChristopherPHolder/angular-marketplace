@@ -9,7 +9,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import {
   DETAILS,
@@ -56,7 +55,6 @@ export const stockroom: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       ...FOUR_EYES,
@@ -64,7 +62,6 @@ export const stockroom: MarketDefinition = {
       'discovery/trends',
       'search/number-search',
       'purchase/subscriptions',
-      'account/organizations',
       'account/loyalty',
     ],
     catalog: {
