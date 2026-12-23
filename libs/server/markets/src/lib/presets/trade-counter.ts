@@ -93,7 +93,7 @@ export const tradeCounter: Preset = {
       scrolling: 'normal',
       waiting: 'spinner',
       confirming: 'undo-afterwards',
-      'showing-feedback': 'inline',
+      'showing-feedback': 'banner',
     },
   },
 };

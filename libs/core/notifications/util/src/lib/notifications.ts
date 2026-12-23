@@ -21,6 +21,8 @@ export interface NewNotification {
 export interface Notification extends NewNotification {
   readonly id: number;
   readonly show: NotificationRule['show'];
+  /** The market decided that for this topic. Otherwise it goes where messages usually go. */
+  readonly hasRule?: boolean;
 }
 
 /** One place to push to. The market's rules decide where a topic appears. */
@@ -33,12 +35,14 @@ export class Notifications {
   readonly open = this.all.asReadonly();
 
   push(notification: NewNotification): void {
+    const show = this.ruleFor(notification.topic);
     this.all.update((all) => [
       ...all,
       {
         ...notification,
         id: ++this.lastId,
-        show: this.placeFor(notification.topic),
+        show: show ?? 'toast',
+        hasRule: show !== undefined,
       },
     ]);
   }
@@ -52,8 +56,8 @@ export class Notifications {
     this.all.update((all) => all.filter((one) => one.id !== id));
   }
 
-  private placeFor(topic: string): NotificationRule['show'] {
+  private ruleFor(topic: string): NotificationRule['show'] | undefined {
     const { notifications } = this.market.configuration();
-    return notifications.find((rule) => rule.topic === topic)?.show ?? 'toast';
+    return notifications.find((rule) => rule.topic === topic)?.show;
   }
 }

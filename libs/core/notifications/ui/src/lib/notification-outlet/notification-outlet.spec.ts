@@ -61,12 +61,35 @@ describe(NotificationOutlet, () => {
     expect(read()).not.toContain('Added');
   });
 
-  function mountOutlet() {
+  it('shows bad news the way the market wants it, unless it has a rule', async () => {
+    const { notifications, read } = mountOutlet({
+      'showing-feedback': 'dialog',
+    });
+
+    notifications.push({ topic: 'bag', text: 'Sold out', tone: 'danger' });
+    notifications.push({ topic: 'bag', text: 'Added', tone: 'success' });
+    notifications.push({
+      topic: 'market.announcement',
+      text: 'Closed today',
+      tone: 'danger',
+    });
+
+    await expect
+      .poll(() =>
+        screen.queryByRole('dialog', { name: 'Sold out', hidden: true }),
+      )
+      .not.toBeNull();
+    expect(read()).toMatch(/Closed today.*Added/);
+    expect(read()).not.toContain('Sold out');
+  });
+
+  function mountOutlet(interactions: Readonly<Record<string, string>> = {}) {
     vi.useFakeTimers();
     onTestFinished(() => void vi.useRealTimers());
     const chosen = vi.fn();
     TestBed.inject(MarketStore).use(
       mergeConfiguration({
+        interactions,
         notifications: [{ topic: 'market.announcement', show: 'banner' }],
       }),
     );

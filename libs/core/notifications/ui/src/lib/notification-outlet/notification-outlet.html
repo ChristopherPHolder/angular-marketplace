@@ -21,11 +21,31 @@
     </ds-banner>
   }
 </div>
+@for (one of dialogs(); track one.id) {
+  <ds-dialog
+    size="small"
+    [open]="true"
+    [heading]="one.text | text: one.values"
+    [closeLabel]="'Close' | text"
+    (openChange)="$event || close(one)"
+  >
+    @if (one.action; as action) {
+      <button
+        slot="actions"
+        type="button"
+        dsButton
+        (click)="choose(one, action)"
+      >
+        {{ action.label | text }}
+      </button>
+    }
+  </ds-dialog>
+}
 <ds-toast-region position="corner" [label]="'Messages' | text">
   @for (one of toasts(); track one.id) {
     <ds-toast
       [tone]="one.tone ?? 'neutral'"
-      [duration]="one.tone === 'danger' ? 0 : toastDuration()"
+      [duration]="readingTime(one)"
       [dismissLabel]="'Close' | text"
       (dismissed)="close(one)"
     >
