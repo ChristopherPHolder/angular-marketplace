@@ -4,7 +4,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Plan events, sell places and let people in (home). The routes.
 - [home/feature-events-today](home/feature-events-today/README.md): Plan events, sell places and let people in (home). The "events today" page.
-- [home/widget-tickets-sold](home/widget-tickets-sold/README.md): Plan events, sell places and let people in (home). The "tickets sold" widget.
 - [home/data-access](home/data-access/README.md): Plan events, sell places and let people in (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Plan events, sell places and let people in (home). Fakes and sample data for tests.
 - [events/util](events/util/README.md): Plan events, sell places and let people in (events). Types and plain functions.
@@ -55,7 +54,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [programs/feature-shell](programs/feature-shell/README.md): Plan events, sell places and let people in (programs). The routes.
 - [programs/feature-program](programs/feature-program/README.md): Plan events, sell places and let people in (programs). The "program" page.
 - [programs/feature-program-editor](programs/feature-program-editor/README.md): Plan events, sell places and let people in (programs). The "program editor" page.
-- [programs/widget-program-today](programs/widget-program-today/README.md): Plan events, sell places and let people in (programs). The "program today" widget.
 - [programs/data-access](programs/data-access/README.md): Plan events, sell places and let people in (programs). Loads, keeps and changes it.
 - [programs/testing](programs/testing/README.md): Plan events, sell places and let people in (programs). Fakes and sample data for tests.
 - [speakers/feature-shell](speakers/feature-shell/README.md): Plan events, sell places and let people in (speakers). The routes.

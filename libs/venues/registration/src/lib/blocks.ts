@@ -394,6 +394,7 @@ export const blocks: AreaBlocks = {
       module: 'venues/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'venues/price-plans/places-left',
@@ -415,6 +416,7 @@ export const blocks: AreaBlocks = {
       module: 'venues/programs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
