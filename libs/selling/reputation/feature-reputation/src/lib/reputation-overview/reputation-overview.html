@@ -1,0 +1,49 @@
+<div class="score">
+  @if (reputation().average; as average) {
+    <strong>{{ average | number: { minimumFractionDigits: 1 } }}</strong>
+    <ds-rating
+      [value]="average"
+      [label]="'{rating} out of 5 stars' | text: { rating: average }"
+    />
+  }
+  <p>
+    @if (missing(); as count) {
+      {{
+        'With this many more five-star reviews you reach {goal}: {count}'
+          | text: { goal: (goal | number), count: count }
+      }}
+    } @else {
+      {{ 'Buyers trust you. Keep it like this.' | text }}
+    }
+  </p>
+</div>
+<div class="stats">
+  <ds-stat [label]="'Reviews' | text" [value]="reputation().count | number" />
+  <ds-stat [label]="'With an answer' | text" [value]="answered()" />
+  @if (seller(); as shop) {
+    <ds-stat
+      [label]="'You answer within' | text"
+      [value]="'{count} hours' | text: { count: shop.answersWithin }"
+    />
+    <ds-stat [label]="'Sold so far' | text" [value]="shop.sales | number" />
+  }
+</div>
+<div class="charts">
+  <figure>
+    <figcaption>{{ 'How many stars people gave' | text }}</figcaption>
+    <core-horizontal-bar-chart
+      [label]="'How many stars people gave' | text"
+      [values]="stars()"
+      [height]="220"
+    />
+  </figure>
+  <figure>
+    <figcaption>{{ 'Month by month' | text }}</figcaption>
+    <core-line-chart
+      [label]="'Month by month' | text"
+      [categories]="months()"
+      [series]="trend()"
+      [height]="220"
+    />
+  </figure>
+</div>
