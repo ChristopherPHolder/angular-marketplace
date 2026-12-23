@@ -1,0 +1,31 @@
+{
+  "name": "content-media-widget-media-picker",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/content/media/widget-media-picker/src",
+  "prefix": "content",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:content"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/content/media/widget-media-picker/ng-package.json",
+        "tsConfig": "libs/content/media/widget-media-picker/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/content/media/widget-media-picker/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

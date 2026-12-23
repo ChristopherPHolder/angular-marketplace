@@ -1,0 +1,25 @@
+{
+  "name": "@marketplace/content/media/widget-media-picker",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/content/media/data-access": "0.0.1",
+    "@marketplace/content/media/ui": "0.0.1",
+    "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/data-access": "0.0.1",
+    "@marketplace/core/media/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/dialog": "0.0.1",
+    "@marketplace/entities/media-asset/model": "0.0.1",
+    "@marketplace/entities/media-asset/ui": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
