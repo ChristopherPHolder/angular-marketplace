@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/home/my-queue',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/queues/longest-wait',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/queues',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/queues/agents-free',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/queues',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/queues/overflow',
@@ -636,6 +640,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/queues',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/agents/on-duty',
@@ -643,6 +648,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/agents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/agents/resolved-today',
@@ -650,6 +656,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/agents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/agents/skill-gaps',
@@ -657,6 +664,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/agents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/sla/clock-running',
@@ -678,6 +686,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/sla',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/macros/suggested-reply',
@@ -692,6 +701,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/macros',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/macros/stale-replies',
@@ -706,6 +716,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/knowledge',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/knowledge/gaps-found',
@@ -713,6 +724,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/knowledge',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/knowledge/due-for-review',
@@ -720,6 +732,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/knowledge',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/calls/waiting-callers',
@@ -727,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/calls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/calls/callback-due',
@@ -734,6 +748,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/calls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/calls/average-talk',
@@ -741,6 +756,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/calls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/live-chat/visitors-waiting',
@@ -748,6 +764,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/live-chat',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/live-chat/chats-active',
@@ -769,6 +786,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/satisfaction',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/satisfaction/unhappy-customers',
@@ -776,6 +794,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/satisfaction',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/satisfaction/comment-themes',
@@ -783,6 +802,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/satisfaction',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/escalations/open-escalations',
@@ -790,6 +810,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/escalations',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/escalations/executive-cases',
@@ -804,6 +825,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/escalations',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'helpdesk/problem-records/affected-customers',
@@ -811,6 +833,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/problem-records',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/problem-records/workaround',
@@ -832,6 +855,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/desk-settings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/desk-settings/unused-fields',
@@ -839,6 +863,7 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/desk-settings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'helpdesk/desk-settings/form-drop-off',
@@ -846,17 +871,10 @@ export const blocks: AreaBlocks = {
       module: 'helpdesk/desk-settings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {
-    'helpdesk/home/unassigned': () =>
-      import('@marketplace/helpdesk/home/widget-unassigned').then(
-        (m) => m.unassignedSettings,
-      ),
-    'helpdesk/queues/overflow': () =>
-      import('@marketplace/helpdesk/queues/widget-overflow').then(
-        (m) => m.overflowSettings,
-      ),
     'helpdesk/problem-records/workaround': () =>
       import('@marketplace/helpdesk/problem-records/widget-workaround').then(
         (m) => m.workaroundSettings,
