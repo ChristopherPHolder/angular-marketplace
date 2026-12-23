@@ -8,6 +8,8 @@
  *   npm run compare -- test --projects=design-system,account
  *   npm run compare -- build --only=legacy       the baseline by itself
  *   npm run compare -- suite --part=2/8          every test once, or a part of it
+ *   npm run compare -- test --variants=legacy,jsdom,vmForks
+ *                                                ways to run the tests with Vite
  *   npm run compare -- report results/*.json     one table from several runs
  *
  * The two take turns, and swap who goes first every round, so a slow moment of
@@ -55,10 +57,21 @@ const CACHES = [
   'node_modules/.cache',
   'dist',
 ];
-const tools = [
-  { name: 'Legacy (Angular CLI)', id: 'legacy', suffix: '-legacy' },
-  { name: 'Vite + ngp', id: 'vite', suffix: '' },
-].filter(({ id }) => !only || id === only);
+const legacy = {
+  name: 'Legacy (Angular CLI)',
+  id: 'legacy',
+  suffix: '-legacy',
+};
+const vite = { name: 'Vite + ngp', id: 'vite', suffix: '' };
+/** Those in vitest.variants.mts, for the scenarios with tests. */
+const tools =
+  option('variants')
+    ?.split(',')
+    .map((id) =>
+      id === legacy.id
+        ? legacy
+        : { name: `Vite + ngp, ${id}`, id, suffix: '', variant: id },
+    ) ?? [legacy, vite].filter(({ id }) => !only || id === only);
 
 /** Longer than anything here should take, so what hangs doesn't hold up the rest. */
 const LIMIT = 45 * 60_000;
@@ -133,7 +146,8 @@ async function measure() {
   if (!CHROME) fail('This needs a Chrome: set CHROME to its path.');
   try {
     for (let round = firstRound; round < firstRound + rounds; round++) {
-      const turns = round % 2 ? tools : tools.toReversed();
+      const first = (round - 1) % tools.length;
+      const turns = [...tools.slice(first), ...tools.slice(0, first)];
       for (const [name, scenario] of Object.entries(scenarios)) {
         if (wanted.length ? wanted.includes(name) : name !== 'suite')
           await scenario(turns);
@@ -247,6 +261,9 @@ async function done(tool, command) {
     ...command,
     '--skip-nx-cache',
     '--outputStyle=static',
+    ...(tool.variant
+      ? ['--args=--config=tools/measure/vitest.variants.mts']
+      : []),
   ]);
   const late = setTimeout(() => task.stop(), LIMIT);
   const code = await task.exit;
@@ -257,7 +274,7 @@ async function done(tool, command) {
   return { seconds: task.seconds(), peak: task.peak() };
 }
 
-function run({ id }, command) {
+function run({ id, variant }, command) {
   const start = performance.now();
   const state = join(folder, 'nx', id);
   let output = '';
@@ -269,6 +286,7 @@ function run({ id }, command) {
     stdio: ['ignore', 'pipe', 'pipe'],
     env: {
       ...process.env,
+      VARIANT: variant,
       // The CLI keeps no cache of its own when it thinks it is on CI.
       CI: undefined,
       FORCE_COLOR: '0',
@@ -415,7 +433,7 @@ function report(runs) {
 
 /** The parts of a suite added up, for who has run all of them. */
 function wholeSuites(all) {
-  return tools.flatMap(({ name }) => {
+  return [...new Set(all.map(({ tool }) => tool))].flatMap((name) => {
     const parts = all.filter((one) => one.tool === name && one.part);
     const count = Number(parts[0]?.part.split('/')[1]);
     const different = new Set(parts.map((one) => one.part)).size;
