@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NX_DAEMON: false
+  NX_TUI: false
+
+# Every job starts with an empty cache on purpose: the demo shows what the tools take.
+jobs:
+  measure:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            run: npx nx run-many -t lint --parallel=4 --outputStyle=static
+          - name: Test
+            run: npx nx run-many -t test --parallel=4 --outputStyle=static
+          - name: Build, libraries first
+            run: npx nx run-many -t build --parallel=4 --outputStyle=static
+            then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
+          - name: Build, from source
+            run: npx nx build marketplace --buildLibsFromSource=true --excludeTaskDependencies --outputStyle=static
+          - name: Plan and code agree
+            run: npm run libraries
+            then: git diff --exit-code
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: ${{ matrix.name }}
+        shell: bash
+        run: |
+          start=$SECONDS
+          ${{ matrix.run }} 2>&1 | tee run.log
+          took=$((SECONDS - start))
+          {
+            echo "### ${{ matrix.name }}: $((took / 60)) min $((took % 60)) s"
+            echo
+            echo "$(nproc) cores, $(free -g | awk '/Mem:/{print $2}') GB of memory"
+            echo '```'
+            grep -E "Successfully ran|Run duration|Cache:|Critical path" run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm run.log
+      - name: And then
+        if: matrix.then
+        run: ${{ matrix.then }}
