@@ -258,3 +258,99 @@ saleroom/catalogs: catalog preview = collection
 saleroom/bidders: bidders to approve = collection
 saleroom/live: live sale = spotlight
 saleroom/settlement: sale total = ranking
+merchandising/home: slots empty = collection, today's launches = collection, underperformers = ranking
+merchandising/category-curation: pinned items = collection, dead ends = collection, conversion by rank = chart
+merchandising/ranking-rules: active boosts = collection, clashing rules = ranking, biggest mover = spotlight
+merchandising/synonyms: no results today = collection, new terms = collection, helpful synonyms = ranking
+merchandising/collections-planning: thin collections = collection, sold-out share = goal
+merchandising/assortment: range health = ranking, gaps = collection, long tail = ranking
+merchandising/visual: top image = spotlight, spots missing = collection, fresh looks = collection
+merchandising/slots: unsold slots = collection, yield today = goal
+merchandising/cross-sell: suggested pairs = collection, attach rate = goal, stale pairs = collection
+merchandising/labels-badges: over-badged = ranking, expiring badges = collection, click uplift = chart
+merchandising/brand-stores: brand visits = ranking, followers gained = goal, stale stores = collection
+merchandising/launch-control: waiting visitors = notice, stock for launch = collection
+rules-engine/home: recently changed = collection, errors in rules = collection, evaluations today = ranking
+rules-engine/fact-models: unused facts = collection, missing values = ranking, schema changes = collection
+rules-engine/simulation: changed outcomes = ranking, run time = collection, coverage = goal
+rules-engine/rule-approvals: waiting for me = collection, stale reviews = collection, rejected changes = collection
+rules-engine/rule-releases: live version = spotlight, failed checks = ranking
+rules-engine/eligibility: refused today = collection, borderline cases = collection, rule reach = chart
+rules-engine/fees-rules: applied today = collection, complaints = notice, stacked charges = collection
+rules-engine/limits: limits hit = ranking, bot suspicion = collection, top item = spotlight
+rules-engine/routing-rules: misrouted = collection, rule order = collection, queue share = ranking
+rules-engine/notifications-logic: muted by rule = collection, duplicate risk = ranking, channel mix = ranking
+rules-engine/rule-library: popular templates = ranking, new this month = collection, outdated copies = collection
+rules-engine/decision-log: unexpected results = collection, slow rules = chart, traces stored = goal
+rewards/home: points liability = ranking, active members = goal, redemptions today = ranking
+rewards/earning-rules: cost of points = chart, top action = spotlight, upcoming bonus = collection
+rewards/catalog-of-rewards: most wanted = collection, stock of rewards = collection, new rewards = collection
+rewards/redemptions: pending = collection, unusual activity = notice, average value = ranking
+rewards/tiers-program: near next level = collection, downgrades = collection, perk use = ranking
+rewards/challenges: joined today = ranking, completions = goal
+rewards/referral-program: top advocates = collection, pending rewards = collection, fraud flags = collection
+rewards/partner-rewards: points in = ranking, points out = collection, due amount = ranking
+rewards/store-credit: unused credit = ranking, issued today = collection, breakage = goal
+rewards/gift-programs: unopened gifts = collection, budget used = goal, popular choice = spotlight
+rewards/birthdays: celebrating today = collection, redeemed = goal, cost = ranking
+rewards/program-terms: unaccepted = collection, complaints = notice
+fulfilment/home: at-risk orders = collection, backlog = ranking
+fulfilment/sourcing-rules: split rate = goal, top source = ranking, fallbacks today = collection
+fulfilment/nodes: capacity today = ranking, full locations = collection, opening hours = collection
+fulfilment/availability-promise: low availability = collection, broken promises = collection
+fulfilment/splits: parcels per order = ranking, avoidable splits = collection, waiting lines = collection
+fulfilment/backorders: oldest backorder = spotlight, incoming stock = collection, customers to tell = collection
+fulfilment/preorders: units reserved = goal, allocation gap = collection
+fulfilment/store-fulfilment: waiting in store = collection, pick time = ranking, rejected share = goal
+fulfilment/dropship: unacknowledged = collection, supplier delay = ranking, tracking gaps = notice
+fulfilment/exceptions: new exceptions = collection, oldest open = spotlight, cause of the day = ranking
+fulfilment/pickup-network: nearest point = collection, shelf space = ranking, expiring holds = collection
+fulfilment/peak-readiness: forecast load = chart, open actions = collection, capacity gap = goal
+returns-center/home: returns today = collection, awaiting decision = collection, refund backlog = ranking
+returns-center/policies: exceptions made = collection, window length = spotlight, policy gaps = collection
+returns-center/reasons: top reason = ranking, rising reason = chart, product hotspots = collection
+returns-center/labels: labels this week = collection, cost per return = ranking, unused spend = ranking
+returns-center/receiving: unmatched parcels = collection, dock queue = collection
+returns-center/inspection: to inspect = collection, disposal share = goal, inspector pace = goal
+returns-center/refund-decisions: refunds waiting = collection, auto refund share = goal, large refunds = collection
+returns-center/exchanges: kept revenue = ranking, popular swaps = ranking, stock for swaps = collection
+returns-center/disposition: recovery rate = goal, lots waiting = collection, write-off total = ranking
+returns-center/vendor-returns: credits due = collection, vendor disputes = collection, aging returns = collection
+returns-center/abuse-screening: high risk today = collection, pattern alerts = ranking, blocked returns = collection
+returns-center/drop-off: nearest drop-off = collection, bins full = collection, next collection = notice
+shipping-desk/home: in transit = collection, delivery problems = collection, labels to print = goal
+shipping-desk/carriers: best carrier = spotlight, service outages = collection
+shipping-desk/rate-cards: cheapest lane = collection, surcharges = ranking
+shipping-desk/checkout-options: chosen option = ranking, promise hit rate = ranking, free shipping gap = notice
+shipping-desk/zones: uncovered regions = collection, zone demand = chart, island surcharges = collection
+shipping-desk/packaging: void space = goal, box stock = collection, dimension gaps = collection
+shipping-desk/tracking: stuck parcels = collection, message opens = goal, exception feed = collection
+shipping-desk/carrier-claims: recovered money = ranking, open claims = collection
+shipping-desk/freight: awaiting quotes = collection, lane cost = ranking
+shipping-desk/freight-audit: overcharges found = collection, credits pending = collection, audit coverage = goal
+shipping-desk/pickups: parcels staged = collection, missed today = collection
+shipping-desk/customs-papers: held at border = collection, missing codes = collection, duty estimate = ranking
+cross-border/home: top destinations = ranking, readiness = goal, new restrictions = collection
+cross-border/duties: duty share = ranking, changed rates = collection, unclassified goods = collection
+cross-border/commodity-codes: to classify = collection, confidence = ranking, code changes = collection
+cross-border/restrictions: blocked orders = collection, affected listings = ranking
+cross-border/import-taxes: thresholds near = notice, unpaid tax = ranking
+cross-border/translations: missing languages = collection, review queue = collection, word budget = goal
+cross-border/local-payments: preferred method = ranking, declines abroad = collection, fee per method = ranking
+cross-border/brokers: shipments with broker = ranking, broker response = collection, fee total = ranking
+cross-border/trade-agreements: missing proofs = collection, saved duty = ranking
+cross-border/sizing-localization: wrong size returns = ranking, table gaps = collection, unit mismatch = collection
+cross-border/local-rules: open gaps = collection, rule owners = collection
+cross-border/exchange-risk: exposure today = ranking, rate alert = notice, hedged share = goal
+insurance/home: covers active = goal, premium today = ranking, claims open = collection
+insurance/products: best seller = spotlight, loss ratio = ranking, attach rate = ranking
+insurance/quotes: quotes open = collection, conversion today = goal, referrals = collection
+insurance/underwriting: waiting risks = collection, declined share = goal
+insurance/claims-handling: new losses = collection, reserve total = ranking, oldest claim = spotlight
+insurance/assessors: assessments due = collection, available assessors = collection, average estimate = ranking
+insurance/premiums: overdue premiums = collection, collected share = goal, refunds due = collection
+insurance/renewals-desk: retention = goal, price complaints = collection
+insurance/insurer-partners: capacity left = ranking, commission due = ranking
+insurance/fraud-screening: alerts today = collection, saved amount = goal, linked claims = ranking
+insurance/certificates-of-cover: unsent certificates = collection, downloads = collection, verification checks = ranking
+insurance/reserves: reserve change = ranking, shortfall risk = notice, large losses = collection
