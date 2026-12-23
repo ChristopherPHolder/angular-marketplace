@@ -609,6 +609,7 @@
           "widgets": ["setup checklist"],
           "uses": [],
           "entities": ["seller"],
+          "util": true,
           "access": "signed-in"
         },
         {
@@ -628,7 +629,9 @@
           "pages": ["my listings", "bulk edit", "archived listings"],
           "widgets": ["stock alerts", "expiring listings"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "util": true,
+          "needs": ["processes", "permissions"]
         },
         {
           "name": "sales",
@@ -649,21 +652,24 @@
           "pages": ["promotions", "create a promotion"],
           "widgets": ["promotion status"],
           "uses": ["inventory"],
-          "entities": ["promotion"]
+          "entities": ["promotion", "listing"],
+          "util": true
         },
         {
           "name": "shopfront",
-          "pages": ["edit shopfront", "shopfront preview"],
+          "pages": ["edit shopfront"],
           "widgets": ["shopfront status"],
-          "uses": [],
-          "entities": ["seller", "collection"]
+          "uses": ["inventory"],
+          "entities": ["seller", "listing"],
+          "util": true
         },
         {
           "name": "reputation",
           "pages": ["reputation", "reviews received"],
           "widgets": ["reputation score"],
           "uses": [],
-          "entities": ["review", "seller"]
+          "entities": ["review", "seller"],
+          "util": true
         },
         {
           "name": "shipping",
@@ -691,14 +697,16 @@
           "pages": ["team", "team roles"],
           "widgets": [],
           "uses": [],
-          "entities": ["user"]
+          "entities": ["user"],
+          "util": true
         },
         {
           "name": "plans",
           "pages": ["seller plans", "change plan"],
           "widgets": ["plan usage"],
-          "uses": [],
-          "entities": ["seller"]
+          "uses": ["inventory"],
+          "entities": ["seller", "listing"],
+          "util": true
         }
       ],
       "access": "permission",
