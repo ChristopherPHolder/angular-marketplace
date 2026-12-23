@@ -1,0 +1,31 @@
+{
+  "name": "selling-returns-received-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/selling/returns-received/feature-shell/src",
+  "prefix": "selling",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:selling", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/selling/returns-received/feature-shell/ng-package.json",
+        "tsConfig": "libs/selling/returns-received/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/selling/returns-received/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
