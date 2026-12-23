@@ -56,8 +56,8 @@ const JOBS: readonly TeamJob[] = [
   },
   {
     id: 'team',
-    label: 'Team and plan',
-    about: 'Who works here, and what the market charges',
+    label: 'Team',
+    about: 'Who works here, and what they may do',
     covers: ['selling.team', 'selling.plans'],
   },
 ];
