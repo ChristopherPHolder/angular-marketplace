@@ -13,6 +13,7 @@ Follow Younes Jaaidi's Pragmatic Angular Testing, installed as the [`angular-tes
 - Find elements by role and name, and click them as a user would.
 - Use the real store or router. When something must be replaced, such as the network, write a fake instead of a mock.
 - Each test calls a setup function, instead of sharing variables through `beforeEach`.
+- Test files run isolated: `isolate: true` in `nx.json`. Angular's default lets files share a process when there are more files than workers. With 16 cores everything was green. On a CI machine with 4 cores, tests of `core/layout/ui` failed because one file saw what another had left behind. With a single worker, 20 of its 62 tests did.
 
 Tests run in jsdom, Nx's default.
 
