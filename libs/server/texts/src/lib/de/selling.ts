@@ -441,4 +441,36 @@ export const selling: Words = {
   'pieces in all': 'Stück insgesamt',
   rows: 'Zeilen',
   'rows are fine': 'Zeilen sind in Ordnung',
+  'Add a logo or a photo of yourself':
+    'Ein Logo oder ein Foto von dir hinzufügen',
+  'Add a wide picture for the top': 'Ein breites Bild für oben hinzufügen',
+  'Another picture': 'Anderes Bild',
+  'Another picture: {name}': 'Anderes Bild: {name}',
+  'Closed for a while': 'Eine Weile geschlossen',
+  'Edit shopfront': 'Schaufenster bearbeiten',
+  'In the window': 'Im Schaufenster',
+  'It opens as soon as you start selling.':
+    'Er öffnet, sobald du zu verkaufen beginnst.',
+  'Nothing is missing. Buyers see who you are.':
+    'Es fehlt nichts. Käufer sehen, wer du bist.',
+  'Open again': 'Wieder öffnen',
+  'Put your best things in the window': 'Das Beste ins Schaufenster stellen',
+  'Say in two sentences who you are': 'In zwei Sätzen sagen, wer du bist',
+  'Say what you are good at': 'Sagen, was du gut kannst',
+  'See it as buyers do': 'So sehen es Käufer',
+  'Since when, what you know well, and how you pack or hand over.':
+    'Seit wann, womit du dich auskennst und wie du verpackst oder übergibst.',
+  'Such as repairs': 'Zum Beispiel Reparaturen',
+  'Take out': 'Herausnehmen',
+  'Take out {listing}': '{listing} herausnehmen',
+  'We couldn’t load your shop': 'Wir konnten deinen Laden nicht laden',
+  'What buyers miss': 'Was Käufern fehlt',
+  'Who you are': 'Wer du bist',
+  'You don’t have a shop yet': 'Du hast noch keinen Laden',
+  'Your shop says that you are away. People still see your things, and can write to you.':
+    'In deinem Laden steht, dass du weg bist. Deine Sachen sind weiter zu sehen, und man kann dir schreiben.',
+  'Your shopfront': 'Dein Laden',
+  'How many tips at once': 'Wie viele Tipps auf einmal',
+  'When nothing is missing': 'Wenn nichts fehlt',
+  'For sale': 'Zu verkaufen',
 };
