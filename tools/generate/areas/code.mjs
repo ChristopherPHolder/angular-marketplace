@@ -138,7 +138,14 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
     if (files[`${file}.ts`]) throw new Error(`${path}: two parts are ${file}`);
     if (part.kind === 'component') writeComponent(part, file, context, files);
     else {
-      const extra = part.kind === 'spec' ? testing : [];
+      // A kind of thing wins over the platform: `marketMother` is in both.
+      const extra =
+        part.kind === 'spec'
+          ? [...testing].sort(
+              (a, b) =>
+                b.startsWith('entities/') - a.startsWith('entities/'),
+            )
+          : [];
       files[`${file}.ts`] = withImports(
         part.code,
         file,

@@ -1,0 +1,891 @@
+# wholesale/home | order | paid,preparing,cancelled | Orders from dealers, and what holds them back today.
+wholesale orders | Every order from a dealer, with what is paid and what waits.
+wholesale order | The quantities, the terms and where the goods are now.
+key in a wholesale order | ask | Enter the order | The order is in. The dealer gets a confirmation to check. | For orders that arrive by phone or at a fair.
+  Dealer: Dealer number!; Their own order reference; Who ordered
+  Goods: Article numbers and quantities!~long; Wanted delivery date~date; Partial delivery is fine~yes
+wholesale today | What came in, what ships and what is stuck.
+release held orders | ask | Release the orders | They are released and go to the warehouse. | Orders stopped for credit or missing data move on once somebody takes responsibility.
+  Which orders: Order numbers!~long; Why they were held!~choice Credit limit/Overdue invoice/Missing address/Price check
+  Why release now: Reason!~long; Ship on the next run~yes
+# wholesale/dealers | company | active,paused,ended | The businesses that may buy in quantity.
+dealers | Who sells our goods on, and at which level.
+dealer profile | Addresses, contacts, level and history of one dealer.
+appoint a dealer | +company | Appoint them | They are a dealer now. Set their terms next. | Name the business and who looks after it.
+dealer network | How the network grows and where it thins out.
+change a dealer level | ask | Change the level | The new level applies from the date you chose. | A level decides discounts, so say why it changes.
+  Dealer: Dealer number!; New level!~choice Registered/Silver/Gold/Flagship
+  When and why: Valid from!~date; Reason for the change!~long; Tell the dealer by e-mail~yes
+# wholesale/applications | form | open,closed | Businesses asking to become dealers.
+dealer applications | The application forms in use, and how many answers each has.
+dealer application | What one form asks, and who filled it in.
+apply as a dealer | ask | Send my application | Your application is with us. We answer within a week. | Tell us about your business, and we check it.
+  Your business: Company name!; Tax number!; Website~link
+  What you want to sell: Product groups!~long; Expected yearly purchases in euro~number 1000-5000000
+  Contact: Your name!; E-mail!~email; Phone~phone
+application funnel | Where applicants drop out between the first click and the first order.
+ask for more proof | ask | Send the request | The applicant has been asked. The application waits for them. | Name exactly what is missing, so one reply is enough.
+  Request: Application number!; What we need!~choices Trade register extract/Tax certificate/Shop photos/Bank reference
+  Message: Explain why!~long; Answer by~date
+# wholesale/line-sheets | catalog | published,archived | Price lists with pictures that dealers order from.
+line sheets | Every sheet, the season it covers and who may see it.
+line sheet | The articles, their wholesale prices and the order-by date.
+compose a line sheet | ask | Compose it | The sheet is drafted. Check prices before you release it. | Pick a range and decide what dealers see.
+  Range: Sheet name!; Article numbers or groups!~long
+  Terms: Price level!~choice Registered/Silver/Gold; Order by~date; Show recommended retail prices~yes
+line sheet reach | Which dealers opened a sheet and which ordered from it.
+schedule a release | ask | Schedule it | The release is scheduled. Dealers hear of it that morning. | A sheet goes out to all chosen dealers at the same moment.
+  Release: Sheet name!; Release on!~date; At~time
+  Audience: Dealer levels!~choices Registered/Silver/Gold/Flagship; Note to dealers~long
+# wholesale/order-grids | item | review,approved,retired | Sizes and colours ordered side by side.
+order grids | The articles that dealers order as a matrix of variants.
+order grid | One article with every size and colour, and what is left of each.
+build an order grid | ask | Build the grid | The grid is ready for dealers to fill in. | Say which variants go across and which go down.
+  Article: Article number!; Across!~choice Sizes/Colours/Lengths; Down!~choice Colours/Widths/Materials
+  Rules: Smallest quantity per cell~number 0-1000; Order in full cartons only~yes
+grid ordering | Which variants move and which are left on the shelf.
+paste an order | ask | Check the lines | We read your lines. Look over the result before you confirm. | Copy rows from your spreadsheet instead of typing them.
+  Your lines: Article, variant and quantity on each row!~long; Your reference
+# wholesale/allocations | stock-item | blocked | Who gets how much when there isn't enough.
+allocations | Scarce stock and the share held for each dealer.
+allocation | How much is set aside, for whom, and until when.
+allocate scarce stock | ask | Set it aside | The shares are reserved and the dealers are told. | Split what is there before the orders take it all.
+  Stock: Article number!; Units to split!~number 1-100000
+  Rule: Split by!~choice Last year's sales/Equal shares/Order date; Largest share per dealer in percent~number 1-100; Hold until~date
+allocation fairness | Shares compared with sales, so nobody is forgotten.
+release unused stock | ask | Release it | The units are free for other dealers again. | Shares nobody ordered against go back into the pot.
+  Release: Article number!; Older than how many days!~number 1-180
+  Next step: Offer it to!~choice The waiting list/All dealers/Our own shop
+# wholesale/pre-season | order | paid,cancelled | Orders placed months before the goods exist.
+season orders | What dealers committed to for the coming season.
+season order | The booked quantities, delivery windows and what may still change.
+book a season order | ask | Book it | Your season order is booked. You can amend it until the cut-off. | Order early and be served first.
+  Season: Season!~choice Spring/Summer/Autumn/Winter; Dealer number!
+  Quantities: Articles and quantities!~long; First delivery~date; Split into how many drops~number 1-6
+booking progress | Booked against planned, product group by product group.
+amend before cut-off | ask | Send the change | The change is recorded on your season order. | Quantities can move until production starts.
+  Order: Season order number!; What changes!~choice More units/Fewer units/Other variants/Other delivery date
+  Details: Describe the change!~long
+# wholesale/stock-orders | stock-item | checking | Refills that keep dealers from running out.
+replenishment orders | Stock lines that are due for a refill.
+replenishment order | What runs low, what is on the way and when it arrives.
+set auto replenishment | settings | Save the rule | The rule is saved. We order when stock drops below your mark. | Decide once, and the shelves fill themselves.
+  When: Reorder below how many units~number 0-10000; Fill up to~number 1-20000
+  How: Order on~choice Monday/Wednesday/Friday; Ask me before sending~yes
+dealer stock levels | How full dealers' shelves are, as far as they tell us.
+upload dealer stock | ask | Upload the counts | The counts are in. Suggestions follow within the hour. | Send your stock file, and we work out what you need.
+  Your file: Link to the stock file!~link; Counted on!~date
+  Note: Anything unusual about these numbers~long
+# wholesale/consigned-stock | consignment | accepted,listed,returned,sold | Goods that sit with dealers but are still ours.
+stock at dealers | Every consignment, where it is and what has sold.
+dealer consignment | Pieces, value and commission of one consignment.
+place consigned stock | ask | Arrange the delivery | The consignment is planned. The dealer confirms on arrival. | Lend goods to a dealer who pays when they sell.
+  Goods: Dealer number!; Articles and quantities!~long
+  Terms: Commission in percent!~number 0-80; Count again after how many days~number 7-365
+consignment turnover | How fast consigned goods sell, dealer by dealer.
+report consigned sales | ask | Report the sales | Thank you. The invoice for the sold pieces follows. | Tell us what left your shelves since the last report.
+  Sales: Consignment number!; Pieces sold!~number 1-10000; Sold up to!~date
+  Remarks: Damaged or missing pieces~long
+# wholesale/territory-rules | business-rule | testing,live,off | Who may sell where.
+dealer territories | Regions that are promised to a dealer.
+dealer territory | The borders, the dealer and when the promise ends.
+grant a territory | ask | Grant it | The territory is granted and recorded. | An exclusive region is a promise, so write down its limits.
+  Territory: Dealer number!; Postal code ranges!~long
+  Terms: Exclusivity!~choice Exclusive/Preferred/Shared; Ends on~date; Yearly sales needed to keep it in euro~number 0-10000000
+territory overlap | Where two dealers claim the same customers, and where nobody is.
+request an exclusive area | ask | Send the request | Your request is filed. We check for overlaps first. | Ask to be the only dealer in your region.
+  Area: The region you want!; Postal codes~long
+  Your case: Why you should have it!~long; Planned investment in euro~number 0-1000000
+# wholesale/marketing-support | budget | active,closed | Money and material for dealers who advertise with us.
+co-marketing funds | What each dealer may spend and what is used up.
+co-marketing request | One fund, its limit and what was claimed from it.
+claim marketing funds | ask | Claim the money | Your claim is in. We pay once we have checked the receipts. | Show what you ran, and we pay our share.
+  Activity: What you did!~choice Print advert/Online campaign/Shop window/Fair stand; Date it ran!~date
+  Proof: Amount spent in euro!~number 1-100000; Link to receipts and pictures!~link
+fund usage | How much of the funds is used, and what it brought.
+share dealer materials | ask | Share the files | Dealers you chose can download them now. | Send out pictures and texts so every shop shows the same.
+  Files: Title!; Link to the files!~link
+  Who and how long: Dealer levels!~choices Registered/Silver/Gold/Flagship; Usable until~date
+# wholesale/dealer-finance | invoice | paid,cancelled | What dealers owe, and how much more they may.
+dealer accounts | Open and overdue invoices of every dealer.
+dealer statement | One invoice, what was paid and what is still open.
+request a credit extension | ask | Ask for more credit | Your request is with our credit team. | Say how much more room you need and for how long.
+  Amount: Additional limit in euro!~number 500-500000; Needed until!~date
+  Reason: Why you need it!~long
+receivable ageing | What is overdue, sorted by how long.
+record a dealer payment | ask | Record it | The payment is booked against the invoice. | For money that came in outside the usual way.
+  Payment: Invoice number!; Amount in euro!~number 1-1000000; Received on!~date; How it came~choice Bank transfer/Cheque/Cash/Offset
+# trust-safety/home | abuse-report | investigating,action-taken,dismissed | What was reported and still needs a decision.
+safety queue | Open reports, the most urgent first.
+safety case | What was reported, by whom, and what has been done.
+open a safety case | +abuse-report | Open the case | The case is open and in the queue. | Record something you noticed yourself.
+safety overview | How long reports wait and what they are about.
+bulk decide reports | ask | Apply the decision | The decision is applied and each reporter is told. | One decision for many reports of the same thing.
+  Reports: Report numbers!~long
+  Decision: Outcome!~choice Take it down/Dismiss/Keep watching; Reason given to reporters!~long
+# trust-safety/notices | abuse-report | investigating,action-taken,dismissed | Formal notices that content breaks the law.
+legal notices | Notices received, with the time left to answer.
+legal notice | The claim, the content in question and our reply.
+submit a legal notice | ask | Submit the notice | We received your notice. You get a reference and an answer. | Tell us what you believe is illegal, and why.
+  Content: Address of the content!~link; What kind of breach!~choice Intellectual property/Illegal goods/Privacy/Defamation/Other
+  Your grounds: Why it is unlawful!~long; Law or right you rely on
+  You: Your name or organisation!; E-mail!~email; I state this in good faith!~yes
+notice volume | How many notices arrive, from whom and how they end.
+answer a notifier | ask | Send the answer | The answer is sent and filed with the notice. | Explain what we decided and how to object.
+  Answer: Notice number!; What we did!~choice Removed/Restricted/Left online
+  Wording: Explanation!~long; Include how to appeal~yes
+# trust-safety/statements-of-reasons | document | review,final,archived | The reasons we owe people we restrict.
+statements of reasons | Every statement written, sent or waiting.
+statement of reasons | What was restricted, on what ground, and how to object.
+write a statement | ask | Save the statement | The statement is saved and ready to send. | State the facts and the rule, in words the person understands.
+  Decision: Case number!; Restriction!~choice Removal/Lower ranking/Payout hold/Suspension
+  Grounds: Facts relied on!~long; Rule or law broken!; Found by automated means~yes
+restriction mix | Which restrictions we use, and how often a machine found the cause.
+template a statement | ask | Keep the template | The template is ready for the next case of this kind. | Good wording written once saves time later.
+  Template: Name of the template!; For which restriction!~choice Removal/Lower ranking/Payout hold/Suspension
+  Text: Standard wording!~long
+# trust-safety/appeals | case | open,waiting,solved,closed | People who disagree with a decision.
+appeals | Objections waiting for a second look.
+appeal | What was decided, why it is disputed and what happens next.
+file an appeal | ask | File the appeal | Your appeal is filed. Somebody who wasn't involved reads it. | Tell us why the decision was wrong.
+  Decision: Reference of the decision!; What you ask for!~choice Reverse it/Shorten it/Explain it
+  Your view: Why it is wrong!~long; Link to evidence~link
+appeal outcomes | How often we change our mind, and on what.
+decide an appeal | ask | Decide | The decision is recorded and the person is told. | Look at it fresh before you confirm or reverse.
+  Appeal: Appeal number!; Outcome!~choice Upheld/Partly reversed/Reversed
+  Reasoning: Explain the outcome!~long; Restore the content now~yes
+# trust-safety/trader-checks | seller | active,blocked | Proof that professional sellers are who they say.
+trader records | Professional sellers and what is still missing about them.
+trader record | Name, registration, contact and the proof on file.
+request trader details | ask | Ask the seller | The seller has been asked and has a date to answer. | The law wants these details before someone trades.
+  Request: Seller number!; Missing details!~choices Legal name/Registration number/Address/Identity document/Bank account
+  Deadline: Answer by!~date; Note to the seller~long
+traceability gaps | How many traders lack which proof.
+suspend a trader | ask | Suspend selling | The trader can't sell until the gap is closed. | Stop sales when required details stay missing.
+  Trader: Seller number!; Reason!~choice Details missing/Proof expired/False information
+  Effect: Explanation for the trader!~long; Hold open payouts~yes
+# trust-safety/listing-screening | listing | live,rejected,paused | Listings stopped before buyers saw them.
+screened listings | What the rules caught and what a person still checks.
+screening hit | The listing, the words that matched and the rule behind them.
+write a screening rule | ask | Save the rule | The rule is saved and runs on new listings. | Describe what to catch and what to do with it.
+  Match: Rule name!; Words or patterns!~long; Categories it applies to
+  Action: When it matches!~choice Hold for review/Reject/Only flag; Also check listings already live~yes
+screening accuracy | How often the rules are right and where they annoy honest sellers.
+add a banned term | ask | Ban the term | The term is on the list. | Some words should never appear in a listing.
+  Term: The word or phrase!; Why it is banned!~choice Illegal goods/Dangerous product/Hate speech/Trademark misuse
+  Reach: Languages!~choices German/English/French/Italian; Note for reviewers~long
+# trust-safety/counterfeits | listing | rejected,paused | Fakes, and the brands they copy.
+counterfeit reports | Listings suspected of being fake.
+counterfeit case | The listing, the rights holder's claim and the seller's answer.
+report a fake | ask | Report it | Thank you. We check the listing and tell you the result. | Point us to the copy and say how you can tell.
+  Listing: Address of the listing!~link; Brand copied!
+  How you know: What gives it away!~long; You own the rights~yes; E-mail!~email
+brand protection | Which brands are copied most and how fast fakes come down.
+submit rights proof | ask | Send the proof | We check your documents and register your rights. | Register once, and your later reports go faster.
+  Right: Brand or work!; Kind of right!~choice Trademark/Design/Patent/Copyright
+  Proof: Registration number!; Link to the certificate!~link; Valid until~date
+# trust-safety/product-recalls | recall | open,done,cancelled | Dangerous products and the people who own them.
+recall notices | Recalls running now, with the risk of each.
+recall match | What is wrong with the product and which sales are affected.
+publish a recall warning | +recall | Publish it | The warning is saved. Notify buyers when the matches look right. | Describe the risk plainly and what owners should do.
+recall reach | How many affected buyers we reached and how many returned it.
+notify affected buyers | ask | Send the warning | The warning is on its way to every buyer we found. | Reach people who already have the product at home.
+  Recall: Recall number!; Channels!~choices E-mail/Text message/In the inbox
+  Message: What they must do!~long; Remind those who don't open it~yes
+# trust-safety/account-risk | user | blocked,active,closed | Accounts that behave like trouble.
+risky accounts | Accounts with signals worth a look.
+account risk file | Sign-ins, devices, payments and earlier measures of one account.
+restrict an account | ask | Restrict it | The restriction is active and the owner is told why. | Limit only as much as the risk asks for.
+  Account: Account e-mail!~email; Restriction!~choice No new listings/No purchases/No messages/Full block
+  Why and how long: Reason!~long; Lift automatically on~date
+risk signals | Which signals fire and how often they are right.
+set a risk rule | ask | Save the rule | The rule watches new activity from now on. | Turn a pattern you keep seeing into a rule.
+  Pattern: Rule name!; Signal!~choice Many failed sign-ins/Shared device/Sudden sales spike/Chargebacks
+  Reaction: Threshold!~number 1-1000; Then!~choice Flag it/Ask for verification/Block payouts
+# trust-safety/review-integrity | review | published,hidden,rejected | Reviews that may not be honest.
+suspect reviews | Reviews flagged for bursts, rewards or odd authors.
+suspect review | The text, its author and why it was flagged.
+remove a review | ask | Remove it | The review is hidden and its author is told. | Take down only what breaks the rules, not what hurts.
+  Review: Address of the review!~link; Rule broken!~choice Fake purchase/Paid for/Insulting/Off topic
+  Note: What you found!~long
+review manipulation | Where ratings move faster than sales can explain.
+explain a removal | ask | Send the explanation | The author has the explanation and a way to object. | Say which rule applied and show the facts.
+  To whom: Review reference!; Author e-mail!~email
+  Explanation: In plain words!~long; Offer to edit and repost~yes
+# trust-safety/transparency | report | published,archived | What we publish about how we moderate.
+transparency reports | Past and planned reports.
+transparency report | The figures and texts of one reporting period.
+compile a transparency report | ask | Compile it | The draft is being put together. | Gather a period's figures into one document.
+  Period: From!~date; To!~date
+  Contents: Sections!~choices Notices/Own measures/Appeals/Automated tools/Authority orders; Languages!~choices German/English/French
+moderation figures | Actions taken, time needed and errors found.
+respond to an authority | ask | Send the response | The response is sent and logged. | Orders from authorities have deadlines. Answer in full.
+  Order: Authority!; Their reference!; Kind of order!~choice Remove content/Give information
+  Response: What we did!~long; Sent on!~date
+# trust-safety/policy-lab | policy | review,published,retired | The community rules and how they change.
+community rules | Every rule in force or in discussion.
+community rule | The wording, its history and examples.
+draft a community rule | ask | Save the draft | The draft is saved for colleagues to read. | Write the rule, then say what it is meant to stop.
+  Rule: Title!; Wording!~long
+  Intent: Problem it solves!~long; Examples of what is still allowed~long; Planned start~date
+rule enforcement | Which rules are broken most and how they are enforced.
+consult on a change | ask | Open the consultation | The consultation is open. Comments arrive until the date you set. | Ask sellers and buyers before a rule changes.
+  Change: Rule concerned!; What would change!~long
+  Who and until when: Ask!~choice Sellers/Buyers/Both; Close on!~date
+# commissions/home | business-rule | testing,live,off | What the marketplace earns on each sale.
+commission lines | Each rule that takes a share, and what it applies to.
+commission line | How one share is worked out and when it changed.
+adjust a commission | ask | Adjust it | The correction is booked and shown to the seller. | Fix one amount without touching the rule.
+  Sale: Order number!; New commission in euro!~number 0-100000
+  Why: Reason!~choice Agreed discount/Wrong category/Return/Goodwill; Note for the seller~long
+take rate overview | What we keep of every hundred euro, and where it differs.
+correct commissions in bulk | ask | Correct them | The corrections are queued. You get a summary when they are booked. | When a rate was wrong, repair every sale it touched.
+  Range: Sold from!~date; Sold until!~date; Category concerned!
+  Correction: Right rate in percent!~number 0-50; Explain the mistake!~long
+# commissions/schedules | rate-card | active,retired | Rates by category.
+commission schedules | The rate tables and when each applies.
+commission schedule | Rates, minimums and exceptions of one table.
+create a commission schedule | +rate-card | Create it | The schedule is saved. Simulate it before it applies. | Name the table and set its terms.
+rate coverage | Categories that have a rate, and those that fall back to the default.
+simulate a schedule | ask | Run the simulation | The simulation runs on last quarter's sales. | See what a new table would have earned.
+  Compare: Schedule name!; Against!~choice The current rates/Another draft
+  Assume: Change in sales volume in percent~number -50-100; Leave out negotiated sellers~yes
+# commissions/seller-plans | plan | offered,retired | Monthly plans that sellers choose from.
+seller plans | The plans, their price and what they include.
+seller plan | Price, limits and fees of one plan.
+design a seller plan | +plan | Save the plan | The plan is saved as a draft. | Decide what sellers get for what they pay.
+plan adoption | Who is on which plan and who moved lately.
+move sellers to a plan | ask | Move them | The sellers are told and switch at the next invoice. | Change plans for a group, with fair notice.
+  Sellers: Seller numbers!~long; New plan!
+  Timing: Switch on!~date; Notice to sellers!~long
+# commissions/listing-fees | invoice | paid,cancelled | What sellers pay to list.
+listing fees | Fee invoices, open and paid.
+listing fee | Which listings one charge covers and when it is due.
+set a listing fee | settings | Save the fee | The fee is saved and applies to new listings. | A small fee keeps the shelves tidy.
+  Price: Fee per listing in euro~number 0-100; Free listings each month~number 0-1000
+  Exceptions: Waive for new sellers~yes; Charge again on renewal~yes
+fee revenue | What listing fees bring in, month by month.
+refund a fee | ask | Refund it | The fee is credited on the seller's next invoice. | Give back a fee that should not have been charged.
+  Fee: Invoice number!; Amount in euro!~number 0-10000
+  Why: Reason!~choice Listing rejected/Charged twice/Technical fault/Goodwill
+# commissions/incentive-offers | promotion | active,paused,ended | Fees we give up to win sellers.
+fee waivers | Waivers running, planned and finished.
+fee waiver | Who profits, for how long and what it costs.
+grant a fee waiver | ask | Grant it | The waiver is active from the start date. | Give a seller a period without fees.
+  Who: Seller number!; Which fees!~choices Commission/Listing fee/Monthly plan
+  Limit: Starts!~date; Ends!~date; Highest amount in euro~number 0-100000
+waiver cost | What the waivers cost and whether the sellers stayed.
+target new sellers | ask | Set up the offer | The offer is planned. Matching sellers see it on joining. | Welcome newcomers with a lighter first month.
+  Offer: Name of the offer!; Days without commission!~number 7-180
+  Who qualifies: Seller kind~choice Private/Professional/Both; Categories~long
+# commissions/seller-invoices | invoice | open,paid,cancelled | What we bill sellers each cycle.
+seller invoices | Invoices to sellers and their state.
+seller invoice | Every line, the tax and the payment of one invoice.
+issue a manual invoice | ask | Issue it | The invoice is issued and sent to the seller. | For charges the monthly run doesn't know about.
+  Who: Seller number!; Due on!~date
+  Lines: What is charged!~long; Net amount in euro!~number 1-1000000
+invoicing cycle | How far this month's run is, and what failed.
+credit a seller | ask | Write the credit note | The credit note is issued and offsets the next payment. | Correct an invoice the proper way, with a credit note.
+  Invoice: Invoice number!; Credit in euro!~number 0-1000000
+  Why: Reason on the note!~long
+# commissions/payout-runs | payout | held,scheduled,cancelled,sent | Money going out to sellers.
+payout runs | Payouts scheduled, sent and held.
+payout run | What makes up one payment and where it went.
+schedule a payout run | ask | Schedule it | The run is planned. You see its total the day before. | Pay everybody who is due, in one go.
+  Run: Pay on!~date; Include sales up to!~date
+  Filter: Smallest payout in euro~number 0-10000; Skip sellers under review~yes
+cash flow | Money in, money held and money about to leave.
+hold a payout | ask | Hold the money | The payout is held and the seller is told. | Stop a payment while something is unclear.
+  Payout: Payout reference!; Reason!~choice Open dispute/Missing tax number/Suspected fraud/Negative balance
+  Note: Message to the seller!~long; Look again on~date
+# commissions/reserves-holds | payment | disputed | Money kept back for returns and disputes.
+rolling reserves | Payments with a part held back.
+rolling reserve | What is held from one payment and when it is free.
+set a reserve | ask | Set the reserve | The reserve applies to new sales of this seller. | Keep a share back where the risk is high.
+  Seller: Seller number!; Share held in percent!~number 1-50
+  Release: Held for how many days!~number 7-180; Reason shown to the seller!~long
+reserve exposure | How much is held against how much could go wrong.
+release a reserve | ask | Release the money | The amount joins the next payout. | Give back what no longer needs holding.
+  Reserve: Seller number!; Amount in euro!~number 1-1000000; Why it is safe now!~long
+# commissions/reconciliation | bank-transaction | matched,ignored,new | Bank lines and payments, matched up.
+provider transactions | Every line from banks and payment providers.
+transaction match | One bank line and the payment it belongs to.
+match by hand | ask | Match them | The line and the payment belong together now. | When the reference is mangled, you decide.
+  Pair: Bank line reference!; Payment reference!
+  Difference: Explain any difference~long
+unmatched money | What arrived or left that nobody can explain yet.
+import a settlement file | ask | Import the file | The file is being read. Matches appear as they are found. | Bring in the provider's daily file when it didn't arrive by itself.
+  File: Provider!~choice Card acquirer/Bank/Wallet service/Installment partner; Link to the file!~link; Settlement date!~date
+# commissions/tax-collection | ledger-entry | posted,cancelled | Tax we collect as the marketplace.
+marketplace tax lines | Every tax amount booked on sales.
+tax line | Rate, base and country of one entry.
+set a tax responsibility | ask | Save the responsibility | The rule is saved and used for new sales. | Say when we, and not the seller, must collect.
+  Where: Country!~choice Austria/Germany/France/Italy; Applies from!~date
+  When: We collect for!~choices Imports from outside the union/Sellers abroad/Digital goods; Legal basis~long
+collected tax | What is owed to which country.
+file a marketplace return | ask | File the return | The return is recorded as filed. | One return per country and period.
+  Return: Country!~choice Austria/Germany/France/Italy; Period!~choice Last month/Last quarter/Last year
+  Filing: Amount declared in euro!~number 0-100000000; Filing reference!; Filed on!~date
+# commissions/negotiated-terms | contract | review,signed,ended,cancelled | Special agreements with single sellers.
+seller agreements | Contracts with their own rates.
+seller agreement | The terms, their dates and who signed.
+negotiate seller terms | ask | Send the proposal | The proposal is with the seller. | Offer a rate that fits a seller's volume.
+  Seller: Seller number!; Expected yearly sales in euro!~number 0-100000000
+  Proposal: Commission in percent!~number 0-50; Runs for how many months!~number 1-60; Conditions~long
+special rate impact | What special rates cost compared with the standard.
+renew seller terms | ask | Renew | The renewal is prepared for signature. | Look at what the seller did before you extend.
+  Agreement: Contract number!; New end date!~date
+  Changes: Keep the rate as it is~yes; What else changes~long
+# commissions/revenue-planning | goal | at-risk,reached,dropped | What we expect to earn, and what would change it.
+revenue scenarios | Targets and the assumptions behind them.
+revenue scenario | One target, how close we are and why.
+model a scenario | ask | Calculate | The scenario is calculated and saved. | Turn a few knobs and see the year.
+  Scenario: Scenario name!; Horizon!~choice 6 months/1 year/3 years
+  Assumptions: Sales growth in percent!~number -50-200; Average commission in percent~number 0-50; Seller churn in percent~number 0-100
+revenue forecast | Where the year ends if nothing changes.
+set revenue targets | +goal | Set the target | The target is set and tracked from today. | A number, a date and somebody who owns it.
+# seller-relations/home | seller | active,blocked,away | The sellers each manager looks after.
+seller portfolio | Your sellers, those at risk first.
+seller account file | Contacts, sales and notes on one seller.
+add a seller lead | ask | Add the lead | The lead is noted and assigned. | Somebody worth winning? Write it down before you forget.
+  Lead: Business name!; What they sell!~long
+  Contact: Contact person; E-mail~email; How you met~choice Fair/Referral/Search/They asked
+seller base | How many sellers we have, how active and how concentrated.
+assign account managers | ask | Assign | The sellers have their manager and are told. | Give every important seller one name to call.
+  Assignment: Seller numbers!~long; Manager e-mail!~email
+  Handover: Starting!~date; Notes for the handover~long
+# seller-relations/recruitment | company | active,ended | Businesses we want to sell here.
+seller prospects | Companies we are talking to.
+seller prospect | Who they are, what was said and the next step.
+record a prospect | +company | Record it | The prospect is on the list. | Note a company before someone else calls them.
+recruitment funnel | How many prospects become sellers, and where they stall.
+send an invitation batch | ask | Send the invitations | The invitations go out tonight. | Write once to many, but make it sound meant.
+  Who: Prospect list or numbers!~long; Category focus
+  Message: Subject!; Text of the invitation!~long; Offer a fee waiver~yes
+# seller-relations/onboarding-program | seller | active,blocked | New sellers on the way to their first sale.
+sellers onboarding | Sellers who joined and aren't selling yet.
+onboarding file | Done and missing steps of one newcomer.
+build an onboarding checklist | settings | Save the checklist | New sellers see these steps from now on. | Decide what has to happen before the first sale.
+  Steps: Verify identity~yes; Add bank details~yes; Publish a first listing~yes; Set up delivery~yes
+  Pace: Days until a reminder~number 1-30; Extra step in your words~long
+onboarding speed | Days from sign-up to first sale.
+unblock a seller | ask | Get them moving | A colleague takes it up and the seller hears from us. | Name what they are stuck on and who can help.
+  Seller: Seller number!; Stuck on!~choice Verification/Bank details/Listing upload/Delivery setup/Tax data
+  Help: What you know so far!~long; Call them~yes
+# seller-relations/applications-review | form | open,closed,archived | Who may start selling.
+seller applications | Application forms and the answers waiting on each.
+seller application | What one form collects and who answered.
+decide an application | ask | Record the decision | The applicant gets our answer today. | Accept, decline or ask again, always with a reason.
+  Application: Application number!; Decision!~choice Accept/Decline/Ask for more
+  Reason: What you tell them!~long; Limit sales at the start~yes
+application mix | Who applies, from where and for which categories.
+design the application | ask | Save the design | The form is updated for the next applicant. | Ask only what you will use.
+  Questions: Which form!; Questions to ask!~long
+  Proof: Documents required!~choices Identity document/Trade register/Tax number/Sample photos
+# seller-relations/account-reviews | report | published,archived | Regular talks about how a seller is doing.
+business reviews | Reviews prepared, held and due.
+business review | The figures and agreements of one review.
+plan a business review | ask | Plan it | The review is planned and the seller is invited. | Pick a date and what to talk about.
+  Meeting: Seller number!; Date!~date; Time~time
+  Agenda: Topics!~choices Sales/Delivery times/Returns/Assortment/Advertising; Anything to prepare~long
+review coverage | Which important sellers had a review lately.
+agree actions | ask | Keep the actions | Both sides get the list with dates. | A review counts for what happens afterwards.
+  Actions: Seller number!; What the seller does!~long; What we do~long
+  Check: Check again on!~date
+# seller-relations/assortment-gaps | category | hidden,visible | What buyers want and nobody offers.
+assortment gaps | Categories with more searches than listings.
+assortment gap | Unmet demand in one category, and who could fill it.
+request sellers for a gap | ask | Send the request | Recruitment has the request. | Ask for sellers where buyers leave empty-handed.
+  Gap: Category!; What buyers look for!~long
+  Goal: Sellers wanted!~number 1-200; By when~date
+demand without supply | The searches that found nothing, ranked.
+assign a gap | ask | Assign it | The gap has an owner now. | A gap without a name stays open.
+  Assignment: Category!; Owner e-mail!~email; Report back on~date
+# seller-relations/announcements-desk | message-template | review,active,paused,archived | News we send to sellers.
+seller bulletins | Bulletins drafted, sending and sent.
+seller bulletin | The text, its audience and how it was read.
+write a seller bulletin | ask | Save the bulletin | The bulletin is saved. Choose who gets it. | One clear message with one thing to do.
+  Bulletin: Subject!; Message!~long; Send as~choice E-mail/In the inbox
+  Action: What should they do?; By when~date
+bulletin reach | Who opened and who acted.
+target sellers | ask | Set the audience | The audience is set for this bulletin. | Send news only to those it concerns.
+  Audience: Bulletin name!; Sellers in!~choices Austria/Germany/France/Italy
+  Narrow down: Categories~long; Only sellers with sales this month~yes
+# seller-relations/seller-tiers | plan | offered,retired | Levels that reward good selling.
+seller levels | The levels and what each asks and gives.
+seller level | Conditions and benefits of one level.
+define a seller level | +plan | Save the level | The level is saved. | Say what earns it and what it is worth.
+level distribution | How many sellers sit on each level and who is about to move.
+grant a level exception | ask | Grant it | The seller keeps the level until the date you set. | Sometimes a bad month has a good reason.
+  Seller: Seller number!; Level to keep!
+  Why: Reason!~long; Until!~date
+# seller-relations/interventions | case | open,waiting,solved,closed | Sellers who need a serious word.
+seller warnings | Open warnings and follow-ups.
+seller warning | What went wrong, what was asked and whether it improved.
+warn a seller | ask | Send the warning | The seller has the warning and a date to improve by. | Be specific, so they know what to change.
+  Problem: Seller number!; What went wrong!~choice Late delivery/Many returns/No replies/Rule breach
+  Expectation: What has to change!~long; By!~date
+intervention results | Whether warnings lead to better selling.
+lift a suspension | ask | Lift it | The seller can sell again from now. | Reopen a shop once the cause is fixed.
+  Seller: Seller number!; What has been fixed!~long
+  Watch: Review again after how many days~number 7-180
+# seller-relations/seller-surveys | form | open,closed,archived | What sellers think, asked regularly.
+seller surveys | Surveys running and finished.
+seller survey | Its questions and the answers so far.
+ask sellers | ask | Send the survey | The survey is on its way. | Short surveys get answered.
+  Survey: Title!; Questions!~long
+  Audience: Ask!~choice All sellers/New sellers/Top sellers; Close on~date
+seller sentiment | How satisfied sellers are and what moves it.
+answer seller ideas | ask | Publish the answer | Sellers see your answer next to the idea. | Say yes, not yet or no, and why.
+  Idea: The idea in a sentence!; Verdict!~choice Planned/Maybe later/Not planned
+  Answer: Explain the verdict!~long
+# seller-relations/managed-services | partner | active,paused,ended | Helpers that sellers can hire.
+service providers for sellers | Photographers, agencies and others we recommend.
+seller service provider | What they offer, their price level and their record.
+list a service provider | ask | List them | The provider is listed once checked. | Add somebody who helps sellers sell.
+  Provider: Name!; Service!~choice Photography/Translation/Advertising/Accounting/Fulfilment
+  Contact: Website!~link; E-mail!~email; What makes them good~long
+service uptake | Which services sellers book and how they rate them.
+match a seller to help | ask | Make the introduction | Both have each other's contact now. | Connect a seller's problem with someone who solves it.
+  Need: Seller number!; Help needed with!~long
+  Budget: Monthly budget in euro~number 0-100000; Start by~date
+# seller-relations/expansion | market | | Taking good sellers to more markets.
+cross-market invitations | Markets sellers can be invited into.
+expansion case | What one market offers and asks of a new seller.
+invite a seller to a market | ask | Send the invitation | The seller is invited and can accept with one click. | Show a seller where else their goods would sell.
+  Invitation: Seller number!; Market!
+  Offer: Months without commission~number 0-12; Personal note!~long
+expansion results | How sellers do in their second market.
+copy listings to a market | ask | Copy the listings | The copies are drafted for the seller to check. | Save a seller from typing everything twice.
+  Copy: Seller number!; From market!; To market!
+  Adjust: Translate the texts~yes; Change prices by percent~number -50-100
+# integrations/home | source-connection | connected,off | Links to other systems, and whether they work.
+connections | Every connected system and its last run.
+connection detail | What flows through one connection and what failed.
+set up a connection | +source-connection | Set it up | The connection is saved. Test it before the first run. | Name the system and how often to ask it.
+integration health | Success rates and speed across all connections.
+rotate credentials | ask | Rotate them | The new credentials are in use. The old ones stop tonight. | Change keys before they expire, without a gap.
+  Connection: Connection name!; New key or token!~password
+  Switch: Old key stops after how many hours!~number 0-72
+# integrations/connector-catalog | app | live,paused,rejected | Ready-made connectors to install.
+available connectors | Connectors for shipping, accounting and more.
+connector profile | What it connects, what it may read and what it costs.
+request a connector | ask | Ask for it | Your request is noted. Popular systems are built first. | Tell us which system you miss.
+  System: Name of the system!; What should flow!~choices Orders/Stock/Prices/Invoices/Customers
+  Need: How you work today!~long; Website of the system~link
+connector adoption | Which connectors are installed and kept.
+publish a connector | ask | Submit for review | We test your connector and tell you the result. | Share what you built with other sellers.
+  Connector: Name!; Version!; What it does!~long
+  Technical: Link to the documentation!~link; Support e-mail!~email
+# integrations/sync-jobs | sync-run | running | Runs that carry data back and forth.
+sync runs | What ran, what runs and what failed.
+sync run | Records read, written and rejected in one run.
+schedule a sync | ask | Schedule it | The sync is scheduled. | Choose what moves and how often.
+  What: Connection name!; Data!~choice Orders/Stock/Prices/Everything
+  When: How often!~choice Every 15 minutes/Hourly/Nightly; First run on~date
+throughput | Records per hour, and where it slows.
+replay a run | ask | Replay it | The run is queued again. | After a fix, send the same data once more.
+  Run: Run number!; Which records!~choice All/Only the failed ones
+  Safety: Why replay!~long; Overwrite newer data~yes
+# integrations/field-mappings | business-rule | testing,live,off | Which of their fields is which of ours.
+field mappings | Translations between other systems and us.
+field mapping | Source field, target field and the values in between.
+map two systems | ask | Save the mapping | The mapping is saved and used from the next run. | Point each of their fields at one of ours.
+  Systems: Connection name!; Kind of record!~choice Product/Order/Customer/Invoice
+  Fields: One pair on each line!~long
+mapping coverage | Fields that are mapped, and data we drop.
+add a value translation | ask | Add it | The translation applies from the next run. | Their "XL" may be our "Extra large".
+  Translation: Field!; Their value!; Our value!
+# integrations/error-queue | case | open,solved,closed | Messages that didn't get through.
+failed messages | What bounced, oldest first.
+failed message | The payload, the error and earlier attempts.
+repair a message | ask | Send it again | The repaired message is queued. | Fix the data and let it through.
+  Message: Message number!; Corrected content!~long
+  Note: What was wrong!; Fix the mapping too~yes
+error patterns | The errors that come back again and again.
+set retry rules | settings | Save the rules | Failed messages are retried this way from now on. | Most errors pass if you wait a little.
+  Retries: How many attempts~number 0-20; Minutes between attempts~number 1-1440
+  Escalation: Tell the team after how many failures~number 1-100; Stop on wrong data~yes
+# integrations/erp | source-connection | connected,off | Sending orders to the books.
+ledger sync records | The accounting connections and their state.
+ledger sync record | What one connection posted and what it couldn't.
+configure order posting | settings | Save the posting | Orders are posted this way from now on. | Say when an order reaches the ledger.
+  Timing: Post when~choice Paid/Shipped/Delivered; Collect into one daily entry~yes
+  Details: Prefix for document numbers; Include delivery costs~yes
+posting status | What is posted, what waits and what doesn't add up.
+map accounts for posting | ask | Save the accounts | The accounts are used for new postings. | Revenue, tax and fees each need their account.
+  Accounts: Revenue account!; Tax account!; Fee account!; Clearing account
+# integrations/edi | document | review,final,archived | Business documents exchanged machine to machine.
+electronic documents | Orders, notices and invoices sent to partners.
+electronic document | Content, partner and acknowledgement of one message.
+onboard a trading partner | ask | Start onboarding | The partner is set up for testing. | Agree on formats before real orders flow.
+  Partner: Company name!; Partner identifier!
+  Format: Standard!~choice EDIFACT/X12/XML invoice; Documents!~choices Orders/Despatch notices/Invoices; Test contact e-mail!~email
+message traffic | How many messages go each way and how many are refused.
+map a document type | ask | Save the map | The document type is mapped. Send a test next. | Tell us where each value sits in their format.
+  Type: Partner name!; Document!~choice Order/Despatch notice/Invoice
+  Rules: Segment to field, one per line!~long
+# integrations/files | document | final,archived | Data exchanged as files.
+file exchanges | Files that arrived or left.
+file exchange | One file, when it came and what was read from it.
+schedule a file drop | ask | Schedule it | The drop is scheduled. | We fetch or place a file at a fixed time.
+  File: File name pattern!; Direction!~choice We send/We receive
+  Timing: Every!~choice Hour/Day/Week; At~time; Warn if it is missing~yes
+file arrivals | Whether expected files came, and on time.
+upload a sample file | ask | Upload it | We read the sample and suggest a mapping. | Show us what your file looks like.
+  Sample: Link to the file!~link; Format!~choice CSV/XML/JSON/Spreadsheet; First row has column names~yes
+# integrations/events-stream | webhook | active,paused | Telling other systems when something happens.
+event types | The subscriptions and the topics they hear.
+event type | Address, topics and delivery record of one subscription.
+subscribe to events | +webhook | Subscribe | The subscription is saved. A test event follows. | Give an address, and we call it when things happen.
+delivery lag | How long events wait before they arrive.
+filter a subscription | ask | Apply the filter | Only matching events are sent from now on. | Less noise for the receiver.
+  Subscription: Subscription name!; Only events about!~choices Orders/Listings/Payments/Accounts
+  Condition: Extra condition~long
+# integrations/api-usage | api-request | | Who calls our interface, and how much.
+consumers | Recent calls, with who made them.
+consumer usage | One call, its answer and how long it took.
+set a quota for a consumer | ask | Set the quota | The quota applies within a minute. | A fair limit keeps the interface quick for everybody.
+  Consumer: Key name!; Requests per minute!~number 1-100000
+  Extra: Requests per day~number 1-100000000; Warn them at percent~number 50-100
+traffic | Calls, errors and response times.
+block a consumer | ask | Block them | Their key is refused from now. | Stop a caller that does harm.
+  Consumer: Key name!; Reason!~choice Abuse/Unpaid/Leaked key/Broken client
+  Message: What they are told!~long
+# integrations/environments | release | rolling,live,rolled-back,cancelled | Test and live setups of the integrations.
+integration environments | Releases of configuration, by stage.
+integration environment | What one release changes and who approved it.
+clone an environment | ask | Clone it | The copy is being built. | Try changes on a copy first.
+  Source: Copy from!~choice Production/Staging/Test; Name of the new one!
+  Data: Include sample data~yes; Delete it after how many days~number 1-90
+promotion status | What has moved from test to live and what waits.
+promote a configuration | ask | Promote | The configuration goes live in a few minutes. | Move a tested setup on, with a way back.
+  Change: Release name!; Target!~choice Staging/Production
+  Safety: What was tested!~long; Roll back automatically on errors~yes
+# integrations/monitoring | incident | working,resolved | Alerts about integrations.
+integration alerts | Problems happening and recently solved.
+integration alert | Timeline, impact and who is on it.
+create an alert | settings | Save the alert | The alert is watching. | Hear of trouble before the customers do.
+  Trigger: Watch~choice Failed runs/Delay/Missing files/Error rate; Alert above~number 1-10000
+  Notify: E-mail the team~yes; Phone for urgent cases~phone
+uptime | How available each connection was.
+silence an alert | ask | Silence it | The alert stays quiet until the time you set. | For planned work, not for wishing problems away.
+  Silence: Alert name!; Until!~date; Reason!~long
+# identity/home | user | blocked,active,closed | The accounts and their state.
+accounts | Everybody who can sign in.
+account detail | Role, sign-ins and state of one account.
+provision an account | +user | Create the account | The account exists and an invitation is on its way. | For colleagues and partners who don't sign up themselves.
+identity overview | Sign-ins, lockouts and accounts nobody uses.
+deactivate in bulk | ask | Deactivate | The accounts are closed and their sessions ended. | Close many accounts when a team or contract ends.
+  Accounts: E-mail addresses!~long
+  Why: Reason!~choice Left the company/Contract ended/Never used/Security; Keep their data for how many days~number 0-365
+# identity/single-sign-on | source-connection | connected,off | Signing in with a company account.
+identity providers | Directories people may sign in through.
+identity provider | Settings and recent failures of one provider.
+add an identity provider | ask | Add it | The provider is added. Test it with one account first. | Let a company use its own sign-in.
+  Provider: Company!; Protocol!~choice OpenID Connect/SAML; Metadata address!~link
+  Rules: Email domain!; Require it for everyone there~yes
+sign-on success | How often it works and why it fails.
+map sign-on claims | ask | Save the claims | The claims are used at the next sign-in. | Turn what the provider says into name, mail and role.
+  Claims: Provider name!; Claim for the e-mail!; Claim for the name!; Claim for groups
+# identity/provisioning | sync-run | running | Accounts created and removed automatically.
+provisioning runs | Each exchange with a directory.
+provisioning run | Accounts added, changed and removed in one run.
+set up provisioning | settings | Save provisioning | Accounts follow the directory from the next run. | People join and leave, and their access follows.
+  Source: Directory address~link; Access token~password
+  Behaviour: Create missing accounts~yes; Disable accounts removed there~yes
+provisioning coverage | Accounts the directory knows, and orphans.
+map a group to a role | ask | Map it | Members of the group get the role at the next run. | Decide access by team, not one by one.
+  Mapping: Directory group!; Role!
+  Scope: Apply to existing members~yes; Note~long
+# identity/role-catalog | role | active,retired | The roles and what they allow.
+platform roles | Every role and who holds it.
+platform role | The permissions of one role.
+create a platform role | +role | Create the role | The role is saved. Assign it when you have checked it. | Give a job just what it needs.
+permission matrix | Roles against permissions, side by side.
+compare two roles | ask | Compare | The comparison is being prepared and will reach you. | See what differs before you merge or delete.
+  Roles: First role!; Second role!; Only show differences~yes
+# identity/access-requests | task | doing,done,cancelled | Asking for more rights.
+access requests | Requests waiting and decided.
+access request | What was asked, why and who decides.
+ask for access | ask | Ask for access | Your request is with the owner of the role. | Say what you need and for how long.
+  Access: Role or system!; Needed until~date
+  Reason: What you need it for!~long
+request turnaround | How long people wait for access.
+approve access | ask | Decide | The decision is recorded and the person is told. | Grant the least that does the job.
+  Request: Request number!; Decision!~choice Approve/Approve for less time/Refuse
+  Note: Reason!~long; Ends on~date
+# identity/access-reviews | report | published,archived | Checking now and then who still needs what.
+review campaigns | Reviews running and finished.
+review campaign | Scope and progress of one campaign.
+start an access review | ask | Start the review | Reviewers have their lists. | Ask owners to confirm or remove every right.
+  Campaign: Name!; Scope!~choice All roles/Admin roles/One system
+  Schedule: Due by!~date; Remove unconfirmed rights~yes
+certification progress | Who has reviewed and who is late.
+revoke in a review | ask | Revoke | The right is removed and logged. | Take away what nobody can justify.
+  Right: Account e-mail!~email; Role to remove!; Why!~long
+# identity/separation-of-duties | business-rule | testing,live,off | Rights that must not meet in one person.
+conflict rules | Pairs of rights that may not combine.
+conflict rule | What conflicts, why and who has both.
+define a conflict | +business-rule | Save the rule | The rule is saved and checked against everyone. | Who orders should not also approve.
+conflicts found | People who hold two rights that clash.
+grant an exception | ask | Grant it | The exception is logged with its end date. | Small teams need exceptions. Keep them short.
+  Exception: Account e-mail!~email; Rule name!
+  Safeguard: Extra control in place!~long; Ends on!~date
+# identity/sessions | user | blocked,active | Who is signed in right now.
+active sessions | Accounts with a session open.
+session detail | Devices, places and length of one person's sessions.
+set session rules | settings | Save the rules | New sessions follow these rules. | Balance comfort against a forgotten laptop.
+  Length: Sign out after minutes idle~number 5-1440; Longest session in hours~number 1-720
+  Limits: Devices at once~number 1-20; Ask again for payments~yes
+session map | Where people sign in from.
+end sessions in bulk | ask | End them | The sessions are over. People sign in again. | After a leak, make everybody prove who they are.
+  Whose: Who!~choice Everyone/Staff/Sellers/Listed accounts; Accounts if listed~long
+  Why: Reason!~long
+# identity/authentication-policy | policy | review,published,retired | How people must prove who they are.
+sign-in policies | The rules for passwords and second factors.
+sign-in policy | Its wording and whom it covers.
+write a sign-in policy | +policy | Save the policy | The policy is saved as a draft. | State what is required, from whom and from when.
+second factor adoption | Who protects their account with a second factor.
+reset a second factor | ask | Reset it | The factor is removed. They set up a new one at the next sign-in. | A lost phone shouldn't lock anyone out for good.
+  Account: Account e-mail!~email; How you confirmed who they are!~choice Video call/In person/Manager confirmed
+  Note: What happened!~long
+# identity/service-accounts | api-key | revoked | Accounts for machines.
+service accounts | Keys used by programs.
+service account | Owner, scopes and last use of one key.
+create a service account | +api-key | Create it | The key is made. Store its secret now. | A program gets its own key, with a human owner.
+machine access | What machines may do and how much they use it.
+rotate a secret | ask | Rotate it | The new secret is active. The old one still works for a while. | Change secrets on a schedule, not after a leak.
+  Key: Key name!; Old secret valid for how many hours!~number 0-168
+  Hand-over: Who gets the new secret!~email
+# identity/delegated-admin | company | active,paused | Companies that manage their own people.
+delegated administrators | Companies and who administers each.
+delegated administrator | One company's administrator and their limits.
+appoint an administrator | ask | Appoint them | They can now manage their company's accounts. | Hand the daily account work to the customer.
+  Who: Company!; Administrator e-mail!~email
+  Rights: May!~choices Invite people/Remove people/Assign roles/See activity
+delegation coverage | Companies with and without an administrator.
+limit an administrator | ask | Apply the limits | The limits apply right away. | Narrow what an administrator may do.
+  Limit: Administrator e-mail!~email; Highest number of accounts~number 1-10000
+  Reason: Why!~long; Until~date
+# identity/activity-trail | report | published,archived | A record of who did what.
+audit events | Reports drawn from the trail.
+audit event | The entries of one report.
+export the trail | ask | Prepare the export | The export is being built. We tell you when it is ready. | Give auditors the records they ask for.
+  Range: From!~date; To!~date
+  Format: File type!~choice CSV/JSON; Only sensitive actions~yes
+activity overview | Sensitive actions and unusual hours.
+set a retention period | settings | Keep the period | Older entries are deleted after this period. | Long enough to investigate, short enough to respect people.
+  Keep: Months to keep sensitive actions~number 6-120; Months to keep sign-ins~number 1-36
+  Legal: Anonymise names afterwards~yes
+# reporting/home | report | published,archived | Every report, in one place.
+report library | Saved reports, your favourites first.
+report view | The figures of one report.
+create a report | +report | Create it | The report is saved in your library. | Start with a name and the figures you want.
+reporting overview | Which reports are used and which gather dust.
+organise folders | ask | Tidy up | The reports are moved. | Put related reports where people look for them.
+  Folder: Folder name!; Reports to move!~long
+  Access: Who may open it~choice Only me/My team/Everyone
+# reporting/builder | report | published,archived | Making a report step by step.
+report drafts | Reports being put together.
+report draft | The columns and filters chosen so far.
+pick columns and filters | ask | Apply | The preview is updated with your choice. | Fewer columns are easier to read.
+  Columns: Data set!~choice Sales/Listings/Sellers/Payments; Columns!~long
+  Filters: From date~date; Group by~choice Day/Week/Month/Category
+column usage | Which columns people pick, and which nobody does.
+add a calculated field | ask | Add the field | The field appears in your draft. | Margin, share or change: make your own column.
+  Field: Name!; Formula!~long; Shown as~choice Number/Percent/Money
+# reporting/dashboards-studio | report | published,archived | Screens made of several reports.
+custom dashboards | Dashboards you and your team built.
+custom dashboard | The tiles of one dashboard.
+design a dashboard | ask | Save the dashboard | The dashboard is saved. | Choose what somebody should see first.
+  Dashboard: Title!; Reports to show!~long
+  Layout: Tiles per row~choice 2/3/4; Refresh every~choice 5 minutes/Hour/Day
+dashboard adoption | Who looks at which dashboard.
+share a dashboard | ask | Share it | They have the link and the right to view. | Give colleagues the same picture.
+  Share: Dashboard title!; With e-mail addresses!~long; They may change it~yes
+# reporting/schedules | report | published,archived | Reports that arrive by themselves.
+scheduled reports | Reports sent on a timetable.
+scheduled report | What it holds and who receives it.
+schedule a report | ask | Schedule it | The report arrives as planned. | Choose when it should land in the inbox.
+  Report: Report name!; How often!~choice Daily/Weekly/Monthly
+  Delivery: At~time; As!~choice PDF/Spreadsheet/Link; Skip it when empty~yes
+delivery success | Sent, bounced and failed deliveries.
+add recipients | ask | Add them | They get the next delivery. | Add colleagues without building a new schedule.
+  Recipients: Schedule name!; E-mail addresses!~long; Send the latest one now~yes
+# reporting/data-exports | document | final,archived | Data taken out as files.
+exports | Files you asked for.
+export job | State, size and expiry of one export.
+request an export | ask | Request it | The export is running. We tell you when it is ready. | Big exports run in the background.
+  Data: What to export!~choice Orders/Listings/Customers/Ledger; From!~date; To!~date
+  Privacy: Leave out personal data~yes; Why you need it!~long
+export volume | How much data leaves, and by whom.
+choose an export format | settings | Keep the format | Your exports use this format from now on. | So the file opens right the first time.
+  File: Format~choice CSV/Spreadsheet/JSON; Separator~choice Comma/Semicolon/Tab
+  Locale: Decimal comma~yes; Date style~choice 31.12.2026/2026-12-31
+# reporting/data-sources | source-connection | connected,off | Where report figures come from.
+report datasets | Sources feeding the reports.
+report dataset | Freshness and fields of one source.
+add a dataset | ask | Add it | The dataset is queued for its first load. | Bring more data into reports.
+  Dataset: Name!; Where it comes from!~choice Database/File/Other system; Address!~link
+  Care: Contains personal data~yes; Owner e-mail!~email
+dataset freshness | Which data is up to date and which is stale.
+join two datasets | ask | Join them | The joined dataset is being built. | Combine them on a field both share.
+  Join: First dataset!; Second dataset!; Matching field!; Keep rows without a match~yes
+# reporting/metric-definitions | metric | | One agreed meaning for every figure.
+defined figures | Figures with their definitions.
+defined figure | How it is calculated and who owns it.
+define a figure | ask | Define it | The figure is saved and marked as proposed. | Write down what counts, so two reports agree.
+  Figure: Name!; Unit!~choice Count/Money/Percent/Seconds
+  Meaning: How it is calculated!~long; What is excluded~long; Owner e-mail!~email
+figure usage | Which reports use which figure.
+propose a change to a figure | ask | Propose it | The owner has your proposal. | A changed definition changes history, so explain it.
+  Proposal: Figure name!; New definition!~long; From which date!~date
+# reporting/targets | goal | at-risk,reached,dropped | Numbers the teams aim for.
+targets | Every target and how close it is.
+target | Progress, owner and end date of one target.
+set a target | +goal | Set it | The target is set. | Pick a figure, a number and a date.
+target progress | On track, close and behind.
+revise a target | ask | Revise | The new value is recorded next to the old one. | Change it openly, not quietly.
+  Target: Target name!; New value!~number 0-1000000000; New end date~date
+  Why: What changed!~long
+# reporting/alerts-on-data | metric | | Warnings when a figure moves.
+data alerts | Figures that are watched.
+data alert | The figure, its limit and when it last fired.
+watch a figure | settings | Start watching | We warn you when the figure crosses your limit. | No more checking by hand.
+  Watch: Figure name; Warn when it~choice Rises above/Falls below/Changes by percent; Limit~number 0-1000000000
+  Notify: How~choice E-mail/In the app/Both; Only on workdays~yes
+alert activity | What fired, how often and what was noise.
+tune a threshold | ask | Tune it | The new limit applies from the next check. | An alert that always fires is ignored.
+  Alert: Alert name!; New limit!~number 0-1000000000; Stay quiet for hours after firing~number 0-168
+# reporting/commentary | report | published,archived | What people say about the figures.
+report notes | Reports with notes on them.
+report note | A report and the talk around it.
+annotate a report | ask | Add the note | Your note is attached. | Explain a spike before someone asks.
+  Note: Report name!; Date it refers to~date; Your note!~long
+discussion activity | Where questions come up most.
+ask about a figure | ask | Ask | The owner of the figure is told of your question. | Ask next to the number, not in a side channel.
+  Question: Report name!; Figure!; What you want to know!~long
+# reporting/statements-pack | document | review,final,archived | Papers for the board.
+board packs | Packs in preparation and filed.
+board pack | Sections, state and readers of one pack.
+assemble a board pack | ask | Assemble it | The pack is being put together. | Collect the figures and words for one meeting.
+  Pack: Title!; Meeting date!~date
+  Contents: Sections!~choices Revenue/Costs/Growth/Risk/Outlook; Who reviews it~long
+pack readiness | Which sections are missing or unchecked.
+add commentary | ask | Add it | The commentary is in the pack. | Numbers need a sentence about why.
+  Commentary: Pack title!; Section!; Text!~long
+# reporting/access-to-data | role | active,retired | Who may see which figures.
+report permissions | Roles and the data they can see.
+report permission | What one role may open.
+grant report access | ask | Grant it | Access is granted and logged. | Open a report to someone who needs it.
+  Access: Role or e-mail!; Report or folder!
+  Limits: Level!~choice View/Export/Edit; Until~date; Reason!~long
+sensitive data reach | How many people can see personal or financial data.
+mask a column | ask | Mask it | The column is hidden from those without clearance. | Show the total without showing the person.
+  Column: Dataset!; Column name!; Mask as!~choice Hidden/Shortened/Scrambled; Who may still see it
+# personalization/home | segment | active,paused,archived | Places where content differs by visitor.
+personalized placements | Audiences with a placement of their own.
+placement | Who sees what in one spot.
+create a placement | ask | Create it | The placement is set up, paused until you start it. | Pick a spot and who gets something special there.
+  Spot: Name!; Page!~choice Landing/Category/Listing/Basket
+  Content: Audience!; What they see instead!~long; Keep a comparison group~yes
+personalization lift | What tailoring adds compared with showing everyone the same.
+pause placements | ask | Pause them | Everybody sees the standard page again. | For sales days, faults or second thoughts.
+  Pause: Which!~choice All/One page/One audience; Page or audience name
+  Until: Resume on~date; Reason!~long
+# personalization/audiences | segment | active,paused,archived | Groups of visitors with something in common.
+audiences | Every group and its size.
+audience | The conditions and growth of one group.
+define an audience | +segment | Save the audience | The audience is saved and being counted. | Describe who belongs, in conditions.
+audience sizes | Which groups grow, shrink or stand empty.
+combine audiences | ask | Combine them | The new audience is being counted. | Join, overlap or subtract two groups.
+  Groups: First audience!; Second audience!; How!~choice Either of them/Both of them/First without second
+  Result: Name of the new audience!
+# personalization/signals | metric | | What behaviour tells us.
+behavior signals | The signals we collect.
+behavior signal | How one signal is measured and how strong it is.
+add a signal | ask | Add it | The signal is collected from today, for those who agreed. | Name the behaviour and why it helps the visitor.
+  Signal: Name!; Comes from!~choice Views/Searches/Purchases/Saved items
+  Care: What it is used for!~long; Keep for how many days~number 1-730
+signal coverage | For how many visitors each signal exists.
+weigh signals | settings | Save the weights | Recommendations use the new weights. | A purchase says more than a glance.
+  Weights: Weight of views~number 0-100; Weight of saved items~number 0-100; Weight of purchases~number 0-100
+  Time: Days until a signal counts half~number 1-365
+# personalization/content-targeting | article | scheduled,published,archived | Articles and blocks chosen for an audience.
+targeted content | Content written for certain visitors.
+content variant | One version, its audience and its results.
+target a content block | ask | Target it | The variant is live for that audience. | Show another story to those it fits.
+  Block: Page!; Audience!
+  Variant: Headline!; Text~long; Show from~date
+variant reach | Who saw which version and what they did.
+set a fallback | ask | Save the fallback | Visitors who fit no audience see this. | Nobody should get an empty space.
+  Fallback: Page!; Block!; Default text!~long
+# personalization/recommendation-models | business-rule | testing,live,off | How suggestions are chosen.
+recommendation strategies | The rules behind each suggestion row.
+recommendation strategy | What one strategy picks and boosts.
+configure a strategy | settings | Save the strategy | The strategy is used within an hour. | Mix similarity, popularity and fresh finds.
+  Mix: Share of similar items~number 0-100; Share of popular items~number 0-100; Share of new items~number 0-100
+  Guards: Only what is in stock~yes; Most from one seller~number 1-20
+recommendation revenue | What suggestions sell.
+exclude items | ask | Exclude them | They won't be suggested any more. | Some things shouldn't be pushed.
+  Items: Article numbers or categories!~long; Reason!~choice Out of season/Sensitive/Poor quality/Legal
+  Span: Until~date
+# personalization/affinities | category | hidden,visible | What people like, by category.
+affinity profiles | Categories and the interest in them.
+affinity profile | Who is drawn to one category and what else they like.
+tune an affinity | ask | Tune it | The new strength applies from tonight. | Correct what the data gets wrong.
+  Affinity: Category!; Related category!; Strength!~number 0-100; Why~long
+affinity map | Which interests go together.
+merge affinities | ask | Merge them | The interests are counted as one. | Two names for one taste split the signal.
+  Merge: Keep!; Fold into it!; Note for the team~long
+# personalization/journeys-onsite | campaign | paused,running,ended | Guided steps across several visits.
+onsite journeys | Journeys running and planned.
+onsite journey | Audience, budget and results of one journey.
+design a journey | ask | Save the journey | The journey is saved as a draft. | Plan what a visitor meets, step by step.
+  Journey: Name!; Goal!~choice First purchase/Come back/Finish checkout
+  Steps: Steps in order!~long; Audience~choice New visitors/Returning/Lapsed
+journey completion | Where people leave a journey.
+add a journey step | ask | Add the step | The step is part of the journey. | One nudge at the right moment.
+  Step: Journey name!; Shown as!~choice Banner/Hint/Offer/Message; After how many days~number 0-90; Text!~long
+# personalization/triggered-messages | message-template | review,active,paused,archived | Messages sent when something happens.
+triggered messages | Messages that send themselves.
+triggered message | Text, trigger and results of one message.
+set up a trigger | ask | Set it up | The trigger is saved. Activate it after a test. | When this happens, send that.
+  When: Event!~choice Basket left/Price dropped/Back in stock/No visit in a month; Wait hours~number 0-720
+  What: Template name!; Channel!~choice E-mail/Push/Text message
+trigger performance | Sends, opens and sales for each trigger.
+set sending limits | settings | Keep the limits | No visitor gets more than this. | Too many messages make people leave.
+  Limits: Most messages a week~number 0-20; Most push messages a day~number 0-5
+  Quiet: Quiet from~time; Quiet until~time
+# personalization/consent-preferences | policy | review,published,retired | What visitors agreed to.
+consent records | The consent choices and their texts.
+consent record | Wording and history of one choice.
+design a consent choice | +policy | Save the choice | The choice is saved as a draft. | Ask in plain words, with no tricks.
+consent rates | How many agree to what.
+honor a withdrawal | ask | Stop the use | We stop using their data for this and confirm it to them. | A no has to take effect quickly.
+  Person: E-mail!~email; Withdraws!~choices Personal suggestions/Marketing messages/Behaviour tracking
+  Extra: Also delete collected data~yes; Received on!~date
+# personalization/a-b-tests | experiment | running,paused,finished | Trying two ways and keeping the better.
+tests | Experiments running and finished.
+test result | Variants, sample and what won.
+plan a test | +experiment | Plan it | The test is planned. | State what you expect before you look.
+test calendar | What runs when, so tests don't collide.
+stop a test early | ask | Stop it | The test is stopped and everybody sees the chosen version. | Stop for harm or a fault, not for impatience.
+  Test: Test name!; Keep!~choice The original/The variant; Reason!~long
+# personalization/personal-offers | promotion | planned,active,paused,ended | Offers made for one audience.
+personal offers | Offers running and planned.
+personal offer | Discount, terms and use of one offer.
+create a personal offer | +promotion | Create it | The offer is saved. | A good reason to come back, for those it fits.
+offer redemption | Who used an offer and what it brought.
+cap offer spend | ask | Set the cap | The offer stops when the cap is reached. | No discount without a ceiling.
+  Cap: Offer code!; Highest total in euro!~number 1-10000000; Uses per person~number 1-100
+# personalization/profiles | user | blocked,active,closed | What we know about one visitor.
+visitor profiles | Known visitors.
+visitor profile | Interests, audiences and consent of one person.
+merge two profiles | ask | Merge | The two profiles are one now. | The same person on two devices, joined only when sure.
+  Profiles: Keep profile e-mail!~email; Merge in e-mail!~email; How you know it is the same person!~long
+identity resolution | How many visits we can connect to a person.
+forget a visitor | ask | Forget them | Their profile is being erased. We confirm when it is done. | The right to be forgotten, carried out in full.
+  Person: E-mail!~email; Asked on!~date
+  Scope: Also erase order history where the law allows~yes; Note~long
