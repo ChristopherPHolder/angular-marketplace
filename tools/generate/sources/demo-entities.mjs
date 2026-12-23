@@ -118,10 +118,22 @@ export const DEMO_ENTITIES = {
   },
   'media-asset': {
     before: `/** The one film the demo has. */
-const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };`,
+const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
+    const PRESS_PICTURES = [
+      ['house', 'The main office in the evening', 'Der Hauptsitz am Abend', 'La sede por la tarde'],
+      ['tool', 'In the workshop', 'In der Werkstatt', 'En el taller'],
+      ['person', 'Ines Aldermoor, chief executive', 'Ines Aldermoor, Geschäftsführung', 'Ines Aldermoor, dirección general'],
+      ['box', 'All eleven box sizes', 'Alle elf Kartongrößen', 'Los once tamaños de caja'],
+      ['truck', 'Ready to leave', 'Kurz vor der Abfahrt', 'A punto de salir'],
+      ['screen', 'The app on a tablet', 'Die App auf einem Tablet', 'La aplicación en una tableta'],
+      ['bicycle', 'By bicycle through the old town', 'Mit dem Rad durch die Altstadt', 'En bici por el casco antiguo'],
+      ['person', 'Tobiah Renn, money and planning', 'Tobiah Renn, Finanzen und Planung', 'Tobiah Renn, finanzas y planificación'],
+      ['coin', 'The first euro, framed', 'Der erste Euro, gerahmt', 'El primer euro, enmarcado'],
+    ] as const;`,
     // Another picture means another file.
     settle: { address: "item.kind === 'image' && item.picture ? item.picture.src : item.address" },
-    make: `return demo.world.listings.slice(0, 120).map(({ title, pictures, sellerId }, index) => {
+    make: `const { language, listings } = demo.world;
+    const ofSellers = listings.slice(0, 120).map(({ title, pictures, sellerId }, index) => {
       const view = index % 3;
       const picture = pictures[view] ?? pictures[0];
       // The one film the demo has, about a few of them.
@@ -144,7 +156,29 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };`,
         ownerId: demo.world.sellers.find(({ id }) => id === sellerId)?.userId ?? 'demo:2',
         uploadedAt: demo.at(-chance.mostlyLow(0, 400)),
       };
-    });`,
+    });
+    // Free for everybody who writes about the company.
+    const forThePress = PRESS_PICTURES.map(([motif, ...names], index) => {
+      const alt = names[['en', 'de', 'es'].indexOf(language)] ?? names[0];
+      const picture = draw({ motif, hue: (index * 53 + 20) % 360, view: index % 3, alt });
+      return {
+        id: \`demo:\${ofSellers.length + index + 1}\`,
+        status: 'ready' as const,
+        name: \`press-\${String(index + 1).padStart(2, '0')}.svg\`,
+        kind: 'image' as const,
+        picture,
+        address: picture.src,
+        alt,
+        credit: ['Studio Orrin', 'Lindis Farrow', 'Archive'][index % 3],
+        folder: 'Press',
+        tags: ['press'],
+        bytes: picture.src.length,
+        ownerId: 'demo:3',
+        uploadedAt: demo.at(-20 * (index + 1)),
+      };
+    });
+    return [...ofSellers, ...forThePress];`,
+    from: ['draw'],
     begin: { address: "draft.picture?.src ?? ''" },
     draft: { bytes: 48_000, name: 'pier.jpg', kind: 'image', folder: 'Banners', tags: ['outdoor'], ownerId: 'demo:3' },
   },
