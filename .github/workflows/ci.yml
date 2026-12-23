@@ -17,6 +17,8 @@ concurrency:
 env:
   NX_DAEMON: false
   NX_TUI: false
+  # Four libraries at once is enough for four cores.
+  VITEST_MAX_WORKERS: 1
 
 # Every job starts with an empty cache on purpose: the demo shows what the tools take.
 jobs:
@@ -32,9 +34,11 @@ jobs:
             run: npx nx run-many -t lint --parallel=4 --outputStyle=static
           - name: Test
             run: npx nx run-many -t test --parallel=4 --outputStyle=static
-          - name: Build
+          - name: Build, from source
             run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
+          - name: Build, libraries first
+            run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code
