@@ -1,0 +1,42 @@
+<core-page-layout page="product/compatibility/add-a-thing">
+  <ng-template coreSlot="main">
+    <h1>
+      {{ (known() ? 'Change what you have' : 'Tell us what you have') | text }}
+    </h1>
+    @if (kinds().length > 1 && !known()) {
+      <div class="kinds" role="group" [attr.aria-label]="'What is it?' | text">
+        @for (one of kinds(); track one.name) {
+          <button
+            dsButton
+            type="button"
+            [variant]="one.name === kind()?.name ? 'primary' : 'secondary'"
+            [attr.aria-pressed]="one.name === kind()?.name"
+            (click)="asked.change({ kind: one.name })"
+          >
+            {{ one.label | text }}
+          </button>
+        }
+      </div>
+    }
+    @if (kind(); as kind) {
+      <ds-form-field
+        [label]="'What do you call it?' | text"
+        [note]="'optional' | text"
+        [help]="'So you can tell it from the others' | text"
+      >
+        <input dsInput autocomplete="off" [(value)]="name" />
+      </ds-form-field>
+      <core-attribute-form
+        [type]="kind.type"
+        [values]="says()"
+        [submitLabel]="'Save' | text"
+        (submitted)="save(kind.name, $event)"
+      />
+    } @else if (!kinds().length) {
+      <ds-empty-state
+        [heading]="'Nothing here depends on what you have' | text"
+        [level]="2"
+      />
+    }
+  </ng-template>
+</core-page-layout>

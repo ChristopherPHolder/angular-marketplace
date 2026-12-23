@@ -1,0 +1,29 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+h2 {
+  margin-block: calc(var(--space) * 6) calc(var(--space) * 3);
+  font-size: 1.25rem;
+}
+
+p {
+  margin: calc(var(--space) * 3) 0;
+  color: var(--color-text-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: calc(var(--space) * 4);
+}

@@ -1,0 +1,63 @@
+<core-page-layout page="product/compatibility/my-things">
+  <ng-template coreSlot="main">
+    <header>
+      <h1>{{ 'My things' | text }}</h1>
+      @if (groups().length) {
+        <a dsButton coreMarketLink="product/compatibility/add-a-thing">{{
+          'Add something' | text
+        }}</a>
+      }
+    </header>
+    <p>
+      {{
+        'We compare listings with what you have here. It stays in this browser.'
+          | text
+      }}
+    </p>
+    <div role="status">
+      @if (dropped(); as gone) {
+        <p>
+          {{ '{name} is removed' | text: { name: gone.name } }}
+          <button
+            dsButton
+            type="button"
+            variant="ghost"
+            size="small"
+            (click)="takeBack(gone.thing)"
+          >
+            {{ 'Undo' | text }}
+          </button>
+        </p>
+      }
+    </div>
+    @for (group of groups(); track group.kind) {
+      <section>
+        <h2>{{ group.label | text }}</h2>
+        <div class="cards">
+          @for (thing of group.things; track thing.id) {
+            <product-thing-card
+              [thing]="thing"
+              [isUsual]="$first"
+              [hasOthers]="group.things.length > 1"
+              (preferred)="things.prefer(thing.id)"
+              (dropped)="drop(thing)"
+            />
+          }
+        </div>
+      </section>
+    } @empty {
+      <ds-empty-state [heading]="'Nothing here yet' | text" [level]="2">
+        {{
+          'Say what you have, and every listing tells you whether it fits'
+            | text
+        }}
+        <a
+          slot="actions"
+          dsButton
+          coreMarketLink="product/compatibility/add-a-thing"
+          >{{ 'Add something' | text }}</a
+        >
+      </ds-empty-state>
+    }
+  </ng-template>
+</core-page-layout>
