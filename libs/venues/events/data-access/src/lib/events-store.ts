@@ -1,5 +1,10 @@
 import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { ListRequest, Page, ShownOnes } from '@marketplace/core/api/util';
+import {
+  ListRequest,
+  Page,
+  ShownOnes,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { TicketLoader } from '@marketplace/entities/ticket/data-access';
 import { Ticket } from '@marketplace/entities/ticket/model';
 import {
@@ -31,10 +36,7 @@ export class EventsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<VenueEvent> | undefined> {
-    return this.loader.list(() => {
-      this.version();
-      return request();
-    });
+    return reloadOn(this.loader.list(request), this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<VenueEvent | undefined> {

@@ -1,5 +1,10 @@
 import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { ListRequest, Page, ShownOnes } from '@marketplace/core/api/util';
+import {
+  ListRequest,
+  Page,
+  ShownOnes,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import {
   VenueEventLoader,
   VenueEventRepository,
@@ -25,10 +30,7 @@ export class HallsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Venue> | undefined> {
-    return this.loader.list(() => {
-      this.version();
-      return request();
-    });
+    return reloadOn(this.loader.list(request), this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Venue | undefined> {
