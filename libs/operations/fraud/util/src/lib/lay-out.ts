@@ -35,10 +35,8 @@ export function layOut({ accounts, links }: Connections): PlacedConnections {
   }
   const neighbours = neighboursOf(links);
   const circles = circlesAround(middle.id, neighbours);
-  const size = 2 * ((circles.length - 1) * GAP + EDGE);
-  const center = size / 2;
   const angles = new Map<string, number>([[middle.id, 0]]);
-  const nodes = new Map<string, PlacedNode>();
+  const found: PlacedNode[] = [];
 
   circles.forEach((circle, step) => {
     // Whoever hangs on the same thing stands next to each other.
@@ -57,17 +55,23 @@ export function layOut({ accounts, links }: Connections): PlacedConnections {
       const angle =
         (2 * Math.PI * index) / wanted.length + (step % 2 ? 0 : Math.PI / 8);
       if (step) angles.set(id, angle);
-      nodes.set(id, {
+      found.push({
         id,
-        x: Math.round(center + step * GAP * Math.cos(angle)),
-        y: Math.round(center + step * GAP * Math.sin(angle)),
+        x: Math.round(step * GAP * Math.cos(angle)),
+        y: Math.round(step * GAP * Math.sin(angle)),
       });
     });
   });
 
+  // Only as large as what is in it: on a phone, empty space hides the rest.
+  const [xs, ys] = [found.map(({ x }) => x), found.map(({ y }) => y)];
+  const [left, top] = [Math.min(...xs) - EDGE, Math.min(...ys) - EDGE];
+  const nodes = new Map(
+    found.map(({ id, x, y }) => [id, { id, x: x - left, y: y - top }]),
+  );
   return {
-    width: size,
-    height: size,
+    width: Math.max(...xs) + EDGE - left,
+    height: Math.max(...ys) + EDGE - top,
     nodes,
     links: links.flatMap(({ accountId, thingId }) => {
       const [from, to] = [nodes.get(accountId), nodes.get(thingId)];

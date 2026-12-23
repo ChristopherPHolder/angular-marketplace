@@ -54,9 +54,10 @@ describe(ThingsOfAccounts, () => {
 
 describe(layOut, () => {
   it('puts everything as far out as it is steps away', () => {
-    const { nodes, width, links } = layOut(THINGS.around('ada', BY_ID));
+    const { nodes, links } = layOut(THINGS.around('ada', BY_ID));
+    const ada = nodes.get('ada') ?? { x: 0, y: 0 };
     const distances = [...nodes.values()].map(({ x, y }) =>
-      Math.round(Math.hypot(x - width / 2, y - width / 2) / 170),
+      Math.round(Math.hypot(x - ada.x, y - ada.y) / 170),
     );
 
     expect([...nodes.keys()].map((id) => id.split(' ')[0])).toEqual([
@@ -68,5 +69,14 @@ describe(layOut, () => {
     ]);
     expect(distances).toEqual([0, 1, 2, 3, 4]);
     expect(links).toHaveLength(4);
+  });
+
+  it('is only as large as what is in it', () => {
+    const { nodes, width, height } = layOut(THINGS.around('ada', BY_ID));
+    const xs = [...nodes.values()].map(({ x }) => x);
+    const ys = [...nodes.values()].map(({ y }) => y);
+
+    expect([Math.min(...xs), Math.max(...xs)]).toEqual([90, width - 90]);
+    expect([Math.min(...ys), Math.max(...ys)]).toEqual([90, height - 90]);
   });
 });
