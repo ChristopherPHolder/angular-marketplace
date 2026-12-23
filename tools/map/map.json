@@ -4759,8 +4759,11 @@
         "widgets",
         "page-state",
         "errors",
-        "navigation"
+        "navigation",
+        "session",
+        "experiments"
       ],
+      "interactions": ["appearing-on-screen"],
       "components": [
         "page layout",
         "frame layout",
@@ -4986,7 +4989,8 @@
       "group": "live",
       "purpose": "Takes messages from anywhere and delivers them where they belong",
       "libraries": ["contract", "ui", "data-access", "util", "testing"],
-      "uses": ["realtime", "session", "configuration"]
+      "interactions": ["showing-feedback"],
+      "uses": ["realtime", "session", "configuration", "interactions"]
     },
     {
       "name": "realtime",
@@ -6803,7 +6807,7 @@
     },
     {
       "name": "showing feedback",
-      "options": ["toast", "inline", "banner", "dialog"]
+      "options": ["toast", "banner", "dialog"]
     },
     {
       "name": "confirming",
@@ -6811,7 +6815,7 @@
     },
     {
       "name": "waiting",
-      "options": ["skeleton", "spinner", "progress bar", "blurred preview"]
+      "options": ["skeleton", "spinner", "progress bar"]
     },
     {
       "name": "sharing",
