@@ -15,7 +15,7 @@ export const services: Words = {
   'A pension': 'Eine Rente',
   'A price that fits what others paid':
     'Ein Preis, der zu dem passt, was andere bezahlt haben',
-  'A price you could offer': 'Ein Preis, den du anbieten könntest',
+  'A price you could offer': 'Ein Preis, den Sie anbieten könnten',
   'A quarter costs less than': 'Ein Viertel kostet weniger als',
   'A quarter costs more than': 'Ein Viertel kostet mehr als',
   'A replacement while it is repaired': 'Ersatz während der Reparatur',
@@ -41,7 +41,7 @@ export const services: Words = {
   'Add to calendar': 'In den Kalender',
   'After tax, all of it together.': 'Nach Steuern, alles zusammen.',
   'After this payment, almost nothing would be left of your month.':
-    'Nach dieser Rate bliebe von deinem Monat fast nichts übrig.',
+    'Nach dieser Rate bliebe von Ihrem Monat fast nichts übrig.',
   'After this, almost nothing would be left. A bank will probably say no.':
     'Danach bliebe fast nichts übrig. Eine Bank sagt wahrscheinlich nein.',
   'All my services': 'Alle meine Services',
@@ -55,7 +55,7 @@ export const services: Words = {
   'An example with made-up banks, not an offer. What you type stays on this page.':
     'Ein Beispiel mit erfundenen Banken, kein Angebot. Was Sie eingeben, bleibt auf dieser Seite.',
   'An example with made-up prices. You decide once you have the offer.':
-    'Ein Beispiel mit erfundenen Preisen. Du entscheidest erst, wenn du das Angebot hast.',
+    'Ein Beispiel mit erfundenen Preisen. Sie entscheiden erst, wenn Sie das Angebot haben.',
   'An expert has a look': 'Jemand vom Fach schaut es an',
   'An expert has a look and signs what it is worth, for an insurance or an inheritance.':
     'Jemand mit Fachwissen sieht es sich an und bestätigt den Wert, für eine Versicherung oder ein Erbe.',
@@ -103,7 +103,7 @@ export const services: Words = {
   'Damages in the last three years': 'Schäden in den letzten drei Jahren',
   'Damp below a window': 'Feuchtigkeit unter einem Fenster',
   'Days too late': 'Tage zu spät',
-  'Do you need it on paper?': 'Brauchst du es schriftlich?',
+  'Do you need it on paper?': 'Brauchen Sie es schriftlich?',
   'Done on': 'Fertig am',
   'Done within a week': 'In einer Woche erledigt',
   'Each of them makes it a little more expensive.':
@@ -125,7 +125,7 @@ export const services: Words = {
     'Hier gibt es weniger als drei ähnliche Dinge. Fachleute wissen mehr, oder versuch andere Wörter.',
   'Finance application': 'Kredit beantragen',
   'Finance calculator': 'Kreditrechner',
-  'Find your price': 'Finde deinen Preis',
+  'Find your price': 'Finden Sie Ihren Preis',
   Fine: 'In Ordnung',
   'Fire and water': 'Feuer und Wasser',
   First: 'Erste',
@@ -153,7 +153,7 @@ export const services: Words = {
     'Die Hälfte der ähnlichen Dinge kostet so viel.',
   'Hand in': 'Abgeben',
   'Hand in your papers': 'Papiere abgeben',
-  'Have it brought to you': 'Zu dir bringen lassen',
+  'Have it brought to you': 'Nach Hause bringen lassen',
   'Have it checked': 'Prüfen lassen',
   'Have it looked at': 'Prüfen lassen',
   'Have it looked at first': 'Vorher prüfen lassen',
@@ -175,14 +175,14 @@ export const services: Words = {
   'I want to sell it within two weeks':
     'Ich will es innerhalb von zwei Wochen verkaufen',
   'If the repair costs less, you get the rest as well.':
-    'Kostet die Reparatur weniger, bekommst du auch den Rest.',
+    'Kostet die Reparatur weniger, bekommen Sie auch den Rest.',
   'If this happens': 'Wenn das passiert',
   'If you pay a little more': 'Wenn Sie etwas mehr zahlen',
   'In all': 'Insgesamt',
   'In the middle': 'In der Mitte',
   'In what shape is it?': 'In welchem Zustand ist es?',
-  'In your calendar': 'In deinem Kalender',
-  Inside: 'Innen',
+  'In your calendar': 'In Ihrem Kalender',
+  Inside: 'Drinnen',
   'Insurance for a year': 'Versicherung für ein Jahr',
   'Insurance on the way': 'Versichert unterwegs',
   'Insurance quote': 'Versicherung berechnen',
@@ -196,9 +196,9 @@ export const services: Words = {
   'It is about': 'Es geht um',
   'It is back': 'Es ist zurück',
   'It is back in your account within three days.':
-    'Es ist innerhalb von drei Tagen wieder auf deinem Konto.',
+    'Es ist innerhalb von drei Tagen wieder auf Ihrem Konto.',
   'It is done. The papers are on their way to you.':
-    'Es ist erledigt. Die Papiere sind auf dem Weg zu dir.',
+    'Es ist erledigt. Die Papiere sind auf dem Weg zu Ihnen.',
   'It is in the shape one hopes for at its age. Nothing keeps you from buying it.':
     'Es ist in dem Zustand, den man sich in diesem Alter wünscht. Nichts spricht gegen den Kauf.',
   'It is still with its owner': 'Es ist noch beim Besitzer',
@@ -210,7 +210,7 @@ export const services: Words = {
     'Es ist seinen Preis wert, sobald das Dringendste repariert ist. Sprich mit dem Verkäufer darüber.',
   'It rolls by itself': 'Es rollt von selbst',
   'It starts once you say yes to the offer.':
-    'Sie beginnt, sobald du das Angebot annimmst.',
+    'Sie beginnt, sobald Sie das Angebot annehmen.',
   'It works, and one can see its age':
     'Es funktioniert, und man sieht ihm sein Alter an',
   'It works, and will need a successor within a year or two.':
@@ -249,7 +249,7 @@ export const services: Words = {
   'No time for the office? We go there for {price}.':
     'Keine Zeit fürs Amt? Wir gehen für {price} hin.',
   'Nobody drives before you say yes to the offer.':
-    'Niemand fährt los, bevor du das Angebot annimmst.',
+    'Niemand fährt los, bevor Sie das Angebot annehmen.',
   'Nobody drives on Sundays.': 'Sonntags fährt niemand.',
   'Nobody lends this much for that long':
     'So viel verleiht niemand für so lange',
@@ -278,7 +278,7 @@ export const services: Words = {
   'Only these': 'Nur diese',
   'Only today': 'Nur noch heute',
   'Open something you like, and book the visit from there.':
-    'Öffne etwas, das dir gefällt, und buche den Termin von dort.',
+    'Öffnen Sie etwas, das Ihnen gefällt, und buchen Sie den Termin von dort.',
   'Other days and prices': 'Andere Tage und Preise',
   Outside: 'Außen',
   'Outside the driver’s view.': 'Außerhalb des Sichtfelds beim Fahren.',
@@ -292,7 +292,7 @@ export const services: Words = {
   'Pay it over time': 'In Raten zahlen',
   'Paying it back earlier costs nothing': 'Früher zurückzahlen kostet nichts',
   'Phone number': 'Telefonnummer',
-  'Picked up and brought to you': 'Abgeholt und zu dir gebracht',
+  'Picked up and brought to you': 'Abgeholt und zu Ihnen gebracht',
   'Picked up, from this day on': 'Abgeholt, ab diesem Tag',
   Prices: 'Preise',
   'Print or save it': 'Drucken oder speichern',
@@ -309,7 +309,7 @@ export const services: Words = {
   'Repairs within a year': 'Reparaturen innerhalb eines Jahres',
   Replace: 'Ersetzen',
   'Report a damage': 'Schaden melden',
-  'Report it': 'Melden',
+  'Report the damage': 'Schaden melden',
   Reports: 'Berichte',
   Roof: 'Dach',
   'Runs until': 'Läuft bis',
@@ -322,7 +322,7 @@ export const services: Words = {
     'Sag, was es ist, und sieh, was Ähnliches kostet.',
   'Say when it happened': 'Sag, wann es passiert ist',
   'Say where it goes, and you see three prices from slow to fast.':
-    'Sag, wohin es geht, und du siehst drei Preise von langsam bis schnell.',
+    'Sagen Sie, wohin es geht, und Sie sehen drei Preise von langsam bis schnell.',
   'Say yes': 'Annehmen',
   'Say yes to this offer?': 'Dieses Angebot annehmen?',
   Seats: 'Sitze',
@@ -347,11 +347,11 @@ export const services: Words = {
   'Somebody has to sign at both ends.':
     'An beiden Orten muss jemand unterschreiben.',
   'Somebody looks at it before you pay':
-    'Jemand schaut es an, bevor du bezahlst',
+    'Jemand schaut es an, bevor Sie bezahlen',
   'Somebody replaced it, and did it well.':
     'Jemand hat es ersetzt, und zwar gut.',
   'Somebody who knows what to look at goes there, before you pay.':
-    'Jemand mit Erfahrung sieht es sich vor Ort an, bevor du zahlst.',
+    'Jemand mit Erfahrung sieht es sich vor Ort an, bevor Sie zahlen.',
   'Something always has to be left at the end of the month. Try more months, or lower costs.':
     'Am Monatsende muss immer etwas übrig bleiben. Versuchen Sie mehr Monate oder niedrigere Kosten.',
   'Something happened?': 'Etwas passiert?',
@@ -376,11 +376,11 @@ export const services: Words = {
   'Tell us more': 'Erzähl uns mehr',
   'That day hasn’t come yet': 'Dieser Tag kommt erst noch',
   'The address it goes to': 'Die Zieladresse',
-  'The bank has an answer for you.': 'Die Bank hat eine Antwort für dich.',
+  'The bank has an answer for you.': 'Die Bank hat eine Antwort für Sie.',
   'The bank has it. You hear from them within two days.':
     'Die Bank hat Ihren Antrag. Sie hören innerhalb von zwei Tagen von ihr.',
   'The bank looks at your last three payslips before it pays.':
-    'Die Bank sieht sich vor der Auszahlung deine letzten drei Gehaltsabrechnungen an.',
+    'Die Bank sieht sich vor der Auszahlung Ihre letzten drei Gehaltsabrechnungen an.',
   'The bank may check what I wrote': 'Die Bank darf meine Angaben prüfen',
   'The deposit comes back when it comes back as it was.':
     'Die Kaution kommt zurück, wenn es so zurückkommt, wie es war.',
@@ -396,13 +396,13 @@ export const services: Words = {
   'The more exact it is, the closer the price gets.':
     'Je genauer er ist, desto besser passt der Preis.',
   'The more you carry yourself, the less it costs.':
-    'Je mehr du selbst trägst, desto weniger kostet es.',
+    'Je mehr Sie selbst tragen, desto weniger kostet es.',
   'The next free time': 'Der nächste freie Termin',
   'The next payment': 'Die nächste Rate',
   'The ones the seller gave you': 'Die vom Verkäufer',
   'The papers it has': 'Die vorhandenen Papiere',
   'The report comes within a day. We tell you when it is here.':
-    'Der Bericht kommt innerhalb eines Tages. Wir sagen dir Bescheid, wenn er da ist.',
+    'Der Bericht kommt innerhalb eines Tages. Wir sagen Ihnen Bescheid, wenn er da ist.',
   'The report is here on the same evening.':
     'Der Bericht ist am selben Abend hier.',
   'The sales contract': 'Der Kaufvertrag',
@@ -429,18 +429,18 @@ export const services: Words = {
   'This offer ran out on': 'Dieses Angebot ist abgelaufen am',
   'This one': 'Dieses hier',
   'This visit doesn’t take place. You pay nothing.':
-    'Dieser Termin findet nicht statt. Du zahlst nichts.',
+    'Dieser Termin findet nicht statt. Sie zahlen nichts.',
   'Three months': 'Drei Monate',
   'Three short steps, and the bank answers at once.':
     'Drei kurze Schritte, und die Bank antwortet sofort.',
   'Three short steps, and the bank answers within two days.':
     'Drei kurze Schritte, und die Bank antwortet innerhalb von zwei Tagen.',
   'To where?': 'Wohin?',
-  'To your listings': 'Zu deinen Angeboten',
+  'To your listings': 'Zu Ihren Angeboten',
   Tomorrow: 'Morgen',
   'Too few to compare': 'Zu wenige zum Vergleichen',
   'Transport quote': 'Transport berechnen',
-  'Transport to you': 'Transport zu dir',
+  'Transport to you': 'Transport zu Ihnen',
   'Try another number of months, or pay more yourself.':
     'Versuchen Sie eine andere Laufzeit, oder zahlen Sie mehr selbst.',
   'Try it out': 'Probier es aus',
@@ -455,7 +455,7 @@ export const services: Words = {
   'Up to 5 % a year can be paid back extra':
     'Bis zu 5 % im Jahr können extra getilgt werden',
   'Value my item': 'Wert ermitteln',
-  'Waiting for your answer': 'Wartet auf deine Antwort',
+  'Waiting for your answer': 'Wartet auf Ihre Antwort',
   Walls: 'Wände',
   Water: 'Wasser',
   'Water comes in when the wind stands on it.':
@@ -465,7 +465,7 @@ export const services: Words = {
     'Wir haben bei der Bank gefragt. Sie schreibt Ihnen, wenn sich etwas ändert.',
   'We both saw this': 'Wir haben es beide gesehen',
   'We call you from there, so you can ask to see something.':
-    'Wir rufen dich von dort an, damit du dir etwas zeigen lassen kannst.',
+    'Wir rufen Sie von dort an, damit Sie sich etwas zeigen lassen können.',
   'We can’t find this place': 'Wir finden diesen Ort nicht',
   'We couldn’t load these papers': 'Wir konnten diese Papiere nicht laden',
   'We couldn’t load this handover': 'Wir konnten diese Übergabe nicht laden',
@@ -475,7 +475,7 @@ export const services: Words = {
   'We couldn’t load this loan': 'Wir konnten diesen Kredit nicht laden',
   'We couldn’t load this offer': 'Wir konnten dieses Angebot nicht laden',
   'We couldn’t load this transport': 'Wir konnten diesen Transport nicht laden',
-  'We couldn’t load your services': 'Wir konnten deine Services nicht laden',
+  'We couldn’t load your services': 'Wir konnten Ihre Services nicht laden',
   'We count from the day we have every paper.':
     'Wir zählen ab dem Tag, an dem wir alle Papiere haben.',
   'We don’t need this one': 'Dieses Papier brauchen wir nicht',
@@ -484,13 +484,13 @@ export const services: Words = {
   'We have everything. It is done on': 'Wir haben alles. Es ist fertig am',
   'We pay': 'Wir zahlen',
   'We start once you say yes to the offer.':
-    'Wir fangen an, sobald du das Angebot annimmst.',
+    'Wir fangen an, sobald Sie das Angebot annehmen.',
   'We would ask for': 'Wir würden verlangen',
   'What can you afford?': 'Was können Sie sich leisten?',
   'What comes with it': 'Was dabei ist',
   'What didn’t come about': 'Was nicht zustande kam',
-  'What do you see?': 'Was siehst du?',
-  'What do you want to sell?': 'Was willst du verkaufen?',
+  'What do you see?': 'Was sehen Sie?',
+  'What do you want to sell?': 'Was möchten Sie verkaufen?',
   'What each cover pays for': 'Wofür welcher Schutz zahlt',
   'What happened?': 'Was ist passiert?',
   'What happens now': 'Wie es weitergeht',
@@ -498,7 +498,7 @@ export const services: Words = {
   'What is covered, what it costs, and what to do when something happened.':
     'Was versichert ist, was es kostet und was zu tun ist, wenn etwas passiert ist.',
   'What is covered?': 'Was ist versichert?',
-  'What is in it': 'Was drin ist',
+  'What is in it': 'Was dabei ist',
   'What is it worth?': 'Was ist es wert?',
   'What is it?': 'Was ist es?',
   'What is left': 'Was noch offen ist',
@@ -516,34 +516,34 @@ export const services: Words = {
     'Was es kostet, was drin ist und wie lange es gilt.',
   'What it pays for': 'Wofür sie zahlt',
   'What others offer for the same': 'Was andere dafür anbieten',
-  'What should we do for you?': 'Was sollen wir für dich tun?',
+  'What should we do for you?': 'Was sollen wir für Sie tun?',
   'What should we look at?': 'Was sollen wir uns ansehen?',
   'What similar things cost, and a price for yours in two answers.':
-    'Was Ähnliches kostet und ein Preis für deins mit zwei Antworten.',
+    'Was Ähnliches kostet und ein Preis für Ihres mit zwei Antworten.',
   'What the chart shows': 'Was das Diagramm zeigt',
-  'What to do with it': 'Was du damit anfängst',
-  'What to know first': 'Was du vorher wissen solltest',
-  'What we can do for you': 'Was wir für dich tun können',
+  'What to do with it': 'Was Sie damit anfangen',
+  'What to know first': 'Was Sie vorher wissen sollten',
+  'What we can do for you': 'Was wir für Sie tun können',
   'What we found': 'Was wir gefunden haben',
-  'What we need from you': 'Was wir von dir brauchen',
+  'What we need from you': 'Was wir von Ihnen brauchen',
   'What you asked for, what we offer, and what comes next.':
-    'Was du angefragt hast, was wir anbieten und wie es weitergeht.',
-  'What you borrow': 'Was du leihst',
+    'Was Sie angefragt haben, was wir anbieten und wie es weitergeht.',
+  'What you borrow': 'Was Sie leihen',
   'What you both saw when it went, and when it came back.':
     'Was ihr beide gesehen habt, als es ging und als es zurückkam.',
   'What you get a month': 'Was Sie im Monat bekommen',
-  'What you have': 'Was du hast',
+  'What you have': 'Was Sie haben',
   'What you have already': 'Was Sie schon haben',
   'What you live from': 'Wovon Sie leben',
   'What you need a month': 'Was Sie im Monat brauchen',
-  'What you need after you bought it': 'Was du nach dem Kauf brauchst',
+  'What you need after you bought it': 'Was Sie nach dem Kauf brauchen',
   'What you need, and when it is done':
-    'Was du brauchst und wann es fertig ist',
+    'Was Sie brauchen und wann es fertig ist',
   'What you pay': 'Was Sie zahlen',
   'What you pay for other loans': 'Was Sie für andere Kredite zahlen',
   'What you would expect at this age.': 'Was man in diesem Alter erwartet.',
   'Whatever you ask for here has its answer on this page.':
-    'Was du hier anfragst, findet seine Antwort auf dieser Seite.',
+    'Was Sie hier anfragen, findet seine Antwort auf dieser Seite.',
   When: 'Wann',
   'When it comes back': 'Wenn es zurückkommt',
   'When it goes': 'Wenn es geht',
@@ -557,7 +557,7 @@ export const services: Words = {
   'Where it is': 'Wo es ist',
   'Where it is now': 'Wo es jetzt steht',
   'Where you live': 'Wo Sie wohnen',
-  'Where your price stands': 'Wo dein Preis steht',
+  'Where your price stands': 'Wo Ihr Preis steht',
   'Which cover?': 'Welcher Schutz?',
   'Which days, which way, and what to have ready.':
     'Welche Tage, welcher Weg und was bereitliegen soll.',
@@ -567,7 +567,7 @@ export const services: Words = {
   'With a name and the country': 'Mit Namen und Land',
   'With all the papers': 'Mit allen Papieren',
   'With this, nobody lends you money': 'So leiht Ihnen niemand Geld',
-  'With you, on this day at the latest': 'Bei dir, spätestens an diesem Tag',
+  'With you, on this day at the latest': 'Bei Ihnen, spätestens an diesem Tag',
   'Within a year': 'Innerhalb eines Jahres',
   'Within ten days, together with others':
     'Innerhalb von zehn Tagen, zusammen mit anderen',
@@ -581,40 +581,40 @@ export const services: Words = {
   'You are done {months} months earlier and save {saved}.':
     'Sie sind {months} Monate früher fertig und sparen {saved}.',
   'You borrow': 'Sie leihen',
-  'You bring it back': 'Du bringst es zurück',
+  'You bring it back': 'Sie bringen es zurück',
   'You can cancel until the day before. This is a demo: nobody really comes.':
-    'Du kannst bis zum Tag davor absagen. Das ist eine Demo: Niemand kommt wirklich.',
+    'Sie können bis zum Tag davor absagen. Das ist eine Demo: Niemand kommt wirklich.',
   'You can look for something up to': 'Sie können suchen bis',
-  'You can say yes until': 'Du kannst annehmen bis',
+  'You can say yes until': 'Sie können annehmen bis',
   'You choose the day': 'Sie wählen den Tag',
   'You do this together on the first day.':
     'Das macht ihr am ersten Tag gemeinsam.',
-  'You get': 'Du bekommst',
-  'You get back': 'Du bekommst zurück',
+  'You get': 'Sie bekommen',
+  'You get back': 'Sie bekommen zurück',
   'You have everything. The office takes it from here.':
-    'Du hast alles. Ab hier übernimmt das Amt.',
-  'You haven’t asked for anything yet': 'Du hast noch nichts angefragt',
+    'Sie haben alles. Ab hier übernimmt das Amt.',
+  'You haven’t asked for anything yet': 'Sie haben noch nichts angefragt',
   'You hear the day before when exactly.':
-    'Am Tag davor erfährst du die genaue Uhrzeit.',
-  'You left': 'Du hast hinterlegt',
+    'Am Tag davor erfahren Sie die genaue Uhrzeit.',
+  'You left': 'Sie haben hinterlegt',
   'You pay': 'Sie zahlen',
   'You pay at once': 'Sie zahlen sofort',
   'You pay back': 'Sie zahlen zurück',
   'You pay it back over': 'Rückzahlung über',
   'You pay the first part of every damage yourself.':
-    'Den ersten Teil jedes Schadens zahlst du selbst.',
-  'You pay yourself each time': 'Davon zahlst du jedes Mal selbst',
-  'You pick it up': 'Du holst es ab',
-  'You probably get': 'Du bekommst wahrscheinlich',
-  'You said no to this one.': 'Dieses Angebot hast du abgelehnt.',
+    'Den ersten Teil jedes Schadens zahlen Sie selbst.',
+  'You pay yourself each time': 'Davon zahlen Sie jedes Mal selbst',
+  'You pick it up': 'Sie holen es ab',
+  'You probably get': 'Sie bekommen wahrscheinlich',
+  'You said no to this one.': 'Dieses Angebot haben Sie abgelehnt.',
   'You said yes. {provider} takes it from here.':
-    'Du hast angenommen. {provider} macht jetzt weiter.',
-  'Your address': 'Deine Adresse',
+    'Sie haben angenommen. {provider} macht jetzt weiter.',
+  'Your address': 'Ihre Adresse',
   'Your birthday': 'Ihr Geburtstag',
-  'Your deposit': 'Deine Kaution',
+  'Your deposit': 'Ihre Kaution',
   'Your identity card': 'Ihr Ausweis',
   'Your money': 'Ihr Geld',
-  'Your papers': 'Deine Papiere',
+  'Your papers': 'Ihre Papiere',
   'a month at {bank}': 'im Monat bei {bank}',
   'about {kilometers} km': 'etwa {kilometers} km',
   months: 'Monate',
@@ -629,10 +629,10 @@ export const services: Words = {
   '{paid} of {all} payments': '{paid} von {all} Raten',
   '{price} for a year': '{price} für ein Jahr',
   '{provider} gets {price} a month from you, {months} times.':
-    '{provider} bekommt von dir {price} im Monat, {months}-mal.',
-  '{provider} gets {price} from you.': '{provider} bekommt von dir {price}.',
+    '{provider} bekommt von Ihnen {price} im Monat, {months}-mal.',
+  '{provider} gets {price} from you.': '{provider} bekommt von Ihnen {price}.',
   '{provider} has your question. The answer appears here.':
-    '{provider} hat deine Anfrage. Die Antwort erscheint hier.',
+    '{provider} hat Ihre Anfrage. Die Antwort erscheint hier.',
   '{total} a year': '{total} im Jahr',
   '{total} now, paid back in {months} payments of {monthly}. That is {extra} on top.':
     '{total} jetzt, zurückgezahlt in {months} Raten von {monthly}. Das sind {extra} zusätzlich.',
