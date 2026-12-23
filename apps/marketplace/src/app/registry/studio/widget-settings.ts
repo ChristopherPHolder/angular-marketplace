@@ -217,6 +217,30 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/sizes/widget-compare-with-mine').then(
       (m) => m.compareWithMineSettings,
     ),
+  'product/calculators/running-costs': () =>
+    import('@marketplace/product/calculators/widget-running-costs').then(
+      (m) => m.runningCostsSettings,
+    ),
+  'product/calculators/quantity-needed': () =>
+    import('@marketplace/product/calculators/widget-quantity-needed').then(
+      (m) => m.quantityNeededSettings,
+    ),
+  'product/calculators/bulk-price': () =>
+    import('@marketplace/product/calculators/widget-bulk-price').then(
+      (m) => m.bulkPriceSettings,
+    ),
+  'product/calculators/return-on-investment': () =>
+    import('@marketplace/product/calculators/widget-return-on-investment').then(
+      (m) => m.returnOnInvestmentSettings,
+    ),
+  'product/calculators/range-by-conditions': () =>
+    import('@marketplace/product/calculators/widget-range-by-conditions').then(
+      (m) => m.rangeByConditionsSettings,
+    ),
+  'product/calculators/scaled-amounts': () =>
+    import('@marketplace/product/calculators/widget-scaled-amounts').then(
+      (m) => m.scaledAmountsSettings,
+    ),
   'content/media/media-picker': () =>
     import('@marketplace/content/media/widget-media-picker').then(
       (m) => m.mediaPickerSettings,

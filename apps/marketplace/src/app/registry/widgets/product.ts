@@ -110,4 +110,28 @@ export const loads: WidgetLoads = {
     import('@marketplace/product/sizes/widget-compare-with-mine').then(
       (m) => m.CompareWithMineWidget,
     ),
+  'calculators/running-costs': () =>
+    import('@marketplace/product/calculators/widget-running-costs').then(
+      (m) => m.RunningCostsWidget,
+    ),
+  'calculators/quantity-needed': () =>
+    import('@marketplace/product/calculators/widget-quantity-needed').then(
+      (m) => m.QuantityNeededWidget,
+    ),
+  'calculators/bulk-price': () =>
+    import('@marketplace/product/calculators/widget-bulk-price').then(
+      (m) => m.BulkPriceWidget,
+    ),
+  'calculators/return-on-investment': () =>
+    import('@marketplace/product/calculators/widget-return-on-investment').then(
+      (m) => m.ReturnOnInvestmentWidget,
+    ),
+  'calculators/range-by-conditions': () =>
+    import('@marketplace/product/calculators/widget-range-by-conditions').then(
+      (m) => m.RangeByConditionsWidget,
+    ),
+  'calculators/scaled-amounts': () =>
+    import('@marketplace/product/calculators/widget-scaled-amounts').then(
+      (m) => m.ScaledAmountsWidget,
+    ),
 };

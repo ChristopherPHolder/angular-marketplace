@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
 | Pages                   |      1,934 | 471 pages, 4.1 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        528 | 90 of the 422 widgets have several designs to choose from, the others have one                   |
-| Shared parts of domains |        122 | What several pages and widgets of a domain show, where there is any                              |
+| Widget designs          |        530 | 90 of the 424 widgets have several designs to choose from, the others have one                   |
+| Shared parts of domains |        123 | What several pages and widgets of a domain show, where there is any                              |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        119 | 61 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        158 | 2 views each, and more where a page shows them                                                   |
 | Design system           |        279 | 93 components with 2 inner parts each                                                            |
 | Core                    |        120 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **3,516** |                                                                                                  |
+| **Total**               |  **3,519** |                                                                                                  |
 
 <!-- /map -->
 
@@ -128,7 +128,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | scale      | where something stands on a scale             | steps, dial            |       8 |
 | form       | a question to somebody, or a wish             | one                    |      12 |
 | check      | type something in, and get an answer          | one                    |       6 |
-| calculator | numbers to play with, and what they come to   | one                    |      12 |
+| calculator | numbers to play with, and what they come to   | one                    |       8 |
 | finder     | a few questions that end in advice            | one                    |       3 |
 | builder    | parts to choose, and their price together     | one                    |       2 |
 | plans      | a few offers beside each other                | columns, table         |       7 |

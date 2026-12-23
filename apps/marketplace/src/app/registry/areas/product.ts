@@ -33,4 +33,12 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/product/sizes/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'calculators',
+    canMatch: [moduleGuard('product/calculators')],
+    loadChildren: () =>
+      import('@marketplace/product/calculators/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

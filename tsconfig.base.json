@@ -3011,6 +3011,39 @@
       "@marketplace/product/basics/util": [
         "./libs/product/basics/util/src/index.ts"
       ],
+      "@marketplace/product/calculators/data-access": [
+        "./libs/product/calculators/data-access/src/index.ts"
+      ],
+      "@marketplace/product/calculators/feature-cost-calculator": [
+        "./libs/product/calculators/feature-cost-calculator/src/index.ts"
+      ],
+      "@marketplace/product/calculators/feature-shell": [
+        "./libs/product/calculators/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/calculators/ui": [
+        "./libs/product/calculators/ui/src/index.ts"
+      ],
+      "@marketplace/product/calculators/util": [
+        "./libs/product/calculators/util/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-bulk-price": [
+        "./libs/product/calculators/widget-bulk-price/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-quantity-needed": [
+        "./libs/product/calculators/widget-quantity-needed/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-range-by-conditions": [
+        "./libs/product/calculators/widget-range-by-conditions/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-return-on-investment": [
+        "./libs/product/calculators/widget-return-on-investment/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-running-costs": [
+        "./libs/product/calculators/widget-running-costs/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-scaled-amounts": [
+        "./libs/product/calculators/widget-scaled-amounts/src/index.ts"
+      ],
       "@marketplace/product/checklists/data-access": [
         "./libs/product/checklists/data-access/src/index.ts"
       ],
