@@ -9,6 +9,7 @@ import { CONTENT_RULES } from '../content/rules.mjs';
 import { PLATFORM_RULES } from '../platform/rules.mjs';
 import { FINANCE_AUCTION_RULES } from '../finance-auctions/rules.mjs';
 import { FLEET_STAFF_RULES } from '../fleet-staff/rules.mjs';
+import { PLANNED_RULES } from '../planned/rules.mjs';
 
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
@@ -1127,4 +1128,5 @@ export function bestQuote(quotes: readonly Quote[], now = new Date()): Quote | u
   ...PLATFORM_RULES,
   ...FINANCE_AUCTION_RULES,
   ...FLEET_STAFF_RULES,
+  ...PLANNED_RULES,
 };
