@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Texts } from '@marketplace/core/localization/util';
 import { contractPaper } from './contract-paper';
-import { CONTRACT_RULES } from './contract-rules';
+import { contractTerms } from './contract-rules';
 import { SalesContract } from './sales-contract';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
@@ -24,7 +24,7 @@ const contract: SalesContract = {
   total: euros(430),
   handover: 'freight',
   handoverOn: '2026-03-12',
-  terms: CONTRACT_RULES.standard,
+  terms: contractTerms({}),
   additions: [],
   signatures: [
     {

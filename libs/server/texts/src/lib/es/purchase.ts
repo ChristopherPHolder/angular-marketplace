@@ -295,7 +295,7 @@ export const purchase: Words = {
   'What should be in it as well?': '¿Qué más debe incluir?',
   'In one or two sentences, such as “With both keys”. Afterwards both of you sign again.':
     'En una o dos frases, como «Con las dos llaves». Después firmáis los dos otra vez.',
-  'Write it down': 'Escríbelo',
+  'Write what you agreed on': 'Escribe lo que habéis acordado',
   'Put it in the contract': 'Añadirlo al contrato',
   'Never mind': 'Déjalo',
   'Where you are right now': 'Donde estás ahora mismo',

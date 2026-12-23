@@ -23,7 +23,11 @@ import { Textarea } from '@marketplace/design-system/textarea';
             'In one or two sentences, such as “With both keys”. Afterwards both of you sign again.'
               | text
           "
-          [error]="wasSent() && !text().trim() ? ('Write it down' | text) : ''"
+          [error]="
+            wasSent() && !text().trim()
+              ? ('Write what you agreed on' | text)
+              : ''
+          "
         >
           <textarea
             dsTextarea

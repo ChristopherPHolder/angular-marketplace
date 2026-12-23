@@ -1,5 +1,5 @@
 import {
-  CONTRACT_RULES,
+  contractTerms,
   MyContract,
 } from '@marketplace/purchase/contracts/util';
 
@@ -27,7 +27,7 @@ const contract: MyContract = {
   total: euros(400),
   handover: 'pickup',
   handoverOn: '2026-03-12',
-  terms: CONTRACT_RULES.standard,
+  terms: contractTerms({}),
   additions: [],
   signatures: [
     {

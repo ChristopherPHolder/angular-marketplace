@@ -298,7 +298,7 @@ export const purchase: Words = {
   'What should be in it as well?': 'Was soll noch hinein?',
   'In one or two sentences, such as “With both keys”. Afterwards both of you sign again.':
     'In ein oder zwei Sätzen, etwa „Mit beiden Schlüsseln“. Danach unterschreiben Sie beide noch einmal.',
-  'Write it down': 'Schreiben Sie es auf',
+  'Write what you agreed on': 'Schreiben Sie auf, was Sie vereinbart haben',
   'Put it in the contract': 'In den Vertrag aufnehmen',
   'Never mind': 'Doch nicht',
   'Where you are right now': 'Wo Sie gerade sind',

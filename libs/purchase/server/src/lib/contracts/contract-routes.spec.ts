@@ -46,7 +46,7 @@ describe('contracts', () => {
           ],
         },
       ],
-      terms: { warrantyMonths: 6 },
+      terms: { warrantyMonths: 6, returnDays: 30 },
       signatures: [{ side: 'seller' }],
     });
   });
@@ -131,6 +131,7 @@ async function createServer(about = order) {
     },
     configuration: {
       rules: { 'purchase/contracts': { warrantyMonths: 6 } },
+      selling: { limits: { daysToReturn: 30 } },
       catalog: {
         bike: {
           label: 'Bike',

@@ -1,10 +1,9 @@
-import { readRules } from '@marketplace/core/configuration/util';
 import type { Address } from '@marketplace/entities/address/model';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Order } from '@marketplace/entities/order/model';
 import type { Seller } from '@marketplace/entities/seller/model';
 import {
-  CONTRACT_RULES,
+  contractTerms,
   ContractFact,
   ContractSide,
   MyContract,
@@ -58,7 +57,7 @@ export async function writeContract(
     total: order.total,
     handover: order.deliveryMode,
     ...(order.expectedAt && { handoverOn: order.expectedAt.slice(0, 10) }),
-    terms: readRules(configuration, 'purchase/contracts', CONTRACT_RULES),
+    terms: contractTerms(configuration),
     additions,
     signatures,
     isOpen: !['cancelled', 'returned'].includes(order.status),

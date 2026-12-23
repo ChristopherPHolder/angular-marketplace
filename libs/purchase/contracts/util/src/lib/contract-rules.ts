@@ -1,6 +1,8 @@
 import {
+  MarketConfiguration,
   OptionsOf,
   defineOptions,
+  readRules,
   wholeNumber,
 } from '@marketplace/core/configuration/util';
 
@@ -10,14 +12,27 @@ export const CONTRACT_RULES = defineOptions({
     { standard: 7, min: 0, max: 90 },
     'Days to pay after both have signed',
   ),
-  returnDays: wholeNumber(
-    { standard: 14, min: 0, max: 60 },
-    'Days to change your mind when it was sent (0 for none)',
-  ),
   warrantyMonths: wholeNumber(
     { standard: 12, min: 0, max: 60 },
     'Months the seller answers for hidden faults (0 sells it as seen)',
   ),
 });
 
-export type ContractTerms = OptionsOf<typeof CONTRACT_RULES>;
+export interface ContractTerms extends OptionsOf<typeof CONTRACT_RULES> {
+  /** Days to change your mind when it was sent. 0 for none. */
+  readonly returnDays: number;
+}
+
+/** What the law says almost everywhere in Europe. */
+const USUAL_RETURN_DAYS = 14;
+
+/** Sending back is a rule of selling, so a contract says the same as every page. */
+export function contractTerms(
+  configuration: Pick<MarketConfiguration, 'rules' | 'selling'>,
+): ContractTerms {
+  return {
+    ...readRules(configuration, 'purchase/contracts', CONTRACT_RULES),
+    returnDays:
+      configuration.selling?.limits?.daysToReturn ?? USUAL_RETURN_DAYS,
+  };
+}

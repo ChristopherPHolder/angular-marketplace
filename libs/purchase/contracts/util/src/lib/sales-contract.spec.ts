@@ -1,5 +1,5 @@
 import { Clause, clausesOf } from './contract-clauses';
-import { CONTRACT_RULES } from './contract-rules';
+import { contractTerms } from './contract-rules';
 import {
   ContractSide,
   SalesContract,
@@ -37,7 +37,7 @@ const createContract = (
   delivery: euros(0),
   total: euros(400),
   handover: 'pickup',
-  terms: CONTRACT_RULES.standard,
+  terms: contractTerms({}),
   additions: [],
   signatures: [],
   isOpen: true,
@@ -113,7 +113,7 @@ describe(clausesOf, () => {
   });
 
   it('sells as seen where the market says so', () => {
-    const terms = { ...CONTRACT_RULES.standard, warrantyMonths: 0 };
+    const terms = { ...contractTerms({}), warrantyMonths: 0 };
 
     expect(readText({ terms })).toContain('It is sold as seen.');
     expect(readText({})).toContain('for {months} months');

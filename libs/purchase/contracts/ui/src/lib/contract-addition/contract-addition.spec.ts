@@ -23,7 +23,7 @@ describe(ContractAddition, () => {
 
     await send();
 
-    expect(await screen.findByText('Write it down')).toBeInstanceOf(
+    expect(await screen.findByText('Write what you agreed on')).toBeInstanceOf(
       HTMLElement,
     );
     expect(added).not.toHaveBeenCalled();

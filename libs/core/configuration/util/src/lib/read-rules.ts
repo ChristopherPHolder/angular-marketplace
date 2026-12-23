@@ -6,7 +6,7 @@ import { OptionsDeclaration } from './options/define-options';
  * decide with `defineOptions`, and a market only what it does differently:
  *
  * ```ts
- * const { returnDays } = readRules(configuration, 'purchase/contracts', CONTRACT_RULES);
+ * const { warrantyMonths } = readRules(configuration, 'purchase/contracts', CONTRACT_RULES);
  * ```
  */
 export function readRules<T extends object>(

@@ -2,7 +2,6 @@
   "name": "@marketplace/purchase/server",
   "version": "0.0.1",
   "peerDependencies": {
-    "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/entities/address/model": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/order/model": "0.0.1",
