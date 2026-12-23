@@ -61,9 +61,9 @@ import {
 })
 export class OfferButtonWidget {
   private readonly widget = injectWidget<OfferButtonOptions>();
+  protected readonly listingId = this.widget.context['listingId'];
   private readonly actions = inject(Actions);
   private readonly listing = inject(OffersStore).listing(() => this.listingId);
-  protected readonly listingId = this.widget.context['listingId'];
   protected readonly options = readOfferButtonOptions(this.widget.options);
   protected readonly working = new Attempt();
   private readonly isDone = signal(false);

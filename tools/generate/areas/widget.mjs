@@ -170,9 +170,7 @@ ${failure}`;
       `  private readonly widget = injectWidget<${optionsName}>();`,
       above?.includes('!label') &&
         `  protected readonly label = this.widget.label;`,
-      make.injects,
-      make.about &&
-        `  protected readonly ${make.about.member} = ${make.about.value ?? `this.widget.context['${make.about.id}']`};`,
+      ...inOrder(make),
       [
         hasChoice &&
           `  protected readonly design = this.widget.design ?? '${slug(first)}';`,
@@ -332,6 +330,16 @@ function nothingToShow({ about, resources = [] }) {
 }
 
 /** Hidden as a whole, so the page leaves no gap for it either. */
+/** What a page is about comes first where something asks for it right away. */
+function inOrder({ injects, about }) {
+  if (!about) return [injects];
+  const { member, id, value = `this.widget.context['${id}']` } = about;
+  const known = `  protected readonly ${member} = ${value};`;
+  return injects?.includes(`this.${member}`)
+    ? [known, injects]
+    : [injects, known];
+}
+
 const hostOf = (host, nothing) =>
   nothing
     ? `{ ${host ? `${host.trim().slice(1, -1).trim().replace(/,$/, '')}, ` : ''}'[hidden]': \`options.whenEmpty === 'hide' && (${nothing})\` }`
