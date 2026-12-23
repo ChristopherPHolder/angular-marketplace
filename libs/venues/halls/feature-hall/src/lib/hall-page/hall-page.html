@@ -30,14 +30,18 @@
           <ul>
             @for (event of events.value().items; track event.id) {
               <li>
-                <entity-venue-event-row
-                  [venueEvent]="event"
-                  [link]="
-                    hasEventPages()
-                      ? 'venues/events/event-page/' + event.id
-                      : undefined
-                  "
-                />
+                <time [attr.datetime]="event.startsAt">{{
+                  event.startsAt | time: 'with-day'
+                }}</time>
+                @if (hasEventPages()) {
+                  <a
+                    [coreMarketLink]="'venues/events/event-page/' + event.id"
+                    >{{ event.title }}</a
+                  >
+                } @else {
+                  <span>{{ event.title }}</span>
+                }
+                <entity-venue-event-label [venueEvent]="event" />
               </li>
             } @empty {
               <li>{{ 'Nothing planned' | text }}</li>

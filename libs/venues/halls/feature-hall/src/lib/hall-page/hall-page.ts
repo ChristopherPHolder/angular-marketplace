@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { TextPipe, TimePipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -11,7 +11,7 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { Skeleton } from '@marketplace/design-system/skeleton';
-import { VenueEventRow } from '@marketplace/entities/venue-event/ui';
+import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
 import {
   VENUE_KIND_OPTIONS,
   venueOption,
@@ -39,7 +39,8 @@ import { HallStatus } from '../hall-status/hall-status';
     Skeleton,
     Slot,
     TextPipe,
-    VenueEventRow,
+    TimePipe,
+    VenueEventLabel,
     VenueLabel,
   ],
   templateUrl: './hall-page.html',
