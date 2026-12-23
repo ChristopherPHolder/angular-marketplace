@@ -15,28 +15,26 @@ import { ownPlaceAt, ownSections } from '../own-places';
 
 /**
  * Beside a page about oneself: everything else that is mine, whichever area it
- * comes from. Nothing for visitors, who have none of it. The page around it is
- * the `<nav>`.
+ * comes from. Visitors see the few pages that are open to them. The page around
+ * it is the `<nav>`.
  */
 @Component({
   selector: 'account-menu-widget',
   imports: [MarketLink, TextPipe],
   template: `
-    @if (user()) {
-      @for (section of sections(); track section.label) {
-        <h2>{{ section.label | text }}</h2>
-        <ul role="list">
-          @for (place of section.places; track place.path) {
-            <li>
-              <a
-                [coreMarketLink]="place.path"
-                [attr.aria-current]="place.path === current() ? 'page' : null"
-                >{{ place.label | text }}</a
-              >
-            </li>
-          }
-        </ul>
-      }
+    @for (section of sections(); track section.label) {
+      <h2>{{ section.label | text }}</h2>
+      <ul role="list">
+        @for (place of section.places; track place.path) {
+          <li>
+            <a
+              [coreMarketLink]="place.path"
+              [attr.aria-current]="place.path === current() ? 'page' : null"
+              >{{ place.label | text }}</a
+            >
+          </li>
+        }
+      </ul>
     }
   `,
   styleUrl: './account-menu-widget.scss',
@@ -45,6 +43,7 @@ import { ownPlaceAt, ownSections } from '../own-places';
 export class AccountMenuWidget {
   private readonly modules = inject(Modules);
   private readonly router = inject(Router);
+  private readonly session = inject(Session);
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -53,12 +52,14 @@ export class AccountMenuWidget {
     { initialValue: this.router.url },
   );
 
-  protected readonly user = inject(Session).user;
   protected readonly options = readAccountMenuOptions(
     injectWidget<AccountMenuOptions>().options,
   );
   protected readonly sections = computed(() =>
-    ownSections((module) => this.modules.isOn(module)),
+    ownSections(
+      (module) => this.modules.isOn(module),
+      this.session.isSignedIn(),
+    ),
   );
   protected readonly current = computed(() => {
     // While the first page is drawn, there is no address yet but one on its way.

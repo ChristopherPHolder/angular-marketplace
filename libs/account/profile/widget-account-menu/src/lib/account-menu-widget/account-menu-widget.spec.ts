@@ -26,10 +26,14 @@ describe(AccountMenuWidget, () => {
     expect(screen.queryByRole('heading', { name: 'Points' })).toBeNull();
   });
 
-  it('is empty for a visitor', async () => {
-    await openMenu('/shoes/account/profile', { isSignedIn: false });
+  it('shows visitors only what is open to them', async () => {
+    await openMenu('/shoes/account/privacy', { isSignedIn: false });
 
-    expect(screen.queryByRole('link')).toBeNull();
+    expect(
+      await screen.findByRole('link', { name: 'Data and consent' }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Profile' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'About me' })).toBeNull();
   });
 
   async function openMenu(url: string, { isSignedIn = true } = {}) {
@@ -37,7 +41,7 @@ describe(AccountMenuWidget, () => {
       providers: [
         provideMarket({
           market: 'shoes',
-          modules: ['orders/history', 'account/profile'],
+          modules: ['orders/history', 'account/profile', 'account/privacy'],
         }),
         provideRouter([{ path: '**', component: AnyPage }]),
         provideWidget({}),
