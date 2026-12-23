@@ -1,0 +1,67 @@
+@switch (shop().status) {
+  @case ('pending') {
+    <core-status-way status="pending" [statuses]="statuses" [way]="way" />
+    <p>
+      {{
+        'We are looking at it, and tell you as soon as your shop is open.'
+          | text
+      }}
+      {{ 'Asked for on {day}' | text: { day: (shop().joinedAt | date) } }}
+    </p>
+    @if (shop().kind === 'professional') {
+      <p>
+        {{
+          'It goes faster when we know which business it is. You can say that now.'
+            | text
+        }}
+      </p>
+      <a dsButton coreMarketLink="selling/onboarding/business-details">{{
+        'Business details' | text
+      }}</a>
+    }
+  }
+  @case ('blocked') {
+    <ds-alert tone="danger">{{
+      'We closed your shop, so nothing of yours is on sale. Write to us if you think that is wrong.'
+        | text
+    }}</ds-alert>
+  }
+  @case ('closed') {
+    <ds-alert>{{
+      'You closed this shop. Write to us to open it again.' | text
+    }}</ds-alert>
+  }
+  @default {
+    @if (isAtWork()) {
+      <ds-checklist
+        [heading]="'Until the first buyers come' | text"
+        [valueText]="
+          '{count} of {total}' | text: { count: done(), total: steps().length }
+        "
+      >
+        @for (step of steps(); track step.name) {
+          <ds-checklist-item
+            [done]="step.isDone"
+            [doneLabel]="'Done' | text"
+            [openLabel]="'Still to do' | text"
+          >
+            <a [coreMarketLink]="step.link">{{ step.label | text }}</a>
+          </ds-checklist-item>
+        }
+      </ds-checklist>
+      <a dsButton coreMarketLink="selling/overview">{{
+        'To your shop' | text
+      }}</a>
+    } @else {
+      <p>
+        {{
+          'Your shop is open. From here on you work for it, and can go back to buying at any time.'
+            | text
+        }}
+      </p>
+      <a dsButton size="large" coreMarketLink="sign-in/choose-a-company">{{
+        'Start working' | text
+      }}</a>
+    }
+  }
+}

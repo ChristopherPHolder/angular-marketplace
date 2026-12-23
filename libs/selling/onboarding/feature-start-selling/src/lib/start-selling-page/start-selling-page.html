@@ -1,0 +1,22 @@
+<core-page-layout page="selling/onboarding/start-selling">
+  <ng-template coreSlot="main">
+    @if (shop(); as shop) {
+      <core-page-heading [heading]="shop.name" />
+      <selling-shop-steps [shop]="shop" [listings]="listings() ?? 0" />
+    } @else if (own.error()) {
+      <core-page-heading heading="Start selling" />
+      <core-error-message
+        message="We couldn’t load your shop"
+        (retry)="own.reload()"
+      />
+    } @else if (own.hasValue()) {
+      <core-page-heading
+        heading="Start selling"
+        intro="Three answers are enough. We have a look at every new shop, usually within a day."
+      />
+      <selling-open-a-shop />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

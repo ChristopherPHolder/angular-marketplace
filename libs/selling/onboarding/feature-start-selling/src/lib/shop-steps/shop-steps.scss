@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 4);
+  max-inline-size: 36rem;
+}
+
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+ds-checklist,
+core-status-way {
+  inline-size: 100%;
+}
