@@ -321,13 +321,13 @@ export const sharedBlocks: SharedBlocks = ${JSON.stringify(sharedBlocks)};
 `;
 
   const plugins = map.areas.flatMap(({ name, server }) =>
-    server && has(`${name}/server`, `${camel(name)}Server`)
+    server && has(`server/areas/${name}`, `${camel(name)}Server`)
       ? [{ area: name, plugin: `${camel(name)}Server` }]
       : [],
   );
   files[`${SERVER}/area-plugins.ts`] =
     `${HEADER}import { RegisteredAreaPlugin } from '@marketplace/server/plugins';
-${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`${area}/server`)}';`).join('\n')}
+${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`server/areas/${area}`)}';`).join('\n')}
 
 /** The areas with routes of their own on the server. */
 export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ area, plugin }) => `{ area: '${area}', plugin: ${plugin} }`).join(',\n')}];

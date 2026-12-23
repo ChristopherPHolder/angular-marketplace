@@ -80,7 +80,7 @@ const depConstraints = [
     ]),
   },
   {
-    // What it may use of an area is narrowed below: only the rules of its own.
+    // `npm run libraries` checks that the server code of an area only uses the rules of its own.
     sourceTag: 'layer:server',
     onlyDependOnLibsWithTags: tags('layer', [
       'server',
@@ -98,19 +98,8 @@ const depConstraints = [
     onlyDependOnLibsWithTags: [
       `scope:${area}`,
       ...tags('layer', LAYERS.slice(1)),
-      // Only for `<area>/server`. The layers above keep it from everybody else.
-      'scope:server',
-      'layer:sources',
     ],
   })),
-  {
-    // The server's own parts don't know the areas that plug into it.
-    sourceTag: 'scope:server',
-    onlyDependOnLibsWithTags: [
-      'scope:server',
-      ...tags('layer', ['sources', 'entities', 'core', 'toolkit']),
-    ],
-  },
 
   // What it is for.
   { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
@@ -125,17 +114,6 @@ const depConstraints = [
       : {}),
   })),
   // Only `account` signs people in; everyone else asks `session` and `permissions`.
-  // On the server, `server/session` is built on it. There the areas may use that,
-  // and only what they import themselves counts.
-  ...AREAS.filter((area) => area !== 'account').map((area) => ({
-    allSourceTags: ['layer:server', `scope:${area}`],
-    onlyDependOnLibsWithTags: [
-      `scope:${area}`,
-      'scope:server',
-      ...tags('layer', ['sources', 'entities', 'toolkit']),
-      '/^mechanism:(?!authentication$)/',
-    ],
-  })),
   ...AREAS.filter((area) => area !== 'account').map((area) => ({
     allSourceTags: ['layer:area', `scope:${area}`],
     notDependOnLibsWithTags: ['mechanism:authentication'],

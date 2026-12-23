@@ -1,0 +1,83 @@
+# listing
+
+One library with these parts. Import each by its own path, such as `@marketplace/listing/details/feature-shell`.
+
+- [details/feature-shell](details/feature-shell/README.md): Decide whether this is the one (details). The routes.
+- [details/feature-listing-details](details/feature-listing-details/README.md): Decide whether this is the one (details). The "listing details" page.
+- [details/feature-listing-preview](details/feature-listing-preview/README.md): Decide whether this is the one (details). The "listing preview" page.
+- [details/widget-gallery](details/widget-gallery/README.md): Decide whether this is the one (details). The "gallery" widget.
+- [details/widget-key-facts](details/widget-key-facts/README.md): Decide whether this is the one (details). The "key facts" widget.
+- [details/widget-description](details/widget-description/README.md): Decide whether this is the one (details). The "description" widget.
+- [details/widget-specifications](details/widget-specifications/README.md): Decide whether this is the one (details). The "specifications" widget.
+- [details/widget-documents](details/widget-documents/README.md): Decide whether this is the one (details). The "documents" widget.
+- [details/widget-share-menu](details/widget-share-menu/README.md): Decide whether this is the one (details). The "share menu" widget.
+- [details/data-access](details/data-access/README.md): Decide whether this is the one (details). Loads, keeps and changes it.
+- [details/testing](details/testing/README.md): Decide whether this is the one (details). Fakes and sample data for tests.
+- [history/feature-shell](history/feature-shell/README.md): Decide whether this is the one (history). The routes.
+- [history/feature-listing-history](history/feature-listing-history/README.md): Decide whether this is the one (history). The "listing history" page.
+- [history/widget-ownership-timeline](history/widget-ownership-timeline/README.md): Decide whether this is the one (history). The "ownership timeline" widget.
+- [history/widget-service-records](history/widget-service-records/README.md): Decide whether this is the one (history). The "service records" widget.
+- [history/data-access](history/data-access/README.md): Decide whether this is the one (history). Loads, keeps and changes it.
+- [history/testing](history/testing/README.md): Decide whether this is the one (history). Fakes and sample data for tests.
+- [questions/feature-shell](questions/feature-shell/README.md): Decide whether this is the one (questions). The routes.
+- [questions/feature-all-questions](questions/feature-all-questions/README.md): Decide whether this is the one (questions). The "all questions" page.
+- [questions/widget-questions-and-answers](questions/widget-questions-and-answers/README.md): Decide whether this is the one (questions). The "questions and answers" widget.
+- [questions/widget-ask-a-question](questions/widget-ask-a-question/README.md): Decide whether this is the one (questions). The "ask a question" widget.
+- [questions/data-access](questions/data-access/README.md): Decide whether this is the one (questions). Loads, keeps and changes it.
+- [questions/testing](questions/testing/README.md): Decide whether this is the one (questions). Fakes and sample data for tests.
+- [reviews/feature-shell](reviews/feature-shell/README.md): Decide whether this is the one (reviews). The routes.
+- [reviews/feature-all-reviews](reviews/feature-all-reviews/README.md): Decide whether this is the one (reviews). The "all reviews" page.
+- [reviews/feature-write-a-review](reviews/feature-write-a-review/README.md): Decide whether this is the one (reviews). The "write a review" page.
+- [reviews/widget-rating-summary](reviews/widget-rating-summary/README.md): Decide whether this is the one (reviews). The "rating summary" widget.
+- [reviews/widget-review-list](reviews/widget-review-list/README.md): Decide whether this is the one (reviews). The "review list" widget.
+- [reviews/widget-review-photos](reviews/widget-review-photos/README.md): Decide whether this is the one (reviews). The "review photos" widget.
+- [reviews/data-access](reviews/data-access/README.md): Decide whether this is the one (reviews). Loads, keeps and changes it.
+- [reviews/testing](reviews/testing/README.md): Decide whether this is the one (reviews). Fakes and sample data for tests.
+- [sellers/feature-shell](sellers/feature-shell/README.md): Decide whether this is the one (sellers). The routes.
+- [sellers/feature-seller-profile](sellers/feature-seller-profile/README.md): Decide whether this is the one (sellers). The "seller profile" page.
+- [sellers/feature-seller-directory](sellers/feature-seller-directory/README.md): Decide whether this is the one (sellers). The "seller directory" page.
+- [sellers/widget-seller-card](sellers/widget-seller-card/README.md): Decide whether this is the one (sellers). The "seller card" widget.
+- [sellers/widget-more-from-this-seller](sellers/widget-more-from-this-seller/README.md): Decide whether this is the one (sellers). The "more from this seller" widget.
+- [sellers/widget-seller-badges](sellers/widget-seller-badges/README.md): Decide whether this is the one (sellers). The "seller badges" widget.
+- [sellers/data-access](sellers/data-access/README.md): Decide whether this is the one (sellers). Loads, keeps and changes it.
+- [sellers/testing](sellers/testing/README.md): Decide whether this is the one (sellers). Fakes and sample data for tests.
+- [pricing/feature-shell](pricing/feature-shell/README.md): Decide whether this is the one (pricing). The routes.
+- [pricing/feature-price-guide](pricing/feature-price-guide/README.md): Decide whether this is the one (pricing). The "price guide" page.
+- [pricing/widget-price-rating](pricing/widget-price-rating/README.md): Decide whether this is the one (pricing). The "price rating" widget.
+- [pricing/widget-price-history](pricing/widget-price-history/README.md): Decide whether this is the one (pricing). The "price history" widget.
+- [pricing/widget-price-alert](pricing/widget-price-alert/README.md): Decide whether this is the one (pricing). The "price alert" widget.
+- [pricing/data-access](pricing/data-access/README.md): Decide whether this is the one (pricing). Loads, keeps and changes it.
+- [pricing/testing](pricing/testing/README.md): Decide whether this is the one (pricing). Fakes and sample data for tests.
+- [viewings/feature-shell](viewings/feature-shell/README.md): Decide whether this is the one (viewings). The routes.
+- [viewings/feature-book-a-viewing](viewings/feature-book-a-viewing/README.md): Decide whether this is the one (viewings). The "book a viewing" page.
+- [viewings/feature-viewing](viewings/feature-viewing/README.md): Decide whether this is the one (viewings). The "viewing" page.
+- [viewings/widget-viewing-slots](viewings/widget-viewing-slots/README.md): Decide whether this is the one (viewings). The "viewing slots" widget.
+- [viewings/widget-viewing-reminder](viewings/widget-viewing-reminder/README.md): Decide whether this is the one (viewings). The "viewing reminder" widget.
+- [viewings/data-access](viewings/data-access/README.md): Decide whether this is the one (viewings). Loads, keeps and changes it.
+- [viewings/testing](viewings/testing/README.md): Decide whether this is the one (viewings). Fakes and sample data for tests.
+- [media/feature-shell](media/feature-shell/README.md): Decide whether this is the one (media). The routes.
+- [media/feature-full-screen-gallery](media/feature-full-screen-gallery/README.md): Decide whether this is the one (media). The "full screen gallery" page.
+- [media/widget-video-player](media/widget-video-player/README.md): Decide whether this is the one (media). The "video player" widget.
+- [media/widget-360-view](media/widget-360-view/README.md): Decide whether this is the one (media). The "360 view" widget.
+- [media/data-access](media/data-access/README.md): Decide whether this is the one (media). Loads, keeps and changes it.
+- [media/testing](media/testing/README.md): Decide whether this is the one (media). Fakes and sample data for tests.
+- [condition/feature-shell](condition/feature-shell/README.md): Decide whether this is the one (condition). The routes.
+- [condition/feature-condition-report](condition/feature-condition-report/README.md): Decide whether this is the one (condition). The "condition report" page.
+- [condition/widget-condition-summary](condition/widget-condition-summary/README.md): Decide whether this is the one (condition). The "condition summary" widget.
+- [condition/widget-inspection-badge](condition/widget-inspection-badge/README.md): Decide whether this is the one (condition). The "inspection badge" widget.
+- [condition/data-access](condition/data-access/README.md): Decide whether this is the one (condition). Loads, keeps and changes it.
+- [condition/testing](condition/testing/README.md): Decide whether this is the one (condition). Fakes and sample data for tests.
+- [availability/widget-stock-level](availability/widget-stock-level/README.md): Decide whether this is the one (availability). The "stock level" widget.
+- [availability/widget-availability-calendar](availability/widget-availability-calendar/README.md): Decide whether this is the one (availability). The "availability calendar" widget.
+- [availability/data-access](availability/data-access/README.md): Decide whether this is the one (availability). Loads, keeps and changes it.
+- [availability/testing](availability/testing/README.md): Decide whether this is the one (availability). Fakes and sample data for tests.
+- [variants/widget-variant-picker](variants/widget-variant-picker/README.md): Decide whether this is the one (variants). The "variant picker" widget.
+- [variants/data-access](variants/data-access/README.md): Decide whether this is the one (variants). Loads, keeps and changes it.
+- [variants/testing](variants/testing/README.md): Decide whether this is the one (variants). Fakes and sample data for tests.
+- [location/feature-shell](location/feature-shell/README.md): Decide whether this is the one (location). The routes.
+- [location/feature-listing-map](location/feature-listing-map/README.md): Decide whether this is the one (location). The "listing map" page.
+- [location/widget-map](location/widget-map/README.md): Decide whether this is the one (location). The "map" widget.
+- [location/widget-distance](location/widget-distance/README.md): Decide whether this is the one (location). The "distance" widget.
+- [location/data-access](location/data-access/README.md): Decide whether this is the one (location). Loads, keeps and changes it.
+- [location/testing](location/testing/README.md): Decide whether this is the one (location). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

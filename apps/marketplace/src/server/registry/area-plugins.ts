@@ -1,15 +1,15 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { RegisteredAreaPlugin } from '@marketplace/server/plugins';
-import { purchaseServer } from '@marketplace/purchase/server';
-import { ordersServer } from '@marketplace/orders/server';
-import { sellingServer } from '@marketplace/selling/server';
-import { insightsServer } from '@marketplace/insights/server';
-import { servicesServer } from '@marketplace/services/server';
-import { accountServer } from '@marketplace/account/server';
-import { contentServer } from '@marketplace/content/server';
-import { automationServer } from '@marketplace/automation/server';
-import { venuesServer } from '@marketplace/venues/server';
-import { operationsServer } from '@marketplace/operations/server';
+import { purchaseServer } from '@marketplace/server/areas/purchase';
+import { ordersServer } from '@marketplace/server/areas/orders';
+import { sellingServer } from '@marketplace/server/areas/selling';
+import { insightsServer } from '@marketplace/server/areas/insights';
+import { servicesServer } from '@marketplace/server/areas/services';
+import { accountServer } from '@marketplace/server/areas/account';
+import { contentServer } from '@marketplace/server/areas/content';
+import { automationServer } from '@marketplace/server/areas/automation';
+import { venuesServer } from '@marketplace/server/areas/venues';
+import { operationsServer } from '@marketplace/server/areas/operations';
 
 /** The areas with routes of their own on the server. */
 export const areaPlugins: readonly RegisteredAreaPlugin[] = [

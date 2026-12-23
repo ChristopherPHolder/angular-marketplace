@@ -11,7 +11,6 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const SERVER_CODE = [
   'libs/server/**/*.ts',
-  'libs/*/server/**/*.ts',
   'libs/sources/**/*.ts',
   'apps/marketplace/src/server/**/*.ts',
 ];

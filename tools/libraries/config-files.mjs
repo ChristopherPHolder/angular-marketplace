@@ -7,18 +7,6 @@ const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 export const nameOf = (path) => path.replaceAll('/', '-');
 export const importPathOf = (path) => `@marketplace/${path}`;
 
-/** Layers that are one library each. Everything else is one per domain. */
-const WHOLE = ['design-system', 'fields', 'interactions', 'layouts', 'toolkit'];
-
-/**
- * The library that a path of the plan is a part of. Parts are entry points:
- * they are imported by their own path, and built and tested together.
- */
-export const packageOf = (path) => {
-  const [layer, domain] = path.split('/');
-  return WHOLE.includes(layer) ? layer : `${layer}/${domain}`;
-};
-
 const GENERATED =
   '<!-- origin:generated. Without this line the generator leaves the code alone. -->';
 

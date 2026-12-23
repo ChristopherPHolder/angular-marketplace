@@ -20,12 +20,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { purposeOf } from '../map/purpose.mjs';
-import { planLibraries } from '../map/libraries.mjs';
+import { map, packageOf, planLibraries } from '../map/libraries.mjs';
 import {
   VERSION,
   configFiles,
   importPathOf,
-  packageOf,
   partFiles,
 } from './config-files.mjs';
 import { readAhead, remember, textOf } from './files.mjs';
@@ -111,9 +110,10 @@ for (const path of paths) {
 
 for (const [name, parts] of partsOf) await writePackage(name, parts);
 await writePaths();
+tidyUp();
 
 problems.push(...findCircles((path) => path), ...findCircles(packageOf));
-if (checkOnly) problems.push(...findUnused());
+if (checkOnly) problems.push(...findUnused(), ...findWrongSizes());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
@@ -150,6 +150,25 @@ function findCircles(projectOf) {
   };
   for (const path of needs.keys()) follow(path, []);
   return circles;
+}
+
+/** Whether an area should be one library or one per domain. The numbers are in decision 28. */
+function findWrongSizes() {
+  return map.areas.flatMap(({ name, split }) => {
+    const files = globSync(`libs/${name}/**/*.{ts,html,scss}`, { cwd: root });
+    const lines = files
+      .filter((file) => !file.endsWith('.spec.ts'))
+      .reduce(
+        (sum, file) =>
+          sum + readFileSync(join(root, file), 'utf8').split('\n').length,
+        0,
+      );
+    if (!split && lines > 20_000)
+      return `${name} has ${lines} lines, too many for one library: "split": true`;
+    if (split && lines < 15_000)
+      return `${name} has only ${lines} lines, so it can be one library`;
+    return [];
+  });
 }
 
 /**
@@ -203,6 +222,35 @@ function dependenciesOf(path, names) {
       .sort()
       .map((name) => [name, versionOf(name)]),
   );
+}
+
+/** Takes away the project files of what is a part now, and what is around nothing. */
+function tidyUp() {
+  const projects = new Set([...plan.keys()].map(packageOf));
+  for (const file of globSync('libs/**/{project,ng-package}.json', {
+    cwd: root,
+    exclude: ['**/node_modules'],
+  })) {
+    const folder = dirname(file);
+    const path = folder.slice('libs/'.length);
+    if (projects.has(path)) continue;
+    const isPart = plan.has(path);
+    // What isn't in the plan at all may be on its way in, or a mistake to look at.
+    if (!isPart && ![...plan.keys()].some((one) => one.startsWith(`${path}/`)))
+      continue;
+    const leftovers = [
+      'eslint.config.mjs',
+      'package.json',
+      'project.json',
+      'tsconfig.json',
+      'tsconfig.lib.json',
+      'tsconfig.lib.prod.json',
+      'tsconfig.spec.json',
+      ...(isPart ? [] : ['README.md', 'ng-package.json', 'src/index.ts']),
+    ].filter((name) => existsSync(join(root, folder, name)));
+    if (checkOnly) outOfStep.push(...leftovers.map((one) => join(folder, one)));
+    else for (const one of leftovers) rmSync(join(root, folder, one));
+  }
 }
 
 /** One library around the parts in a folder. */

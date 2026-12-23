@@ -1,0 +1,68 @@
+# services
+
+One library with these parts. Import each by its own path, such as `@marketplace/services/overview/feature-shell`.
+
+- [overview/feature-shell](overview/feature-shell/README.md): Finance, insure, inspect and move it (overview). The routes.
+- [overview/feature-my-services](overview/feature-my-services/README.md): Finance, insure, inspect and move it (overview). The "my services" page.
+- [overview/feature-service-offer](overview/feature-service-offer/README.md): Finance, insure, inspect and move it (overview). The "service offer" page.
+- [overview/widget-open-service-offers](overview/widget-open-service-offers/README.md): Finance, insure, inspect and move it (overview). The "open service offers" widget.
+- [overview/ui](overview/ui/README.md): Finance, insure, inspect and move it (overview). How it looks.
+- [overview/data-access](overview/data-access/README.md): Finance, insure, inspect and move it (overview). Loads, keeps and changes it.
+- [overview/testing](overview/testing/README.md): Finance, insure, inspect and move it (overview). Fakes and sample data for tests.
+- [finance/util](finance/util/README.md): Finance, insure, inspect and move it (finance). Types and plain functions.
+- [finance/feature-shell](finance/feature-shell/README.md): Finance, insure, inspect and move it (finance). The routes.
+- [finance/feature-finance-calculator](finance/feature-finance-calculator/README.md): Finance, insure, inspect and move it (finance). The "finance calculator" page.
+- [finance/feature-finance-application](finance/feature-finance-application/README.md): Finance, insure, inspect and move it (finance). The "finance application" page.
+- [finance/feature-my-loan](finance/feature-my-loan/README.md): Finance, insure, inspect and move it (finance). The "my loan" page.
+- [finance/widget-monthly-cost](finance/widget-monthly-cost/README.md): Finance, insure, inspect and move it (finance). The "monthly cost" widget.
+- [finance/widget-affordable-price](finance/widget-affordable-price/README.md): Finance, insure, inspect and move it (finance). The "affordable price" widget.
+- [finance/ui](finance/ui/README.md): Finance, insure, inspect and move it (finance). How it looks.
+- [finance/data-access](finance/data-access/README.md): Finance, insure, inspect and move it (finance). Loads, keeps and changes it.
+- [finance/testing](finance/testing/README.md): Finance, insure, inspect and move it (finance). Fakes and sample data for tests.
+- [insurance/util](insurance/util/README.md): Finance, insure, inspect and move it (insurance). Types and plain functions.
+- [insurance/feature-shell](insurance/feature-shell/README.md): Finance, insure, inspect and move it (insurance). The routes.
+- [insurance/feature-insurance-quote](insurance/feature-insurance-quote/README.md): Finance, insure, inspect and move it (insurance). The "insurance quote" page.
+- [insurance/feature-my-policy](insurance/feature-my-policy/README.md): Finance, insure, inspect and move it (insurance). The "my policy" page.
+- [insurance/widget-insurance-offer](insurance/widget-insurance-offer/README.md): Finance, insure, inspect and move it (insurance). The "insurance offer" widget.
+- [insurance/ui](insurance/ui/README.md): Finance, insure, inspect and move it (insurance). How it looks.
+- [insurance/data-access](insurance/data-access/README.md): Finance, insure, inspect and move it (insurance). Loads, keeps and changes it.
+- [insurance/testing](insurance/testing/README.md): Finance, insure, inspect and move it (insurance). Fakes and sample data for tests.
+- [inspections/util](inspections/util/README.md): Finance, insure, inspect and move it (inspections). Types and plain functions.
+- [inspections/feature-shell](inspections/feature-shell/README.md): Finance, insure, inspect and move it (inspections). The routes.
+- [inspections/feature-book-an-inspection](inspections/feature-book-an-inspection/README.md): Finance, insure, inspect and move it (inspections). The "book an inspection" page.
+- [inspections/feature-inspection](inspections/feature-inspection/README.md): Finance, insure, inspect and move it (inspections). The "inspection" page.
+- [inspections/widget-inspection-offer](inspections/widget-inspection-offer/README.md): Finance, insure, inspect and move it (inspections). The "inspection offer" widget.
+- [inspections/ui](inspections/ui/README.md): Finance, insure, inspect and move it (inspections). How it looks.
+- [inspections/data-access](inspections/data-access/README.md): Finance, insure, inspect and move it (inspections). Loads, keeps and changes it.
+- [inspections/testing](inspections/testing/README.md): Finance, insure, inspect and move it (inspections). Fakes and sample data for tests.
+- [transport/util](transport/util/README.md): Finance, insure, inspect and move it (transport). Types and plain functions.
+- [transport/feature-shell](transport/feature-shell/README.md): Finance, insure, inspect and move it (transport). The routes.
+- [transport/feature-transport-quote](transport/feature-transport-quote/README.md): Finance, insure, inspect and move it (transport). The "transport quote" page.
+- [transport/feature-my-transport](transport/feature-my-transport/README.md): Finance, insure, inspect and move it (transport). The "my transport" page.
+- [transport/widget-transport-estimate](transport/widget-transport-estimate/README.md): Finance, insure, inspect and move it (transport). The "transport estimate" widget.
+- [transport/ui](transport/ui/README.md): Finance, insure, inspect and move it (transport). How it looks.
+- [transport/data-access](transport/data-access/README.md): Finance, insure, inspect and move it (transport). Loads, keeps and changes it.
+- [transport/testing](transport/testing/README.md): Finance, insure, inspect and move it (transport). Fakes and sample data for tests.
+- [valuation/util](valuation/util/README.md): Finance, insure, inspect and move it (valuation). Types and plain functions.
+- [valuation/feature-shell](valuation/feature-shell/README.md): Finance, insure, inspect and move it (valuation). The routes.
+- [valuation/feature-value-my-item](valuation/feature-value-my-item/README.md): Finance, insure, inspect and move it (valuation). The "value my item" page.
+- [valuation/widget-valuation-teaser](valuation/widget-valuation-teaser/README.md): Finance, insure, inspect and move it (valuation). The "valuation teaser" widget.
+- [valuation/ui](valuation/ui/README.md): Finance, insure, inspect and move it (valuation). How it looks.
+- [valuation/data-access](valuation/data-access/README.md): Finance, insure, inspect and move it (valuation). Loads, keeps and changes it.
+- [valuation/testing](valuation/testing/README.md): Finance, insure, inspect and move it (valuation). Fakes and sample data for tests.
+- [paperwork/util](paperwork/util/README.md): Finance, insure, inspect and move it (paperwork). Types and plain functions.
+- [paperwork/feature-shell](paperwork/feature-shell/README.md): Finance, insure, inspect and move it (paperwork). The routes.
+- [paperwork/feature-paperwork-help](paperwork/feature-paperwork-help/README.md): Finance, insure, inspect and move it (paperwork). The "paperwork help" page.
+- [paperwork/feature-my-paperwork](paperwork/feature-my-paperwork/README.md): Finance, insure, inspect and move it (paperwork). The "my paperwork" page.
+- [paperwork/widget-paperwork-checklist](paperwork/widget-paperwork-checklist/README.md): Finance, insure, inspect and move it (paperwork). The "paperwork checklist" widget.
+- [paperwork/ui](paperwork/ui/README.md): Finance, insure, inspect and move it (paperwork). How it looks.
+- [paperwork/data-access](paperwork/data-access/README.md): Finance, insure, inspect and move it (paperwork). Loads, keeps and changes it.
+- [paperwork/testing](paperwork/testing/README.md): Finance, insure, inspect and move it (paperwork). Fakes and sample data for tests.
+- [rentals/util](rentals/util/README.md): Finance, insure, inspect and move it (rentals). Types and plain functions.
+- [rentals/feature-shell](rentals/feature-shell/README.md): Finance, insure, inspect and move it (rentals). The routes.
+- [rentals/feature-rental-handover](rentals/feature-rental-handover/README.md): Finance, insure, inspect and move it (rentals). The "rental handover" page.
+- [rentals/widget-rental-price](rentals/widget-rental-price/README.md): Finance, insure, inspect and move it (rentals). The "rental price" widget.
+- [rentals/ui](rentals/ui/README.md): Finance, insure, inspect and move it (rentals). How it looks.
+- [rentals/data-access](rentals/data-access/README.md): Finance, insure, inspect and move it (rentals). Loads, keeps and changes it.
+- [rentals/testing](rentals/testing/README.md): Finance, insure, inspect and move it (rentals). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

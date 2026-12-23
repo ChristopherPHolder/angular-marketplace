@@ -39,6 +39,8 @@ export function purposeOf(path) {
     case 'shell':
       return `${find(map.shell, name).purpose}. Part of the app, around the pages of the areas.`;
     case 'server':
+      if (name === 'areas')
+        return `${find(map.areas, library).purpose}. What only the server may know or decide.`;
       return `${find(map.server, name).purpose}. Runs on the server only.`;
     case 'sources':
       if (name === 'made-up') {
@@ -49,9 +51,6 @@ export function purposeOf(path) {
         : `Provides ${words(library)} from ${words(name)}. Runs on the server only.`;
     default: {
       const area = `${find(map.areas, folder).purpose} (${words(name)}).`;
-      if (name === 'server') {
-        return `${find(map.areas, folder).purpose}. What only the server may know or decide.`;
-      }
       if (library === 'feature-shell') return `${area} The routes.`;
       if (library.startsWith('feature-'))
         return `${area} The "${words(library.slice(8))}" page.`;

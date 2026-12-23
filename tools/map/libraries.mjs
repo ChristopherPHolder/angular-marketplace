@@ -11,6 +11,21 @@ export const wholeMap = JSON.parse(
  */
 export const map = withoutLater(wholeMap);
 
+/**
+ * The library that a path of the plan is a part of. An area is one library,
+ * and one per domain when it is too large for that: `"split": true`.
+ * docs/decisions/0028-one-library-per-area.md
+ */
+export function packageOf(path) {
+  const [folder, inside] = path.split('/');
+  const { whole, perFolder } = wholeMap.libraries;
+  if (whole.includes(folder)) return folder;
+  if (perFolder.includes(folder)) return `${folder}/${inside}`;
+  const area = wholeMap.areas.find(({ name }) => name === folder);
+  if (!area) throw new Error(`The map doesn't know the folder ${folder}`);
+  return area.split ? `${folder}/${inside}` : folder;
+}
+
 function withoutLater({ areas, links, entities, sources, ...others }) {
   const now = areas
     .filter(({ later }) => !later)
@@ -587,7 +602,7 @@ export function planLibraries() {
       ...[...domains, ...known].flatMap((domain) => domain.entities),
       ...(server.entities ?? []),
     ]);
-    add(`${name}/server`, 'server', 'server', [
+    add(`server/areas/${name}`, 'server', 'server', [
       ...map.server
         // The rest is how the server works, and none of an area's business.
         .filter(({ forAreas }) => forAreas)
@@ -1169,6 +1184,9 @@ export function findProblems(libraries) {
     }
   }
   for (const { path, layer, type, imports } of libraries.values()) {
+    // The server code of an area follows the rules of its area.
+    const [, serverOf] = /^server\/areas\/(.+)$/.exec(path) ?? [];
+    const area = serverOf ?? path.split('/')[0];
     for (const target of imports) {
       const other = libraries.get(target);
       if (!other) {
@@ -1178,7 +1196,7 @@ export function findProblems(libraries) {
       const isOwnRule =
         layer === 'server' &&
         other.type === 'util' &&
-        path.split('/')[0] === target.split('/')[0];
+        area === target.split('/')[0];
       if (LAYERS.indexOf(other.layer) < LAYERS.indexOf(layer) && !isOwnRule) {
         problems.push(`${path} imports ${target} from a layer above`);
       }
@@ -1199,11 +1217,13 @@ export function findProblems(libraries) {
         other.type !== 'contract' &&
         // Sources and our server sign people in, so they speak its language.
         !(
-          (layer === 'sources' || path.startsWith('server/')) &&
+          (layer === 'sources' || (layer === 'server' && !serverOf)) &&
           other.type === 'util'
         ) &&
         ![...onlyUsedBy, `core/${mechanism}`].some((allowed) =>
-          path.startsWith(`${allowed}/`),
+          `${serverOf ? `${serverOf}/server` : path}/`.startsWith(
+            `${allowed}/`,
+          ),
         )
       ) {
         problems.push(`${path} may not import ${target}`);

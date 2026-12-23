@@ -1,4 +1,16 @@
 {
+  "libraries": {
+    "whole": [
+      "design-system",
+      "fields",
+      "interactions",
+      "layouts",
+      "server",
+      "shell",
+      "toolkit"
+    ],
+    "perFolder": ["core", "entities", "sources"]
+  },
   "areas": [
     {
       "name": "discovery",
@@ -610,6 +622,7 @@
     },
     {
       "name": "selling",
+      "split": true,
       "purpose": "Run a business on the marketplace",
       "server": {
         "core": ["notifications", "documents"],
@@ -4000,6 +4013,7 @@
     },
     {
       "name": "studio",
+      "split": true,
       "purpose": "Configure the markets",
       "core": [],
       "domains": [

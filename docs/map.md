@@ -40,21 +40,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`discovery`](#discovery)                                   | Buying              |      10 |      16 |      20 |        67 |        109 |
 | [`search`](#search)                                         | Buying              |      11 |      13 |      28 |        74 |         96 |
 | [`listing`](#listing)                                       | Buying              |      12 |      14 |      30 |        79 |        116 |
-| [`purchase`](#purchase)                                     | Buying              |      12 |      20 |      22 |        81 |        116 |
-| [`orders`](#orders)                                         | Buying              |      11 |      20 |      12 |        79 |        104 |
-| [`selling`](#selling)                                       | Selling             |      13 |      27 |      16 |       101 |        148 |
-| [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        68 |         60 |
-| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        65 |         94 |
-| [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        52 |         89 |
+| [`purchase`](#purchase)                                     | Buying              |      12 |      20 |      22 |        80 |        116 |
+| [`orders`](#orders)                                         | Buying              |      11 |      20 |      12 |        78 |        104 |
+| [`selling`](#selling)                                       | Selling             |      13 |      27 |      16 |       100 |        148 |
+| [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        67 |         60 |
+| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        64 |         94 |
+| [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        51 |         89 |
 | [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |        67 |         70 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        58 |         73 |
-| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        31 |         54 |
+| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        30 |         54 |
 | [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |        54 |         55 |
-| [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        19 |         29 |
-| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        36 |         57 |
+| [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        18 |         29 |
+| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        35 |         57 |
 | [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        90 |        207 |
 | [`analytics`](#analytics)                                   | Running a market    |       7 |       8 |       0 |         8 |          0 |
-| [`operations`](#operations)                                 | Running a market    |       4 |      10 |       3 |        32 |         58 |
+| [`operations`](#operations)                                 | Running a market    |       4 |      10 |       3 |        31 |         58 |
 | [Entities](connections.md#entities)                         |                     |      53 |         |         |       263 |        155 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                     |      16 |         |         |       114 |            |
 | [Core](core.md)                                             |                     |      40 |         |         |       127 |        128 |
