@@ -64,6 +64,8 @@ export interface EntityRules {
    * `{ review: ['running'] }`. Nobody else begins with one of them either.
    */
   readonly approvals?: Readonly<Record<string, readonly string[]>>;
+  /** What only staff can turn it into, whatever it is now. */
+  readonly staffStatuses?: readonly string[];
   /** Those that are up to the maker after all, by the status it has now. */
   readonly makerAnswers?: Readonly<Record<string, readonly string[]>>;
 }
@@ -181,6 +183,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     seller: 'sellerId',
     hiddenWithSeller: true,
     approvals: { review: ['live', 'rejected'] },
+    // Nobody takes their own listing down for breaking a rule.
+    staffStatuses: ['rejected'],
   },
   collection: {
     plural: 'collections',
@@ -366,7 +370,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: 'theirs',
     create: ['selling.shipping.manage'],
     staff: ['operations.order-admin.manage'],
-    look: ['operations.order-admin.view'],
+    look: ['operations.order-admin.view', 'operations.disputes.view'],
     throughOrder: true,
   },
   payment: {

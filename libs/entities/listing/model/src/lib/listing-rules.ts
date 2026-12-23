@@ -11,9 +11,9 @@ export function listingTitle(listing: Listing): string {
 const NEXT: Readonly<Record<ListingStatus, readonly ListingStatus[]>> = {
   draft: ['review'],
   review: ['live', 'rejected', 'draft'],
-  live: ['reserved', 'paused', 'sold', 'expired'],
-  reserved: ['live', 'sold'],
-  paused: ['live', 'draft'],
+  live: ['reserved', 'paused', 'sold', 'expired', 'rejected'],
+  reserved: ['live', 'sold', 'rejected'],
+  paused: ['live', 'draft', 'rejected'],
   sold: [],
   expired: ['live', 'draft'],
   rejected: ['draft'],

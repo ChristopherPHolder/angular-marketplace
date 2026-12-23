@@ -16,7 +16,7 @@ const NEXT: Readonly<Record<ClaimStatus, readonly ClaimStatus[]>> = {
     'decided',
     'withdrawn',
   ],
-  escalated: ['decided'],
+  escalated: ['waiting-for-seller', 'waiting-for-buyer', 'decided'],
   decided: [],
   withdrawn: [],
 };

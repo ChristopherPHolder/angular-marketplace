@@ -64,7 +64,7 @@ export class InventoryStore {
   steps(listing: Listing): readonly ListingStatus[] {
     if (listing.status === 'review') return ['draft'];
     return nextListingStatuses(listing).filter(
-      (status) => status !== 'expired',
+      (status) => status !== 'expired' && status !== 'rejected',
     );
   }
 
