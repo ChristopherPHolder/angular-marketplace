@@ -103,7 +103,17 @@ export const KIND_INFOS: readonly KindInfo[] = [
     icon: 'sparkles',
     also: 'product carousel embed',
   },
+  {
+    kind: 'section',
+    name: 'Section',
+    hint: 'A part of a page',
+    icon: 'grid',
+    also: '',
+  },
 ];
+
+/** What people call a kind of block, in English for the `text` pipe. */
+export const blockName = (kind: BlockKind): string => infoOf(kind).name;
 
 export const infoOf = (kind: BlockKind): KindInfo =>
   KIND_INFOS.find((info) => info.kind === kind) ?? KIND_INFOS[0];

@@ -27,11 +27,12 @@ export function insertBlock(
   blocks: readonly ContentBlock[],
   kind: BlockKind,
   after?: string,
+  taken: readonly string[] = [],
 ): { readonly blocks: readonly ContentBlock[]; readonly id: string } {
   const at = blocks.findIndex(({ id }) => id === after);
   const before = blocks[at];
   const isReplaced = before?.kind === 'text' && isEmptyBlock(before);
-  const id = isReplaced ? before.id : nextBlockId(blocks);
+  const id = isReplaced ? before.id : nextBlockId(blocks, taken);
   const added = emptyBlock(kind, id);
   return {
     id,
@@ -45,12 +46,13 @@ export function insertBlock(
 export function duplicateBlock(
   blocks: readonly ContentBlock[],
   id: string,
+  taken: readonly string[] = [],
 ): readonly ContentBlock[] {
   const at = blocks.findIndex((block) => block.id === id);
   if (at < 0) return blocks;
   return blocks.toSpliced(at + 1, 0, {
     ...blocks[at],
-    id: nextBlockId(blocks),
+    id: nextBlockId(blocks, taken),
   });
 }
 
