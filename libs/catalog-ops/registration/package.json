@@ -16,7 +16,8 @@
     "@marketplace/catalog-ops/validation-rules": "0.0.1",
     "@marketplace/catalog-ops/variants": "0.0.1",
     "@marketplace/core/areas": "0.0.1",
-    "@marketplace/core/modules": "0.0.1"
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1"
   },
   "sideEffects": false,
   "private": true
