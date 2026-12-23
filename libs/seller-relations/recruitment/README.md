@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-recruitment-funnel](feature-recruitment-funnel/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "recruitment funnel" page.
 - [feature-send-an-invitation-batch](feature-send-an-invitation-batch/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "send an invitation batch" page.
 - [widget-response-rate](widget-response-rate/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "response rate" widget.
-- [widget-hot-prospects](widget-hot-prospects/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "hot prospects" widget.
 - [widget-category-gaps](widget-category-gaps/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "category gaps" widget.
 - [data-access](data-access/README.md): Recruit sellers, bring them on and help them grow (recruitment). Loads, keeps and changes it.
 - [testing](testing/README.md): Recruit sellers, bring them on and help them grow (recruitment). Fakes and sample data for tests.
