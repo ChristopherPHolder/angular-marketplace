@@ -1,7 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
 import { notificationMessageMother } from '@marketplace/core/notifications/testing';
 import {
   NOTIFICATION_TOPIC,
+  NotificationPreferences,
   Notifications,
 } from '@marketplace/core/notifications/util';
 import {
@@ -47,18 +53,40 @@ describe(provideNotifications, () => {
     expect(isListening()).toBe(false);
   });
 
-  async function startSignedIn() {
-    TestBed.configureTestingModule({
-      providers: [provideRealtimeFake(), provideNotifications()],
+  it('leaves it in the inbox when somebody wants quiet', async () => {
+    const { send, readPlaces } = await startSignedIn({
+      pausedUntil: new Date(Date.now() + 60_000).toISOString(),
     });
+
+    send(notificationMessageMother.outbid());
+
+    expect(readPlaces()).toEqual(['inbox']);
+  });
+
+  async function startSignedIn(wishes: object = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
+        provideRealtimeFake(),
+        provideNotifications(),
+      ],
+    });
+    TestBed.inject(ApiClientFake).onGet(
+      'markets/wheels/settings/account/preferences/notification-settings',
+      wishes,
+    );
     const realtime = TestBed.inject(RealtimeFake);
     const notifications = TestBed.inject(Notifications);
     const isListening = () => realtime.isHeard(NOTIFICATION_TOPIC);
     signIn();
     await expect.poll(isListening).toBe(true);
+    const preferences = TestBed.inject(NotificationPreferences);
+    await expect.poll(preferences.status).toBe('ready');
     return {
       isListening,
       send: (message: unknown) => realtime.emit(NOTIFICATION_TOPIC, message),
+      readPlaces: () => notifications.open().map(({ show }) => show),
       readTexts: () => notifications.open().map(({ text }) => text),
     };
   }

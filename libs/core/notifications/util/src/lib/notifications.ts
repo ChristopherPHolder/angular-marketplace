@@ -21,7 +21,7 @@ export interface NewNotification {
 export interface Notification extends NewNotification {
   readonly id: number;
   readonly show: NotificationRule['show'];
-  /** The market decided that for this topic. Otherwise it goes where messages usually go. */
+  /** The market or this person decided that. Otherwise it goes where messages usually go. */
   readonly hasRule?: boolean;
 }
 
@@ -34,15 +34,16 @@ export class Notifications {
 
   readonly open = this.all.asReadonly();
 
-  push(notification: NewNotification): void {
-    const show = this.ruleFor(notification.topic);
+  /** @param show where, when neither the market's rules nor its usual place decide */
+  push(notification: NewNotification, show?: NotificationRule['show']): void {
+    const decided = show ?? this.ruleFor(notification.topic);
     this.all.update((all) => [
       ...all,
       {
         ...notification,
         id: ++this.lastId,
-        show: show ?? 'toast',
-        hasRule: show !== undefined,
+        show: decided ?? 'toast',
+        hasRule: decided !== undefined,
       },
     ]);
   }
