@@ -2733,8 +2733,11 @@
           "name": "articles",
           "pages": ["articles", "article editor", "compare versions"],
           "widgets": [],
-          "uses": ["media"],
-          "entities": ["article", "media-asset"]
+          "uses": [],
+          "entities": ["article"],
+          "util": true,
+          "core": ["session", "media"],
+          "needs": ["media", "editor", "localization", "tables", "activity"]
         },
         {
           "name": "page-builder",
