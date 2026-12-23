@@ -72,6 +72,9 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
     });
   }
   // Reachable from outside a container too, unless told otherwise.
+  // Where a page asks for its data while the server draws it.
+  const self = ['0.0.0.0', '::'].includes(host) ? '127.0.0.1' : host;
+  process.env['INTERNAL_ORIGIN'] ??= `http://${self}:${port}`;
   await app.listen({ port, host });
   console.log(`Server listening on http://localhost:${port}`);
   await tellNx();
