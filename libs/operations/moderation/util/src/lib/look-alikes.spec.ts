@@ -1,10 +1,10 @@
 import { Picture } from '@marketplace/core/media/util';
-import { listingMother } from '@marketplace/entities/listing/testing';
+import { Listing } from '@marketplace/entities/listing/model';
 import { fingerprintOf, pictureLikeness } from './fingerprint';
 import { HOUSE_RULES_DEFAULTS } from './house-rules';
 import { findLookAlikes } from './look-alikes';
 
-const LISTING = listingMother.build({
+const LISTING = createListing({
   id: 'demo:1',
   sellerId: 'demo:kicks',
   description: 'Barely used. We are moving and it has to find a new home.',
@@ -36,7 +36,7 @@ describe(fingerprintOf, () => {
 describe(findLookAlikes, () => {
   it('finds a picture somebody saved under another name', () => {
     const print = fingerprintOf(pixels((x, y) => (x * 37 + y * 53) % 200));
-    const other = listingMother.build({
+    const other = createListing({
       id: 'demo:2',
       sellerId: 'demo:other',
       description: 'Something else entirely, and nobody wrote it before.',
@@ -68,9 +68,9 @@ describe(findLookAlikes, () => {
     const found = findLookAlikes(
       LISTING,
       [
-        listingMother.build({ ...copy, id: 'demo:3', sellerId: 'demo:kicks' }),
-        listingMother.build({ ...copy, id: 'demo:4', sellerId: 'demo:other' }),
-        listingMother.build({ id: 'demo:5', description: 'Short' }),
+        createListing({ ...copy, id: 'demo:3', sellerId: 'demo:kicks' }),
+        createListing({ ...copy, id: 'demo:4', sellerId: 'demo:other' }),
+        createListing({ id: 'demo:5', description: 'Short' }),
       ],
       HOUSE_RULES_DEFAULTS,
       new Map(),
@@ -92,4 +92,35 @@ function pixels(lightAt: (x: number, y: number) => number): number[] {
     const light = lightAt(at % 9, Math.floor(at / 9));
     return [light, light, light, 255];
   }).flat();
+}
+
+function createListing(changes: Partial<Listing>): Listing {
+  return {
+    id: 'demo:1',
+    status: 'live',
+    type: 'item',
+    title: 'Comet 3',
+    price: { amount: 90, currency: 'EUR' },
+    per: 'once',
+    saleMode: 'fixed-price',
+    sellerId: 'demo:kicks',
+    sellerName: 'Kicks',
+    categoryId: 'demo:1',
+    categoryName: 'Sneakers',
+    attributes: {},
+    pictures: [],
+    location: {
+      city: 'Pellworth',
+      country: 'DE',
+      coordinates: { latitude: 0, longitude: 0 },
+    },
+    quantity: 1,
+    reviews: 0,
+    views: 0,
+    favorites: 0,
+    bids: 0,
+    sponsored: false,
+    publishedAt: '2026-03-09T12:00:00Z',
+    ...changes,
+  };
 }

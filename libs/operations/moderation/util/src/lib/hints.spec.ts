@@ -1,15 +1,15 @@
-import { listingMother } from '@marketplace/entities/listing/testing';
 import { Hinted, hintsFor } from './hints';
 import { HOUSE_RULES_DEFAULTS, HouseRules } from './house-rules';
 import { markText } from './marked-text';
 
-const FINE: Hinted = listingMother.build({
+const FINE: Hinted = {
   title: 'Comet 3',
   description:
     'Worn twice, in very good condition, with the box. It is a size 42.',
   price: euros(90),
   per: 'once',
-});
+  pictures: [{ src: 'a.jpg', alt: '', width: 800, height: 600 }],
+};
 
 describe(hintsFor, () => {
   it('has nothing to say about most listings', () => {

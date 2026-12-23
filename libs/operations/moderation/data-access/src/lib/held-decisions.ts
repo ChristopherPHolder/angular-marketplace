@@ -1,4 +1,4 @@
-import { Service, computed, inject, signal } from '@angular/core';
+import { OnDestroy, Service, computed, inject, signal } from '@angular/core';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingDecision, ModerationStore } from './moderation-store';
 
@@ -15,7 +15,7 @@ const HELD_FOR = 6000;
  * Provide it where the desk is: it sends what is left when the desk closes.
  */
 @Service({ autoProvided: false })
-export class HeldDecisions {
+export class HeldDecisions implements OnDestroy {
   private readonly store = inject(ModerationStore);
   private readonly held = signal<HeldDecision | undefined>(undefined);
   private readonly failed = signal<readonly HeldDecision[]>([]);
