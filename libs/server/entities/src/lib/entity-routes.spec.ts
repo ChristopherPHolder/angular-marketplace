@@ -119,6 +119,25 @@ describe('entityRoutes', () => {
     expect(answer.json().items).toHaveLength(10);
   });
 
+  it('lets nobody in the team change what they may only look at', async () => {
+    const order = orderMother.build({
+      id: 'demo:1',
+      status: 'paid',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ listing, order: [order] });
+    const milo = await server.signedIn('milo');
+    const listings = `${MARKET}/listings/demo:1`;
+    const orders = `${MARKET}/orders/demo:1`;
+
+    expect((await milo.get(orders)).statusCode).toBe(200);
+    expect((await milo.put(orders, { status: 'shipped' })).statusCode).toBe(
+      403,
+    );
+    expect((await milo.put(listings, { title: 'Mine' })).statusCode).toBe(403);
+    expect((await milo.delete(listings)).statusCode).toBe(403);
+  });
+
   it('forgets what somebody emptied', async () => {
     const server = await setup({ listing });
     const ben = await server.signedIn('ben');

@@ -89,6 +89,8 @@ export class EntityAccess {
       else this.checkPartly(changes);
       return;
     }
+    // Others in the team may only look at what the shop sells.
+    if (!isMaker && !this.worksOnIt) refuse();
     this.checkApproval(String(item['status']), changes);
     // Nobody gives themselves a role, or lets their own payment through.
     if (this.partFields.some((name) => name in changes)) refuse();
@@ -236,6 +238,12 @@ export class EntityAccess {
     const names = Object.keys(changes);
     const own = this.partFields;
     if (!names.length || !names.every((name) => own.includes(name))) refuse();
+  }
+
+  private get worksOnIt(): boolean {
+    const { create, teamNeeds } = this.rules;
+    const needs = teamNeeds ?? (typeof create === 'string' ? [] : create);
+    return !needs.length || this.hasOneOf(needs);
   }
 
   private get isStaff(): boolean {
