@@ -288,6 +288,7 @@ export const services: Words = {
   'This cover doesn’t pay for that.': 'Dieser Schutz zahlt dafür nicht.',
   'This day is full. Choose another one.':
     'Dieser Tag ist voll. Wähl einen anderen.',
+  "This doesn't exist": 'Das gibt es nicht',
   'This fits well into your month.': 'Das passt gut in Ihren Monat.',
   'This insurance isn’t running': 'Diese Versicherung läuft nicht',
   'This is tight. More months or a cheaper one would leave you more to live on.':

@@ -285,6 +285,7 @@ export const services: Words = {
     'Todavía frenan, pero solo unas semanas.',
   'This cover doesn’t pay for that.': 'Esta cobertura no paga eso.',
   'This day is full. Choose another one.': 'Ese día está completo. Elige otro.',
+  "This doesn't exist": 'Esto no existe',
   'This fits well into your month.': 'Esto encaja bien en su mes.',
   'This insurance isn’t running': 'Este seguro no está en vigor',
   'This is tight. More months or a cheaper one would leave you more to live on.':
@@ -358,7 +359,7 @@ export const services: Words = {
   'What to do with it': 'Qué hacer con esto',
   'What to know first': 'Lo que conviene saber antes',
   'What we can do for you': 'Lo que podemos hacer por ti',
-  'What we found': 'Qué hemos encontrado',
+  'What we found': 'Lo que encontramos',
   'What you asked for, what we offer, and what comes next.':
     'Lo que has pedido, lo que ofrecemos y lo que viene después.',
   'What you get a month': 'Lo que recibe al mes',
