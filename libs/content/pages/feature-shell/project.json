@@ -1,0 +1,31 @@
+{
+  "name": "content-pages-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/content/pages/feature-shell/src",
+  "prefix": "content",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:content"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/content/pages/feature-shell/ng-package.json",
+        "tsConfig": "libs/content/pages/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/content/pages/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
