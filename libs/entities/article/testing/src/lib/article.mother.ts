@@ -97,7 +97,10 @@ function create(n: number): Article {
       n % 4 === 3
         ? undefined
         : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
-    stage: pick(['writing', 'review', 'approved'] as const, n),
+    stage:
+      n % 4 === 3
+        ? undefined
+        : pick(['writing', 'review', 'approved'] as const, n),
     changes:
       n % 4 === 3
         ? undefined
@@ -151,10 +154,13 @@ function create(n: number): Article {
       value: pick(['3 days', '40 %'], n),
       label: pick(['until the first delivery', 'less packaging'], n),
     })),
-    posts: Array.from({ length: 2 }, (_, index) => index + n).map((n) => ({
-      channel: pick(['short', 'pictures'], n),
-      text: pick(['Winter is coming. So is our checklist.'], n),
-    })),
+    posts:
+      n % 4 === 3
+        ? undefined
+        : Array.from({ length: 2 }, (_, index) => index + n).map((n) => ({
+            channel: pick(['short', 'pictures'], n),
+            text: pick(['Winter is coming. So is our checklist.'], n),
+          })),
     searchTitle: n % 4 === 3 ? undefined : pick(['Winter checklist'], n),
     searchDescription:
       n % 4 === 3

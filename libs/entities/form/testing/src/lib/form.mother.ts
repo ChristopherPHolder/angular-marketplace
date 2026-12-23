@@ -48,10 +48,13 @@ function create(n: number): Form {
     most: n % 4 === 3 ? undefined : between(100, 5000, n),
     opensAt: n % 4 === 3 ? undefined : daysFromStart(between(-60, 0, n)),
     closesAt: n % 4 === 3 ? undefined : daysFromStart(between(1, 60, n)),
-    ownerId: `demo:${(n % 7) + 1}`,
-    ownerName: pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
+    ownerId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
+    ownerName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
     answers: between(0, 900, n),
-    opened: between(0, 2400, n),
+    opened: n % 4 === 3 ? undefined : between(0, 2400, n),
     updatedAt: daysFromStart(between(-200, 0, n)),
   };
 }

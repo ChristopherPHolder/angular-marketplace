@@ -16,10 +16,7 @@ const form: Form = {
   language: 'en',
   needsAccount: false,
   once: false,
-  ownerId: 'demo:1',
-  ownerName: 'Somebody',
   answers: 0,
-  opened: 0,
   updatedAt: '2026-03-09T12:00:00Z',
 };
 

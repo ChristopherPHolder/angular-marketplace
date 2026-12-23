@@ -31,7 +31,13 @@ export const BLOCKS = {
   words: 'wordsOfBlocks',
   sample: [
     { id: 'b1', kind: 'heading', title: 'Before you start', level: 2 },
-    { id: 'b2', kind: 'notice', tone: 'info', title: '', text: 'Take your time.' },
+    {
+      id: 'b2',
+      kind: 'notice',
+      tone: 'info',
+      title: '',
+      text: 'Take your time.',
+    },
   ],
 };
 const QUESTIONS = {
@@ -96,11 +102,16 @@ export const CONTENT_ENTITIES = {
       text('language', 'Language', { examples: ['en', 'de', 'es'] }),
       reference('authorId', 'Written by', 'user'),
       reference('reviewerId', 'Reviewed by', 'user', optional),
-      choice('stage', 'Stage', {
-        writing: 'Being written',
-        review: ['Waiting for approval', 'warning'],
-        approved: ['Approved', 'success'],
-      }),
+      choice(
+        'stage',
+        'Stage',
+        {
+          writing: 'Being written',
+          review: ['Waiting for approval', 'warning'],
+          approved: ['Approved', 'success'],
+        },
+        optional,
+      ),
       object(
         'changes',
         'Changes nobody sees yet',
@@ -142,12 +153,18 @@ export const CONTENT_ENTITIES = {
           examples: ['until the first delivery', 'less packaging'],
         }),
       ]),
-      items('posts', 'For each network', 'ArticlePost', [
-        text('channel', 'Network', { examples: ['short', 'pictures'] }),
-        long('text', 'Text', {
-          examples: ['Winter is coming. So is our checklist.'],
-        }),
-      ]),
+      items(
+        'posts',
+        'For each network',
+        'ArticlePost',
+        [
+          text('channel', 'Network', { examples: ['short', 'pictures'] }),
+          long('text', 'Text', {
+            examples: ['Winter is coming. So is our checklist.'],
+          }),
+        ],
+        optional,
+      ),
       text('searchTitle', 'Title for search engines', {
         ...optional,
         examples: ['Winter checklist'],
@@ -275,9 +292,9 @@ export const CONTENT_ENTITIES = {
       number('most', 'Closes after', { ...optional, range: [100, 5000] }),
       date('opensAt', 'Opens', { ...optional, ...past(60) }),
       date('closesAt', 'Closes', { ...optional, ...future(60) }),
-      reference('ownerId', 'Looked after by', 'user'),
+      reference('ownerId', 'Looked after by', 'user', optional),
       number('answers', 'Answers', { ...system, range: [0, 900] }),
-      number('opened', 'Opened', { ...system, range: [0, 2400] }),
+      number('opened', 'Opened', { ...system, ...optional, range: [0, 2400] }),
       date('updatedAt', 'Changed', { ...system, ...past(200) }),
     ],
     statuses: status(

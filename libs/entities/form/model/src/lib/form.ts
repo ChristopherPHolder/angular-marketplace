@@ -18,10 +18,10 @@ export interface Form {
   readonly most?: number;
   readonly opensAt?: string;
   readonly closesAt?: string;
-  readonly ownerId: string;
-  readonly ownerName: string;
+  readonly ownerId?: string;
+  readonly ownerName?: string;
   readonly answers: number;
-  readonly opened: number;
+  readonly opened?: number;
   readonly updatedAt: string;
 }
 

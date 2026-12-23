@@ -33,7 +33,6 @@ const article: Article = {
   language: 'en',
   authorId: 'demo:1',
   authorName: 'Somebody',
-  stage: 'writing',
   translations: [
     {
       language: 'de',
@@ -54,7 +53,6 @@ const article: Article = {
     },
   ],
   figures: [{ value: '3 days', label: 'until the first delivery' }],
-  posts: [{ channel: 'short', text: 'Winter is coming. So is our checklist.' }],
   unlisted: false,
   updatedAt: '2026-03-09T12:00:00Z',
   views: 30,

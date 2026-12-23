@@ -71,7 +71,7 @@ export function articleProblem(after: Article): string | undefined {
   if (!/^[\\p{Ll}\\d]+(-[\\p{Ll}\\d]+)*$/u.test(slug)) return 'The address can only have small letters, numbers and dashes';
   if (status === 'scheduled' && !publishAt) return 'Say when it goes online';
   if (status !== 'published' && status !== 'scheduled') return undefined;
-  if (kind === 'social' ? !posts.length : !body.length) return 'There is nothing in it yet';
+  if (kind === 'social' ? !posts?.length : !body.length) return 'There is nothing in it yet';
   return undefined;
 }`,
     tests: `

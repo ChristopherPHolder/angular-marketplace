@@ -1,6 +1,9 @@
 // @vitest-environment node
+import { readArticle } from '@marketplace/entities/article/model';
 import { articleMother } from '@marketplace/entities/article/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
+import { readForm } from '@marketplace/entities/form/model';
+import { formMother } from '@marketplace/entities/form/testing';
 import { mediaAssetMother } from '@marketplace/entities/media-asset/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { workflowMother } from '@marketplace/entities/workflow/testing';
@@ -138,6 +141,19 @@ describe('what staff may see and change', () => {
     expect(changed.statusCode).toBe(403);
   });
 
+  it('leaves enough of an article and a form for visitors to read them', async () => {
+    const visitor = (await server()).visitor();
+    const items = async (url: string) =>
+      (await visitor.get(`${MARKET}/${url}`)).json().items;
+
+    expect((await items('articles')).map(readArticle)).toMatchObject([
+      { title: 'The pier is open' },
+    ]);
+    expect((await items('forms')).map(readForm)).toMatchObject([
+      { name: 'Tell us more' },
+    ]);
+  });
+
   it('shows a covered picture to everybody, and what was under it to nobody', async () => {
     const url = `${MARKET}/media-assets/demo:1`;
 
@@ -153,6 +169,7 @@ describe('what staff may see and change', () => {
       items: {
         article: [article],
         'message-template': [],
+        form: [formMother.build({ name: 'Tell us more', status: 'open' })],
         'media-asset': [
           mediaAssetMother.build({
             id: 'demo:1',

@@ -25,7 +25,7 @@ export function createDemoFormSource(
 
   const settle = (item: FormRecord): Form => ({
     ...item,
-    ownerName: demo.nameOf('user', item.ownerId),
+    ownerName: item.ownerId ? demo.nameOf('user', item.ownerId) : undefined,
   });
   const table = demo.table<Form>('form', formTitle, (start, chance) =>
     makeForms(start, chance).map(settle),
@@ -38,7 +38,6 @@ export function createDemoFormSource(
     begin: (draft, id) => ({
       status: 'draft',
       answers: 0,
-      opened: 0,
       updatedAt: demo.at(0),
       ...draft,
       id,

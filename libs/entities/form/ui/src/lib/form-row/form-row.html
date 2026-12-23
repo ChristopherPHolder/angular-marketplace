@@ -5,7 +5,10 @@
   } @else {
     <span>{{ form() | formTitle }}</span>
   }
-  <span class="subtitle">{{ form().ownerName }}</span>
+  @let ownerNameValue = form().ownerName;
+  @if (ownerNameValue !== undefined) {
+    <span class="subtitle">{{ ownerNameValue }}</span>
+  }
 </div>
 <dl>
   <div>
