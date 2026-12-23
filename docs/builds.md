@@ -24,9 +24,20 @@ Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,80
 
 Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
 
-On CI, with 4 cores and nothing cached, a build takes 43 s from source and 4 min 26 s with libraries first. Lint takes 2 minutes and the tests 25.
+On CI, with 4 cores, 16 GB and nothing cached, this is what the Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) and Vite take. It is the middle of 3 to 5 runs on December 23, 2026, with 707 libraries, and the most memory each needed:
 
-CI spreads lint over 2 machines and the tests over 8, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
+|                                  | Angular CLI     | Vite           |
+| -------------------------------- | --------------- | -------------- |
+| Build                            | 301 s, 14.4 GB  | 174 s, 12.4 GB |
+| Build again                      | 328 s, 14.4 GB  | 118 s, 10.7 GB |
+| Dev server, until the page works | 313 s, 14.2 GB  | 50 s, 6.3 GB   |
+| Dev server again                 | 286 s, 14.0 GB  | 23 s, 5.9 GB   |
+| After editing a template         | 253 s, 14.5 GB  | 0.1 s, 6.5 GB  |
+| All tests, on one machine        | 30 min, 14.5 GB | 22 min, 3.8 GB |
+
+The CLI needs nearly all the memory these machines have, which makes it slower than on a laptop. The tests with the CLI are one complete run. Measure again with `npm run compare`.
+
+CI spreads lint over 2 machines and the tests over 4, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
 
 So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
 
