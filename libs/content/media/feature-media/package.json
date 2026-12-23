@@ -11,7 +11,6 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/media/data-access": "0.0.1",
     "@marketplace/core/media/ui": "0.0.1",
-    "@marketplace/core/media/util": "0.0.1",
     "@marketplace/core/navigation/data-access": "0.0.1",
     "@marketplace/core/permissions/util": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
