@@ -1,0 +1,31 @@
+{
+  "name": "company-site-careers-widget-what-you-get",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/company-site/careers/widget-what-you-get/src",
+  "prefix": "company-site",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:company-site"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/company-site/careers/widget-what-you-get/ng-package.json",
+        "tsConfig": "libs/company-site/careers/widget-what-you-get/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/company-site/careers/widget-what-you-get/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

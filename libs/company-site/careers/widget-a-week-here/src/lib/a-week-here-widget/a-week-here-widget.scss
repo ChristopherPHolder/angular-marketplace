@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  --hour: 3.75rem;
+}
+.sum {
+  margin: calc(var(--space) * 6) 0;
+  color: var(--color-text-muted);
+  font: 400 1.0625rem / 1.5 var(--font-body);
+}
+.sum strong {
+  display: block;
+  color: var(--color-text);
+  font: 700 1.5rem / 1.3 var(--font-heading);
+}
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clock {
+  display: none;
+}
+.days {
+  display: grid;
+  gap: calc(var(--space) * 8);
+}
+h3 {
+  margin: 0 0 calc(var(--space) * 3);
+  color: var(--color-text);
+  font: 600 1.125rem / 1.25 var(--font-heading);
+}
+.moments {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.moments li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border-inline-start: 4px solid var(--kind);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--kind) 10%, var(--color-background));
+  color: var(--color-text);
+  font: 500 0.9375rem / 1.3 var(--font-body);
+}
+.time {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.alone {
+  --kind: var(--color-text-muted);
+}
+.together {
+  --kind: var(--color-primary);
+}
+.free {
+  --kind: var(--color-success);
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 6);
+  margin-block-start: calc(var(--space) * 6);
+  color: var(--color-text-muted);
+}
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.kinds li::before {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 3px;
+  background: var(--kind);
+  content: '';
+}
+/* Side by side, every moment sits where it is on the clock. */
+@container (width >= 60rem) {
+  .week {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+  .clock {
+    display: block;
+    padding-block-start: 2.25rem;
+  }
+  .clock li {
+    block-size: var(--hour);
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transform: translateY(-0.4em);
+  }
+  .days {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: calc(var(--space) * 3);
+  }
+  h3 {
+    block-size: 2.25rem;
+    margin: 0;
+  }
+  .moments {
+    position: relative;
+    display: block;
+    block-size: calc(var(--length) * var(--hour));
+    background: repeating-linear-gradient(
+      var(--color-border) 0 1px,
+      transparent 1px var(--hour)
+    );
+  }
+  .moments li {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--after) * var(--hour) + 1px);
+    block-size: calc(var(--hours) * var(--hour) - 2px);
+    overflow: hidden;
+    font-size: 0.875rem;
+  }
+  .moments .short {
+    padding-block: 1px;
+    font-size: 0.75rem;
+    line-height: 1.15;
+  }
+  .short .time {
+    display: none;
+  }
+}
