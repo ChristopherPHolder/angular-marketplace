@@ -5,7 +5,6 @@ import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { screen } from '@testing-library/dom';
 import { CampaignCard } from './campaign-card/campaign-card';
 import { CampaignLabel } from './campaign-label/campaign-label';
-import { CampaignSkeleton } from './campaign-skeleton/campaign-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a campaign', () => {
@@ -22,21 +21,6 @@ describe('the views of a campaign', () => {
     mount(CampaignLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(CampaignSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading campaigns');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

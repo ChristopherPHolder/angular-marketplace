@@ -5,8 +5,6 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   ApiClientFake,
   provideApiClientFake,
@@ -20,6 +18,8 @@ import { useMarket } from '@marketplace/core/configuration/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { provideResultsFakes } from '@marketplace/search/results/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { ResultsPage } from '../results-page/results-page';
 
 const listings = [

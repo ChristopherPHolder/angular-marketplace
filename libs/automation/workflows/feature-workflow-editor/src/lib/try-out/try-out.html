@@ -1,18 +1,11 @@
 <h2>{{ 'Try it out' | text }}</h2>
 <p>{{ 'Nothing really happens. Nobody gets a message.' | text }}</p>
-@if (schema().fields.length) {
-  <core-schema-form
-    [schema]="schema()"
-    [value]="example()"
-    [submitLabel]="'Go through it' | text"
-    (submitted)="go($event)"
-  />
-}
 <ol>
   @for (one of steps(); track one.step.id) {
     <li>
       <automation-step-card
         [step]="one.step"
+        [known]="known()"
         [state]="
           one.result === 'done'
             ? 'done'
@@ -35,10 +28,9 @@
           (valueChange)="decide(one.step, $event)"
         >
           @for (way of one.ways; track way.name) {
-            <ds-segmented-option
-              [value]="way.name"
-              [label]="(way.name === 'next' ? 'It works' : way.label) | text"
-            />
+            <ds-segmented-option [value]="way.name">{{
+              (way.name === 'next' ? 'It works' : way.label) | text
+            }}</ds-segmented-option>
           }
         </ds-segmented-control>
       }
@@ -47,3 +39,14 @@
     <li>{{ 'Say what it starts with' | text }}</li>
   }
 </ol>
+@if (schema().fields.length) {
+  <details>
+    <summary>{{ 'Try it with something else' | text }}</summary>
+    <core-schema-form
+      [schema]="schema()"
+      [value]="example()"
+      [submitLabel]="'Go through it' | text"
+      (submitted)="go($event)"
+    />
+  </details>
+}

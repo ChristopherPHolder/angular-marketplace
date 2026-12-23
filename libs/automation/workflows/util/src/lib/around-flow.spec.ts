@@ -39,11 +39,28 @@ describe(decideWith, () => {
 
 describe(hasUnpublished, () => {
   it('tells work that goes on from what runs', () => {
-    const [flow] = workflows;
+    const [, chain] = workflows;
 
-    expect(hasUnpublished({ ...flow, definition: {} })).toBe(false);
-    expect(hasUnpublished({ ...flow, definition: { steps: [] } })).toBe(true);
-    expect(hasUnpublished({ ...flow, definition: {}, version: 0 })).toBe(false);
+    expect(hasUnpublished({ ...chain, definition: {} })).toBe(false);
+    expect(hasUnpublished({ ...chain, definition: { levels: [] } })).toBe(true);
+    expect(hasUnpublished({ ...chain, definition: {}, version: 0 })).toBe(
+      false,
+    );
+  });
+
+  it('doesn’t care where a step lies on the canvas', () => {
+    const flowWith = (more: object) => ({
+      steps: [{ id: 's1', type: 'trigger', uses: 'order.placed', ...more }],
+      links: [],
+    });
+    const flow = publish('demo:1', 'flow', flowWith({ x: 0 }));
+
+    expect(hasUnpublished({ ...flow, definition: flowWith({ x: 90 }) })).toBe(
+      false,
+    );
+    expect(
+      hasUnpublished({ ...flow, definition: flowWith({ name: 'Start' }) }),
+    ).toBe(true);
   });
 });
 

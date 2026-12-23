@@ -4,7 +4,7 @@
   "sourceRoot": "libs/listing/details/widget-key-facts/src",
   "prefix": "listing",
   "projectType": "library",
-  "tags": ["layer:area", "type:widget", "scope:listing", "origin:generated"],
+  "tags": ["layer:area", "type:widget", "scope:listing"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

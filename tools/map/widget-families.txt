@@ -156,7 +156,6 @@ community/experts: expert answer = spotlight
 product/facts: fact table = facts
 product/scales: level = scale
 product/sizes: size table = sizes, size converter = sizes, size finder = finder, how it fits = scale
-product/calculators: running costs = calculator, quantity needed = calculator, bulk price = calculator, return on investment = calculator
 product/advice: needs quiz = finder, match score = match
 product/configurator: option picker = picker, finish picker = picker, part builder = builder, set builder = builder, personalisation = form
 product/plans: plan comparison = plans, licence picker = picker, hire or buy = plans

@@ -11,7 +11,6 @@ import { ListingLabel } from './listing-label/listing-label';
 import { ListingMinimalCard } from './listing-minimal-card/listing-minimal-card';
 import { ListingOverlayCard } from './listing-overlay-card/listing-overlay-card';
 import { ListingRow } from './listing-row/listing-row';
-import { ListingSkeleton } from './listing-skeleton/listing-skeleton';
 import { ListingSponsoredCard } from './listing-sponsored-card/listing-sponsored-card';
 import { ListingTile } from './listing-tile/listing-tile';
 import { provideRouter } from '@angular/router';
@@ -50,21 +49,6 @@ describe('the views of a listing', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-listing-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ListingSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading listings');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 
   it.each<[string, Type<unknown>, string]>([

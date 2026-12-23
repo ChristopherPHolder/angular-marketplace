@@ -71,7 +71,11 @@
         (retry)="list.reload()"
       />
     } @else {
-      <entity-venue-skeleton like="card" [count]="6" />
+      <ds-loading-state
+        like="card"
+        [count]="6"
+        [label]="'Loading halls' | text"
+      />
     }
     @defer (when isAdding()) {
       <venues-new-hall [(open)]="isAdding" />

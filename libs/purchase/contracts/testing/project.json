@@ -4,7 +4,7 @@
   "sourceRoot": "libs/purchase/contracts/testing/src",
   "prefix": "purchase",
   "projectType": "library",
-  "tags": ["layer:area", "type:testing", "scope:purchase", "origin:generated"],
+  "tags": ["layer:area", "type:testing", "scope:purchase"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

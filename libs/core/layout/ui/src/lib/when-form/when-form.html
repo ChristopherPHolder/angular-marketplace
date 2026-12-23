@@ -1,0 +1,80 @@
+<ds-form-field [label]="'Who sees it' | text">
+  <select
+    dsSelect
+    [value]="who()"
+    [disabled]="locked()"
+    (valueChange)="choosePeople($event)"
+  >
+    @for (one of people; track one.value) {
+      <option [value]="one.value">{{ one.label | text }}</option>
+    }
+  </select>
+</ds-form-field>
+@for (list of lists(); track list.key) {
+  <fieldset>
+    <legend>{{ list.legend | text }}</legend>
+    @for (choice of list.choices; track choice.name) {
+      <ds-checkbox
+        [checked]="list.chosen.includes(choice.name)"
+        [disabled]="locked()"
+        (checkedChange)="toggle(list.key, choice.name, $event)"
+        >{{ choice.label | text }}</ds-checkbox
+      >
+    }
+  </fieldset>
+}
+<div class="pair">
+  @for (time of times(); track time.key) {
+    <ds-form-field [label]="time.label | text">
+      <input
+        #control
+        dsInput
+        type="datetime-local"
+        [value]="time.value"
+        [disabled]="locked()"
+        (change)="setTime(time.key, control.value())"
+      />
+    </ds-form-field>
+  }
+</div>
+<details [open]="isSpecial()">
+  <summary>{{ 'A permission or a test' | text }}</summary>
+  <ds-form-field
+    [label]="'Only who may do this' | text"
+    [help]="'Such as listing.publish' | text"
+  >
+    <input
+      #permission
+      dsInput
+      [value]="condition().permission ?? ''"
+      [disabled]="locked()"
+      (change)="change({ permission: permission.value().trim() })"
+    />
+  </ds-form-field>
+  <div class="pair">
+    <ds-form-field [label]="'Name of the test' | text">
+      <input
+        #test
+        dsInput
+        [value]="condition().experiment?.name ?? ''"
+        [disabled]="locked()"
+        (change)="setTest(test.value().trim(), group.value())"
+      />
+    </ds-form-field>
+    <ds-form-field [label]="'Half of the visitors' | text">
+      <select
+        #group
+        dsSelect
+        [value]="condition().experiment?.group ?? 'a'"
+        [disabled]="locked() || !condition().experiment"
+        (valueChange)="setTest(condition().experiment?.name ?? '', $event)"
+      >
+        <option value="a">{{ 'Those who see it as before' | text }}</option>
+        <option value="b">{{ 'Those who see something new' | text }}</option>
+      </select>
+    </ds-form-field>
+  </div>
+</details>
+@if (problem(); as reason) {
+  <ds-alert tone="warning">{{ reason | text }}</ds-alert>
+}

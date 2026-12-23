@@ -106,6 +106,30 @@ export const grocery: ListingType = {
       ],
       { group: 'Keeping it' },
     ),
+    table(
+      'price-steps',
+      'Cheaper from',
+      [
+        { name: 'from', label: 'Cases', type: 'number', required: true },
+        {
+          name: 'price',
+          label: 'Price of each',
+          type: 'number',
+          required: true,
+        },
+      ],
+      { group: 'Ordering' },
+    ),
+    table(
+      'recipe',
+      'What to cook with it',
+      [
+        { name: 'what', label: 'Ingredient', required: true },
+        { name: 'much', label: 'Amount', required: true },
+      ],
+      { group: 'Cooking' },
+    ),
+    attribute('serves', 'Serves', 'number', { group: 'Cooking' }),
     attribute('volume', 'Volume', 'measurement', { unit: 'l' }),
     attribute('certificates', 'Certificates', 'certificate', {
       options: ['Food safety', 'Organic farming'],
@@ -114,6 +138,7 @@ export const grocery: ListingType = {
   slots: {
     main: [
       below(
+        shown('calculators/bulk-price', { one: 'Cases' }),
         shown('compatibility/code-lookup', {
           title: 'Do we deliver to you?',
           field: 'delivery-areas',
@@ -138,6 +163,14 @@ export const grocery: ListingType = {
         }),
       ),
       below(
+        shown('calculators/scaled-amounts', {
+          title: 'Cook with it',
+          field: 'recipe',
+          countField: 'serves',
+          asks: 'Guests',
+          most: 200,
+          note: 'For more than 50 guests, use a little less salt and spice than the numbers say.',
+        }),
         shown('compatibility/combination-check', {
           title: 'Can it share a shelf?',
           field: 'stored-with',

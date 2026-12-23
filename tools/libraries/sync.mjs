@@ -88,12 +88,43 @@ for (const path of paths) {
 await writePaths();
 await writeRegistry();
 
+problems.push(...findCircles());
 if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
 console.log(`${paths.length} of ${plan.size} planned libraries exist`);
 if (problems.length || (checkOnly && outOfStep.length)) process.exitCode = 1;
+
+/**
+ * Libraries that need each other. Nx builds nothing at all then, and it counts
+ * what tests import as well.
+ */
+function findCircles() {
+  const needs = new Map(
+    [...imported].map(([path, { published, inSpecs }]) => [
+      path,
+      [...published, ...inSpecs]
+        .filter((name) => name.startsWith('@marketplace/'))
+        .map((name) => name.slice('@marketplace/'.length))
+        .filter((name) => name !== path && imported.has(name)),
+    ]),
+  );
+  const done = new Set();
+  const circles = [];
+  const follow = (path, way) => {
+    const start = way.indexOf(path);
+    if (start >= 0) {
+      const circle = [...way.slice(start), path].join(' → ');
+      circles.push(`${circle}: they need each other, in code or in tests`);
+    } else if (!done.has(path)) {
+      for (const next of needs.get(path)) follow(next, [...way, path]);
+      done.add(path);
+    }
+  };
+  for (const path of needs.keys()) follow(path, []);
+  return circles;
+}
 
 /**
  * Libraries nobody needs. Being used in a test doesn't count, unless it is a

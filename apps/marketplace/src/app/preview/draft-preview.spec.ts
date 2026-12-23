@@ -10,6 +10,7 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { provideErrorReporting } from '@marketplace/core/errors/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
+import { Conditions, Viewer } from '@marketplace/core/layout/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { DraftPreview } from './draft-preview';
@@ -33,6 +34,18 @@ describe(DraftPreview, () => {
     expect(texts()).toEqual({ Buy: 'Take it', Sell: 'Verkaufen' });
     say({}, studio);
     await expect.poll(name).toBe('Hearth');
+  });
+
+  it('draws the page for whoever the studio wants to see it as', async () => {
+    const studio = pretendToBeInAFrame();
+    await openPreview();
+    const conditions = TestBed.inject(Conditions);
+
+    say({}, studio, location.origin, { who: 'company' });
+
+    await expect.poll(() => conditions.hold({ company: true })).toBe(true);
+    say({}, studio);
+    await expect.poll(() => conditions.hold({ company: true })).toBe(false);
   });
 
   it('listens to nobody but the studio', async () => {
@@ -85,8 +98,13 @@ describe(DraftPreview, () => {
     return studio;
   }
 
-  function say(changes: object, source: Window, origin = location.origin) {
-    const data = { type: 'studio:show', changes };
+  function say(
+    changes: object,
+    source: Window,
+    origin = location.origin,
+    viewer?: Viewer,
+  ) {
+    const data = { type: 'studio:show', changes, viewer };
     window.dispatchEvent(new MessageEvent('message', { data, source, origin }));
   }
 

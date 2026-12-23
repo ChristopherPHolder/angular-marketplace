@@ -24,6 +24,7 @@ const configuration = {
     theme: values,
     texts: values,
     modules: { type: 'array', items: text },
+    rules: anyObject,
     catalog: anyObject,
     things: anyObject,
     navigation: list,

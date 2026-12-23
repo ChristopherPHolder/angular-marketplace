@@ -37,7 +37,7 @@
     } @else if (file.error()) {
       <core-load-failure [error]="file.error()" (retry)="file.reload()" />
     } @else {
-      <entity-media-asset-skeleton like="card" />
+      <ds-loading-state like="card" [label]="'Loading' | text" />
     }
     <core-leave-question />
   </ng-template>

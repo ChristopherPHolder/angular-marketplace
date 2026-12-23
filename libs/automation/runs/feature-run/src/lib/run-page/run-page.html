@@ -1,0 +1,119 @@
+<core-page-layout page="automation/runs/run"
+  ><ng-template coreSlot="main">
+    <a class="back" coreMarketLink="automation/runs"
+      ><ds-icon name="arrow-left" />{{ 'Runs' | text }}</a
+    >
+    @if (run.hasValue()) {
+      @let one = run.value();
+      <core-page-heading [heading]="one.workflowName">
+        <div class="state">
+          @if (status(); as status) {
+            <ds-badge [tone]="status.tone" [dot]="true">{{
+              status.label | text
+            }}</ds-badge>
+          }
+          @if (canManage()) {
+            @if (one.status === 'failed') {
+              <button
+                dsButton
+                type="button"
+                [loading]="changing.isBusy()"
+                (click)="retry()"
+              >
+                {{ 'Try the step again' | text }}
+              </button>
+            }
+            @if (
+              one.status === 'waiting' ||
+              one.status === 'failed' ||
+              one.status === 'running'
+            ) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                [disabled]="changing.isBusy()"
+                (click)="stop()"
+              >
+                {{ 'End it' | text }}
+              </button>
+            }
+          }
+        </div>
+      </core-page-heading>
+      @if (changing.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (one.problem) {
+        <ds-alert tone="danger">{{ one.problem | text }}</ds-alert>
+      }
+      <dl>
+        <div>
+          <dt>{{ 'Number' | text }}</dt>
+          <dd>{{ one.number }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Because' | text }}</dt>
+          <dd>{{ startedBy() | text }}</dd>
+        </div>
+        @if (one.aboutName) {
+          <div>
+            <dt>{{ 'About' | text }}</dt>
+            <dd>{{ one.aboutName }}</dd>
+          </div>
+        }
+        @if (one.startedByName) {
+          <div>
+            <dt>{{ 'Started by' | text }}</dt>
+            <dd>{{ one.startedByName }}</dd>
+          </div>
+        }
+        <div>
+          <dt>{{ 'Started' | text }}</dt>
+          <dd>{{ one.startedAt | time: 'with-day' }}</dd>
+        </div>
+        @if (one.finishedAt) {
+          <div>
+            <dt>{{ 'Finished' | text }}</dt>
+            <dd>{{ one.finishedAt | time: 'with-day' }}</dd>
+          </div>
+        } @else if (one.resumeAt) {
+          <div>
+            <dt>{{ 'Goes on' | text }}</dt>
+            <dd>{{ one.resumeAt | time: 'with-day' }}</dd>
+          </div>
+        }
+        <div>
+          <dt>{{ 'Workflow' | text }}</dt>
+          <dd>
+            <a [coreMarketLink]="'automation/workflows/' + one.workflowId">{{
+              'Version {number}' | text: { number: one.version }
+            }}</a>
+          </dd>
+        </div>
+      </dl>
+      <div class="work">
+        <section>
+          <h2>{{ 'Step by step' | text }}</h2>
+          <automation-run-steps [steps]="one.steps" [flow]="flow()" />
+        </section>
+        @if (flow().steps.length) {
+          <section>
+            <h2>{{ 'The way it took' | text }}</h2>
+            <automation-flow-canvas
+              [flow]="flow()"
+              [states]="states()"
+              [label]="'The way it took' | text"
+            />
+          </section>
+        }
+      </div>
+    } @else if (run.error()) {
+      <core-error-message
+        message="We can’t show this run right now."
+        (retry)="run.reload()"
+      />
+    } @else {
+      <core-items-skeleton [count]="2" [heights]="['44px', '400px']" />
+    }</ng-template
+></core-page-layout>

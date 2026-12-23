@@ -5,6 +5,7 @@ import {
   runDays,
 } from '@marketplace/sources/made-up/world';
 import type { Workflow } from '@marketplace/entities/workflow/model';
+import { versionsBefore } from './older-versions';
 
 /** Without what is worked out each time: names that follow from the rest. */
 export type WorkflowRecord = Omit<Workflow, 'ownerName'>;
@@ -17,12 +18,6 @@ const OWNERS = {
   money: 'demo:54',
   content: 'demo:27',
 };
-const NOTES = [
-  'A higher limit',
-  'Asks somebody, too',
-  'Nicer words',
-  'Fewer steps',
-];
 
 /** Workflows on the first day, the same ones every time the server starts. */
 export function makeWorkflows(
@@ -39,15 +34,15 @@ export function makeWorkflows(
       version,
       ownerId,
       limitPerHour: chance.pick([30, 60, 100]),
-      versions: count(version, (number) => ({
-        number,
-        note: number === 1 ? 'The first one' : chance.pick(NOTES),
-        publishedById: ownerId,
-        publishedByName: demo.nameOf('user', ownerId),
-        publishedAt: demo.at(-(changed + (version - number) * 34)),
-        // Older ones only differ in what they were called for: the demo starts with one definition each.
-        definition: one.definition,
-      })),
+      versions: versionsBefore(one.definition, version, chance).map(
+        (before, index) => ({
+          ...before,
+          number: index + 1,
+          publishedById: ownerId,
+          publishedByName: demo.nameOf('user', ownerId),
+          publishedAt: demo.at(-(changed + (version - index - 1) * 34)),
+        }),
+      ),
       runs: runs * (3 + (changed % 5)),
       successRate: runs ? chance.pick([100, 99, 98, 97, 96, 91, 84]) : 0,
       lastRunAt: last === undefined ? undefined : demo.at(-last),
@@ -55,6 +50,3 @@ export function makeWorkflows(
     };
   });
 }
-
-const count = <T>(length: number, make: (number: number) => T): readonly T[] =>
-  Array.from({ length }, (_, index) => make(index + 1));

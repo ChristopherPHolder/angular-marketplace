@@ -1,0 +1,54 @@
+<core-page-layout page="automation/runs/runs"
+  ><ng-template coreSlot="main">
+    <core-page-heading
+      heading="Runs"
+      intro="What happened by itself, and how it went."
+    />
+    <core-list-toolbar
+      searchLabel="Search in runs"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="runs.hasValue() ? runs.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (workflowName(); as name) {
+      <ds-chip
+        [removeLabel]="'Show the runs of every workflow' | text"
+        (removed)="address.show({ workflowId: undefined })"
+        >{{ name }}</ds-chip
+      >
+    }
+    @if (runs.hasValue()) {
+      @let found = runs.value();
+      @if (found.items.length) {
+        <automation-run-list [runs]="found.items" />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="activity"
+          heading="Nothing has run yet"
+          hint="As soon as a workflow starts, it shows up here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (runs.error()) {
+      <core-error-message
+        message="We can’t show the runs right now."
+        (retry)="runs.reload()"
+      />
+    } @else {
+      <core-items-skeleton [count]="6" [heights]="['96px']" />
+    }</ng-template
+></core-page-layout>

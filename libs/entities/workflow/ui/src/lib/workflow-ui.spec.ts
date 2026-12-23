@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { WorkflowCard } from './workflow-card/workflow-card';
 import { WorkflowLabel } from './workflow-label/workflow-label';
 import { WorkflowRow } from './workflow-row/workflow-row';
-import { WorkflowSkeleton } from './workflow-skeleton/workflow-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a workflow', () => {
@@ -34,21 +33,6 @@ describe('the views of a workflow', () => {
     mount(WorkflowLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(WorkflowSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading workflows');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

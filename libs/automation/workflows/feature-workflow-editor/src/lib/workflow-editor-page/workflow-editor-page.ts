@@ -47,6 +47,12 @@ import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { Icon } from '@marketplace/design-system/icon';
 import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarItem,
+} from '@marketplace/design-system/toolbar';
+import { TooltipTrigger } from '@marketplace/design-system/tooltip';
+import {
   WORKFLOW_TEAM_OPTIONS,
   Workflow,
 } from '@marketplace/entities/workflow/model';
@@ -129,6 +135,10 @@ const DETAILS: FormSchema = {
     Slot,
     StepSettings,
     TextPipe,
+    Toolbar,
+    ToolbarButton,
+    ToolbarItem,
+    TooltipTrigger,
     TryOut,
   ],
   providers: [FlowEditing, FlowChoices],

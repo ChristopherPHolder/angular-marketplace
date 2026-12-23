@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { WorkflowRunCard } from './workflow-run-card/workflow-run-card';
 import { WorkflowRunLabel } from './workflow-run-label/workflow-run-label';
 import { WorkflowRunRow } from './workflow-run-row/workflow-run-row';
-import { WorkflowRunSkeleton } from './workflow-run-skeleton/workflow-run-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a run', () => {
@@ -36,21 +35,6 @@ describe('the views of a run', () => {
     mount(WorkflowRunLabel);
 
     expect(await screen.findByText('Running')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(WorkflowRunSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading runs');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -22,12 +22,12 @@ import {
   SegmentedControl,
   SegmentedOption,
 } from '@marketplace/design-system/segmented-control';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat } from '@marketplace/design-system/stat';
 import {
   PLACE_HOLD_REASON_OPTIONS,
   venueEventOption,
 } from '@marketplace/entities/venue-event/model';
-import { VenueEventSkeleton } from '@marketplace/entities/venue-event/ui';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 import { HoldsStore } from '@marketplace/venues/holds/data-access';
 import { HoldRow, holdRows, releaseHold } from '@marketplace/venues/holds/util';
@@ -47,6 +47,7 @@ const VIEWS = [
     DatePipe,
     ErrorMessage,
     ListEmpty,
+    LoadingState,
     MarketLink,
     MoneyPipe,
     NumberPipe,
@@ -58,7 +59,6 @@ const VIEWS = [
     Stat,
     TextPipe,
     TimePipe,
-    VenueEventSkeleton,
   ],
   templateUrl: './held-places-page.html',
   styleUrl: './held-places-page.scss',

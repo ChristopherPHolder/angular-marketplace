@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { SegmentCard } from './segment-card/segment-card';
 import { SegmentLabel } from './segment-label/segment-label';
 import { SegmentRow } from './segment-row/segment-row';
-import { SegmentSkeleton } from './segment-skeleton/segment-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a segment', () => {
@@ -34,21 +33,6 @@ describe('the views of a segment', () => {
     mount(SegmentLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(SegmentSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading segments');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

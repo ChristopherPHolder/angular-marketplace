@@ -148,9 +148,6 @@ export const content: Words = {
   'Links to the old address stop working.':
     'Links zur alten Adresse funktionieren dann nicht mehr.',
   'Listings, forms, maps and more': 'Angebote, Formulare, Karten und mehr',
-  'Loading answers': 'Antworten werden geladen',
-  'Loading articles': 'Artikel werden geladen',
-  'Loading forms': 'Formulare werden geladen',
   'Look at it': 'Ansehen',
   'Look closer': 'Näher heran',
   'Look from further away': 'Weiter weg',

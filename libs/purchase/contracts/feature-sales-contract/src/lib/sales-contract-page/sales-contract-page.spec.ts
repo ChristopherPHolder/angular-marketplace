@@ -4,82 +4,121 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { ApiClientFake } from '@marketplace/core/api/testing';
+import {
+  contractMother,
+  provideContractsFakes,
+} from '@marketplace/purchase/contracts/testing';
+import { MyContract } from '@marketplace/purchase/contracts/util';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { of } from 'rxjs';
-import { provideActionsFake } from '@marketplace/core/actions/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { orderTitle } from '@marketplace/entities/order/model';
-import {
-  OrderRepositoryFake,
-  orderMother,
-} from '@marketplace/entities/order/testing';
-import { provideContractsFakes } from '@marketplace/purchase/contracts/testing';
-import { SalesContractPage } from '../sales-contract-page/sales-contract-page';
+import { SalesContractPage } from './sales-contract-page';
+
+const PATH = 'markets/wheels/areas/purchase/contracts/demo:7';
 
 describe(SalesContractPage, () => {
-  it('shows the one from the address', async () => {
+  it('is a contract: who, what, on which conditions', async () => {
     openPage();
 
+    const paper = within(await screen.findByRole('article'));
+    expect(paper.getByRole('heading', { name: 'What is sold' })).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(paper.getByText(/Harbour Bikes sells to Ada Buyer/)).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(paper.getByText(/there before, for 12 months/)).toBeInstanceOf(
+      HTMLElement,
+    );
+  });
+
+  it('is signed below, with the name we know', async () => {
+    const api = openPage();
+    api.onPost(`${PATH}/signatures`, contractMother.signed());
+
+    await userEvent.type(await screen.findByLabelText('Place'), 'Eastmere');
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Sign the contract' }),
+    );
+
+    expect(await screen.findByText(/^Both of you have signed/)).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(api.writes).toMatchObject([
+      { body: { name: 'Ada Buyer', place: 'Eastmere' } },
+    ]);
     expect(
-      (await screen.findAllByText(orderTitle(ONE))).length,
-    ).toBeGreaterThan(0);
-    await expect.poll(() => document.title).toContain(orderTitle(ONE));
+      screen.queryByRole('button', { name: 'Something is missing' }),
+    ).toBeNull();
+  });
+
+  it('asks both again after something was added', async () => {
+    const api = openPage(contractMother.build({ side: 'seller' }));
+    api.onPost(
+      `${PATH}/additions`,
+      contractMother.build({
+        side: 'seller',
+        signatures: [],
+        additions: [{ side: 'seller', text: 'Without the basket' }],
+      }),
+    );
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Something is missing' }),
+    );
+
+    await userEvent.type(
+      await screen.findByLabelText('What should be in it as well?'),
+      'Without the basket',
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Put it in the contract' }),
+    );
+
+    expect(await screen.findByText('Without the basket')).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Sign the contract' }),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
+  it('says why it can’t be signed any more', async () => {
+    const api = openPage();
+    api.fail('POST', `${PATH}/signatures`, 409, 'This order was called off');
+
+    await userEvent.type(await screen.findByLabelText('Place'), 'Eastmere');
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Sign the contract' }),
+    );
+
+    expect(await screen.findByText('This order was called off')).toBeInstanceOf(
+      HTMLElement,
+    );
   });
 
   it('says so when it is gone', async () => {
-    openPage({ id: 'demo:404' });
+    const api = openPage();
+    api.fail('GET', PATH, 404);
 
     expect(await screen.findByText('This isn’t here any more')).toBeInstanceOf(
       HTMLElement,
     );
   });
 
-  it('can be tried again when it fails', async () => {
-    const fake = openPage({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    fake.refuse(undefined);
-    await userEvent.click(again);
-
-    expect(
-      (await screen.findAllByText(orderTitle(ONE))).length,
-    ).toBeGreaterThan(0);
-  });
-
-  it('says what happened when', async () => {
-    openPage();
-
-    expect(
-      await screen.findByRole('heading', { name: 'What happened when' }),
-    ).toBeInstanceOf(HTMLElement);
-    expect((await screen.findAllByText('Ordered')).length).toBeGreaterThan(0);
-  });
-
-  const ONE = orderMother.build({ id: 'demo:4' });
-
-  function openPage({
-    id = ONE.id,
-    refusal,
-  }: {
-    readonly id?: string;
-    readonly refusal?: number;
-  } = {}) {
+  function openPage(contract: MyContract = contractMother.build()) {
     TestBed.configureTestingModule({
       providers: [
-        provideContractsFakes({ orders: [ONE] }),
-        provideApiClientFake(),
-        provideActionsFake(),
+        provideContractsFakes([contract]),
         provideRouter([]),
         {
           provide: ActivatedRoute,
-          useValue: { paramMap: of(convertToParamMap({ id })) },
+          useValue: { paramMap: of(convertToParamMap({ id: 'demo:7' })) },
         },
       ],
     });
-    const fake = TestBed.inject(OrderRepositoryFake);
-    fake.refuse(refusal);
+    const api = TestBed.inject(ApiClientFake);
     TestBed.createComponent(SalesContractPage);
-    return fake;
+    return api;
   }
 });

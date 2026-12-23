@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { MessageTemplateCard } from './message-template-card/message-template-card';
 import { MessageTemplateLabel } from './message-template-label/message-template-label';
 import { MessageTemplateRow } from './message-template-row/message-template-row';
-import { MessageTemplateSkeleton } from './message-template-skeleton/message-template-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a message', () => {
@@ -34,21 +33,6 @@ describe('the views of a message', () => {
     mount(MessageTemplateLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(MessageTemplateSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading messages');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

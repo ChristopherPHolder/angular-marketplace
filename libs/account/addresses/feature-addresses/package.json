@@ -15,6 +15,7 @@
     "@marketplace/design-system/drawer": "0.0.1",
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/address/model": "0.0.1",
     "@marketplace/entities/address/ui": "0.0.1"
   },

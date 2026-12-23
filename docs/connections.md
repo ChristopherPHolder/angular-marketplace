@@ -182,15 +182,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,412 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,421 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,347 |
-| `core/session/data-access`              |          1,257 |
-| `entities/listing/ui`                   |            622 |
+| `core/api/data-access`                  |          1,351 |
+| `core/session/data-access`              |          1,259 |
+| `entities/listing/ui`                   |            625 |
 | `core/reporting/ui`                     |            112 |
-| `entities/order/data-access`            |            187 |
+| `entities/order/data-access`            |            186 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/data-access`           |              7 |
 | `listing/reviews/widget-rating-summary` |              0 |

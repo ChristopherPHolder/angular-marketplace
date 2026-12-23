@@ -1,0 +1,53 @@
+<product-frame [of]="listing" [heading]="options.title" like="list">
+  <ng-template>
+    <div class="asks">
+      <ds-form-field [label]="options.asks | text" [note]="options.unit | text">
+        <ds-number-input
+          [value]="count()"
+          [min]="options.step"
+          [max]="options.most"
+          [step]="options.step"
+          [decreaseLabel]="'Less' | text"
+          [increaseLabel]="'More' | text"
+          (valueChange)="set($event)"
+        />
+      </ds-form-field>
+      @if (options.asksWhatIsThere) {
+        <ds-form-field [label]="'Only so much left of' | text">
+          <select
+            dsSelect
+            [options]="choices()"
+            [placeholder]="'I have enough of everything' | text"
+            [(value)]="scarce"
+          ></select>
+        </ds-form-field>
+        @if (scarcePart(); as part) {
+          <ds-form-field
+            [label]="'I have' | text"
+            [note]="part.unit ?? '' | text"
+            [error]="isTooLittle() ? ('That is too little' | text) : ''"
+          >
+            <ds-number-input
+              [min]="0"
+              [step]="part.value >= 10 ? 10 : 1"
+              [decreaseLabel]="'Less' | text"
+              [increaseLabel]="'More' | text"
+              (valueChange)="has($event)"
+            />
+          </ds-form-field>
+        }
+      }
+    </div>
+    <dl aria-live="polite">
+      @for (part of parts(); track $index) {
+        <div>
+          <dt>{{ part.name | text }}</dt>
+          <dd>{{ part.text }}</dd>
+        </div>
+      }
+    </dl>
+    @if (options.note) {
+      <p>{{ options.note | text }}</p>
+    }
+  </ng-template>
+</product-frame>

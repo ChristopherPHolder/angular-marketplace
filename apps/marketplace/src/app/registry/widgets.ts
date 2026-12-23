@@ -236,6 +236,14 @@ export const widgets: readonly WidgetDefinition[] = [
         'how-it-fits',
         'compare-with-mine',
       ],
+      calculators: [
+        'running-costs',
+        'quantity-needed',
+        'bulk-price',
+        'return-on-investment',
+        'range-by-conditions',
+        'scaled-amounts',
+      ],
     },
     () => import('./widgets/product').then((m) => m.loads),
   ),
@@ -262,6 +270,9 @@ export const widgets: readonly WidgetDefinition[] = [
       ],
     },
     () => import('./widgets/company-site').then((m) => m.loads),
+  ),
+  ...widgetsOf('automation', { runs: ['failed-runs'] }, () =>
+    import('./widgets/automation').then((m) => m.loads),
   ),
   ...widgetsOf('venues', { 'price-plans': ['places-left'] }, () =>
     import('./widgets/venues').then((m) => m.loads),

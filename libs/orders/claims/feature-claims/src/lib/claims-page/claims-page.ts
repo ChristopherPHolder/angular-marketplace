@@ -8,7 +8,7 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { ListEmpty, ListPages } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { whoseTurn } from '@marketplace/entities/claim/model';
-import { ClaimSkeleton } from '@marketplace/entities/claim/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ClaimsStore } from '@marketplace/orders/claims/data-access';
 import { ClaimsGroup } from '../claims-group/claims-group';
 
@@ -17,7 +17,7 @@ import { ClaimsGroup } from '../claims-group/claims-group';
   selector: 'orders-claims-page',
   imports: [
     Button,
-    ClaimSkeleton,
+    LoadingState,
     ClaimsGroup,
     ErrorMessage,
     ListEmpty,

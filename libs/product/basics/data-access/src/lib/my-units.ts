@@ -47,7 +47,15 @@ export class MyUnits {
   /** The same amount the way they think. Anything that isn't a measure stays. */
   convert(amount: Amount): Amount {
     const unit = unitIn(amount.unit);
-    if (!unit || systemOf(unit) === this.system()) return amount;
+    return !unit || systemOf(unit) === this.system()
+      ? amount
+      : this.readable(amount);
+  }
+
+  /** In the unit people would say it in: 1.5 kg and not 1500 g. */
+  readable(amount: Amount): Amount {
+    const unit = unitIn(amount.unit);
+    if (!unit) return amount;
     const readable = toReadable({ value: amount.value, unit }, this.system());
     // Up to a yard, people say inches.
     const { value, unit: into } =

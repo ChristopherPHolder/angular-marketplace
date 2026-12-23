@@ -28,8 +28,37 @@
 }
 
 details,
-.widgets {
+.widgets,
+.inside {
   inline-size: 100%;
+}
+
+/* A line says what belongs together, because boxes in boxes get too narrow. */
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  box-sizing: border-box;
+  padding-inline-start: calc(var(--space) * 2);
+  border-inline-start: 2px solid var(--color-border);
+
+  &.empty {
+    border-color: transparent;
+  }
+
+  > studio-group-editor,
+  > ds-drop-place {
+    inline-size: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+  margin: 0;
 }
 
 summary {

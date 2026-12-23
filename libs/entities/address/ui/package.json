@@ -7,7 +7,6 @@
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/design-system/card": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/address/model": "0.0.1"
   },
   "sideEffects": false,

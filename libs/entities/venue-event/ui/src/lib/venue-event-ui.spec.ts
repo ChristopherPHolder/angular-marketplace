@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { VenueEventCard } from './venue-event-card/venue-event-card';
 import { VenueEventLabel } from './venue-event-label/venue-event-label';
 import { VenueEventRow } from './venue-event-row/venue-event-row';
-import { VenueEventSkeleton } from './venue-event-skeleton/venue-event-skeleton';
 import { VenueEventTile } from './venue-event-tile/venue-event-tile';
 import { provideRouter } from '@angular/router';
 
@@ -35,21 +34,6 @@ describe('the views of an event', () => {
     mount(VenueEventLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(VenueEventSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading events');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

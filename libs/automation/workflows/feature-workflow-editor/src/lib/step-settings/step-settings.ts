@@ -81,9 +81,21 @@ export class StepSettings {
   protected readonly kind = computed(() =>
     STEP_TYPES.find(({ value }) => value === this.step().type),
   );
-  protected readonly problems = computed(() =>
-    this.choices.problems().filter(({ stepId }) => stepId === this.step().id),
-  );
+  /** All that is missing in one box, and what is only good to know in another. */
+  protected readonly problems = computed(() => {
+    const { id } = this.step();
+    const all = this.choices.problems().filter(({ stepId }) => stepId === id);
+    const groups = [
+      { tone: 'danger' as const, level: 'error' },
+      { tone: 'info' as const, level: 'hint' },
+    ];
+    return groups
+      .map(({ tone, level }) => ({
+        tone,
+        problems: all.filter((one) => one.level === level),
+      }))
+      .filter(({ problems }) => problems.length);
+  });
   protected readonly schema = computed(
     (): FormSchema => stepForm(this.step(), this.here()),
     { equal: isSame },

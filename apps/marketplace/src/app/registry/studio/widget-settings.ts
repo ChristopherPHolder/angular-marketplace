@@ -49,6 +49,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/purchase/payments/widget-deposit').then(
       (m) => m.depositSettings,
     ),
+  'purchase/contracts/contract-status': () =>
+    import('@marketplace/purchase/contracts/widget-contract-status').then(
+      (m) => m.contractStatusSettings,
+    ),
   'services/overview/open-service-offers': () =>
     import('@marketplace/services/overview/widget-open-service-offers').then(
       (m) => m.openServiceOffersSettings,
@@ -212,6 +216,30 @@ export const widgetSettings: Readonly<
   'product/sizes/compare-with-mine': () =>
     import('@marketplace/product/sizes/widget-compare-with-mine').then(
       (m) => m.compareWithMineSettings,
+    ),
+  'product/calculators/running-costs': () =>
+    import('@marketplace/product/calculators/widget-running-costs').then(
+      (m) => m.runningCostsSettings,
+    ),
+  'product/calculators/quantity-needed': () =>
+    import('@marketplace/product/calculators/widget-quantity-needed').then(
+      (m) => m.quantityNeededSettings,
+    ),
+  'product/calculators/bulk-price': () =>
+    import('@marketplace/product/calculators/widget-bulk-price').then(
+      (m) => m.bulkPriceSettings,
+    ),
+  'product/calculators/return-on-investment': () =>
+    import('@marketplace/product/calculators/widget-return-on-investment').then(
+      (m) => m.returnOnInvestmentSettings,
+    ),
+  'product/calculators/range-by-conditions': () =>
+    import('@marketplace/product/calculators/widget-range-by-conditions').then(
+      (m) => m.rangeByConditionsSettings,
+    ),
+  'product/calculators/scaled-amounts': () =>
+    import('@marketplace/product/calculators/widget-scaled-amounts').then(
+      (m) => m.scaledAmountsSettings,
     ),
   'content/media/media-picker': () =>
     import('@marketplace/content/media/widget-media-picker').then(

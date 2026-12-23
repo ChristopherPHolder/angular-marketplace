@@ -7,6 +7,7 @@ import {
   injectSearch,
   provideSearch,
 } from '@marketplace/core/search/data-access';
+import { SearchCounts, SearchFilters } from '@marketplace/core/search/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
@@ -17,8 +18,6 @@ import {
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { ResultsPageCounts } from '../results-page-counts/results-page-counts';
-import { ResultsPageFilters } from '../results-page-filters/results-page-filters';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '', label: 'Best match' },
@@ -33,14 +32,14 @@ const ORDERS: readonly ListOrder[] = [
   imports: [
     ErrorMessage,
     ListEmpty,
+    ListingCollection,
     ListPages,
     ListToolbar,
-    ListingCollection,
     LoadingState,
     PageHeading,
     PageLayout,
-    ResultsPageCounts,
-    ResultsPageFilters,
+    SearchCounts,
+    SearchFilters,
     Slot,
     TextPipe,
   ],

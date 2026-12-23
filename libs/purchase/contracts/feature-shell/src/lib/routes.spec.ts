@@ -2,33 +2,29 @@ import { Component, Type, reflectComponentType } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, Routes, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
 import { Modules } from '@marketplace/core/modules/util';
 import { Session, SessionUser } from '@marketplace/core/session/util';
+import { screen } from '@testing-library/dom';
 import { routes } from './routes';
 
 describe('routes of purchase/contracts', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      'sign-a-contract': 'purchase-sign-a-contract-page',
       ':id': 'purchase-sales-contract-page',
     });
   });
 
   it('lets visitors sign in first, and brings them back', async () => {
-    const router = await open(
-      '/wheels/purchase/contracts/sign-a-contract',
-      undefined,
-    );
+    const router = await open('/wheels/purchase/contracts/demo:7', undefined);
 
     expect(router.url).toBe(
-      '/wheels/sign-in?returnTo=%2Fwheels%2Fpurchase%2Fcontracts%2Fsign-a-contract',
+      '/wheels/sign-in?returnTo=%2Fwheels%2Fpurchase%2Fcontracts%2Fdemo:7',
     );
   });
 
   it('does not exist where a market switched it off', async () => {
     await open(
-      '/wheels/purchase/contracts/sign-a-contract',
+      '/wheels/purchase/contracts/demo:7',
       {
         id: 'demo:1',
         name: 'Ada Buyer',

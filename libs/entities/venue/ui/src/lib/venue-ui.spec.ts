@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { VenueCard } from './venue-card/venue-card';
 import { VenueLabel } from './venue-label/venue-label';
 import { VenueRow } from './venue-row/venue-row';
-import { VenueSkeleton } from './venue-skeleton/venue-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a hall', () => {
@@ -34,21 +33,6 @@ describe('the views of a hall', () => {
     mount(VenueLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(VenueSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading halls');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -1,0 +1,42 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    @if (asks().length) {
+      <product-number-questions
+        [of]="asks()"
+        [answers]="sums.answers()"
+        [attr.aria-label]="'About you' | text"
+        (said)="sums.say($event)"
+      />
+    }
+    <p class="answer" role="status">{{ answer() }}</p>
+    <ds-stat-group>
+      <ds-stat
+        [label]="'What you pay once' | text"
+        [value]="once() | amount: 'money'"
+      />
+      <ds-stat
+        [label]="'What it brings a year' | text"
+        [value]="yearly() | amount: 'money'"
+      />
+      <ds-stat
+        [label]="'After {years} years' | text: { years: options.years }"
+        [value]="atTheEnd() | amount: 'money'"
+      />
+    </ds-stat-group>
+    @defer (on viewport; hydrate on viewport) {
+      <core-line-chart
+        [label]="'Earned minus paid after each year' | text"
+        [height]="220"
+        [categories]="categories()"
+        [series]="series()"
+        [targets]="targets"
+        [format]="money()"
+      />
+    } @placeholder {
+      <div class="chart"></div>
+    }
+    @if (options.note) {
+      <p class="note">{{ options.note | text }}</p>
+    }
+  </ng-template>
+</product-frame>

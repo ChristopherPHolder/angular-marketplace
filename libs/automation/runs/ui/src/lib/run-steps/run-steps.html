@@ -1,0 +1,59 @@
+<ol>
+  @for (row of rows(); track $index) {
+    <li>
+      <span class="mark"><ds-icon [name]="row.icon" /></span>
+      <div class="what">
+        <h3>
+          {{ row.kept.name | text }}
+          <ds-badge size="small" [tone]="row.result.tone">{{
+            row.result.label | text
+          }}</ds-badge>
+          @if (row.way) {
+            <ds-badge size="small">{{ row.way | text }}</ds-badge>
+          }
+        </h3>
+        <p>
+          <time [attr.datetime]="row.kept.startedAt">{{
+            row.kept.startedAt | time: 'with-day'
+          }}</time>
+          @if (row.kept.attempts > 1) {
+            <span>{{
+              '{count} tries' | text: { count: row.kept.attempts }
+            }}</span>
+          }
+          @if (row.kept.milliseconds) {
+            <span>{{
+              '{count} ms' | text: { count: row.kept.milliseconds }
+            }}</span>
+          }
+        </p>
+        @if (row.kept.problem) {
+          <p class="problem">{{ row.kept.problem | text }}</p>
+        }
+        @for (answer of row.answers; track $index) {
+          <p class="answer">
+            {{
+              (answer.answer === 'approved' ? 'Approved' : 'Declined') | text
+            }}, {{ answer.at | time: 'with-day' }}
+            @if (answer.note) {
+              <q>{{ answer.note }}</q>
+            }
+          </p>
+        }
+        @if (row.facts.length) {
+          <details>
+            <summary>{{ 'What it worked with' | text }}</summary>
+            <dl>
+              @for (fact of row.facts; track fact.label) {
+                <div>
+                  <dt>{{ fact.label | text }}</dt>
+                  <dd>{{ fact.value | text }}</dd>
+                </div>
+              }
+            </dl>
+          </details>
+        }
+      </div>
+    </li>
+  }
+</ol>

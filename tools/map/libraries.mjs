@@ -66,6 +66,9 @@ const OVERVIEW_PARTS = [
   'skeleton',
 ];
 
+/** They look like the content of any page while they load, or are closed. */
+const NO_OWN_SKELETON = ['tabs', 'steps', 'drawer', 'pop up'];
+
 /** Domains that keep something in this browser. */
 const REMEMBERS = [
   'purchase/bag',
@@ -377,7 +380,9 @@ export function planLibraries() {
           core('motion', 'ui'),
           core('localization', 'ui'),
         ],
-        ['layout', 'skeleton'],
+        kind === 'arrangement' && NO_OWN_SKELETON.includes(option)
+          ? ['layout']
+          : ['layout', 'skeleton'],
       );
     }
   }
@@ -428,6 +433,9 @@ export function planLibraries() {
       ui: [
         at(name, 'model'),
         core('localization', 'ui'),
+        ...describedBy
+          .filter((one) => find(map.core, one).libraries.includes('ui'))
+          .map((one) => core(one, 'ui')),
         ...uses.map((used) => at(used, 'ui')),
         ...uses.map((used) => at(used, 'model')),
         core('localization', 'util'),
@@ -720,8 +728,8 @@ export function planLibraries() {
             ...(isIn(ON_SEARCH)
               ? [
                   core('search', 'data-access'),
+                  core('search', 'ui'),
                   core('search', 'util'),
-                  core('catalog', 'ui'),
                   core('catalog', 'util'),
                 ]
               : []),
@@ -821,6 +829,7 @@ export function planLibraries() {
             ...((domain.core ?? []).includes('search')
               ? [
                   core('search', 'data-access'),
+                  core('search', 'ui'),
                   core('search', 'util'),
                   core('catalog', 'ui'),
                   core('catalog', 'util'),

@@ -4,7 +4,7 @@
   "sourceRoot": "libs/purchase/contracts/feature-sales-contract/src",
   "prefix": "purchase",
   "projectType": "library",
-  "tags": ["layer:area", "type:feature", "scope:purchase", "origin:generated"],
+  "tags": ["layer:area", "type:feature", "scope:purchase"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

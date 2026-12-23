@@ -66,7 +66,7 @@ export type BuyBoxWay = 'buy' | 'ask';`,
       ),
     ],
     inputs: [
-      { name: 'listing', type: 'Listing', value: 'version() ?? listing.value()' },
+      { name: 'listing', type: 'Listing', value: 'priced() ?? listing.value()' },
       { name: 'way', type: 'BuyBoxWay | undefined', value: 'way()' },
       { name: 'isAvailable', type: 'boolean', value: 'isAvailable()' },
       { name: 'quantity', type: 'number', value: 'quantity()' },
@@ -87,6 +87,14 @@ export type BuyBoxWay = 'buy' | 'ask';`,
   protected readonly quantity = computed(() =>
     Math.max(1, Math.min(this.howMany() ?? 1, this.version()?.quantity ?? 1)),
   );
+  /** With what each one costs for whoever takes that many. */
+  protected readonly priced = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return (
+      listing &&
+      asVariant(atQuantity(listing, this.quantity()), this.variant())
+    );
+  });
   protected readonly isAvailable = computed(() => {
     const listing = this.version();
     return listing !== undefined && isListingAvailable(listing) && this.variant()?.isAvailable !== false;

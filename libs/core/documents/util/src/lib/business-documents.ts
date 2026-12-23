@@ -99,6 +99,17 @@ export interface ContractDocument extends DocumentBasics {
   }[];
   /** Who has to sign, such as "Tenant". */
   readonly signatures: readonly string[];
+  /** Who did already, by the same words. The others get an empty line. */
+  readonly signed?: readonly DocumentSignature[];
+}
+
+export interface DocumentSignature {
+  readonly role: string;
+  readonly name: string;
+  readonly place: string;
+  readonly date: Day;
+  /** What they drew, as the address of a picture. */
+  readonly picture?: string;
 }
 
 /** An empty result prints as a box to tick by hand. */

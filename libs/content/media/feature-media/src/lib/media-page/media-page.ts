@@ -1,4 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import {
+  FILES_ON_A_PAGE,
+  MediaStore,
+} from '@marketplace/content/media/data-access';
+import { MediaTile } from '@marketplace/content/media/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -17,18 +22,13 @@ import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { Icon } from '@marketplace/design-system/icon';
 import { Select } from '@marketplace/design-system/select';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   MEDIA_ASSET_KIND_OPTIONS,
   MEDIA_ASSET_STATUSES,
   MediaAsset,
   MediaAssetDraft,
 } from '@marketplace/entities/media-asset/model';
-import { MediaAssetSkeleton } from '@marketplace/entities/media-asset/ui';
-import {
-  FILES_ON_A_PAGE,
-  MediaStore,
-} from '@marketplace/content/media/data-access';
-import { MediaTile } from '@marketplace/content/media/ui';
 import { AddFiles } from '../add-files/add-files';
 import { FolderList } from '../folder-list/folder-list';
 import { MoveFiles } from '../move-files/move-files';
@@ -54,7 +54,7 @@ const ORDERS: readonly ListOrder[] = [
     ListEmpty,
     ListPages,
     ListToolbar,
-    MediaAssetSkeleton,
+    LoadingState,
     MediaTile,
     MoveFiles,
     PageHeading,

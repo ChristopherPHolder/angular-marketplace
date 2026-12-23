@@ -126,6 +126,24 @@
       "@marketplace/automation/decision-tables/util": [
         "./libs/automation/decision-tables/util/src/index.ts"
       ],
+      "@marketplace/automation/runs/data-access": [
+        "./libs/automation/runs/data-access/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-run": [
+        "./libs/automation/runs/feature-run/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-runs": [
+        "./libs/automation/runs/feature-runs/src/index.ts"
+      ],
+      "@marketplace/automation/runs/feature-shell": [
+        "./libs/automation/runs/feature-shell/src/index.ts"
+      ],
+      "@marketplace/automation/runs/ui": [
+        "./libs/automation/runs/ui/src/index.ts"
+      ],
+      "@marketplace/automation/runs/widget-failed-runs": [
+        "./libs/automation/runs/widget-failed-runs/src/index.ts"
+      ],
       "@marketplace/automation/schedules/util": [
         "./libs/automation/schedules/util/src/index.ts"
       ],
@@ -134,6 +152,18 @@
       ],
       "@marketplace/automation/workflows/data-access": [
         "./libs/automation/workflows/data-access/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-shell": [
+        "./libs/automation/workflows/feature-shell/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflow-editor": [
+        "./libs/automation/workflows/feature-workflow-editor/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflow-versions": [
+        "./libs/automation/workflows/feature-workflow-versions/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflows": [
+        "./libs/automation/workflows/feature-workflows/src/index.ts"
       ],
       "@marketplace/automation/workflows/testing": [
         "./libs/automation/workflows/testing/src/index.ts"
@@ -689,6 +719,7 @@
       "@marketplace/core/search/testing": [
         "./libs/core/search/testing/src/index.ts"
       ],
+      "@marketplace/core/search/ui": ["./libs/core/search/ui/src/index.ts"],
       "@marketplace/core/search/util": ["./libs/core/search/util/src/index.ts"],
       "@marketplace/core/selling/util": [
         "./libs/core/selling/util/src/index.ts"
@@ -2998,6 +3029,39 @@
       "@marketplace/product/basics/util": [
         "./libs/product/basics/util/src/index.ts"
       ],
+      "@marketplace/product/calculators/data-access": [
+        "./libs/product/calculators/data-access/src/index.ts"
+      ],
+      "@marketplace/product/calculators/feature-cost-calculator": [
+        "./libs/product/calculators/feature-cost-calculator/src/index.ts"
+      ],
+      "@marketplace/product/calculators/feature-shell": [
+        "./libs/product/calculators/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/calculators/ui": [
+        "./libs/product/calculators/ui/src/index.ts"
+      ],
+      "@marketplace/product/calculators/util": [
+        "./libs/product/calculators/util/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-bulk-price": [
+        "./libs/product/calculators/widget-bulk-price/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-quantity-needed": [
+        "./libs/product/calculators/widget-quantity-needed/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-range-by-conditions": [
+        "./libs/product/calculators/widget-range-by-conditions/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-return-on-investment": [
+        "./libs/product/calculators/widget-return-on-investment/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-running-costs": [
+        "./libs/product/calculators/widget-running-costs/src/index.ts"
+      ],
+      "@marketplace/product/calculators/widget-scaled-amounts": [
+        "./libs/product/calculators/widget-scaled-amounts/src/index.ts"
+      ],
       "@marketplace/product/checklists/data-access": [
         "./libs/product/checklists/data-access/src/index.ts"
       ],
@@ -3203,11 +3267,14 @@
       "@marketplace/purchase/contracts/feature-shell": [
         "./libs/purchase/contracts/feature-shell/src/index.ts"
       ],
-      "@marketplace/purchase/contracts/feature-sign-a-contract": [
-        "./libs/purchase/contracts/feature-sign-a-contract/src/index.ts"
-      ],
       "@marketplace/purchase/contracts/testing": [
         "./libs/purchase/contracts/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/ui": [
+        "./libs/purchase/contracts/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/util": [
+        "./libs/purchase/contracts/util/src/index.ts"
       ],
       "@marketplace/purchase/contracts/widget-contract-status": [
         "./libs/purchase/contracts/widget-contract-status/src/index.ts"
@@ -3308,6 +3375,7 @@
       "@marketplace/purchase/reservations/widget-reserve-button": [
         "./libs/purchase/reservations/widget-reserve-button/src/index.ts"
       ],
+      "@marketplace/purchase/server": ["./libs/purchase/server/src/index.ts"],
       "@marketplace/purchase/subscriptions/data-access": [
         "./libs/purchase/subscriptions/data-access/src/index.ts"
       ],

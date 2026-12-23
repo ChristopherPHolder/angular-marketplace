@@ -24,7 +24,8 @@ const DEEPER = ['object', 'array'];
 export const openObject = {
   type: 'object',
   maxProperties: 100,
-  additionalProperties: openValue(5),
+  // As deep as a condition in a step of a workflow, with a little room.
+  additionalProperties: openValue(7),
 } as const;
 
 /**

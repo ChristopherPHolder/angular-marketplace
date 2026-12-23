@@ -1,3 +1,4 @@
+import { NamedChoice } from '@marketplace/core/layout/ui';
 import {
   OptionsDeclaration,
   SharedOnPage,
@@ -16,6 +17,10 @@ export interface WidgetToPlace extends WidgetToChoose {
 export interface ArrangementParts {
   arrangements(): readonly { readonly name: string; readonly label: string }[];
   widgets(): readonly WidgetToPlace[];
+  /** The groups of people this market has. */
+  audiences(): readonly NamedChoice[];
+  /** The kinds of listing this market has. */
+  listingTypes(): readonly NamedChoice[];
   /** What can be chosen about an arrangement, if there is anything. */
   optionsOf(arrangement: string): Promise<OptionsDeclaration | undefined>;
   /** What can be chosen about a widget, if there is anything. */

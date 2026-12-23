@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { ApiKeyCard } from './api-key-card/api-key-card';
 import { ApiKeyLabel } from './api-key-label/api-key-label';
 import { ApiKeyRow } from './api-key-row/api-key-row';
-import { ApiKeySkeleton } from './api-key-skeleton/api-key-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an api key', () => {
@@ -43,21 +42,6 @@ describe('the views of an api key', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-api-key-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ApiKeySkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading api keys');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -54,6 +54,7 @@
           }
           <studio-layout-hints
             [hints]="hints()"
+            [places]="store.places()"
             (opened)="places().open($event)"
           />
           <studio-arrangement-editor

@@ -5,7 +5,6 @@ import { payoutMother } from '@marketplace/entities/payout/testing';
 import { screen } from '@testing-library/dom';
 import { PayoutCard } from './payout-card/payout-card';
 import { PayoutLabel } from './payout-label/payout-label';
-import { PayoutSkeleton } from './payout-skeleton/payout-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a payout', () => {
@@ -22,21 +21,6 @@ describe('the views of a payout', () => {
     mount(PayoutLabel);
 
     expect(await screen.findByText('Planned')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(PayoutSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading payouts');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -3,7 +3,13 @@ import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pascal } from '../names.mjs';
-import { constant, everyField, optionsName, quote, withNames } from './kinds.mjs';
+import {
+  constant,
+  everyField,
+  optionsName,
+  quote,
+  withNames,
+} from './kinds.mjs';
 import { LISTING_CARDS, listingViews } from './listing-views.mjs';
 import { LOOKS } from './looks.mjs';
 
@@ -18,8 +24,6 @@ const DS = {
   Meter: 'meter',
   Progress: 'progress',
   Rating: 'rating',
-  Skeleton: 'skeleton',
-  SkeletonGroup: 'skeleton',
 };
 const TAGS = [
   [/<ds-avatar/, 'Avatar'],
@@ -32,8 +36,6 @@ const TAGS = [
   [/<ds-meter/, 'Meter'],
   [/<ds-progress/, 'Progress'],
   [/<ds-rating/, 'Rating'],
-  [/<ds-skeleton[ />\n]/, 'Skeleton'],
-  [/<ds-skeleton-group/, 'SkeletonGroup'],
 ];
 const PIPES = [
   [/\| text\b/, 'TextPipe'],
@@ -43,12 +45,22 @@ const PIPES = [
 ];
 
 /** Parts of these libraries that somebody wrote. They stay as they are. */
-const BY_HAND = { listing: ['listing-collection'] };
+const BY_HAND = {
+  guide: ['guide-facts', 'guide-story'],
+  listing: [
+    'listing-collection',
+    'listing-facts',
+    'listing-pictures',
+    'listing-story',
+  ],
+};
 
 const writtenByHand = ({ name }) =>
   Object.fromEntries(
     (BY_HAND[name] ?? []).flatMap((part) => {
-      const src = fileURLToPath(new URL(`../../../libs/entities/${name}/ui/src`, import.meta.url));
+      const src = fileURLToPath(
+        new URL(`../../../libs/entities/${name}/ui/src`, import.meta.url),
+      );
       return globSync(`lib/${part}/*`, { cwd: src })
         .sort()
         .map((file) => [file, readFileSync(join(src, file), 'utf8')]);
@@ -60,7 +72,10 @@ export function uiFiles(entity, { views }) {
   const all = {
     highlight: highlight(entity, look),
     ...Object.fromEntries(
-      Object.entries(COMMON).map(([view, write]) => [view, write(entity, look)]),
+      Object.entries(COMMON).map(([view, write]) => [
+        view,
+        write(entity, look),
+      ]),
     ),
     ...(entity.name === 'listing'
       ? listingViews({ titleLink: titleLink(entity) })
@@ -80,7 +95,10 @@ export function uiFiles(entity, { views }) {
     const slug = `${entity.name}-${view.replaceAll(' ', '-')}`;
     const folder = `lib/${slug}/${slug}`;
     files[`${folder}.ts`] = componentFile(entity, view, part, slug);
-    files[`${folder}.html`] = part.template.replaceAll('$$', `${entity.propertyName}()`);
+    files[`${folder}.html`] = part.template.replaceAll(
+      '$$',
+      `${entity.propertyName}()`,
+    );
     files[`${folder}.scss`] = part.styles;
   }
   files[`lib/${entity.name}-title-pipe.ts`] = titlePipeFile(entity);
@@ -94,7 +112,12 @@ export function uiFiles(entity, { views }) {
   return files;
 }
 
-const titlePipeFile = ({ typeName, name, propertyName: item, variable }) => `import { Pipe, PipeTransform } from '@angular/core';
+const titlePipeFile = ({
+  typeName,
+  name,
+  propertyName: item,
+  variable,
+}) => `import { Pipe, PipeTransform } from '@angular/core';
 import { ${typeName}, ${item}Title } from '@marketplace/entities/${name}/model';
 
 /** What it is called: \`{{ ${item} | ${item}Title }}\`. Nothing while there is none. */
@@ -115,9 +138,12 @@ function componentFile(entity, view, part, slug) {
   const { about, template, code = '', uses = [], own = [], extra = '' } = part;
   const declares = [...(part.declares ?? [])];
   const ds = TAGS.filter(([tag]) => tag.test(template)).map(([, one]) => one);
-  const pipes = PIPES.filter(([pipe]) => pipe.test(template)).map(([, one]) => one);
+  const pipes = PIPES.filter(([pipe]) => pipe.test(template)).map(
+    ([, one]) => one,
+  );
   const ownNames = own.map((one) => `${typeName}${pascal(one)}`);
-  const inputs = part.inputs ?? `readonly ${propertyName} = input.required<${typeName}>();`;
+  const inputs =
+    part.inputs ?? `readonly ${propertyName} = input.required<${typeName}>();`;
   const usesTitle = new RegExp(`\\| ${propertyName}Title\\b`).test(template);
   if (usesTitle) declares.push(`${typeName}TitlePipe`);
   const hasLink = /\blink\(\)/.test(template);
@@ -134,9 +160,20 @@ function componentFile(entity, view, part, slug) {
     : '';
   if (opens) declares.push('Opening');
   if (/coreMarketLink/.test(template)) declares.push('MarketLink');
-  const imports = [...new Set([...ds, ...pipes, ...ownNames, ...declares])].sort();
+  const imports = [
+    ...new Set([...ds, ...pipes, ...ownNames, ...declares]),
+  ].sort();
   const body = `${inputs}${link}${opening}\n\n${code}`;
-  const core = [...new Set(['Component', 'booleanAttribute', 'computed', 'input', 'output', ...(part.core ?? [])])].filter(
+  const core = [
+    ...new Set([
+      'Component',
+      'booleanAttribute',
+      'computed',
+      'input',
+      'output',
+      ...(part.core ?? []),
+    ]),
+  ].filter(
     (one) => one === 'Component' || new RegExp(`\\b${one}\\b`).test(body),
   );
   const model = [
@@ -185,7 +222,11 @@ function lookOf(entity) {
       // The one they depend on is there, so nobody has to ask again.
       facts: look.special.facts
         .map(find)
-        .map((one) => (one.name === look.special.when ? { ...one, optional: false, path: one.name } : one)),
+        .map((one) =>
+          one.name === look.special.when
+            ? { ...one, optional: false, path: one.name }
+            : one,
+        ),
     },
     text: find(look.text),
     moment: find(look.moment),
@@ -198,7 +239,12 @@ function lookOf(entity) {
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
 
 /** How each type of field is written, on its own or as part of a line. */
-export function present(entity, field, path = `$$.${field.name}`, compact = false) {
+export function present(
+  entity,
+  field,
+  path = `$$.${field.name}`,
+  compact = false,
+) {
   switch (field.kind) {
     case 'number':
       return `{{ ${path} | number${field.unit ? `: { style: 'unit', unit: '${field.unit}', unitDisplay: '${compact ? 'short' : 'long'}' }` : ''} }}`;
@@ -230,8 +276,14 @@ export function present(entity, field, path = `$$.${field.name}`, compact = fals
         .map((one) => `{{ ${path}.${one.name} }}`)
         .join(', ');
     case 'items':
-      return `<ul>@for (one of ${path}; track $index) {<li>${withNames(field.fields)
-        .filter((one) => !['picture', 'reference', 'format'].includes(one.kind) && one.name !== 'id')
+      return `<ul>@for (one of ${path}; track $index) {<li>${withNames(
+        field.fields,
+      )
+        .filter(
+          (one) =>
+            !['picture', 'reference', 'format'].includes(one.kind) &&
+            one.name !== 'id',
+        )
         .map((one) => {
           const text = present(entity, one, `one.${one.name}`, true);
           return one.optional ? `@if (one.${one.name}) {${text}}` : text;
@@ -258,7 +310,9 @@ function optionCode(entity, fields) {
           `protected readonly ${optionOf(field)} = computed(() => ${item}Option(${optionsName(entity, field)}, this.${item}().${field.name}${field.optional ? ` ?? ${optionsName(entity, field)}[0].value` : ''}));`,
       )
       .join('\n'),
-    uses: chosen.length ? [`${item}Option`, ...chosen.map((field) => optionsName(entity, field))] : [],
+    uses: chosen.length
+      ? [`${item}Option`, ...chosen.map((field) => optionsName(entity, field))]
+      : [],
   };
 }
 
@@ -269,7 +323,8 @@ const titleOf = ({ propertyName: item }) => `$$ | ${item}Title`;
 const statusOf = ({ statuses, propertyName: item, name }) =>
   statuses ? `<entity-${name}-label [${item}]="$$" />` : '';
 /** Where people choose, a status only says something when it isn't the usual one. */
-const unusual = ({ usual }, code) => (usual ? `@if ($$.status !== '${usual}') {\n${code}\n}` : code);
+const unusual = ({ usual }, code) =>
+  usual ? `@if ($$.status !== '${usual}') {\n${code}\n}` : code;
 const ownLabel = ({ statuses }) => (statuses ? ['label'] : []);
 
 /**
@@ -293,7 +348,8 @@ const titleLink = (entity) => `@if (link(); as path) {
 }`;
 
 /** The first picture, whether there is one or several. */
-const imagePath = (field) => (field.kind === 'pictures' ? `$$.${field.name}[0]` : `$$.${field.name}`);
+const imagePath = (field) =>
+  field.kind === 'pictures' ? `$$.${field.name}[0]` : `$$.${field.name}`;
 
 const mark = (entity, { avatar, image }, size) =>
   avatar
@@ -339,11 +395,15 @@ const withSpecial = ({ special }, facts, write) =>
 /** The one of them that says most in a small place: a number or a date, not what kind it is. */
 const mainFact = (entity, facts) => {
   const one = facts.find(({ kind }) => kind !== 'choice') ?? facts[0];
-  return when(one, (path) => `<span class="main">${present(entity, one, path, true)}</span>`);
+  return when(
+    one,
+    (path) => `<span class="main">${present(entity, one, path, true)}</span>`,
+  );
 };
 
 const ACTIONS = `<ng-content select="[slot=actions]" />`;
-const a = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word.toLowerCase()}`;
+const a = (word) =>
+  `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word.toLowerCase()}`;
 
 const MARK_STYLES = `.mark { flex: none; }
 .mark.icon { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--radius); background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); }`;
@@ -357,7 +417,14 @@ const LINE_STYLES = `.line { display: flex; flex-wrap: wrap; align-items: center
 .figure { font: 700 1.25rem / 1.2 var(--font-heading); }`;
 
 function highlight(entity, look) {
-  const { template, styles = '', code = '', uses = [], extra, declares } = look.highlight;
+  const {
+    template,
+    styles = '',
+    code = '',
+    uses = [],
+    extra,
+    declares,
+  } = look.highlight;
   return {
     about: `What people look for in ${a(entity.label)}. Every larger view has it in it.`,
     template: `<div class="highlight">\n${template.replace(/\$(?=\.)/g, '$$$$')}\n</div>`,
@@ -445,7 +512,12 @@ dl { display: none; flex: 3 1 0; grid-auto-columns: minmax(0, 1fr); grid-auto-fl
   },
 
   tile(entity, look) {
-    const main = look.amount ?? look.facts.find((one) => ['number', 'rating', 'percentage'].includes(one.kind)) ?? look.facts[0];
+    const main =
+      look.amount ??
+      look.facts.find((one) =>
+        ['number', 'rating', 'percentage'].includes(one.kind),
+      ) ??
+      look.facts[0];
     return {
       ...optionCode(entity, [main]),
       about: `A small square for a shelf or a dashboard: ${look.image ? 'the picture with its name on it' : 'what it is and one number'}.`,
@@ -459,7 +531,9 @@ dl { display: none; flex: 3 1 0; grid-auto-columns: minmax(0, 1fr); grid-auto-fl
 ${titleLink(entity)}
 ${withSpecial(look, [main], (some) => mainFact(entity, some))}`,
       styles: `:host { position: relative; display: grid; overflow: clip; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); aspect-ratio: 1; color: var(--color-text); font: 600 0.9375rem / 1.3 var(--font-body); ${
-        look.image ? '' : 'place-content: center; place-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 3); text-align: center; '
+        look.image
+          ? ''
+          : 'place-content: center; place-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 3); text-align: center; '
       }}
 ${
   look.image
@@ -476,7 +550,8 @@ a, a + *, span { overflow-wrap: anywhere; }`,
     const special = entity.name === 'price';
     if (special) {
       return {
-        about: 'A price in a line of text: what it costs, what it cost before and what for.',
+        about:
+          'A price in a line of text: what it costs, what it cost before and what for.',
         code: `protected readonly discount = computed(() => discountOf(this.price()));
   protected readonly per = computed(() => priceOption(PRICE_PER_OPTIONS, this.price().per));`,
         uses: ['discountOf', 'priceOption', 'PRICE_PER_OPTIONS'],
@@ -553,9 +628,14 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); 
 
   summary(entity, look) {
     const fields = withNames(entity.fields).filter(
-      (one) => !['attributes', 'format'].includes(one.kind) && !(one.kind === 'reference') && !one.name.match(/^(cover|logo)$/),
+      (one) =>
+        !['attributes', 'format'].includes(one.kind) &&
+        !(one.kind === 'reference') &&
+        !one.name.match(/^(cover|logo)$/),
     );
-    const wide = (one) => ['long-text', 'items', 'pictures', 'object'].includes(one.kind) && one.kind !== 'object';
+    const wide = (one) =>
+      ['long-text', 'items', 'pictures', 'object'].includes(one.kind) &&
+      one.kind !== 'object';
     return {
       ...optionCode(entity, fields),
       own: ownLabel(entity),
@@ -585,11 +665,15 @@ dl > div { min-inline-size: 0; overflow-wrap: anywhere; }
 @container (width > 56rem) {
   dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }${
-        everyField(entity.fields).some(({ kind }) => ['list', 'pictures'].includes(kind))
+        everyField(entity.fields).some(({ kind }) =>
+          ['list', 'pictures'].includes(kind),
+        )
           ? `\n.chips { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }`
           : ''
       }${
-        everyField(entity.fields).some(({ kind }) => ['picture', 'pictures'].includes(kind))
+        everyField(entity.fields).some(({ kind }) =>
+          ['picture', 'pictures'].includes(kind),
+        )
           ? `\n.small { inline-size: 96px; border-radius: var(--radius); }`
           : ''
       }${
@@ -599,63 +683,32 @@ dl > div { min-inline-size: 0; overflow-wrap: anywhere; }
       }`,
     };
   },
-
-  skeleton(entity, look) {
-    const lead = look.avatar
-      ? `<ds-skeleton shape="circle" width="40px" height="40px" />`
-      : `<ds-skeleton shape="block" width="40px" height="40px" />`;
-    return {
-      about: `Holds the place of ${entity.labelMany.toLowerCase()} that are still loading, in the size they will have.`,
-      inputs: `/** Which view is coming. */
-  readonly like = input<'card' | 'row' | 'tile'>('card');
-  readonly count = input(1);
-
-  protected readonly places = computed(() => Array.from({ length: this.count() }, (_, index) => index));`,
-      template: `<ds-skeleton-group [label]="${quote(`Loading ${entity.labelMany.toLowerCase()}`)} | text">
-  <div [class]="like()">
-    @for (place of places(); track place) {
-      <div class="place">
-        @switch (like()) {
-          @case ('tile') {
-            <ds-skeleton shape="block" ratio="1" />
-          }
-          @case ('row') {
-            ${lead}
-            <ds-skeleton class="grow" [lines]="2" />
-            <ds-skeleton width="4rem" />
-          }
-          @default {
-            ${look.image ? '<ds-skeleton shape="block" ratio="4 / 3" />' : `<div class="lead">${lead}<ds-skeleton class="grow" /></div>`}
-            <ds-skeleton width="60%" />
-            <ds-skeleton [lines]="${look.text ? 3 : 2}" />
-          }
-        }
-      </div>
-    }
-  </div>
-</ds-skeleton-group>`,
-      styles: `:host { display: block; }
-.card { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: calc(var(--space) * 4); }
-.tile { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: calc(var(--space) * 4); }
-.card .place { display: grid; align-content: start; gap: calc(var(--space) * 3); padding: calc(var(--space) * 4); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.row .place, .lead { display: flex; align-items: center; gap: calc(var(--space) * 3); }
-.row .place { min-block-size: 56px; padding: calc(var(--space) * 2) 0; border-block-end: 1px solid var(--color-border); }
-.grow { flex: 1; }`,
-    };
-  },
 };
 
 function specFile(entity, look, planned) {
-  const { typeName, name, propertyName: item, statuses, title, variable } = entity;
+  const {
+    typeName,
+    name,
+    propertyName: item,
+    statuses,
+    title,
+    variable,
+  } = entity;
   const isListing = name === 'listing';
 
   const main = title.match(/\w+/)[0];
   // One that every view shows.
   const status = statuses?.find(({ value }) => value !== look.usual);
   const usual = statuses?.find(({ value }) => value === look.usual);
-  const label = (n) => (title.includes('{') ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere')) : n);
-  const rest = [...title.matchAll(/\{(\w+)\}/g)].map(([, one]) => one).filter((one) => one !== main);
-  const changes = (n, id) => `{ id: 'demo:${id}', ${main}: '${n}'${rest.map((one) => `, ${one}: 'Eastmere'`).join('')}${status ? `, status: '${status.value}'` : ''} }`;
+  const label = (n) =>
+    title.includes('{')
+      ? title.replace(/\{(\w+)\}/g, (_, one) => (one === main ? n : 'Eastmere'))
+      : n;
+  const rest = [...title.matchAll(/\{(\w+)\}/g)]
+    .map(([, one]) => one)
+    .filter((one) => one !== main);
+  const changes = (n, id) =>
+    `{ id: 'demo:${id}', ${main}: '${n}'${rest.map((one) => `, ${one}: 'Eastmere'`).join('')}${status ? `, status: '${status.value}'` : ''} }`;
   const shown = look.amount && !look.amount.optional ? look.amount : undefined;
   const has = (view) => planned.includes(view);
   const cards = isListing ? LISTING_CARDS.filter(([view]) => has(view)) : [];
@@ -671,7 +724,9 @@ ${views.map((view) => `import { ${typeName}${pascal(view)} } from './${name}-${v
 import { provideRouter } from '@angular/router';
 
 describe('the views of ${a(entity.label)}', () => {
-${has('card') ? `  it('shows a card with a link to it', async () => {
+${
+  has('card')
+    ? `  it('shows a card with a link to it', async () => {
     mount(${typeName}Card, 'somewhere');
 
     const link = await screen.findByRole('link', { name: '${label('Comet')}' });
@@ -680,7 +735,11 @@ ${has('card') ? `  it('shows a card with a link to it', async () => {
     ${statuses ? `expect(screen.getAllByText('${status.label}').length).toBeGreaterThan(0);` : ''}
   });
 
-` : ''}${small.length ? `  it.each<[string, Type<unknown>]>([
+`
+    : ''
+}${
+    small.length
+      ? `  it.each<[string, Type<unknown>]>([
     ${small.map((view) => `['${view}', ${typeName}${pascal(view)}]`).join(',\n')},
   ])('shows ${shown ? 'the amount' : 'its name'} in a %s, also without a link', async (_, view) => {
     mount(view);
@@ -690,13 +749,19 @@ ${has('card') ? `  it('shows a card with a link to it', async () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-` : ''}${has('header') ? `  it('is the heading of its page', async () => {
+`
+      : ''
+  }${
+    has('header')
+      ? `  it('is the heading of its page', async () => {
     mount(${typeName}Header);
 
     expect(await screen.findByRole('heading', { level: 1, name: '${label('Comet')}' })).toBeTruthy();
   });
 
-` : ''}${
+`
+      : ''
+  }${
     statuses
       ? `  it('says where it stands', async () => {
     mount(${typeName}Label);
@@ -727,25 +792,20 @@ ${has('card') ? `  it('shows a card with a link to it', async () => {
 
 `
       : ''
-  }${has('summary') ? `  it('lists everything known, and leaves out the rest', async () => {
+  }${
+    has('summary')
+      ? `  it('lists everything known, and leaves out the rest', async () => {
     mount(${typeName}Summary);
 
     ${text ? `expect((await screen.findAllByText('${text.label}')).length).toBeGreaterThan(0);\n    expect(screen.getAllByText('Mar 9, 2026').length).toBeGreaterThan(0);` : `expect(await screen.findAllByText('Comet')).toBeTruthy();`}
     expect(screen.queryByText('undefined')).toBeNull();
   });
 
-` : ''}${has('skeleton') ? `  it('says once that they are loading', async () => {
-    TestBed.createComponent(${typeName}Skeleton, {
-      bindings: [inputBinding('count', () => 3), inputBinding('like', () => 'row')],
-    });
-
-    const text = await screen.findByText('Loading ${entity.labelMany.toLowerCase()}');
-
-    expect(screen.getAllByRole('status')).toEqual([text.closest('[role=status]')]);
-  });
-` : ''}${
-  cards.length
-    ? `
+`
+      : ''
+  }${
+    cards.length
+      ? `
   it.each<[string, Type<unknown>, string]>([
     ${cards.map(([view, shows]) => `['${view}', Listing${pascal(view)}, '${shows}']`).join(',\n')}
   ])('has a %s that shows and links to it', async (_, card, shows) => {
@@ -755,8 +815,8 @@ ${has('card') ? `  it('shows a card with a link to it', async () => {
     expect(document.body.textContent).toContain(shows);
   });
 `
-    : ''
-}});
+      : ''
+  }});
 
 function mount(view: Type<unknown>, link?: string${usual ? ', { isUsual = false } = {}' : ''}) {
   const ${variable} = ${item}Mother.build({

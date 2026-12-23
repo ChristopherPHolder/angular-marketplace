@@ -6,6 +6,10 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import {
+  ARTICLES_ON_A_PAGE,
+  ArticleStore,
+} from '@marketplace/content/articles/data-access';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -39,6 +43,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Dialog } from '@marketplace/design-system/dialog';
 import { Icon } from '@marketplace/design-system/icon';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ARTICLE_KIND_OPTIONS,
   ARTICLE_STAGE_OPTIONS,
@@ -47,11 +52,6 @@ import {
   canArticleBecome,
   hasUnpublishedChanges,
 } from '@marketplace/entities/article/model';
-import { ArticleSkeleton } from '@marketplace/entities/article/ui';
-import {
-  ARTICLES_ON_A_PAGE,
-  ArticleStore,
-} from '@marketplace/content/articles/data-access';
 import { ArticleMarks } from '../article-marks/article-marks';
 import { NewArticle } from '../new-article/new-article';
 
@@ -88,7 +88,6 @@ const COLUMNS: readonly TableColumn<Article>[] = [
   imports: [
     Alert,
     ArticleMarks,
-    ArticleSkeleton,
     BulkActions,
     Button,
     ChoicePipe,
@@ -100,6 +99,7 @@ const COLUMNS: readonly TableColumn<Article>[] = [
     ListFilters,
     ListPages,
     ListToolbar,
+    LoadingState,
     MarketLink,
     NewArticle,
     PageHeading,

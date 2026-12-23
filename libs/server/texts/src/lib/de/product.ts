@@ -2,15 +2,19 @@ import { Words } from '../words';
 
 /** What only `product` says, in German. */
 export const product: Words = {
+  '1 year': '1 Jahr',
   'A little': 'Wenig',
   'A lot': 'Viel',
+  'A month': 'Im Monat',
   'A portion': 'Eine Portion',
+  'A year': 'Im Jahr',
   'About as usual': 'Etwa wie üblich',
   'Across the ball of the foot, standing': 'Quer über den Ballen, im Stehen',
   Add: 'Hinzufügen',
   'Add another one': 'Noch etwas hinzufügen',
   'Add something': 'Etwas hinzufügen',
   'Add that': 'Das hinzufügen',
+  'After {years} years': 'Nach {years} Jahren',
   'All years': 'Alle Jahre',
   'Around the finger, when your hands are warm':
     'Um den Finger, wenn die Hände warm sind',
@@ -29,6 +33,7 @@ export const product: Words = {
   'By your measures': 'Nach Ihren Maßen',
   Carbohydrates: 'Kohlenhydrate',
   'Change what you have': 'Ändern, was Sie haben',
+  'Cheaper if you take more': 'Mehr nehmen, weniger zahlen',
   Choose: 'Auswählen',
   'Close-fitting': 'Eng anliegend',
   'Closest to yours': 'Am nächsten an Ihrem',
@@ -39,8 +44,12 @@ export const product: Words = {
   'Does it fit yours?': 'Passt es zu Ihrem?',
   'Does it go together?': 'Passt das zusammen?',
   'Don’t use these together': 'Nicht zusammen verwenden',
+  'Earned minus paid': 'Einnahmen minus Kosten',
+  'Earned minus paid after each year': 'Einnahmen minus Kosten nach jedem Jahr',
   'Easy for you': 'Leicht für Sie',
   Energy: 'Energie',
+  'Enough for you, with {amount} to spare':
+    'Reicht für Sie, es bleiben noch {amount}',
   'Even the largest size is too small for you':
     'Selbst die größte Größe ist zu klein für Sie',
   'Even the smallest size is too big for you':
@@ -59,6 +68,7 @@ export const product: Words = {
   'Find {name}': '{name} suchen',
   'For an adult of average size':
     'Für Erwachsene mit durchschnittlichem Bedarf',
+  'For how many?': 'Für wie viele?',
   'From one shoulder to the other, over your back':
     'Von einer Schulter zur anderen, über den Rücken',
   'From the crotch down to the floor, without shoes':
@@ -74,11 +84,17 @@ export const product: Words = {
   'Has to be replaced': 'Muss ersetzt werden',
   'Hide what is done': 'Erledigtes ausblenden',
   'How complete it is': 'Wie vollständig es ist',
+  'How far does it go?': 'Wie weit kommt man damit?',
   'How it fits': 'So fällt es aus',
+  'How long you keep it': 'Wie lange Sie es behalten',
+  'How many do you need?': 'Wie viele brauchen Sie?',
   'How much is left': 'Wie viel noch übrig ist',
+  'How much of everything?': 'Wie viel wovon?',
   'How much of it?': 'Wie viel davon?',
   'How much will you use it?': 'Wie oft werden Sie es benutzen?',
   'How you like it': 'So mögen Sie es',
+  'I have': 'Ich habe',
+  'I have enough of everything': 'Ich habe von allem genug',
   Imperial: 'Britisch',
   'In your size, this one won’t fit': 'In Ihrer Größe passt dieses nicht',
   'Is it the right one?': 'Ist es das richtige?',
@@ -95,9 +111,11 @@ export const product: Words = {
   'Lasts less than a year': 'Hält kein ganzes Jahr mehr',
   'Lay one that fits you flat on a table, and measure it like this':
     'Legen Sie eins, das Ihnen passt, flach auf einen Tisch und messen Sie es so',
+  'Left over': 'Bleibt übrig',
   'Left to do: {count}': 'Noch zu erledigen: {count}',
   Level: 'Niveau',
   Loose: 'Locker',
+  'Loss of value': 'Wertverlust',
   'May contain traces of {names}': 'Kann Spuren von {names} enthalten',
   'May contain traces of:': 'Kann Spuren enthalten von:',
   'Measure again': 'Noch einmal messen',
@@ -112,9 +130,15 @@ export const product: Words = {
   'My sizes': 'Meine Größen',
   'My things': 'Meine Sachen',
   'No, that is a different one': 'Nein, das ist ein anderes',
+  'Nobody knows what this costs over the years':
+    'Niemand weiß, was das über die Jahre kostet',
+  'Not enough for you: {amount} are missing':
+    'Reicht nicht für Sie: Es fehlen {amount}',
   'Not here': 'Hier nicht',
   'Not known': 'Nicht bekannt',
   'Not named': 'Nicht angegeben',
+  'Not paid off within {years} years':
+    'Macht sich auch in {years} Jahren nicht bezahlt',
   'Not part of it': 'Nicht dabei',
   'Nothing else is known': 'Mehr ist nicht bekannt',
   'Nothing here comes in sizes': 'Hier gibt es nichts in Größen',
@@ -132,8 +156,16 @@ export const product: Words = {
   'Of a day': 'Vom Tagesbedarf',
   'One generation further back': 'Eine Generation weiter zurück',
   'One step above where you are': 'Eine Stufe über Ihrem Niveau',
+  'Only so much left of': 'Nur noch wenig da von',
+  Packs: 'Packungen',
+  'Paid off': 'Bezahlt gemacht',
+  'Paid off after about {years} years':
+    'Macht sich nach etwa {years} Jahren bezahlt',
+  'Paid off within a year': 'Macht sich im ersten Jahr bezahlt',
   'Pick what you want a size for': 'Wählen Sie, wofür Sie eine Größe suchen',
   'Possible, with care': 'Möglich, mit Vorsicht',
+  'Price for all': 'Preis für alle',
+  'Price for each': 'Preis pro Stück',
   Print: 'Drucken',
   Programme: 'Programm',
   Protein: 'Eiweiß',
@@ -149,6 +181,7 @@ export const product: Words = {
   'See all your checklists': 'Alle Ihre Checklisten ansehen',
   'Show me how to measure': 'Zeigen Sie mir, wie ich messe',
   'Show these {count}': 'Diese {count} anzeigen',
+  'Shown for': 'Gezeigt für',
   'Size table': 'Größentabelle',
   'Skip this one': 'Dieses überspringen',
   Smaller: 'Kleiner',
@@ -160,9 +193,13 @@ export const product: Words = {
   'Take size {size}': 'Nehmen Sie Größe {size}',
   'Take your usual size': 'Nehmen Sie Ihre übliche Größe',
   'Take your usual size, {size}': 'Nehmen Sie Ihre übliche Größe, {size}',
+  'Take {count}': '{count} nehmen',
+  'Take {count} more and pay {saves} less':
+    'Nehmen Sie {count} mehr und zahlen Sie {saves} weniger',
   'Take {size} instead of your usual {usual}':
     'Nehmen Sie {size} statt wie sonst {usual}',
   'Tell us what you have': 'Sagen Sie uns, was Sie haben',
+  'That is too little': 'Das ist zu wenig',
   'That’s too little for this one': 'Das ist dafür zu wenig',
   'That’s too much for this one': 'Das ist dafür zu viel',
   'That’s where it is at its best': 'Genau dafür ist es gemacht',
@@ -170,6 +207,8 @@ export const product: Words = {
   'The list for {name} is gone': 'Die Liste für {name} ist entfernt',
   'The more you say, the better we can compare':
     'Je mehr Sie sagen, desto besser können wir vergleichen',
+  'The seller has only {count} of them. Ask for more':
+    'Es gibt nur {count} davon. Fragen Sie nach mehr',
   'The seller names nothing you avoid':
     'Es ist nichts angegeben, was Sie meiden',
   'These go together': 'Das passt zusammen',
@@ -182,6 +221,7 @@ export const product: Words = {
   'True to size': 'Normal',
   'Up to {to}': 'Bis {to}',
   Usual: 'Üblich',
+  'Value it loses every year': 'Wertverlust im Jahr',
   'We compare listings with what you have here. It stays in this browser.':
     'Damit vergleichen wir Anzeigen. Es bleibt in diesem Browser.',
   'We compare with this one': 'Damit vergleichen wir',
@@ -195,12 +235,19 @@ export const product: Words = {
   'What happened so far': 'Was bisher geschah',
   'What is it?': 'Was ist es?',
   'What is that in your sizes?': 'Was ist das in Ihren Größen?',
+  'What it brings a year': 'Was es im Jahr bringt',
+  'What it costs in each year': 'Was es in jedem Jahr kostet',
+  'What it costs over the years': 'Was es über die Jahre kostet',
+  'What it costs to run': 'Was der Unterhalt kostet',
   'What it is like': 'So ist es',
   'What it is made of': 'Woraus es besteht',
   'What you get': 'Was Sie bekommen',
   'What you measured': 'Was Sie gemessen haben',
   'What you need for this': 'Was Sie dafür brauchen',
+  'What you pay once': 'Was Sie einmal zahlen',
+  'What you still get for it': 'Was Sie noch dafür bekommen',
   'What you take': 'Was Sie nehmen',
+  'When does it pay off?': 'Wann lohnt es sich?',
   'Where a collar would sit, with one finger below the tape':
     'Wo ein Kragen säße, mit einem Finger unter dem Band',
   'Where you bend to the side. Don’t hold your breath':
@@ -213,18 +260,22 @@ export const product: Words = {
   'Will it fit?': 'Passt es hinein?',
   'With your back against a wall, without shoes':
     'Mit dem Rücken an der Wand, ohne Schuhe',
+  'With {count} more, each costs {price}':
+    'Mit {count} mehr kostet jedes {price}',
   'Yes, that fits': 'Ja, das passt',
   'Yes, that is this one': 'Ja, das ist es',
   'You are close to {size}. Try both if you can':
     'Sie sind nah an {size}. Probieren Sie beide, wenn es geht',
   'You have everything you need': 'Sie haben alles, was Sie brauchen',
   'You have to turn it for that': 'Dafür müssen Sie es drehen',
+  'You save': 'Sie sparen',
   'You think in': 'Sie rechnen in',
   'Your number': 'Ihre Nummer',
   'Your size': 'Ihre Größe',
   'Your space': 'Ihr Platz',
   Yours: 'Ihr Wert',
   'a little tight': 'etwas eng',
+  'a year': 'im Jahr',
   'just right': 'genau richtig',
   loose: 'locker',
   'of which saturated': 'davon gesättigt',
@@ -232,10 +283,13 @@ export const product: Words = {
   optional: 'freiwillig',
   'the same': 'gleich',
   '{amount} less': '{amount} weniger',
+  '{amount} less than usual': '{amount} weniger als üblich',
   '{amount} more': '{amount} mehr',
+  '{amount} more than usual': '{amount} mehr als üblich',
   '{count} of {all} done': '{count} von {all} erledigt',
   '{count} of {all} parts': '{count} von {all} Teilen',
   '{count} times in this tree': '{count}-mal in diesem Stammbaum',
+  '{count} years': '{count} Jahre',
   '{from} to {to}': '{from} bis {to}',
   '{hours} h {minutes} min': '{hours} Std. {minutes} Min.',
   '{minutes} min': '{minutes} Min.',

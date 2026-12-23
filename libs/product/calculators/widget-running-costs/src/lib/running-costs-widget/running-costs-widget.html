@@ -1,0 +1,51 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    @if (asks().length) {
+      <product-number-questions
+        [of]="asks()"
+        [answers]="sums.answers()"
+        [attr.aria-label]="'About you' | text"
+        (said)="sums.say($event)"
+      />
+    }
+    <div class="total">
+      <p role="status">
+        <strong>{{ total() | amount: 'money' }}</strong>
+        {{ (period() === 'month' ? 'a month' : 'a year') | text }}
+        @if (comparison()) {
+          <span>{{ comparison() }}</span>
+        }
+      </p>
+      <ds-segmented-control
+        size="small"
+        [label]="'Shown for' | text"
+        [(value)]="period"
+      >
+        @for (one of periods; track one.value) {
+          <ds-segmented-option [value]="one.value">{{
+            one.label | text
+          }}</ds-segmented-option>
+        }
+      </ds-segmented-control>
+    </div>
+    @if (costs().length > 1) {
+      <ul>
+        @for (cost of costs(); track cost.name) {
+          <li>
+            <span>{{ cost.name | text }}</span>
+            <span class="amount">{{ cost.amount | amount: 'money' }}</span>
+            <i aria-hidden="true" [style.inline-size.%]="cost.percent"></i>
+          </li>
+        }
+      </ul>
+    }
+    @if (options.note) {
+      <p class="note">{{ options.note | text }}</p>
+    }
+    @if (options.linksToAll) {
+      <a [coreMarketLink]="'product/calculators/' + listing.id()">{{
+        'What it costs over the years' | text
+      }}</a>
+    }
+  </ng-template>
+</product-frame>

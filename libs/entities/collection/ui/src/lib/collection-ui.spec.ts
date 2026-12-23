@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { CollectionCard } from './collection-card/collection-card';
 import { CollectionLabel } from './collection-label/collection-label';
 import { CollectionRow } from './collection-row/collection-row';
-import { CollectionSkeleton } from './collection-skeleton/collection-skeleton';
 import { CollectionTile } from './collection-tile/collection-tile';
 import { provideRouter } from '@angular/router';
 
@@ -44,21 +43,6 @@ describe('the views of a collection', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-collection-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(CollectionSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading collections');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { FormAnswerCard } from './form-answer-card/form-answer-card';
 import { FormAnswerLabel } from './form-answer-label/form-answer-label';
 import { FormAnswerRow } from './form-answer-row/form-answer-row';
-import { FormAnswerSkeleton } from './form-answer-skeleton/form-answer-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an answer', () => {
@@ -34,21 +33,6 @@ describe('the views of an answer', () => {
     mount(FormAnswerLabel);
 
     expect(await screen.findByText('New')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(FormAnswerSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading answers');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

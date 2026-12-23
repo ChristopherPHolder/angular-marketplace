@@ -76,6 +76,105 @@ describe(LayoutEditorPage, () => {
     await within(side).findByRole('button', { name: 'Buy box' });
   });
 
+  it('puts a group inside of another one, with a name for its tab', async () => {
+    await openPage();
+
+    await click('Add a group inside of Group 1 in Side');
+    await click(/^Gallery/);
+    await click('Done');
+    await click('Name of Group 1.1 in Side, and who sees it');
+    await userEvent.type(
+      await screen.findByLabelText('What it is called'),
+      'Pictures',
+    );
+    await userEvent.tab();
+    await click('Done');
+    await click('Save the draft');
+
+    await expect
+      .poll(() => readSaved().slots['side'][0].sections)
+      .toEqual([
+        {
+          arrange: 'stack',
+          label: 'Pictures',
+          widgets: [{ widget: 'listing/details/gallery' }],
+        },
+      ]);
+  });
+
+  it('carries a widget into a group inside of another one', async () => {
+    await openPage(EVERYTHING, (draft) => {
+      const inside = {
+        arrange: 'stack',
+        widgets: [{ widget: 'listing/details/gallery' }],
+      };
+      const main = [{ arrange: 'tabs', widgets: [], sections: [inside] }];
+      const side = [
+        { arrange: 'stack', widgets: [{ widget: 'purchase/bag/buy-box' }] },
+      ];
+      draft.edit({
+        pages: { [PAGE]: { template: 'two-columns', slots: { main, side } } },
+      });
+    });
+    const row = await screen.findByRole('button', { name: 'Move Buy box' });
+
+    row.focus();
+    // Over the end of the page's part and the end of the group, to behind the gallery.
+    await userEvent.keyboard(' ');
+    for (let step = 0; step < 20; step++) {
+      await userEvent.keyboard('{ArrowUp}');
+      if (screen.queryByText(/at the end of Group 1\.1 in Main/)) break;
+    }
+    await userEvent.keyboard(' ');
+    await click('Save the draft');
+
+    await expect
+      .poll(() => readSaved().slots)
+      .toEqual({
+        main: [
+          {
+            arrange: 'tabs',
+            widgets: [],
+            sections: [
+              {
+                arrange: 'stack',
+                widgets: [
+                  { widget: 'listing/details/gallery' },
+                  { widget: 'purchase/bag/buy-box' },
+                ],
+              },
+            ],
+          },
+        ],
+        side: [],
+      });
+  });
+
+  it('says who sees a widget, and what takes its place', async () => {
+    await openPage();
+
+    await click('Buy box');
+    await userEvent.selectOptions(
+      await screen.findByLabelText('Who sees it'),
+      'Companies only',
+    );
+    await click('Choose what takes its place');
+    await click(/^Gallery/);
+    await click('Done');
+
+    await screen.findByRole('button', { name: 'Buy box Companies only' });
+    await click('Save the draft');
+    await expect
+      .poll(() => readSaved().slots['side'][0].widgets)
+      .toEqual([
+        {
+          widget: 'purchase/bag/buy-box',
+          when: { signedIn: true, company: true },
+          fallback: { widget: 'listing/details/gallery' },
+        },
+      ]);
+  });
+
   it('takes over what another page shows', async () => {
     await openPage(EVERYTHING, (draft) => {
       const hero = [

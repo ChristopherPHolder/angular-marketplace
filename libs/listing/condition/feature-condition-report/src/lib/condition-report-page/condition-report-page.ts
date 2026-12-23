@@ -12,23 +12,23 @@ import {
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
+  ListingFacts,
   ListingLabel,
+  ListingPictures,
+  ListingStory,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
-import { ConditionReportPageFacts } from '../condition-report-page-facts/condition-report-page-facts';
-import { ConditionReportPageMedia } from '../condition-report-page-media/condition-report-page-media';
-import { ConditionReportPageStory } from '../condition-report-page-story/condition-report-page-story';
 
 /** What our inspector saw, tested and measured. */
 @Component({
   selector: 'listing-condition-report-page',
   imports: [
     ActionsMenu,
-    ConditionReportPageFacts,
-    ConditionReportPageMedia,
-    ConditionReportPageStory,
+    ListingFacts,
+    ListingPictures,
+    ListingStory,
     ListingCollection,
     ListingLabel,
     ListingTitlePipe,

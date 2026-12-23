@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { CategoryCard } from './category-card/category-card';
 import { CategoryLabel } from './category-label/category-label';
 import { CategoryRow } from './category-row/category-row';
-import { CategorySkeleton } from './category-skeleton/category-skeleton';
 import { CategoryTile } from './category-tile/category-tile';
 import { provideRouter } from '@angular/router';
 
@@ -44,21 +43,6 @@ describe('the views of a category', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-category-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(CategorySkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading categories');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

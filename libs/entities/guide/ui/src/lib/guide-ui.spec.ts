@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { GuideCard } from './guide-card/guide-card';
 import { GuideLabel } from './guide-label/guide-label';
 import { GuideRow } from './guide-row/guide-row';
-import { GuideSkeleton } from './guide-skeleton/guide-skeleton';
 import { GuideTile } from './guide-tile/guide-tile';
 import { provideRouter } from '@angular/router';
 
@@ -44,21 +43,6 @@ describe('the views of a guide', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-guide-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(GuideSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading guides');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -1,5 +1,17 @@
-import { OF_THE_LISTING, Slots } from '@marketplace/core/configuration/util';
-import { Spot, addWidget, canMove, duplicate, move, remove } from './spots';
+import {
+  OF_THE_LISTING,
+  Section,
+  Slots,
+} from '@marketplace/core/configuration/util';
+import {
+  Spot,
+  addWidget,
+  canMove,
+  duplicate,
+  move,
+  remove,
+  replaceGroup,
+} from './spots';
 
 const PAGE = slotsOf({
   main: ['a b c', 'd'],
@@ -99,8 +111,87 @@ describe('moving things on a page', () => {
   });
 });
 
-function at(slot: string, section: number, index?: number): Spot {
-  return index === undefined ? { slot, section } : { slot, section, index };
+/** `at('main', [1, 0], 2)` is a widget in the first group inside of the second. */
+function at(slot: string, group: number | number[], index?: number): Spot {
+  const path = [group].flat();
+  return index === undefined ? { slot, path } : { slot, path, index };
+}
+
+describe('groups inside of others', () => {
+  const NESTED: Slots = {
+    main: [group('a b', group('c'), group('d e', group('f'))), group('g')],
+  };
+
+  it.each<[string, Spot, Spot, Section[]]>([
+    [
+      'a widget into one of them',
+      at('main', 1, 0),
+      at('main', [0, 0], 1),
+      [group('a b', group('c g'), group('d e', group('f')))],
+    ],
+    [
+      'a widget out of one, which goes when it was the last',
+      at('main', [0, 0], 0),
+      at('main', 0, 0),
+      [group('c a b', group('d e', group('f'))), group('g')],
+    ],
+    [
+      'a group into another one',
+      at('main', 1),
+      at('main', [0, 1]),
+      [group('a b', group('c'), group('g'), group('d e', group('f')))],
+    ],
+    [
+      'a group out again, with what is in it',
+      at('main', [0, 1]),
+      at('main', 2),
+      [group('a b', group('c')), group('g'), group('d e', group('f'))],
+    ],
+    [
+      'a widget to a group of its own inside',
+      at('main', 0, 1),
+      at('main', [0, 0]),
+      [
+        group('a', group('b'), group('c'), group('d e', group('f'))),
+        group('g'),
+      ],
+    ],
+  ])('moves %s', (_, from, to, main) => {
+    expect(move(NESTED, from, to)).toEqual({ main });
+  });
+
+  it('never puts a group into itself, or deeper than people can follow', () => {
+    expect(canMove(NESTED, at('main', 0), at('main', [0, 1, 0]))).toBe(false);
+    // Three of them inside each other don't fit into two others.
+    expect(canMove(NESTED, at('main', 0), at('main', [1, 0]))).toBe(true);
+    const deep = { ...NESTED, side: [group('x', group('y', group('z')))] };
+    expect(canMove(deep, at('main', 0), at('side', [0, 0, 1]))).toBe(false);
+    expect(canMove(deep, at('main', 1), at('side', [0, 0, 1]))).toBe(true);
+  });
+
+  it('adds, repeats and removes there too, and forgets what is empty', () => {
+    const one: Slots = { main: [group('a', group('b'))] };
+
+    expect(
+      addWidget(one, at('main', [0, 0, 0]), { widget: 'c' })['main'],
+    ).toEqual([group('a', group('b', group('c')))]);
+    expect(duplicate(one, at('main', [0, 0]))['main']).toEqual([
+      group('a', group('b'), group('b')),
+    ]);
+    expect(remove(one, at('main', [0, 0]))['main']).toEqual([group('a')]);
+    const named = { ...group('b'), label: undefined };
+    expect(
+      Object.keys(replaceGroup(one, at('main', 0), named)['main'][0]),
+    ).not.toContain('label');
+  });
+});
+
+function group(widgets: string, ...sections: Section[]): Section {
+  return {
+    arrange: 'stack',
+    widgets: widgets.split(' ').map((widget) => ({ widget })),
+    ...(sections.length && { sections }),
+  };
 }
 
 /** `{ main: ['a b'] }` is one group with two widgets in `main`. */
@@ -108,10 +199,7 @@ function slotsOf(groups: Readonly<Record<string, readonly string[]>>): Slots {
   return Object.fromEntries(
     Object.entries(groups).map(([slot, sections]) => [
       slot,
-      sections.map((widgets) => ({
-        arrange: 'stack',
-        widgets: widgets.split(' ').map((widget) => ({ widget })),
-      })),
+      sections.map((widgets) => group(widgets)),
     ]),
   );
 }

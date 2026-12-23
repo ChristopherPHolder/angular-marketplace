@@ -13,17 +13,6 @@ export const routes: Routes = [
     canMatch: [moduleGuard('purchase/contracts'), signedInGuard],
     children: [
       {
-        path: 'sign-a-contract',
-        title: 'Sign a contract',
-        resolve: { page: pageLayout('purchase/contracts/sign-a-contract') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchase/contracts/feature-sign-a-contract'
-            )
-          ).SignAContractPage,
-      },
-      {
         path: ':id',
         title: 'Sales contract',
         resolve: { page: pageLayout('purchase/contracts/sales-contract') },

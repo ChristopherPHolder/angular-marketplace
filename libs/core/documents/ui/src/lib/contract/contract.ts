@@ -28,7 +28,10 @@ import { DocumentSignatures } from '../parts/document-signatures';
       @if (one.note) {
         <p>{{ one.note }}</p>
       }
-      <core-document-signatures [roles]="one.signatures" />
+      <core-document-signatures
+        [roles]="one.signatures"
+        [signed]="one.signed ?? []"
+      />
     </core-document-page>
   `,
   styleUrl: './contract.scss',

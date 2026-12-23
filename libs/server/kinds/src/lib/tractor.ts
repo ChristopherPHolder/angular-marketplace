@@ -117,6 +117,43 @@ export const tractor: ListingType = {
             { field: 'consumption', usual: 14, better: 'less' },
           ],
         }),
+        shown('calculators/running-costs', {
+          title: 'Lo que cuesta trabajar con él',
+          asks: [
+            {
+              name: 'hours',
+              label: 'Horas de trabajo al año',
+              unit: 'h',
+              standard: 500,
+              min: 50,
+              max: 2_000,
+              step: 50,
+            },
+            {
+              name: 'fuel',
+              label: 'Un litro de gasóleo agrícola',
+              unit: 'money',
+              standard: 1.05,
+              min: 0.5,
+              max: 2.5,
+              step: 0.05,
+            },
+          ],
+          costs: [
+            {
+              name: 'Gasóleo',
+              field: 'consumption',
+              usual: 14,
+              uses: 'hours',
+              priceFrom: 'fuel',
+            },
+            { name: 'Aceite y filtros', amount: 380, uses: 'hours', per: 500 },
+            { name: 'Neumáticos', amount: 3_600, uses: 'hours', per: 4_000 },
+            { name: 'Seguro', amount: 340 },
+          ],
+          losesEachYear: 9,
+          note: 'El seguro y el taller son lo que paga la mayoría. Los tuyos pueden ser otros.',
+        }),
       ),
       beside(
         shown('scales/wear-meter', {

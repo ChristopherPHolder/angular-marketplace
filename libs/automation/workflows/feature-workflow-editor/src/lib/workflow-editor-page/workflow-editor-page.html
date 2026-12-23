@@ -5,44 +5,46 @@
     >
     @if (workflow.hasValue()) {
       @let one = workflow.value();
-      <core-page-heading [heading]="editing.details()?.name ?? one.name">
-        <ds-badge
-          [tone]="one.status === 'on' ? 'success' : 'neutral'"
-          [dot]="true"
-          >{{
-            (one.status === 'on'
-              ? 'On'
-              : one.version
-                ? 'Off'
-                : 'Not published yet'
-            ) | text
-          }}</ds-badge
-        >
-        @if (canManage() && one.version && one.status !== 'archived') {
-          @if (one.status === 'on' && choices.isByHand()) {
+      <core-page-heading [heading]="editing.details()?.name ?? one.name"
+        ><div class="state">
+          <ds-badge
+            [tone]="one.status === 'on' ? 'success' : 'neutral'"
+            [dot]="true"
+            >{{
+              (one.status === 'on'
+                ? 'On'
+                : one.version
+                  ? 'Off'
+                  : 'Not published yet'
+              ) | text
+            }}</ds-badge
+          >
+          @if (canManage() && one.version && one.status !== 'archived') {
+            @if (one.status === 'on' && choices.isByHand()) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                [disabled]="changing.isBusy()"
+                (click)="start(one)"
+              >
+                <ds-icon name="play" />{{ 'Start it now' | text }}
+              </button>
+            }
             <button
               dsButton
               type="button"
               variant="secondary"
               [disabled]="changing.isBusy()"
-              (click)="start(one)"
+              (click)="switch(one)"
             >
-              <ds-icon name="play" />{{ 'Start it now' | text }}
+              {{
+                (one.status === 'on' ? 'Switch it off' : 'Switch it on') | text
+              }}
             </button>
           }
-          <button
-            dsButton
-            type="button"
-            variant="secondary"
-            [disabled]="changing.isBusy()"
-            (click)="switch(one)"
-          >
-            {{
-              (one.status === 'on' ? 'Switch it off' : 'Switch it on') | text
-            }}
-          </button>
-        }
-      </core-page-heading>
+        </div></core-page-heading
+      >
       @if (news(); as text) {
         <ds-alert tone="success">
           {{ text | text }}
@@ -57,66 +59,58 @@
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
       <div class="bar">
-        @if (canManage()) {
+        <ds-toolbar [label]="'What to do with the workflow' | text">
+          @if (canManage()) {
+            <button
+              dsToolbarButton
+              [attr.aria-label]="'Undo' | text"
+              [dsTooltip]="'Undo' | text"
+              [disabled]="!editing.canUndo()"
+              (click)="editing.undo()"
+            >
+              <ds-icon name="returns" />
+            </button>
+            <button
+              dsToolbarButton
+              [attr.aria-label]="'Redo' | text"
+              [dsTooltip]="'Redo' | text"
+              [disabled]="!editing.canRedo()"
+              (click)="editing.redo()"
+            >
+              <ds-icon class="mirrored" name="returns" />
+            </button>
+            <button dsToolbarButton (click)="tidyUp()">
+              {{ 'Tidy up' | text }}
+            </button>
+          }
           <button
-            dsButton
-            type="button"
-            variant="ghost"
-            iconOnly
-            [attr.aria-label]="'Undo' | text"
-            [title]="'Undo' | text"
-            [disabled]="!editing.canUndo()"
-            (click)="editing.undo()"
+            dsToolbarButton
+            [pressed]="shown() === 'try'"
+            (click)="show({ kind: 'try' })"
           >
-            <ds-icon name="returns" />
+            {{ 'Try it out' | text }}
           </button>
-          <button
-            dsButton
-            type="button"
-            variant="ghost"
-            iconOnly
-            [attr.aria-label]="'Redo' | text"
-            [title]="'Redo' | text"
-            [disabled]="!editing.canRedo()"
-            (click)="editing.redo()"
+          @if (canManage()) {
+            <button
+              dsToolbarButton
+              [pressed]="shown() === 'details'"
+              (click)="show({ kind: 'details' })"
+            >
+              {{ 'Settings' | text }}
+            </button>
+          }
+          <a
+            dsToolbarItem
+            [coreMarketLink]="'automation/workflows/' + one.id + '/versions'"
+            >{{ 'Versions' | text }}</a
           >
-            <ds-icon class="mirrored" name="returns" />
-          </button>
-          <button dsButton type="button" variant="ghost" (click)="tidyUp()">
-            {{ 'Tidy up' | text }}
-          </button>
-        }
-        <button
-          dsButton
-          type="button"
-          variant="ghost"
-          (click)="show({ kind: 'try' })"
-        >
-          {{ 'Try it out' | text }}
-        </button>
-        @if (canManage()) {
-          <button
-            dsButton
-            type="button"
-            variant="ghost"
-            (click)="show({ kind: 'details' })"
+          <a
+            dsToolbarItem
+            coreMarketLink="automation/runs"
+            [marketLinkParams]="{ workflowId: one.id }"
+            >{{ 'Runs' | text }}</a
           >
-            {{ 'Settings' | text }}
-          </button>
-        }
-        <a
-          dsButton
-          variant="ghost"
-          [coreMarketLink]="'automation/workflows/' + one.id + '/versions'"
-          >{{ 'Versions' | text }}</a
-        >
-        <a
-          dsButton
-          variant="ghost"
-          coreMarketLink="automation/runs"
-          [marketLinkParams]="{ workflowId: one.id }"
-          >{{ 'Runs' | text }}</a
-        >
+        </ds-toolbar>
         @if (canManage()) {
           <p role="status" [class.failed]="editing.state() === 'failed'">
             @switch (editing.state()) {

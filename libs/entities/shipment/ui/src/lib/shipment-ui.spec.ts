@@ -5,7 +5,6 @@ import { shipmentMother } from '@marketplace/entities/shipment/testing';
 import { screen } from '@testing-library/dom';
 import { ShipmentCard } from './shipment-card/shipment-card';
 import { ShipmentLabel } from './shipment-label/shipment-label';
-import { ShipmentSkeleton } from './shipment-skeleton/shipment-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a delivery', () => {
@@ -22,21 +21,6 @@ describe('the views of a delivery', () => {
     mount(ShipmentLabel);
 
     expect(await screen.findByText('Being prepared')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ShipmentSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading deliveries');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

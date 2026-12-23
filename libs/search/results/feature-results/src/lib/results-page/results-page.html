@@ -9,10 +9,7 @@
     />
   </ng-template>
   <ng-template coreSlot="filters" use="default">
-    <search-results-page-filters
-      [filters]="filters()"
-      (filtersChange)="show($event)"
-    />
+    <core-search-filters [filters]="filters()" (filtersChange)="show($event)" />
   </ng-template>
   <ng-template coreSlot="main" use="default">
     <core-list-toolbar
@@ -31,7 +28,7 @@
       />
     } @else if (search.result(); as result) {
       @if (result.items.length) {
-        <search-results-page-counts
+        <core-search-counts
           [facets]="result.facets"
           [filters]="filters()"
           (filtersChange)="show($event)"

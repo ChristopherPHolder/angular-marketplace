@@ -19,7 +19,7 @@ import {
   SegmentedControl,
   SegmentedOption,
 } from '@marketplace/design-system/segmented-control';
-import { VenueEventSkeleton } from '@marketplace/entities/venue-event/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { addDays, addMonths, toDay } from '@marketplace/toolkit/dates';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 import { inTheWay } from '@marketplace/venues/events/util';
@@ -53,6 +53,7 @@ const TO_COME = 'draft,announced,on-sale,paused';
     ListEmpty,
     ListPages,
     ListToolbar,
+    LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
@@ -60,7 +61,6 @@ const TO_COME = 'draft,announced,on-sale,paused';
     SegmentedOption,
     Slot,
     TextPipe,
-    VenueEventSkeleton,
   ],
   templateUrl: './events-page.html',
   styleUrl: './events-page.scss',

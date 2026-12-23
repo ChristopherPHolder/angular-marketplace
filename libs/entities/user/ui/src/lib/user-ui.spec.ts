@@ -5,7 +5,6 @@ import { userMother } from '@marketplace/entities/user/testing';
 import { screen } from '@testing-library/dom';
 import { UserCard } from './user-card/user-card';
 import { UserLabel } from './user-label/user-label';
-import { UserSkeleton } from './user-skeleton/user-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a person', () => {
@@ -22,21 +21,6 @@ describe('the views of a person', () => {
     mount(UserLabel);
 
     expect(await screen.findByText('Active')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(UserSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading people');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -20,14 +20,14 @@ import {
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
+  ListingFacts,
   ListingLabel,
+  ListingPictures,
+  ListingStory,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { ListingDetailsPageFacts } from '../listing-details-page-facts/listing-details-page-facts';
-import { ListingDetailsPageMedia } from '../listing-details-page-media/listing-details-page-media';
-import { ListingDetailsPageStory } from '../listing-details-page-story/listing-details-page-story';
 
 /** How something is sold for these to make sense, and the widget that does the same. */
 const BUYING: Readonly<
@@ -64,9 +64,9 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     ListingCollection,
-    ListingDetailsPageFacts,
-    ListingDetailsPageMedia,
-    ListingDetailsPageStory,
+    ListingFacts,
+    ListingPictures,
+    ListingStory,
     ListingLabel,
     ListingTitlePipe,
     LoadFailure,

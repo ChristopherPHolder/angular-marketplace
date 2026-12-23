@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { InstalledAppCard } from './installed-app-card/installed-app-card';
 import { InstalledAppLabel } from './installed-app-label/installed-app-label';
 import { InstalledAppRow } from './installed-app-row/installed-app-row';
-import { InstalledAppSkeleton } from './installed-app-skeleton/installed-app-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an installed app', () => {
@@ -43,21 +42,6 @@ describe('the views of an installed app', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-installed-app-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(InstalledAppSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading installed apps');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

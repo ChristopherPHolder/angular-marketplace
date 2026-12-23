@@ -312,7 +312,7 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         description,
         previousPrice: isReduced ? demo.money(Math.ceil(price.amount * (1.08 + chance.next() * 0.2))) : undefined,
         location: { city: city.name, country: city.country, coordinates: near(city.coordinates, chance) },
-        quantity: status === 'sold' ? 0 : price.amount < 200 && per === 'once' ? chance.between(1, 12) : 1,
+        quantity: status === 'sold' ? 0 : price.amount < 200 && per === 'once' ? chance.between(1, 12) * (attributes['price-steps'] ? 40 : 1) : 1,
         rating: chance.happens(0.5) ? chance.between(32, 50) / 10 : undefined,
         reviews: Math.round(chance.mostlyLow(0, 60)),
         views: Math.round(chance.mostlyLow(8, 6_000)),

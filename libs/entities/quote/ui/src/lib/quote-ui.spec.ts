@@ -5,7 +5,6 @@ import { quoteMother } from '@marketplace/entities/quote/testing';
 import { screen } from '@testing-library/dom';
 import { QuoteCard } from './quote-card/quote-card';
 import { QuoteLabel } from './quote-label/quote-label';
-import { QuoteSkeleton } from './quote-skeleton/quote-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a quote', () => {
@@ -22,21 +21,6 @@ describe('the views of a quote', () => {
     mount(QuoteLabel);
 
     expect(await screen.findByText('Requested')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(QuoteSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading quotes');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/product/calculators/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/product/basics/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

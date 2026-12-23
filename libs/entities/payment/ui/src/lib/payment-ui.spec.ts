@@ -5,7 +5,6 @@ import { paymentMother } from '@marketplace/entities/payment/testing';
 import { screen } from '@testing-library/dom';
 import { PaymentCard } from './payment-card/payment-card';
 import { PaymentLabel } from './payment-label/payment-label';
-import { PaymentSkeleton } from './payment-skeleton/payment-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a payment', () => {
@@ -22,21 +21,6 @@ describe('the views of a payment', () => {
     mount(PaymentLabel);
 
     expect(await screen.findByText('In progress')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(PaymentSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading payments');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

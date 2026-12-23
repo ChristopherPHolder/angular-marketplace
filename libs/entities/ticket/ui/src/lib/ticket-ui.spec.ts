@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { TicketCard } from './ticket-card/ticket-card';
 import { TicketLabel } from './ticket-label/ticket-label';
 import { TicketRow } from './ticket-row/ticket-row';
-import { TicketSkeleton } from './ticket-skeleton/ticket-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a ticket', () => {
@@ -34,21 +33,6 @@ describe('the views of a ticket', () => {
     mount(TicketLabel);
 
     expect(await screen.findByText('Held for a moment')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(TicketSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading tickets');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

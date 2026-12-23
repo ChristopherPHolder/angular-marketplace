@@ -1,0 +1,28 @@
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3) calc(var(--space) * 8);
+  align-items: end;
+  margin: calc(var(--space) * 6) 0 calc(var(--space) * 4);
+}
+
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.count dd {
+  font: 600 2.25rem / 1 var(--font-heading);
+}
+
+p {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}

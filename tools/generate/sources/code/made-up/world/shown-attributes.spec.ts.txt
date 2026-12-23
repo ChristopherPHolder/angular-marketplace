@@ -90,7 +90,7 @@ describe(exampleValue, () => {
   it('takes what belongs together, and starts again after the last one', () => {
     expect(
       [0, 1, 2].map((which) =>
-        exampleValue([84_000, 31_500], which, { currency: 'CHF', today }),
+        exampleValue([84_000, 31_500], which, { price, today }),
       ),
     ).toEqual([84_000, 31_500, 84_000]);
   });
@@ -98,10 +98,24 @@ describe(exampleValue, () => {
   it('writes amounts in the currency of the market', () => {
     const deposit = { amount: 300, currency: 'EUR' };
 
-    expect(exampleValue([deposit], 0, { currency: 'CHF', today })).toEqual({
+    expect(
+      exampleValue([deposit], 0, {
+        price: { ...price, currency: 'CHF' },
+        today,
+      }),
+    ).toEqual({
       amount: 300,
       currency: 'CHF',
     });
+  });
+
+  it('asks less for many than for one', () => {
+    const steps = ['10 | -10%', '50 | -25%'];
+
+    expect(exampleValue([steps], 0, { price, today })).toEqual([
+      '10 | 900.00',
+      '50 | 750.00',
+    ]);
   });
 });
 

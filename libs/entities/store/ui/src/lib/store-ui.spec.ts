@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { StoreCard } from './store-card/store-card';
 import { StoreLabel } from './store-label/store-label';
 import { StoreRow } from './store-row/store-row';
-import { StoreSkeleton } from './store-skeleton/store-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a store', () => {
@@ -34,21 +33,6 @@ describe('the views of a store', () => {
     mount(StoreLabel);
 
     expect(await screen.findByText('Planned')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(StoreSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading stores');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

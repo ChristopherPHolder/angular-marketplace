@@ -1,0 +1,9 @@
+.group {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+
+h3 {
+  margin: 0 0 calc(var(--space) * 3);
+  font-size: 1rem;
+}

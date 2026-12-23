@@ -5,7 +5,6 @@ import { clientMother } from '@marketplace/entities/client/testing';
 import { screen } from '@testing-library/dom';
 import { ClientCard } from './client-card/client-card';
 import { ClientLabel } from './client-label/client-label';
-import { ClientSkeleton } from './client-skeleton/client-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a client', () => {
@@ -22,21 +21,6 @@ describe('the views of a client', () => {
     mount(ClientLabel);
 
     expect(await screen.findByText('Trial')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ClientSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading clients');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

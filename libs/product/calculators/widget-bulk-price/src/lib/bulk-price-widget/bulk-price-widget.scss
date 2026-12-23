@@ -1,0 +1,32 @@
+td,
+th[scope='row'] {
+  font-variant-numeric: tabular-nums;
+}
+
+.now > * {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  font-weight: 600;
+}
+
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3) calc(var(--space) * 5);
+  align-items: center;
+  margin-block-start: calc(var(--space) * 5);
+}
+
+p {
+  margin: 0;
+}
+
+strong {
+  font: 600 1.5rem / 1.2 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-block-start: calc(var(--space) * 4);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}

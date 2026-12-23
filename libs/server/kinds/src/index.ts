@@ -10,11 +10,14 @@
  * `@marketplace/sources/made-up/world`.
  */
 export * from './lib/parts';
+export { car } from './lib/car';
 export { farmImplement } from './lib/farm-implement';
 export { furniture } from './lib/furniture';
 export { grocery } from './lib/grocery';
 export { shoe } from './lib/shoe';
+export { solarPanel } from './lib/solar-panel';
 export { ticket } from './lib/ticket';
+export { tiles } from './lib/tiles';
 export { tractor } from './lib/tractor';
 export { watch } from './lib/watch';
 export { tractorAtHome } from './lib/tractor-at-home';

@@ -15,6 +15,7 @@
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/localization/util": "0.0.1",
     "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/permissions/util": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
@@ -28,8 +29,9 @@
     "@marketplace/design-system/rule-builder": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/entities/workflow/model": "0.0.1",
-    "@marketplace/core/navigation/data-access": "0.0.1"
+    "@marketplace/design-system/toolbar": "0.0.1",
+    "@marketplace/design-system/tooltip": "0.0.1",
+    "@marketplace/entities/workflow/model": "0.0.1"
   },
   "sideEffects": false,
   "private": true

@@ -49,6 +49,20 @@ describe(createDemoWorkflowSource, () => {
     expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
   });
 
+  it('did something else before, and still does what was published last', async () => {
+    const { items } = await setup().list({ pageSize: 200 });
+    const flows = items.filter(
+      ({ kind, versions }) => kind === 'flow' && versions.length > 1,
+    );
+
+    expect(flows.length).toBeGreaterThan(3);
+    for (const { definition, version, versions } of flows) {
+      expect(versions.map(({ number }) => number)).toContain(version);
+      expect(versions.at(-1)?.definition).toEqual(definition);
+      expect(versions.at(-2)?.definition).not.toEqual(definition);
+    }
+  });
+
   it('finds them in the order asked for, and leaves out what is missing', async () => {
     const found = await setup().find(['demo:2', '1', 'demo:9999']);
 

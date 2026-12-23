@@ -1,0 +1,59 @@
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: calc(var(--space) * 6) calc(var(--space) * 4);
+}
+
+p {
+  margin: 0;
+}
+
+.total strong {
+  font: 600 2rem / 1.1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.total span,
+.note {
+  color: var(--color-text-muted);
+}
+
+.total span {
+  display: block;
+}
+
+.note {
+  margin-block-end: calc(var(--space) * 3);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0 0 calc(var(--space) * 5);
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space) calc(var(--space) * 3);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+i {
+  grid-column: 1 / -1;
+  min-inline-size: 2px;
+  block-size: 6px;
+  border-radius: 99px;
+  background: var(--color-primary);
+  transition: inline-size var(--motion);
+}

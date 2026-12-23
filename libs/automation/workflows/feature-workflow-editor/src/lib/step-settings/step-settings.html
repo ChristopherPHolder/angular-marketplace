@@ -2,10 +2,12 @@
   <h2>{{ kind()?.label | text }}</h2>
   <p>{{ kind()?.about | text }}</p>
 </header>
-@for (problem of problems(); track problem.text) {
-  <ds-alert [tone]="problem.level === 'error' ? 'danger' : 'info'">{{
-    problem | phrase
-  }}</ds-alert>
+@for (group of problems(); track group.tone) {
+  <ds-alert [tone]="group.tone">
+    @for (problem of group.problems; track $index) {
+      <p>{{ problem | phrase }}</p>
+    }
+  </ds-alert>
 }
 <core-schema-form
   [schema]="schema()"

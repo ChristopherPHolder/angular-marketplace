@@ -52,7 +52,7 @@ export interface BagLine {
 export interface BagItem extends BagLine {
   /** Of the line: two sizes of one listing are two lines. */
   readonly id: string;
-  /** With the price, the stock and the picture of the version. */
+  /** With the price for that many, and the stock and picture of the version. */
   readonly listing: Listing;
   /** What people call the version, such as \`Moss, M\`. */
   readonly version?: string;
@@ -67,13 +67,13 @@ export function bagItems(lines: readonly BagLine[], listings: readonly Listing[]
   return lines.flatMap((line) => {
     const listing = listings.find(({ id }) => id === line.listingId);
     if (!listing) return [];
-    const item = { ...line, id: lineId(line), listing };
+    const item = { ...line, id: lineId(line), listing: atQuantity(listing, line.quantity) };
     const variants = listingVariants(listing);
     if (!variants.length) return [item];
     // Whoever added it without one saw the first that is left.
     const variant = line.variant ? variants.find(({ id }) => id === line.variant) : chosenVariant(listing);
     const version = variant && Object.values(variant.options).join(', ');
-    return variant ? [{ ...item, version, listing: asVariant(listing, variant) }] : [];
+    return variant ? [{ ...item, version, listing: asVariant(item.listing, variant) }] : [];
   });
 }
 

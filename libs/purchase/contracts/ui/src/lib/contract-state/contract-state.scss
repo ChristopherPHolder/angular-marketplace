@@ -1,0 +1,33 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+
+li.signed ds-icon {
+  color: var(--color-success);
+}
+
+li > div {
+  display: grid;
+}
+
+strong {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}

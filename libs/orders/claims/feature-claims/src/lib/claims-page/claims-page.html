@@ -34,7 +34,11 @@
         (retry)="again()"
       />
     } @else {
-      <entity-claim-skeleton like="card" [count]="3" />
+      <ds-loading-state
+        like="summary"
+        [count]="3"
+        [label]="'Loading claims' | text"
+      />
     }
   </ng-template>
 </core-page-layout>

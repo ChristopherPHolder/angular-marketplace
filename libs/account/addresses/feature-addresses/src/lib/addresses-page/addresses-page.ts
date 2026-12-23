@@ -15,7 +15,7 @@ import { Drawer } from '@marketplace/design-system/drawer';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { Address } from '@marketplace/entities/address/model';
-import { AddressSkeleton } from '@marketplace/entities/address/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { AddressesPageList } from '../addresses-page-list/addresses-page-list';
 
 /** Where we send things, and where the invoice goes. */
@@ -23,7 +23,7 @@ import { AddressesPageList } from '../addresses-page-list/addresses-page-list';
   selector: 'account-addresses-page',
   imports: [
     AddressForm,
-    AddressSkeleton,
+    LoadingState,
     AddressesPageList,
     Alert,
     Button,

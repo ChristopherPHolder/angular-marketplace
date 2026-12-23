@@ -5,7 +5,6 @@ import { orderMother } from '@marketplace/entities/order/testing';
 import { screen } from '@testing-library/dom';
 import { OrderCard } from './order-card/order-card';
 import { OrderLabel } from './order-label/order-label';
-import { OrderSkeleton } from './order-skeleton/order-skeleton';
 import { OrderTile } from './order-tile/order-tile';
 import { provideRouter } from '@angular/router';
 
@@ -34,21 +33,6 @@ describe('the views of an order', () => {
     mount(OrderLabel);
 
     expect(await screen.findByText('Ordered')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(OrderSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading orders');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

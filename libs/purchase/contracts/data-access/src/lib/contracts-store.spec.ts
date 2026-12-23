@@ -4,38 +4,36 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideOfferRepositoryFake } from '@marketplace/entities/offer/testing';
-import {
-  OrderRepositoryFake,
-  orderMother,
-  provideOrderRepositoryFake,
-} from '@marketplace/entities/order/testing';
+import { provideOrderRepositoryFake } from '@marketplace/entities/order/testing';
 import { ContractsStore } from './contracts-store';
 
+const PATH = 'markets/wheels/areas/purchase/contracts/demo:7';
+
 describe(ContractsStore, () => {
-  it('counts the ones that fit', async () => {
-    const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(4));
-
-    const count = TestBed.runInInjectionContext(() => store.count());
-
-    await expect.poll(count).toBe(4);
-  });
-
-  it('sends what somebody filled in', async () => {
+  it('loads nothing until it knows which one', async () => {
     const { store, api } = createStore();
 
-    await store.send('sign-a-contract', { note: 'Tuesday, please' }, 'demo:7');
+    const contract = TestBed.runInInjectionContext(() =>
+      store.contract(() => undefined),
+    );
+    await TestBed.tick();
+
+    expect(contract.hasValue()).toBe(false);
+    expect(api.writes).toEqual([]);
+  });
+
+  it('signs, and adds what is missing', async () => {
+    const { store, api } = createStore();
+    api
+      .onPost(`${PATH}/signatures`, { id: 'demo:7' })
+      .onPost(`${PATH}/additions`, { id: 'demo:7' });
+
+    await store.sign('demo:7', { name: 'Ada', place: 'Eastmere' });
+    await store.add('demo:7', 'With both keys');
 
     expect(api.writes).toMatchObject([
-      {
-        path: 'markets/wheels/requests',
-        body: {
-          kind: 'purchase/contracts/sign-a-contract',
-          about: 'demo:7',
-          answers: { note: 'Tuesday, please' },
-        },
-      },
+      { path: `${PATH}/signatures`, body: { name: 'Ada', place: 'Eastmere' } },
+      { path: `${PATH}/additions`, body: { text: 'With both keys' } },
     ]);
   });
 
@@ -45,13 +43,11 @@ describe(ContractsStore, () => {
         provideMarket({ market: 'wheels' }),
         provideApiClientFake(),
         provideOrderRepositoryFake(),
-        provideOfferRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(ContractsStore),
       api: TestBed.inject(ApiClientFake),
-      orderFake: TestBed.inject(OrderRepositoryFake),
     };
   }
 });

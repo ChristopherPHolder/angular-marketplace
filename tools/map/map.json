@@ -357,6 +357,7 @@
     {
       "name": "purchase",
       "purpose": "Commit and pay",
+      "server": { "entities": ["seller", "address"] },
       "core": [],
       "domains": [
         {
@@ -457,11 +458,15 @@
         },
         {
           "name": "contracts",
-          "pages": ["sales contract", "sign a contract"],
+          "pages": ["sales contract"],
           "widgets": ["contract status"],
           "uses": [],
-          "entities": ["order", "offer"],
-          "access": "signed-in"
+          "entities": ["order"],
+          "access": "signed-in",
+          "util": true,
+          "core": ["documents"],
+          "needs": ["api", "configuration", "documents", "localization"],
+          "parts": ["contract state", "contract addition", "contract signature"]
         },
         {
           "name": "taxes",
@@ -1628,10 +1633,23 @@
             "running costs",
             "quantity needed",
             "bulk price",
-            "return on investment"
+            "return on investment",
+            "range by conditions",
+            "scaled amounts"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "util": true,
+          "asks": "browser",
+          "parts": ["number questions"],
+          "needs": [
+            "configuration",
+            "catalog",
+            "localization",
+            "charts",
+            "forms",
+            "documents"
+          ]
         },
         {
           "name": "advice",
@@ -3301,7 +3319,8 @@
           "pages": ["runs", "run"],
           "widgets": ["failed runs"],
           "uses": ["workflows"],
-          "entities": ["workflow-run"],
+          "shows": ["workflows"],
+          "entities": ["workflow-run", "workflow"],
           "parts": ["run list", "run steps"]
         },
         {
@@ -3806,7 +3825,16 @@
             "choose a page template"
           ],
           "widgets": ["layout preview", "screen size preview"],
-          "parts": ["layout choice", "page outline"],
+          "parts": [
+            "arrangement editor",
+            "fallback form",
+            "group drawer",
+            "group editor",
+            "layout choice",
+            "page outline",
+            "viewer choice",
+            "widget drawer"
+          ],
           "uses": ["markets", "widget-library"],
           "needs": ["configuration", "layout", "widgets", "localization"],
           "shows": ["markets", "widget-library"],
@@ -4845,6 +4873,7 @@
         "frame layout",
         "section",
         "layout settings",
+        "when form",
         "record heading",
         "arrangement",
         "page skeleton",
@@ -4909,8 +4938,10 @@
       "name": "search",
       "group": "page",
       "purpose": "Queries, filters and results, whichever search engine answers",
-      "libraries": ["contract", "data-access", "util", "testing"],
-      "uses": ["api", "catalog", "configuration"]
+      "libraries": ["ui", "contract", "data-access", "util", "testing"],
+      "uses": ["api", "catalog", "configuration"],
+      "interactions": ["applying-filters"],
+      "components": ["search filters", "filter fields", "search counts"]
     },
     {
       "name": "media",
@@ -6341,8 +6372,8 @@
       "name": "entities",
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
-      "core": ["api", "editor"],
-      "entities": ["article", "guide", "order", "payment"]
+      "core": ["api", "editor", "configuration", "selling"],
+      "entities": ["article", "guide", "listing", "order", "payment"]
     },
     {
       "name": "publishing",
@@ -6685,7 +6716,7 @@
       "table"
     ]
   },
-  "entityViews": ["card", "label", "skeleton"],
+  "entityViews": ["card", "label"],
   "pageParts": {
     "list": ["page", "row", "table", "details"],
     "form": ["page", "section 1", "section 2", "summary"],

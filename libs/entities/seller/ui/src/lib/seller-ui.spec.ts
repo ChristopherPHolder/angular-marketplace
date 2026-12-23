@@ -5,7 +5,6 @@ import { sellerMother } from '@marketplace/entities/seller/testing';
 import { screen } from '@testing-library/dom';
 import { SellerCard } from './seller-card/seller-card';
 import { SellerLabel } from './seller-label/seller-label';
-import { SellerSkeleton } from './seller-skeleton/seller-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a seller', () => {
@@ -33,21 +32,6 @@ describe('the views of a seller', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-seller-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(SellerSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading sellers');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

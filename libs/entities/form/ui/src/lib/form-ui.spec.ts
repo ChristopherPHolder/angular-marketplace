@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { FormCard } from './form-card/form-card';
 import { FormLabel } from './form-label/form-label';
 import { FormRow } from './form-row/form-row';
-import { FormSkeleton } from './form-skeleton/form-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a form', () => {
@@ -34,21 +33,6 @@ describe('the views of a form', () => {
     mount(FormLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(FormSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading forms');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

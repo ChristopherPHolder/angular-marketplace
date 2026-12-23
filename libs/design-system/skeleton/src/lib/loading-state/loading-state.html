@@ -23,6 +23,13 @@
             <ds-skeleton shape="block" [ratio]="size() ?? '4 / 3'" />
             <ds-skeleton [lines]="2" />
           }
+          @case ('summary') {
+            <div class="lead">
+              <ds-skeleton shape="block" width="2.5rem" height="2.5rem" />
+              <ds-skeleton />
+            </div>
+            <ds-skeleton [lines]="3" />
+          }
           @case ('tile') {
             <ds-skeleton shape="block" [ratio]="size() ?? '1'" />
           }

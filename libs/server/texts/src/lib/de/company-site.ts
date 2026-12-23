@@ -107,8 +107,6 @@ export const companySite: Words = {
   Leadership: 'Leitung',
   'Lioba works in customer service and brings to the board what goes wrong every day.':
     'Lioba arbeitet im Kundenservice und bringt in den Aufsichtsrat, was jeden Tag schiefgeht.',
-  'Loading applicants': 'Bewerbungen werden geladen',
-  'Loading jobs': 'Stellen werden geladen',
   'Loading pictures': 'Bilder werden geladen',
   'Loading press releases': 'Pressemitteilungen werden geladen',
   Logistics: 'Logistik',

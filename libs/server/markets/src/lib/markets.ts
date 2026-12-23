@@ -1,5 +1,6 @@
 import { encoreRow } from './encore-row';
 import { handrail } from './handrail';
+import { harbourLane } from './harbour-lane';
 import { learnwright } from './learnwright';
 import { lotAndLinden } from './lot-and-linden';
 import { MarketDefinition } from './market-definition';
@@ -22,4 +23,5 @@ export const markets: readonly MarketDefinition[] = [
   learnwright,
   stockroom,
   handrail,
+  harbourLane,
 ];

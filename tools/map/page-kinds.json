@@ -62,7 +62,6 @@
   "purchase/subscriptions/subscription": "detail",
   "purchase/escrow/escrow-status": "list",
   "purchase/contracts/sales-contract": "detail",
-  "purchase/contracts/sign-a-contract": "form",
   "orders/overview/my-purchases": "overview",
   "orders/protection/buyer-protection": "overview",
   "orders/history/orders": "list",

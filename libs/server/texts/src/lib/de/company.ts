@@ -20,10 +20,6 @@ export const company: Words = {
   'It can’t end before it starts': 'Das Ende kann nicht vor dem Anfang liegen',
   'It is open twice at the same time':
     'Es ist zur selben Zeit zweimal geöffnet',
-  'Loading items': 'Artikel werden geladen',
-  'Loading segments': 'Segmente werden geladen',
-  'Loading stores': 'Filialen werden geladen',
-  'Loading tasks': 'Aufgaben werden geladen',
   'Nobody can approve it without a description':
     'Ohne Beschreibung kann das niemand freigeben',
   'One of the conditions has no value': 'Einer der Bedingungen fehlt der Wert',

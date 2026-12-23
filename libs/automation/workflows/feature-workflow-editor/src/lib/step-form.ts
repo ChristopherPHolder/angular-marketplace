@@ -103,7 +103,7 @@ function fieldsOf(
       return [
         {
           name: USES,
-          label: 'What it does',
+          label: 'What this step does',
           type: 'choice',
           required: true,
           options: toChoose(choices.actions),

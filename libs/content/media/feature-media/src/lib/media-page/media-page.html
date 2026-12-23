@@ -107,7 +107,11 @@
             (retry)="files.reload()"
           />
         } @else {
-          <entity-media-asset-skeleton like="card" [count]="6" />
+          <ds-loading-state
+            like="card"
+            [count]="6"
+            [label]="'Loading' | text"
+          />
         }
       </div>
     </div>

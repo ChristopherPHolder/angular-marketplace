@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { MarketCard } from './market-card/market-card';
 import { MarketHeader } from './market-header/market-header';
 import { MarketLabel } from './market-label/market-label';
-import { MarketSkeleton } from './market-skeleton/market-skeleton';
 import { MarketSummary } from './market-summary/market-summary';
 import { MarketTile } from './market-tile/market-tile';
 import { provideRouter } from '@angular/router';
@@ -51,21 +50,6 @@ describe('the views of a market', () => {
 
     expect(await screen.findAllByText('Comet')).toBeTruthy();
     expect(screen.queryByText('undefined')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(MarketSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading markets');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

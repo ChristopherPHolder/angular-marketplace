@@ -1,7 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   ApiClientFake,
   provideApiClientFake,
@@ -15,6 +13,8 @@ import {
   FiltersSeed,
   provideFiltersFakes,
 } from '@marketplace/search/filters/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { FilterPanelWidget } from '../filter-panel-widget/filter-panel-widget';
 
 const listings = [

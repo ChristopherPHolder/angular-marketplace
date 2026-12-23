@@ -1,6 +1,5 @@
 /** Lists that come from the search engine: what somebody looked for, narrowed down by what the market's catalog asks. */
 import { entityOf } from './about.mjs';
-import { filterFields } from './filter-fields.mjs';
 import { arranged } from './arranged.mjs';
 import { component, describePage, headingOf, spec } from './pages.mjs';
 
@@ -20,7 +19,6 @@ const ORDERS = `const ORDERS: readonly ListOrder[] = [
 export function searchedParts({ domain, page }) {
   const { always } = SEARCHED[page.configName];
   const name = page.className;
-  const prefix = `${domain.areaName}-${page.slug}-page`;
   const isSearch = !always;
   return [
     component({
@@ -39,7 +37,7 @@ export function searchedParts({ domain, page }) {
     }
   </ng-template>
   <ng-template coreSlot="filters" use="default">
-    <${prefix}-filters [filters]="filters()" (filtersChange)="show($event)" />
+    <core-search-filters [filters]="filters()" (filtersChange)="show($event)" />
   </ng-template>
   <ng-template coreSlot="main" use="default">
     <core-list-toolbar
@@ -55,7 +53,7 @@ export function searchedParts({ domain, page }) {
       <core-error-message message="We couldn’t search just now" (retry)="search.reload()" />
     } @else if (search.result(); as result) {
       @if (result.items.length) {
-        <${prefix}-counts [facets]="result.facets" [filters]="filters()" (filtersChange)="show($event)" />
+        <core-search-counts [facets]="result.facets" [filters]="filters()" (filtersChange)="show($event)" />
         <div class="results" [attr.aria-busy]="search.isLoading()">
           ${arranged(entityOf('listing'), 'grid', { items: 'result.items', label: "'What we found'", link: 'listing/details' })}
         </div>
@@ -86,111 +84,6 @@ export function searchedParts({ domain, page }) {
   protected async clear(): Promise<void> {
     await this.search.search('');
     this.show({});
-  }`,
-    }),
-    component({
-      name: `${name}Filters`,
-      doc: 'What the catalog of the market lets people choose by. Where no template folds them away on a phone, they do so themselves.',
-      template: `<button type="button" dsButton variant="secondary" class="toggle" [attr.aria-expanded]="isOpen()" (click)="isOpen.set(!isOpen())">
-  <ds-icon name="filter" />
-  {{ 'Filters' | text }}
-  @if (count()) {
-    <ds-badge tone="primary" variant="solid">{{ count() }}</ds-badge>
-  }
-</button>
-<form [class.open]="isOpen()" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="filtersChange.emit($event)">
-  <${prefix}-filter-fields [draft]="draft.draft()" (changed)="draft.change($event)" />
-  <div class="buttons">
-    @if (draft.needsButton() && draft.hasChanges()) {
-      <button type="submit" dsButton>{{ 'Show these' | text }}</button>
-    }
-    @if (count()) {
-      <button type="button" dsButton variant="ghost" (click)="filtersChange.emit({})">{{ 'Clear all' | text }}</button>
-    }
-  </div>
-</form>`,
-      styles: `form { display: grid; gap: calc(var(--space) * 5); }
-.toggle { display: none; }
-.buttons { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
-@media (width < 60rem) {
-  :host-context([data-slot='filters']) .toggle { display: inline-flex; }
-  :host-context([data-slot='filters']) form { margin-block-start: calc(var(--space) * 4); &:not(.open) { display: none; } }
-}`,
-      members: `  readonly filters = input.required<FilterValues>();
-  readonly filtersChange = output<FilterValues>();
-
-  protected readonly isOpen = signal(false);
-  protected readonly count = computed(() => Object.values(this.filters()).filter(isFilterSet).length);`,
-    }),
-    filterFields(`${name}FilterFields`),
-    component({
-      name: `${name}Counts`,
-      doc: 'What most of the results are, and how many: one press narrows them down.',
-      template: `<ds-chip-group scrolling [label]="'Narrow it down' | text">
-  @for (option of options(); track option.name + option.value) {
-    <ds-chip selectable [selected]="option.isChosen" (selectedChange)="toggle(option)">
-      @if (option.attribute; as attribute) {
-        <core-field surface="table-cell" [attribute]="attribute" [value]="option.value" />
-      } @else {
-        {{ option.label | text }}
-      }
-      <small>{{ option.count | number }}</small>
-    </ds-chip>
-  }
-</ds-chip-group>`,
-      styles: `:host { display: block; margin-block-end: calc(var(--space) * 5); }
-small { color: var(--color-text-muted); }`,
-      before: `const MOST = 8;
-
-interface CountedOption {
-  readonly name: string;
-  readonly value: string;
-  readonly count: number;
-  readonly isChosen: boolean;
-  readonly label: string;
-  /** What the catalog says about it. Countries and languages are codes, and only their field knows the name. */
-  readonly attribute?: AttributeDefinition;
-}`,
-      members: `  readonly facets = input.required<readonly Facet[]>();
-  readonly filters = input.required<FilterValues>();
-  readonly filtersChange = output<FilterValues>();
-
-  private readonly catalog = inject(MarketStore).configuration().catalog;
-
-  protected readonly options = computed(() =>
-    this.facets()
-      .flatMap(({ name, options }) =>
-        options.map(({ value, count }): CountedOption => ({
-          name,
-          value,
-          count,
-          isChosen: this.chosenIn(name).includes(value),
-          label: name === 'type' ? (this.catalog[value]?.label ?? value) : value,
-          attribute: this.attributeOf(name),
-        })),
-      )
-      .filter(({ count, isChosen }) => count > 0 || isChosen)
-      .sort((one, other) => other.count - one.count)
-      .slice(0, MOST),
-  );
-
-  protected toggle({ name, value, isChosen }: CountedOption): void {
-    const chosen = this.chosenIn(name);
-    this.filtersChange.emit({
-      ...this.filters(),
-      [name]: isChosen ? chosen.filter((one) => one !== value) : [...chosen, value],
-    });
-  }
-
-  private attributeOf(name: string): AttributeDefinition | undefined {
-    return Object.values(this.catalog)
-      .flatMap(({ attributes }) => attributes)
-      .find((attribute) => attribute.name === name);
-  }
-
-  private chosenIn(name: string): readonly string[] {
-    const chosen = this.filters()[name];
-    return Array.isArray(chosen) ? (chosen as readonly string[]) : [];
   }`,
     }),
     spec(

@@ -1,0 +1,44 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 4);
+  container-type: inline-size;
+}
+
+fieldset {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  max-block-size: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+}
+
+legend {
+  margin-block-end: calc(var(--space) * 2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.pair {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+details[open] {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+summary {
+  min-block-size: 32px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+@container (inline-size >= 420px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { TaskCard } from './task-card/task-card';
 import { TaskLabel } from './task-label/task-label';
 import { TaskRow } from './task-row/task-row';
-import { TaskSkeleton } from './task-skeleton/task-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a task', () => {
@@ -34,21 +33,6 @@ describe('the views of a task', () => {
     mount(TaskLabel);
 
     expect(await screen.findByText('Open')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(TaskSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading tasks');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

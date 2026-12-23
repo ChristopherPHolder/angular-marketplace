@@ -19,6 +19,7 @@ const SCREENS = [
         [market]="draft.market()"
         [path]="address() ?? ''"
         [changes]="draft.changes()"
+        [viewer]="store.viewer()"
       />
       <figcaption>{{ screen.label | text }}</figcaption>
     </figure>
@@ -28,5 +29,6 @@ const SCREENS = [
 export class ScreenSizePreviewWidget {
   protected readonly screens = SCREENS;
   protected readonly draft = inject(StudioDraft);
-  protected readonly address = inject(LayoutsStore).address();
+  protected readonly store = inject(LayoutsStore);
+  protected readonly address = this.store.address();
 }

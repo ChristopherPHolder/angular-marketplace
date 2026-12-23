@@ -5,7 +5,6 @@ import { invoiceMother } from '@marketplace/entities/invoice/testing';
 import { screen } from '@testing-library/dom';
 import { InvoiceCard } from './invoice-card/invoice-card';
 import { InvoiceLabel } from './invoice-label/invoice-label';
-import { InvoiceSkeleton } from './invoice-skeleton/invoice-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an invoice', () => {
@@ -22,21 +21,6 @@ describe('the views of an invoice', () => {
     mount(InvoiceLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(InvoiceSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading invoices');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

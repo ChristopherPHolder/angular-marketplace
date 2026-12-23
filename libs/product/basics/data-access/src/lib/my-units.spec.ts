@@ -38,6 +38,19 @@ describe(MyUnits, () => {
     expect(useUnits('en-US').units.convert(amount)).toEqual(same);
   });
 
+  it('says large and small amounts the way people do', () => {
+    const { units } = useUnits('de-DE');
+
+    expect(units.readable({ value: 1500, unit: 'g' })).toEqual({
+      value: 1.5,
+      unit: 'kg',
+    });
+    expect(units.readable({ value: 3, unit: 'spoons' })).toEqual({
+      value: 3,
+      unit: 'spoons',
+    });
+  });
+
   it('remembers what somebody chose', () => {
     const { units, storage } = useUnits('de-DE');
 

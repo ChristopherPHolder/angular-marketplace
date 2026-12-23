@@ -118,4 +118,36 @@ export const GROCERY: Examples = {
     ],
     ['Ice cream | yes |', 'Fish | careful | In a closed box, below the bread'],
   ],
+  'price-steps': [
+    ['10 | -6%', '40 | -14%'],
+    ['12 | -8%'],
+    ['20 | -10%', '60 | -20%'],
+    ['24 | -9%', '48 | -15%', '96 | -22%'],
+    undefined,
+  ],
+  recipe: [
+    [
+      'This one | 400 g',
+      'Yoghurt | 500 g',
+      'Frozen berries | 300 g',
+      'Honey | 2 tablespoons',
+      'Cinnamon | a pinch',
+    ],
+    [
+      'This one | 250 g',
+      'New potatoes | 1200 g',
+      'Radishes | 200 g',
+      'Spring onions | 4',
+      'Salt and pepper | to taste',
+    ],
+    undefined,
+    [
+      'This one | 700 ml',
+      'Pressed lemon | 120 ml',
+      'Sugar syrup | 80 ml',
+      'Mint | a handful',
+    ],
+    undefined,
+  ],
+  serves: [4, 4, undefined, 6, undefined],
 };
