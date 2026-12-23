@@ -1,0 +1,159 @@
+<core-page-layout page="selling/editor/create-a-listing">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Sell something" />
+    @if (sent(); as handedIn) {
+      <section class="sent" role="status">
+        <h2>{{ '{title} is with us' | text: { title: handedIn.title } }}</h2>
+        <p>
+          {{
+            'We look at every new listing, mostly within a day. You hear from us when it is live.'
+              | text
+          }}
+        </p>
+      </section>
+      <core-page-links [links]="next" />
+      <button dsButton variant="secondary" type="button" (click)="again()">
+        {{ 'Sell something else' | text }}
+      </button>
+    } @else {
+      <ds-stepper
+        [label]="'Sell something' | text"
+        [completedLabel]="'Done' | text"
+        [linear]="false"
+        [(current)]="step"
+      >
+        <ds-step [label]="'What it is' | text" [completed]="!!type()">
+          <selling-kind-form
+            [type]="values().type"
+            [categoryId]="values().categoryId"
+            [categories]="categories()"
+            (chosen)="change($event)"
+          />
+        </ds-step>
+        <ds-step
+          [label]="'Photos' | text"
+          [completed]="values().pictures.length > 0"
+        >
+          @defer (when step() === 1) {
+            <selling-photo-board
+              [photos]="values().pictures"
+              (photosChange)="change({ pictures: $event })"
+              [uploads]="uploads.all()"
+              (added)="uploads.add($event)"
+              (uploadRemoved)="uploads.remove($event)"
+              (retried)="uploads.retry($event)"
+            />
+          } @placeholder {
+            <p>{{ 'Loading' | text }}</p>
+          }
+        </ds-step>
+        <ds-step
+          [label]="'Name and details' | text"
+          [completed]="!!values().title.trim()"
+        >
+          <div class="parts">
+            <selling-words-form
+              [values]="values()"
+              (changed)="change($event)"
+            />
+            <selling-details-form
+              submitLabel="On to the price"
+              [values]="values()"
+              (changed)="change($event)"
+              (finished)="step.set(3)"
+            />
+          </div>
+        </ds-step>
+        <ds-step
+          [label]="'Price and place' | text"
+          [completed]="(values().amount ?? 0) > 0"
+        >
+          @defer (when step() === 3) {
+            <div class="parts">
+              <selling-sale-form
+                [values]="values()"
+                (changed)="change($event)"
+              />
+              <section>
+                <h3>{{ 'Where it is' | text }}</h3>
+                <selling-place-form
+                  [found]="towns.hasValue() ? towns.value() : undefined"
+                  [isDown]="!!towns.error()"
+                  (searched)="town.set($event)"
+                  [location]="values().location"
+                  (changed)="change({ location: $event })"
+                />
+              </section>
+            </div>
+          } @placeholder {
+            <p>{{ 'Loading' | text }}</p>
+          }
+        </ds-step>
+        <ds-step [label]="'Look it over' | text" [completed]="false">
+          <div class="last">
+            <selling-readiness-list
+              [readiness]="readiness()"
+              (chosen)="goTo($event)"
+            />
+            @defer (when step() === last) {
+              <selling-device-preview [label]="'How buyers see it' | text"
+                ><selling-listing-look [listing]="preview()"
+              /></selling-device-preview>
+            } @placeholder {
+              <p>{{ 'Loading' | text }}</p>
+            }
+          </div>
+        </ds-step>
+      </ds-stepper>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="actions">
+        @if (step() > 0) {
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            (click)="step.set(step() - 1)"
+          >
+            {{ 'Back' | text }}
+          </button>
+        }
+        @if (step() < last) {
+          <button
+            dsButton
+            type="button"
+            [disabled]="step() === 0 && !type()"
+            (click)="step.set(step() + 1)"
+          >
+            {{ 'Next' | text }}
+          </button>
+        } @else {
+          <button
+            dsButton
+            type="button"
+            [disabled]="!readiness().canPublish"
+            [loading]="work.isBusy()"
+            (click)="publish()"
+          >
+            {{ 'Put it up for sale' | text }}
+          </button>
+        }
+        @if (!isEmpty()) {
+          <button
+            dsButton
+            variant="ghost"
+            type="button"
+            [disabled]="work.isBusy()"
+            (click)="keep()"
+          >
+            {{ 'Keep as a draft' | text }}
+          </button>
+          <button dsButton variant="ghost" type="button" (click)="startOver()">
+            {{ 'Start over' | text }}
+          </button>
+        }
+      </div>
+    }
+  </ng-template>
+</core-page-layout>
