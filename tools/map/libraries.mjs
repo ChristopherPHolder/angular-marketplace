@@ -631,6 +631,7 @@ export function planLibraries() {
           ...domain.entities
             .filter((entity) => entityHas(entity, 'model'))
             .map((entity) => `entities/${entity}/model`),
+          ...basics.filter((path) => path.endsWith('/util')),
           // What its rules are about, such as pictures.
           ...needs('util'),
         ]);
@@ -860,6 +861,7 @@ export function planLibraries() {
           'ui',
           [
             ...rules,
+            ...basics.filter((path) => !path.endsWith('/data-access')),
             ...entities('ui'),
             ...entities('model'),
             core('localization', 'ui'),
