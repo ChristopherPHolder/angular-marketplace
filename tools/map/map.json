@@ -4064,7 +4064,16 @@
           "pages": ["reports", "report"],
           "widgets": [],
           "uses": ["moderation"],
-          "entities": ["abuse-report"]
+          "entities": ["abuse-report", "listing", "user"],
+          "util": true,
+          "needs": [
+            "activity",
+            "localization",
+            "notifications",
+            "permissions",
+            "processes",
+            "tables"
+          ]
         },
         {
           "name": "disputes",
