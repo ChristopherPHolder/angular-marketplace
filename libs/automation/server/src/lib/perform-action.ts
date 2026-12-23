@@ -1,3 +1,4 @@
+import { TASK_ABOUT_KIND_OPTIONS } from '@marketplace/entities/task/model';
 import { randomInt } from 'node:crypto';
 import { FlowValues } from '@marketplace/automation/workflows/util';
 import type { About } from './automation-items';
@@ -27,6 +28,13 @@ const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 const ACTIONS: Readonly<Record<string, Perform>> = {
   'task.start': async ({ settings, about, owner, by }, world) => {
+    const assigneeId = textOf(settings, 'assigneeId');
+    if (assigneeId && !(await world.person(assigneeId))) {
+      throw new Refusal('This person isn’t here any more');
+    }
+    const isKnown = TASK_ABOUT_KIND_OPTIONS.some(
+      ({ value }) => value === about?.kind,
+    );
     const { id } = await world.items.create(
       'task',
       {
@@ -35,7 +43,10 @@ const ACTIONS: Readonly<Record<string, Perform>> = {
         priority: textOf(settings, 'priority'),
         note: textOf(settings, 'note') || undefined,
         createdById: owner.id,
-        ...(about && { aboutKind: about.kind, aboutId: about.item.id }),
+        ...(assigneeId && { assigneeId }),
+        // A task can't be about everything a workflow can.
+        ...(about &&
+          isKnown && { aboutKind: about.kind, aboutId: about.item.id }),
         steps: [],
         dueAt: inDays(world, settings['dueInDays']),
       },
