@@ -1,4 +1,5 @@
 export * from './lib/edit-history';
+export * from './lib/edited-value';
 export * from './lib/edits';
 export * from './lib/rich-text';
 export * from './lib/safe';
