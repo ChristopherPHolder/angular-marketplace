@@ -134,7 +134,7 @@ function readFamilies(text) {
     if (line.startsWith('= ')) {
       const [name, about, list] = line.slice(2).split(': ');
       designs.set(name, { name, about, designs: list?.split(', ') ?? [] });
-    } else if (/^[a-z]+\//.test(line)) {
+    } else if (/^[a-z-]+\//.test(line)) {
       const at = line.indexOf(': ');
       for (const one of line.slice(at + 2).split(', ')) {
         const [widget, family] = one.split(' = ');
