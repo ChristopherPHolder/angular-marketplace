@@ -1,0 +1,46 @@
+<ul>
+  @for (row of rows(); track row.run.id) {
+    <li>
+      <div class="names">
+        <a [coreMarketLink]="'automation/runs/' + row.run.id">{{
+          row.run.workflowName
+        }}</a>
+        <p>
+          {{ row.run.number }}
+          @if (row.run.aboutName) {
+            <span>· {{ row.run.aboutName }}</span>
+          }
+          @if (row.run.isTest) {
+            <ds-badge size="small">{{ 'Test' | text }}</ds-badge>
+          }
+        </p>
+        @if (row.run.problem) {
+          <p class="problem">{{ row.run.problem | text }}</p>
+        }
+      </div>
+      <dl>
+        <div>
+          <dt>{{ 'Because' | text }}</dt>
+          <dd>{{ row.startedBy | text }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Started' | text }}</dt>
+          <dd>
+            <time [attr.datetime]="row.run.startedAt">{{
+              row.run.startedAt | time: 'with-day'
+            }}</time>
+          </dd>
+        </div>
+        @if (row.at) {
+          <div>
+            <dt>{{ 'Where it is' | text }}</dt>
+            <dd>{{ row.at | text }}</dd>
+          </div>
+        }
+      </dl>
+      <ds-badge [tone]="row.status.tone" [dot]="true">{{
+        row.status.label | text
+      }}</ds-badge>
+    </li>
+  }
+</ul>
