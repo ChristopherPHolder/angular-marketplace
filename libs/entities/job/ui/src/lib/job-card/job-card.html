@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="user" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ job() | jobTitle }}</a>
+      } @else {
+        <span>{{ job() | jobTitle }}</span>
+      }
+      <span class="subtitle">{{ job().city }}</span>
+    </div>
+    <entity-job-label [job]="job()" />
+  </div>
+  <entity-job-highlight [job]="job()" />
+  <p class="text">{{ job().summary }}</p>
+  <div slot="footer" class="foot">
+    @let publishedAtValue = job().publishedAt;
+    @if (publishedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Published' | text }}
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>
