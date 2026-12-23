@@ -1,0 +1,58 @@
+<ul>
+  @for (point of points(); track point.name) {
+    <li>
+      <span class="name">
+        {{ point.name | text }}
+        @if (point.wasThere) {
+          <small>{{ 'Marked at the start' | text }}</small>
+        }
+      </span>
+      <ds-segmented-control
+        size="small"
+        [label]="point.name | text"
+        [value]="point.note === undefined ? 'fine' : 'marked'"
+        (valueChange)="setState(point.name, $event)"
+      >
+        <ds-segmented-option value="fine">{{
+          'Fine' | text
+        }}</ds-segmented-option>
+        <ds-segmented-option value="marked">{{
+          'Not quite' | text
+        }}</ds-segmented-option>
+      </ds-segmented-control>
+      @if (point.note !== undefined) {
+        <input
+          dsInput
+          maxlength="200"
+          [attr.aria-label]="
+            ('What is wrong:' | text) + ' ' + (point.name | text)
+          "
+          [placeholder]="'What do you see?' | text"
+          [value]="point.note"
+          (valueChange)="setNote(point.name, $event)"
+        />
+      }
+    </li>
+  }
+</ul>
+<ds-file-picker
+  accept="image/*"
+  [multiple]="true"
+  [removeLabel]="nameRemove"
+  icon="image"
+  [maxFiles]="20"
+  [(value)]="pictures"
+  >{{ 'Add pictures' | text }}</ds-file-picker
+>
+<button
+  type="button"
+  dsButton
+  [disabled]="!isComplete()"
+  [loading]="busy()"
+  (click)="sign()"
+>
+  {{ submitLabel() | text }}
+</button>
+@if (!isComplete()) {
+  <p>{{ 'Say in a few words what you see at every mark.' | text }}</p>
+}

@@ -1,0 +1,41 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  justify-items: start;
+}
+
+ul {
+  display: grid;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  align-items: center;
+  padding-block: calc(var(--space) * 3);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.name {
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+input {
+  grid-column: 1 / -1;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
