@@ -122,7 +122,7 @@ test('a visitor signs in before a page for sellers, and comes back', async () =>
   assert.equal(status, 302);
   assert.equal(
     headers.get('location'),
-    `/solestead/sign-in?returnTo=${encodeURIComponent(INSIGHTS)}`,
+    `/solestead/account/access?returnTo=${encodeURIComponent(INSIGHTS)}`,
   );
 });
 
@@ -149,7 +149,7 @@ for (const address of [
   test(`${address} is only for staff`, async () => {
     const visitor = await get(address);
     assert.equal(visitor.status, 302);
-    assert.match(visitor.headers.get('location'), /sign-in\?returnTo=/);
+    assert.match(visitor.headers.get('location'), /\/account\/access\?returnTo=/);
 
     const buyer = await get(address, { cookie: await signInAs('buyer') });
     assert.equal(buyer.status, 403);
