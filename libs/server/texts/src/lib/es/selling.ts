@@ -148,4 +148,59 @@ export const selling: Words = {
   '{promotion}, until {day}': '{promotion}, hasta el {day}',
   '3 to 20 letters and numbers, without spaces':
     'De 3 a 20 letras y números, sin espacios',
+  '1 and 2 stars': '1 y 2 estrellas',
+  '3 stars': '3 estrellas',
+  '4 and 5 stars': '4 y 5 estrellas',
+  'Answer them': 'Responderlas',
+  'Answer “{title}”': 'Responder a «{title}»',
+  'Average rating': 'Valoración media',
+  'Buyers can write a review once their order is there. A friendly note in the parcel helps.':
+    'Los compradores pueden escribir una opinión cuando les llega su pedido. Una nota amable en el paquete ayuda.',
+  'Buyers trust you. Keep it like this.':
+    'Los compradores confían en ti. Sigue así.',
+  'Change the answer': 'Cambiar la respuesta',
+  'Change the answer to “{title}”': 'Cambiar la respuesta a «{title}»',
+  'Everybody can read it, below the review.':
+    'Todos pueden leerla, debajo de la opinión.',
+  'Fewest stars first': 'Menos estrellas primero',
+  'Five-star reviews to go: {count}':
+    'Opiniones de cinco estrellas que faltan: {count}',
+  'Glad you like it, {name}. See you again!':
+    'Me alegra que te guste, {name}. ¡Hasta la próxima!',
+  'Good to know, {name}. We’ll pay more attention to that.':
+    'Bueno es saberlo, {name}. Prestaremos más atención a eso.',
+  'How many stars people gave': 'Cuántas estrellas han dado',
+  'I’m sorry, {name}. Write to me, and we’ll make it right.':
+    'Lo siento, {name}. Escríbeme y lo arreglamos.',
+  'Month by month': 'Mes a mes',
+  'Most helpful first': 'Las más útiles primero',
+  'Nobody has reviewed you yet': 'Aún no tienes opiniones',
+  'On the way to {goal}': 'Camino de {goal}',
+  'Publish the answer': 'Publicar la respuesta',
+  Reputation: 'Reputación',
+  'Reviews received': 'Opiniones recibidas',
+  'Sold so far': 'Vendido hasta ahora',
+  'Thank you, {name}! Enjoy it.': '¡Gracias, {name}! Que lo disfrutes.',
+  'Thank you, {name}. What would have made it perfect?':
+    'Gracias, {name}. ¿Qué lo habría hecho perfecto?',
+  'That shouldn’t have happened, {name}. Thank you for being honest.':
+    'Eso no debería haber pasado, {name}. Gracias por tu sinceridad.',
+  'Waiting for your answer: {count}': 'Esperan tu respuesta: {count}',
+  'We couldn’t load your reviews': 'No hemos podido cargar tus opiniones',
+  'What buyers think of you, from your latest reviews.':
+    'Lo que piensan de ti los compradores, según tus últimas opiniones.',
+  'With an answer': 'Con respuesta',
+  'With this many more five-star reviews you reach {goal}: {count}':
+    'Opiniones de cinco estrellas que te faltan para llegar a {goal}: {count}',
+  'Without an answer': 'Sin respuesta',
+  'You answer within': 'Respondes en',
+  'Your answer to “{title}”': 'Tu respuesta a «{title}»',
+  'Your reputation': 'Tu reputación',
+  '{count} hours': '{count} horas',
+  'Say how many reviews wait for an answer':
+    'Decir cuántas opiniones esperan respuesta',
+  'The rating a seller should reach':
+    'La valoración que un vendedor debería alcanzar',
+  'Search in your reviews': 'Buscar en tus opiniones',
+  'Write an answer': 'Escribir una respuesta',
 };
