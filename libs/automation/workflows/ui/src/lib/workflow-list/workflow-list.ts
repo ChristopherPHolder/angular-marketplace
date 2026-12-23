@@ -5,7 +5,6 @@ import {
   TemplateRef,
   computed,
   contentChild,
-  inject,
   input,
   output,
   signal,
