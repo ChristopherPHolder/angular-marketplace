@@ -1929,7 +1929,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.themes.manage',
     isAlwaysOn: true,
     uses: ['studio/markets'],
-    pages: ['theme-editor', 'theme-gallery'],
+    pages: ['theme-editor', 'theme-gallery', 'style-guide'],
   },
   {
     module: 'studio/layouts',

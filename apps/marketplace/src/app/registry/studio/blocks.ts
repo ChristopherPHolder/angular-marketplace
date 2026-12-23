@@ -1555,6 +1555,14 @@ export const blocks: Blocks = {
       isForStaff: true,
     },
     {
+      name: 'studio/themes/style-guide',
+      label: 'Style guide',
+      module: 'studio/themes',
+      path: 'studio/themes/style-guide',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
       name: 'studio/layouts/pages',
       label: 'Pages',
       module: 'studio/layouts',

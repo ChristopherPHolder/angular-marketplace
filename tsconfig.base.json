@@ -3663,6 +3663,9 @@
       "@marketplace/studio/themes/feature-shell": [
         "./libs/studio/themes/feature-shell/src/index.ts"
       ],
+      "@marketplace/studio/themes/feature-style-guide": [
+        "./libs/studio/themes/feature-style-guide/src/index.ts"
+      ],
       "@marketplace/studio/themes/feature-theme-editor": [
         "./libs/studio/themes/feature-theme-editor/src/index.ts"
       ],

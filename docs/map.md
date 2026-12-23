@@ -58,7 +58,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        48 |         90 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      51 |      19 |       141 |        256 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
@@ -71,13 +71,13 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        89 |        267 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        16 |            |
-| **Total**                                                   |                      | **404** | **471** | **414** | **2,323** |  **3,482** |
+| **Total**                                                   |                      | **404** | **472** | **414** | **2,324** |  **3,491** |
 
-These libraries import each other 29,209 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 29,252 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       449 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       299 | Presentational components                                                        |
 | `data-access` |       317 | State and API calls                                                              |
@@ -934,7 +934,7 @@ flowchart LR
   studio_markets --- studio_markets_pages["markets<br/>market settings<br/>create a market"]:::pages
   studio_markets_pages --- studio_markets_widgets["market switcher"]:::widgets
   studio --- studio_themes["<b>themes</b>"]
-  studio_themes --- studio_themes_pages["theme editor<br/>theme gallery"]:::pages
+  studio_themes --- studio_themes_pages["theme editor<br/>theme gallery<br/>style guide"]:::pages
   studio_themes_pages --- studio_themes_widgets["theme preview"]:::widgets
   studio --- studio_layouts["<b>layouts</b>"]
   studio_layouts --- studio_layouts_pages["pages<br/>layout editor<br/>choose a frame<br/>choose a page template"]:::pages
