@@ -6,6 +6,7 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import { PersonalStore } from '@marketplace/core/configuration/util';
 import { PageState } from '@marketplace/core/page-state/util';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -40,6 +41,24 @@ describe(BuyBoxWidget, () => {
     expect(TestBed.inject(ActionsFake).ran()).toEqual([
       { name: 'bag.add', params: { listingId: 'demo:1', quantity: '2' } },
     ]);
+  });
+
+  it('shows the price of the person’s group', async () => {
+    mountBuyBox({ design: 'stacked' });
+    TestBed.inject(PersonalStore).use({
+      market: {},
+      groups: [
+        {
+          id: 'trade',
+          label: 'Trade',
+          values: { prices: { percentOff: 10, label: 'Trade price' } },
+        },
+      ],
+      person: {},
+    });
+
+    expect(await screen.findByText('€810')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText(/Trade price/)).toBeTruthy();
   });
 
   it('asks less for each where somebody takes more', async () => {
