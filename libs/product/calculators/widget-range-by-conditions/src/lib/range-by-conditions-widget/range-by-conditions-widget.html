@@ -1,0 +1,49 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    <div class="conditions">
+      @for (group of groups; track group.name) {
+        <div>
+          <span aria-hidden="true">{{ group.name | text }}</span>
+          <ds-segmented-control
+            size="small"
+            [label]="group.name | text"
+            [value]="chosen()[group.name]"
+            (valueChange)="pick(group.name, $event)"
+          >
+            @for (one of group.options; track one.name) {
+              <ds-segmented-option [value]="one.name">{{
+                one.name | text
+              }}</ds-segmented-option>
+            }
+          </ds-segmented-control>
+        </div>
+      }
+    </div>
+    @if (options.asks.length) {
+      <product-number-questions
+        [of]="options.asks"
+        [answers]="sums.answers()"
+        [attr.aria-label]="'About you' | text"
+        (said)="sums.say($event)"
+      />
+    }
+    <div role="status">
+      <strong>{{ range() | amount: options.unit }}</strong>
+      @if (answer(); as answer) {
+        <p>{{ answer.text }}</p>
+      }
+    </div>
+    <div class="bar" aria-hidden="true">
+      <i
+        [class.short]="answer()?.isEnough === false"
+        [style.inline-size.%]="percent()"
+      ></i>
+      @if (mark(); as mark) {
+        <b [style.inset-inline-start.%]="mark"></b>
+      }
+    </div>
+    @if (options.note) {
+      <p class="note">{{ options.note | text }}</p>
+    }
+  </ng-template>
+</product-frame>
