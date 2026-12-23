@@ -34,7 +34,7 @@ export const LOOKS = {
       template: `@if ($.verified) {
   <span class="line good"><ds-icon name="shield" [size]="18" /> {{ 'Identity checked' | text }}</span>
 }
-<span class="line muted">{{ '{count} purchases' | text: { count: $.purchases } }}</span>`,
+<span class="line muted">{{ '{count} purchases' | text: { count: $.purchases ?? 0 } }}</span>`,
     },
   },
   address: {
