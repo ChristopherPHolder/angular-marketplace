@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/home/active-members',
@@ -636,6 +637,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/earning-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/most-wanted',
@@ -643,6 +645,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/stock-of-rewards',
@@ -650,6 +653,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/new-rewards',
@@ -657,6 +661,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/redemptions/pending',
@@ -664,6 +669,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/redemptions/unusual-activity',
@@ -678,6 +684,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/tiers-program/near-next-level',
@@ -692,6 +699,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/tiers-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/tiers-program/perk-use',
@@ -727,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/referral-program/pending-rewards',
@@ -734,6 +743,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/referral-program/fraud-flags',
@@ -741,6 +751,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/partner-rewards/points-in',
@@ -755,6 +766,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/partner-rewards/due-amount',
@@ -762,6 +774,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/store-credit/unused-credit',
@@ -769,6 +782,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/store-credit',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/store-credit/issued-today',
@@ -790,6 +804,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/gift-programs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/gift-programs/budget-used',
@@ -811,6 +826,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/birthdays/redeemed',
@@ -825,6 +841,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/program-terms/unaccepted',
@@ -832,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'rewards/program-terms',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/program-terms/next-change',
@@ -849,14 +867,6 @@ export const blocks: AreaBlocks = {
     },
   ],
   widgetSettings: {
-    'rewards/redemptions/pending': () =>
-      import('@marketplace/rewards/redemptions/widget-pending').then(
-        (m) => m.pendingSettings,
-      ),
-    'rewards/tiers-program/downgrades': () =>
-      import('@marketplace/rewards/tiers-program/widget-downgrades').then(
-        (m) => m.downgradesSettings,
-      ),
     'rewards/challenges/completions': () =>
       import('@marketplace/rewards/challenges/widget-completions').then(
         (m) => m.completionsSettings,
@@ -868,14 +878,6 @@ export const blocks: AreaBlocks = {
     'rewards/birthdays/redeemed': () =>
       import('@marketplace/rewards/birthdays/widget-redeemed').then(
         (m) => m.redeemedSettings,
-      ),
-    'rewards/birthdays/cost': () =>
-      import('@marketplace/rewards/birthdays/widget-cost').then(
-        (m) => m.costSettings,
-      ),
-    'rewards/program-terms/unaccepted': () =>
-      import('@marketplace/rewards/program-terms/widget-unaccepted').then(
-        (m) => m.unacceptedSettings,
       ),
     'rewards/program-terms/complaints': () =>
       import('@marketplace/rewards/program-terms/widget-complaints').then(
