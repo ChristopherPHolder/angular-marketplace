@@ -1,0 +1,25 @@
+{
+  "name": "venues-events-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/venues/events/testing/src",
+  "prefix": "venues",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:venues"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/venues/events/testing/ng-package.json",
+        "tsConfig": "libs/venues/events/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/venues/events/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}
