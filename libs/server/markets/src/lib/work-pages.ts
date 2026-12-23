@@ -51,7 +51,7 @@ export const WORK_PAGES = {
     },
   },
   'selling/overview/seller-home': {
-    template: 'tabs',
+    template: 'personal/tabs',
     slots: {
       main: [
         section('stack', [
