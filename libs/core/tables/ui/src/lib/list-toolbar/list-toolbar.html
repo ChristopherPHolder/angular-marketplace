@@ -12,13 +12,15 @@
     {{ '{count} found' | text: { count: total() ?? 0 } }}
   }
 </p>
-<select
-  dsSelect
-  [attr.aria-label]="'Order' | text"
-  [value]="sort()"
-  (valueChange)="sortChange.emit($event)"
->
-  @for (order of orders(); track order.value) {
-    <option [value]="order.value">{{ order.label | text }}</option>
-  }
-</select>
+@if (orders().length > 1) {
+  <select
+    dsSelect
+    [attr.aria-label]="'Order' | text"
+    [value]="sort()"
+    (valueChange)="sortChange.emit($event)"
+  >
+    @for (order of orders(); track order.value) {
+      <option [value]="order.value">{{ order.label | text }}</option>
+    }
+  </select>
+}
