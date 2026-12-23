@@ -1,0 +1,55 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (list.hasValue()) {
+  <ul>
+    @for (listing of listings(); track listing.id) {
+      <li>
+        <entity-listing-picture
+          plain
+          ratio="1"
+          aria-hidden="true"
+          [listing]="listing"
+        />
+        <div>
+          <a [coreMarketLink]="'selling/editor/edit-a-listing/' + listing.id">{{
+            listing.title
+          }}</a>
+          <selling-due [at]="listing.endsAt ?? ''" />
+        </div>
+        @if (listing.bids) {
+          <span class="muted">{{
+            'Bids: {count}' | text: { count: listing.bids }
+          }}</span>
+        } @else if (canManage()) {
+          <button
+            dsButton
+            variant="secondary"
+            size="small"
+            type="button"
+            [disabled]="work.isBusy()"
+            [attr.aria-label]="
+              '{days} more days for {listing}'
+                | text: { days: options.extendBy, listing: listing.title }
+            "
+            (click)="extend(listing)"
+          >
+            {{ '{days} more days' | text: { days: options.extendBy } }}
+          </button>
+        }
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Nothing ends in the next days' | text }}</li>
+    }
+  </ul>
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+} @else if (list.error()) {
+  <core-error-message
+    message="We couldn’t load your listings"
+    (retry)="list.reload()"
+  />
+} @else {
+  <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+}
