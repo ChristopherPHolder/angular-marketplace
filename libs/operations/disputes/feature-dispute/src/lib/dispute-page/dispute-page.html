@@ -10,17 +10,7 @@
         <entity-claim-label state [claim]="one" />
         <p summary>
           {{ one.amount | money }} · {{ one.reason | choice: reasons }} ·
-          @if (canOpenOrders()) {
-            <a
-              dsLink
-              [coreMarketLink]="
-                'operations/order-admin/order-record/' + one.orderId
-              "
-              >{{ one.orderName }}</a
-            >
-          } @else {
-            {{ one.orderName }}
-          }
+          {{ one.orderName }}
           @if (isOpen()) {
             · {{ 'Answer by' | text }} {{ one.answerBy | date }}
           }

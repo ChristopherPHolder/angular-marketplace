@@ -11,10 +11,8 @@ import {
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { Decision, DecisionForm } from '@marketplace/core/processes/ui';
-import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CLAIM_REASON_OPTIONS,
@@ -44,10 +42,8 @@ import { QUESTIONS } from './questions';
     DisputeDecision,
     DisputeFacts,
     ErrorMessage,
-    Link,
     LoadFailure,
     LoadingState,
-    MarketLink,
     MoneyPipe,
     PageLayout,
     RecordHeading,
@@ -74,9 +70,6 @@ export class DisputePage {
   });
   protected readonly canDecide = computed(() =>
     this.permissions.can('operations.disputes.manage'),
-  );
-  protected readonly canOpenOrders = computed(() =>
-    this.permissions.can('operations.order-admin.view'),
   );
   protected readonly suggested = computed(() =>
     this.file.hasValue() ? suggestOutcome(this.file.value().facts) : undefined,

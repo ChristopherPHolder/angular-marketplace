@@ -1,6 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Permissions } from '@marketplace/core/permissions/util';
 import { ListingLabel } from '@marketplace/entities/listing/ui';
 import { UserCard } from '@marketplace/entities/user/ui';
 import { ModerationStore } from '@marketplace/operations/moderation/data-access';
@@ -24,10 +23,7 @@ import { ReportedThing as Thing } from '@marketplace/operations/reported/data-ac
       <operations-checked-listing [listing]="listing" [hints]="hints()" />
     }
     @if (thing().person; as person) {
-      <entity-user-card
-        [user]="person"
-        [link]="canOpen() ? 'operations/people/person/' + person.id : undefined"
-      />
+      <entity-user-card [user]="person" />
     }
     @if (!thing().listing && !thing().person) {
       <p>{{ 'It isn’t there anymore.' | text }}</p>
@@ -48,7 +44,6 @@ import { ReportedThing as Thing } from '@marketplace/operations/reported/data-ac
   `,
 })
 export class ReportedThing {
-  private readonly permissions = inject(Permissions);
   readonly thing = input.required<Thing>();
 
   private readonly rules = inject(ModerationStore).rules();
@@ -59,7 +54,4 @@ export class ReportedThing {
       : HOUSE_RULES_DEFAULTS;
     return listing ? hintsFor(listing, rules) : [];
   });
-  protected readonly canOpen = computed(() =>
-    this.permissions.can('operations.people.view'),
-  );
 }

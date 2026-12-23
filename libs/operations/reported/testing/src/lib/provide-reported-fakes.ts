@@ -24,7 +24,6 @@ export const REPORTED_PERMISSIONS = [
   'operations.reported.view',
   'operations.reported.manage',
   'operations.moderation.manage',
-  'operations.people.view',
   'operations.people.manage',
 ];
 
