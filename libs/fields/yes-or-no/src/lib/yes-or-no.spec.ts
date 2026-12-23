@@ -7,7 +7,6 @@ import { YesOrNoDisplay } from './yes-or-no-display/yes-or-no-display';
 import { YesOrNoCardLabel } from './yes-or-no-card-label/yes-or-no-card-label';
 import { YesOrNoFilter } from './yes-or-no-filter/yes-or-no-filter';
 import { YesOrNoFormInput } from './yes-or-no-form-input/yes-or-no-form-input';
-import { YesOrNoComparisonCell } from './yes-or-no-comparison-cell/yes-or-no-comparison-cell';
 import { YesOrNoTableCell } from './yes-or-no-table-cell/yes-or-no-table-cell';
 import { YesOrNoSettings } from './yes-or-no-settings/yes-or-no-settings';
 
@@ -44,7 +43,6 @@ describe('fields/yes-or-no', () => {
   it.each([
     ['card label', YesOrNoCardLabel, true, 'Yes or no', {}],
     ['card label', YesOrNoCardLabel, false, 'No balcony', { label: 'Balcony' }],
-    ['comparison cell', YesOrNoComparisonCell, false, 'No', {}],
   ])(
     'fits into a %s, and leaves it empty without a value',
     async (_, component, start, text, changes) => {

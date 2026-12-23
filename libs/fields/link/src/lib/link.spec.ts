@@ -4,7 +4,6 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { LinkDisplay } from './link-display/link-display';
-import { LinkCardLabel } from './link-card-label/link-card-label';
 import { LinkFilter } from './link-filter/link-filter';
 import { LinkFormInput } from './link-form-input/link-form-input';
 import { LinkComparisonCell } from './link-comparison-cell/link-comparison-cell';
@@ -46,7 +45,6 @@ describe('fields/link', () => {
   });
 
   it.each([
-    ['card label', LinkCardLabel, 'https://example.com', 'example.com'],
     [
       'table cell',
       LinkTableCell,

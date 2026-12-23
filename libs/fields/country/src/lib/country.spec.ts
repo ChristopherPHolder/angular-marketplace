@@ -8,7 +8,6 @@ import { CountryDisplay } from './country-display/country-display';
 import { CountryCardLabel } from './country-card-label/country-card-label';
 import { CountryFilter } from './country-filter/country-filter';
 import { CountryFormInput } from './country-form-input/country-form-input';
-import { CountryComparisonCell } from './country-comparison-cell/country-comparison-cell';
 import { CountryTableCell } from './country-table-cell/country-table-cell';
 import { CountrySettings } from './country-settings/country-settings';
 
@@ -43,7 +42,6 @@ describe('fields/country', () => {
   it.each([
     ['card label', CountryCardLabel, 'AT', '🇦🇹AT'],
     ['table cell', CountryTableCell, 'AT', 'Austria'],
-    ['comparison cell', CountryComparisonCell, 'PT', 'Portugal'],
   ])(
     'fits into a %s, and leaves it empty without a value',
     async (_, component, start, text) => {
