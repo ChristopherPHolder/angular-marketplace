@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/fact-models/import-fact-samples">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Import fact samples"
+      intro="Bring real examples to test rules against."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We check each sample against the model."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/fact-models">{{
+          'Fact types' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Import them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

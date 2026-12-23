@@ -2,8 +2,8 @@
   page="treasury/cash-forecast/cash-forecast"
   [context]="{ planId: id() }"
 >
-  @if (plan.hasValue()) {
-    @let shown = plan.value();
+  @if (chosenPlan.hasValue()) {
+    @let shown = chosenPlan.value();
 
     <ng-template coreSlot="summary">
       <core-record-heading
@@ -25,7 +25,7 @@
       }
     </ng-template>
     <ng-template coreSlot="main">
-      <treasury-cash-forecast-page-story [plan]="shown" />
+      <treasury-cash-forecast-page-story [chosenPlan]="shown" />
 
       <entity-plan-inspector
         [plan]="shown"
@@ -37,23 +37,26 @@
       }
     </ng-template>
     <ng-template coreSlot="side" use="default">
-      <treasury-cash-forecast-page-facts [plan]="shown" />
+      <treasury-cash-forecast-page-facts [chosenPlan]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'More plans' | text }}</h2>
         <core-arrangement even [label]="'More plans' | text" small>
           <entity-plan-tile
-            *coreEach="let plan of others()"
-            [plan]="plan"
-            [link]="'treasury/cash-forecast/cash-forecast/' + plan.id"
+            *coreEach="let chosenPlan of others()"
+            [plan]="chosenPlan"
+            [link]="'treasury/cash-forecast/cash-forecast/' + chosenPlan.id"
           />
         </core-arrangement>
       }
     </ng-template>
-  } @else if (plan.error()) {
+  } @else if (chosenPlan.error()) {
     <ng-template coreSlot="main" use="alone">
-      <core-load-failure [error]="plan.error()" (retry)="plan.reload()" />
+      <core-load-failure
+        [error]="chosenPlan.error()"
+        (retry)="chosenPlan.reload()"
+      />
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">

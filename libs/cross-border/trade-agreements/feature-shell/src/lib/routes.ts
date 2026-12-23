@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the trade agreements of a page show.
+ * Proof of origin, and the lower duty it earns.
  * Only for people with `cross-border.trade-agreements.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

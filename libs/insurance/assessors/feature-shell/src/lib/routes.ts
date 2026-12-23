@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the assessors of a page show.
+ * Experts who inspect the damage.
  * Only for people with `insurance.assessors.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

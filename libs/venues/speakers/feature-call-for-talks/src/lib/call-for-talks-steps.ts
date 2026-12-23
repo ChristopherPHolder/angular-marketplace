@@ -5,7 +5,7 @@ export const STEPS: readonly FormStep[] = [
   {
     name: 'Call for talks',
     schema: {
-      fields: [,],
+      fields: [],
     },
   },
 ];

@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideCoverRepositoryFake } from '@marketplace/entities/cover/testing';
 import {
@@ -9,31 +13,56 @@ import {
 import { PremiumsStore } from './premiums-store';
 
 describe(PremiumsStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(
+      store.steps(paymentMother.build({ status: 'pending' })),
+    ).toContainEqual({ value: 'paid', label: 'Mark as paid' });
+    expect(store.steps(paymentMother.build({ status: 'paid' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
     const { store, paymentFake } = createStore();
-    paymentFake.setPayments(paymentMother.list(3));
+    const payment = paymentMother.build({ status: 'pending' });
+    paymentFake.setPayments([payment]);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.payments(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.payments(() => undefined),
-    );
+    await expect(store.move(payment, 'paid')).resolves.toMatchObject({
+      status: 'paid',
+    });
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(paymentFake.getPayments()).toMatchObject([{ status: 'paid' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send('charge-a-premium', { note: 'Tuesday, please' }, 'demo:7');
+
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'insurance/premiums/charge-a-premium',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         providePaymentRepositoryFake(),
         provideCoverRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(PremiumsStore),
+      api: TestBed.inject(ApiClientFake),
       paymentFake: TestBed.inject(PaymentRepositoryFake),
     };
   }

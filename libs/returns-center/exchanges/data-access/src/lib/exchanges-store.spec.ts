@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideItemRepositoryFake } from '@marketplace/entities/item/testing';
 import {
@@ -9,31 +13,60 @@ import {
 import { ExchangesStore } from './exchanges-store';
 
 describe(ExchangesStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(store.steps(orderMother.build({ status: 'placed' }))).toContainEqual(
+      { value: 'cancelled', label: 'Cancel', isFinal: true },
+    );
+    expect(store.steps(orderMother.build({ status: 'shipped' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(3));
+    const order = orderMother.build({ status: 'placed' });
+    orderFake.setOrders([order]);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.orders(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.orders(() => undefined),
+    await expect(store.move(order, 'cancelled')).resolves.toMatchObject({
+      status: 'cancelled',
+    });
+
+    expect(orderFake.getOrders()).toMatchObject([{ status: 'cancelled' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'offer-an-exchange',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'returns-center/exchanges/offer-an-exchange',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideOrderRepositoryFake(),
         provideItemRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(ExchangesStore),
+      api: TestBed.inject(ApiClientFake),
       orderFake: TestBed.inject(OrderRepositoryFake),
     };
   }

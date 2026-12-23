@@ -6,7 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { UserLoader } from '@marketplace/entities/user/data-access';
 import { User } from '@marketplace/entities/user/model';
 import {
@@ -19,12 +25,24 @@ import {
 } from '@marketplace/entities/venue-event/model';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
 /** Who is on stage. */
 @Service()
 export class SpeakersStore {
   private readonly venueEventsLoader = inject(VenueEventLoader);
   private readonly usersLoader = inject(UserLoader);
   private readonly repository = inject(VenueEventRepository);
+  private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
   private readonly events = inject(EventsStore);
   private readonly version = signal(0);
 
@@ -81,5 +99,28 @@ export class SpeakersStore {
 
   user(id: () => string | undefined): ResourceRef<User | undefined> {
     return this.usersLoader.one(id);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `call-for-talks`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.market.configuration().market}/requests`,
+      {
+        kind: `venues/speakers/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 }

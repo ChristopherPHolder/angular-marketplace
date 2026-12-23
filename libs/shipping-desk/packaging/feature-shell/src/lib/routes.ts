@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the packaging of a page show.
+ * Boxes and bags, and what goes in them.
  * Only for people with `shipping-desk.packaging.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

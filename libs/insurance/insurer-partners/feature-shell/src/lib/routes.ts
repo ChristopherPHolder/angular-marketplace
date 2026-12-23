@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the insurer partners of a page show.
+ * Firms that carry the risk.
  * Only for people with `insurance.insurer-partners.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

@@ -30,7 +30,7 @@ export interface HomeSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideHomeFakes({ orders: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideHomeFakes({ claims: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(OrderRepositoryFake).refuse(500)`.
  */
 export function provideHomeFakes(seed: HomeSeed = {}): EnvironmentProviders {

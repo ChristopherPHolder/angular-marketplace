@@ -1,0 +1,22 @@
+<core-page-layout page="merchandising/synonyms/redirect-a-search-term">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Redirect a search term"
+      intro="Send a word straight to a page instead of a list."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Shoppers now land where you sent them."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/synonyms">{{
+          'Synonym groups' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Redirect it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

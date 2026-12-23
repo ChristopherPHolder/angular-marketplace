@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Fulfilment locations' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Store' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="openedAt">{{ 'Open since' | text }}</th>
+        <th dsSortHeader="area" data-numeric>{{ 'Square meters' | text }}</th>
+        <th scope="col">{{ 'Street and number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (shop of items(); track shop.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(shop.id)"
+              [label]="shop | storeTitle"
+              (checkedChange)="choose(shop.id)"
+            />
+          </td>
+          <th scope="row">
+            <fulfilment-fulfilment-locations-page-item [shop]="shop" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-store-label [store]="shop" />
+          </td>
+          <td [attr.data-label]="'Open since' | text">
+            @if (shop.openedAt !== undefined) {
+              <time [attr.datetime]="shop.openedAt">{{
+                shop.openedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Square meters' | text" data-numeric>
+            {{ shop.area | number }}
+          </td>
+          <td [attr.data-label]="'Street and number' | text">
+            {{ shop.street }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

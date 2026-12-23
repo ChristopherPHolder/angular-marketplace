@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the sizing localization of a page show.
+ * Sizes that mean the same in every country.
  * Only for people with `cross-border.sizing-localization.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

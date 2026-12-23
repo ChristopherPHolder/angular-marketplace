@@ -1,0 +1,26 @@
+<core-page-layout page="cross-border/commodity-codes/classify-a-product">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Classify a product"
+      intro="Pick the code the border will accept."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The code waits for a second look."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/commodity-codes">{{
+          'Classified products' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the code"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

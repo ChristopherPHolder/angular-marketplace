@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the labels badges of a page show.
+ * Small marks on listings, and who earns them.
  * Only for people with `merchandising.labels-badges.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

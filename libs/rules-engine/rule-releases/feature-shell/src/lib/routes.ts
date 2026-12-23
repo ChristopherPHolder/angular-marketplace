@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the rule releases of a page show.
+ * Putting approved rules to work, and taking them back.
  * Only for people with `rules-engine.rule-releases.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

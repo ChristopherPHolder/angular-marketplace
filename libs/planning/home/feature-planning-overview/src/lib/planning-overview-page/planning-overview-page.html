@@ -16,11 +16,11 @@
       <h2>{{ 'The newest' | text }}</h2>
       @if (list.value().items.length) {
         <ul>
-          @for (plan of list.value().items; track plan.id) {
+          @for (chosenPlan of list.value().items; track chosenPlan.id) {
             <li>
               <entity-plan-row
-                [plan]="plan"
-                [link]="'planning/home/planning-cycle/' + plan.id"
+                [plan]="chosenPlan"
+                [link]="'planning/home/planning-cycle/' + chosenPlan.id"
               />
             </li>
           }

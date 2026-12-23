@@ -1,6 +1,6 @@
 <core-page-layout
   page="venues/exhibitors/stand-planner"
-  [context]="{ venueEventId: id() }"
+  [context]="{ companyId: id() }"
 >
   <ng-template coreSlot="main">
     <core-page-heading
@@ -9,18 +9,18 @@
     />
   </ng-template>
   <ng-template coreSlot="main" use="last">
-    @if (venueEvent.hasValue()) {
+    @if (company.hasValue()) {
       @if (flow.isDone()) {
         <ds-alert tone="success">{{
           'The floor plan is saved.' | text
         }}</ds-alert>
       }
       <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
-    } @else if (venueEvent.error()) {
+    } @else if (company.error()) {
       <core-load-failure
-        [error]="venueEvent.error()"
+        [error]="company.error()"
         message="We couldn’t load what is there now"
-        (retry)="venueEvent.reload()"
+        (retry)="company.reload()"
       />
     } @else {
       <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />

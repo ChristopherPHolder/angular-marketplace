@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the availability promise of a page show.
+ * What we can promise to whom, and by when.
  * Only for people with `fulfilment.availability-promise.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

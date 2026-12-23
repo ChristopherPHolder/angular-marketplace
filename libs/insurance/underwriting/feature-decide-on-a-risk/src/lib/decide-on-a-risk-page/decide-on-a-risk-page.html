@@ -1,0 +1,26 @@
+<core-page-layout page="insurance/underwriting/decide-on-a-risk">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Decide on a risk"
+      intro="Accept, price higher or decline."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The applicant gets our answer."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/underwriting">{{
+          'Referred risks' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@marketplace/core/api": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",
     "@marketplace/core/errors": "0.0.1",
     "@marketplace/core/forms": "0.0.1",

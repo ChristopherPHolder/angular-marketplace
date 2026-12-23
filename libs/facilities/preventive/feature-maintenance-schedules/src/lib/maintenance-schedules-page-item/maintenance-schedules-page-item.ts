@@ -13,9 +13,9 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
       <a
         class="title"
         [coreMarketLink]="
-          'facilities/preventive/maintenance-schedule/' + plan().id
+          'facilities/preventive/maintenance-schedule/' + chosenPlan().id
         "
-        >{{ plan() | planTitle }}</a
+        >{{ chosenPlan() | planTitle }}</a
       >
     </div>`,
   styles: `
@@ -45,5 +45,5 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
   `,
 })
 export class MaintenanceSchedulesPageItem {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 }

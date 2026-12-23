@@ -38,6 +38,9 @@ export function dataAccessFiles(at) {
       // Theirs first: `marketMother` is also a name in the configuration's.
       ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
       'core/api/testing',
+      ...(allEntities(domain).some(({ name }) => name === 'market')
+        ? ['entities/market/testing']
+        : []),
       'core/configuration/testing',
       'core/storage/testing',
     ],

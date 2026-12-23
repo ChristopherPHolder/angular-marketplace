@@ -1,0 +1,26 @@
+<core-page-layout page="merchandising/cross-sell/import-pairings">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Import pairings"
+      intro="Bring pairings from a spreadsheet instead of typing each."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We read the file and list what didn’t match."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/cross-sell">{{
+          'Product pairings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Check the file"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

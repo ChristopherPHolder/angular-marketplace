@@ -74,27 +74,27 @@ export class PreventiveStore {
   }
 
   /** What can be done with this one now. */
-  steps(plan: Plan): readonly NextStep<PlanStatus>[] {
-    const next = nextPlanStatuses(plan);
+  steps(chosenPlan: Plan): readonly NextStep<PlanStatus>[] {
+    const next = nextPlanStatuses(chosenPlan);
     return STEPS.filter(({ value }) => next.includes(value));
   }
 
-  async move(plan: Plan, status: PlanStatus): Promise<Plan> {
-    const moved = await this.repository.change(plan.id, { status });
+  async move(chosenPlan: Plan, status: PlanStatus): Promise<Plan> {
+    const moved = await this.repository.change(chosenPlan.id, { status });
     this.refresh();
     return moved;
   }
 
   async add(draft: PlanDraft): Promise<Plan> {
-    const plan = await this.repository.create(draft);
+    const chosenPlan = await this.repository.create(draft);
     this.refresh();
-    return plan;
+    return chosenPlan;
   }
 
   async change(id: string, changes: Partial<PlanDraft>): Promise<Plan> {
-    const plan = await this.repository.change(id, changes);
+    const chosenPlan = await this.repository.change(id, changes);
     this.refresh();
-    return plan;
+    return chosenPlan;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

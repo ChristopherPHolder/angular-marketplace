@@ -1,0 +1,43 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = carrier();
+<dl>
+  <div>
+    <dt>{{ 'Short code' | text }}</dt>
+    <dd>{{ shown.code }}</dd>
+  </div>
+  @if (shown.addressId) {
+    <div>
+      <dt>{{ 'Depot' | text }}</dt>
+      <dd>
+        <span>{{ shown.addressName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.services.length) {
+    <div>
+      <dt>{{ 'Services' | text }}</dt>
+      <dd>{{ shown.services.join(', ') }}</dd>
+    </div>
+  }
+  @if (shown.countries.length) {
+    <div>
+      <dt>{{ 'Delivers to' | text }}</dt>
+      <dd>{{ shown.countries.join(', ') }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Heaviest parcel' | text }}</dt>
+    <dd>
+      {{
+        shown.maxWeight
+          | number: { style: 'unit', unit: 'kilogram', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @if (shown.tracking) {
+    <div>
+      <dt>{{ 'Parcels can be followed' | text }}</dt>
+      <dd>{{ (shown.tracking ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+</dl>

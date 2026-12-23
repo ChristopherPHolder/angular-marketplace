@@ -1,0 +1,29 @@
+<core-page-layout
+  page="rules-engine/limits/unblock-a-shopper"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Unblock a shopper"
+      intro="Let through somebody a limit caught by mistake."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The shopper can order again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/limits">{{
+          'Purchase limits' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Lift the block"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

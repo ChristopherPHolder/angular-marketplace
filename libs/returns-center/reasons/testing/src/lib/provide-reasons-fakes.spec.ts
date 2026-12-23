@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { MetricRepository } from '@marketplace/entities/metric/data-access';
 import {
   MetricRepositoryFake,
   metricMother,
 } from '@marketplace/entities/metric/testing';
+import { ReasonsStore } from '@marketplace/returns-center/reasons/data-access';
 import { provideReasonsFakes } from './provide-reasons-fakes';
 
 describe(provideReasonsFakes, () => {
+  it('starts with a few numbers', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideReasonsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(ReasonsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

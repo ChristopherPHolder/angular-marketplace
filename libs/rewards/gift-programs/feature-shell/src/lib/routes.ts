@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the gift programs of a page show.
+ * Firms that send gifts to their people.
  * Only for people with `rewards.gift-programs.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

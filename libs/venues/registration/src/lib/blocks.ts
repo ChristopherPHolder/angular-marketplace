@@ -341,7 +341,7 @@ export const blocks: AreaBlocks = {
       label: 'Stand planner',
       module: 'venues/exhibitors',
       path: 'venues/exhibitors/stand-planner',
-      about: 'venue-events',
+      about: 'companies',
       kind: 'checkout',
       isForStaff: false,
     },

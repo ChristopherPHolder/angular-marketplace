@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/brokers/send-broker-instructions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Send broker instructions"
+      intro="Tell them before the truck arrives."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The broker has your instructions."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/brokers">{{
+          'Customs brokers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Send them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

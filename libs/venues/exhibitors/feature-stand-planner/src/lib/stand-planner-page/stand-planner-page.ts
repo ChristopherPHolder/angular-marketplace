@@ -9,11 +9,8 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ExhibitorsStore } from '@marketplace/venues/exhibitors/data-access';
+import { companyAnswers, companyChangesFrom } from '../company-answers';
 import { STEPS } from '../stand-planner-steps';
-import {
-  venueEventAnswers,
-  venueEventChangesFrom,
-} from '../venue-event-answers';
 
 /** Put stands on the floor and give them to companies. */
 @Component({
@@ -44,15 +41,13 @@ export class StandPlannerPage {
 
   protected readonly id = injectRouteId();
 
-  protected readonly venueEvent = this.store.one(this.id);
+  protected readonly company = this.store.one(this.id);
   protected readonly flow = injectFormFlow(
     'venues/exhibitors/stand-planner',
     STEPS,
     {
       start: () =>
-        this.venueEvent.hasValue()
-          ? venueEventAnswers(this.venueEvent.value())
-          : {},
+        this.company.hasValue() ? companyAnswers(this.company.value()) : {},
     },
   );
 
@@ -66,8 +61,8 @@ export class StandPlannerPage {
 
   protected send(): Promise<boolean> {
     return this.flow.send(async () => {
-      const changes = venueEventChangesFrom(this.flow.answers());
-      this.venueEvent.set(await this.store.change(this.id(), changes));
+      const changes = companyChangesFrom(this.flow.answers());
+      this.company.set(await this.store.change(this.id(), changes));
     });
   }
 }

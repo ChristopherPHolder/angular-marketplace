@@ -8,19 +8,19 @@ import { MarketTitlePipe } from '@marketplace/entities/market/ui';
 @Component({
   selector: 'seller-relations-cross-market-invitations-page-item',
   imports: [Image, MarketLink, MarketTitlePipe],
-  template: `<ds-image [src]="tradingPlace().logo?.src" alt="" />
+  template: `<ds-image [src]="tradingMarket().logo?.src" alt="" />
     <div>
       <a
         class="title"
         [coreMarketLink]="
-          'seller-relations/expansion/expansion-case/' + tradingPlace().id
+          'seller-relations/expansion/expansion-case/' + tradingMarket().id
         "
-        >{{ tradingPlace() | marketTitle }}</a
+        >{{ tradingMarket() | marketTitle }}</a
       >
       <small>
-        <span>{{ tradingPlace().clientName }}</span>
+        <span>{{ tradingMarket().clientName }}</span>
       </small>
-      @if (tradingPlace().claim; as claim) {
+      @if (tradingMarket().claim; as claim) {
         <p>{{ claim }}</p>
       }
     </div>`,
@@ -62,5 +62,5 @@ import { MarketTitlePipe } from '@marketplace/entities/market/ui';
   `,
 })
 export class CrossMarketInvitationsPageItem {
-  readonly tradingPlace = input.required<Market>();
+  readonly tradingMarket = input.required<Market>();
 }

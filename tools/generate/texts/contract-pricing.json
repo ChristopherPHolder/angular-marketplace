@@ -166,7 +166,7 @@
     "Lowest margin in percent": "price-floors/feature-set-a-price-floor",
     "Lowest price": "price-floors/feature-set-a-price-floor",
     "Made for": "catalogs/feature-assigned-catalog",
-    "Make active": "discount-agreements/data-access",
+    "Make active": "promotion-budgets/data-access",
     "Many breaches on one product mean the floor may be wrong.": "price-floors/feature-floor-breaches",
     "Many contracts require a month of notice before a rise.": "price-changes/feature-change-impact",
     "Margin by item": "cost-inputs/feature-margin-by-item",

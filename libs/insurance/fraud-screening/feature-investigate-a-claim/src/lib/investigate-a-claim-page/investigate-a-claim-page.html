@@ -1,0 +1,26 @@
+<core-page-layout page="insurance/fraud-screening/investigate-a-claim">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Investigate a claim"
+      intro="Check the facts before anybody is accused."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The investigation is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/fraud-screening">{{
+          'Suspicious claims' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Open the file"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

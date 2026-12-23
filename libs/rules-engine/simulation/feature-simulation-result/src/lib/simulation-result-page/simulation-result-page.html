@@ -1,0 +1,68 @@
+<core-page-layout
+  page="rules-engine/simulation/simulation-result"
+  [context]="{ experimentId: id() }"
+>
+  @if (experiment.hasValue()) {
+    @let shown = experiment.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | experimentTitle"
+        back="rules-engine/simulation"
+        backLabel="Simulations"
+      >
+        <entity-experiment-label state [experiment]="shown" />
+        <entity-experiment-highlight summary [experiment]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ experimentId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <rules-engine-simulation-result-page-story [experiment]="shown" />
+
+      <entity-experiment-inspector
+        [experiment]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <rules-engine-simulation-result-page-facts [experiment]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More experiments' | text }}</h2>
+        <core-arrangement even [label]="'More experiments' | text" small>
+          <entity-experiment-tile
+            *coreEach="let experiment of others()"
+            [experiment]="experiment"
+            [link]="
+              'rules-engine/simulation/simulation-result/' + experiment.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (experiment.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="experiment.error()"
+        (retry)="experiment.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,40 +1,86 @@
 import { TestBed } from '@angular/core/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideCompanyRepositoryFake } from '@marketplace/entities/company/testing';
 import {
-  RewardRepositoryFake,
-  provideRewardRepositoryFake,
-  rewardMother,
-} from '@marketplace/entities/reward/testing';
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import {
+  CompanyRepositoryFake,
+  companyMother,
+  provideCompanyRepositoryFake,
+} from '@marketplace/entities/company/testing';
+import { provideRewardRepositoryFake } from '@marketplace/entities/reward/testing';
 import { GiftProgramsStore } from './gift-programs-store';
 
 describe(GiftProgramsStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
-    const { store, rewardFake } = createStore();
-    rewardFake.setRewards(rewardMother.list(3));
+  it('lists again after something was removed', async () => {
+    const { store, companyFake } = createStore();
+    companyFake.setCompanies(companyMother.list(3));
+    const page = TestBed.runInInjectionContext(() => store.list());
+    await expect.poll(() => page.value()?.total).toBe(3);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.rewards(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.rewards(() => undefined),
+    await store.remove(['demo:1', 'demo:3']);
+
+    await expect
+      .poll(() => page.value()?.items.map(({ id }) => id))
+      .toEqual(['demo:2']);
+  });
+
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(
+      store.steps(companyMother.build({ status: 'prospect' })),
+    ).toContainEqual({ value: 'active', label: 'Make active' });
+    expect(store.steps(companyMother.build({ status: 'ended' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
+    const { store, companyFake } = createStore();
+    const company = companyMother.build({ status: 'prospect' });
+    companyFake.setCompanies([company]);
+
+    await expect(store.move(company, 'active')).resolves.toMatchObject({
+      status: 'active',
+    });
+
+    expect(companyFake.getCompanies()).toMatchObject([{ status: 'active' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'set-up-a-gift-program',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'rewards/gift-programs/set-up-a-gift-program',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideRewardRepositoryFake(),
         provideCompanyRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(GiftProgramsStore),
-      rewardFake: TestBed.inject(RewardRepositoryFake),
+      api: TestBed.inject(ApiClientFake),
+      companyFake: TestBed.inject(CompanyRepositoryFake),
     };
   }
 });

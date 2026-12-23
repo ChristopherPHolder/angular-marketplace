@@ -6,6 +6,7 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
@@ -131,6 +132,7 @@ describe(BoughtTogetherWidget, () => {
         provideRecommendationsFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
+        provideApiClientFake(),
         provideActionsFake(),
       ],
     });

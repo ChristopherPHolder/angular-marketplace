@@ -1,0 +1,26 @@
+<core-page-layout page="rewards/partner-rewards/add-a-reward-partner">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a reward partner"
+      intro="Invite a firm whose customers match ours."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The partner gets our terms."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/partner-rewards">{{
+          'Reward partners' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the offer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

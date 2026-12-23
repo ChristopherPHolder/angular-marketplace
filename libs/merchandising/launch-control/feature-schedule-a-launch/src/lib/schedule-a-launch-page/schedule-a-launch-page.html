@@ -1,0 +1,25 @@
+<core-page-layout
+  page="merchandising/launch-control/schedule-a-launch"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule a launch"
+      intro="Pick the minute, and what goes on sale then."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The launch is on the calendar."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/launch-control">{{
+          'Timed launches' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Schedule it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

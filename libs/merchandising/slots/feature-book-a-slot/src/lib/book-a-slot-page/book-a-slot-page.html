@@ -1,0 +1,22 @@
+<core-page-layout page="merchandising/slots/book-a-slot">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a slot"
+      intro="Take a place on the storefront for your promotion."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The slot is reserved for you."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/slots">{{
+          'Promotional slots' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Book it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

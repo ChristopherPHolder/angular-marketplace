@@ -30,7 +30,7 @@ export interface RuleLibrarySeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideRuleLibraryFakes({ businessRules: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideRuleLibraryFakes({ apps: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(BusinessRuleRepositoryFake).refuse(500)`.
  */
 export function provideRuleLibraryFakes(

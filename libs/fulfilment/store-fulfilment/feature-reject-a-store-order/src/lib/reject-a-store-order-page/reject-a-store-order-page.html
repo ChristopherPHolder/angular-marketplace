@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/store-fulfilment/reject-a-store-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reject a store order"
+      intro="Say quickly when the shelf is empty."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The order goes to another place."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/store-fulfilment">{{
+          'Store orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reject it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="merchandising/ranking-rules/write-a-boost-rule"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a boost rule"
+      intro="Lift what deserves it, and say how much."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The boost is drafted. Preview it before it goes live."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/ranking-rules">{{
+          'Ranking rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the boost"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

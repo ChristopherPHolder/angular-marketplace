@@ -3,39 +3,99 @@
 One library with these parts. Import each by its own path, such as `@marketplace/insurance/home/feature-shell`.
 
 - [home/feature-shell](home/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (home). The routes.
+- [home/feature-policies-sold](home/feature-policies-sold/README.md): Cover goods and transactions and handle what goes wrong (home). The "policies sold" page.
+- [home/feature-cover-record](home/feature-cover-record/README.md): Cover goods and transactions and handle what goes wrong (home). The "cover record" page.
+- [home/feature-issue-a-cover](home/feature-issue-a-cover/README.md): Cover goods and transactions and handle what goes wrong (home). The "issue a cover" page.
+- [home/feature-insurance-overview](home/feature-insurance-overview/README.md): Cover goods and transactions and handle what goes wrong (home). The "insurance overview" page.
+- [home/feature-cancel-covers-in-bulk](home/feature-cancel-covers-in-bulk/README.md): Cover goods and transactions and handle what goes wrong (home). The "cancel covers in bulk" page.
 - [home/data-access](home/data-access/README.md): Cover goods and transactions and handle what goes wrong (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Cover goods and transactions and handle what goes wrong (home). Fakes and sample data for tests.
 - [products/feature-shell](products/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (products). The routes.
+- [products/feature-cover-products](products/feature-cover-products/README.md): Cover goods and transactions and handle what goes wrong (products). The "cover products" page.
+- [products/feature-cover-product](products/feature-cover-product/README.md): Cover goods and transactions and handle what goes wrong (products). The "cover product" page.
+- [products/feature-design-a-cover-product](products/feature-design-a-cover-product/README.md): Cover goods and transactions and handle what goes wrong (products). The "design a cover product" page.
+- [products/feature-product-performance](products/feature-product-performance/README.md): Cover goods and transactions and handle what goes wrong (products). The "product performance" page.
+- [products/feature-set-exclusions](products/feature-set-exclusions/README.md): Cover goods and transactions and handle what goes wrong (products). The "set exclusions" page.
 - [products/data-access](products/data-access/README.md): Cover goods and transactions and handle what goes wrong (products). Loads, keeps and changes it.
 - [products/testing](products/testing/README.md): Cover goods and transactions and handle what goes wrong (products). Fakes and sample data for tests.
 - [quotes/feature-shell](quotes/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (quotes). The routes.
+- [quotes/feature-cover-quotes](quotes/feature-cover-quotes/README.md): Cover goods and transactions and handle what goes wrong (quotes). The "cover quotes" page.
+- [quotes/feature-cover-quote](quotes/feature-cover-quote/README.md): Cover goods and transactions and handle what goes wrong (quotes). The "cover quote" page.
+- [quotes/feature-quote-a-cover](quotes/feature-quote-a-cover/README.md): Cover goods and transactions and handle what goes wrong (quotes). The "quote a cover" page.
+- [quotes/feature-quote-conversion](quotes/feature-quote-conversion/README.md): Cover goods and transactions and handle what goes wrong (quotes). The "quote conversion" page.
+- [quotes/feature-adjust-a-premium](quotes/feature-adjust-a-premium/README.md): Cover goods and transactions and handle what goes wrong (quotes). The "adjust a premium" page.
 - [quotes/data-access](quotes/data-access/README.md): Cover goods and transactions and handle what goes wrong (quotes). Loads, keeps and changes it.
 - [quotes/testing](quotes/testing/README.md): Cover goods and transactions and handle what goes wrong (quotes). Fakes and sample data for tests.
 - [underwriting/feature-shell](underwriting/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The routes.
+- [underwriting/feature-referred-risks](underwriting/feature-referred-risks/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The "referred risks" page.
+- [underwriting/feature-referred-risk](underwriting/feature-referred-risk/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The "referred risk" page.
+- [underwriting/feature-decide-on-a-risk](underwriting/feature-decide-on-a-risk/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The "decide on a risk" page.
+- [underwriting/feature-underwriting-load](underwriting/feature-underwriting-load/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The "underwriting load" page.
+- [underwriting/feature-write-an-underwriting-rule](underwriting/feature-write-an-underwriting-rule/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The "write an underwriting rule" page.
 - [underwriting/data-access](underwriting/data-access/README.md): Cover goods and transactions and handle what goes wrong (underwriting). Loads, keeps and changes it.
 - [underwriting/testing](underwriting/testing/README.md): Cover goods and transactions and handle what goes wrong (underwriting). Fakes and sample data for tests.
 - [claims-handling/feature-shell](claims-handling/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The routes.
+- [claims-handling/feature-cover-claims](claims-handling/feature-cover-claims/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "cover claims" page.
+- [claims-handling/feature-cover-claim-file](claims-handling/feature-cover-claim-file/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "cover claim file" page.
+- [claims-handling/feature-report-a-loss](claims-handling/feature-report-a-loss/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "report a loss" page.
+- [claims-handling/feature-claim-pipeline](claims-handling/feature-claim-pipeline/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "claim pipeline" page.
+- [claims-handling/feature-record-a-settlement](claims-handling/feature-record-a-settlement/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "record a settlement" page.
 - [claims-handling/data-access](claims-handling/data-access/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Loads, keeps and changes it.
 - [claims-handling/testing](claims-handling/testing/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Fakes and sample data for tests.
 - [assessors/feature-shell](assessors/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (assessors). The routes.
+- [assessors/feature-loss-assessors](assessors/feature-loss-assessors/README.md): Cover goods and transactions and handle what goes wrong (assessors). The "loss assessors" page.
+- [assessors/feature-loss-assessor](assessors/feature-loss-assessor/README.md): Cover goods and transactions and handle what goes wrong (assessors). The "loss assessor" page.
+- [assessors/feature-assign-an-assessor](assessors/feature-assign-an-assessor/README.md): Cover goods and transactions and handle what goes wrong (assessors). The "assign an assessor" page.
+- [assessors/feature-assessor-turnaround](assessors/feature-assessor-turnaround/README.md): Cover goods and transactions and handle what goes wrong (assessors). The "assessor turnaround" page.
+- [assessors/feature-submit-an-assessment](assessors/feature-submit-an-assessment/README.md): Cover goods and transactions and handle what goes wrong (assessors). The "submit an assessment" page.
 - [assessors/data-access](assessors/data-access/README.md): Cover goods and transactions and handle what goes wrong (assessors). Loads, keeps and changes it.
 - [assessors/testing](assessors/testing/README.md): Cover goods and transactions and handle what goes wrong (assessors). Fakes and sample data for tests.
 - [premiums/feature-shell](premiums/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (premiums). The routes.
+- [premiums/feature-premium-invoices](premiums/feature-premium-invoices/README.md): Cover goods and transactions and handle what goes wrong (premiums). The "premium invoices" page.
+- [premiums/feature-premium-invoice](premiums/feature-premium-invoice/README.md): Cover goods and transactions and handle what goes wrong (premiums). The "premium invoice" page.
+- [premiums/feature-charge-a-premium](premiums/feature-charge-a-premium/README.md): Cover goods and transactions and handle what goes wrong (premiums). The "charge a premium" page.
+- [premiums/feature-premium-collection](premiums/feature-premium-collection/README.md): Cover goods and transactions and handle what goes wrong (premiums). The "premium collection" page.
+- [premiums/feature-arrange-instalments](premiums/feature-arrange-instalments/README.md): Cover goods and transactions and handle what goes wrong (premiums). The "arrange instalments" page.
 - [premiums/data-access](premiums/data-access/README.md): Cover goods and transactions and handle what goes wrong (premiums). Loads, keeps and changes it.
 - [premiums/testing](premiums/testing/README.md): Cover goods and transactions and handle what goes wrong (premiums). Fakes and sample data for tests.
 - [renewals-desk/feature-shell](renewals-desk/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The routes.
+- [renewals-desk/feature-covers-due](renewals-desk/feature-covers-due/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "covers due" page.
+- [renewals-desk/feature-renewal-offer](renewals-desk/feature-renewal-offer/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "renewal offer" page.
+- [renewals-desk/feature-send-a-renewal-offer](renewals-desk/feature-send-a-renewal-offer/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "send a renewal offer" page.
+- [renewals-desk/feature-renewal-outcomes](renewals-desk/feature-renewal-outcomes/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "renewal outcomes" page.
+- [renewals-desk/feature-change-renewal-terms](renewals-desk/feature-change-renewal-terms/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "change renewal terms" page.
 - [renewals-desk/data-access](renewals-desk/data-access/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Loads, keeps and changes it.
 - [renewals-desk/testing](renewals-desk/testing/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Fakes and sample data for tests.
 - [insurer-partners/feature-shell](insurer-partners/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The routes.
+- [insurer-partners/feature-insurers](insurer-partners/feature-insurers/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The "insurers" page.
+- [insurer-partners/feature-insurer](insurer-partners/feature-insurer/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The "insurer" page.
+- [insurer-partners/feature-add-an-insurer](insurer-partners/feature-add-an-insurer/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The "add an insurer" page.
+- [insurer-partners/feature-insurer-comparison](insurer-partners/feature-insurer-comparison/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The "insurer comparison" page.
+- [insurer-partners/feature-agree-a-commission](insurer-partners/feature-agree-a-commission/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The "agree a commission" page.
 - [insurer-partners/data-access](insurer-partners/data-access/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). Loads, keeps and changes it.
 - [insurer-partners/testing](insurer-partners/testing/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). Fakes and sample data for tests.
 - [fraud-screening/feature-shell](fraud-screening/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The routes.
+- [fraud-screening/feature-suspicious-claims](fraud-screening/feature-suspicious-claims/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The "suspicious claims" page.
+- [fraud-screening/feature-suspicion-file](fraud-screening/feature-suspicion-file/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The "suspicion file" page.
+- [fraud-screening/feature-investigate-a-claim](fraud-screening/feature-investigate-a-claim/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The "investigate a claim" page.
+- [fraud-screening/feature-fraud-signals](fraud-screening/feature-fraud-signals/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The "fraud signals" page.
+- [fraud-screening/feature-tune-a-signal](fraud-screening/feature-tune-a-signal/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The "tune a signal" page.
 - [fraud-screening/data-access](fraud-screening/data-access/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). Loads, keeps and changes it.
 - [fraud-screening/testing](fraud-screening/testing/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). Fakes and sample data for tests.
 - [certificates-of-cover/feature-shell](certificates-of-cover/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The routes.
+- [certificates-of-cover/feature-cover-certificates](certificates-of-cover/feature-cover-certificates/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificates" page.
+- [certificates-of-cover/feature-cover-certificate](certificates-of-cover/feature-cover-certificate/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificate" page.
+- [certificates-of-cover/feature-issue-a-certificate](certificates-of-cover/feature-issue-a-certificate/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "issue a certificate" page.
+- [certificates-of-cover/feature-certificate-delivery](certificates-of-cover/feature-certificate-delivery/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "certificate delivery" page.
+- [certificates-of-cover/feature-reissue-certificates](certificates-of-cover/feature-reissue-certificates/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "reissue certificates" page.
 - [certificates-of-cover/data-access](certificates-of-cover/data-access/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Loads, keeps and changes it.
 - [certificates-of-cover/testing](certificates-of-cover/testing/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Fakes and sample data for tests.
 - [reserves/feature-shell](reserves/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (reserves). The routes.
+- [reserves/feature-claim-reserves](reserves/feature-claim-reserves/README.md): Cover goods and transactions and handle what goes wrong (reserves). The "claim reserves" page.
+- [reserves/feature-claim-reserve](reserves/feature-claim-reserve/README.md): Cover goods and transactions and handle what goes wrong (reserves). The "claim reserve" page.
+- [reserves/feature-adjust-a-reserve](reserves/feature-adjust-a-reserve/README.md): Cover goods and transactions and handle what goes wrong (reserves). The "adjust a reserve" page.
+- [reserves/feature-reserve-development](reserves/feature-reserve-development/README.md): Cover goods and transactions and handle what goes wrong (reserves). The "reserve development" page.
+- [reserves/feature-close-a-reserve-period](reserves/feature-close-a-reserve-period/README.md): Cover goods and transactions and handle what goes wrong (reserves). The "close a reserve period" page.
 - [reserves/data-access](reserves/data-access/README.md): Cover goods and transactions and handle what goes wrong (reserves). Loads, keeps and changes it.
 - [reserves/testing](reserves/testing/README.md): Cover goods and transactions and handle what goes wrong (reserves). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

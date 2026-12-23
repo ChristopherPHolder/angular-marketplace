@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { TradeAgreementsStore } from '@marketplace/cross-border/trade-agreements/data-access';
 import { DocumentRepository } from '@marketplace/entities/document/data-access';
 import {
   DocumentRepositoryFake,
@@ -7,6 +9,18 @@ import {
 import { provideTradeAgreementsFakes } from './provide-trade-agreements-fakes';
 
 describe(provideTradeAgreementsFakes, () => {
+  it('starts with a few documents', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideTradeAgreementsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(TradeAgreementsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

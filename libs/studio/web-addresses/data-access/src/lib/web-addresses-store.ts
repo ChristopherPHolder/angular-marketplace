@@ -52,15 +52,15 @@ export class WebAddressesStore {
   }
 
   async add(draft: MarketDraft): Promise<Market> {
-    const tradingPlace = await this.repository.create(draft);
+    const tradingMarket = await this.repository.create(draft);
     this.refresh();
-    return tradingPlace;
+    return tradingMarket;
   }
 
   async change(id: string, changes: Partial<MarketDraft>): Promise<Market> {
-    const tradingPlace = await this.repository.change(id, changes);
+    const tradingMarket = await this.repository.change(id, changes);
     this.refresh();
-    return tradingPlace;
+    return tradingMarket;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

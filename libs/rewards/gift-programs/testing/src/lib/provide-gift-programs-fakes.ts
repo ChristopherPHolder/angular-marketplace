@@ -30,7 +30,7 @@ export interface GiftProgramsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideGiftProgramsFakes({ rewards: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideGiftProgramsFakes({ companies: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(RewardRepositoryFake).refuse(500)`.
  */
 export function provideGiftProgramsFakes(

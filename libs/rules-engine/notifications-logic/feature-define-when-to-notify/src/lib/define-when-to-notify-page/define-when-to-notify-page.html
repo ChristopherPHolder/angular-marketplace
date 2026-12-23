@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/notifications-logic/define-when-to-notify">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Define when to notify"
+      intro="Write less, but at the right moment."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Messages follow this from now on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/notifications-logic">{{
+          'Sending conditions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the condition"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

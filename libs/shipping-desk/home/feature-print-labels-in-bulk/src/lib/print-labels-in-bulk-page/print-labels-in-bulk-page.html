@@ -1,0 +1,26 @@
+<core-page-layout page="shipping-desk/home/print-labels-in-bulk">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Print labels in bulk"
+      intro="A whole morning’s labels in one go."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The labels are collected into one file."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/home">{{
+          'Parcels' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Prepare the labels"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

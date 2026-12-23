@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the brokers of a page show.
+ * Agents who clear our goods at borders.
  * Only for people with `cross-border.brokers.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

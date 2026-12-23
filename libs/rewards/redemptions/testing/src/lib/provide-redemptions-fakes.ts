@@ -30,7 +30,7 @@ export interface RedemptionsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideRedemptionsFakes({ rewards: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideRedemptionsFakes({ orders: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(RewardRepositoryFake).refuse(500)`.
  */
 export function provideRedemptionsFakes(

@@ -79,7 +79,7 @@ function readAll(items: readonly unknown[]): readonly Plan[] {
 }
 
 function readOne(value: unknown): Plan {
-  const plan = readPlan(value);
-  if (!plan) throw new ApiError(502, 'The answer made no sense');
-  return plan;
+  const chosenPlan = readPlan(value);
+  if (!chosenPlan) throw new ApiError(502, 'The answer made no sense');
+  return chosenPlan;
 }

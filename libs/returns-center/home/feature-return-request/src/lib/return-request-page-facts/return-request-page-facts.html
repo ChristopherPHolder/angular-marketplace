@@ -1,0 +1,24 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = claim();
+<dl>
+  <div>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>{{ shown.reason | choice: reasonOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'What they want' | text }}</dt>
+    <dd>{{ shown.wish | choice: wishOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>
+      <span>{{ shown.orderName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>
+      <span>{{ shown.openedByName }}</span>
+    </dd>
+  </div>
+</dl>

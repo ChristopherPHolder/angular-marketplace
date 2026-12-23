@@ -2,6 +2,7 @@ import type { Promotion } from './promotion';
 import {
   canPromotionBecome,
   canUsePromotion,
+  currentPromotion,
   isPromotionOpen,
   nextPromotionStatuses,
   savingsWith,
@@ -59,6 +60,17 @@ describe('the rules of a promotion', () => {
     expect(
       canUsePromotion(promotion, euros(50), new Date('2026-04-09T12:00:00Z')),
     ).toBe(false);
+  });
+
+  it('starts by itself when it is planned, and ends by itself', () => {
+    const at = (day: string, status: Promotion['status']) =>
+      currentPromotion(create({ ...running, status }), new Date(day)).status;
+
+    expect(at('2026-02-20', 'planned')).toBe('planned');
+    expect(at('2026-03-09', 'planned')).toBe('active');
+    expect(at('2026-03-09', 'paused')).toBe('paused');
+    expect(at('2026-04-09', 'paused')).toBe('ended');
+    expect(at('2026-04-09', 'draft')).toBe('draft');
   });
 
   it('never takes off more than there is', () => {

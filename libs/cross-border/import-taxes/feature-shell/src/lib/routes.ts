@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the import taxes of a page show.
+ * Tax owed where the goods arrive.
  * Only for people with `cross-border.import-taxes.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

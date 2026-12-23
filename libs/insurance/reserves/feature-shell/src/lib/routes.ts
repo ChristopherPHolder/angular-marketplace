@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the reserves of a page show.
+ * Money set aside for claims not yet paid.
  * Only for people with `insurance.reserves.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

@@ -1,26 +1,116 @@
-import { ResourceRef, Service, inject } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
-import { LedgerEntryLoader } from '@marketplace/entities/ledger-entry/data-access';
-import { LedgerEntry } from '@marketplace/entities/ledger-entry/model';
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { NextStep } from '@marketplace/core/processes/util';
+import {
+  LedgerEntryLoader,
+  LedgerEntryRepository,
+} from '@marketplace/entities/ledger-entry/data-access';
+import {
+  LedgerEntry,
+  LedgerEntryDraft,
+  LedgerEntryStatus,
+  nextLedgerEntryStatuses,
+} from '@marketplace/entities/ledger-entry/model';
 import { MarketLoader } from '@marketplace/entities/market/data-access';
 import { Market } from '@marketplace/entities/market/model';
 
-/** Finds what the import taxes of a page show. */
+/** What can be done here. Others may do more elsewhere. */
+const STEPS: readonly NextStep<LedgerEntryStatus>[] = [
+  { value: 'posted', label: 'Post it' },
+  { value: 'cancelled', label: 'Cancel', isFinal: true },
+];
+
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
+/** Tax owed where the goods arrive. */
 @Service()
 export class ImportTaxesStore {
   private readonly ledgerEntriesLoader = inject(LedgerEntryLoader);
   private readonly marketsLoader = inject(MarketLoader);
+  private readonly repository = inject(LedgerEntryRepository);
+  private readonly api = inject(ApiClient);
+  private readonly marketStore = inject(MarketStore);
+  private readonly version = signal(0);
 
-  ledgerEntries(
+  /** Entries, a page at a time. Loads again when something changed here, and nothing while there is no request. */
+  list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<LedgerEntry> | undefined> {
-    return this.ledgerEntriesLoader.list(request);
+    const found = this.ledgerEntriesLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
-  ledgerEntry(
-    id: () => string | undefined,
-  ): ResourceRef<LedgerEntry | undefined> {
+  one(id: () => string | undefined): ResourceRef<LedgerEntry | undefined> {
     return this.ledgerEntriesLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ status: 'draft' })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  /** What can be done with this one now. */
+  steps(ledgerEntry: LedgerEntry): readonly NextStep<LedgerEntryStatus>[] {
+    const next = nextLedgerEntryStatuses(ledgerEntry);
+    return STEPS.filter(({ value }) => next.includes(value));
+  }
+
+  async move(
+    ledgerEntry: LedgerEntry,
+    status: LedgerEntryStatus,
+  ): Promise<LedgerEntry> {
+    const moved = await this.repository.change(ledgerEntry.id, { status });
+    this.refresh();
+    return moved;
+  }
+
+  async add(draft: LedgerEntryDraft): Promise<LedgerEntry> {
+    const ledgerEntry = await this.repository.create(draft);
+    this.refresh();
+    return ledgerEntry;
+  }
+
+  async change(
+    id: string,
+    changes: Partial<LedgerEntryDraft>,
+  ): Promise<LedgerEntry> {
+    const ledgerEntry = await this.repository.change(id, changes);
+    this.refresh();
+    return ledgerEntry;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
   }
 
   markets(
@@ -29,7 +119,30 @@ export class ImportTaxesStore {
     return this.marketsLoader.list(request);
   }
 
-  tradingPlace(id: () => string | undefined): ResourceRef<Market | undefined> {
+  tradingMarket(id: () => string | undefined): ResourceRef<Market | undefined> {
     return this.marketsLoader.one(id);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `file-an-import-tax-return`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.marketStore.configuration().market}/requests`,
+      {
+        kind: `cross-border/import-taxes/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 }

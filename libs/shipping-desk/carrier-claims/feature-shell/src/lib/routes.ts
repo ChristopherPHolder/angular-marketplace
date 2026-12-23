@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the carrier claims of a page show.
+ * Getting money back for lost or broken parcels.
  * Only for people with `shipping-desk.carrier-claims.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

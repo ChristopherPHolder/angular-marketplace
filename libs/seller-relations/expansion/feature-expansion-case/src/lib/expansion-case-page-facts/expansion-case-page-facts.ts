@@ -43,5 +43,5 @@ import { Market } from '@marketplace/entities/market/model';
   `,
 })
 export class ExpansionCasePageFacts {
-  readonly tradingPlace = input.required<Market>();
+  readonly tradingMarket = input.required<Market>();
 }

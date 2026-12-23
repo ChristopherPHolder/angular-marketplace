@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/rule-approvals/comment-on-a-rule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Comment on a rule"
+      intro="Ask or warn, without changing anything."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your comment is attached to the rule."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/rule-approvals">{{
+          'Rules awaiting approval' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Post the comment"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

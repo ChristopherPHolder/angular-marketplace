@@ -1,0 +1,22 @@
+<core-page-layout page="shipping-desk/carriers/connect-a-carrier-account">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Connect a carrier account"
+      intro="Use your own rates with a carrier."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We test the connection and tell you."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/carriers">{{
+          'Carriers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Connect" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

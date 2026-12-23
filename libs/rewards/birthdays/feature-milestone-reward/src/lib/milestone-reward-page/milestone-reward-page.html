@@ -1,0 +1,70 @@
+<core-page-layout
+  page="rewards/birthdays/milestone-reward"
+  [context]="{ campaignId: id() }"
+>
+  @if (campaign.hasValue()) {
+    @let shown = campaign.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | campaignTitle"
+        back="rewards/birthdays"
+        backLabel="Milestone rewards"
+        [cover]="shown.picture"
+      >
+        <entity-campaign-label state [campaign]="shown" />
+        <entity-campaign-highlight summary [campaign]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ campaignId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <rewards-milestone-reward-page-story [campaign]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-campaign-inspector
+        [campaign]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <rewards-milestone-reward-page-facts [campaign]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More campaigns' | text }}</h2>
+        <core-arrangement even [label]="'More campaigns' | text">
+          <entity-campaign-card
+            *coreEach="let campaign of others()"
+            [campaign]="campaign"
+            [link]="'rewards/birthdays/milestone-reward/' + campaign.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (campaign.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="campaign.error()"
+        (retry)="campaign.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

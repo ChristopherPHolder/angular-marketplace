@@ -3,39 +3,99 @@
 One library with these parts. Import each by its own path, such as `@marketplace/fulfilment/home/feature-shell`.
 
 - [home/feature-shell](home/feature-shell/README.md): Decide where each order ships from and see it arrive (home). The routes.
+- [home/feature-orders-to-fulfil](home/feature-orders-to-fulfil/README.md): Decide where each order ships from and see it arrive (home). The "orders to fulfil" page.
+- [home/feature-fulfilment-order](home/feature-fulfilment-order/README.md): Decide where each order ships from and see it arrive (home). The "fulfilment order" page.
+- [home/feature-create-a-manual-order](home/feature-create-a-manual-order/README.md): Decide where each order ships from and see it arrive (home). The "create a manual order" page.
+- [home/feature-fulfilment-control](home/feature-fulfilment-control/README.md): Decide where each order ships from and see it arrive (home). The "fulfilment control" page.
+- [home/feature-reassign-orders-in-bulk](home/feature-reassign-orders-in-bulk/README.md): Decide where each order ships from and see it arrive (home). The "reassign orders in bulk" page.
 - [home/data-access](home/data-access/README.md): Decide where each order ships from and see it arrive (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Decide where each order ships from and see it arrive (home). Fakes and sample data for tests.
 - [sourcing-rules/feature-shell](sourcing-rules/feature-shell/README.md): Decide where each order ships from and see it arrive (sourcing rules). The routes.
+- [sourcing-rules/feature-sourcing-rules](sourcing-rules/feature-sourcing-rules/README.md): Decide where each order ships from and see it arrive (sourcing rules). The "sourcing rules" page.
+- [sourcing-rules/feature-sourcing-rule](sourcing-rules/feature-sourcing-rule/README.md): Decide where each order ships from and see it arrive (sourcing rules). The "sourcing rule" page.
+- [sourcing-rules/feature-write-a-sourcing-rule](sourcing-rules/feature-write-a-sourcing-rule/README.md): Decide where each order ships from and see it arrive (sourcing rules). The "write a sourcing rule" page.
+- [sourcing-rules/feature-rule-outcomes](sourcing-rules/feature-rule-outcomes/README.md): Decide where each order ships from and see it arrive (sourcing rules). The "rule outcomes" page.
+- [sourcing-rules/feature-simulate-sourcing](sourcing-rules/feature-simulate-sourcing/README.md): Decide where each order ships from and see it arrive (sourcing rules). The "simulate sourcing" page.
 - [sourcing-rules/data-access](sourcing-rules/data-access/README.md): Decide where each order ships from and see it arrive (sourcing rules). Loads, keeps and changes it.
 - [sourcing-rules/testing](sourcing-rules/testing/README.md): Decide where each order ships from and see it arrive (sourcing rules). Fakes and sample data for tests.
 - [nodes/feature-shell](nodes/feature-shell/README.md): Decide where each order ships from and see it arrive (nodes). The routes.
+- [nodes/feature-fulfilment-locations](nodes/feature-fulfilment-locations/README.md): Decide where each order ships from and see it arrive (nodes). The "fulfilment locations" page.
+- [nodes/feature-fulfilment-location](nodes/feature-fulfilment-location/README.md): Decide where each order ships from and see it arrive (nodes). The "fulfilment location" page.
+- [nodes/feature-add-a-location](nodes/feature-add-a-location/README.md): Decide where each order ships from and see it arrive (nodes). The "add a location" page.
+- [nodes/feature-location-capacity](nodes/feature-location-capacity/README.md): Decide where each order ships from and see it arrive (nodes). The "location capacity" page.
+- [nodes/feature-pause-a-location](nodes/feature-pause-a-location/README.md): Decide where each order ships from and see it arrive (nodes). The "pause a location" page.
 - [nodes/data-access](nodes/data-access/README.md): Decide where each order ships from and see it arrive (nodes). Loads, keeps and changes it.
 - [nodes/testing](nodes/testing/README.md): Decide where each order ships from and see it arrive (nodes). Fakes and sample data for tests.
 - [availability-promise/feature-shell](availability-promise/feature-shell/README.md): Decide where each order ships from and see it arrive (availability promise). The routes.
+- [availability-promise/feature-availability-pools](availability-promise/feature-availability-pools/README.md): Decide where each order ships from and see it arrive (availability promise). The "availability pools" page.
+- [availability-promise/feature-availability-pool](availability-promise/feature-availability-pool/README.md): Decide where each order ships from and see it arrive (availability promise). The "availability pool" page.
+- [availability-promise/feature-set-safety-stock](availability-promise/feature-set-safety-stock/README.md): Decide where each order ships from and see it arrive (availability promise). The "set safety stock" page.
+- [availability-promise/feature-promise-accuracy](availability-promise/feature-promise-accuracy/README.md): Decide where each order ships from and see it arrive (availability promise). The "promise accuracy" page.
+- [availability-promise/feature-block-stock-for-a-channel](availability-promise/feature-block-stock-for-a-channel/README.md): Decide where each order ships from and see it arrive (availability promise). The "block stock for a channel" page.
 - [availability-promise/data-access](availability-promise/data-access/README.md): Decide where each order ships from and see it arrive (availability promise). Loads, keeps and changes it.
 - [availability-promise/testing](availability-promise/testing/README.md): Decide where each order ships from and see it arrive (availability promise). Fakes and sample data for tests.
 - [splits/feature-shell](splits/feature-shell/README.md): Decide where each order ships from and see it arrive (splits). The routes.
+- [splits/feature-split-orders](splits/feature-split-orders/README.md): Decide where each order ships from and see it arrive (splits). The "split orders" page.
+- [splits/feature-split-plan](splits/feature-split-plan/README.md): Decide where each order ships from and see it arrive (splits). The "split plan" page.
+- [splits/feature-split-an-order](splits/feature-split-an-order/README.md): Decide where each order ships from and see it arrive (splits). The "split an order" page.
+- [splits/feature-split-cost](splits/feature-split-cost/README.md): Decide where each order ships from and see it arrive (splits). The "split cost" page.
+- [splits/feature-merge-parcels](splits/feature-merge-parcels/README.md): Decide where each order ships from and see it arrive (splits). The "merge parcels" page.
 - [splits/data-access](splits/data-access/README.md): Decide where each order ships from and see it arrive (splits). Loads, keeps and changes it.
 - [splits/testing](splits/testing/README.md): Decide where each order ships from and see it arrive (splits). Fakes and sample data for tests.
 - [backorders/feature-shell](backorders/feature-shell/README.md): Decide where each order ships from and see it arrive (backorders). The routes.
+- [backorders/feature-backorders](backorders/feature-backorders/README.md): Decide where each order ships from and see it arrive (backorders). The "backorders" page.
+- [backorders/feature-backorder](backorders/feature-backorder/README.md): Decide where each order ships from and see it arrive (backorders). The "backorder" page.
+- [backorders/feature-offer-a-substitute](backorders/feature-offer-a-substitute/README.md): Decide where each order ships from and see it arrive (backorders). The "offer a substitute" page.
+- [backorders/feature-backorder-ageing](backorders/feature-backorder-ageing/README.md): Decide where each order ships from and see it arrive (backorders). The "backorder ageing" page.
+- [backorders/feature-move-a-promise-date](backorders/feature-move-a-promise-date/README.md): Decide where each order ships from and see it arrive (backorders). The "move a promise date" page.
 - [backorders/data-access](backorders/data-access/README.md): Decide where each order ships from and see it arrive (backorders). Loads, keeps and changes it.
 - [backorders/testing](backorders/testing/README.md): Decide where each order ships from and see it arrive (backorders). Fakes and sample data for tests.
 - [preorders/feature-shell](preorders/feature-shell/README.md): Decide where each order ships from and see it arrive (preorders). The routes.
+- [preorders/feature-preorder-campaigns](preorders/feature-preorder-campaigns/README.md): Decide where each order ships from and see it arrive (preorders). The "preorder campaigns" page.
+- [preorders/feature-preorder-campaign](preorders/feature-preorder-campaign/README.md): Decide where each order ships from and see it arrive (preorders). The "preorder campaign" page.
+- [preorders/feature-open-a-preorder](preorders/feature-open-a-preorder/README.md): Decide where each order ships from and see it arrive (preorders). The "open a preorder" page.
+- [preorders/feature-preorder-demand](preorders/feature-preorder-demand/README.md): Decide where each order ships from and see it arrive (preorders). The "preorder demand" page.
+- [preorders/feature-allocate-arriving-stock](preorders/feature-allocate-arriving-stock/README.md): Decide where each order ships from and see it arrive (preorders). The "allocate arriving stock" page.
 - [preorders/data-access](preorders/data-access/README.md): Decide where each order ships from and see it arrive (preorders). Loads, keeps and changes it.
 - [preorders/testing](preorders/testing/README.md): Decide where each order ships from and see it arrive (preorders). Fakes and sample data for tests.
 - [store-fulfilment/feature-shell](store-fulfilment/feature-shell/README.md): Decide where each order ships from and see it arrive (store fulfilment). The routes.
+- [store-fulfilment/feature-store-orders](store-fulfilment/feature-store-orders/README.md): Decide where each order ships from and see it arrive (store fulfilment). The "store orders" page.
+- [store-fulfilment/feature-store-order](store-fulfilment/feature-store-order/README.md): Decide where each order ships from and see it arrive (store fulfilment). The "store order" page.
+- [store-fulfilment/feature-reject-a-store-order](store-fulfilment/feature-reject-a-store-order/README.md): Decide where each order ships from and see it arrive (store fulfilment). The "reject a store order" page.
+- [store-fulfilment/feature-store-performance](store-fulfilment/feature-store-performance/README.md): Decide where each order ships from and see it arrive (store fulfilment). The "store performance" page.
+- [store-fulfilment/feature-hand-over-to-a-courier](store-fulfilment/feature-hand-over-to-a-courier/README.md): Decide where each order ships from and see it arrive (store fulfilment). The "hand over to a courier" page.
 - [store-fulfilment/data-access](store-fulfilment/data-access/README.md): Decide where each order ships from and see it arrive (store fulfilment). Loads, keeps and changes it.
 - [store-fulfilment/testing](store-fulfilment/testing/README.md): Decide where each order ships from and see it arrive (store fulfilment). Fakes and sample data for tests.
 - [dropship/feature-shell](dropship/feature-shell/README.md): Decide where each order ships from and see it arrive (dropship). The routes.
+- [dropship/feature-direct-shipments](dropship/feature-direct-shipments/README.md): Decide where each order ships from and see it arrive (dropship). The "direct shipments" page.
+- [dropship/feature-direct-shipment](dropship/feature-direct-shipment/README.md): Decide where each order ships from and see it arrive (dropship). The "direct shipment" page.
+- [dropship/feature-send-an-order-to-a-supplier](dropship/feature-send-an-order-to-a-supplier/README.md): Decide where each order ships from and see it arrive (dropship). The "send an order to a supplier" page.
+- [dropship/feature-supplier-speed](dropship/feature-supplier-speed/README.md): Decide where each order ships from and see it arrive (dropship). The "supplier speed" page.
+- [dropship/feature-chase-a-shipment](dropship/feature-chase-a-shipment/README.md): Decide where each order ships from and see it arrive (dropship). The "chase a shipment" page.
 - [dropship/data-access](dropship/data-access/README.md): Decide where each order ships from and see it arrive (dropship). Loads, keeps and changes it.
 - [dropship/testing](dropship/testing/README.md): Decide where each order ships from and see it arrive (dropship). Fakes and sample data for tests.
 - [exceptions/feature-shell](exceptions/feature-shell/README.md): Decide where each order ships from and see it arrive (exceptions). The routes.
+- [exceptions/feature-order-exceptions](exceptions/feature-order-exceptions/README.md): Decide where each order ships from and see it arrive (exceptions). The "order exceptions" page.
+- [exceptions/feature-order-exception](exceptions/feature-order-exception/README.md): Decide where each order ships from and see it arrive (exceptions). The "order exception" page.
+- [exceptions/feature-resolve-an-exception](exceptions/feature-resolve-an-exception/README.md): Decide where each order ships from and see it arrive (exceptions). The "resolve an exception" page.
+- [exceptions/feature-exception-causes](exceptions/feature-exception-causes/README.md): Decide where each order ships from and see it arrive (exceptions). The "exception causes" page.
+- [exceptions/feature-reassign-exceptions](exceptions/feature-reassign-exceptions/README.md): Decide where each order ships from and see it arrive (exceptions). The "reassign exceptions" page.
 - [exceptions/data-access](exceptions/data-access/README.md): Decide where each order ships from and see it arrive (exceptions). Loads, keeps and changes it.
 - [exceptions/testing](exceptions/testing/README.md): Decide where each order ships from and see it arrive (exceptions). Fakes and sample data for tests.
 - [pickup-network/feature-shell](pickup-network/feature-shell/README.md): Decide where each order ships from and see it arrive (pickup network). The routes.
+- [pickup-network/feature-pickup-points](pickup-network/feature-pickup-points/README.md): Decide where each order ships from and see it arrive (pickup network). The "pickup points" page.
+- [pickup-network/feature-pickup-point](pickup-network/feature-pickup-point/README.md): Decide where each order ships from and see it arrive (pickup network). The "pickup point" page.
+- [pickup-network/feature-register-a-pickup-point](pickup-network/feature-register-a-pickup-point/README.md): Decide where each order ships from and see it arrive (pickup network). The "register a pickup point" page.
+- [pickup-network/feature-pickup-usage](pickup-network/feature-pickup-usage/README.md): Decide where each order ships from and see it arrive (pickup network). The "pickup usage" page.
+- [pickup-network/feature-change-pickup-hours](pickup-network/feature-change-pickup-hours/README.md): Decide where each order ships from and see it arrive (pickup network). The "change pickup hours" page.
 - [pickup-network/data-access](pickup-network/data-access/README.md): Decide where each order ships from and see it arrive (pickup network). Loads, keeps and changes it.
 - [pickup-network/testing](pickup-network/testing/README.md): Decide where each order ships from and see it arrive (pickup network). Fakes and sample data for tests.
 - [peak-readiness/feature-shell](peak-readiness/feature-shell/README.md): Decide where each order ships from and see it arrive (peak readiness). The routes.
+- [peak-readiness/feature-peak-plans](peak-readiness/feature-peak-plans/README.md): Decide where each order ships from and see it arrive (peak readiness). The "peak plans" page.
+- [peak-readiness/feature-peak-plan](peak-readiness/feature-peak-plan/README.md): Decide where each order ships from and see it arrive (peak readiness). The "peak plan" page.
+- [peak-readiness/feature-draft-a-peak-plan](peak-readiness/feature-draft-a-peak-plan/README.md): Decide where each order ships from and see it arrive (peak readiness). The "draft a peak plan" page.
+- [peak-readiness/feature-peak-readiness](peak-readiness/feature-peak-readiness/README.md): Decide where each order ships from and see it arrive (peak readiness). The "peak readiness" page.
+- [peak-readiness/feature-book-extra-capacity](peak-readiness/feature-book-extra-capacity/README.md): Decide where each order ships from and see it arrive (peak readiness). The "book extra capacity" page.
 - [peak-readiness/data-access](peak-readiness/data-access/README.md): Decide where each order ships from and see it arrive (peak readiness). Loads, keeps and changes it.
 - [peak-readiness/testing](peak-readiness/testing/README.md): Decide where each order ships from and see it arrive (peak readiness). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

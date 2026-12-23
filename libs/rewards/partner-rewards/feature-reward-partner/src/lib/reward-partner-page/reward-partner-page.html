@@ -1,0 +1,50 @@
+<core-page-layout
+  page="rewards/partner-rewards/reward-partner"
+  [context]="{ rewardId: id() }"
+>
+  @if (reward.hasValue()) {
+    @let shown = reward.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | rewardTitle"
+        back="rewards/partner-rewards"
+        backLabel="Reward partners"
+        [cover]="shown.picture"
+      >
+        <entity-reward-label state [reward]="shown" />
+        <entity-reward-highlight summary [reward]="shown" />
+
+        <core-actions-menu [params]="{ rewardId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <rewards-reward-partner-page-story [reward]="shown" />
+
+      <entity-reward-inspector [reward]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <rewards-reward-partner-page-facts [reward]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More rewards' | text }}</h2>
+        <core-arrangement even [label]="'More rewards' | text">
+          <entity-reward-card
+            *coreEach="let reward of others()"
+            [reward]="reward"
+            [link]="'rewards/partner-rewards/reward-partner/' + reward.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (reward.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="reward.error()" (retry)="reward.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

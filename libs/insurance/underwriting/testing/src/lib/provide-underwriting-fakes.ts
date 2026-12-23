@@ -30,7 +30,7 @@ export interface UnderwritingSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideUnderwritingFakes({ businessRules: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideUnderwritingFakes({ tasks: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(BusinessRuleRepositoryFake).refuse(500)`.
  */
 export function provideUnderwritingFakes(

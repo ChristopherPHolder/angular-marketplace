@@ -6,12 +6,12 @@ import type { Market } from './market';
 export const STANDARD_MARKET_SORT = 'name';
 
 /** The words one is found by. */
-export function marketWords(tradingPlace: Market): string {
+export function marketWords(tradingMarket: Market): string {
   return [
-    tradingPlace.name,
-    tradingPlace.address,
-    tradingPlace.clientName,
-    tradingPlace.country,
+    tradingMarket.name,
+    tradingMarket.address,
+    tradingMarket.clientName,
+    tradingMarket.country,
   ]
     .filter(Boolean)
     .join(' ');
@@ -41,7 +41,7 @@ export function selectMarkets(
     },
     {
       text: marketWords,
-      values: (tradingPlace) => ({ ...tradingPlace }),
+      values: (tradingMarket) => ({ ...tradingMarket }),
       pageSize,
     },
   );

@@ -2,8 +2,8 @@
   page="recurring/plans/subscription-plan"
   [context]="{ planId: id() }"
 >
-  @if (plan.hasValue()) {
-    @let shown = plan.value();
+  @if (chosenPlan.hasValue()) {
+    @let shown = chosenPlan.value();
 
     <ng-template coreSlot="summary">
       <core-record-heading
@@ -13,19 +13,12 @@
       >
         <entity-plan-label state [plan]="shown" />
         <entity-plan-highlight summary [plan]="shown" />
-        <core-next-steps
-          [steps]="steps()"
-          [busy]="moving.isBusy()"
-          (chosen)="move($event)"
-        />
+
         <core-actions-menu [params]="{ planId: shown.id }" />
       </core-record-heading>
-      @if (moving.problem(); as problem) {
-        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-      }
     </ng-template>
     <ng-template coreSlot="main">
-      <recurring-subscription-plan-page-story [plan]="shown" />
+      <recurring-subscription-plan-page-story [chosenPlan]="shown" />
 
       <entity-plan-inspector
         [plan]="shown"
@@ -37,23 +30,26 @@
       }
     </ng-template>
     <ng-template coreSlot="side" use="default">
-      <recurring-subscription-plan-page-facts [plan]="shown" />
+      <recurring-subscription-plan-page-facts [chosenPlan]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'More plans' | text }}</h2>
         <core-arrangement even [label]="'More plans' | text" small>
           <entity-plan-tile
-            *coreEach="let plan of others()"
-            [plan]="plan"
-            [link]="'recurring/plans/subscription-plan/' + plan.id"
+            *coreEach="let chosenPlan of others()"
+            [plan]="chosenPlan"
+            [link]="'recurring/plans/subscription-plan/' + chosenPlan.id"
           />
         </core-arrangement>
       }
     </ng-template>
-  } @else if (plan.error()) {
+  } @else if (chosenPlan.error()) {
     <ng-template coreSlot="main" use="alone">
-      <core-load-failure [error]="plan.error()" (retry)="plan.reload()" />
+      <core-load-failure
+        [error]="chosenPlan.error()"
+        (retry)="chosenPlan.reload()"
+      />
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">

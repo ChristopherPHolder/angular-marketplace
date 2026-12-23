@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the store fulfilment of a page show.
+ * Shops that pick and hand over orders.
  * Only for people with `fulfilment.store-fulfilment.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

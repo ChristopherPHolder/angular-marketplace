@@ -1,5 +1,5 @@
 import { FormStep } from '@marketplace/core/forms/util';
-import { VENUE_EVENT_KIND_OPTIONS } from '@marketplace/entities/venue-event/model';
+import { COMPANY_INDUSTRY_OPTIONS } from '@marketplace/entities/company/model';
 
 /** What “Stand planner” asks. */
 export const STEPS: readonly FormStep[] = [
@@ -7,34 +7,29 @@ export const STEPS: readonly FormStep[] = [
     name: 'Stand planner',
     schema: {
       fields: [
-        { name: 'title', label: 'Title', type: 'text', required: true },
-        { name: 'subtitle', label: 'Subtitle', type: 'text' },
-        { name: 'description', label: 'What happens', type: 'long-text' },
         {
-          name: 'kind',
-          label: 'Kind',
+          name: 'name',
+          label: 'Name',
+          type: 'text',
+          required: true,
+          autocomplete: 'name',
+        },
+        { name: 'taxNumber', label: 'Tax number', type: 'text' },
+        {
+          name: 'city',
+          label: 'City',
+          type: 'text',
+          required: true,
+          autocomplete: 'address-level2',
+        },
+        { name: 'note', label: 'Note', type: 'long-text' },
+        {
+          name: 'industry',
+          label: 'Industry',
           type: 'choice',
           required: true,
-          options: [...VENUE_EVENT_KIND_OPTIONS],
+          options: [...COMPANY_INDUSTRY_OPTIONS],
         },
-        { name: 'fromAge', label: 'From age', type: 'number', min: 0 },
-        {
-          name: 'ticketsEach',
-          label: 'Tickets per person',
-          type: 'number',
-          required: true,
-          min: 0,
-        },
-        {
-          name: 'resaleLimit',
-          label: 'Resale up to',
-          type: 'number',
-          required: true,
-          min: 0,
-        },
-        { name: 'doorsAt', label: 'Doors open', type: 'date' },
-        { name: 'startsAt', label: 'Starts', type: 'date', required: true },
-        { name: 'endsAt', label: 'Ends', type: 'date', required: true },
       ],
     },
   },

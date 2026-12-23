@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the home of a page show.
+ * Parcels made, sent and followed.
  * Only for people with `shipping-desk.home.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

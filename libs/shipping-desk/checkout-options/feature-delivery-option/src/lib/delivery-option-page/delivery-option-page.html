@@ -1,0 +1,62 @@
+<core-page-layout
+  page="shipping-desk/checkout-options/delivery-option"
+  [context]="{ businessRuleId: id() }"
+>
+  @if (businessRule.hasValue()) {
+    @let shown = businessRule.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | businessRuleTitle"
+        back="shipping-desk/checkout-options"
+        backLabel="Delivery options"
+      >
+        <entity-business-rule-label state [businessRule]="shown" />
+        <entity-business-rule-highlight summary [businessRule]="shown" />
+
+        <core-actions-menu [params]="{ businessRuleId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <shipping-desk-delivery-option-page-story [businessRule]="shown" />
+
+      <entity-business-rule-inspector
+        [businessRule]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <shipping-desk-delivery-option-page-facts [businessRule]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More rules' | text }}</h2>
+        <core-arrangement even [label]="'More rules' | text" small>
+          <entity-business-rule-tile
+            *coreEach="let businessRule of others()"
+            [businessRule]="businessRule"
+            [link]="
+              'shipping-desk/checkout-options/delivery-option/' +
+              businessRule.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (businessRule.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="businessRule.error()"
+        (retry)="businessRule.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

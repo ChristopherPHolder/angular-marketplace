@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Cover quotes' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Quote' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="total" data-numeric>{{ 'Total' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="createdAt">{{ 'Made' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (quote of items(); track quote.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(quote.id)"
+              [label]="quote | quoteTitle"
+              (checkedChange)="choose(quote.id)"
+            />
+          </td>
+          <th scope="row">
+            <insurance-cover-quotes-page-item [quote]="quote" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-quote-label [quote]="quote" />
+          </td>
+          <td [attr.data-label]="'Total' | text" data-numeric>
+            {{ quote.total | money }}
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ quote.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Made' | text">
+            <time [attr.datetime]="quote.createdAt">{{
+              quote.createdAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

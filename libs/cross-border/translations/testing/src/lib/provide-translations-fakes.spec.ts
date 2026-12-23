@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { TranslationsStore } from '@marketplace/cross-border/translations/data-access';
 import { ListingRepository } from '@marketplace/entities/listing/data-access';
 import {
   ListingRepositoryFake,
@@ -7,6 +9,18 @@ import {
 import { provideTranslationsFakes } from './provide-translations-fakes';
 
 describe(provideTranslationsFakes, () => {
+  it('starts with a few listings', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideTranslationsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(TranslationsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

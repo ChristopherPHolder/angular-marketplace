@@ -1,0 +1,25 @@
+<core-page-layout
+  page="fulfilment/availability-promise/set-safety-stock"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set safety stock"
+      intro="Keep a little aside against miscounts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The buffer is held back from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/availability-promise">{{
+          'Availability pools' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Set it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

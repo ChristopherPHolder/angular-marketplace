@@ -66,7 +66,7 @@ export class ExpansionCasePage {
   protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
-  protected readonly tradingPlace = this.store.one(this.id);
+  protected readonly tradingMarket = this.store.one(this.id);
   private readonly around = this.store.list(() => ({ pageSize: 5 }));
   protected readonly others = computed(() =>
     this.around.hasValue()
@@ -76,22 +76,24 @@ export class ExpansionCasePage {
 
   constructor() {
     describePage(() => {
-      const tradingPlace = this.tradingPlace.hasValue()
-        ? this.tradingPlace.value()
+      const tradingMarket = this.tradingMarket.hasValue()
+        ? this.tradingMarket.value()
         : undefined;
       return {
-        title: tradingPlace ? marketTitle(tradingPlace) : 'Expansion case',
-        description: tradingPlace?.claim,
+        title: tradingMarket ? marketTitle(tradingMarket) : 'Expansion case',
+        description: tradingMarket?.claim,
         isPrivate: true,
       };
     });
   }
 
   protected async save(changes: Partial<Market>): Promise<void> {
-    const tradingPlace = this.tradingPlace.value();
-    if (!tradingPlace) return;
+    const tradingMarket = this.tradingMarket.value();
+    if (!tradingMarket) return;
     await this.saving.run(async () =>
-      this.tradingPlace.set(await this.store.change(tradingPlace.id, changes)),
+      this.tradingMarket.set(
+        await this.store.change(tradingMarket.id, changes),
+      ),
     );
   }
 }

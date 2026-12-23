@@ -127,6 +127,7 @@
     "Where new people come from, and what they cost.": "acquisition/feature-shell",
     "Where people come from": "acquisition/widget-channel-chart",
     "Where sellers are missing": "supply/feature-shell",
+    "Whether people find what they look for.": "search-quality/feature-shell",
     "Which widgets people see and use.": "widget-performance/feature-shell",
     "Who came back after a week, a month and a quarter.": "cohorts/feature-cohorts",
     "Who sells, who answers, and who needs help.": "seller-performance/feature-shell",

@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the rule approvals of a page show.
+ * A second pair of eyes before a rule takes effect.
  * Only for people with `rules-engine.rule-approvals.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

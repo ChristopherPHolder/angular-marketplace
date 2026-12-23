@@ -1,40 +1,74 @@
 import { TestBed } from '@angular/core/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideClaimRepositoryFake } from '@marketplace/entities/claim/testing';
 import {
-  OrderRepositoryFake,
-  orderMother,
-  provideOrderRepositoryFake,
-} from '@marketplace/entities/order/testing';
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import {
+  ClaimRepositoryFake,
+  claimMother,
+  provideClaimRepositoryFake,
+} from '@marketplace/entities/claim/testing';
+import { provideOrderRepositoryFake } from '@marketplace/entities/order/testing';
 import { HomeStore } from './home-store';
 
 describe(HomeStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
-    const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(3));
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.orders(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.orders(() => undefined),
+    expect(store.steps(claimMother.build({ status: 'open' }))).toContainEqual({
+      value: 'decided',
+      label: 'Decide',
+    });
+    expect(store.steps(claimMother.build({ status: 'decided' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
+    const { store, claimFake } = createStore();
+    const claim = claimMother.build({ status: 'open' });
+    claimFake.setClaims([claim]);
+
+    await expect(store.move(claim, 'decided')).resolves.toMatchObject({
+      status: 'decided',
+    });
+
+    expect(claimFake.getClaims()).toMatchObject([{ status: 'decided' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'open-a-return-for-a-customer',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'returns-center/home/open-a-return-for-a-customer',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideOrderRepositoryFake(),
         provideClaimRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(HomeStore),
-      orderFake: TestBed.inject(OrderRepositoryFake),
+      api: TestBed.inject(ApiClientFake),
+      claimFake: TestBed.inject(ClaimRepositoryFake),
     };
   }
 });

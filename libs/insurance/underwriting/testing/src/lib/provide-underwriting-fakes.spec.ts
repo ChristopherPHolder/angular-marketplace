@@ -1,32 +1,46 @@
 import { TestBed } from '@angular/core/testing';
-import { BusinessRuleRepository } from '@marketplace/entities/business-rule/data-access';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { TaskRepository } from '@marketplace/entities/task/data-access';
 import {
-  BusinessRuleRepositoryFake,
-  businessRuleMother,
-} from '@marketplace/entities/business-rule/testing';
+  TaskRepositoryFake,
+  taskMother,
+} from '@marketplace/entities/task/testing';
+import { UnderwritingStore } from '@marketplace/insurance/underwriting/data-access';
 import { provideUnderwritingFakes } from './provide-underwriting-fakes';
 
 describe(provideUnderwritingFakes, () => {
+  it('starts with a few tasks', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideUnderwritingFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(UnderwritingStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [
         provideUnderwritingFakes({
-          businessRules: [businessRuleMother.build({ id: 'demo:9' })],
+          tasks: [taskMother.build({ id: 'demo:9' })],
         }),
       ],
     });
 
-    expect(
-      TestBed.inject(BusinessRuleRepositoryFake).getBusinessRules(),
-    ).toMatchObject([{ id: 'demo:9' }]);
+    expect(TestBed.inject(TaskRepositoryFake).getTasks()).toMatchObject([
+      { id: 'demo:9' },
+    ]);
   });
 
   it('can be told to fail', async () => {
     TestBed.configureTestingModule({ providers: [provideUnderwritingFakes()] });
-    TestBed.inject(BusinessRuleRepositoryFake).refuse(503);
+    TestBed.inject(TaskRepositoryFake).refuse(503);
 
     await expect(
-      TestBed.inject(BusinessRuleRepository).get('demo:1'),
+      TestBed.inject(TaskRepository).get('demo:1'),
     ).rejects.toMatchObject({ status: 503 });
   });
 });

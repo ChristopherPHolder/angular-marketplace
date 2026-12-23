@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the receiving of a page show.
+ * Parcels arriving at the returns dock.
  * Only for people with `returns-center.receiving.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

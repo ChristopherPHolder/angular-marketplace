@@ -1,0 +1,29 @@
+<core-page-layout
+  page="rules-engine/eligibility/define-who-qualifies"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Define who qualifies"
+      intro="Say who gets in, in words a colleague can check."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rule is a draft until approved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/eligibility">{{
+          'Eligibility rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

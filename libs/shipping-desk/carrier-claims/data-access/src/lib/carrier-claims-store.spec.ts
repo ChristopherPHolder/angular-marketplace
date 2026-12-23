@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideCarrierRepositoryFake } from '@marketplace/entities/carrier/testing';
 import {
@@ -9,31 +13,61 @@ import {
 import { CarrierClaimsStore } from './carrier-claims-store';
 
 describe(CarrierClaimsStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(store.steps(claimMother.build({ status: 'open' }))).toContainEqual({
+      value: 'decided',
+      label: 'Decide',
+    });
+    expect(store.steps(claimMother.build({ status: 'decided' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
     const { store, claimFake } = createStore();
-    claimFake.setClaims(claimMother.list(3));
+    const claim = claimMother.build({ status: 'open' });
+    claimFake.setClaims([claim]);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.claims(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.claims(() => undefined),
+    await expect(store.move(claim, 'decided')).resolves.toMatchObject({
+      status: 'decided',
+    });
+
+    expect(claimFake.getClaims()).toMatchObject([{ status: 'decided' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'file-a-carrier-claim',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'shipping-desk/carrier-claims/file-a-carrier-claim',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideClaimRepositoryFake(),
         provideCarrierRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(CarrierClaimsStore),
+      api: TestBed.inject(ApiClientFake),
       claimFake: TestBed.inject(ClaimRepositoryFake),
     };
   }

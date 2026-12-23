@@ -1,0 +1,25 @@
+<core-page-layout
+  page="rewards/referral-program/reject-a-referral"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reject a referral"
+      intro="Turn down an invitation that bends the rules."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The reward will not be paid."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/referral-program">{{
+          'Referrals' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reject it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

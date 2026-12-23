@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { CarrierRepository } from '@marketplace/entities/carrier/data-access';
 import {
   CarrierRepositoryFake,
   carrierMother,
 } from '@marketplace/entities/carrier/testing';
+import { CarriersStore } from '@marketplace/shipping-desk/carriers/data-access';
 import { provideCarriersFakes } from './provide-carriers-fakes';
 
 describe(provideCarriersFakes, () => {
+  it('starts with a few carriers', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideCarriersFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(CarriersStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

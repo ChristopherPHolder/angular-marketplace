@@ -1,0 +1,30 @@
+<core-page-layout page="shipping-desk/packaging/assign-packaging-rules">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign packaging rules"
+      intro="Suggest the box before someone guesses."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Packers are now offered the right box first.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the rules"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

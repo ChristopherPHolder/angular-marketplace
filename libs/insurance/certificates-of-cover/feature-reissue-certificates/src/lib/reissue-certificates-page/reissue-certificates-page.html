@@ -1,0 +1,22 @@
+<core-page-layout page="insurance/certificates-of-cover/reissue-certificates">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reissue certificates"
+      intro="After a change of name, address or terms."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Corrected certificates are on their way."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="insurance/certificates-of-cover">{{
+          'Cover certificates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reissue" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

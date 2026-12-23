@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the brand stores of a page show.
+ * A corner of the market that belongs to one brand.
  * Only for people with `merchandising.brand-stores.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

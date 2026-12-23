@@ -272,12 +272,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 8,322 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
+How many of the 8,324 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          5,048 |
-| `core/session/data-access`              |          5,040 |
+| `core/api/data-access`                  |          5,050 |
+| `core/session/data-access`              |          5,042 |
 | `entities/listing/ui`                   |          1,875 |
 | `core/reporting/ui`                     |            172 |
 | `entities/order/data-access`            |            560 |

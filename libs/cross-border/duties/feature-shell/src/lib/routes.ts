@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the duties of a page show.
+ * Charges at the border, and the price after them.
  * Only for people with `cross-border.duties.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

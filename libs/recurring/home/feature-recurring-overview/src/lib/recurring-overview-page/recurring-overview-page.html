@@ -11,8 +11,8 @@
       <h2>{{ 'The newest' | text }}</h2>
       @if (plans.value().items.length) {
         <ul>
-          @for (plan of plans.value().items; track plan.id) {
-            <li><entity-plan-row [plan]="plan" /></li>
+          @for (chosenPlan of plans.value().items; track chosenPlan.id) {
+            <li><entity-plan-row [plan]="chosenPlan" /></li>
           }
         </ul>
       } @else {

@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the vendor returns of a page show.
+ * Sending faulty goods back to who made them.
  * Only for people with `returns-center.vendor-returns.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

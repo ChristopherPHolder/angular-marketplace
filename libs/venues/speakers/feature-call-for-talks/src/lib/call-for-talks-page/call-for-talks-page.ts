@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { injectFormFlow } from '@marketplace/core/forms/data-access';
 import { FormFlowView, FormSuccess } from '@marketplace/core/forms/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -27,6 +27,9 @@ import { STEPS } from '../call-for-talks-steps';
 export class CallForTalksPage {
   private readonly store = inject(SpeakersStore);
 
+  /** What it is about, from the address: `?userId=demo:4`. */
+  readonly userId = input<string>();
+
   protected readonly flow = injectFormFlow(
     'venues/speakers/call-for-talks',
     STEPS,
@@ -42,7 +45,7 @@ export class CallForTalksPage {
 
   protected send(): Promise<boolean> {
     return this.flow.send(() =>
-      this.store.send('call-for-talks', this.flow.answers()),
+      this.store.send('call-for-talks', this.flow.answers(), this.userId()),
     );
   }
 }

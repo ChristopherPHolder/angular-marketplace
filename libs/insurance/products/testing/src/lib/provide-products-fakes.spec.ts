@@ -1,30 +1,44 @@
 import { TestBed } from '@angular/core/testing';
-import { CoverRepository } from '@marketplace/entities/cover/data-access';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlanRepository } from '@marketplace/entities/plan/data-access';
 import {
-  CoverRepositoryFake,
-  coverMother,
-} from '@marketplace/entities/cover/testing';
+  PlanRepositoryFake,
+  planMother,
+} from '@marketplace/entities/plan/testing';
+import { ProductsStore } from '@marketplace/insurance/products/data-access';
 import { provideProductsFakes } from './provide-products-fakes';
 
 describe(provideProductsFakes, () => {
+  it('starts with a few plans', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideProductsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(ProductsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [
-        provideProductsFakes({ covers: [coverMother.build({ id: 'demo:9' })] }),
+        provideProductsFakes({ plans: [planMother.build({ id: 'demo:9' })] }),
       ],
     });
 
-    expect(TestBed.inject(CoverRepositoryFake).getCovers()).toMatchObject([
+    expect(TestBed.inject(PlanRepositoryFake).getPlans()).toMatchObject([
       { id: 'demo:9' },
     ]);
   });
 
   it('can be told to fail', async () => {
     TestBed.configureTestingModule({ providers: [provideProductsFakes()] });
-    TestBed.inject(CoverRepositoryFake).refuse(503);
+    TestBed.inject(PlanRepositoryFake).refuse(503);
 
     await expect(
-      TestBed.inject(CoverRepository).get('demo:1'),
+      TestBed.inject(PlanRepository).get('demo:1'),
     ).rejects.toMatchObject({ status: 503 });
   });
 });

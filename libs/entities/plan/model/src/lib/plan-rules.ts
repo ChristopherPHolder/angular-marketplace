@@ -2,8 +2,8 @@ import type { Plan } from './plan';
 import type { PlanStatus } from './plan-options';
 
 /** What to call one, in a list or a page title. */
-export function planTitle(plan: Plan): string {
-  return plan.name;
+export function planTitle(chosenPlan: Plan): string {
+  return chosenPlan.name;
 }
 
 /** What may come after what. Whoever keeps it checks this again. */

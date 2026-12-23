@@ -1,0 +1,22 @@
+<core-page-layout page="fulfilment/pickup-network/register-a-pickup-point">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Register a pickup point"
+      intro="Turn a shop counter into a collection point."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We visit before the first parcel."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fulfilment/pickup-network">{{
+          'Pickup points' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Register it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

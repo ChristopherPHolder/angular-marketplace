@@ -1,0 +1,25 @@
+<core-page-layout
+  page="rewards/tiers-program/grant-a-level"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Grant a level"
+      intro="Lift somebody for a time, as a thank you."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The member has the level now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/tiers-program">{{
+          'Loyalty levels' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Grant it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

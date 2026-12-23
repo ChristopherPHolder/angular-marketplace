@@ -24,10 +24,7 @@
         @if (chosen().size) {
           <core-bulk-actions
             [count]="chosen().size"
-            [steps]="steps()"
-            [canRemove]="true"
             [busy]="work.isBusy()"
-            (moved)="moveAll($event)"
             (removed)="removeAll()"
             (cleared)="chosen.set(nothing)"
           />
@@ -38,8 +35,6 @@
         <entity-plan-ways
           [plans]="found.items"
           link="recurring/plans/subscription-plan"
-          [editable]="canManage()"
-          (moved)="moveThese($event.ids, $event.status)"
         >
           <recurring-subscription-plans-page-table
             [items]="found.items"

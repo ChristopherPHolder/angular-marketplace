@@ -30,7 +30,7 @@ export interface PickupsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [providePickupsFakes({ shipments: [] })]`. Ask the fakes for more, such as
+ * `providers: [providePickupsFakes({ tasks: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(ShipmentRepositoryFake).refuse(500)`.
  */
 export function providePickupsFakes(

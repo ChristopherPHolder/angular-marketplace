@@ -39,7 +39,7 @@ describe('the views of a plan', () => {
 });
 
 function mount(view: Type<unknown>, link?: string) {
-  const plan = planMother.build({
+  const chosenPlan = planMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'draft' },
 
     price: { amount: 120, currency: 'EUR' },
@@ -47,7 +47,7 @@ function mount(view: Type<unknown>, link?: string) {
   TestBed.configureTestingModule({
     providers: [provideRouter([]), provideMarket({ market: 'orbit' })],
   });
-  const bindings: Binding[] = [inputBinding('plan', () => plan)];
+  const bindings: Binding[] = [inputBinding('plan', () => chosenPlan)];
   if (link) bindings.push(inputBinding('link', () => link));
   TestBed.createComponent(view, { bindings });
 }

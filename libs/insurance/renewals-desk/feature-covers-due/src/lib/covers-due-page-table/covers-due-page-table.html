@@ -1,0 +1,47 @@
+<ds-table-container [label]="'Covers due' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Cover' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="premium" data-numeric>{{ 'Premium' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'From' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cover of items(); track cover.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(cover.id)"
+              [label]="cover | coverTitle"
+              (checkedChange)="choose(cover.id)"
+            />
+          </td>
+          <th scope="row">
+            <insurance-covers-due-page-item [cover]="cover" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-cover-label [cover]="cover" />
+          </td>
+          <td [attr.data-label]="'Premium' | text" data-numeric>
+            {{ cover.premium | money }}
+          </td>
+          <td [attr.data-label]="'From' | text">
+            <time [attr.datetime]="cover.startsAt">{{
+              cover.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

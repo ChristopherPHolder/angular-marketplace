@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the launch control of a page show.
+ * Sales that open at an exact minute.
  * Only for people with `merchandising.launch-control.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

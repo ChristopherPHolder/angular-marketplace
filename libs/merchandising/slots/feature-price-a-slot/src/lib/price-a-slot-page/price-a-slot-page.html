@@ -1,0 +1,26 @@
+<core-page-layout page="merchandising/slots/price-a-slot">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Price a slot"
+      intro="Say what a place costs per day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The price applies to new bookings."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/slots">{{
+          'Promotional slots' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the price"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

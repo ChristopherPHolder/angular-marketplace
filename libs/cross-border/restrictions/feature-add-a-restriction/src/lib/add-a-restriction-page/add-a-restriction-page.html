@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/restrictions/add-a-restriction">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a restriction"
+      intro="Stop a sale before it becomes a problem."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The restriction is drafted for legal."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/restrictions">{{
+          'Trade restrictions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

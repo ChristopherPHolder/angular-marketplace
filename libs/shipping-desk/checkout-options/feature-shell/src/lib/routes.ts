@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the checkout options of a page show.
+ * The delivery choices a buyer sees.
  * Only for people with `shipping-desk.checkout-options.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

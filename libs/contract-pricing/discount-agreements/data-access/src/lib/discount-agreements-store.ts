@@ -23,7 +23,6 @@ import { Promotion } from '@marketplace/entities/promotion/model';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<ContractStatus>[] = [
-  { value: 'active', label: 'Make active' },
   { value: 'ended', label: 'End it', isFinal: true },
 ];
 

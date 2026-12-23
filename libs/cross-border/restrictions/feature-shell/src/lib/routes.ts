@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the restrictions of a page show.
+ * What may not be sold where.
  * Only for people with `cross-border.restrictions.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

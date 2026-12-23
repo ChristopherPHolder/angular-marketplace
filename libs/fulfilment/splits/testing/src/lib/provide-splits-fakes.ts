@@ -30,7 +30,7 @@ export interface SplitsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideSplitsFakes({ orders: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideSplitsFakes({ shipments: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(OrderRepositoryFake).refuse(500)`.
  */
 export function provideSplitsFakes(

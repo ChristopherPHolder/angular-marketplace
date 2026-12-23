@@ -7,6 +7,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
+import { provideNotificationRulesFakes } from '@marketplace/studio/notification-rules/testing';
 import { RuleEditorPage } from '../rule-editor-page/rule-editor-page';
 
 describe(RuleEditorPage, () => {

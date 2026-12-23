@@ -11,7 +11,7 @@ import { MarketLoader } from './market-loader';
 import { MarketRepository } from './market-repository';
 
 // Not the mother: that one is built on this library.
-const tradingPlace: Market = {
+const tradingMarket: Market = {
   id: 'demo:1',
   status: 'draft',
   name: 'Alder Homes',
@@ -28,7 +28,7 @@ const tradingPlace: Market = {
 };
 const createMany = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
-    ...tradingPlace,
+    ...tradingMarket,
     id: `demo:${index + 1}`,
   }));
 
@@ -63,7 +63,7 @@ describe(MarketRepository, () => {
 
   it('leaves out what came in broken', async () => {
     const { repository, api } = createMarketRepository();
-    const items = [{ id: 'demo:7' }, tradingPlace];
+    const items = [{ id: 'demo:7' }, tradingMarket];
     api.onGet('markets/orbit/markets', {
       items,
       total: 2,
@@ -71,7 +71,7 @@ describe(MarketRepository, () => {
       pageSize: 24,
     });
 
-    expect((await repository.list()).items).toEqual([tradingPlace]);
+    expect((await repository.list()).items).toEqual([tradingMarket]);
   });
 
   it('finds many in the order asked for, a few at a time', async () => {
@@ -104,7 +104,7 @@ describe(MarketRepository, () => {
   it('sends changes to where it came from', async () => {
     const { repository, api } = createMarketRepository();
     api.onPut('markets/orbit/markets/demo%3A1', ({ body }) => ({
-      ...tradingPlace,
+      ...tradingMarket,
       ...(body as object),
     }));
 
@@ -124,9 +124,9 @@ describe(MarketRepository, () => {
 describe(MarketLoader, () => {
   it('follows the id, and waits while there is none', async () => {
     const { api } = createMarketRepository();
-    api.onGet('markets/orbit/markets/demo%3A1', tradingPlace);
+    api.onGet('markets/orbit/markets/demo%3A1', tradingMarket);
     api.onGet('markets/orbit/markets/demo%3A2', {
-      ...tradingPlace,
+      ...tradingMarket,
       id: 'demo:2',
     });
     const id = signal<string | undefined>(undefined);

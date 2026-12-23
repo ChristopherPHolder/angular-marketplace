@@ -1,26 +1,92 @@
-import { ResourceRef, Service, inject } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
-import { CertificateLoader } from '@marketplace/entities/certificate/data-access';
-import { Certificate } from '@marketplace/entities/certificate/model';
+import {
+  ResourceRef,
+  Service,
+  Signal,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import {
+  CertificateLoader,
+  CertificateRepository,
+} from '@marketplace/entities/certificate/data-access';
+import {
+  Certificate,
+  CertificateDraft,
+} from '@marketplace/entities/certificate/model';
 import { CoverLoader } from '@marketplace/entities/cover/data-access';
 import { Cover } from '@marketplace/entities/cover/model';
 
-/** Finds what the certificates of cover of a page show. */
+/** What became of a form somebody sent. */
+export interface SentForm {
+  readonly id: string;
+  readonly kind: string;
+  readonly about?: string;
+  readonly answers: Readonly<Record<string, unknown>>;
+  readonly status: string;
+  readonly sentAt: string;
+}
+
+/** Papers that prove somebody is covered. */
 @Service()
 export class CertificatesOfCoverStore {
   private readonly certificatesLoader = inject(CertificateLoader);
   private readonly coversLoader = inject(CoverLoader);
+  private readonly repository = inject(CertificateRepository);
+  private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
+  private readonly version = signal(0);
 
-  certificates(
+  /** Certificates, a page at a time. Loads again when something changed here, and nothing while there is no request. */
+  list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Certificate> | undefined> {
-    return this.certificatesLoader.list(request);
+    const found = this.certificatesLoader.list(request);
+    return reloadOn(found, this.version);
   }
 
-  certificate(
-    id: () => string | undefined,
-  ): ResourceRef<Certificate | undefined> {
+  one(id: () => string | undefined): ResourceRef<Certificate | undefined> {
     return this.certificatesLoader.one(id);
+  }
+
+  /** How many there are, such as `count({ status: 'pending' })`. */
+  count(
+    filters: Readonly<Record<string, string>> = {},
+  ): Signal<number | undefined> {
+    const page = this.list(() => ({ filters, pageSize: 1 }));
+    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  }
+
+  async add(draft: CertificateDraft): Promise<Certificate> {
+    const certificate = await this.repository.create(draft);
+    this.refresh();
+    return certificate;
+  }
+
+  async change(
+    id: string,
+    changes: Partial<CertificateDraft>,
+  ): Promise<Certificate> {
+    const certificate = await this.repository.change(id, changes);
+    this.refresh();
+    return certificate;
+  }
+
+  async remove(ids: Iterable<string>): Promise<void> {
+    await Promise.all([...ids].map((id) => this.repository.remove(id)));
+    this.refresh();
+  }
+
+  /** Lists that are open load again. */
+  refresh(): void {
+    this.version.update((version) => version + 1);
   }
 
   covers(
@@ -31,5 +97,28 @@ export class CertificatesOfCoverStore {
 
   cover(id: () => string | undefined): ResourceRef<Cover | undefined> {
     return this.coversLoader.one(id);
+  }
+
+  /**
+   * Sends what somebody filled in.
+   *
+   * @param what the form, such as `issue-a-certificate`
+   * @param about the id of what it is about, if anything
+   */
+  async send(
+    what: string,
+    answers: Readonly<Record<string, unknown>>,
+    about?: string,
+  ): Promise<SentForm> {
+    const sent = await this.api.post<SentForm>(
+      `markets/${this.market.configuration().market}/requests`,
+      {
+        kind: `insurance/certificates-of-cover/${what}`,
+        about,
+        answers,
+      },
+    );
+    this.refresh();
+    return sent;
   }
 }

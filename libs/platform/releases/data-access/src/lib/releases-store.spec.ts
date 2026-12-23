@@ -13,8 +13,8 @@ import { ReleasesStore } from './releases-store';
 
 describe(ReleasesStore, () => {
   it('lists again after something was removed', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(3));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -26,8 +26,8 @@ describe(ReleasesStore, () => {
   });
 
   it('counts the ones that fit', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(4));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -61,7 +61,7 @@ describe(ReleasesStore, () => {
     return {
       store: TestBed.inject(ReleasesStore),
       api: TestBed.inject(ApiClientFake),
-      tradingPlaceFake: TestBed.inject(MarketRepositoryFake),
+      tradingMarketFake: TestBed.inject(MarketRepositoryFake),
     };
   }
 });

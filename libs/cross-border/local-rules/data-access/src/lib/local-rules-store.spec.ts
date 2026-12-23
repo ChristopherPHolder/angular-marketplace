@@ -1,4 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideMarketRepositoryFake } from '@marketplace/entities/market/testing';
 import {
@@ -9,31 +13,73 @@ import {
 import { LocalRulesStore } from './local-rules-store';
 
 describe(LocalRulesStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
+  it('lists again after something was removed', async () => {
     const { store, policyFake } = createStore();
     policyFake.setPolicies(policyMother.list(3));
+    const page = TestBed.runInInjectionContext(() => store.list());
+    await expect.poll(() => page.value()?.total).toBe(3);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.policies(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.policies(() => undefined),
+    await store.remove(['demo:1', 'demo:3']);
+
+    await expect
+      .poll(() => page.value()?.items.map(({ id }) => id))
+      .toEqual(['demo:2']);
+  });
+
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(
+      store.steps(policyMother.build({ status: 'published' })),
+    ).toContainEqual({ value: 'retired', label: 'Retire' });
+    expect(store.steps(policyMother.build({ status: 'draft' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
+    const { store, policyFake } = createStore();
+    const policy = policyMother.build({ status: 'published' });
+    policyFake.setPolicies([policy]);
+
+    await expect(store.move(policy, 'retired')).resolves.toMatchObject({
+      status: 'retired',
+    });
+
+    expect(policyFake.getPolicies()).toMatchObject([{ status: 'retired' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'record-a-local-rule',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'cross-border/local-rules/record-a-local-rule',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         providePolicyRepositoryFake(),
         provideMarketRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(LocalRulesStore),
+      api: TestBed.inject(ApiClientFake),
       policyFake: TestBed.inject(PolicyRepositoryFake),
     };
   }

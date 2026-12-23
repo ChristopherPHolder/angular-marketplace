@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the certificates of cover of a page show.
+ * Papers that prove somebody is covered.
  * Only for people with `insurance.certificates-of-cover.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

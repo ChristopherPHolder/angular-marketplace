@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the fact models of a page show.
+ * The things a rule is allowed to know about.
  * Only for people with `rules-engine.fact-models.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

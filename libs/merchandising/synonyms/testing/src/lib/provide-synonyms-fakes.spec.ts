@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { BusinessRuleRepository } from '@marketplace/entities/business-rule/data-access';
 import {
   BusinessRuleRepositoryFake,
   businessRuleMother,
 } from '@marketplace/entities/business-rule/testing';
+import { SynonymsStore } from '@marketplace/merchandising/synonyms/data-access';
 import { provideSynonymsFakes } from './provide-synonyms-fakes';
 
 describe(provideSynonymsFakes, () => {
+  it('starts with a few rules', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideSynonymsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(SynonymsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

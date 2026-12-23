@@ -1,32 +1,46 @@
 import { TestBed } from '@angular/core/testing';
-import { RewardRepository } from '@marketplace/entities/reward/data-access';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { OrderRepository } from '@marketplace/entities/order/data-access';
 import {
-  RewardRepositoryFake,
-  rewardMother,
-} from '@marketplace/entities/reward/testing';
+  OrderRepositoryFake,
+  orderMother,
+} from '@marketplace/entities/order/testing';
+import { RedemptionsStore } from '@marketplace/rewards/redemptions/data-access';
 import { provideRedemptionsFakes } from './provide-redemptions-fakes';
 
 describe(provideRedemptionsFakes, () => {
+  it('starts with a few orders', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRedemptionsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(RedemptionsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRedemptionsFakes({
-          rewards: [rewardMother.build({ id: 'demo:9' })],
+          orders: [orderMother.build({ id: 'demo:9' })],
         }),
       ],
     });
 
-    expect(TestBed.inject(RewardRepositoryFake).getRewards()).toMatchObject([
+    expect(TestBed.inject(OrderRepositoryFake).getOrders()).toMatchObject([
       { id: 'demo:9' },
     ]);
   });
 
   it('can be told to fail', async () => {
     TestBed.configureTestingModule({ providers: [provideRedemptionsFakes()] });
-    TestBed.inject(RewardRepositoryFake).refuse(503);
+    TestBed.inject(OrderRepositoryFake).refuse(503);
 
     await expect(
-      TestBed.inject(RewardRepository).get('demo:1'),
+      TestBed.inject(OrderRepository).get('demo:1'),
     ).rejects.toMatchObject({ status: 503 });
   });
 });

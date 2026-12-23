@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Carrier pickups' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Task' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="dueAt">{{ 'Due' | text }}</th>
+        <th scope="col">{{ 'About which one' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (task of items(); track task.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(task.id)"
+              [label]="task | taskTitle"
+              (checkedChange)="choose(task.id)"
+            />
+          </td>
+          <th scope="row">
+            <shipping-desk-carrier-pickups-page-item [task]="task" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-task-label [task]="task" />
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ task.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Due' | text">
+            <time [attr.datetime]="task.dueAt">{{ task.dueAt | date }}</time>
+          </td>
+          <td [attr.data-label]="'About which one' | text">
+            @if (task.aboutId !== undefined) {
+              {{ task.aboutId }}
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -6,7 +6,7 @@ import { Market } from '@marketplace/entities/market/model';
 @Component({
   selector: 'seller-relations-expansion-case-page-story',
   imports: [TextPipe],
-  template: `@if (tradingPlace().claim; as claim) {
+  template: `@if (tradingMarket().claim; as claim) {
     <section>
       <h2>{{ 'In one sentence' | text }}</h2>
       <p>{{ claim }}</p>
@@ -31,5 +31,5 @@ import { Market } from '@marketplace/entities/market/model';
   `,
 })
 export class ExpansionCasePageStory {
-  readonly tradingPlace = input.required<Market>();
+  readonly tradingMarket = input.required<Market>();
 }

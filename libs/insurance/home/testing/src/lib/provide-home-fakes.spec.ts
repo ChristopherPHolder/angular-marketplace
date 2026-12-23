@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { CoverRepository } from '@marketplace/entities/cover/data-access';
 import {
   CoverRepositoryFake,
   coverMother,
 } from '@marketplace/entities/cover/testing';
+import { HomeStore } from '@marketplace/insurance/home/data-access';
 import { provideHomeFakes } from './provide-home-fakes';
 
 describe(provideHomeFakes, () => {
+  it('starts with a few covers', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHomeFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(HomeStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

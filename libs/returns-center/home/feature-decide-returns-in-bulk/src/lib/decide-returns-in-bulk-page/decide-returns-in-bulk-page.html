@@ -1,0 +1,29 @@
+<core-page-layout
+  page="returns-center/home/decide-returns-in-bulk"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Decide returns in bulk"
+      intro="One answer for many alike."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Every chosen return has its answer."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/home">{{
+          'Return requests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

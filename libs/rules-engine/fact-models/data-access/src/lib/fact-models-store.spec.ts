@@ -1,40 +1,88 @@
 import { TestBed } from '@angular/core/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
 import {
-  BusinessRuleRepositoryFake,
-  businessRuleMother,
-  provideBusinessRuleRepositoryFake,
-} from '@marketplace/entities/business-rule/testing';
-import { provideDocumentRepositoryFake } from '@marketplace/entities/document/testing';
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideBusinessRuleRepositoryFake } from '@marketplace/entities/business-rule/testing';
+import {
+  DocumentRepositoryFake,
+  documentMother,
+  provideDocumentRepositoryFake,
+} from '@marketplace/entities/document/testing';
 import { FactModelsStore } from './fact-models-store';
 
 describe(FactModelsStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
-    const { store, businessRuleFake } = createStore();
-    businessRuleFake.setBusinessRules(businessRuleMother.list(3));
+  it('lists again after something was removed', async () => {
+    const { store, documentFake } = createStore();
+    documentFake.setDocuments(documentMother.list(3));
+    const page = TestBed.runInInjectionContext(() => store.list());
+    await expect.poll(() => page.value()?.total).toBe(3);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.businessRules(() => ({ pageSize: 2 })),
+    await store.remove(['demo:1', 'demo:3']);
+
+    await expect
+      .poll(() => page.value()?.items.map(({ id }) => id))
+      .toEqual(['demo:2']);
+  });
+
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(
+      store.steps(documentMother.build({ status: 'draft' })),
+    ).toContainEqual({ value: 'review', label: 'Send for review' });
+    expect(store.steps(documentMother.build({ status: 'archived' }))).toEqual(
+      [],
     );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.businessRules(() => undefined),
+  });
+
+  it('takes a step', async () => {
+    const { store, documentFake } = createStore();
+    const document = documentMother.build({ status: 'draft' });
+    documentFake.setDocuments([document]);
+
+    await expect(store.move(document, 'review')).resolves.toMatchObject({
+      status: 'review',
+    });
+
+    expect(documentFake.getDocuments()).toMatchObject([{ status: 'review' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'define-a-fact-type',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'rules-engine/fact-models/define-a-fact-type',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideBusinessRuleRepositoryFake(),
         provideDocumentRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(FactModelsStore),
-      businessRuleFake: TestBed.inject(BusinessRuleRepositoryFake),
+      api: TestBed.inject(ApiClientFake),
+      documentFake: TestBed.inject(DocumentRepositoryFake),
     };
   }
 });

@@ -1,0 +1,36 @@
+<ds-table-container [label]="'Carriers' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Contract' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="value" data-numeric>{{ 'Worth' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (contract of items(); track contract.id) {
+        <tr>
+          <th scope="row">
+            <shipping-desk-carriers-page-item [contract]="contract" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-contract-label [contract]="contract" />
+          </td>
+          <td [attr.data-label]="'Worth' | text" data-numeric>
+            {{ contract.value | money }}
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ contract.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="contract.startsAt">{{
+              contract.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

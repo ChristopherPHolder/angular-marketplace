@@ -1,0 +1,22 @@
+<core-page-layout page="rewards/catalog-of-rewards/restock-a-reward">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Restock a reward"
+      intro="Fill up a reward that ran out."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="More are available now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/catalog-of-rewards">{{
+          'Rewards' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add stock" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

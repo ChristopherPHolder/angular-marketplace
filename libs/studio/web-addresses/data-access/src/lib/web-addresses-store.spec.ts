@@ -13,8 +13,8 @@ import { WebAddressesStore } from './web-addresses-store';
 
 describe(WebAddressesStore, () => {
   it('lists again after something was removed', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(3));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -26,8 +26,8 @@ describe(WebAddressesStore, () => {
   });
 
   it('counts the ones that fit', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(4));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -61,7 +61,7 @@ describe(WebAddressesStore, () => {
     return {
       store: TestBed.inject(WebAddressesStore),
       api: TestBed.inject(ApiClientFake),
-      tradingPlaceFake: TestBed.inject(MarketRepositoryFake),
+      tradingMarketFake: TestBed.inject(MarketRepositoryFake),
     };
   }
 });

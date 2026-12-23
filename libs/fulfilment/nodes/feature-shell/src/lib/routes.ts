@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the nodes of a page show.
+ * Warehouses and shops that send parcels.
  * Only for people with `fulfilment.nodes.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

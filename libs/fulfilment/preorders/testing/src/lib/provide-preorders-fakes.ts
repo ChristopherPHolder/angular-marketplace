@@ -30,7 +30,7 @@ export interface PreordersSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [providePreordersFakes({ orders: [] })]`. Ask the fakes for more, such as
+ * `providers: [providePreordersFakes({ items: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(OrderRepositoryFake).refuse(500)`.
  */
 export function providePreordersFakes(

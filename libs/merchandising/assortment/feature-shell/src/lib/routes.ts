@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the assortment of a page show.
+ * Which goods are carried, and how much choice there is.
  * Only for people with `merchandising.assortment.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

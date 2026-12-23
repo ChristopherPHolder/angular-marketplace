@@ -7,13 +7,13 @@ import { MarketTitlePipe } from '@marketplace/entities/market/ui';
 @Component({
   selector: 'contract-pricing-currency-price-books-page-item',
   imports: [Image, MarketTitlePipe],
-  template: `<ds-image [src]="tradingPlace().logo?.src" alt="" />
+  template: `<ds-image [src]="tradingMarket().logo?.src" alt="" />
     <div>
-      <strong>{{ tradingPlace() | marketTitle }}</strong>
+      <strong>{{ tradingMarket() | marketTitle }}</strong>
       <small>
-        <span>{{ tradingPlace().clientName }}</span>
+        <span>{{ tradingMarket().clientName }}</span>
       </small>
-      @if (tradingPlace().claim; as claim) {
+      @if (tradingMarket().claim; as claim) {
         <p>{{ claim }}</p>
       }
     </div>`,
@@ -52,5 +52,5 @@ import { MarketTitlePipe } from '@marketplace/entities/market/ui';
   `,
 })
 export class CurrencyPriceBooksPageItem {
-  readonly tradingPlace = input.required<Market>();
+  readonly tradingMarket = input.required<Market>();
 }

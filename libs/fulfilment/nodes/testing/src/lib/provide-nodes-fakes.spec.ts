@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { StoreRepository } from '@marketplace/entities/store/data-access';
 import {
   StoreRepositoryFake,
   storeMother,
 } from '@marketplace/entities/store/testing';
+import { NodesStore } from '@marketplace/fulfilment/nodes/data-access';
 import { provideNodesFakes } from './provide-nodes-fakes';
 
 describe(provideNodesFakes, () => {
+  it('starts with a few stores', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideNodesFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(NodesStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

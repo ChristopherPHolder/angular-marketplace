@@ -13,25 +13,13 @@ import {
   reloadOn,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { NextStep } from '@marketplace/core/processes/util';
 import {
   PlanLoader,
   PlanRepository,
 } from '@marketplace/entities/plan/data-access';
-import {
-  Plan,
-  PlanDraft,
-  PlanStatus,
-  nextPlanStatuses,
-} from '@marketplace/entities/plan/model';
+import { Plan, PlanDraft } from '@marketplace/entities/plan/model';
 import { UserLoader } from '@marketplace/entities/user/data-access';
 import { User } from '@marketplace/entities/user/model';
-
-/** What can be done here. Others may do more elsewhere. */
-const STEPS: readonly NextStep<PlanStatus>[] = [
-  { value: 'active', label: 'Make active' },
-  { value: 'paused', label: 'Pause' },
-];
 
 /** What became of a form somebody sent. */
 export interface SentForm {
@@ -73,28 +61,16 @@ export class MembershipsStore {
     return computed(() => (page.hasValue() ? page.value()?.total : undefined));
   }
 
-  /** What can be done with this one now. */
-  steps(plan: Plan): readonly NextStep<PlanStatus>[] {
-    const next = nextPlanStatuses(plan);
-    return STEPS.filter(({ value }) => next.includes(value));
-  }
-
-  async move(plan: Plan, status: PlanStatus): Promise<Plan> {
-    const moved = await this.repository.change(plan.id, { status });
-    this.refresh();
-    return moved;
-  }
-
   async add(draft: PlanDraft): Promise<Plan> {
-    const plan = await this.repository.create(draft);
+    const chosenPlan = await this.repository.create(draft);
     this.refresh();
-    return plan;
+    return chosenPlan;
   }
 
   async change(id: string, changes: Partial<PlanDraft>): Promise<Plan> {
-    const plan = await this.repository.change(id, changes);
+    const chosenPlan = await this.repository.change(id, changes);
     this.refresh();
-    return plan;
+    return chosenPlan;
   }
 
   async remove(ids: Iterable<string>): Promise<void> {

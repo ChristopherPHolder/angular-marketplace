@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the products of a page show.
+ * The kinds of cover on offer.
  * Only for people with `insurance.products.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

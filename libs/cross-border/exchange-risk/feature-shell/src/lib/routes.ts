@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the exchange risk of a page show.
+ * Money in other currencies, and what it might lose.
  * Only for people with `cross-border.exchange-risk.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

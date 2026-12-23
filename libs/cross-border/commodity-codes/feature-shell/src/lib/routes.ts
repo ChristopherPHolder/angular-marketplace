@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the commodity codes of a page show.
+ * The customs code of every product.
  * Only for people with `cross-border.commodity-codes.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

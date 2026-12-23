@@ -1,0 +1,26 @@
+<core-page-layout page="rewards/partner-rewards/settle-with-a-partner">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Settle with a partner"
+      intro="Square what each side owes for a period."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The statement is on its way to finance."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/partner-rewards">{{
+          'Reward partners' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the settlement"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

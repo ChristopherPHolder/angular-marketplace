@@ -30,7 +30,7 @@ export interface TrackingSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideTrackingFakes({ shipments: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideTrackingFakes({ notifications: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(ShipmentRepositoryFake).refuse(500)`.
  */
 export function provideTrackingFakes(

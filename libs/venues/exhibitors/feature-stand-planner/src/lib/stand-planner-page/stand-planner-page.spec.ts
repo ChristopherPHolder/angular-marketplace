@@ -10,9 +10,9 @@ import { of } from 'rxjs';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import {
-  VenueEventRepositoryFake,
-  venueEventMother,
-} from '@marketplace/entities/venue-event/testing';
+  CompanyRepositoryFake,
+  companyMother,
+} from '@marketplace/entities/company/testing';
 import { provideExhibitorsFakes } from '@marketplace/venues/exhibitors/testing';
 import { StandPlannerPage } from '../stand-planner-page/stand-planner-page';
 
@@ -22,29 +22,26 @@ describe(StandPlannerPage, () => {
     await expect
       .poll(
         () =>
-          (
-            screen.queryByLabelText(
-              /^Title(?!\s*\w)/,
-            ) as HTMLInputElement | null
-          )?.value,
+          (screen.queryByLabelText(/^Name(?!\s*\w)/) as HTMLInputElement | null)
+            ?.value,
       )
-      .toBe(ONE.title);
+      .toBe(ONE.name);
 
-    await fillInForm({ Title: 'Something better' });
+    await fillInForm({ Name: 'Something better' });
     await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('The floor plan is saved.')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(
-      TestBed.inject(VenueEventRepositoryFake).getVenueEvents(),
-    ).toMatchObject([{ title: 'Something better' }]);
+    expect(TestBed.inject(CompanyRepositoryFake).getCompanies()).toMatchObject([
+      { name: 'Something better' },
+    ]);
   });
 
   it('says so when somebody else was quicker', async () => {
     openPage();
     await screen.findByRole('button', { name: 'Save' });
-    TestBed.inject(VenueEventRepositoryFake).refuse(409);
+    TestBed.inject(CompanyRepositoryFake).refuse(409);
 
     await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
 
@@ -53,12 +50,12 @@ describe(StandPlannerPage, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  const ONE = venueEventMother.build({ id: 'demo:4' });
+  const ONE = companyMother.build({ id: 'demo:4' });
 
   function openPage() {
     TestBed.configureTestingModule({
       providers: [
-        provideExhibitorsFakes({ venueEvents: [ONE] }),
+        provideExhibitorsFakes({ companies: [ONE] }),
         provideApiClientFake(),
         provideRouter([]),
         {

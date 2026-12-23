@@ -14,11 +14,11 @@ const WAY: readonly PlanStatus[] = ['draft', 'offered', 'retired'];
   selector: 'recurring-subscription-plan-page-story',
   imports: [StatusWay, TextPipe],
   template: `<core-status-way
-      [status]="plan().status"
+      [status]="chosenPlan().status"
       [statuses]="statuses"
       [way]="way"
     />
-    @if (plan().summary; as summary) {
+    @if (chosenPlan().summary; as summary) {
       <section>
         <h2>{{ 'In short' | text }}</h2>
         <p>{{ summary }}</p>
@@ -43,7 +43,7 @@ const WAY: readonly PlanStatus[] = ['draft', 'offered', 'retired'];
   `,
 })
 export class SubscriptionPlanPageStory {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 
   protected readonly statuses = PLAN_STATUSES;
   protected readonly way = WAY;

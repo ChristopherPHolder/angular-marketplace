@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the program terms of a page show.
+ * The rules of the programme, in words members accept.
  * Only for people with `rewards.program-terms.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

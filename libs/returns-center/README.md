@@ -3,39 +3,99 @@
 One library with these parts. Import each by its own path, such as `@marketplace/returns-center/home/feature-shell`.
 
 - [home/feature-shell](home/feature-shell/README.md): Take things back and recover their value (home). The routes.
+- [home/feature-return-requests](home/feature-return-requests/README.md): Take things back and recover their value (home). The "return requests" page.
+- [home/feature-return-request](home/feature-return-request/README.md): Take things back and recover their value (home). The "return request" page.
+- [home/feature-open-a-return-for-a-customer](home/feature-open-a-return-for-a-customer/README.md): Take things back and recover their value (home). The "open a return for a customer" page.
+- [home/feature-returns-overview](home/feature-returns-overview/README.md): Take things back and recover their value (home). The "returns overview" page.
+- [home/feature-decide-returns-in-bulk](home/feature-decide-returns-in-bulk/README.md): Take things back and recover their value (home). The "decide returns in bulk" page.
 - [home/data-access](home/data-access/README.md): Take things back and recover their value (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Take things back and recover their value (home). Fakes and sample data for tests.
 - [policies/feature-shell](policies/feature-shell/README.md): Take things back and recover their value (policies). The routes.
+- [policies/feature-return-policies](policies/feature-return-policies/README.md): Take things back and recover their value (policies). The "return policies" page.
+- [policies/feature-return-policy](policies/feature-return-policy/README.md): Take things back and recover their value (policies). The "return policy" page.
+- [policies/feature-write-a-return-policy](policies/feature-write-a-return-policy/README.md): Take things back and recover their value (policies). The "write a return policy" page.
+- [policies/feature-policy-effect](policies/feature-policy-effect/README.md): Take things back and recover their value (policies). The "policy effect" page.
+- [policies/feature-preview-a-policy](policies/feature-preview-a-policy/README.md): Take things back and recover their value (policies). The "preview a policy" page.
 - [policies/data-access](policies/data-access/README.md): Take things back and recover their value (policies). Loads, keeps and changes it.
 - [policies/testing](policies/testing/README.md): Take things back and recover their value (policies). Fakes and sample data for tests.
 - [reasons/feature-shell](reasons/feature-shell/README.md): Take things back and recover their value (reasons). The routes.
+- [reasons/feature-return-reasons](reasons/feature-return-reasons/README.md): Take things back and recover their value (reasons). The "return reasons" page.
+- [reasons/feature-return-reason](reasons/feature-return-reason/README.md): Take things back and recover their value (reasons). The "return reason" page.
+- [reasons/feature-add-a-return-reason](reasons/feature-add-a-return-reason/README.md): Take things back and recover their value (reasons). The "add a return reason" page.
+- [reasons/feature-reason-trends](reasons/feature-reason-trends/README.md): Take things back and recover their value (reasons). The "reason trends" page.
+- [reasons/feature-merge-reasons](reasons/feature-merge-reasons/README.md): Take things back and recover their value (reasons). The "merge reasons" page.
 - [reasons/data-access](reasons/data-access/README.md): Take things back and recover their value (reasons). Loads, keeps and changes it.
 - [reasons/testing](reasons/testing/README.md): Take things back and recover their value (reasons). Fakes and sample data for tests.
 - [labels/feature-shell](labels/feature-shell/README.md): Take things back and recover their value (labels). The routes.
+- [labels/feature-return-labels](labels/feature-return-labels/README.md): Take things back and recover their value (labels). The "return labels" page.
+- [labels/feature-return-label](labels/feature-return-label/README.md): Take things back and recover their value (labels). The "return label" page.
+- [labels/feature-issue-a-return-label](labels/feature-issue-a-return-label/README.md): Take things back and recover their value (labels). The "issue a return label" page.
+- [labels/feature-label-cost](labels/feature-label-cost/README.md): Take things back and recover their value (labels). The "label cost" page.
+- [labels/feature-set-label-rules](labels/feature-set-label-rules/README.md): Take things back and recover their value (labels). The "set label rules" page.
 - [labels/data-access](labels/data-access/README.md): Take things back and recover their value (labels). Loads, keeps and changes it.
 - [labels/testing](labels/testing/README.md): Take things back and recover their value (labels). Fakes and sample data for tests.
 - [receiving/feature-shell](receiving/feature-shell/README.md): Take things back and recover their value (receiving). The routes.
+- [receiving/feature-inbound-returns](receiving/feature-inbound-returns/README.md): Take things back and recover their value (receiving). The "inbound returns" page.
+- [receiving/feature-inbound-return](receiving/feature-inbound-return/README.md): Take things back and recover their value (receiving). The "inbound return" page.
+- [receiving/feature-receive-a-return](receiving/feature-receive-a-return/README.md): Take things back and recover their value (receiving). The "receive a return" page.
+- [receiving/feature-inbound-volume](receiving/feature-inbound-volume/README.md): Take things back and recover their value (receiving). The "inbound volume" page.
+- [receiving/feature-flag-a-wrong-item](receiving/feature-flag-a-wrong-item/README.md): Take things back and recover their value (receiving). The "flag a wrong item" page.
 - [receiving/data-access](receiving/data-access/README.md): Take things back and recover their value (receiving). Loads, keeps and changes it.
 - [receiving/testing](receiving/testing/README.md): Take things back and recover their value (receiving). Fakes and sample data for tests.
 - [inspection/feature-shell](inspection/feature-shell/README.md): Take things back and recover their value (inspection). The routes.
+- [inspection/feature-inspection-queue](inspection/feature-inspection-queue/README.md): Take things back and recover their value (inspection). The "inspection queue" page.
+- [inspection/feature-inspection-result](inspection/feature-inspection-result/README.md): Take things back and recover their value (inspection). The "inspection result" page.
+- [inspection/feature-grade-a-returned-item](inspection/feature-grade-a-returned-item/README.md): Take things back and recover their value (inspection). The "grade a returned item" page.
+- [inspection/feature-grade-mix](inspection/feature-grade-mix/README.md): Take things back and recover their value (inspection). The "grade mix" page.
+- [inspection/feature-set-grading-criteria](inspection/feature-set-grading-criteria/README.md): Take things back and recover their value (inspection). The "set grading criteria" page.
 - [inspection/data-access](inspection/data-access/README.md): Take things back and recover their value (inspection). Loads, keeps and changes it.
 - [inspection/testing](inspection/testing/README.md): Take things back and recover their value (inspection). Fakes and sample data for tests.
 - [refund-decisions/feature-shell](refund-decisions/feature-shell/README.md): Take things back and recover their value (refund decisions). The routes.
+- [refund-decisions/feature-pending-refunds](refund-decisions/feature-pending-refunds/README.md): Take things back and recover their value (refund decisions). The "pending refunds" page.
+- [refund-decisions/feature-refund-decision](refund-decisions/feature-refund-decision/README.md): Take things back and recover their value (refund decisions). The "refund decision" page.
+- [refund-decisions/feature-approve-a-partial-refund](refund-decisions/feature-approve-a-partial-refund/README.md): Take things back and recover their value (refund decisions). The "approve a partial refund" page.
+- [refund-decisions/feature-refund-cost](refund-decisions/feature-refund-cost/README.md): Take things back and recover their value (refund decisions). The "refund cost" page.
+- [refund-decisions/feature-set-automatic-refunds](refund-decisions/feature-set-automatic-refunds/README.md): Take things back and recover their value (refund decisions). The "set automatic refunds" page.
 - [refund-decisions/data-access](refund-decisions/data-access/README.md): Take things back and recover their value (refund decisions). Loads, keeps and changes it.
 - [refund-decisions/testing](refund-decisions/testing/README.md): Take things back and recover their value (refund decisions). Fakes and sample data for tests.
 - [exchanges/feature-shell](exchanges/feature-shell/README.md): Take things back and recover their value (exchanges). The routes.
+- [exchanges/feature-exchanges](exchanges/feature-exchanges/README.md): Take things back and recover their value (exchanges). The "exchanges" page.
+- [exchanges/feature-exchange](exchanges/feature-exchange/README.md): Take things back and recover their value (exchanges). The "exchange" page.
+- [exchanges/feature-offer-an-exchange](exchanges/feature-offer-an-exchange/README.md): Take things back and recover their value (exchanges). The "offer an exchange" page.
+- [exchanges/feature-exchange-rate](exchanges/feature-exchange-rate/README.md): Take things back and recover their value (exchanges). The "exchange rate" page.
+- [exchanges/feature-ship-a-replacement](exchanges/feature-ship-a-replacement/README.md): Take things back and recover their value (exchanges). The "ship a replacement" page.
 - [exchanges/data-access](exchanges/data-access/README.md): Take things back and recover their value (exchanges). Loads, keeps and changes it.
 - [exchanges/testing](exchanges/testing/README.md): Take things back and recover their value (exchanges). Fakes and sample data for tests.
 - [disposition/feature-shell](disposition/feature-shell/README.md): Take things back and recover their value (disposition). The routes.
+- [disposition/feature-disposition-lots](disposition/feature-disposition-lots/README.md): Take things back and recover their value (disposition). The "disposition lots" page.
+- [disposition/feature-disposition-lot](disposition/feature-disposition-lot/README.md): Take things back and recover their value (disposition). The "disposition lot" page.
+- [disposition/feature-choose-a-disposition](disposition/feature-choose-a-disposition/README.md): Take things back and recover their value (disposition). The "choose a disposition" page.
+- [disposition/feature-recovered-value](disposition/feature-recovered-value/README.md): Take things back and recover their value (disposition). The "recovered value" page.
+- [disposition/feature-send-to-a-liquidator](disposition/feature-send-to-a-liquidator/README.md): Take things back and recover their value (disposition). The "send to a liquidator" page.
 - [disposition/data-access](disposition/data-access/README.md): Take things back and recover their value (disposition). Loads, keeps and changes it.
 - [disposition/testing](disposition/testing/README.md): Take things back and recover their value (disposition). Fakes and sample data for tests.
 - [vendor-returns/feature-shell](vendor-returns/feature-shell/README.md): Take things back and recover their value (vendor returns). The routes.
+- [vendor-returns/feature-vendor-returns](vendor-returns/feature-vendor-returns/README.md): Take things back and recover their value (vendor returns). The "vendor returns" page.
+- [vendor-returns/feature-vendor-return](vendor-returns/feature-vendor-return/README.md): Take things back and recover their value (vendor returns). The "vendor return" page.
+- [vendor-returns/feature-request-a-vendor-return](vendor-returns/feature-request-a-vendor-return/README.md): Take things back and recover their value (vendor returns). The "request a vendor return" page.
+- [vendor-returns/feature-vendor-credits](vendor-returns/feature-vendor-credits/README.md): Take things back and recover their value (vendor returns). The "vendor credits" page.
+- [vendor-returns/feature-record-a-credit-note](vendor-returns/feature-record-a-credit-note/README.md): Take things back and recover their value (vendor returns). The "record a credit note" page.
 - [vendor-returns/data-access](vendor-returns/data-access/README.md): Take things back and recover their value (vendor returns). Loads, keeps and changes it.
 - [vendor-returns/testing](vendor-returns/testing/README.md): Take things back and recover their value (vendor returns). Fakes and sample data for tests.
 - [abuse-screening/feature-shell](abuse-screening/feature-shell/README.md): Take things back and recover their value (abuse screening). The routes.
+- [abuse-screening/feature-flagged-returners](abuse-screening/feature-flagged-returners/README.md): Take things back and recover their value (abuse screening). The "flagged returners" page.
+- [abuse-screening/feature-return-risk-case](abuse-screening/feature-return-risk-case/README.md): Take things back and recover their value (abuse screening). The "return risk case" page.
+- [abuse-screening/feature-review-a-flagged-return](abuse-screening/feature-review-a-flagged-return/README.md): Take things back and recover their value (abuse screening). The "review a flagged return" page.
+- [abuse-screening/feature-abuse-patterns](abuse-screening/feature-abuse-patterns/README.md): Take things back and recover their value (abuse screening). The "abuse patterns" page.
+- [abuse-screening/feature-set-return-limits](abuse-screening/feature-set-return-limits/README.md): Take things back and recover their value (abuse screening). The "set return limits" page.
 - [abuse-screening/data-access](abuse-screening/data-access/README.md): Take things back and recover their value (abuse screening). Loads, keeps and changes it.
 - [abuse-screening/testing](abuse-screening/testing/README.md): Take things back and recover their value (abuse screening). Fakes and sample data for tests.
 - [drop-off/feature-shell](drop-off/feature-shell/README.md): Take things back and recover their value (drop off). The routes.
+- [drop-off/feature-drop-off-locations](drop-off/feature-drop-off-locations/README.md): Take things back and recover their value (drop off). The "drop off locations" page.
+- [drop-off/feature-drop-off-location](drop-off/feature-drop-off-location/README.md): Take things back and recover their value (drop off). The "drop off location" page.
+- [drop-off/feature-add-a-drop-off-location](drop-off/feature-add-a-drop-off-location/README.md): Take things back and recover their value (drop off). The "add a drop off location" page.
+- [drop-off/feature-drop-off-volume](drop-off/feature-drop-off-volume/README.md): Take things back and recover their value (drop off). The "drop off volume" page.
+- [drop-off/feature-schedule-a-collection](drop-off/feature-schedule-a-collection/README.md): Take things back and recover their value (drop off). The "schedule a collection" page.
 - [drop-off/data-access](drop-off/data-access/README.md): Take things back and recover their value (drop off). Loads, keeps and changes it.
 - [drop-off/testing](drop-off/testing/README.md): Take things back and recover their value (drop off). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

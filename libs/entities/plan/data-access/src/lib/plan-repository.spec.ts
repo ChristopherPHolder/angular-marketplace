@@ -11,7 +11,7 @@ import { PlanLoader } from './plan-loader';
 import { PlanRepository } from './plan-repository';
 
 // Not the mother: that one is built on this library.
-const plan: Plan = {
+const chosenPlan: Plan = {
   id: 'demo:1',
   status: 'draft',
   name: 'Starter box',
@@ -23,7 +23,7 @@ const plan: Plan = {
 };
 const createMany = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
-    ...plan,
+    ...chosenPlan,
     id: `demo:${index + 1}`,
   }));
 
@@ -58,7 +58,7 @@ describe(PlanRepository, () => {
 
   it('leaves out what came in broken', async () => {
     const { repository, api } = createPlanRepository();
-    const items = [{ id: 'demo:7' }, plan];
+    const items = [{ id: 'demo:7' }, chosenPlan];
     api.onGet('markets/orbit/plans', {
       items,
       total: 2,
@@ -66,7 +66,7 @@ describe(PlanRepository, () => {
       pageSize: 24,
     });
 
-    expect((await repository.list()).items).toEqual([plan]);
+    expect((await repository.list()).items).toEqual([chosenPlan]);
   });
 
   it('finds many in the order asked for, a few at a time', async () => {
@@ -99,7 +99,7 @@ describe(PlanRepository, () => {
   it('sends changes to where it came from', async () => {
     const { repository, api } = createPlanRepository();
     api.onPut('markets/orbit/plans/demo%3A1', ({ body }) => ({
-      ...plan,
+      ...chosenPlan,
       ...(body as object),
     }));
 
@@ -119,8 +119,8 @@ describe(PlanRepository, () => {
 describe(PlanLoader, () => {
   it('follows the id, and waits while there is none', async () => {
     const { api } = createPlanRepository();
-    api.onGet('markets/orbit/plans/demo%3A1', plan);
-    api.onGet('markets/orbit/plans/demo%3A2', { ...plan, id: 'demo:2' });
+    api.onGet('markets/orbit/plans/demo%3A1', chosenPlan);
+    api.onGet('markets/orbit/plans/demo%3A2', { ...chosenPlan, id: 'demo:2' });
     const id = signal<string | undefined>(undefined);
     const one = TestBed.runInInjectionContext(() =>
       TestBed.inject(PlanLoader).one(id),

@@ -7,6 +7,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { NotificationRulesStore } from '@marketplace/studio/notification-rules/data-access';
 import { STEPS } from '../rule-editor-steps';
 
 /** When this happens, tell these people. */

@@ -47,6 +47,6 @@ import { PLAN_PERIOD_OPTIONS, Plan } from '@marketplace/entities/plan/model';
   `,
 })
 export class PlanningCyclePageFacts {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
   protected readonly periodOptions = PLAN_PERIOD_OPTIONS;
 }

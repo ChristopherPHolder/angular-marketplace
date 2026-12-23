@@ -30,7 +30,7 @@ export interface ProductsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideProductsFakes({ covers: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideProductsFakes({ plans: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(CoverRepositoryFake).refuse(500)`.
  */
 export function provideProductsFakes(

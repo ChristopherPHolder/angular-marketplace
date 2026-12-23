@@ -1,0 +1,25 @@
+<core-page-layout
+  page="rewards/redemptions/reverse-a-redemption"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reverse a redemption"
+      intro="Undo an exchange that shouldn’t have happened."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Points are back on the account."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rewards/redemptions">{{
+          'Redemptions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reverse it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

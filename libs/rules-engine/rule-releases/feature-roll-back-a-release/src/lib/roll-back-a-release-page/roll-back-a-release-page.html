@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/rule-releases/roll-back-a-release">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Roll back a release"
+      intro="Return to what worked, and note why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The previous version is running again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/rule-releases">{{
+          'Rule releases' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Roll it back"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

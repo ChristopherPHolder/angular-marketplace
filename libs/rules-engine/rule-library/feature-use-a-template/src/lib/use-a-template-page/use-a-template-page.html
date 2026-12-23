@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/rule-library/use-a-template">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Use a template"
+      intro="Fill in the blanks and have a working rule."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="A draft rule set is ready for you."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/rule-library">{{
+          'Rule templates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start from it"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the drop off of a page show.
+ * Places where buyers hand returns in.
  * Only for people with `returns-center.drop-off.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

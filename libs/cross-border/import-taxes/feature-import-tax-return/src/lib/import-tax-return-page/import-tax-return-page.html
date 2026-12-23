@@ -1,0 +1,55 @@
+<core-page-layout
+  page="cross-border/import-taxes/import-tax-return"
+  [context]="{ marketId: id() }"
+>
+  @if (tradingMarket.hasValue()) {
+    @let shown = tradingMarket.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | marketTitle"
+        back="cross-border/import-taxes"
+        backLabel="Import tax returns"
+        [mark]="shown.logo"
+      >
+        <entity-market-label state [market]="shown" />
+        <entity-market-highlight summary [market]="shown" />
+
+        <core-actions-menu [params]="{ marketId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <cross-border-import-tax-return-page-story [tradingMarket]="shown" />
+
+      <entity-market-inspector [market]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <cross-border-import-tax-return-page-facts [tradingMarket]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More markets' | text }}</h2>
+        <core-arrangement even [label]="'More markets' | text" small>
+          <entity-market-tile
+            *coreEach="let tradingMarket of others()"
+            [market]="tradingMarket"
+            [link]="
+              'cross-border/import-taxes/import-tax-return/' + tradingMarket.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (tradingMarket.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="tradingMarket.error()"
+        (retry)="tradingMarket.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

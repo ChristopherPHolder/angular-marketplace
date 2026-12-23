@@ -7,7 +7,7 @@ import {
   nextMarketStatuses,
 } from './market-rules';
 
-const tradingPlace: Market = {
+const tradingMarket: Market = {
   id: 'demo:1',
   status: 'draft',
   name: 'Alder Homes',
@@ -23,7 +23,7 @@ const tradingPlace: Market = {
   version: 1,
 };
 const create = (changes: Partial<Market> = {}): Market => ({
-  ...tradingPlace,
+  ...tradingMarket,
   ...changes,
 });
 

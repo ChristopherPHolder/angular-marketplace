@@ -5,7 +5,6 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { Permissions } from '@marketplace/core/permissions/util';
-import { sharedSteps } from '@marketplace/core/processes/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   BulkActions,
@@ -25,7 +24,6 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   PLAN_PERIOD_OPTIONS,
   PLAN_STATUSES,
-  PlanStatus,
 } from '@marketplace/entities/plan/model';
 import { PlanWays } from '@marketplace/entities/plan/ui';
 import { PlansStore } from '@marketplace/recurring/plans/data-access';
@@ -79,14 +77,7 @@ export class SubscriptionPlansPage {
 
   protected readonly nothing = NOTHING_SELECTED;
   protected readonly chosen = signal<Selection>(NOTHING_SELECTED);
-  protected readonly chosenOnes = computed(() =>
-    this.list.hasValue()
-      ? this.list.value().items.filter(({ id }) => this.chosen().has(id))
-      : [],
-  );
-  protected readonly steps = computed(() =>
-    sharedSteps(this.chosenOnes(), (one) => this.store.steps(one)),
-  );
+
   protected readonly work = new Attempt(
     'That didn’t work for all of them. Try again in a moment.',
   );
@@ -99,25 +90,8 @@ export class SubscriptionPlansPage {
     }));
   }
 
-  protected async moveAll(status: PlanStatus): Promise<void> {
-    const possible = this.chosenOnes().filter((one) =>
-      this.store.steps(one).some(({ value }) => value === status),
-    );
-    const isDone = await this.work.run(() =>
-      Promise.all(possible.map((one) => this.store.move(one, status))),
-    );
-    if (isDone) this.chosen.set(NOTHING_SELECTED);
-  }
-
   protected async removeAll(): Promise<void> {
     if (await this.work.run(() => this.store.remove(this.chosen())))
       this.chosen.set(NOTHING_SELECTED);
-  }
-  protected moveThese(
-    ids: readonly string[],
-    status: PlanStatus,
-  ): Promise<void> {
-    this.chosen.set(new Set(ids));
-    return this.moveAll(status);
   }
 }

@@ -14,8 +14,8 @@ import { SellerPlansStore } from './seller-plans-store';
 
 describe(SellerPlansStore, () => {
   it('lists again after something was removed', async () => {
-    const { store, planFake } = createStore();
-    planFake.setPlans(planMother.list(3));
+    const { store, chosenPlanFake } = createStore();
+    chosenPlanFake.setPlans(planMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -37,15 +37,15 @@ describe(SellerPlansStore, () => {
   });
 
   it('takes a step', async () => {
-    const { store, planFake } = createStore();
-    const plan = planMother.build({ status: 'draft' });
-    planFake.setPlans([plan]);
+    const { store, chosenPlanFake } = createStore();
+    const chosenPlan = planMother.build({ status: 'draft' });
+    chosenPlanFake.setPlans([chosenPlan]);
 
-    await expect(store.move(plan, 'offered')).resolves.toMatchObject({
+    await expect(store.move(chosenPlan, 'offered')).resolves.toMatchObject({
       status: 'offered',
     });
 
-    expect(planFake.getPlans()).toMatchObject([{ status: 'offered' }]);
+    expect(chosenPlanFake.getPlans()).toMatchObject([{ status: 'offered' }]);
   });
 
   it('sends what somebody filled in', async () => {
@@ -81,7 +81,7 @@ describe(SellerPlansStore, () => {
     return {
       store: TestBed.inject(SellerPlansStore),
       api: TestBed.inject(ApiClientFake),
-      planFake: TestBed.inject(PlanRepositoryFake),
+      chosenPlanFake: TestBed.inject(PlanRepositoryFake),
     };
   }
 });

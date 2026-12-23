@@ -29,7 +29,6 @@ import { Quote } from '@marketplace/entities/quote/model';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<ContractStatus>[] = [
-  { value: 'active', label: 'Make active' },
   { value: 'ended', label: 'End it', isFinal: true },
 ];
 

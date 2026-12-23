@@ -1,0 +1,44 @@
+<core-page-layout page="rewards/referral-program/referral-growth">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Referral growth"
+      intro="New members who came through a friend."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-campaign-card
+            *coreEach="let campaign of list.value().items"
+            [campaign]="campaign"
+          />
+        </core-arrangement>
+      } @else {
+        <ds-empty-state
+          icon="sparkles"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

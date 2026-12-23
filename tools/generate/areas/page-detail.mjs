@@ -407,6 +407,9 @@ function headingInputs({ domain, entity, media }) {
   const back =
     domain.pages.find((one) => one.kind === 'list') ??
     domain.pages.find((one) => one.kind === 'overview');
+  const isMany = entity.fields.some(
+    (field) => field.name === image && field.kind === 'pictures',
+  );
   return [
     `[heading]="shown | ${propertyName}Title"`,
     back &&

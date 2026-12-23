@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the abuse screening of a page show.
+ * Returns that look like a habit, not bad luck.
  * Only for people with `returns-center.abuse-screening.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

@@ -12,8 +12,10 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
     <div>
       <a
         class="title"
-        [coreMarketLink]="'recurring/memberships/member-tier/' + plan().id"
-        >{{ plan() | planTitle }}</a
+        [coreMarketLink]="
+          'recurring/memberships/member-tier/' + chosenPlan().id
+        "
+        >{{ chosenPlan() | planTitle }}</a
       >
     </div>`,
   styles: `
@@ -43,5 +45,5 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
   `,
 })
 export class MemberTiersPageItem {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 }

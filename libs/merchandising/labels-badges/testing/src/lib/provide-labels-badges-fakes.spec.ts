@@ -1,12 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { BusinessRuleRepository } from '@marketplace/entities/business-rule/data-access';
 import {
   BusinessRuleRepositoryFake,
   businessRuleMother,
 } from '@marketplace/entities/business-rule/testing';
+import { LabelsBadgesStore } from '@marketplace/merchandising/labels-badges/data-access';
 import { provideLabelsBadgesFakes } from './provide-labels-badges-fakes';
 
 describe(provideLabelsBadgesFakes, () => {
+  it('starts with a few rules', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideLabelsBadgesFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(LabelsBadgesStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

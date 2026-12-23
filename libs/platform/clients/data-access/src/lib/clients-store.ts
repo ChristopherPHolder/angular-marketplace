@@ -99,7 +99,7 @@ export class ClientsStore {
     return this.marketsLoader.list(request);
   }
 
-  tradingPlace(id: () => string | undefined): ResourceRef<Market | undefined> {
+  tradingMarket(id: () => string | undefined): ResourceRef<Market | undefined> {
     return this.marketsLoader.one(id);
   }
 }

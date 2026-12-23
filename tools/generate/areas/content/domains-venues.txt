@@ -29,14 +29,14 @@ program editor | =venue-event | Save | The program is saved. | Move talks and ac
 # venues/speakers | venue-event | | Who is on stage.
 speakers | Everybody who speaks or plays, and what they still need.
 speaker | What they talk about, when they arrive and what they need.
-call for talks | What people propose, and what others think of it.
+call for talks | ask | Propose it | It is with the programme team. | What people propose, and what others think of it.
 # venues/crew | shift | | Who works at an event.
 crew plan | Who stands where and when, and which place is still free.
 crew briefing | What everybody has to know, from the first door to the last light.
 # venues/exhibitors | company | | Companies with a stand.
 exhibitors | Who has a stand, what they ordered, and what they still owe.
 exhibitor | Their stand, their order and their people.
-stand planner | =venue-event | Save | The floor plan is saved. | Put stands on the floor and give them to companies.
+stand planner | =company | Save | The floor plan is saved. | Put stands on the floor and give them to companies.
 # venues/seasons | season | | One ticket for many evenings.
 season tickets | What is on sale for the whole season, and who renewed.
 season ticket | The evenings in it, and who holds one.

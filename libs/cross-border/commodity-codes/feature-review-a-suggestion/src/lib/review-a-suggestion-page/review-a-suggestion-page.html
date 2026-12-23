@@ -1,0 +1,26 @@
+<core-page-layout page="cross-border/commodity-codes/review-a-suggestion">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Review a suggestion"
+      intro="The machine proposes, a person decides."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The suggestion is dealt with."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/commodity-codes">{{
+          'Classified products' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the answer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

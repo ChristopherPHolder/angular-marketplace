@@ -1,0 +1,22 @@
+<core-page-layout page="cross-border/import-taxes/file-an-import-tax-return">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="File an import tax return"
+      intro="One period, one country, one return."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The return is with the tax office."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="cross-border/import-taxes">{{
+          'Import tax returns' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="File it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

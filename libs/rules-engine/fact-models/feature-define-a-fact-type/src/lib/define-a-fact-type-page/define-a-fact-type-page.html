@@ -1,0 +1,22 @@
+<core-page-layout page="rules-engine/fact-models/define-a-fact-type">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Define a fact type"
+      intro="Describe a kind of fact once, so every rule means the same."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The fact type can be used in rules."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/fact-models">{{
+          'Fact types' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Define it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

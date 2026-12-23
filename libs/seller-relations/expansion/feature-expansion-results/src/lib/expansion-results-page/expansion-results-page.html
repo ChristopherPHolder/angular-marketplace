@@ -17,10 +17,10 @@
       @if (list.value().items.length) {
         <core-arrangement even [label]="'The newest' | text">
           <entity-market-card
-            *coreEach="let tradingPlace of list.value().items"
-            [market]="tradingPlace"
+            *coreEach="let tradingMarket of list.value().items"
+            [market]="tradingMarket"
             [link]="
-              'seller-relations/expansion/expansion-case/' + tradingPlace.id
+              'seller-relations/expansion/expansion-case/' + tradingMarket.id
             "
           />
         </core-arrangement>

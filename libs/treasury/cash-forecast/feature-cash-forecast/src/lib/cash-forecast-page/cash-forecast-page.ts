@@ -68,7 +68,7 @@ export class CashForecastPage {
   protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
-  protected readonly plan = this.store.one(this.id);
+  protected readonly chosenPlan = this.store.one(this.id);
   private readonly around = this.store.list(() => ({ pageSize: 5 }));
   protected readonly others = computed(() =>
     this.around.hasValue()
@@ -77,36 +77,38 @@ export class CashForecastPage {
   );
 
   protected readonly steps = computed(() =>
-    this.plan.hasValue() &&
+    this.chosenPlan.hasValue() &&
     this.permissions.can('treasury.cash-forecast.manage')
-      ? this.store.steps(this.plan.value())
+      ? this.store.steps(this.chosenPlan.value())
       : [],
   );
   protected readonly moving = new Attempt();
 
   constructor() {
     describePage(() => {
-      const plan = this.plan.hasValue() ? this.plan.value() : undefined;
+      const chosenPlan = this.chosenPlan.hasValue()
+        ? this.chosenPlan.value()
+        : undefined;
       return {
-        title: plan ? planTitle(plan) : 'Cash forecast',
-        description: plan?.summary,
+        title: chosenPlan ? planTitle(chosenPlan) : 'Cash forecast',
+        description: chosenPlan?.summary,
         isPrivate: true,
       };
     });
   }
 
   protected async move(status: PlanStatus): Promise<void> {
-    const plan = this.plan.value();
-    if (!plan) return;
+    const chosenPlan = this.chosenPlan.value();
+    if (!chosenPlan) return;
     await this.moving.run(async () =>
-      this.plan.set(await this.store.move(plan, status)),
+      this.chosenPlan.set(await this.store.move(chosenPlan, status)),
     );
   }
   protected async save(changes: Partial<Plan>): Promise<void> {
-    const plan = this.plan.value();
-    if (!plan) return;
+    const chosenPlan = this.chosenPlan.value();
+    if (!chosenPlan) return;
     await this.saving.run(async () =>
-      this.plan.set(await this.store.change(plan.id, changes)),
+      this.chosenPlan.set(await this.store.change(chosenPlan.id, changes)),
     );
   }
 }

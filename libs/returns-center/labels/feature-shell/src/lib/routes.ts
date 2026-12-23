@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the labels of a page show.
+ * Labels that bring parcels home.
  * Only for people with `returns-center.labels.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

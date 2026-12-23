@@ -20,30 +20,30 @@
       </tr>
     </thead>
     <tbody>
-      @for (plan of items(); track plan.id) {
+      @for (chosenPlan of items(); track chosenPlan.id) {
         <tr>
           <td>
             <ds-checkbox
-              [checked]="chosen().has(plan.id)"
-              [label]="plan | planTitle"
-              (checkedChange)="choose(plan.id)"
+              [checked]="chosen().has(chosenPlan.id)"
+              [label]="chosenPlan | planTitle"
+              (checkedChange)="choose(chosenPlan.id)"
             />
           </td>
           <th scope="row">
-            <quality-inspection-plans-page-item [plan]="plan" />
+            <quality-inspection-plans-page-item [chosenPlan]="chosenPlan" />
           </th>
           <td [attr.data-label]="'Status' | text">
-            <entity-plan-label [plan]="plan" />
+            <entity-plan-label [plan]="chosenPlan" />
           </td>
           <td [attr.data-label]="'Price' | text" data-numeric>
-            {{ plan.price | money }}
+            {{ chosenPlan.price | money }}
           </td>
           <td [attr.data-label]="'Paid' | text">
-            {{ plan.period | choice: periodOptions }}
+            {{ chosenPlan.period | choice: periodOptions }}
           </td>
           <td [attr.data-label]="'Free to try' | text" data-numeric>
             {{
-              plan.trialDays
+              chosenPlan.trialDays
                 | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
             }}
           </td>

@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the fraud screening of a page show.
+ * Claims that don’t add up.
  * Only for people with `insurance.fraud-screening.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

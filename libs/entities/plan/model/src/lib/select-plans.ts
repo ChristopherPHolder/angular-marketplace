@@ -6,8 +6,8 @@ import type { Plan } from './plan';
 export const STANDARD_PLAN_SORT = 'name';
 
 /** The words one is found by. */
-export function planWords(plan: Plan): string {
-  return [plan.name, plan.summary].filter(Boolean).join(' ');
+export function planWords(chosenPlan: Plan): string {
+  return [chosenPlan.name, chosenPlan.summary].filter(Boolean).join(' ');
 }
 
 /**
@@ -32,7 +32,7 @@ export function selectPlans(
       page,
       filters: askedFilters(filters),
     },
-    { text: planWords, values: (plan) => ({ ...plan }), pageSize },
+    { text: planWords, values: (chosenPlan) => ({ ...chosenPlan }), pageSize },
   );
   return { items, total, page, pageSize };
 }

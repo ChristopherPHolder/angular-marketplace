@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the store credit of a page show.
+ * Money held on account, to be spent here.
  * Only for people with `rewards.store-credit.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

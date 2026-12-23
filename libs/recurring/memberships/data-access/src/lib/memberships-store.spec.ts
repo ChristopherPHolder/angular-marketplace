@@ -14,8 +14,8 @@ import { MembershipsStore } from './memberships-store';
 
 describe(MembershipsStore, () => {
   it('lists again after something was removed', async () => {
-    const { store, planFake } = createStore();
-    planFake.setPlans(planMother.list(3));
+    const { store, chosenPlanFake } = createStore();
+    chosenPlanFake.setPlans(planMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -27,8 +27,8 @@ describe(MembershipsStore, () => {
   });
 
   it('counts the ones that fit', async () => {
-    const { store, planFake } = createStore();
-    planFake.setPlans(planMother.list(4));
+    const { store, chosenPlanFake } = createStore();
+    chosenPlanFake.setPlans(planMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -68,7 +68,7 @@ describe(MembershipsStore, () => {
     return {
       store: TestBed.inject(MembershipsStore),
       api: TestBed.inject(ApiClientFake),
-      planFake: TestBed.inject(PlanRepositoryFake),
+      chosenPlanFake: TestBed.inject(PlanRepositoryFake),
     };
   }
 });

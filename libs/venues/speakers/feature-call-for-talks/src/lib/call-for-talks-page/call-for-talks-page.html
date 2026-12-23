@@ -1,4 +1,7 @@
-<core-page-layout page="venues/speakers/call-for-talks">
+<core-page-layout
+  page="venues/speakers/call-for-talks"
+  [context]="{ userId: userId() ?? '' }"
+>
   <ng-template coreSlot="main">
     <core-page-heading
       heading="Call for talks"
@@ -7,11 +10,14 @@
   </ng-template>
   <ng-template coreSlot="main" use="last">
     @if (flow.isDone()) {
-      <core-form-success heading="Save" (again)="flow.startAgain()">
+      <core-form-success
+        heading="It is with the programme team."
+        (again)="flow.startAgain()"
+      >
         <a dsButton coreMarketLink="venues/speakers">{{ 'Speakers' | text }}</a>
       </core-form-success>
     } @else {
-      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+      <core-form-flow [flow]="flow" submitLabel="Propose it" (sent)="send()" />
     }
   </ng-template>
 </core-page-layout>

@@ -1,3 +1,4 @@
+import { inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -12,18 +13,24 @@ import { CallForTalksPage } from '../call-for-talks-page/call-for-talks-page';
 describe(CallForTalksPage, () => {
   it('sends what was filled in', async () => {
     const api = openPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Propose it' }),
+    );
 
-    expect(await screen.findByText('Save')).toBeInstanceOf(HTMLElement);
+    expect(
+      await screen.findByText('It is with the programme team.'),
+    ).toBeInstanceOf(HTMLElement);
     expect(api.writes).toMatchObject([
-      { body: { kind: 'venues/speakers/call-for-talks' } },
+      { body: { kind: 'venues/speakers/call-for-talks', about: 'demo:4' } },
     ]);
   });
 
   it('keeps the answers when sending fails', async () => {
     const api = openPage();
     api.fail('POST', 'markets/wheels/requests', 503);
-    await userEvent.click(await screen.findByRole('button', { name: 'Save' }));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Propose it' }),
+    );
 
     expect(
       await screen.findByText(
@@ -41,7 +48,9 @@ describe(CallForTalksPage, () => {
       ],
     });
     const api = TestBed.inject(ApiClientFake);
-    TestBed.createComponent(CallForTalksPage);
+    TestBed.createComponent(CallForTalksPage, {
+      bindings: [inputBinding('userId', () => 'demo:4')],
+    });
     return api;
   }
 });

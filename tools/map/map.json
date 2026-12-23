@@ -3945,7 +3945,8 @@
           "pages": ["speakers", "speaker", "call for talks"],
           "widgets": [],
           "uses": ["events"],
-          "entities": ["user", "venue-event"]
+          "entities": ["user", "venue-event"],
+          "asks": true
         },
         {
           "name": "crew",
@@ -4150,7 +4151,7 @@
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["notification"],
-          "asks": false
+          "asks": true
         },
         {
           "name": "audience-rules",

@@ -1,40 +1,87 @@
 import { TestBed } from '@angular/core/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideAppRepositoryFake } from '@marketplace/entities/app/testing';
 import {
-  BusinessRuleRepositoryFake,
-  businessRuleMother,
-  provideBusinessRuleRepositoryFake,
-} from '@marketplace/entities/business-rule/testing';
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import {
+  AppRepositoryFake,
+  appMother,
+  provideAppRepositoryFake,
+} from '@marketplace/entities/app/testing';
+import { provideBusinessRuleRepositoryFake } from '@marketplace/entities/business-rule/testing';
 import { RuleLibraryStore } from './rule-library-store';
 
 describe(RuleLibraryStore, () => {
-  it('lists what is there, and nothing while there is no request', async () => {
-    const { store, businessRuleFake } = createStore();
-    businessRuleFake.setBusinessRules(businessRuleMother.list(3));
+  it('lists again after something was removed', async () => {
+    const { store, appFake } = createStore();
+    appFake.setApps(appMother.list(3));
+    const page = TestBed.runInInjectionContext(() => store.list());
+    await expect.poll(() => page.value()?.total).toBe(3);
 
-    const page = TestBed.runInInjectionContext(() =>
-      store.businessRules(() => ({ pageSize: 2 })),
-    );
-    const nothing = TestBed.runInInjectionContext(() =>
-      store.businessRules(() => undefined),
+    await store.remove(['demo:1', 'demo:3']);
+
+    await expect
+      .poll(() => page.value()?.items.map(({ id }) => id))
+      .toEqual(['demo:2']);
+  });
+
+  it('offers only the steps that make sense now', () => {
+    const { store } = createStore();
+
+    expect(store.steps(appMother.build({ status: 'review' }))).toContainEqual({
+      value: 'live',
+      label: 'Put it online',
+    });
+    expect(store.steps(appMother.build({ status: 'draft' }))).toEqual([]);
+  });
+
+  it('takes a step', async () => {
+    const { store, appFake } = createStore();
+    const app = appMother.build({ status: 'review' });
+    appFake.setApps([app]);
+
+    await expect(store.move(app, 'live')).resolves.toMatchObject({
+      status: 'live',
+    });
+
+    expect(appFake.getApps()).toMatchObject([{ status: 'live' }]);
+  });
+
+  it('sends what somebody filled in', async () => {
+    const { store, api } = createStore();
+
+    await store.send(
+      'publish-a-rule-template',
+      { note: 'Tuesday, please' },
+      'demo:7',
     );
 
-    await expect.poll(() => page.value()?.items.length).toBe(2);
-    expect(nothing.value()).toBeUndefined();
+    expect(api.writes).toMatchObject([
+      {
+        path: 'markets/wheels/requests',
+        body: {
+          kind: 'rules-engine/rule-library/publish-a-rule-template',
+          about: 'demo:7',
+          answers: { note: 'Tuesday, please' },
+        },
+      },
+    ]);
   });
 
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
+        provideApiClientFake(),
         provideBusinessRuleRepositoryFake(),
         provideAppRepositoryFake(),
       ],
     });
     return {
       store: TestBed.inject(RuleLibraryStore),
-      businessRuleFake: TestBed.inject(BusinessRuleRepositoryFake),
+      api: TestBed.inject(ApiClientFake),
+      appFake: TestBed.inject(AppRepositoryFake),
     };
   }
 });

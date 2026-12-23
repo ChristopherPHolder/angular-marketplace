@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { RestrictionsStore } from '@marketplace/cross-border/restrictions/data-access';
 import { PolicyRepository } from '@marketplace/entities/policy/data-access';
 import {
   PolicyRepositoryFake,
@@ -7,6 +9,18 @@ import {
 import { provideRestrictionsFakes } from './provide-restrictions-fakes';
 
 describe(provideRestrictionsFakes, () => {
+  it('starts with a few policies', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRestrictionsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(RestrictionsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

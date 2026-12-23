@@ -13,9 +13,9 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
       <a
         class="title"
         [coreMarketLink]="
-          'field-service/service-catalog/service-package/' + plan().id
+          'field-service/service-catalog/service-package/' + chosenPlan().id
         "
-        >{{ plan() | planTitle }}</a
+        >{{ chosenPlan() | planTitle }}</a
       >
     </div>`,
   styles: `
@@ -45,5 +45,5 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
   `,
 })
 export class ServicePackagesPageItem {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 }

@@ -30,7 +30,7 @@ export interface CrossSellSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideCrossSellFakes({ items: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideCrossSellFakes({ businessRules: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(ItemRepositoryFake).refuse(500)`.
  */
 export function provideCrossSellFakes(

@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { ImportTaxesStore } from '@marketplace/cross-border/import-taxes/data-access';
 import { LedgerEntryRepository } from '@marketplace/entities/ledger-entry/data-access';
 import {
   LedgerEntryRepositoryFake,
@@ -7,6 +9,18 @@ import {
 import { provideImportTaxesFakes } from './provide-import-taxes-fakes';
 
 describe(provideImportTaxesFakes, () => {
+  it('starts with a few entries', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideImportTaxesFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(ImportTaxesStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [

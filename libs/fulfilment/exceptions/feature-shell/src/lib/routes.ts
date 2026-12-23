@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the exceptions of a page show.
+ * Orders that fell off the normal path.
  * Only for people with `fulfilment.exceptions.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

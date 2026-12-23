@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the disposition of a page show.
+ * What happens to goods after inspection.
  * Only for people with `returns-center.disposition.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

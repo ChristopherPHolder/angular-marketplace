@@ -1,32 +1,46 @@
 import { TestBed } from '@angular/core/testing';
-import { BusinessRuleRepository } from '@marketplace/entities/business-rule/data-access';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { DocumentRepository } from '@marketplace/entities/document/data-access';
 import {
-  BusinessRuleRepositoryFake,
-  businessRuleMother,
-} from '@marketplace/entities/business-rule/testing';
+  DocumentRepositoryFake,
+  documentMother,
+} from '@marketplace/entities/document/testing';
+import { FactModelsStore } from '@marketplace/rules-engine/fact-models/data-access';
 import { provideFactModelsFakes } from './provide-fact-models-fakes';
 
 describe(provideFactModelsFakes, () => {
+  it('starts with a few documents', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideFactModelsFakes(), provideApiClientFake()],
+    });
+
+    const page = TestBed.runInInjectionContext(() =>
+      TestBed.inject(FactModelsStore).list(),
+    );
+
+    await expect.poll(() => page.value()?.total).toBe(5);
+  });
+
   it('knows only what the test told it', () => {
     TestBed.configureTestingModule({
       providers: [
         provideFactModelsFakes({
-          businessRules: [businessRuleMother.build({ id: 'demo:9' })],
+          documents: [documentMother.build({ id: 'demo:9' })],
         }),
       ],
     });
 
-    expect(
-      TestBed.inject(BusinessRuleRepositoryFake).getBusinessRules(),
-    ).toMatchObject([{ id: 'demo:9' }]);
+    expect(TestBed.inject(DocumentRepositoryFake).getDocuments()).toMatchObject(
+      [{ id: 'demo:9' }],
+    );
   });
 
   it('can be told to fail', async () => {
     TestBed.configureTestingModule({ providers: [provideFactModelsFakes()] });
-    TestBed.inject(BusinessRuleRepositoryFake).refuse(503);
+    TestBed.inject(DocumentRepositoryFake).refuse(503);
 
     await expect(
-      TestBed.inject(BusinessRuleRepository).get('demo:1'),
+      TestBed.inject(DocumentRepository).get('demo:1'),
     ).rejects.toMatchObject({ status: 503 });
   });
 });

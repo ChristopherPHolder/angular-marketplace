@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the zones of a page show.
+ * Areas with their own prices and days.
  * Only for people with `shipping-desk.zones.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

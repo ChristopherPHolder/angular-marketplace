@@ -18,37 +18,37 @@
       </tr>
     </thead>
     <tbody>
-      @for (tradingPlace of items(); track tradingPlace.id) {
+      @for (tradingMarket of items(); track tradingMarket.id) {
         <tr>
           <td>
             <ds-checkbox
-              [checked]="chosen().has(tradingPlace.id)"
-              [label]="tradingPlace | marketTitle"
-              (checkedChange)="choose(tradingPlace.id)"
+              [checked]="chosen().has(tradingMarket.id)"
+              [label]="tradingMarket | marketTitle"
+              (checkedChange)="choose(tradingMarket.id)"
             />
           </td>
           <th scope="row">
             <seller-relations-cross-market-invitations-page-item
-              [tradingPlace]="tradingPlace"
+              [tradingMarket]="tradingMarket"
             />
           </th>
           <td [attr.data-label]="'Status' | text">
-            <entity-market-label [market]="tradingPlace" />
+            <entity-market-label [market]="tradingMarket" />
           </td>
           <td [attr.data-label]="'Last published' | text">
-            @if (tradingPlace.publishedAt !== undefined) {
-              <time [attr.datetime]="tradingPlace.publishedAt">{{
-                tradingPlace.publishedAt | date
+            @if (tradingMarket.publishedAt !== undefined) {
+              <time [attr.datetime]="tradingMarket.publishedAt">{{
+                tradingMarket.publishedAt | date
               }}</time>
             } @else {
               –
             }
           </td>
           <td [attr.data-label]="'Listings' | text" data-numeric>
-            {{ tradingPlace.listings | number }}
+            {{ tradingMarket.listings | number }}
           </td>
           <td [attr.data-label]="'Country' | text">
-            {{ tradingPlace.country }}
+            {{ tradingMarket.country }}
           </td>
         </tr>
       }

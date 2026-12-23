@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the tiers program of a page show.
+ * Levels members climb, and what each one gives.
  * Only for people with `rewards.tiers-program.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

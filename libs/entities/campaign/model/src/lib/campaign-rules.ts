@@ -45,8 +45,8 @@ export function isCampaignOpen({ status }: Pick<Campaign, 'status'>): boolean {
 
 /** In percent of the times it was shown. */
 export function clickRate({
-  impressions,
-  clicks,
+  impressions = 0,
+  clicks = 0,
 }: Pick<Campaign, 'impressions' | 'clicks'>): number {
   return impressions > 0 ? Math.round((clicks / impressions) * 1000) / 10 : 0;
 }
@@ -56,7 +56,7 @@ export function budgetUsed({
   budget,
   spent,
 }: Pick<Campaign, 'budget' | 'spent'>): number {
-  return budget.amount > 0
+  return budget && spent && budget.amount > 0
     ? Math.min(100, Math.round((spent.amount / budget.amount) * 100))
     : 0;
 }

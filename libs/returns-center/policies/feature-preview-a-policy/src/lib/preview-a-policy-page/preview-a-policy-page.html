@@ -1,0 +1,26 @@
+<core-page-layout page="returns-center/policies/preview-a-policy">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Preview a policy"
+      intro="Read it as a buyer before it counts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="This is what a buyer would read."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="returns-center/policies">{{
+          'Return policies' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Show the preview"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="rules-engine/limits/set-a-purchase-limit"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a purchase limit"
+      intro="Keep scarce goods from going to one buyer."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The limit applies from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/limits">{{
+          'Purchase limits' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the limit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

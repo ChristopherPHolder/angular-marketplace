@@ -30,7 +30,7 @@ export interface FactModelsSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideFactModelsFakes({ businessRules: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideFactModelsFakes({ documents: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(BusinessRuleRepositoryFake).refuse(500)`.
  */
 export function provideFactModelsFakes(

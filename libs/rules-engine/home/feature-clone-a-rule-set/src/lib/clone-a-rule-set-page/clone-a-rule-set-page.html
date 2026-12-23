@@ -1,0 +1,26 @@
+<core-page-layout page="rules-engine/home/clone-a-rule-set">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Clone a rule set"
+      intro="Begin from a set that works, and adjust from there."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The copy is a draft, so nothing changes yet."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rules-engine/home">{{
+          'Rule sets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the copy"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

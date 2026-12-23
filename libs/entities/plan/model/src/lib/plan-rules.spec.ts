@@ -6,7 +6,7 @@ import {
   planProblem,
 } from './plan-rules';
 
-const plan: Plan = {
+const chosenPlan: Plan = {
   id: 'demo:1',
   status: 'draft',
   name: 'Starter box',
@@ -16,7 +16,10 @@ const plan: Plan = {
   trialDays: 0,
   subscribers: 0,
 };
-const create = (changes: Partial<Plan> = {}): Plan => ({ ...plan, ...changes });
+const create = (changes: Partial<Plan> = {}): Plan => ({
+  ...chosenPlan,
+  ...changes,
+});
 
 describe('the rules of a plan', () => {
   it('goes from draft only where it may', () => {

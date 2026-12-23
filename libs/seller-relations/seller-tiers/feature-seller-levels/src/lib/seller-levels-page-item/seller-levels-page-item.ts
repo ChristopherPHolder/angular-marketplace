@@ -13,9 +13,9 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
       <a
         class="title"
         [coreMarketLink]="
-          'seller-relations/seller-tiers/seller-level/' + plan().id
+          'seller-relations/seller-tiers/seller-level/' + chosenPlan().id
         "
-        >{{ plan() | planTitle }}</a
+        >{{ chosenPlan() | planTitle }}</a
       >
     </div>`,
   styles: `
@@ -45,5 +45,5 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
   `,
 })
 export class SellerLevelsPageItem {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 }

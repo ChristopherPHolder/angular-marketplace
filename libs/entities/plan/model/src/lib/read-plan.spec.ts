@@ -2,7 +2,7 @@ import { readPlan } from './read-plan';
 import { planWords, selectPlans } from './select-plans';
 import type { Plan } from './plan';
 
-const plan: Plan = {
+const chosenPlan: Plan = {
   id: 'demo:1',
   status: 'draft',
   name: 'Starter box',
@@ -15,26 +15,26 @@ const plan: Plan = {
 
 describe(readPlan, () => {
   it('reads what we send, and nothing else', () => {
-    expect(readPlan({ ...plan, surprise: true })).toEqual(plan);
+    expect(readPlan({ ...chosenPlan, surprise: true })).toEqual(chosenPlan);
   });
 
   it('refuses it without name', () => {
-    expect(readPlan({ ...plan, name: undefined })).toBeUndefined();
-    expect(readPlan({ ...plan, status: 'made-up' })).toBeUndefined();
+    expect(readPlan({ ...chosenPlan, name: undefined })).toBeUndefined();
+    expect(readPlan({ ...chosenPlan, status: 'made-up' })).toBeUndefined();
     expect(readPlan('a text')).toBeUndefined();
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readPlan({ ...plan, summary: Symbol() })).toEqual(plan);
+    expect(readPlan({ ...chosenPlan, summary: Symbol() })).toEqual(chosenPlan);
   });
 });
 
 describe(selectPlans, () => {
   it('finds by words and exact values, in pages', () => {
-    const others = [2, 3, 4].map((id) => ({ ...plan, id: `demo:${id}` }));
-    const all = [plan, ...others];
+    const others = [2, 3, 4].map((id) => ({ ...chosenPlan, id: `demo:${id}` }));
+    const all = [chosenPlan, ...others];
 
-    expect(planWords(plan)).toContain('Starter box');
+    expect(planWords(chosenPlan)).toContain('Starter box');
     expect(
       selectPlans(all, { text: 'starter', sort: '-id', pageSize: 3 }),
     ).toMatchObject({

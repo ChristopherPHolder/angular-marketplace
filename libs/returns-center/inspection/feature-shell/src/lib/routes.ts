@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the inspection of a page show.
+ * Looking at what came back and judging it.
  * Only for people with `returns-center.inspection.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

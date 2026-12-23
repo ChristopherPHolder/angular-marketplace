@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the dropship of a page show.
+ * Goods the supplier sends straight to the buyer.
  * Only for people with `fulfilment.dropship.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

@@ -1,62 +1,64 @@
 import {
   ResourceRef,
   Service,
-  Signal,
-  computed,
   inject,
-  signal,
+  resource,
+  untracked,
 } from '@angular/core';
-import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
-import {
-  OrderLoader,
-  OrderRepository,
-} from '@marketplace/entities/order/data-access';
-import { Order, OrderDraft } from '@marketplace/entities/order/model';
+import { ApiClient, Page } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { OrderLoader } from '@marketplace/entities/order/data-access';
+import { Order } from '@marketplace/entities/order/model';
+import { MyContract, Signature } from '@marketplace/purchase/contracts/util';
 
-/** What both sides put in writing. */
+/** What two people put in writing. Our server writes it, from their order. */
 @Service()
 export class ContractsStore {
-  private readonly ordersLoader = inject(OrderLoader);
-  private readonly repository = inject(OrderRepository);
-  private readonly version = signal(0);
+  private readonly orders = inject(OrderLoader);
+  private readonly api = inject(ApiClient);
+  private readonly market = inject(MarketStore);
 
-  /** Orders, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Order> | undefined> {
-    const found = this.ordersLoader.list(() => {
-      const asked = request();
-      return asked && { side: 'buying', ...asked };
+  contract(
+    orderId: () => string | undefined,
+  ): ResourceRef<MyContract | undefined> {
+    return resource({
+      id: `purchase:${untracked(this.market.configuration).market}:contract:${untracked(orderId)}`,
+      params: orderId,
+      loader: ({ params }) => this.api.get<MyContract>(this.pathTo(params)),
     });
-    return reloadOn(found, this.version);
   }
 
-  one(id: () => string | undefined): ResourceRef<Order | undefined> {
-    return this.ordersLoader.one(id);
+  /** What somebody bought last, for whoever doesn’t know which order it is about. */
+  newest(
+    isWanted: () => boolean = () => true,
+  ): ResourceRef<Page<Order> | undefined> {
+    return this.orders.list(() =>
+      isWanted()
+        ? { side: 'buying', sort: '-placedAt', pageSize: 1 }
+        : undefined,
+    );
   }
 
-  /** How many there are, such as `count({ status: 'placed' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
+  sign(
+    orderId: string,
+    signature: Pick<Signature, 'name' | 'place' | 'picture'>,
+  ): Promise<MyContract> {
+    return this.api.post(this.pathTo(orderId, 'signatures'), signature);
   }
 
-  async place(draft: OrderDraft): Promise<Order> {
-    const order = await this.repository.create(draft);
-    this.refresh();
-    return order;
+  /** Both sign again afterwards. */
+  add(orderId: string, text: string): Promise<MyContract> {
+    return this.api.post(this.pathTo(orderId, 'additions'), { text });
   }
 
-  async change(id: string, changes: Partial<OrderDraft>): Promise<Order> {
-    const order = await this.repository.change(id, changes);
-    this.refresh();
-    return order;
-  }
-
-  /** Lists that are open load again. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
+  private pathTo(orderId: string, ...rest: readonly string[]): string {
+    const { market } = this.market.configuration();
+    return [
+      'markets',
+      market,
+      'areas/purchase/contracts',
+      orderId,
+      ...rest,
+    ].join('/');
   }
 }

@@ -1,0 +1,30 @@
+<ds-table-container [label]="'Drop-off locations' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Address' | text }}</th>
+        <th scope="col">{{ 'Used for' | text }}</th>
+        <th scope="col">{{ 'Preferred' | text }}</th>
+        <th scope="col">{{ 'Name of this address' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (address of items(); track address.id) {
+        <tr>
+          <th scope="row">
+            <returns-center-drop-off-locations-page-item [address]="address" />
+          </th>
+          <td [attr.data-label]="'Used for' | text">
+            {{ address.use | choice: useOptions }}
+          </td>
+          <td [attr.data-label]="'Preferred' | text">
+            {{ (address.preferred ? 'Yes' : 'No') | text }}
+          </td>
+          <td [attr.data-label]="'Name of this address' | text">
+            {{ address.label }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

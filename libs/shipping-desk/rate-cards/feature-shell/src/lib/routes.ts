@@ -4,7 +4,7 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * Finds what the rate cards of a page show.
+ * What each carrier charges.
  * Only for people with `shipping-desk.rate-cards.view`. Where a market switched it off, these pages don’t exist.
  */
 export const routes: Routes = [

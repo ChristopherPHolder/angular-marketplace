@@ -30,7 +30,7 @@ export interface AssortmentSeed {
 
 /**
  * A market with a backend that lives in memory:
- * `providers: [provideAssortmentFakes({ items: [] })]`. Ask the fakes for more, such as
+ * `providers: [provideAssortmentFakes({ plans: [] })]`. Ask the fakes for more, such as
  * `TestBed.inject(ItemRepositoryFake).refuse(500)`.
  */
 export function provideAssortmentFakes(

@@ -14,8 +14,8 @@ import { ExpansionStore } from './expansion-store';
 
 describe(ExpansionStore, () => {
   it('lists again after something was removed', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(3));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -27,8 +27,8 @@ describe(ExpansionStore, () => {
   });
 
   it('counts the ones that fit', async () => {
-    const { store, tradingPlaceFake } = createStore();
-    tradingPlaceFake.setMarkets(marketMother.list(4));
+    const { store, tradingMarketFake } = createStore();
+    tradingMarketFake.setMarkets(marketMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -68,7 +68,7 @@ describe(ExpansionStore, () => {
     return {
       store: TestBed.inject(ExpansionStore),
       api: TestBed.inject(ApiClientFake),
-      tradingPlaceFake: TestBed.inject(MarketRepositoryFake),
+      tradingMarketFake: TestBed.inject(MarketRepositoryFake),
     };
   }
 });

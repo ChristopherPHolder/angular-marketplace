@@ -114,7 +114,7 @@ export class NewProductsStore {
     return this.plansLoader.list(request);
   }
 
-  plan(id: () => string | undefined): ResourceRef<Plan | undefined> {
+  chosenPlan(id: () => string | undefined): ResourceRef<Plan | undefined> {
     return this.plansLoader.one(id);
   }
 

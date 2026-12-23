@@ -1,0 +1,22 @@
+<core-page-layout page="shipping-desk/freight/book-a-freight-slot">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a freight slot"
+      intro="A time at the dock, so the truck doesn’t wait."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The slot is held for your load."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="shipping-desk/freight">{{
+          'Freight bookings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Book it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

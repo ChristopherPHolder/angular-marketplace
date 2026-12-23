@@ -12,8 +12,10 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
     <div>
       <a
         class="title"
-        [coreMarketLink]="'treasury/cash-forecast/cash-forecast/' + plan().id"
-        >{{ plan() | planTitle }}</a
+        [coreMarketLink]="
+          'treasury/cash-forecast/cash-forecast/' + chosenPlan().id
+        "
+        >{{ chosenPlan() | planTitle }}</a
       >
     </div>`,
   styles: `
@@ -43,5 +45,5 @@ import { PlanTitlePipe } from '@marketplace/entities/plan/ui';
   `,
 })
 export class CashForecastsPageItem {
-  readonly plan = input.required<Plan>();
+  readonly chosenPlan = input.required<Plan>();
 }

@@ -1,0 +1,26 @@
+<core-page-layout page="merchandising/visual/tag-shoppable-spots">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Tag shoppable spots"
+      intro="Mark a thing in a picture, and link it to its listing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The spot is on the picture."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="merchandising/visual">{{
+          'Lookbooks' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the spot"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>
