@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  justify-items: start;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h2 {
+  font: 600 1.125rem / 1.3 var(--font-heading);
+}
+
+ul {
+  padding-inline-start: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.first strong {
+  display: block;
+}
