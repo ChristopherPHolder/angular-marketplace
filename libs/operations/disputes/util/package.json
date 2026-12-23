@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/operations/disputes/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/entities/claim/model": "0.0.1",
+    "@marketplace/entities/shipment/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

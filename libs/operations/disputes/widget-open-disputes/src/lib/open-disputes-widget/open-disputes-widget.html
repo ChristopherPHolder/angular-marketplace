@@ -1,0 +1,38 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (claims.hasValue()) {
+  <ul>
+    @for (row of rows(); track row.claim.id) {
+      <li>
+        <a
+          dsLink
+          [coreMarketLink]="'operations/disputes/dispute/' + row.claim.id"
+          >{{ row.claim.subject }}</a
+        >
+        <span class="amount">{{ row.claim.amount | money }}</span>
+        <span class="until" [class.urgent]="row.isUrgent">{{
+          'Until {when}' | text: { when: row.claim.answerBy | date }
+        }}</span>
+      </li>
+    } @empty {
+      <li class="until">{{ 'They all agree. Nothing to decide.' | text }}</li>
+    }
+  </ul>
+  @if (claims.value().total > rows().length) {
+    <a
+      dsLink
+      look="standalone"
+      coreMarketLink="operations/disputes"
+      [marketLinkParams]="{ status: 'escalated' }"
+      >{{ 'All {count}' | text: { count: claims.value().total } }}</a
+    >
+  }
+} @else if (claims.error()) {
+  <core-error-message
+    message="We couldn’t load the disputes"
+    (retry)="claims.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

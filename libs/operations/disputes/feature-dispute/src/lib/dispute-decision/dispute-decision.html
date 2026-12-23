@@ -1,0 +1,49 @@
+@if (problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+<form (submit)="decide($event)">
+  <ds-radio [label]="'Who gets the money?' | text" [(value)]="outcome">
+    @for (one of outcomes; track one.value) {
+      <ds-radio-option [value]="one.value">
+        {{ one.label | text }}
+        @if (one.value === suggested()) {
+          <ds-badge size="small" tone="primary">{{
+            'What the facts say' | text
+          }}</ds-badge>
+        }
+      </ds-radio-option>
+    }
+  </ds-radio>
+  @if (outcome()) {
+    @if (outcome() === 'split') {
+      <ds-slider
+        [label]="'How much goes back, in percent' | text"
+        [min]="5"
+        [max]="95"
+        [step]="5"
+        [(value)]="share"
+      />
+    }
+    <dl aria-live="polite">
+      <div>
+        <dt>{{ 'Back to the buyer' | text }}</dt>
+        <dd>{{ back() | money }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Stays with the seller' | text }}</dt>
+        <dd>{{ kept() | money }}</dd>
+      </div>
+    </dl>
+    <ds-form-field [label]="'What both of them will read' | text">
+      <textarea dsTextarea rows="5" required [(value)]="words"></textarea>
+    </ds-form-field>
+    <button
+      dsButton
+      type="submit"
+      [disabled]="!words().trim()"
+      [loading]="busy()"
+    >
+      {{ 'Decide' | text }}
+    </button>
+  }
+</form>

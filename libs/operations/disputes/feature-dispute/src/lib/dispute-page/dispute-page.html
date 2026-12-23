@@ -1,0 +1,94 @@
+<core-page-layout page="operations/disputes/dispute">
+  <ng-template coreSlot="main">
+    @if (claim.hasValue()) {
+      @let one = claim.value()!;
+      <core-record-heading
+        [heading]="one.subject"
+        back="operations/disputes"
+        backLabel="Disputes"
+      >
+        <entity-claim-label state [claim]="one" />
+        <p summary>
+          {{ one.amount | money }} · {{ one.reason | choice: reasons }} ·
+          @if (canOpenOrders()) {
+            <a
+              dsLink
+              [coreMarketLink]="
+                'operations/order-admin/order-record/' + one.orderId
+              "
+              >{{ one.orderName }}</a
+            >
+          } @else {
+            {{ one.orderName }}
+          }
+          @if (isOpen()) {
+            · {{ 'Answer by' | text }} {{ one.answerBy | date }}
+          }
+        </p>
+      </core-record-heading>
+      @if (file.hasValue()) {
+        @let known = file.value()!;
+        <div class="beside">
+          <div class="about">
+            <operations-both-sides
+              [claim]="one"
+              [sellerName]="known.order?.sellerName"
+              [said]="known.said"
+            />
+            <section>
+              <h2>{{ 'What we know' | text }}</h2>
+              <operations-dispute-facts [facts]="known.facts" />
+            </section>
+          </div>
+          <aside>
+            @if (one.decision; as decision) {
+              <section>
+                <h2>{{ 'Decision' | text }}</h2>
+                <p>{{ decision }}</p>
+              </section>
+            }
+            @if (isOpen() && canDecide()) {
+              <section>
+                <h2>{{ 'Decide' | text }}</h2>
+                <operations-dispute-decision
+                  [amount]="one.amount"
+                  [suggested]="suggested()"
+                  [busy]="deciding.isBusy()"
+                  [problem]="deciding.problem()"
+                  (decided)="decide($event)"
+                />
+              </section>
+              <section>
+                <h2>{{ 'Or ask first' | text }}</h2>
+                <core-decision-form
+                  [choices]="questions"
+                  [busy]="asking.isBusy()"
+                  [problem]="asking.problem()"
+                  (decided)="ask($event)"
+                />
+              </section>
+            }
+            <core-record-history
+              entities="claims"
+              [id]="one.id"
+              [fields]="fields"
+              [seen]="one"
+              [readonly]="!canDecide()"
+            />
+          </aside>
+        </div>
+      } @else if (file.error()) {
+        <core-error-message
+          message="We couldn’t put together what we know"
+          (retry)="file.reload()"
+        />
+      } @else {
+        <ds-loading-state like="card" [label]="'Loading' | text" />
+      }
+    } @else if (claim.error()) {
+      <core-load-failure [error]="claim.error()" (retry)="claim.reload()" />
+    } @else {
+      <ds-loading-state like="card" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
