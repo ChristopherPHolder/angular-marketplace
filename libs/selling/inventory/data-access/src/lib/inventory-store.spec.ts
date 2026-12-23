@@ -80,6 +80,21 @@ describe(InventoryStore, () => {
     ]);
   });
 
+  it('keeps the old ones on screen until the new ones are there', async () => {
+    const { store, listingFake } = createStore();
+    listingFake.setListings(listingMother.list(1));
+    const page = TestBed.runInInjectionContext(() => store.list());
+    await expect.poll(() => page.value()?.total).toBe(1);
+
+    listingFake.setListings(listingMother.list(2));
+    store.refresh();
+    TestBed.tick();
+
+    expect(page.isLoading()).toBe(true);
+    expect(page.value()?.total).toBe(1);
+    await expect.poll(() => page.value()?.total).toBe(2);
+  });
+
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
