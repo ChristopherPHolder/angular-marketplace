@@ -20,6 +20,13 @@ const variants = {
   /** One jsdom per process, and a fresh context per file. Can't leave Angular to Node. */
   vmForks: { externalLibraries: false, pool: 'vmForks' },
   vmThreads: { externalLibraries: false, pool: 'vmThreads' },
+  /** Vitest keeps what it compiled for the next run. Off unless asked for. */
+  cached: { fsModuleCache: true },
+  vmForksCached: {
+    externalLibraries: false,
+    pool: 'vmForks',
+    fsModuleCache: true,
+  },
   /** The DOM of server rendering instead of jsdom. */
   domino: { environment: 'node', init: 'measure/init-testbed-server.ts' },
 } satisfies Record<string, Variant>;
@@ -27,6 +34,7 @@ const variants = {
 interface Variant {
   externalLibraries?: boolean;
   environment?: 'jsdom' | 'node';
+  fsModuleCache?: boolean;
   init?: string;
   pool?: 'forks' | 'vmForks' | 'vmThreads';
 }
@@ -36,6 +44,7 @@ if (!project || !(variant in variants))
 const {
   externalLibraries = true,
   environment = 'jsdom',
+  fsModuleCache = false,
   init = 'testing/init-testbed.ts',
   pool = 'forks',
 }: Variant = variants[variant as keyof typeof variants];
@@ -60,6 +69,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment,
+    fsModuleCache,
     pool,
     css: true,
     include: ['**/*.{spec,test}.ts'],
