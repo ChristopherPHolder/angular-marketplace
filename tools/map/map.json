@@ -2775,6 +2775,7 @@
           ],
           "widgets": ["media picker"],
           "uses": [],
+          "parts": ["media player", "media tile"],
           "entities": ["media-asset", "article"],
           "util": true,
           "core": ["session"],
