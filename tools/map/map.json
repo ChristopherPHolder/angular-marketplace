@@ -3279,7 +3279,7 @@
           "entities": ["workflow", "user"],
           "util": true,
           "core": ["session"],
-          "needs": ["api", "forms", "localization", "tables"],
+          "needs": ["api", "forms", "localization", "modules", "tables"],
           "parts": [
             "workflow list",
             "start form",
@@ -3301,7 +3301,8 @@
           "pages": ["runs", "run"],
           "widgets": ["failed runs"],
           "uses": ["workflows"],
-          "entities": ["workflow-run"]
+          "entities": ["workflow-run"],
+          "parts": ["run list", "run steps"]
         },
         {
           "name": "approvals",
