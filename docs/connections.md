@@ -180,12 +180,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,777 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,783 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            843 |
-| `core/session/data-access`              |            800 |
+| `core/api/data-access`                  |            847 |
+| `core/session/data-access`              |            803 |
 | `entities/listing/ui`                   |            449 |
 | `core/reporting/ui`                     |             89 |
 | `entities/order/data-access`            |            155 |
@@ -229,36 +229,37 @@ How many of the 1,777 libraries depend on these, directly or through others. The
 
 ### Actions
 
-| Action           | Started in                | Handled by           |
-| ---------------- | ------------------------- | -------------------- |
-| bag.add          | `listing/details`         | `purchase/bag`       |
-| bag.add          | `discovery/deals`         | `purchase/bag`       |
-| saved.toggle     | `listing/details`         | `discovery/saved`    |
-| saved.toggle     | `search/results`          | `discovery/saved`    |
-| compare.add      | `listing/details`         | `discovery/compare`  |
-| offer.start      | `listing/details`         | `purchase/offers`    |
-| checkout.start   | `purchase/offers`         | `purchase/checkout`  |
-| return.start     | `communication/assistant` | `orders/returns`     |
-| sign-in.start    | `purchase/auctions`       | `account/access`     |
-| sign-in.start    | `purchase/checkout`       | `account/access`     |
-| sign-in.start    | `discovery/saved`         | `account/access`     |
-| review.write     | `orders/history`          | `listing/reviews`    |
-| insurance.quote  | `orders/handover`         | `services/insurance` |
-| transport.quote  | `purchase/checkout`       | `services/transport` |
-| valuation.start  | `selling/editor`          | `services/valuation` |
-| repricing.start  | `insights/benchmarks`     | `selling/repricing`  |
-| sign-in.start    | `purchase/offers`         | `account/access`     |
-| sign-in.start    | `listing/questions`       | `account/access`     |
-| identity.confirm | `earnings/payouts`        | `account/access`     |
-| company.switch   | `selling/overview`        | `account/access`     |
-| checkout.start   | `purchase/bag`            | `purchase/checkout`  |
-| checkout.start   | `purchase/auctions`       | `purchase/checkout`  |
-| checkout.start   | `purchase/reservations`   | `purchase/checkout`  |
-| bag.add          | `blocks/ads`              | `purchase/bag`       |
-| bag.add          | `business/order-lists`    | `purchase/bag`       |
-| bag.add          | `business/quick-order`    | `purchase/bag`       |
-| bag.add          | `live/room`               | `purchase/bag`       |
-| media.pick       | `marketing/campaigns`     | `content/media`      |
+| Action           | Started in                | Handled by              |
+| ---------------- | ------------------------- | ----------------------- |
+| bag.add          | `listing/details`         | `purchase/bag`          |
+| bag.add          | `discovery/deals`         | `purchase/bag`          |
+| saved.toggle     | `listing/details`         | `discovery/saved`       |
+| saved.toggle     | `search/results`          | `discovery/saved`       |
+| compare.add      | `listing/details`         | `discovery/compare`     |
+| offer.start      | `listing/details`         | `purchase/offers`       |
+| checkout.start   | `purchase/offers`         | `purchase/checkout`     |
+| return.start     | `communication/assistant` | `orders/returns`        |
+| sign-in.start    | `purchase/auctions`       | `account/access`        |
+| sign-in.start    | `purchase/checkout`       | `account/access`        |
+| sign-in.start    | `discovery/saved`         | `account/access`        |
+| review.write     | `orders/history`          | `listing/reviews`       |
+| insurance.quote  | `orders/handover`         | `services/insurance`    |
+| transport.quote  | `purchase/checkout`       | `services/transport`    |
+| valuation.start  | `selling/editor`          | `services/valuation`    |
+| repricing.start  | `insights/benchmarks`     | `selling/repricing`     |
+| sign-in.start    | `purchase/offers`         | `account/access`        |
+| sign-in.start    | `listing/questions`       | `account/access`        |
+| identity.confirm | `earnings/payouts`        | `account/access`        |
+| company.switch   | `selling/overview`        | `account/access`        |
+| checkout.start   | `purchase/bag`            | `purchase/checkout`     |
+| checkout.start   | `purchase/auctions`       | `purchase/checkout`     |
+| checkout.start   | `purchase/reservations`   | `purchase/checkout`     |
+| bag.add          | `blocks/ads`              | `purchase/bag`          |
+| bag.add          | `business/order-lists`    | `purchase/bag`          |
+| bag.add          | `business/quick-order`    | `purchase/bag`          |
+| bag.add          | `live/room`               | `purchase/bag`          |
+| media.pick       | `marketing/campaigns`     | `content/media`         |
+| widget.pick      | `content/page-builder`    | `studio/widget-library` |
 
 ### Topics
 

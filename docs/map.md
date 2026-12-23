@@ -48,7 +48,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        51 |         89 |
 | [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |        66 |         70 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        57 |         73 |
-| [`content`](#content)                                       | Running the company |       3 |      10 |       1 |        25 |         46 |
+| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        31 |         54 |
 | [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |        54 |         55 |
 | [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        18 |         29 |
 | [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        36 |         57 |
@@ -64,19 +64,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                     |         |         |         |        94 |        282 |
 | Toolkit                                                     |                     |         |         |         |        13 |            |
 | Server                                                      |                     |         |         |         |        31 |            |
-| **Total**                                                   |                     | **306** | **272** | **287** | **1,777** |  **2,465** |
+| **Total**                                                   |                     | **307** | **273** | **287** | **1,783** |  **2,473** |
 
-These libraries import each other 22,724 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 22,909 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       239 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       240 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       287 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       324 | Presentational components                                                        |
-| `data-access` |       224 | State and API calls                                                              |
-| `testing`     |       207 | Fakes and sample data for the tests of other libraries                           |
-| `shell`       |       139 | A domain's routes                                                                |
-| `util`        |       155 | Types and plain functions                                                        |
+| `ui`          |       325 | Presentational components                                                        |
+| `data-access` |       225 | State and API calls                                                              |
+| `testing`     |       208 | Fakes and sample data for the tests of other libraries                           |
+| `shell`       |       140 | A domain's routes                                                                |
+| `util`        |       156 | Types and plain functions                                                        |
 | `server`      |       144 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        58 | What the app needs from a source, as an interface                                |
 
@@ -549,6 +549,8 @@ flowchart LR
   content_articles --- content_articles_pages["articles<br/>article editor<br/>compare versions"]:::pages
   content --- content_page-builder["<b>page-builder</b>"]
   content_page-builder --- content_page-builder_pages["content pages<br/>page builder<br/>page preview"]:::pages
+  content --- content_pages["<b>pages</b>"]
+  content_pages --- content_pages_pages["page"]:::pages
   content --- content_media["<b>media</b>"]
   content_media --- content_media_pages["media<br/>media details<br/>picture editor<br/>video trimmer"]:::pages
   content_media_pages --- content_media_widgets["media picker"]:::widgets

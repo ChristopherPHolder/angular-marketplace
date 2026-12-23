@@ -642,6 +642,39 @@
       "@marketplace/content/media/widget-media-picker": [
         "./libs/content/media/widget-media-picker/src/index.ts"
       ],
+      "@marketplace/content/page-builder/data-access": [
+        "./libs/content/page-builder/data-access/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/feature-content-pages": [
+        "./libs/content/page-builder/feature-content-pages/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/feature-page-builder": [
+        "./libs/content/page-builder/feature-page-builder/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/feature-page-preview": [
+        "./libs/content/page-builder/feature-page-preview/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/feature-shell": [
+        "./libs/content/page-builder/feature-shell/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/testing": [
+        "./libs/content/page-builder/testing/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/ui": [
+        "./libs/content/page-builder/ui/src/index.ts"
+      ],
+      "@marketplace/content/page-builder/util": [
+        "./libs/content/page-builder/util/src/index.ts"
+      ],
+      "@marketplace/content/pages/data-access": [
+        "./libs/content/pages/data-access/src/index.ts"
+      ],
+      "@marketplace/content/pages/feature-page": [
+        "./libs/content/pages/feature-page/src/index.ts"
+      ],
+      "@marketplace/content/pages/feature-shell": [
+        "./libs/content/pages/feature-shell/src/index.ts"
+      ],
       "@marketplace/content/server": ["./libs/content/server/src/index.ts"],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"

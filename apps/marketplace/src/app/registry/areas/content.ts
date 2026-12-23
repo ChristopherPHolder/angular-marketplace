@@ -13,6 +13,21 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'page-builder',
+    canMatch: [moduleGuard('content/page-builder')],
+    data: { domainPermission: 'content.page-builder.view' },
+    loadChildren: () =>
+      import('@marketplace/content/page-builder/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'pages',
+    canMatch: [moduleGuard('content/pages')],
+    loadChildren: () =>
+      import('@marketplace/content/pages/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'media',
     canMatch: [moduleGuard('content/media')],
     data: { domainPermission: 'content.media.view' },

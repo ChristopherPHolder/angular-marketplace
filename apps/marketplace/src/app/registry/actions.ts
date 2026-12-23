@@ -116,4 +116,13 @@ export const actions: readonly ActionDefinition[] = [
         (m) => m.mediaPick,
       ),
   },
+  {
+    name: 'widget.pick',
+    module: 'studio/widget-library',
+    permission: 'studio.widget-library.view',
+    load: () =>
+      import('@marketplace/studio/widget-library/widget-widget-picker').then(
+        (m) => m.widgetPick,
+      ),
+  },
 ];
