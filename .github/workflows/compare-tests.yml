@@ -24,7 +24,9 @@ jobs:
       max-parallel: 3
       matrix:
         what: [test]
-        variants: ['legacy,jsdom,inlined,vmForks,vmThreads']
+        variants: ['jsdom,cached,vmForks,vmForksCached,vmThreads']
+        # Only the whole suite has parts.
+        part: [1]
         round: [1, 2, 3, 4, 5]
     steps: &steps
       - uses: actions/checkout@v7
@@ -41,17 +43,17 @@ jobs:
           node tools/measure/compare.mjs ${{ matrix.what }}
           --variants=${{ matrix.variants }}
           --rounds=1 --first-round=${{ matrix.round }}
-          --parallel=4 --part=${{ matrix.round }}/8
+          --parallel=4 --part=${{ matrix.part }}/4
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ${{ matrix.what }}-${{ matrix.round }}
+          name: ${{ matrix.what }}-${{ matrix.part }}-${{ matrix.round }}
           path: |
             tmp/compare/*.json
             tmp/compare/*.log
 
   suite:
-    name: Whole suite, part ${{ matrix.round }} of 8
+    name: Whole suite, part ${{ matrix.part }} of 4, round ${{ matrix.round }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -60,7 +62,8 @@ jobs:
       matrix:
         what: [suite]
         variants: [vmForks]
-        round: [1, 2, 3, 4, 5, 6, 7, 8]
+        part: [1, 2, 3, 4]
+        round: [1, 2, 3]
     steps: *steps
 
   report:

@@ -20,8 +20,6 @@
         },
         "development": {}
       }
-    },
-    "test": {},
-    "test-legacy": {}
+    }
   }
 }

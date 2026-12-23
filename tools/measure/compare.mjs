@@ -55,6 +55,7 @@ const CACHES = [
   '.angular',
   'node_modules/.vite',
   'node_modules/.cache',
+  'node_modules/.vitest-cache',
   'dist',
 ];
 const legacy = {
@@ -127,7 +128,11 @@ const scenarios = {
         const command = [SHARD, `test${tool.suffix}`, part];
         command.push(`--parallel=${parallel}`);
         const values = await done(tool, command);
-        record(tool, `whole suite, part ${part}`, { ...values, part });
+        record(tool, `whole suite, part ${part}`, {
+          ...values,
+          part,
+          round: firstRound,
+        });
       });
     }
   },
@@ -438,16 +443,25 @@ function report(runs) {
   );
 }
 
-/** The parts of a suite added up, for who has run all of them. */
+/** The parts of a suite added up, for each round in which somebody ran all of them. */
 function wholeSuites(all) {
-  return [...new Set(all.map(({ tool }) => tool))].flatMap((name) => {
-    const parts = all.filter((one) => one.tool === name && one.part);
-    const count = Number(parts[0]?.part.split('/')[1]);
-    const different = new Set(parts.map((one) => one.part)).size;
-    if (!parts.length || different !== count || parts.length !== count)
-      return [];
-    const seconds = parts.reduce((sum, one) => sum + one.seconds, 0);
-    return [{ tool: name, what: `whole suite, all ${count} parts`, seconds }];
+  const rounds = Map.groupBy(
+    all.filter(({ part }) => part),
+    ({ tool, round = 1 }) => `${tool} ${round}`,
+  );
+  return [...rounds.values()].flatMap((parts) => {
+    const count = Number(parts[0].part.split('/')[1]);
+    const different = new Set(parts.map(({ part }) => part)).size;
+    if (different !== count || parts.length !== count) return [];
+    return [
+      {
+        tool: parts[0].tool,
+        what: `whole suite, all ${count} parts`,
+        seconds: parts.reduce((sum, { seconds }) => sum + seconds, 0),
+        // Each has a machine of its own, so this is what the machine needs.
+        peak: Math.max(...parts.map(({ peak }) => peak)),
+      },
+    ];
   });
 }
 
