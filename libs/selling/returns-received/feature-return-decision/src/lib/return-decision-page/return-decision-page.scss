@@ -1,0 +1,64 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  color: var(--color-text-muted);
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  margin-block: calc(var(--space) * 4);
+}
+h1,
+h2,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+h1 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+h2 {
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+figure {
+  max-inline-size: 65ch;
+}
+blockquote {
+  font-size: 1.125rem;
+}
+figcaption,
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+core-media-gallery {
+  display: block;
+  margin-block-start: calc(var(--space) * 5);
+}
+selling-return-facts,
+selling-decide-form,
+.first {
+  display: block;
+  margin-block-start: calc(var(--space) * 8);
+}
+.first p {
+  max-inline-size: 65ch;
+  margin-block: calc(var(--space) * 2) calc(var(--space) * 4);
+}
+ds-alert,
+p[role='status'] {
+  margin-block-start: calc(var(--space) * 6);
+}
+dl {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0 0 calc(var(--space) * 5);
+}
+dd {
+  margin: 0;
+}
