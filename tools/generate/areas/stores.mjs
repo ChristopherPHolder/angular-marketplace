@@ -103,7 +103,7 @@ function storeParts(domain) {
   }
   for (const used of uses) {
     fields.push(
-      `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
+      `private readonly ${storeField(domain, used)} = inject(${pascal(used)}Store);`,
     );
   }
 
@@ -204,7 +204,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     this.version.update((version) => version + 1);
     ${uses
       .filter((used) => canRefresh(domain, used))
-      .map((used) => `this.${camel(used)}.refresh();`)
+      .map((used) => `this.${storeField(domain, used)}.refresh();`)
       .join('\n    ')}
   }`);
   }
@@ -324,6 +324,12 @@ export class ${storeName} {
 `;
   return [plain(storeName, code), spec(storeName, storeSpec(domain, topics))];
 }
+
+/** The store of another domain, without taking the name of a list. */
+const storeField = (domain, used) =>
+  domain.entities.some((entity) => many(entity) === camel(used))
+    ? `${camel(used)}Store`
+    : camel(used);
 
 /** Whether the store of a domain in the same area keeps a list. */
 const canRefresh = (domain, used) => {
