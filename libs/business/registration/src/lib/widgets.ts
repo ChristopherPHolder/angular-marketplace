@@ -1,15 +1,30 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
-  'today/company-spending': () =>
-    import('@marketplace/business/today/widget-company-spending').then(
-      (m) => m.CompanySpendingWidget,
-    ),
-  'requisitions/my-purchase-requests': () =>
-    import(
-      '@marketplace/business/requisitions/widget-my-purchase-requests'
-    ).then((m) => m.MyPurchaseRequestsWidget),
+  'today/company-spending': preset('records/explorer/record-breakdown', {
+    kind: 'order',
+    title: 'Company spending',
+    empty: 'Nothing has been ordered yet',
+    by: 'status',
+    sum: 'total',
+    partLabel: 'Orders',
+    valueLabel: 'Spent',
+    whenEmpty: 'say',
+  }),
+  'requisitions/my-purchase-requests': preset('records/explorer/record-list', {
+    kind: 'requisition',
+    title: 'My purchase requests',
+    empty: 'You haven’t asked for anything yet',
+    as: 'rows',
+    count: 5,
+    sort: '-createdAt',
+    filters: [],
+    mine: 'requesterId',
+    link: 'business/requisitions/purchase-request',
+    whenEmpty: 'say',
+  }),
   'approvals/requests-to-approve': () =>
     import('@marketplace/business/approvals/widget-requests-to-approve').then(
       (m) => m.RequestsToApproveWidget,
@@ -30,8 +45,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/business/agreed-prices/widget-your-price').then(
       (m) => m.YourPriceWidget,
     ),
-  'spending/spending-by-team': () =>
-    import('@marketplace/business/spending/widget-spending-by-team').then(
-      (m) => m.SpendingByTeamWidget,
-    ),
+  'spending/spending-by-team': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Spending by team',
+    empty: 'No team has spent anything yet',
+    by: 'label',
+    sum: 'value',
+    partLabel: 'Team',
+    valueLabel: 'Spent',
+    whenEmpty: 'say',
+  }),
 };
