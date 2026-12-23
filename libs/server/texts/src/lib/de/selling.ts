@@ -473,4 +473,129 @@ export const selling: Words = {
   'How many tips at once': 'Wie viele Tipps auf einmal',
   'When nothing is missing': 'Wenn nichts fehlt',
   'For sale': 'Zu verkaufen',
+  'As a business': 'Als Unternehmen',
+  'As it stands in the register, or your own name.':
+    'So, wie es im Register steht, oder Ihr eigener Name.',
+  'Ask for a shop': 'Laden anfragen',
+  'Ask somebody to help': 'Jemanden um Hilfe bitten',
+  'Asked for on {day}': 'Angefragt am {day}',
+  'Back to the steps': 'Zurück zu den Schritten',
+  'Business details': 'Angaben zum Unternehmen',
+  'Buyers find this on your profile, so that they know whom they buy from.':
+    'Käufer finden das in Ihrem Profil und wissen so, bei wem sie kaufen.',
+  'Change {role}': '{role} ändern',
+  'Change a role': 'Eine Rolle ändern',
+  'Done. They sign in with {email}, and choose your shop there.':
+    'Erledigt. Die Person meldet sich mit {email} an und wählt dort Ihren Laden.',
+  'Email for buyers': 'E-Mail für Käufer',
+  'Give its people another role first':
+    'Geben Sie den Leuten mit dieser Rolle zuerst eine andere',
+  'How do you sell?': 'Wie verkaufen Sie?',
+  'I sell as a business': 'Ich verkaufe als Unternehmen',
+  Invite: 'Einladen',
+  'It goes faster when we know which business it is. You can say that now.':
+    'Es geht schneller, wenn wir wissen, um welches Unternehmen es geht. Das können Sie jetzt angeben.',
+  'Keep them': 'Behalten',
+  'Leave it empty if you don’t have one.':
+    'Lassen Sie das Feld leer, wenn Sie keine haben.',
+  'Lower prices for a while, and pay for more attention':
+    'Preise für eine Weile senken und für mehr Aufmerksamkeit bezahlen',
+  'Name of the role': 'Name der Rolle',
+  'Name of your shop': 'Name Ihres Ladens',
+  'New role': 'Neue Rolle',
+  'Only a part of it now': 'Bisher nur ein Teil davon',
+  'Owners may do everything': 'Besitzer dürfen alles',
+  'Pack, send, take back and answer offers':
+    'Packen, verschicken, zurücknehmen und Preisvorschläge beantworten',
+  'Payouts, fees and tax papers': 'Auszahlungen, Gebühren und Steuerunterlagen',
+  'People with this role: {count}. They have to choose the shop again after a change.':
+    'Personen mit dieser Rolle: {count}. Nach einer Änderung müssen sie den Laden neu auswählen.',
+  'People: {count}': 'Personen: {count}',
+  'Phone for buyers': 'Telefon für Käufer',
+  'Promotions and ads': 'Aktionen und Anzeigen',
+  'Put up the first thing you sell': 'Stellen Sie Ihr erstes Angebot ein',
+  'Registered name': 'Eingetragener Name',
+  'Remove this role': 'Diese Rolle entfernen',
+  'Remove {name}?': '{name} entfernen?',
+  'Role of {name}': 'Rolle von {name}',
+  'Say which business it is': 'Sagen Sie, um welches Unternehmen es geht',
+  'Show people who you are': 'Zeigen Sie, wer Sie sind',
+  'Somebody else has to change what you do':
+    'Was Sie tun dürfen, muss jemand anderes ändern',
+  'Somebody else keeps the teams here':
+    'Die Teams werden hier an anderer Stelle geführt',
+  'Start working': 'Mit der Arbeit beginnen',
+  'Team roles': 'Rollen im Team',
+  'That is you': 'Das sind Sie',
+  'The shop itself': 'Der Laden selbst',
+  'There are too many roles': 'Es gibt zu viele Rollen',
+  'There is a role with this name': 'Eine Rolle mit diesem Namen gibt es schon',
+  'There is a role with this name.':
+    'Eine Rolle mit diesem Namen gibt es schon.',
+  'There is no place for more people': 'Für weitere Personen ist kein Platz',
+  'They can’t work for your shop any more, starting now. What they did stays.':
+    'Diese Person kann ab sofort nicht mehr für Ihren Laden arbeiten. Was sie getan hat, bleibt.',
+  'They don’t work here': 'Diese Person arbeitet hier nicht',
+  'They work here already': 'Diese Person arbeitet schon hier',
+  'They work here already, or were asked to.':
+    'Diese Person arbeitet schon hier oder wurde bereits eingeladen.',
+  'Things you don’t need any more, or make now and then':
+    'Dinge, die Sie nicht mehr brauchen oder ab und zu selbst machen',
+  'This doesn’t look like an email address':
+    'Das sieht nicht nach einer E-Mail-Adresse aus',
+  'This market keeps its accounts somewhere else. Ask there who may work for your shop.':
+    'Dieser Marktplatz verwaltet seine Konten an anderer Stelle. Fragen Sie dort, wer für Ihren Laden arbeiten darf.',
+  'This role doesn’t exist': 'Diese Rolle gibt es nicht',
+  'Three answers are enough. We have a look at every new shop, usually within a day.':
+    'Drei Antworten genügen. Wir sehen uns jeden neuen Laden an, meist innerhalb eines Tages.',
+  'To your shop': 'Zu Ihrem Laden',
+  'Until the first buyers come': 'Bis die ersten Käufer kommen',
+  'We are looking at it, and tell you as soon as your shop is open.':
+    'Wir sehen es uns an und sagen Ihnen Bescheid, sobald Ihr Laden offen ist.',
+  'We check another name or number again. Until then your profile doesn’t say that we did.':
+    'Einen anderen Namen oder eine andere Nummer prüfen wir erneut. Bis dahin steht in Ihrem Profil nicht, dass wir es geprüft haben.',
+  'We closed your shop {shop}. Write to us if you think that is wrong.':
+    'Wir haben Ihren Laden {shop} geschlossen. Schreiben Sie uns, wenn Sie das für falsch halten.',
+  'We closed your shop, so nothing of yours is on sale. Write to us if you think that is wrong.':
+    'Wir haben Ihren Laden geschlossen, deshalb steht nichts von Ihnen zum Verkauf. Schreiben Sie uns, wenn Sie das für falsch halten.',
+  'We couldn’t load your team': 'Wir konnten Ihr Team nicht laden',
+  'What buyers call you': 'So nennen Käufer Sie',
+  'What each role may do': 'Was jede Rolle darf',
+  'What it looks like, and answers to reviews':
+    'Wie er aussieht, und Antworten auf Bewertungen',
+  'What this market has on top': 'Was dieser Marktplatz zusätzlich hat',
+  'Where people pick things up, or where you send them from.':
+    'Wo man Dinge abholt oder von wo Sie sie verschicken.',
+  'Who looks, who buys and what sells':
+    'Wer schaut, wer kauft und was sich verkauft',
+  'Who works here': 'Wer hier arbeitet',
+  'Who works here, and what they may do':
+    'Wer hier arbeitet und was die Einzelnen dürfen',
+  'Write them, and change prices and stock':
+    'Angebote schreiben sowie Preise und Bestand ändern',
+  'You act for no shop': 'Sie handeln für keinen Laden',
+  'You buy or make things to sell them. Buyers can send them back.':
+    'Sie kaufen oder fertigen Dinge, um sie zu verkaufen. Käufer können sie zurückgeben.',
+  'You can’t give more than you may do yourself':
+    'Sie können nicht mehr erlauben, als Sie selbst dürfen',
+  'You can’t give more than you may do yourself.':
+    'Sie können nicht mehr erlauben, als Sie selbst dürfen.',
+  'You closed this shop. Write to us to open it again.':
+    'Sie haben diesen Laden geschlossen. Schreiben Sie uns, um ihn wieder zu öffnen.',
+  'You have something to sell?': 'Haben Sie etwas zu verkaufen?',
+  'You sell as a private person, so nobody needs this from you. Whoever sells to earn money has to say which business it is.':
+    'Sie verkaufen privat, deshalb braucht das niemand von Ihnen. Wer verkauft, um Geld zu verdienen, muss angeben, um welches Unternehmen es geht.',
+  'Your shop is open. From here on you work for it, and can go back to buying at any time.':
+    'Ihr Laden ist offen. Ab jetzt arbeiten Sie für ihn und können jederzeit wieder zum Einkaufen wechseln.',
+  'Your shop is ready. Now it is up to the buyers.':
+    'Ihr Laden ist bereit. Jetzt sind die Käufer am Zug.',
+  'Your shop {shop} is open. Go to “Start selling” to work for it.':
+    'Ihr Laden {shop} ist offen. Gehen Sie zu „Mit dem Verkaufen beginnen“, um für ihn zu arbeiten.',
+  'only looks': 'sieht nur zu',
+  '{name} asked you to work for {shop}. Choose it under “Who do you act for?”':
+    '{name} hat Sie gebeten, für {shop} zu arbeiten. Wählen Sie den Laden unter „Für wen handeln Sie?“ aus.',
+  'Ask people without a shop to open one':
+    'Leute ohne Laden einladen, einen zu eröffnen',
+  'When everything is done': 'Wenn alles erledigt ist',
+  Partly: 'Teilweise',
 };
