@@ -1,4 +1,4 @@
-import { layouts } from '../registry/layouts';
+import { layouts } from '@marketplace/layouts/registration';
 import { IN_SIGHT, menuFor } from './menu-for';
 
 describe(menuFor, () => {

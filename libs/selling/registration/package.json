@@ -1,0 +1,26 @@
+{
+  "name": "@marketplace/selling/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas/util": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/selling/editor/feature-shell": "0.0.1",
+    "@marketplace/selling/editor/widget-listing-quality": "0.0.1",
+    "@marketplace/selling/editor/widget-photo-tips": "0.0.1",
+    "@marketplace/selling/inventory/feature-shell": "0.0.1",
+    "@marketplace/selling/inventory/widget-expiring-listings": "0.0.1",
+    "@marketplace/selling/inventory/widget-stock-alerts": "0.0.1",
+    "@marketplace/selling/onboarding/feature-shell": "0.0.1",
+    "@marketplace/selling/onboarding/widget-setup-checklist": "0.0.1",
+    "@marketplace/selling/promotions/feature-shell": "0.0.1",
+    "@marketplace/selling/promotions/widget-promotion-status": "0.0.1",
+    "@marketplace/selling/reputation/feature-shell": "0.0.1",
+    "@marketplace/selling/reputation/widget-reputation-score": "0.0.1",
+    "@marketplace/selling/shopfront/feature-shell": "0.0.1",
+    "@marketplace/selling/shopfront/widget-shopfront-status": "0.0.1",
+    "@marketplace/selling/team/feature-shell": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

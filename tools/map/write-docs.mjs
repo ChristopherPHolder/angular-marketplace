@@ -143,6 +143,7 @@ ${[
   ['data-access', 'State and API calls'],
   ['testing', 'Fakes and sample data for the tests of other libraries'],
   ['shell', "A domain's routes"],
+  ['registration', 'The names of what an area has, and where to load it'],
   ['util', 'Types and plain functions'],
   [
     'server',

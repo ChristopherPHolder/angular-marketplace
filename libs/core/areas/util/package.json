@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/core/areas/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

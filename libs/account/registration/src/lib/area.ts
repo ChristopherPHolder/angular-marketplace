@@ -1,0 +1,53 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
+
+export const accountArea: AreaRegistration = {
+  path: 'account',
+  domains: [
+    'access',
+    'profile',
+    'addresses',
+    'security',
+    'privacy',
+    'preferences',
+    'loyalty',
+  ],
+  load: () => import('./routes').then((m) => m.domains),
+  widgets: widgetsOf(
+    'account',
+    {
+      profile: ['profile-completeness', 'account-menu'],
+      addresses: ['address-picker'],
+      security: ['security-check'],
+      privacy: ['consent-banner'],
+      loyalty: ['points-balance', 'reward-offer'],
+    },
+    () => import('./widgets').then((m) => m.loads),
+  ),
+  actions: [
+    {
+      name: 'sign-in.start',
+      module: 'account/access',
+      load: () =>
+        import('@marketplace/account/access/data-access').then(
+          (m) => m.signInStart,
+        ),
+    },
+    {
+      name: 'identity.confirm',
+      module: 'account/access',
+      load: () =>
+        import('@marketplace/account/access/data-access').then(
+          (m) => m.identityConfirm,
+        ),
+    },
+    {
+      name: 'company.switch',
+      module: 'account/access',
+      load: () =>
+        import('@marketplace/account/access/data-access').then(
+          (m) => m.companySwitch,
+        ),
+    },
+  ],
+};

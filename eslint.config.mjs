@@ -104,6 +104,17 @@ const depConstraints = [
   // What it is for.
   { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
   {
+    // Lists what there is. Only the app may use it, which has every type.
+    sourceTag: 'type:registration',
+    onlyDependOnLibsWithTags: tags('type', [
+      'shell',
+      'widget',
+      'ui',
+      'data-access',
+      'util',
+    ]),
+  },
+  {
     sourceTag: 'type:shell',
     onlyDependOnLibsWithTags: tags('type', ['feature', 'data-access', 'util']),
   },

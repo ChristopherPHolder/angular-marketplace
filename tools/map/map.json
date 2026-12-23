@@ -5159,6 +5159,13 @@
       "uses": []
     },
     {
+      "name": "areas",
+      "group": "page",
+      "purpose": "What a part of the business tells the app about itself",
+      "libraries": ["util"],
+      "uses": ["actions", "widgets"]
+    },
+    {
       "name": "actions",
       "group": "page",
       "purpose": "Runs what a widget asks for by name, such as \"add to bag\"",

@@ -37,8 +37,10 @@ import { provideBrowserStorage } from '@marketplace/core/storage/data-access';
 import { provideTheming } from '@marketplace/core/theming/data-access';
 import { provideTracking } from '@marketplace/core/tracking/data-access';
 import { provideWidgets } from '@marketplace/core/widgets/data-access';
+import { fields } from '@marketplace/fields/registration';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { provideWaiting } from '@marketplace/interactions/waiting';
+import { layouts } from '@marketplace/layouts/registration';
 import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
 import { ApiTextSource, LANGUAGES } from './backend/api-text-source';
@@ -46,10 +48,7 @@ import { fetchTokenBeforeWriting } from './backend/first-write';
 import { sendMarket } from './backend/market-header';
 import { answerRefusals } from './backend/refusals';
 import { providePreview } from './preview/provide-preview';
-import { actions } from './registry/actions';
-import { fields } from './registry/fields';
-import { layouts } from './registry/layouts';
-import { widgets } from './registry/widgets';
+import { areas } from './registry/areas';
 import { AppBuildingBlocks } from './staff/app-building-blocks';
 import { MissingWidgetsOnce } from './widgets/missing-widgets';
 
@@ -95,9 +94,9 @@ export const appConfig: ApplicationConfig = {
 
     // Everything a market can name in its configuration.
     provideLayouts(layouts),
-    provideWidgets(widgets),
+    provideWidgets(areas.flatMap((area) => area.widgets)),
     provideFields(fields),
-    provideActions(actions),
+    provideActions(areas.flatMap((area) => area.actions)),
     // The studio lists them. Its stores live as long as the app, so this does too.
     { provide: BuildingBlocks, useClass: AppBuildingBlocks },
   ],

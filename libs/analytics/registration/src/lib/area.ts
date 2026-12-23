@@ -1,0 +1,18 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { AreaRegistration } from '@marketplace/core/areas/util';
+
+export const analyticsArea: AreaRegistration = {
+  path: 'analytics',
+  domains: [
+    'health',
+    'sales',
+    'acquisition',
+    'supply',
+    'seller-performance',
+    'widget-performance',
+    'service-quality',
+  ],
+  load: () => import('./routes').then((m) => m.domains),
+  widgets: [],
+  actions: [],
+};

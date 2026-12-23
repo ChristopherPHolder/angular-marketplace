@@ -252,6 +252,7 @@ const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** The kinds of library each kind may import. `import()` counts too. */
 const ALLOWED_TYPES = {
+  registration: ['shell', 'widget', 'ui', 'data-access', 'util'],
   shell: ['feature', 'data-access', 'util'],
   feature: ['ui', 'data-access', 'util'],
   widget: ['ui', 'data-access', 'util'],
@@ -1001,6 +1002,33 @@ export function planLibraries() {
       ]);
     }
   }
+  // What there is, for the app. It loads all of it, but only once it is needed.
+  const under = (folder, ...types) =>
+    [...libraries.values()]
+      .filter((one) => one.path.startsWith(`${folder}/`))
+      .filter(({ type }) => types.includes(type))
+      .map(({ path }) => path);
+  for (const { name } of map.areas) {
+    const handlers = map.links
+      .filter(({ via, to }) => via === 'action' && to.startsWith(`${name}/`))
+      .map(({ to }) => `${to}/data-access`)
+      .filter((path) => libraries.has(path));
+    add(`${name}/registration`, 'area', 'registration', [
+      core('areas', 'util'),
+      core('modules', 'data-access'),
+      ...under(name, 'shell', 'widget'),
+      ...handlers,
+    ]);
+  }
+  add('layouts/registration', 'core', 'registration', [
+    core('layout', 'util'),
+    ...under('layouts', 'ui'),
+  ]);
+  add('fields/registration', 'core', 'registration', [
+    core('catalog', 'util'),
+    ...under('fields', 'ui'),
+  ]);
+
   return libraries;
 }
 

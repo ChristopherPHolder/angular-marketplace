@@ -1,14 +1,13 @@
 import { Route, Routes } from '@angular/router';
+import { AreaRegistration } from '@marketplace/core/areas/util';
 import { NotFoundPage } from '../not-found/not-found-page/not-found-page';
 import { mountDomain } from './mount-domain';
 
-/** A part of the business, such as `listing`, and the parts of that. */
-export interface Area {
-  readonly path: string;
-  /** Those that have pages, such as `details`. */
-  readonly domains: readonly string[];
-  readonly load: () => Promise<Routes>;
-}
+/** What an area needs to be somewhere. */
+export type Area = Pick<AreaRegistration, 'path' | 'domains' | 'load'>;
+
+/** Some areas only have widgets, and no address. */
+export const hasPages = ({ domains }: Area) => domains.length > 0;
 
 /** Where the domains of an area are is only downloaded for somebody who goes there. */
 export function mountArea({ path, load }: Area): Route {

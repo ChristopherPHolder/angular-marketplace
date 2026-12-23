@@ -7,6 +7,7 @@ import {
   PageStart,
 } from '@marketplace/core/layout/util';
 import { WidgetSettings } from '@marketplace/core/widgets/util';
+import { loadLayoutOptions } from '@marketplace/layouts/registration';
 import {
   Blocks,
   BuildingBlocks,
@@ -42,7 +43,7 @@ export class AppBuildingBlocks extends BuildingBlocks {
     kind: LayoutKind,
     name: string,
   ): Promise<OptionsDeclaration | undefined> {
-    const { layoutOptions } = await import('../registry/layout-options');
+    const layoutOptions = await loadLayoutOptions();
     return layoutOptions[`${kind}/${name}`]?.();
   }
 

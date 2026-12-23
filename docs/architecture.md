@@ -96,8 +96,9 @@ Routes are tested on a small server with only them: `createMarketServer((app) =>
 
 ```mermaid
 flowchart TB
-  app -. "import()" .-> shell
-  app -. "import()" .-> widget
+  app --> registration
+  registration -. "import()" .-> shell
+  registration -. "import()" .-> widget
   shell -. "import()" .-> feature
   feature & widget --> ui & data-access
   data-access --> contract
@@ -105,17 +106,18 @@ flowchart TB
   data-access --> util
 ```
 
-| Type          | Holds                                                                              | May use                                      |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------- |
-| `shell`       | A domain's routes, in a library named `feature-shell`                              | `feature`, `data-access`, `util`             |
-| `feature`     | One page, or a few that always change together                                     | `ui`, `data-access`, `util`                  |
-| `widget`      | One block a market can place on a page, in all its designs                         | `ui`, `data-access`, `util`                  |
-| `ui`          | Components, directives and pipes. Never `HttpClient`                               | `ui`, `util`                                 |
-| `data-access` | State, requests and guards                                                         | `data-access`, `contract`, `util`            |
-| `contract`    | What a source has to deliver. Only types                                           | `util`                                       |
-| `server`      | What runs on the server only: Fastify plugins, sessions and rules, and the sources | `server`, `contract`, `util`                 |
-| `util`        | Types, abstract services and plain functions. For entities: `model`                | `util`                                       |
-| `testing`     | Fakes and sample data, for specs                                                   | `testing`, `data-access`, `contract`, `util` |
+| Type           | Holds                                                                               | May use                                        |
+| -------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `registration` | The names of what an area has, and where to load it. Written by `npm run libraries` | `shell`, `widget`, `ui`, `data-access`, `util` |
+| `shell`        | A domain's routes, in a library named `feature-shell`                               | `feature`, `data-access`, `util`               |
+| `feature`      | One page, or a few that always change together                                      | `ui`, `data-access`, `util`                    |
+| `widget`       | One block a market can place on a page, in all its designs                          | `ui`, `data-access`, `util`                    |
+| `ui`           | Components, directives and pipes. Never `HttpClient`                                | `ui`, `util`                                   |
+| `data-access`  | State, requests and guards                                                          | `data-access`, `contract`, `util`              |
+| `contract`     | What a source has to deliver. Only types                                            | `util`                                         |
+| `server`       | What runs on the server only: Fastify plugins, sessions and rules, and the sources  | `server`, `contract`, `util`                   |
+| `util`         | Types, abstract services and plain functions. For entities: `model`                 | `util`                                         |
+| `testing`      | Fakes and sample data, for specs                                                    | `testing`, `data-access`, `contract`, `util`   |
 
 A feature may not import another feature. Nx's docs differ on this: one page allows it, [another](https://nx.dev/docs/guides/enforce-module-boundaries/tag-multiple-dimensions) doesn't. We take the strict version, because features that import each other can't be lazy-loaded or rebuilt separately.
 
@@ -125,7 +127,7 @@ A `ui` library that needs a service that does real work asks for an abstract cla
 
 The app loads each domain's shell with `import()`, and the shell loads each page the same way. Widgets, layouts and fields are loaded when a market's configuration names them. A static import of any of these puts it in the main bundle for everyone.
 
-The lists the app loads from are in `apps/marketplace/src/app/registry`. `npm run libraries` writes them.
+Each area says what it has in `libs/<area>/registration`: its pages, widgets and actions by name, and where to load each of them. `layouts` and `fields` do the same. `npm run libraries` writes them, and the app only lists the areas. So a new widget changes the registration of its own area.
 
 ## Enforcement
 

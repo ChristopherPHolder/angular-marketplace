@@ -8,7 +8,7 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { frameLayout } from '@marketplace/core/layout/data-access';
 import { Permissions } from '@marketplace/core/permissions/util';
-import { Area, mountArea } from '../areas/mount-area';
+import { Area, hasPages, mountArea } from '../areas/mount-area';
 import { areas } from '../registry/areas';
 import { isStaffArea } from './staff-areas';
 import { staffConfiguration } from './staff-configuration';
@@ -41,7 +41,7 @@ export const staffRoutes: Routes = [
     canActivate: [enter],
     resolve: { frame: frameLayout },
     children: areas
-      .filter(({ path }) => isStaffArea(path))
+      .filter((area) => hasPages(area) && isStaffArea(area.path))
       .flatMap((area) => [
         { path: area.path, pathMatch: 'full', redirectTo: firstOf(area) },
         mountArea(area),

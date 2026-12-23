@@ -20,15 +20,16 @@ Nx says that "your application shell should be surprisingly thin", and that "a c
 
 Nx advises to "keep the number of library types low" and describes four. We looked at each of ours and asked what lint would lose without it:
 
-| Type                                   | Why it stays, or not                                                                                                     |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `feature`, `ui`, `data-access`, `util` | Nx's four                                                                                                                |
-| `shell`                                | The only one that may load a `feature`, which keeps pages from importing each other                                      |
-| `widget`                               | May use the same as a feature, but nobody loads it by route. Without it, a domain's routes could load a widget as a page |
-| `contract`                             | Only `data-access` and the server may use it, so no page depends on what a source delivers                               |
-| `testing`                              | Keeps fakes out of what visitors download                                                                                |
-| `server`                               | Keeps the server's code out of what visitors download. Nx suggests a tag of its own for this                             |
-| `source`                               | **Gone.** It may use what `server` may, and `layer:sources` already says the rest                                        |
+| Type                                   | Why it stays, or not                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `feature`, `ui`, `data-access`, `util` | Nx's four                                                                                                                                       |
+| `shell`                                | The only one that may load a `feature`, which keeps pages from importing each other                                                             |
+| `widget`                               | May use the same as a feature, but nobody loads it by route. Without it, a domain's routes could load a widget as a page                        |
+| `registration`                         | The only one that may load a shell **and** a widget. If a shell could, a domain's routes could show a widget as a page. Only the app may use it |
+| `contract`                             | Only `data-access` and the server may use it, so no page depends on what a source delivers                                                      |
+| `testing`                              | Keeps fakes out of what visitors download                                                                                                       |
+| `server`                               | Keeps the server's code out of what visitors download. Nx suggests a tag of its own for this                                                    |
+| `source`                               | **Gone.** It may use what `server` may, and `layer:sources` already says the rest                                                               |
 
 ### Pages that change together
 

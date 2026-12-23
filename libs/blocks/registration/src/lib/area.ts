@@ -1,0 +1,52 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
+
+export const blocksArea: AreaRegistration = {
+  path: 'blocks',
+  domains: [],
+  load: async () => [],
+  widgets: widgetsOf(
+    'blocks',
+    {
+      banners: ['image-banner', 'promo-tile', 'app-download'],
+      heroes: [
+        'search-hero',
+        'video-hero',
+        'slider-hero',
+        'product-hero',
+        'editorial-hero',
+        'event-hero',
+      ],
+      listings: ['listing-carousel', 'listing-grid'],
+      showcases: ['brand-wall', 'lookbook', 'seller-grid', 'video-reel'],
+      ads: [
+        'display-ad',
+        'native-ad',
+        'interstitial',
+        'video-ad',
+        'shoppable-ad',
+      ],
+      media: ['image-block', 'gallery-block', 'video-block', 'audio-block'],
+      'social-proof': ['testimonials', 'rating-bar', 'activity-ticker'],
+      text: [
+        'rich-text',
+        'quote',
+        'questions-and-answers-block',
+        'steps',
+        'text-table',
+        'contents-list',
+      ],
+      'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      places: ['store-locator', 'branch-card'],
+      notices: [
+        'not-found',
+        'maintenance',
+        'coming-soon',
+        'age-check',
+        'country-choice',
+      ],
+    },
+    () => import('./widgets').then((m) => m.loads),
+  ),
+  actions: [],
+};
