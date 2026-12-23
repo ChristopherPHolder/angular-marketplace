@@ -10,11 +10,11 @@ A first plan to get there added components by rule, such as a settings form and 
 
 ## Decision
 
-The app grows by **things people can do**. The first aim was about 8,000 components. With what waits left out, the plan has about 3,500, and none of them is a copy with another name.
+The app grows by **things people can do**. The first aim was about 8,000 components. We cut it three times to finish: the app has 1,938 components in 1,819 libraries, about 617,000 lines. All but 24 differ in more than names and texts.
 
-- **Content and promotion:** `content` with editors for pages, emails, forms and pictures, `marketing` and `company-site`.
-- **Tools around it:** `developers`, `automation`, and `venues` for events and tickets.
-- **Later, products of their own:** the company behind the shop (such as `warehouse`, `finance` and `staff`), `learning`, `live`, `documents`, and parts of the areas above. Many companies buy these or run them as separate apps. They are planned in detail and wait in [Later](../later.md), so that everything around the shop gets finished first.
+- **Content and promotion:** `content` with editors for pages, articles and pictures, and `company-site`.
+- **Tools around it:** `automation`, and `venues` for events and tickets.
+- **Later, products of their own:** the company behind the shop (such as `warehouse`, `finance` and `staff`), `learning`, `live`, `documents`, `marketing`, `developers`, `communication`, `earnings`, and parts of the areas above. Many companies buy these or run them as separate apps. They are planned in detail and wait in [Later](../later.md), so that everything around the shop gets finished first.
 - **Pages are complete:** they have what somebody needs who works with them all day, such as an editor with a preview, a planner or a comparison.
 
 The rules stay the same:
@@ -29,6 +29,6 @@ What we left out: icons as components, copies per country, and several designs f
 
 - Many teams' work is in one build, as in many large companies. Visitors of the shop don't download it, because every domain is loaded on demand.
 - Builds, lint and tests take clearly longer. That is the point of the demo.
-- The menu for staff has to stay usable with about thirty areas.
+- The menu for staff has to stay usable with many areas.
 - Special parts are written by hand. That takes longer than generating them.
 - In reality, some companies would make these separate apps. One app shows best what the tools have to handle.
