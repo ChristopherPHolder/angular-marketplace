@@ -1,0 +1,58 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @if (flow.isDone()) {
+    <core-form-success
+      heading="We have it. You get an email with the link within a day."
+      (again)="flow.startAgain(); time.set(undefined)"
+    >
+      {{ time() | time: 'with-day' }}
+    </core-form-success>
+  } @else if (days(); as days) {
+    <div class="choosing">
+      <fieldset class="days">
+        <legend>{{ 'Day' | text }}</legend>
+        @for (one of days; track one.day) {
+          <button
+            type="button"
+            [attr.aria-pressed]="one === day()"
+            (click)="day.set(one)"
+          >
+            {{ one.day | date: 'medium' }}
+          </button>
+        } @empty {
+          <p>{{ 'Nothing is free right now. Write to us instead.' | text }}</p>
+        }
+      </fieldset>
+      @if (day(); as chosen) {
+        <fieldset class="times">
+          <legend>
+            {{
+              'Time, {count} minutes each' | text: { count: options.minutes }
+            }}
+          </legend>
+          @for (one of chosen.times; track one) {
+            <button
+              type="button"
+              [attr.aria-pressed]="one === time()"
+              (click)="time.set(one)"
+            >
+              {{ one | time }}
+            </button>
+          }
+        </fieldset>
+      }
+    </div>
+    @if (time(); as chosen) {
+      <p role="status" class="chosen">
+        <strong>{{ chosen | time: 'with-day' }}</strong>
+        {{ 'It is yours once we confirm it by email.' | text }}
+      </p>
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for this time"
+        (sent)="send()"
+      />
+    }
+  } @else {
+    <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+  }
+</company-site-part>

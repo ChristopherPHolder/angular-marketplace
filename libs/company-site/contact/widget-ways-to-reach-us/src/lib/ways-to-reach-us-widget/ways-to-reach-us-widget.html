@@ -1,0 +1,61 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  <ul>
+    @for (one of options.topics; track one.name) {
+      <li>
+        <button
+          type="button"
+          [attr.aria-expanded]="one === topic()"
+          [attr.aria-controls]="one === topic() ? id : null"
+          (click)="topic.set(one)"
+        >
+          {{ one.name | companyText }}
+          <ds-icon name="chevron-right" [size]="20" />
+        </button>
+        @if (one === topic()) {
+          <div class="ways" [id]="id">
+            @if (one.takes) {
+              <p class="takes">
+                <ds-icon name="clock" [size]="18" />
+                {{ one.takes | companyText }}
+              </p>
+            }
+            @if (one.text) {
+              <p>{{ one.text | companyText }}</p>
+            }
+            @if (one.path) {
+              <a dsButton [coreMarketLink]="one.path">{{
+                one.pathLabel ?? one.name | companyText
+              }}</a>
+            }
+            @if (one.phone) {
+              <p>
+                <a dsLink class="direct" [href]="toLink(one.phone)">{{
+                  one.phone
+                }}</a>
+                @if (phone(); as phone) {
+                  <span role="status">
+                    @if (phone.isOpen) {
+                      {{ 'Somebody picks up now' | text }}
+                    } @else {
+                      {{
+                        'Somebody picks up again on {day} at {time}'
+                          | text: { day: (phone.day | text), time: phone.time }
+                      }}
+                    }
+                  </span>
+                }
+              </p>
+            }
+            @if (one.email) {
+              <p>
+                <a dsLink class="direct" [href]="'mailto:' + one.email">{{
+                  one.email
+                }}</a>
+              </p>
+            }
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</company-site-part>
