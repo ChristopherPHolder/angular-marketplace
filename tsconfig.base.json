@@ -3394,6 +3394,48 @@
         "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
+      "@marketplace/selling/promotions/data-access": [
+        "./libs/selling/promotions/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-create-a-promotion": [
+        "./libs/selling/promotions/feature-create-a-promotion/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-promotions": [
+        "./libs/selling/promotions/feature-promotions/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-shell": [
+        "./libs/selling/promotions/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/testing": [
+        "./libs/selling/promotions/testing/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/util": [
+        "./libs/selling/promotions/util/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/widget-promotion-status": [
+        "./libs/selling/promotions/widget-promotion-status/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/data-access": [
+        "./libs/selling/reputation/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-reputation": [
+        "./libs/selling/reputation/feature-reputation/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-reviews-received": [
+        "./libs/selling/reputation/feature-reviews-received/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-shell": [
+        "./libs/selling/reputation/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/testing": [
+        "./libs/selling/reputation/testing/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/util": [
+        "./libs/selling/reputation/util/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/widget-reputation-score": [
+        "./libs/selling/reputation/widget-reputation-score/src/index.ts"
+      ],
       "@marketplace/selling/sales/data-access": [
         "./libs/selling/sales/data-access/src/index.ts"
       ],

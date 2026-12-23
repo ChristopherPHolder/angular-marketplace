@@ -10,4 +10,12 @@ export const loads: WidgetLoads = {
     import('@marketplace/selling/inventory/widget-expiring-listings').then(
       (m) => m.ExpiringListingsWidget,
     ),
+  'promotions/promotion-status': () =>
+    import('@marketplace/selling/promotions/widget-promotion-status').then(
+      (m) => m.PromotionStatusWidget,
+    ),
+  'reputation/reputation-score': () =>
+    import('@marketplace/selling/reputation/widget-reputation-score').then(
+      (m) => m.ReputationScoreWidget,
+    ),
 };
