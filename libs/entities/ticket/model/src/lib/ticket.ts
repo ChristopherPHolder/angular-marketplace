@@ -1,5 +1,9 @@
 import type { Money } from '@marketplace/toolkit/money';
-import type { TicketChannel, TicketStatus } from './ticket-options';
+import type {
+  TicketChannel,
+  TicketPaidWith,
+  TicketStatus,
+} from './ticket-options';
 
 /** One ticket, whichever source it comes from. */
 export interface Ticket {
@@ -27,6 +31,8 @@ export interface Ticket {
   readonly gate?: string;
   readonly askingPrice?: Money;
   readonly needsProof: boolean;
+  readonly desk?: string;
+  readonly paidWith?: TicketPaidWith;
 }
 
 /** What somebody fills in. Everything else is up to whoever keeps it. */
@@ -46,6 +52,8 @@ export type TicketDraft = Omit<
   | 'holdCode'
   | 'enteredAt'
   | 'gate'
+  | 'desk'
+  | 'paidWith'
   | 'status'
 > & {
   /** Without it, a new one starts as `reserved`. */

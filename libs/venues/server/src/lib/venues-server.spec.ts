@@ -35,12 +35,22 @@ describe('selling places', () => {
     ).json();
     const sold = await server
       .signedIn('gita', 'venues.box-office.manage')
-      .post(`/place-holds/${holdCode}/tickets`, { channel: 'door' });
+      .post(`/place-holds/${holdCode}/tickets`, {
+        channel: 'door',
+        desk: 'Main desk',
+        paidWith: 'cash',
+      });
 
     expect(tickets).toHaveLength(1);
     expect(tickets[0].code).toBeUndefined();
     expect(sold.json().items).toMatchObject([
-      { status: 'valid', channel: 'door', code: expect.any(String) },
+      {
+        status: 'valid',
+        channel: 'door',
+        desk: 'Main desk',
+        paidWith: 'cash',
+        code: expect.any(String),
+      },
     ]);
     expect(server.audited).toHaveLength(1);
   });

@@ -172,6 +172,7 @@ export function createDemoTicketSource(
     async hold({
       eventId,
       places,
+      reduced = [],
       keepRest = false,
       buyerId,
       minutes = HOLD_MINUTES,
@@ -194,6 +195,7 @@ export function createDemoTicketSource(
         return { tickets: [], gone };
       const holdCode = randomId();
       const reservedUntil = demo.at(minutes / (24 * 60));
+      const isReduced = reducedOnes(reduced);
       const tickets = placeIds.map((placeId) =>
         table.put(
           settle({
@@ -202,7 +204,9 @@ export function createDemoTicketSource(
                 eventId,
                 placeId,
                 channel: 'online',
-                needsProof: false,
+                needsProof:
+                  isReduced(placeId) &&
+                  zoneAt(event, placeId)?.reduced !== undefined,
                 buyerId,
               },
               table.nextId(),
@@ -220,7 +224,10 @@ export function createDemoTicketSource(
       for (const { id } of heldBy(holdCode)) table.delete(id);
     },
 
-    async confirm(holdCode, { buyerId, holderNames = [], channel } = {}) {
+    async confirm(
+      holdCode,
+      { buyerId, holderNames = [], channel, desk, paidWith } = {},
+    ) {
       const held = heldBy(holdCode);
       if (!held.length || held.some((one) => !isPlaceTaken(one, demo.now()))) {
         throw new ApiError(
@@ -234,6 +241,8 @@ export function createDemoTicketSource(
             ...one,
             status: 'valid',
             channel: channel ?? one.channel,
+            desk,
+            paidWith,
             buyerId: buyerId ?? one.buyerId,
             holderName: holderNames[index] ?? one.holderName,
             reservedUntil: undefined,
@@ -263,6 +272,18 @@ export function createDemoTicketSource(
       );
       return { scanId, result, ticket };
     },
+  };
+}
+
+/** `S` stands for one more person in that area, `A/1/1` for that seat. */
+function reducedOnes(asked: readonly string[]): (placeId: string) => boolean {
+  const open = [...asked];
+  return (placeId) => {
+    const index = open.findIndex(
+      (one) => placeId === one || placeId.startsWith(`${one}/`),
+    );
+    if (index >= 0) open.splice(index, 1);
+    return index >= 0;
   };
 }
 

@@ -2,12 +2,15 @@ import type {
   AdmissionResult,
   Ticket,
   TicketChannel,
+  TicketPaidWith,
 } from '@marketplace/entities/ticket/model';
 
 export interface HoldRequest {
   readonly eventId: string;
   /** Seats, such as `A/8/14`, and an area to stand in once for each person: `['S', 'S']`. */
   readonly places: readonly string[];
+  /** Those of the places that cost less, for people who show why. Written like the places. */
+  readonly reduced?: readonly string[];
   /** Keeps what is left when some are gone. Without it, people get all of them or none. */
   readonly keepRest?: boolean;
   readonly buyerId?: string;
@@ -30,6 +33,9 @@ export interface HoldDetails {
   /** In the order of the tickets. */
   readonly holderNames?: readonly string[];
   readonly channel?: TicketChannel;
+  /** Where somebody took the money, and how. Only when it was bought from a person. */
+  readonly desk?: string;
+  readonly paidWith?: TicketPaidWith;
 }
 
 /**

@@ -312,6 +312,11 @@ export const EVENTS_ENTITIES = {
       text('gate', 'Entrance', { ...own, examples: ['North', 'South'] }),
       money('askingPrice', 'Asks for', { ...optional, range: [20, 90] }),
       flag('needsProof', 'Reduced, with proof'),
+      text('desk', 'Sold at', {
+        ...own,
+        examples: ['Main desk', 'Side entrance'],
+      }),
+      choice('paidWith', 'Paid with', { cash: 'Cash', card: 'Card' }, own),
     ],
     statuses: status(
       ['reserved', 'Held for a moment', 'warning', 'valid cancelled'],

@@ -1,5 +1,9 @@
 import type { Ticket } from './ticket';
-import { TICKET_CHANNEL_OPTIONS, TICKET_STATUSES } from './ticket-options';
+import {
+  TICKET_CHANNEL_OPTIONS,
+  TICKET_PAID_WITH_OPTIONS,
+  TICKET_STATUSES,
+} from './ticket-options';
 import { flag, moment, money, object, oneOf, text } from './readers';
 
 const read = object<Ticket>(
@@ -29,6 +33,8 @@ const read = object<Ticket>(
     enteredAt: moment,
     gate: text,
     askingPrice: money,
+    desk: text,
+    paidWith: oneOf(TICKET_PAID_WITH_OPTIONS),
   },
 );
 
