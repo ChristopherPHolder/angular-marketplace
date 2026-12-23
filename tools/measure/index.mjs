@@ -4,12 +4,19 @@
  *   npm run measure                          everything, once
  *   npm run measure -- build serve           only these
  *   npm run measure -- --parallel=8 --runs=3
+ *   npm run measure -- build --edits=button,kanban   only the edits with these words
  *
  * It empties every cache and edits files (and puts them back), so run it in a
  * clone of its own, with nothing else running. The results go to `tmp/measure`.
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { availableParallelism, cpus, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -36,6 +43,10 @@ const optionOf = (name, fallback) =>
   );
 const parallel = optionOf('parallel', 3);
 const runs = optionOf('runs', 1);
+const editsWith = args
+  .find((arg) => arg.startsWith('--edits='))
+  ?.split('=')[1]
+  .split(',');
 const wanted = args.filter((arg) => !arg.startsWith('--'));
 
 /** What one edit reaches, from almost nothing to almost everything. */
@@ -44,6 +55,8 @@ const EDITS = {
   'one domain':
     'libs/purchase/contracts/ui/src/lib/contract-addition/contract-addition.ts',
   'an entity': 'libs/entities/listing/ui/src/lib/listing-card/listing-card.ts',
+  'a button': 'libs/design-system/button/src/lib/button/button.ts',
+  'a kanban board': 'libs/design-system/kanban/src/lib/kanban/kanban.ts',
   'the toolkit': 'libs/toolkit/money/src/lib/money.ts',
 };
 
@@ -75,6 +88,7 @@ const scenarios = {
   async build() {
     await coldThenCached('build');
     for (const [name, file] of Object.entries(EDITS)) {
+      if (editsWith && !editsWith.some((word) => name.includes(word))) continue;
       const time = await edited(
         file,
         (code) => `${code}\n// measured\n`,
@@ -171,19 +185,29 @@ async function serve(from, options) {
       seconds: secondsSince(start),
     });
     for (const [name, edit] of Object.entries(VISIBLE_EDITS)) {
-      // The first edit after starting also warms things up, so it doesn't count.
-      for (const counts of [false, true]) {
-        const mark = `${Date.now()}`;
-        const change = (code) => code.replace(edit.before, edit.after(mark));
-        await edited(edit.file, change, async () => {
+      const path = join(root, edit.file);
+      const original = readFileSync(path, 'utf8');
+      try {
+        // The first edit after starting also warms things up, so it doesn't count.
+        for (const counts of [false, true]) {
+          await rebuilt();
+          const mark = `${Date.now()}`;
+          const changed = original.replace(edit.before, edit.after(mark));
+          if (changed === original) {
+            fail(`The edit doesn't change ${edit.file} any more.`);
+          }
           const editedAt = performance.now();
+          writeFileSync(path, changed);
           await pageHas(mark);
-          if (!counts) return;
+          if (!counts) continue;
           record('serve', `after editing ${name}, from ${from}`, {
             seconds: secondsSince(editedAt),
           });
-        });
-        await pageHas('</html>', mark);
+        }
+      } finally {
+        // Nobody waits for the page to show this. Nx takes the old library from
+        // its cache, with its old file times, and the dev server misses that.
+        writeFileSync(path, original);
       }
     }
   } finally {
@@ -192,14 +216,20 @@ async function serve(from, options) {
   }
 }
 
-/** Waits until the page holds a text, and no longer holds another one. */
-async function pageHas(text, notThis) {
+/** Waits until no library was built for a while, so an edit doesn't queue behind the last one. */
+async function rebuilt() {
+  const lastBuilt = () => statSync(env.NX_CACHE_DIRECTORY).mtimeMs;
+  while (Date.now() - lastBuilt() < 20_000) await sleep(1000);
+}
+
+/** Waits until the page holds a text. */
+async function pageHas(text) {
   const giveUpAt = Date.now() + 30 * 60 * 1000;
   while (Date.now() < giveUpAt) {
     const html = await fetch(PAGE, { signal: AbortSignal.timeout(60_000) })
       .then((response) => response.text())
       .catch(() => '');
-    if (html.includes(text) && !(notThis && html.includes(notThis))) return;
+    if (html.includes(text)) return;
     await sleep(100);
   }
   throw new Error(`The page never showed "${text}".`);
