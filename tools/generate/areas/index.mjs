@@ -25,6 +25,8 @@ let current;
 /** @returns paths in `src` → code, or `undefined` when nobody taught it this one yet */
 export function filesFor(library, { map, plan }) {
   current = { map, plan };
+  // `npm run libraries` writes what an area registers.
+  if (library.type === 'registration') return undefined;
   return write(library.path);
 }
 
