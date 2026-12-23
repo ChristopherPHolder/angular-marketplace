@@ -19,13 +19,23 @@
       "dependsOn": ["^build"],
       "inputs": [
         "production",
-        { "dependentTasksOutputFiles": "**/*.d.ts", "transitive": true }
+        {
+          "dependentTasksOutputFiles": "**/*.d.ts",
+          "transitive": true
+        }
       ]
     },
     "@nx/angular:unit-test": {
       "cache": true,
-      "inputs": ["default", "^production"],
-      "options": { "isolate": true }
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/tools/testing/setup.ts"
+      ],
+      "options": {
+        "isolate": true,
+        "setupFiles": ["tools/testing/setup.ts"]
+      }
     },
     "@nx/angular:application": {
       "cache": true,
