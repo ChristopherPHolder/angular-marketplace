@@ -32,7 +32,7 @@ describe(MediaStore, () => {
     await expect.poll(names({ text: 'pier' })).toEqual(['pier.svg']);
   });
 
-  it('counts what is in each folder', async () => {
+  it('counts what is in each folder, without what was put away', async () => {
     const { store } = setup();
     const folders = TestBed.runInInjectionContext(() => store.folders());
 
@@ -40,7 +40,7 @@ describe(MediaStore, () => {
       .poll(() => folders.value())
       .toEqual([
         { name: 'Banners', count: 1 },
-        { name: 'Products', count: 2 },
+        { name: 'Products', count: 1 },
       ]);
   });
 

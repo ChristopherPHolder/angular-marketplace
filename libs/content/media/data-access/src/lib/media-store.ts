@@ -22,6 +22,8 @@ import {
 export const FILES_ON_A_PAGE = 24;
 /** To count folders, and to look where a file is. More would take too long. */
 const MOST = 1000;
+/** What was put away or refused only shows up when somebody asks for it. */
+const IN_USE = 'ready,processing';
 
 export interface MediaFolder {
   readonly name: string;
@@ -46,7 +48,6 @@ export class MediaStore {
   /** One more after every change, so that whoever shows files loads them again. */
   private readonly changes = signal(0);
 
-  /** What was put away or refused only shows up when somebody asks for it. */
   files(
     request: () => ListRequest = () => ({}),
   ): ResourceRef<Page<MediaAsset> | undefined> {
@@ -56,7 +57,7 @@ export class MediaStore {
         return {
           pageSize: FILES_ON_A_PAGE,
           ...others,
-          filters: { status: 'ready,processing', ...filters },
+          filters: { status: IN_USE, ...filters },
         };
       }),
     );
@@ -90,7 +91,11 @@ export class MediaStore {
       resource({
         id: `media-folders:${market}`,
         loader: async (): Promise<readonly MediaFolder[]> => {
-          const all = await wholeList((ask) => this.repository.list(ask), MOST);
+          const all = await wholeList(
+            (ask) =>
+              this.repository.list({ ...ask, filters: { status: IN_USE } }),
+            MOST,
+          );
           const counts = new Map<string, number>();
           for (const { folder } of all) {
             counts.set(folder, (counts.get(folder) ?? 0) + 1);

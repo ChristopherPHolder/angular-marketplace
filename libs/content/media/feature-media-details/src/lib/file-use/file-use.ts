@@ -32,7 +32,17 @@ import {
       }
       <div>
         <dt>{{ 'File' | text }}</dt>
-        <dd>{{ size.value | number: { style: 'unit', unit: size.unit } }}</dd>
+        <dd>
+          {{
+            size.value
+              | number
+                : {
+                    style: 'unit',
+                    unit: size.unit,
+                    unitDisplay: size.unit === 'byte' ? 'long' : 'short',
+                  }
+          }}
+        </dd>
       </div>
       <div>
         <dt>{{ 'Uploaded' | text }}</dt>

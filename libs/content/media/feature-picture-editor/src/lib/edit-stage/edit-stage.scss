@@ -3,7 +3,7 @@
 }
 
 ds-canvas {
-  block-size: clamp(16rem, 62dvh, 44rem);
+  block-size: clamp(16rem, min(62dvh, 100vi), 44rem);
 }
 
 svg {
