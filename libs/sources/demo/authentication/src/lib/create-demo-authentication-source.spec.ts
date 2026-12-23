@@ -85,11 +85,11 @@ describe(createDemoAuthenticationSource, () => {
 
     expect(await source.signIn(account)).toBeUndefined();
     expect(await source.accounts.redeemCode(mail, 'wrong!')).toBeUndefined();
-    const opened = await source.accounts.redeemCode(mail, code);
+    const opened = await source.accounts.redeemCode(mail, code ?? '');
 
     expect(opened).toMatchObject({ name: 'Rune Hale', role: 'buyer' });
     expect(await source.signIn(account)).toEqual(opened);
-    expect(await source.accounts.redeemCode(mail, code)).toBeUndefined();
+    expect(await source.accounts.redeemCode(mail, code ?? '')).toBeUndefined();
   });
 
   it('makes whoever opens an account one of the people', async () => {
@@ -104,7 +104,7 @@ describe(createDemoAuthenticationSource, () => {
 
     const opened = await accounts.redeemCode(
       email,
-      await accounts.sendCode(email),
+      (await accounts.sendCode(email)) ?? '',
     );
 
     expect(
@@ -119,7 +119,7 @@ describe(createDemoAuthenticationSource, () => {
 
     expect(code).toMatch(/^\d{6}$/);
     expect(
-      await accounts.redeemCode('nobody@mail.invalid', code),
+      await accounts.redeemCode('nobody@mail.invalid', code ?? ''),
     ).toBeUndefined();
   });
 
@@ -127,11 +127,11 @@ describe(createDemoAuthenticationSource, () => {
     const clock = fixedClock();
     const { accounts } = setup(createDemoConnection(clock));
     const mail = 'ada.field@mail.invalid';
-    const code = await accounts.sendCode(mail);
+    const code = (await accounts.sendCode(mail)) ?? '';
 
     clock.advance({ minutes: 11 });
 
-    expect(await accounts.redeemCode(mail, code)).toBeUndefined();
+    expect(await accounts.redeemCode(mail, code ?? '')).toBeUndefined();
   });
 
   it('takes only the new password once somebody chose one', async () => {
@@ -139,8 +139,9 @@ describe(createDemoAuthenticationSource, () => {
     const email = 'rune.hale@mail.invalid';
     const account = { name: 'Rune Hale', email, password: 'long enough' };
     await source.accounts.register(account);
-    const code = await source.accounts.sendCode(email);
-    const { id = '' } = (await source.accounts.redeemCode(email, code)) ?? {};
+    const code = (await source.accounts.sendCode(email)) ?? '';
+    const { id = '' } =
+      (await source.accounts.redeemCode(email, code ?? '')) ?? {};
 
     await source.accounts.changePassword(id, 'blue kettle song');
 
