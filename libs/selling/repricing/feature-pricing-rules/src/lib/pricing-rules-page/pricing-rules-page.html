@@ -1,0 +1,133 @@
+<core-page-layout page="selling/repricing/pricing-rules">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pricing rules"
+      intro="Prices that follow the others or go down with time, but never further than you allow. We look at them every hour."
+    />
+    @if (open(); as rule) {
+      @if (listings.hasValue() && market.hasValue()) {
+        <selling-rule-form
+          [rule]="rule"
+          [others]="rules.hasValue() ? rules.value() : []"
+          [listings]="listings.value()"
+          [market]="market.value()"
+          [busy]="work.isBusy()"
+          [problem]="work.problem()"
+          (saved)="keep($event)"
+          (closed)="open.set(undefined)"
+        />
+      } @else if (listings.error() ?? market.error(); as error) {
+        <core-load-failure
+          [error]="error"
+          (retry)="listings.reload(); market.reload()"
+        />
+      } @else {
+        <ds-loading-state like="form" [label]="'Loading' | text" />
+      }
+    } @else if (rules.hasValue()) {
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (rules.value().length) {
+        <p class="note">
+          {{
+            'When two rules are about the same thing, the upper one counts.'
+              | text
+          }}
+        </p>
+        <ol>
+          @for (rule of rules.value(); track rule.id) {
+            <li>
+              <div>
+                <h2>{{ rule.name }}</h2>
+                <p>
+                  {{ goalOf(rule) | text }}
+                  @if (rule.goal !== 'match') {
+                    ({{ rule.percent }}%)
+                  }
+                </p>
+                <p>
+                  {{ categoryOf(rule) ?? ('Everything I sell' | text) }},
+                  {{ 'never below {percent}%' | text: { percent: rule.floor } }}
+                </p>
+              </div>
+              @if (canManage()) {
+                <ds-switch
+                  [checked]="rule.active"
+                  [disabled]="work.isBusy()"
+                  [label]="'{name} is on' | text: { name: rule.name }"
+                  (checkedChange)="switch(rule, $event)"
+                />
+                <div class="do">
+                  <button
+                    dsButton
+                    variant="secondary"
+                    size="small"
+                    type="button"
+                    [attr.aria-label]="
+                      'Change {name}' | text: { name: rule.name }
+                    "
+                    (click)="open.set(rule)"
+                  >
+                    {{ 'Change' | text }}
+                  </button>
+                  @if ($index) {
+                    <button
+                      dsButton
+                      variant="ghost"
+                      size="small"
+                      type="button"
+                      [disabled]="work.isBusy()"
+                      [attr.aria-label]="
+                        'Move {name} up' | text: { name: rule.name }
+                      "
+                      (click)="moveUp($index)"
+                    >
+                      {{ 'Move up' | text }}
+                    </button>
+                  }
+                  <button
+                    dsButton
+                    variant="ghost"
+                    size="small"
+                    type="button"
+                    [disabled]="work.isBusy()"
+                    [attr.aria-label]="
+                      'Remove {name}' | text: { name: rule.name }
+                    "
+                    (click)="remove(rule)"
+                  >
+                    {{ 'Remove' | text }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      } @else {
+        <ds-empty-state icon="tag" [heading]="'No rule yet' | text">
+          <p>
+            {{ 'Your prices only change when you change them.' | text }}
+          </p></ds-empty-state
+        >
+      }
+      <div class="do">
+        @if (canManage() && hasRoom()) {
+          <button dsButton type="button" (click)="add()">
+            {{ 'Add a rule' | text }}
+          </button>
+        }
+        <a
+          dsButton
+          variant="secondary"
+          coreMarketLink="selling/repricing/price-suggestions"
+          >{{ 'Look at our suggestions' | text }}</a
+        >
+      </div>
+    } @else if (rules.error()) {
+      <core-load-failure [error]="rules.error()" (retry)="rules.reload()" />
+    } @else {
+      <ds-loading-state like="card" [count]="2" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
