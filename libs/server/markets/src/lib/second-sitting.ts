@@ -1,4 +1,4 @@
-import { attribute } from './catalog-parts';
+import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,

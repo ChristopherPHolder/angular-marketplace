@@ -1,9 +1,10 @@
-import { attribute } from './catalog-parts';
+import { ticket } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   SHOPPING,
@@ -46,6 +47,7 @@ export const encoreRow: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
@@ -59,57 +61,7 @@ export const encoreRow: MarketDefinition = {
       'venues/*',
     ],
     catalog: {
-      ticket: {
-        label: 'Concert ticket',
-        attributes: [
-          attribute('genre', 'Genre', 'single-choice', {
-            options: ['Rock', 'Jazz', 'Electronic', 'Classical', 'Folk', 'Pop'],
-            filter: 'list',
-            onCard: true,
-            required: true,
-          }),
-          attribute('date', 'Date', 'date', {
-            filter: 'range',
-            onCard: true,
-            required: true,
-          }),
-          attribute('doors', 'Doors open', 'time', { group: 'The evening' }),
-          attribute('length', 'How long', 'duration', { group: 'The evening' }),
-          attribute('venue', 'Venue', 'person-or-company', {
-            settings: { who: 'company' },
-            group: 'The evening',
-          }),
-          attribute('city', 'City', 'place', { onCard: true }),
-          attribute('sample', 'What it sounds like', 'audio', {
-            group: 'The evening',
-          }),
-          attribute('seat', 'Seat', 'single-choice', {
-            options: ['Standing', 'Seated', 'Balcony', 'Box'],
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('row', 'Row', 'number', { group: 'The seat' }),
-          attribute('together', 'Seats together', 'number', {
-            settings: { format: 'count' },
-            filter: 'range',
-            group: 'The seat',
-          }),
-          attribute('view', 'View', 'rating', { group: 'The seat' }),
-          attribute('face-value', 'Printed price', 'price'),
-          attribute('age', 'For ages', 'number-range', {
-            unit: 'years',
-            group: 'Getting in',
-          }),
-          attribute('step-free', 'Without steps', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'Getting in',
-          }),
-          attribute('kind', 'Kind of ticket', 'single-choice', {
-            options: ['On the phone', 'On paper'],
-            group: 'Getting in',
-          }),
-        ],
-      },
+      ticket,
     },
     navigation: [
       { label: 'Tonight', path: '', icon: 'home' },

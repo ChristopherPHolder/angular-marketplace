@@ -4,7 +4,10 @@ import { join } from 'node:path';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { makeWorld } from '@marketplace/sources/made-up/world';
 import { problemsOf } from '../testing/configuration-problems';
-import { optionProblemsOf } from '../testing/option-problems';
+import {
+  optionProblemsOf,
+  widgetOptionProblemsOf,
+} from '../testing/option-problems';
 import { readPlan } from '../testing/plan';
 import { expandModules } from './expand-modules';
 import { MarketDefinition, markets } from '@marketplace/server/markets';
@@ -23,6 +26,13 @@ describe('demo markets', () => {
     '$name gives layouts options they know',
     async ({ market }) => {
       expect(await optionProblemsOf(merge(market))).toEqual([]);
+    },
+  );
+
+  it.each(named)(
+    '$name gives the widgets of its kinds options they know',
+    async ({ market }) => {
+      expect(await widgetOptionProblemsOf(merge(market))).toEqual([]);
     },
   );
 

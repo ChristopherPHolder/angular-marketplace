@@ -1,9 +1,10 @@
-import { attribute } from './catalog-parts';
+import { shoe } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   SHOPPING,
@@ -50,6 +51,7 @@ export const solestead: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
@@ -63,75 +65,7 @@ export const solestead: MarketDefinition = {
       'account/loyalty',
     ],
     catalog: {
-      shoe: {
-        label: 'Sneakers',
-        attributes: [
-          attribute('kind', 'Kind', 'single-choice', {
-            options: ['Running', 'Basketball', 'Skate', 'Everyday', 'Trail'],
-            filter: 'list',
-            onCard: true,
-            required: true,
-          }),
-          attribute('brand', 'Brand', 'person-or-company', {
-            settings: { who: 'brand' },
-            filter: 'list',
-          }),
-          attribute('size', 'Size', 'size', {
-            options: [
-              '36',
-              '37',
-              '38',
-              '39',
-              '40',
-              '41',
-              '42',
-              '43',
-              '44',
-              '45',
-            ],
-            filter: 'list',
-            onCard: true,
-            required: true,
-          }),
-          attribute('width', 'Width', 'single-choice', {
-            options: ['Narrow', 'Normal', 'Wide'],
-            filter: 'list',
-          }),
-          attribute('colour', 'Colour', 'colour', { filter: 'list' }),
-          attribute('condition', 'Condition', 'grade', {
-            options: ['New with box', 'New without box', 'Worn once', 'Worn'],
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('released', 'Released', 'number', {
-            settings: { format: 'year' },
-            filter: 'range',
-          }),
-          attribute('retail-price', 'Price when new', 'price'),
-          attribute('upper', 'Upper', 'composition', { group: 'Made of' }),
-          attribute('sole', 'Sole', 'single-choice', {
-            options: ['Foam', 'Air', 'Gum rubber'],
-            group: 'Made of',
-            filter: 'list',
-          }),
-          attribute('weight', 'Weight of one shoe', 'measurement', {
-            unit: 'g',
-            group: 'Made of',
-          }),
-          attribute('box', 'Original box', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'What comes with it',
-          }),
-          attribute('laces', 'Spare laces', 'yes-or-no', {
-            group: 'What comes with it',
-          }),
-          attribute('style-code', 'Style code', 'text', {
-            settings: { format: 'code' },
-            group: 'Proof',
-          }),
-          attribute('checked', 'Checked by', 'certificate', { group: 'Proof' }),
-        ],
-      },
+      shoe,
     },
     navigation: [
       { label: 'New in', path: '', icon: 'home' },

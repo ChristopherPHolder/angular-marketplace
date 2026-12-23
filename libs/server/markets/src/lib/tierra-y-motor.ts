@@ -1,9 +1,10 @@
-import { attribute } from './catalog-parts';
+import { attribute, tractor } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   TALKING,
@@ -49,6 +50,7 @@ export const tierraYMotor: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SELLING,
       ...TALKING,
       ...MEMBERS,
@@ -65,69 +67,7 @@ export const tierraYMotor: MarketDefinition = {
       'account/organizations',
     ],
     catalog: {
-      tractor: {
-        label: 'Tractores',
-        attributes: [
-          attribute('brand', 'Marca', 'person-or-company', {
-            settings: { who: 'brand' },
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('year', 'Año', 'number', {
-            settings: { format: 'year' },
-            filter: 'range',
-            onCard: true,
-            required: true,
-          }),
-          attribute('operating-hours', 'Horas de trabajo', 'measurement', {
-            unit: 'h',
-            filter: 'range',
-            onCard: true,
-            required: true,
-          }),
-          attribute('power', 'Potencia', 'measurement', {
-            unit: 'hp',
-            filter: 'range',
-            onCard: true,
-          }),
-          attribute('drive', 'Tracción', 'single-choice', {
-            options: ['Dos ruedas', 'Cuatro ruedas', 'Orugas'],
-            filter: 'list',
-          }),
-          attribute('gearbox', 'Cambio', 'single-choice', {
-            options: ['Manual', 'Automático', 'Continuo'],
-            filter: 'list',
-          }),
-          attribute('fuel-tank', 'Depósito', 'measurement', { unit: 'l' }),
-          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
-          attribute('dimensions', 'Medidas', 'dimensions', { unit: 'cm' }),
-          attribute('tyres', 'Estado de los neumáticos', 'number', {
-            settings: { format: 'percent' },
-            group: 'Estado',
-          }),
-          attribute('condition', 'Estado general', 'grade', {
-            options: ['Nuevo', 'Muy bueno', 'Bueno', 'Para reparar'],
-            filter: 'list',
-            group: 'Estado',
-          }),
-          attribute('last-service', 'Última revisión', 'date', {
-            group: 'Estado',
-          }),
-          attribute('serial', 'Número de serie', 'text', {
-            settings: { format: 'code' },
-            group: 'Papeles',
-          }),
-          attribute('certificates', 'Certificados', 'certificate', {
-            group: 'Papeles',
-            options: ['Inspección técnica', 'Homologación'],
-          }),
-          attribute('dealer', 'Concesionario', 'person-or-company', {
-            settings: { who: 'company' },
-            group: 'Venta',
-          }),
-          attribute('phone', 'Teléfono', 'phone-number', { group: 'Venta' }),
-        ],
-      },
+      tractor,
       'farm-implement': {
         label: 'Aperos',
         attributes: [

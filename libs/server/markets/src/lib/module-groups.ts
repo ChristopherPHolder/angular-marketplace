@@ -27,6 +27,15 @@ export const SHOPPING = [
   'orders/*',
 ] as const;
 
+/** What the widgets of a kind of product need, see `@marketplace/server/kinds`. */
+export const PRODUCT = [
+  'product/facts',
+  'product/labels',
+  'product/records',
+  'product/scales',
+  'product/checklists',
+] as const;
+
 /** Who is behind the market. */
 export const COMPANY = ['company-site/home', 'company-site/about'] as const;
 
