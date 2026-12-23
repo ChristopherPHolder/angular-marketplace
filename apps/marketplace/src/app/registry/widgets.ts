@@ -202,6 +202,12 @@ export const widgets: readonly WidgetDefinition[] = [
         'profile',
       ],
       checklists: ['what-is-included', 'requirements'],
+      compatibility: [
+        'fits-mine',
+        'space-check',
+        'combination-check',
+        'code-lookup',
+      ],
     },
     () => import('./widgets/product').then((m) => m.loads),
   ),

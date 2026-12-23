@@ -165,6 +165,22 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/checklists/widget-requirements').then(
       (m) => m.requirementsSettings,
     ),
+  'product/compatibility/fits-mine': () =>
+    import('@marketplace/product/compatibility/widget-fits-mine').then(
+      (m) => m.fitsMineSettings,
+    ),
+  'product/compatibility/space-check': () =>
+    import('@marketplace/product/compatibility/widget-space-check').then(
+      (m) => m.spaceCheckSettings,
+    ),
+  'product/compatibility/combination-check': () =>
+    import('@marketplace/product/compatibility/widget-combination-check').then(
+      (m) => m.combinationCheckSettings,
+    ),
+  'product/compatibility/code-lookup': () =>
+    import('@marketplace/product/compatibility/widget-code-lookup').then(
+      (m) => m.codeLookupSettings,
+    ),
   'company-site/home/opening': () =>
     import('@marketplace/company-site/home/widget-opening').then(
       (m) => m.openingSettings,

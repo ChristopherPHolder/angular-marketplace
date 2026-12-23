@@ -2613,6 +2613,30 @@
       "@marketplace/product/checklists/widget-what-is-included": [
         "./libs/product/checklists/widget-what-is-included/src/index.ts"
       ],
+      "@marketplace/product/compatibility/data-access": [
+        "./libs/product/compatibility/data-access/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/feature-add-a-thing": [
+        "./libs/product/compatibility/feature-add-a-thing/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/feature-my-things": [
+        "./libs/product/compatibility/feature-my-things/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/feature-shell": [
+        "./libs/product/compatibility/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/widget-code-lookup": [
+        "./libs/product/compatibility/widget-code-lookup/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/widget-combination-check": [
+        "./libs/product/compatibility/widget-combination-check/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/widget-fits-mine": [
+        "./libs/product/compatibility/widget-fits-mine/src/index.ts"
+      ],
+      "@marketplace/product/compatibility/widget-space-check": [
+        "./libs/product/compatibility/widget-space-check/src/index.ts"
+      ],
       "@marketplace/product/facts/widget-amount-breakdown": [
         "./libs/product/facts/widget-amount-breakdown/src/index.ts"
       ],
