@@ -48,6 +48,13 @@ describe(createDemoWorkflowRunSource, () => {
     expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
   });
 
+  it('says in words what each step did', async () => {
+    const { items } = await setup().list({ pageSize: 200 });
+
+    const names = items.flatMap(({ steps }) => steps.map(({ name }) => name));
+    expect(names.filter((name) => /^[a-z]/.test(name))).toEqual([]);
+  });
+
   it('finds them in the order asked for, and leaves out what is missing', async () => {
     const found = await setup().find(['demo:2', '1', 'demo:9999']);
 

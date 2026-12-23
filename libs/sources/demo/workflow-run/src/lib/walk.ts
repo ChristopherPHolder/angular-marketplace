@@ -3,10 +3,12 @@ import type {
   WorkflowRunStep,
 } from '@marketplace/entities/workflow-run/model';
 import type { Chance, WorldWorkflow } from '@marketplace/sources/made-up/world';
+import { STEP_NAMES } from './step-names';
 import type { Known } from './what-happened';
 
 interface FlowStep {
   readonly id: string;
+  readonly name?: string;
   readonly type: string;
   readonly uses?: string;
   readonly settings: Readonly<Record<string, unknown>>;
@@ -50,13 +52,13 @@ export function walk(
   let step: FlowStep | undefined = steps[0];
   const at = () => new Date(time).toISOString();
   while (step) {
-    const { id, type, uses, settings }: FlowStep = step;
+    const { id, name, type, uses, settings }: FlowStep = step;
     const milliseconds =
       type === 'action' ? chance.between(60, 900) : chance.between(2, 12);
     const attempts = type === 'action' && chance.happens(0.06) ? 2 : 1;
     const base = {
       stepId: id,
-      name: uses ?? type,
+      name: name ?? (uses && STEP_NAMES[uses]) ?? STEP_NAMES[type] ?? type,
       type,
       startedAt: at(),
       milliseconds,
