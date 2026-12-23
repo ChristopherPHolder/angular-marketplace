@@ -15,14 +15,12 @@
             [schema]="schema"
             [value]="values()"
             [submitLabel]="'Save the rules' | text"
-            [busy]="isSaving()"
+            [busy]="saving.isBusy()"
             (valueChange)="change($event)"
             (submitted)="save($event)"
           />
-          @if (hasFailed()) {
-            <p class="failed" role="alert">
-              {{ 'We couldn’t save the rules. Please try again.' | text }}
-            </p>
+          @if (saving.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
           }
         </section>
         <div class="effects">

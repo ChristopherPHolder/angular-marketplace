@@ -18,8 +18,8 @@ h2 {
   font: 600 1.25rem / 1.3 var(--font-heading);
 }
 
-.failed {
-  color: var(--color-danger);
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
 }
 
 @media (width >= 64rem) {
