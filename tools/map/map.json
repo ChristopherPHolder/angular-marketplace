@@ -5044,7 +5044,8 @@
         "errors",
         "navigation",
         "session",
-        "experiments"
+        "experiments",
+        "localization"
       ],
       "interactions": ["appearing-on-screen"],
       "components": [

@@ -1,0 +1,101 @@
+<button
+  dsButton
+  variant="ghost"
+  size="small"
+  type="button"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  {{ 'Arrange this page' | text }}
+</button>
+
+@if (isOpen()) {
+  <section class="panel" [attr.aria-label]="'Arrange this page' | text">
+    <ul>
+      @for (
+        entry of widgets();
+        track entry.widget;
+        let first = $first, last = $last
+      ) {
+        <li>
+          <label>
+            <input
+              type="checkbox"
+              [checked]="entry.isShown"
+              (change)="show(entry.widget, $any($event.target).checked)"
+            />
+            {{ entry.label | text }}
+          </label>
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [disabled]="first"
+            [attr.aria-label]="'Move {name} up' | text: { name: entry.label }"
+            (click)="move(entry.widget, -1)"
+          >
+            ↑
+          </button>
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [disabled]="last"
+            [attr.aria-label]="'Move {name} down' | text: { name: entry.label }"
+            (click)="move(entry.widget, 1)"
+          >
+            ↓
+          </button>
+        </li>
+      }
+    </ul>
+
+    @for (saved of own().saved; track saved.name) {
+      <div class="saved">
+        <button
+          dsButton
+          variant="secondary"
+          size="small"
+          type="button"
+          (click)="use(saved.name)"
+        >
+          {{ saved.name }}
+        </button>
+        <button
+          dsButton
+          variant="ghost"
+          size="small"
+          type="button"
+          [attr.aria-label]="'Delete {name}' | text: { name: saved.name }"
+          (click)="forget(saved.name)"
+        >
+          ✕
+        </button>
+      </div>
+    }
+
+    <form (submit)="keep($event)">
+      <label>
+        {{ 'Save this arrangement as' | text }}
+        <input
+          type="text"
+          maxlength="40"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+      </label>
+      <button dsButton size="small" type="submit">{{ 'Save' | text }}</button>
+      <button
+        dsButton
+        variant="ghost"
+        size="small"
+        type="button"
+        (click)="reset()"
+      >
+        {{ 'Back to the usual' | text }}
+      </button>
+    </form>
+  </section>
+}

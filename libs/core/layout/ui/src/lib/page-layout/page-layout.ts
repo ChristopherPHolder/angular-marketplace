@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ViewEncapsulation,
+  booleanAttribute,
   computed,
   contentChildren,
   inject,
@@ -13,6 +14,7 @@ import {
 import {
   MarketStore,
   PageConfiguration,
+  PersonalStore,
   Slots,
 } from '@marketplace/core/configuration/util';
 import {
@@ -29,11 +31,14 @@ import {
   hasContent,
   onlyOf,
   planPage,
+  readOwnLayout,
   readTemplate,
+  rearrange,
   widgetsOf,
 } from '@marketplace/core/layout/util';
 import { PageState } from '@marketplace/core/page-state/util';
 import { PageContext } from '@marketplace/core/widgets/util';
+import { ArrangePage } from '../arrange-page/arrange-page';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
 import { Section } from '../section/section';
@@ -67,7 +72,14 @@ type FilledSlot = Pick<LayoutSlot, 'only' | 'isSingle'> & {
  */
 @Component({
   selector: 'core-page-layout',
-  imports: [LayoutOutlet, LayoutPart, NgTemplateOutlet, Only, Section],
+  imports: [
+    ArrangePage,
+    LayoutOutlet,
+    LayoutPart,
+    NgTemplateOutlet,
+    Only,
+    Section,
+  ],
   templateUrl: './page-layout.html',
   styleUrl: './page-layout.css',
   // Its CSS also hides what a template or an arrangement put around a widget.
@@ -81,6 +93,7 @@ export class PageLayout {
   private readonly conditions = inject(Conditions);
   private readonly sections = inject(SectionLoader);
   private readonly listingTypes = inject(ListingTypeLoader);
+  private readonly personal = inject(PersonalStore);
 
   /** Such as `listing-details`. */
   readonly page = input.required<string>();
@@ -88,6 +101,8 @@ export class PageLayout {
   readonly context = input<PageContext>({});
   /** The kind of listing it is about, once that is known. */
   readonly listingType = input<string>();
+  /** Lets people hide and reorder its widgets, such as on a dashboard. */
+  readonly canArrange = input(false, { transform: booleanAttribute });
 
   /** For the page itself. What it brings gets it with `readFromPage()`. */
   readonly state = inject(PageState);
@@ -132,7 +147,8 @@ export class PageLayout {
     },
   });
 
-  private readonly plan = computed(() => {
+  /** As the market has it, for whoever looks. */
+  protected readonly marketPlan = computed(() => {
     const known = this.known();
     const added = this.ofTheListing();
     return planPage(
@@ -141,6 +157,14 @@ export class PageLayout {
       (when) => this.conditions.hold(when, this.listingType()),
     );
   });
+
+  /** With what they, or their group, hid or moved. */
+  private readonly plan = computed(() =>
+    rearrange(
+      this.marketPlan(),
+      readOwnLayout(this.personal.read(`layout:${this.page()}`).values),
+    ),
+  );
 
   /** What the code itself brings, by the slots there are. */
   private readonly brought = computed(() => {

@@ -1,5 +1,5 @@
 import { Injector, Service, inject, signal, untracked } from '@angular/core';
-import { Condition } from '@marketplace/core/configuration/util';
+import { Condition, PersonalStore } from '@marketplace/core/configuration/util';
 import { Experiments } from '@marketplace/core/experiments/util';
 import { Session, SessionUser } from '@marketplace/core/session/util';
 import { PageClock } from './page-clock';
@@ -25,6 +25,7 @@ export class Conditions {
   private readonly injector = inject(Injector);
   private readonly experiments = inject(Experiments);
   private readonly viewer = signal<Viewer>({});
+  private readonly personal = inject(PersonalStore);
 
   /** @param listingType the kind of listing the page is about, once it is known */
   hold(when: Condition | undefined, listingType?: string): boolean {
@@ -57,7 +58,15 @@ export class Conditions {
     if (who === 'visitor') return undefined;
     if (!who) {
       const user = this.session.user();
-      return user && audiences ? { ...user, audiences } : user;
+      if (!user) return undefined;
+      // The groups an operator put them in count as audiences too.
+      return {
+        ...user,
+        audiences: audiences ?? [
+          ...(user.audiences ?? []),
+          ...this.personal.groupIds(),
+        ],
+      };
     }
     return {
       permissions: [],
