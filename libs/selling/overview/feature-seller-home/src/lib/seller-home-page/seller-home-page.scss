@@ -4,6 +4,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--space) * 4);
+  margin-block-end: calc(var(--space) * 6);
 }
 h1,
 h2,
