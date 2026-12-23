@@ -1,123 +1,239 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'home/my-projects': () =>
     import('@marketplace/projects/home/widget-my-projects').then(
       (m) => m.MyProjectsWidget,
     ),
-  'home/at-risk': () =>
-    import('@marketplace/projects/home/widget-at-risk').then(
-      (m) => m.AtRiskWidget,
-    ),
+  'home/at-risk': preset('records/explorer/record-list', {
+    kind: 'project',
+    title: 'At risk',
+    empty: 'Every project is on course',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'paused' }],
+    link: 'projects/home/project-page',
+    whenEmpty: 'say',
+  }),
   'home/due-this-week': () =>
     import('@marketplace/projects/home/widget-due-this-week').then(
       (m) => m.DueThisWeekWidget,
     ),
-  'boards/in-progress': () =>
-    import('@marketplace/projects/boards/widget-in-progress').then(
-      (m) => m.InProgressWidget,
-    ),
-  'boards/blocked-cards': () =>
-    import('@marketplace/projects/boards/widget-blocked-cards').then(
-      (m) => m.BlockedCardsWidget,
-    ),
-  'boards/cycle-time': () =>
-    import('@marketplace/projects/boards/widget-cycle-time').then(
-      (m) => m.CycleTimeWidget,
-    ),
+  'boards/in-progress': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'In progress',
+    empty: 'Nobody is working on anything',
+    as: 'grid',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'doing' }],
+    link: 'projects/boards/work-board',
+    whenEmpty: 'say',
+  }),
+  'boards/blocked-cards': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Blocked cards',
+    empty: 'Nothing is blocked',
+    as: 'rows',
+    sort: 'createdAt',
+    filters: [{ name: 'status', value: 'waiting' }],
+    link: 'projects/boards/work-board',
+    whenEmpty: 'say',
+  }),
+  'boards/cycle-time': preset('records/explorer/record-breakdown', {
+    kind: 'task',
+    title: 'Cards by state',
+    empty: 'The board is empty',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Cards',
+    whenEmpty: 'say',
+  }),
   'milestones/next-milestone': () =>
     import('@marketplace/projects/milestones/widget-next-milestone').then(
       (m) => m.NextMilestoneWidget,
     ),
-  'milestones/slipping': () =>
-    import('@marketplace/projects/milestones/widget-slipping').then(
-      (m) => m.SlippingWidget,
-    ),
+  'milestones/slipping': preset('records/explorer/record-list', {
+    kind: 'goal',
+    title: 'Slipping',
+    empty: 'Nothing is slipping',
+    as: 'table',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'at-risk' }],
+    link: 'projects/milestones/milestone',
+    whenEmpty: 'say',
+  }),
   'milestones/completed': () =>
     import('@marketplace/projects/milestones/widget-completed').then(
       (m) => m.CompletedWidget,
     ),
-  'resources/overbooked': () =>
-    import('@marketplace/projects/resources/widget-overbooked').then(
-      (m) => m.OverbookedWidget,
-    ),
-  'resources/free-capacity': () =>
-    import('@marketplace/projects/resources/widget-free-capacity').then(
-      (m) => m.FreeCapacityWidget,
-    ),
-  'resources/upcoming-leave': () =>
-    import('@marketplace/projects/resources/widget-upcoming-leave').then(
-      (m) => m.UpcomingLeaveWidget,
-    ),
-  'time-on-projects/unlogged-days': () =>
-    import('@marketplace/projects/time-on-projects/widget-unlogged-days').then(
-      (m) => m.UnloggedDaysWidget,
-    ),
+  'resources/overbooked': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'People with a full plate',
+    empty: 'Nobody is overbooked',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'projects/resources/person-s-allocation',
+    whenEmpty: 'say',
+  }),
+  'resources/free-capacity': preset('records/explorer/record-breakdown', {
+    kind: 'user',
+    title: 'Who we have',
+    empty: 'There is nobody',
+    by: 'role',
+    partLabel: 'Role',
+    valueLabel: 'People',
+    whenEmpty: 'say',
+  }),
+  'resources/upcoming-leave': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'Not yet joined',
+    empty: 'Everybody is here',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'invited' }],
+    link: 'projects/resources/person-s-allocation',
+    whenEmpty: 'say',
+  }),
+  'time-on-projects/unlogged-days': preset('records/explorer/record-list', {
+    kind: 'time-entry',
+    title: 'Still being recorded',
+    empty: 'Every day is written down',
+    as: 'rows',
+    sort: 'startedAt',
+    filters: [{ name: 'status', value: 'running' }],
+    link: 'projects/time-on-projects/hour-record',
+    whenEmpty: 'say',
+  }),
   'time-on-projects/budget-of-hours': () =>
     import(
       '@marketplace/projects/time-on-projects/widget-budget-of-hours'
     ).then((m) => m.BudgetOfHoursWidget),
-  'time-on-projects/top-projects': () =>
-    import('@marketplace/projects/time-on-projects/widget-top-projects').then(
-      (m) => m.TopProjectsWidget,
-    ),
-  'risks/high-risks': () =>
-    import('@marketplace/projects/risks/widget-high-risks').then(
-      (m) => m.HighRisksWidget,
-    ),
-  'risks/overdue-actions': () =>
-    import('@marketplace/projects/risks/widget-overdue-actions').then(
-      (m) => m.OverdueActionsWidget,
-    ),
+  'time-on-projects/top-projects': preset('records/explorer/record-breakdown', {
+    kind: 'project',
+    title: 'Spend by project state',
+    empty: 'There are no projects',
+    by: 'status',
+    sum: 'spent',
+    partLabel: 'State',
+    valueLabel: 'Spent',
+    whenEmpty: 'say',
+  }),
+  'risks/high-risks': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'High risks',
+    empty: 'No risk is high',
+    as: 'table',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'projects/risks/risk',
+    whenEmpty: 'say',
+  }),
+  'risks/overdue-actions': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Actions past due',
+    empty: 'Every action is on time',
+    as: 'rows',
+    sort: 'answerBy',
+    filters: [{ name: 'status', value: 'waiting' }],
+    link: 'projects/risks/risk',
+    whenEmpty: 'say',
+  }),
   'risks/new-risks': () =>
     import('@marketplace/projects/risks/widget-new-risks').then(
       (m) => m.NewRisksWidget,
     ),
-  'change-requests/waiting-decision': () =>
-    import(
-      '@marketplace/projects/change-requests/widget-waiting-decision'
-    ).then((m) => m.WaitingDecisionWidget),
-  'change-requests/cost-added': () =>
-    import('@marketplace/projects/change-requests/widget-cost-added').then(
-      (m) => m.CostAddedWidget,
-    ),
-  'change-requests/time-added': () =>
-    import('@marketplace/projects/change-requests/widget-time-added').then(
-      (m) => m.TimeAddedWidget,
-    ),
-  'project-budgets/over-budget': () =>
-    import('@marketplace/projects/project-budgets/widget-over-budget').then(
-      (m) => m.OverBudgetWidget,
-    ),
+  'change-requests/waiting-decision': preset('records/explorer/record-list', {
+    kind: 'form',
+    title: 'Waiting for a decision',
+    empty: 'Every request is decided',
+    as: 'table',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'projects/change-requests/project-change',
+    whenEmpty: 'say',
+  }),
+  'change-requests/cost-added': preset('records/explorer/record-breakdown', {
+    kind: 'project',
+    title: 'Budget by state',
+    empty: 'Nothing has a budget',
+    by: 'status',
+    sum: 'budget',
+    partLabel: 'State',
+    valueLabel: 'Budget',
+    whenEmpty: 'say',
+  }),
+  'change-requests/time-added': preset('records/explorer/record-breakdown', {
+    kind: 'form',
+    title: 'Requests by state',
+    empty: 'Nothing was requested',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Requests',
+    whenEmpty: 'say',
+  }),
+  'project-budgets/over-budget': preset('records/explorer/record-list', {
+    kind: 'budget',
+    title: 'Budgets to watch',
+    empty: 'Every budget holds',
+    as: 'table',
+    sort: '-spent',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'projects/project-budgets/project-budget',
+    whenEmpty: 'say',
+  }),
   'project-budgets/remaining': () =>
     import('@marketplace/projects/project-budgets/widget-remaining').then(
       (m) => m.RemainingWidget,
     ),
-  'project-budgets/commitments': () =>
-    import('@marketplace/projects/project-budgets/widget-commitments').then(
-      (m) => m.CommitmentsWidget,
-    ),
+  'project-budgets/commitments': preset('records/explorer/record-breakdown', {
+    kind: 'budget',
+    title: 'Committed by team',
+    empty: 'Nothing is committed',
+    by: 'team',
+    sum: 'amount',
+    partLabel: 'Team',
+    valueLabel: 'Amount',
+    whenEmpty: 'say',
+  }),
   'meetings/next-meeting': () =>
     import('@marketplace/projects/meetings/widget-next-meeting').then(
       (m) => m.NextMeetingWidget,
     ),
-  'meetings/open-actions': () =>
-    import('@marketplace/projects/meetings/widget-open-actions').then(
-      (m) => m.OpenActionsWidget,
-    ),
-  'meetings/missing-minutes': () =>
-    import('@marketplace/projects/meetings/widget-missing-minutes').then(
-      (m) => m.MissingMinutesWidget,
-    ),
+  'meetings/open-actions': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Open actions',
+    empty: 'Every action is done',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'open' }],
+    whenEmpty: 'say',
+  }),
+  'meetings/missing-minutes': preset('records/explorer/record-list', {
+    kind: 'document',
+    title: 'Minutes to finish',
+    empty: 'Minutes are all written',
+    as: 'rows',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'projects/meetings/meeting-record',
+    whenEmpty: 'say',
+  }),
   'templates/popular-template': () =>
     import('@marketplace/projects/templates/widget-popular-template').then(
       (m) => m.PopularTemplateWidget,
     ),
-  'templates/average-duration': () =>
-    import('@marketplace/projects/templates/widget-average-duration').then(
-      (m) => m.AverageDurationWidget,
-    ),
+  'templates/average-duration': preset('records/explorer/record-breakdown', {
+    kind: 'project',
+    title: 'Projects by state',
+    empty: 'There are no projects',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Projects',
+    whenEmpty: 'say',
+  }),
   'templates/checklists': () =>
     import('@marketplace/projects/templates/widget-checklists').then(
       (m) => m.ChecklistsWidget,
@@ -126,24 +242,46 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/projects/vendors-on-projects/widget-deliverables-due'
     ).then((m) => m.DeliverablesDueWidget),
-  'vendors-on-projects/unpaid-work': () =>
-    import('@marketplace/projects/vendors-on-projects/widget-unpaid-work').then(
-      (m) => m.UnpaidWorkWidget,
-    ),
-  'vendors-on-projects/vendor-rating': () =>
-    import(
-      '@marketplace/projects/vendors-on-projects/widget-vendor-rating'
-    ).then((m) => m.VendorRatingWidget),
+  'vendors-on-projects/unpaid-work': preset('records/explorer/record-list', {
+    kind: 'contract',
+    title: 'Contracts in review',
+    empty: 'Nothing waits',
+    as: 'table',
+    sort: 'startsAt',
+    filters: [{ name: 'status', value: 'review' }],
+    whenEmpty: 'say',
+  }),
+  'vendors-on-projects/vendor-rating': preset('records/explorer/record-list', {
+    kind: 'supplier',
+    title: 'Vendors on projects',
+    empty: 'No vendor is approved',
+    as: 'grid',
+    sort: '-onTime',
+    filters: [{ name: 'status', value: 'approved' }],
+    link: 'projects/vendors-on-projects/project-vendor',
+    whenEmpty: 'say',
+  }),
   'lessons/recent-lessons': () =>
     import('@marketplace/projects/lessons/widget-recent-lessons').then(
       (m) => m.RecentLessonsWidget,
     ),
-  'lessons/themes': () =>
-    import('@marketplace/projects/lessons/widget-themes').then(
-      (m) => m.ThemesWidget,
-    ),
-  'lessons/unreviewed': () =>
-    import('@marketplace/projects/lessons/widget-unreviewed').then(
-      (m) => m.UnreviewedWidget,
-    ),
+  'lessons/themes': preset('records/explorer/record-breakdown', {
+    kind: 'article',
+    title: 'Lessons by topic',
+    empty: 'No lessons were written',
+    by: 'topic',
+    partLabel: 'Topic',
+    valueLabel: 'Lessons',
+    whenEmpty: 'say',
+  }),
+  'lessons/unreviewed': preset('records/explorer/record-list', {
+    kind: 'article',
+    title: 'Lessons to review',
+    empty: 'Everything is reviewed',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'projects/lessons/lesson',
+    whenEmpty: 'say',
+  }),
 };
