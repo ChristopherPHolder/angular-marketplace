@@ -78,6 +78,22 @@ export type ChangeListener = (
   market: AreaMarket,
 ) => void | Promise<void>;
 
+/** What somebody wants to do on a page. Nothing of it is stored yet. */
+export interface MarketWish {
+  readonly kind: string;
+  /** Nothing, when it is new. */
+  readonly before?: MarketItem;
+  /** Nothing, when it goes away. */
+  readonly changes?: Body;
+  readonly by: Visitor;
+}
+
+/** Fails to refuse. Answers what is stored instead, or nothing to leave it as it is. */
+export type ChangeCheck = (
+  wish: MarketWish,
+  market: AreaMarket,
+) => Body | undefined | Promise<Body | undefined>;
+
 export interface AreaPluginOptions {
   /** The same object for every request to a market, so it can be a key. */
   readonly marketOf: (request: FastifyRequest) => AreaMarket;
@@ -89,6 +105,12 @@ export interface AreaPluginOptions {
    * is heard as well, so it needs an end: after a few in a row nobody hears it.
    */
   readonly listen: (listener: ChangeListener) => void;
+  /**
+   * Has a say before somebody makes, changes or removes something of this kind on
+   * a page, for rules that depend on the market or on what is in it. Who may
+   * touch it at all was checked before. Areas themselves aren't asked.
+   */
+  readonly check: (kind: string, check: ChangeCheck) => void;
 }
 
 /** The routes of an area, in its own library `<area>/server`. */

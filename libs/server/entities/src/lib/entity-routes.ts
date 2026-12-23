@@ -17,6 +17,7 @@ import {
   countListings,
 } from '@marketplace/server/open-market';
 import { Visitor, requireSignedIn } from '@marketplace/server/session';
+import { ChangeChecks } from './change-checks';
 import { EntityAccess, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
 import { withOwnMessages } from './own-messages';
@@ -36,6 +37,8 @@ export interface EntityChange {
 
 export interface EntityRoutesOptions {
   readonly onChange?: (change: EntityChange) => void;
+  /** Who else may refuse something before it is stored. */
+  readonly checks?: ChangeChecks;
 }
 
 export interface EntityAddress {
@@ -54,7 +57,7 @@ const itemParams = {
 /** `/:entities` and `/:entities/:id`, the same for all of them. */
 export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
   app,
-  { onChange = () => undefined },
+  { onChange = () => undefined, checks = new ChangeChecks() },
 ) => {
   app.get<{
     Params: Pick<EntityAddress, 'entities'>;
@@ -136,7 +139,16 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const { kind, access, visitor, market, data, facts } =
         openEntity(request);
       const seller = await sellerOf(data, listingIn(request.body));
-      const draft = withOwnMessages(access.sign(request.body, seller), visitor);
+      const signed = withOwnMessages(
+        access.sign(request.body, seller),
+        visitor,
+      );
+      const draft = await checks.ask({
+        market,
+        kind,
+        changes: signed,
+        visitor,
+      });
       if (kind === 'listing') await checkSelling(market, draft);
       const category = await data.catalogNameOf(draft['categoryId']);
       const item = await data.create(kind, draft, { ...facts, category });
@@ -166,11 +178,18 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const { kind, access, visitor, market, data } = openEntity(request);
       const before = await visibleItem(data, kind, request.params.id, access);
       await access.checkChange(before, request.body);
-      const changes = withOwnMessages(
+      const cleaned = withOwnMessages(
         access.clean(request.body),
         visitor,
         before,
       );
+      const changes = await checks.ask({
+        market,
+        kind,
+        before,
+        changes: cleaned,
+        visitor,
+      });
       if (kind === 'listing') await checkSelling(market, changes, before);
       const item = await data.change(kind, before.id, changes);
       market.history.changed(
@@ -189,6 +208,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const { kind, access, visitor, market, data } = openEntity(request);
       const item = await visibleItem(data, kind, request.params.id, access);
       await access.checkChange(item, {});
+      await checks.ask({ market, kind, before: item, visitor });
       await data.remove(kind, item.id);
       market.history.removed({
         kind,

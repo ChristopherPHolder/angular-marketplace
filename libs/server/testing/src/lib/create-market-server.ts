@@ -112,14 +112,17 @@ export async function createMarketServer(
 }
 
 /** Two small markets that differ in nothing but their name. */
-export const madeUpMarkets = (sources?: SourceRoutes): MarketDefinition[] =>
+export const madeUpMarkets = (
+  sources?: SourceRoutes,
+  modules: readonly string[] = [],
+): MarketDefinition[] =>
   ['sneakers', 'homes'].map((market) => ({
     description: `Made up ${market}`,
     preset: { name: 'clean shop', about: '', configuration: {} },
     configuration: {
       market,
       name: market,
-      modules: ['purchase/bag'],
+      modules: ['purchase/bag', ...modules],
       texts: { Bag: 'Basket' },
     },
     sources,

@@ -6,8 +6,8 @@ import { Person } from '@marketplace/server/session';
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
  * has no shop yet. The others work for the market: Dora with people, Elif and
  * Finn in the studio, Gita only looks, Hugo has two small desks, Iris the help
- * desk with its logs, Jonas hands out what has to be approved, and Kian looks
- * after workflows. Fay is everybody who only tries it: several people share
+ * desk with its logs, Jonas hands out what has to be approved, Kian looks
+ * after workflows, and Lena writes articles. Fay is everybody who only tries it: several people share
  * that account.
  */
 export const people = {
@@ -109,6 +109,11 @@ export const people = {
       'automation.workflows.manage',
       'automation.runs.view',
     ],
+  },
+  lena: {
+    id: 'demo:lena',
+    name: 'Lena',
+    permissions: ['content.articles.view', 'content.articles.manage'],
   },
 } satisfies Record<string, Person>;
 

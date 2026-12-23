@@ -1,16 +1,18 @@
-import fastify from 'fastify';
+import fastify, { FastifyPluginAsync } from 'fastify';
 import { onTestFinished } from 'vitest';
 import {
   ConfigurationLayer,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
-import { HttpError, sendError } from '@marketplace/server/http';
+import { Body, HttpError, sendError } from '@marketplace/server/http';
 import {
   AreaMarket,
   AreaPlugin,
+  ChangeCheck,
   ChangeListener,
   MarketChange,
   MarketItem,
+  MarketWish,
   registerAreaPlugins,
 } from '@marketplace/server/plugins';
 import {
@@ -43,6 +45,7 @@ export async function createPluginServer(
   const sessions = new SessionStore();
   const told: { to: string; topic: string }[] = [];
   const listeners: ChangeListener[] = [];
+  const checks: { kind: string; check: ChangeCheck }[] = [];
   const audited: { who?: string; did: string; toWhat: string }[] = [];
   const market: AreaMarket = {
     configuration: mergeConfiguration(
@@ -72,7 +75,19 @@ export async function createPluginServer(
     marketOf: () => market,
     markets: () => [market],
     listen: (hear) => listeners.push(hear),
+    check: (kind, check) => checks.push({ kind, check }),
   });
+  await app.register(
+    pagesOf(market, async (kind, wish) => {
+      let { changes } = wish;
+      for (const one of checks.filter((check) => check.kind === kind)) {
+        changes =
+          (await one.check({ kind, ...wish, changes }, market)) ?? changes;
+      }
+      return changes ?? {};
+    }),
+    { prefix: '/areas/area/pages' },
+  );
   onTestFinished(() => app.close());
   await app.ready();
 
@@ -103,6 +118,35 @@ export async function createPluginServer(
     data: market.data,
   };
 }
+
+/**
+ * What a page writes: `put('/pages/article/demo:1', { title: 'Hello' })`. Only the
+ * plugin itself is asked. Who may touch a kind at all is up to the real server.
+ */
+const pagesOf =
+  (
+    { data }: AreaMarket,
+    ask: (kind: string, wish: Omit<MarketWish, 'kind'>) => Promise<Body>,
+  ): FastifyPluginAsync =>
+  async (app) => {
+    app.post<{ Params: { kind: string }; Body: Body }>(
+      '/:kind',
+      async ({ params: { kind }, body, visitor }) =>
+        data.create(
+          kind,
+          await ask(kind, { changes: body, by: visitor }),
+          visitor,
+        ),
+    );
+    app.put<{ Params: { kind: string; id: string }; Body: Body }>(
+      '/:kind/:id',
+      async ({ params: { kind, id }, body, visitor }) => {
+        const before = await data.findOne(kind, id);
+        const changes = await ask(kind, { before, changes: body, by: visitor });
+        return data.change(kind, id, changes, visitor);
+      },
+    );
+  };
 
 /** In memory. What a plugin writes is there afterwards. */
 function itemsOf(

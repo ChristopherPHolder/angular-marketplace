@@ -1,5 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import {
+  ChangeChecks,
   ChangeListeners,
   EntityChange,
   entityRoutes,
@@ -46,6 +47,7 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
     forAreas.set(market, known);
     return known;
   };
+  const checks = new ChangeChecks();
   await registerAreaPlugins(app, areaPlugins, {
     marketOf: ({ market }) => areaMarketOf(market),
     markets: () => [...markets.values()].map(areaMarketOf),
@@ -53,11 +55,15 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
       listeners.add(({ market, visitor, ...change }) =>
         hear({ ...change, by: visitor }, areaMarketOf(market)),
       ),
+    check: (kind, check) =>
+      checks.add(kind, ({ market, visitor, ...wish }) =>
+        check({ ...wish, by: visitor }, areaMarketOf(market)),
+      ),
   });
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
   await app.register(historyRoutes, { prefix: '/history' });
   await app.register(versionRoutes);
   await app.register(searchRoutes, { indexes });
-  await app.register(entityRoutes, { onChange: announce });
+  await app.register(entityRoutes, { onChange: announce, checks });
 };
