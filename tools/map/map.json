@@ -608,6 +608,7 @@
     {
       "name": "selling",
       "purpose": "Run a business on the marketplace",
+      "server": { "core": ["authentication"] },
       "core": [],
       "parts": ["due", "device preview", "listing choice", "stage tabs"],
       "partsAbout": ["listing"],
@@ -624,8 +625,10 @@
           "pages": ["start selling", "business details"],
           "widgets": ["setup checklist"],
           "uses": [],
-          "entities": ["seller"],
+          "entities": ["seller", "listing"],
           "util": true,
+          "core": ["authentication", "session"],
+          "needs": ["localization", "permissions", "processes", "tables"],
           "access": "signed-in"
         },
         {
@@ -748,8 +751,10 @@
           "pages": ["team", "team roles"],
           "widgets": [],
           "uses": [],
-          "entities": ["user"],
-          "util": true
+          "entities": [],
+          "util": true,
+          "core": ["authentication", "session"],
+          "needs": ["localization", "permissions"]
         },
         {
           "name": "plans",
