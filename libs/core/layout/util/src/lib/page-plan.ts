@@ -1,4 +1,5 @@
 import {
+  Condition,
   OF_THE_LISTING,
   Options,
   PageConfiguration,
@@ -20,11 +21,21 @@ export interface PagePlan {
 export interface SectionPlan {
   readonly arrangement: string;
   readonly options: Options;
-  readonly widgets: readonly WidgetPlacement[];
+  readonly widgets: readonly PlannedWidget[];
+  /** Those inside of it. */
+  readonly sections: readonly SectionPlan[];
+  readonly label?: string;
+  readonly onPhone?: 'first' | 'last';
   /** Different from every other one on the page, and the same whatever comes before it. */
   readonly name: string;
   /** It comes with the kind of listing the page is about. */
   readonly isOfTheListing?: boolean;
+}
+
+export interface PlannedWidget {
+  /** Different from every other one on the page, whatever else is there. */
+  readonly id: string;
+  readonly placement: WidgetPlacement;
 }
 
 export interface TemplateName {
@@ -47,19 +58,21 @@ const PAGE_KINDS: readonly LayoutKind[] = [
  *
  * @param added what the kind of listing on the page brings for each slot. It
  *   stands where the market marked the place, or comes last.
+ * @param holds whether something is for whoever looks. Without it, all of it is.
  */
 export function planPage(
   { template, options = {}, slots }: PageConfiguration,
   added: Slots = {},
+  holds: (when: Condition | undefined) => boolean = () => true,
 ): PagePlan {
   const names = new Set([...Object.keys(slots), ...Object.keys(added)]);
   const planned = [...names]
     .map((slot) => {
       const own = (slots[slot] ?? []).map((section, index) =>
-        planSection(section, `${slot}-${index}`),
+        planSection(section, `${slot}-${index}`, holds),
       );
       const others = (added[slot] ?? []).map((section, index) => ({
-        ...planSection(section, `${slot}-${OF_THE_LISTING}-${index}`),
+        ...planSection(section, `${slot}-${OF_THE_LISTING}-${index}`, holds),
         isOfTheListing: true,
       }));
       const marked = own.findIndex(
@@ -67,10 +80,7 @@ export function planPage(
       );
       const at = marked < 0 ? own.length : marked;
       const sections = own.toSpliced(at, 0, ...others);
-      return [
-        slot,
-        sections.filter(({ widgets }) => widgets.length > 0),
-      ] as const;
+      return [slot, sections.filter(hasContent)] as const;
     })
     .filter(([, sections]) => sections.length > 0);
   return {
@@ -91,10 +101,44 @@ export function fitSlots(slots: Slots, known: readonly string[]): Slots {
 }
 
 function planSection(
-  { arrange, options = {}, widgets }: Section,
+  {
+    arrange,
+    options = {},
+    widgets,
+    sections = [],
+    label,
+    onPhone,
+    when,
+  }: Section,
   name: string,
+  holds: (when: Condition | undefined) => boolean,
 ): SectionPlan {
-  return { name, arrangement: arrange, options, widgets };
+  const isThere = holds(when);
+  return {
+    name,
+    arrangement: arrange,
+    options,
+    label,
+    onPhone,
+    // Counted before anything is left out, so the names stay the same.
+    widgets: widgets
+      .map((placement, index) => ({ id: `${name}-${index}`, placement }))
+      .filter(({ placement }) => isThere && holds(placement.when)),
+    sections: sections
+      .map((one, index) => planSection(one, `${name}-s${index}`, holds))
+      .filter((one) => isThere && hasContent(one)),
+  };
+}
+
+export const hasContent = ({ widgets, sections }: SectionPlan) =>
+  widgets.length + sections.length > 0;
+
+/** Every widget of a section, with those further inside. */
+export function widgetsOf(section: SectionPlan): readonly WidgetPlacement[] {
+  return [
+    ...section.widgets.map(({ placement }) => placement),
+    ...section.sections.flatMap(widgetsOf),
+  ];
 }
 
 /**

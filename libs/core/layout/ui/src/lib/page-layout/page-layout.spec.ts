@@ -40,6 +40,7 @@ import {
 } from '@marketplace/core/widgets/testing';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { FrameLayout } from '../frame-layout/frame-layout';
+import { signIn } from '@marketplace/core/session/testing';
 import { Slot } from '../slot/slot';
 import { PageLayout } from './page-layout';
 
@@ -204,6 +205,66 @@ describe(PageLayout, () => {
     });
 
     await expect.poll(() => read('main')).toBe('Comet demo:1 price');
+  });
+
+  it('draws sections inside of a section, such as columns in a tab', async () => {
+    mountPage({
+      main: [
+        {
+          arrange: 'tabs',
+          widgets: [GALLERY],
+          sections: [
+            { arrange: 'boxes', label: 'All of it', widgets: [PRICE, SEATS] },
+            { arrange: 'tabs', widgets: [GONE] },
+          ],
+        },
+      ],
+    });
+
+    await expect
+      .poll(() => read('main'))
+      .toMatch(
+        /^Comet \[Gallery: demo:1\] \[All of it: demo:1 price ?Row 4\]$/,
+      );
+  });
+
+  it('shows what is for somebody once they sign in, and leaves the rest alone', async () => {
+    mountPage({
+      main: [
+        {
+          arrange: 'tabs',
+          widgets: [{ ...PRICE, when: { signedIn: true } }, GALLERY],
+        },
+      ],
+    });
+    await userEvent.click(await screen.findByRole('button'));
+    await expect.poll(() => read('main')).toBe('Comet [Gallery: opened]');
+
+    signIn();
+
+    await expect
+      .poll(() => read('main'))
+      .toBe('Comet [What it costs: demo:1 price] [Gallery: opened]');
+  });
+
+  it('shows what stands in for a widget this app does not have', async () => {
+    mountPage({
+      main: [{ arrange: 'tabs', widgets: [{ ...GONE, fallback: PRICE }] }],
+    });
+
+    await expect.poll(() => read('main')).toContain('demo:1 price');
+  });
+
+  it('marks what comes first on a phone, for the CSS to move it', async () => {
+    mountPage({
+      main: [
+        { arrange: 'boxes', widgets: [GALLERY] },
+        { arrange: 'boxes', widgets: [PRICE], onPhone: 'first' },
+      ],
+    });
+
+    await expect.poll(() => read('main')).toMatch(/demo:1 ?demo:1 price$/);
+    expect(namesOf('main')).toEqual(['', '', 'core-first-on-phone', '']);
   });
 
   it('leaves no gap for widgets with nothing to show', async () => {

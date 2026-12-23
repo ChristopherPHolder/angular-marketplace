@@ -69,6 +69,33 @@ describe(WidgetHost, () => {
     expect(readPage()).toBe('');
   });
 
+  it('draws what stands in for a widget that is missing or breaks', async () => {
+    const { reported } = mountHost({
+      widget: 'listing/details/gone',
+      label: 'Papers',
+      fallback: {
+        widget: 'listing/details/broken',
+        fallback: { widget: 'listing/details/documents' },
+      },
+    });
+
+    await expect.poll(readPage).toBe('Papers: none');
+    expect(reported).toEqual(['widget listing/details/broken: No pictures']);
+  });
+
+  it('loads what stands in only once it is needed', async () => {
+    mountHost({
+      widget: 'listing/details/broken',
+      fallback: { widget: 'listing/details/late' },
+    });
+    const registry = TestBed.inject(WidgetRegistryFake);
+
+    await expect.poll(() => registry.getPreloaded()).toHaveLength(1);
+    registry.setWidgets({ 'listing/details/late': Late });
+
+    await expect.poll(readPage).toBe('Here I am');
+  });
+
   it('counts a view once somebody can see it', async () => {
     const scrollIntoView = stubVisibility();
     mountHost({ widget: 'listing/details/gallery', design: 'grid' });
@@ -159,6 +186,9 @@ class Broken {
     throw new Error('No pictures');
   }
 }
+
+@Component({ selector: 'core-late', template: 'Here I am' })
+class Late {}
 
 @Component({
   selector: 'core-documents',

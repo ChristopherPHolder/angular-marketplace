@@ -18,8 +18,65 @@ describe(planPage, () => {
       }),
     ).toMatchObject({
       template: { name: 'compact' },
-      slots: { main: [{ arrangement: 'swiper', options: {}, widgets: [map] }] },
+      slots: {
+        main: [{ arrangement: 'swiper', widgets: [{ placement: map }] }],
+      },
     });
+  });
+
+  it('keeps sections inside of others, and none that are empty', () => {
+    const map = { widget: 'listing/location/map' };
+    const main = [
+      {
+        arrange: 'tabs',
+        widgets: [],
+        sections: [
+          { arrange: 'stack', widgets: [] },
+          { arrange: 'columns', label: 'Where it is', widgets: [map] },
+        ],
+      },
+      {
+        arrange: 'tabs',
+        widgets: [],
+        sections: [{ arrange: 'stack', widgets: [] }],
+      },
+    ];
+
+    const { slots } = planPage({ template: 'compact', slots: { main } });
+
+    expect(slots['main']).toHaveLength(1);
+    expect(slots['main'][0].sections).toMatchObject([
+      {
+        name: 'main-0-s1',
+        label: 'Where it is',
+        widgets: [{ id: 'main-0-s1-0', placement: map }],
+      },
+    ]);
+  });
+
+  it('leaves out what is not for this person, without renaming the others', () => {
+    const main = [
+      {
+        arrange: 'stack',
+        widgets: [
+          { widget: 'a/a/one', when: { signedIn: true } },
+          { widget: 'a/a/two' },
+        ],
+      },
+      {
+        arrange: 'stack',
+        when: { signedIn: true },
+        widgets: [{ widget: 'a/a/three' }],
+      },
+    ];
+    const page = { template: 'compact', slots: { main } };
+
+    const { slots } = planPage(page, {}, (when) => !when?.signedIn);
+
+    expect(slots['main']).toHaveLength(1);
+    expect(slots['main'][0].widgets).toEqual([
+      { id: 'main-0-1', placement: { widget: 'a/a/two' } },
+    ]);
   });
 
   it('lets a page say which kind of template it means', () => {
@@ -83,7 +140,7 @@ describe('what the kind of listing brings', () => {
     return Object.entries(slots)
       .map(([slot, sections]) => {
         const widgets = sections.flatMap((section) => section.widgets);
-        return `${slot}: ${widgets.map(({ widget }) => widget).join(', ')}`;
+        return `${slot}: ${widgets.map(({ placement }) => placement.widget).join(', ')}`;
       })
       .join('; ');
   }

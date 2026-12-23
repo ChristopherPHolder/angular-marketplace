@@ -14,9 +14,9 @@ import {
   MarketStore,
   PageConfiguration,
   Slots,
-  WidgetPlacement,
 } from '@marketplace/core/configuration/util';
 import {
+  Conditions,
   LayoutRegistry,
   LayoutSlot,
   LayoutSlots,
@@ -24,13 +24,16 @@ import {
   Only,
   PageStarts,
   SLOT_NAMES,
+  SectionLoader,
   fitSlots,
+  hasContent,
   onlyOf,
   planPage,
   readTemplate,
+  widgetsOf,
 } from '@marketplace/core/layout/util';
 import { PageState } from '@marketplace/core/page-state/util';
-import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
+import { PageContext } from '@marketplace/core/widgets/util';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
 import { Section } from '../section/section';
@@ -75,7 +78,8 @@ export class PageLayout {
   private readonly market = inject(MarketStore);
   private readonly starts = inject(PageStarts);
   private readonly layouts = inject(LayoutRegistry);
-  private readonly widgets = inject(WidgetRegistry);
+  private readonly conditions = inject(Conditions);
+  private readonly sections = inject(SectionLoader);
   private readonly listingTypes = inject(ListingTypeLoader);
 
   /** Such as `listing-details`. */
@@ -131,7 +135,11 @@ export class PageLayout {
   private readonly plan = computed(() => {
     const known = this.known();
     const added = this.ofTheListing();
-    return planPage(this.arranged(), known ? fitSlots(added, known) : added);
+    return planPage(
+      this.arranged(),
+      known ? fitSlots(added, known) : added,
+      (when) => this.conditions.hold(when, this.listingType()),
+    );
   });
 
   /** What the code itself brings, by the slots there are. */
@@ -156,12 +164,12 @@ export class PageLayout {
     return [...new Set(names)]
       .map((name) => {
         const sections = (slots[name] ?? [])
-          .map((plan) => ({
-            plan,
-            widgets: plan.widgets.filter((placement) => this.exists(placement)),
-          }))
-          .filter(({ widgets }) => widgets.length)
-          .map((section) => ({ ...section, only: onlyOf(section.widgets) }));
+          .map((plan) => this.sections.drawable(plan))
+          .filter(hasContent)
+          .map((plan) => {
+            const widgets = widgetsOf(plan);
+            return { plan, widgets, only: onlyOf(widgets) };
+          });
         const mine = brought.filter(
           (slot) =>
             slot.name === name &&
@@ -224,9 +232,13 @@ export class PageLayout {
       },
       loader: ({ params }) => this.listingTypes.load(params),
     });
-  }
-
-  private exists({ widget }: WidgetPlacement): boolean {
-    return this.widgets.find(widget) !== undefined;
+    // What wasn't for this person when the page opened, and is now.
+    resource({
+      params: () => {
+        const sections = Object.values(this.plan().slots).flat();
+        return this.sections.isReady(sections) ? undefined : sections;
+      },
+      loader: ({ params }) => this.sections.load(params),
+    });
   }
 }

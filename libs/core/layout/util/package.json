@@ -2,9 +2,12 @@
   "name": "@marketplace/core/layout/util",
   "version": "0.0.1",
   "peerDependencies": {
+    "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/experiments/util": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1"
   },
   "sideEffects": false,

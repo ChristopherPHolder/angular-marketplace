@@ -6,8 +6,7 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/errors/util": "0.0.1",
-    "@marketplace/core/layout/util": "0.0.1",
-    "@marketplace/core/widgets/util": "0.0.1"
+    "@marketplace/core/layout/util": "0.0.1"
   },
   "sideEffects": false,
   "private": true

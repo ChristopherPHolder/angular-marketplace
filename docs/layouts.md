@@ -65,6 +65,68 @@ flowchart TB
 }
 ```
 
+### Sections inside of sections
+
+A section can hold other sections after its widgets, up to four deep. For the arrangement around it, a section is one thing more: a tab, a column, a slide.
+
+```mermaid
+flowchart TB
+  subgraph tabs["Section, <b>tabs</b>"]
+    direction LR
+    d["Description"] ~~~ r["Reviews"]
+    subgraph columns["Section, <b>columns</b>, label: Where it is"]
+      direction LR
+      m["Map"] ~~~ h["Opening hours"]
+    end
+    r ~~~ columns
+  end
+```
+
+```json
+{
+  "arrange": "tabs",
+  "widgets": [{ "widget": "listing/details/description" }],
+  "sections": [
+    {
+      "arrange": "columns",
+      "label": "Where it is",
+      "widgets": [{ "widget": "listing/location/map" }]
+    }
+  ]
+}
+```
+
+To put a widget after a section, give it a section of its own. Widgets themselves have no slots: what holds other things is an arrangement.
+
+### Who sees it, and when
+
+`when` on a widget or a section says for whom it is. All of it has to be true:
+
+| Condition          | Example                       | It is there                                                    |
+| ------------------ | ----------------------------- | -------------------------------------------------------------- |
+| `signedIn`         | `false`                       | only for visitors, such as a welcome                           |
+| `company`          | `true`                        | for people who act for a company                               |
+| `permission`       | `"listing.publish"`           | for people who may do this                                     |
+| `audiences`        | `["regulars"]`                | for groups of people. The backend decides who belongs to which |
+| `listingTypes`     | `["ticket"]`                  | on pages about these kinds of listing                          |
+| `from` and `until` | `"2026-11-27T08:00:00+01:00"` | between two moments, also on a page that stays open            |
+
+- **It protects nothing.** Everybody can read the configuration of a market. What somebody may do is decided on the server, as always.
+- What isn't for somebody isn't loaded either. It loads when that changes, such as after signing in, and everything around it stays as it is.
+- A condition with a mistake, or one this app doesn't know yet, shows the widget to **nobody**. Something for a few people must not turn up for all of them.
+- The browser starts with the time at which the server drew the page, so both draw the same. Then it goes on with its own.
+
+### When a widget is missing or breaks
+
+Nothing is drawn, and the page closes the gap. With a `fallback`, that takes its place: when the widget doesn't exist here, is switched off, couldn't be loaded, or breaks while it is drawn. A fallback can have one too.
+
+```json
+{
+  "widget": "discovery/recommendations/similar-listings",
+  "fallback": { "widget": "blocks/text/rich-text" }
+}
+```
+
 ### Before anybody arranges a page
 
 A page that is made of widgets says on its route how it starts, so it is complete without any setting:
@@ -152,6 +214,7 @@ Every layout has a phone design and a desktop design, and both are **the same co
 
 - **Frames and page templates** follow the window. **Arrangements and widgets** follow the space they get, so a widget in a narrow column gets its narrow form even on a large screen.
 - A market sets options for small space where it matters, such as `onPhone: swiper` or how many cards a swiper shows.
+- `onPhone: first` or `last` on a section moves it to that end of its slot on a phone. That is CSS: the page stays one HTML, and not every browser takes the keyboard along. Use it where the order says nothing, not to repair a page.
 - `only: phone` or `only: desktop` hides a widget on the other one. It is still in the page, so use it rarely.
 
 ## What keeps this working
