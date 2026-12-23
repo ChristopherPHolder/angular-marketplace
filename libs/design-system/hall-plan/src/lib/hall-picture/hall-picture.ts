@@ -12,7 +12,7 @@ import { isOn, partsOn } from '../places/places';
   template: `
     <svg role="img" [attr.aria-label]="label()" [attr.viewBox]="box()">
       @for (landmark of landmarks(); track landmark.id) {
-        <svg:g [dsHallLandmark]="landmark" />
+        <svg:g [dsHallLandmark]="landmark" [letters]="letters()" />
       }
       @for (part of parts(); track part.id) {
         <svg:g [dsHallPart]="part" names="none" [paint]="paint()" />
@@ -40,6 +40,10 @@ export class HallPicture {
 
   protected readonly box = computed(
     () => `0 0 ${this.plan().width} ${this.plan().depth}`,
+  );
+  /** Large enough to be read when the whole hall is as wide as a card. */
+  protected readonly letters = computed(
+    () => Math.max(this.plan().width, this.plan().depth) / 16,
   );
   protected readonly parts = computed(() => partsOn(this.plan(), this.floor()));
   protected readonly landmarks = computed(() =>
