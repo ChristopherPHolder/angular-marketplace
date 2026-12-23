@@ -51,7 +51,7 @@ figure {
 }
 figure core-media-image {
   overflow: hidden;
-  border-radius: var(--radius-large);
+  border-radius: var(--radius);
 }
 @container (width >= 60rem) {
   article {
