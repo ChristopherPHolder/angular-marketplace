@@ -59,6 +59,7 @@ export const MEMBERS = ['account/addresses'] as const;
 export const CONTENT = [
   'content/articles',
   'content/page-builder',
+  'content/pages',
   'content/media',
 ] as const;
 
