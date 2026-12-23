@@ -12,14 +12,16 @@
     @if (draft(); as draft) {
       <div class="beside">
         <section [attr.aria-label]="'Rules' | text">
-          <ds-slider
+          <ds-form-field
             [label]="'Somebody looks at it from so many points' | text"
-            [min]="5"
-            [max]="100"
-            [step]="5"
-            [value]="draft.lookFrom"
-            (valueChange)="setLookFrom($event)"
-          />
+            ><ds-slider
+              showValue
+              [min]="5"
+              [max]="100"
+              [step]="5"
+              [value]="draft.lookFrom"
+              (valueChange)="setLookFrom($event)"
+          /></ds-form-field>
           @for (rule of draft.rules; track rule.id) {
             <operations-rule-card
               [rule]="rule"

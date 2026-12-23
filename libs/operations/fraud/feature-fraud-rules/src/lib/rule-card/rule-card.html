@@ -27,14 +27,15 @@
     [value]="one.when"
     (valueChange)="setWhen($event)"
   />
-  <ds-slider
-    [label]="'Points' | text"
-    [min]="0"
-    [max]="100"
-    [step]="5"
-    [value]="one.points"
-    (valueChange)="change({ points: $event })"
-  />
+  <ds-form-field [label]="'Points' | text"
+    ><ds-slider
+      showValue
+      [min]="0"
+      [max]="100"
+      [step]="5"
+      [value]="one.points"
+      (valueChange)="change({ points: $event })"
+  /></ds-form-field>
 } @else {
   <p>{{ sentence() }}</p>
 }
