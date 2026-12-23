@@ -33,6 +33,9 @@ export function dataAccessFiles(at) {
     parts: [...parts, ...handlers],
     testing: [
       'core/api/testing',
+      ...(allEntities(domain).some(({ name }) => name === 'market')
+        ? ['entities/market/testing']
+        : []),
       'core/configuration/testing',
       'core/storage/testing',
       ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
