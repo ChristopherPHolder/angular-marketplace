@@ -11,10 +11,10 @@ This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/m
 ```mermaid
 flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
-  subgraph areas["40 areas"]
+  subgraph areas["49 areas"]
     direction LR
-    buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders<br/>business"]
-    selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising"]
+    buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders<br/>business<br/>procurement<br/>sourcing<br/>organization"]
+    selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising<br/>contract-pricing<br/>quoting<br/>recurring<br/>seller-success<br/>catalog-ops<br/>wholesale"]
     everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product<br/>company-site<br/>learning<br/>live"]
     market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations"]
     company["<b>Running the company</b><br/>warehouse<br/>fleet<br/>stores<br/>purchasing<br/>product-data<br/>customers<br/>finance<br/>compliance<br/>staff<br/>repairs<br/>saleroom<br/>content<br/>marketing<br/>automation<br/>documents<br/>venues"]
@@ -35,71 +35,80 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece                                                       | Part of              | Domains |   Pages | Widgets | Libraries |     Parts | Components |
-| ----------------------------------------------------------- | -------------------- | ------: | ------: | ------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |         1 |        67 |        109 |
-| [`search`](#search)                                         | Buying               |      11 |      13 |      28 |         1 |        74 |         96 |
-| [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |         1 |        79 |        116 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      20 |      22 |         1 |        80 |        116 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |         1 |        78 |        104 |
-| [`selling`](#selling)                                       | Selling              |      14 |      29 |      17 |        16 |       107 |        157 |
-| [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |         1 |        67 |         60 |
-| [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |         1 |        36 |         62 |
-| [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |         1 |        30 |         38 |
-| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |         1 |        64 |         94 |
-| [`account`](#account)                                       | For everyone         |      10 |      24 |      10 |         1 |        69 |        116 |
-| [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |         1 |        52 |         80 |
-| [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |         1 |        33 |         54 |
-| [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |         1 |        87 |         87 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      92 |         1 |       160 |        267 |
-| [`warehouse`](#warehouse)                                   | Running the company  |      10 |      22 |       9 |         1 |        62 |        106 |
-| [`fleet`](#fleet)                                           | Running the company  |      10 |      22 |       8 |         1 |        61 |        105 |
-| [`stores`](#stores)                                         | Running the company  |      10 |      21 |       8 |         1 |        60 |        101 |
-| [`purchasing`](#purchasing)                                 | Running the company  |      10 |      22 |       9 |         1 |        62 |        106 |
-| [`product-data`](#product-data)                             | Running the company  |      10 |      21 |       7 |         1 |        59 |         94 |
-| [`customers`](#customers)                                   | Running the company  |      10 |      22 |       7 |         1 |        60 |         98 |
-| [`finance`](#finance)                                       | Running the company  |      10 |      21 |      10 |         1 |        62 |        100 |
-| [`business`](#business)                                     | Buying               |       9 |      17 |       8 |         1 |        53 |         82 |
-| [`compliance`](#compliance)                                 | Running the company  |      10 |      24 |       8 |         1 |        63 |        107 |
-| [`staff`](#staff)                                           | Running the company  |      10 |      22 |       8 |         1 |        61 |        105 |
-| [`repairs`](#repairs)                                       | Running the company  |      10 |      20 |       8 |         1 |        59 |         91 |
-| [`saleroom`](#saleroom)                                     | Running the company  |      10 |      23 |       8 |         1 |        62 |        112 |
-| [`content`](#content)                                       | Running the company  |      15 |      36 |       7 |         1 |        94 |        172 |
-| [`marketing`](#marketing)                                   | Running the company  |      14 |      40 |      11 |         1 |        94 |        183 |
-| [`company-site`](#company-site)                             | For everyone         |      14 |      36 |      31 |         1 |        96 |        139 |
-| [`developers`](#developers)                                 | Running the platform |      12 |      27 |       6 |         1 |        70 |        123 |
-| [`automation`](#automation)                                 | Running the company  |      10 |      23 |       5 |         1 |        66 |        108 |
-| [`learning`](#learning)                                     | For everyone         |      10 |      21 |       6 |         1 |        58 |         96 |
-| [`documents`](#documents)                                   | Running the company  |      10 |      24 |       3 |         1 |        58 |        108 |
-| [`live`](#live)                                             | For everyone         |      10 |      18 |       5 |         1 |        54 |         92 |
-| [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |         1 |        85 |        155 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      55 |      22 |        22 |       139 |        292 |
-| [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |         1 |        39 |         40 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |         1 |        84 |        138 |
-| [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |         1 |        35 |         46 |
-| [Entities](connections.md#entities)                         |                      |     108 |         |         |       108 |       538 |        323 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        17 |       169 |            |
-| [Core](core.md)                                             |                      |      40 |         |         |        40 |       127 |        128 |
-| [Fields](components.md#fields)                              |                      |      34 |         |         |         1 |        35 |        238 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |         1 |        62 |        119 |
-| [Interactions](layouts.md#interactions)                     |                      |         |         |         |         1 |        18 |            |
-| Design system                                               |                      |         |         |         |         1 |        94 |        282 |
-| Toolkit                                                     |                      |         |         |         |         1 |        13 |            |
-| Shell                                                       |                      |         |         |         |         1 |        10 |         11 |
-| Server                                                      |                      |         |         |         |         1 |        32 |            |
-| **Total**                                                   |                      | **651** | **875** | **562** |   **248** | **3,877** |  **5,574** |
+| Piece                                                       | Part of              | Domains |    Pages | Widgets | Libraries |     Parts | Components |
+| ----------------------------------------------------------- | -------------------- | ------: | -------: | ------: | --------: | --------: | ---------: |
+| [`discovery`](#discovery)                                   | Buying               |      10 |       16 |      20 |         1 |        67 |        109 |
+| [`search`](#search)                                         | Buying               |      11 |       13 |      28 |         1 |        74 |         96 |
+| [`listing`](#listing)                                       | Buying               |      12 |       14 |      30 |         1 |        79 |        116 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |       20 |      22 |         1 |        80 |        116 |
+| [`orders`](#orders)                                         | Buying               |      11 |       20 |      12 |         1 |        78 |        104 |
+| [`selling`](#selling)                                       | Selling              |      14 |       29 |      17 |        16 |       107 |        157 |
+| [`insights`](#insights)                                     | Selling              |      13 |       22 |      17 |         1 |        67 |         60 |
+| [`earnings`](#earnings)                                     | Selling              |       6 |       13 |       4 |         1 |        36 |         62 |
+| [`advertising`](#advertising)                               | Selling              |       5 |        7 |       6 |         1 |        30 |         38 |
+| [`services`](#services)                                     | For everyone         |       8 |       15 |       9 |         1 |        64 |         94 |
+| [`account`](#account)                                       | For everyone         |      10 |       24 |      10 |         1 |        69 |        116 |
+| [`communication`](#communication)                           | For everyone         |       8 |       15 |      12 |         1 |        52 |         80 |
+| [`community`](#community)                                   | For everyone         |       5 |       12 |       5 |         1 |        33 |         54 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |        0 |      55 |         1 |        87 |         87 |
+| [`product`](#product)                                       | For everyone         |      25 |       31 |      92 |         1 |       160 |        267 |
+| [`warehouse`](#warehouse)                                   | Running the company  |      10 |       22 |       9 |         1 |        62 |        106 |
+| [`fleet`](#fleet)                                           | Running the company  |      10 |       22 |       8 |         1 |        61 |        105 |
+| [`stores`](#stores)                                         | Running the company  |      10 |       21 |       8 |         1 |        60 |        101 |
+| [`purchasing`](#purchasing)                                 | Running the company  |      10 |       22 |       9 |         1 |        62 |        106 |
+| [`product-data`](#product-data)                             | Running the company  |      10 |       21 |       7 |         1 |        59 |         94 |
+| [`customers`](#customers)                                   | Running the company  |      10 |       22 |       7 |         1 |        60 |         98 |
+| [`finance`](#finance)                                       | Running the company  |      10 |       21 |      10 |         1 |        62 |        100 |
+| [`business`](#business)                                     | Buying               |       9 |       17 |       8 |         1 |        53 |         82 |
+| [`compliance`](#compliance)                                 | Running the company  |      10 |       24 |       8 |         1 |        63 |        107 |
+| [`staff`](#staff)                                           | Running the company  |      10 |       22 |       8 |         1 |        61 |        105 |
+| [`repairs`](#repairs)                                       | Running the company  |      10 |       20 |       8 |         1 |        59 |         91 |
+| [`saleroom`](#saleroom)                                     | Running the company  |      10 |       23 |       8 |         1 |        62 |        112 |
+| [`content`](#content)                                       | Running the company  |      15 |       36 |       7 |         1 |        94 |        172 |
+| [`marketing`](#marketing)                                   | Running the company  |      14 |       40 |      11 |         1 |        94 |        183 |
+| [`company-site`](#company-site)                             | For everyone         |      14 |       36 |      31 |         1 |        96 |        139 |
+| [`developers`](#developers)                                 | Running the platform |      12 |       27 |       6 |         1 |        70 |        123 |
+| [`automation`](#automation)                                 | Running the company  |      10 |       23 |       5 |         1 |        66 |        108 |
+| [`learning`](#learning)                                     | For everyone         |      10 |       21 |       6 |         1 |        58 |         96 |
+| [`documents`](#documents)                                   | Running the company  |      10 |       24 |       3 |         1 |        58 |        108 |
+| [`live`](#live)                                             | For everyone         |      10 |       18 |       5 |         1 |        54 |         92 |
+| [`venues`](#venues)                                         | Running the company  |      14 |       32 |       4 |         1 |        85 |        155 |
+| [`studio`](#studio)                                         | Running a market     |      21 |       55 |      22 |        22 |       139 |        292 |
+| [`analytics`](#analytics)                                   | Running a market     |      11 |       16 |      12 |         1 |        39 |         40 |
+| [`operations`](#operations)                                 | Running a market     |      14 |       29 |       7 |         1 |        84 |        138 |
+| [`platform`](#platform)                                     | Running the platform |       6 |       10 |       6 |         1 |        35 |         46 |
+| [`procurement`](#procurement)                               | Buying               |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`sourcing`](#sourcing)                                     | Buying               |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`organization`](#organization)                             | Buying               |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`contract-pricing`](#contract-pricing)                     | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`quoting`](#quoting)                                       | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`recurring`](#recurring)                                   | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`seller-success`](#seller-success)                         | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`catalog-ops`](#catalog-ops)                               | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [`wholesale`](#wholesale)                                   | Selling              |      12 |       60 |      36 |         1 |       133 |        312 |
+| [Entities](connections.md#entities)                         |                      |     108 |          |         |       108 |       538 |        323 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |          |         |        17 |       169 |            |
+| [Core](core.md)                                             |                      |      40 |          |         |        40 |       127 |        128 |
+| [Fields](components.md#fields)                              |                      |      34 |          |         |         1 |        35 |        238 |
+| [Layouts](layouts.md)                                       |                      |       8 |          |         |         1 |        62 |        119 |
+| [Interactions](layouts.md#interactions)                     |                      |         |          |         |         1 |        18 |            |
+| Design system                                               |                      |         |          |         |         1 |        94 |        282 |
+| Toolkit                                                     |                      |         |          |         |         1 |        13 |            |
+| Shell                                                       |                      |         |          |         |         1 |        10 |         11 |
+| Server                                                      |                      |         |          |         |         1 |        32 |            |
+| **Total**                                                   |                      | **759** | **1415** | **886** |   **257** | **5,074** |  **8,382** |
 
-The parts import each other 51,376 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 71,782 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
-| `feature`      |   846 | A page opened by a route, or a few that always change together                   |
-| `widget`       |   562 | A self-contained piece that a layout can place on any page                       |
+| `feature`      |  1386 | A page opened by a route, or a few that always change together                   |
+| `widget`       |   886 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   383 | Presentational components                                                        |
-| `data-access`  |   555 | State and API calls                                                              |
-| `testing`      |   532 | Fakes and sample data for the tests of other parts                               |
-| `shell`        |   422 | A domain's routes, and how the app gives them an address                         |
-| `registration` |    42 | The names of what an area has, and where to load it                              |
+| `data-access`  |   663 | State and API calls                                                              |
+| `testing`      |   640 | Fakes and sample data for the tests of other parts                               |
+| `shell`        |   530 | A domain's routes, and how the app gives them an address                         |
+| `registration` |    51 | The names of what an area has, and where to load it                              |
 | `util`         |   222 | Types and plain functions                                                        |
 | `server`       |   200 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
@@ -1819,6 +1828,447 @@ flowchart LR
   platform --- platform_incidents["<b>incidents</b>"]
   platform_incidents --- platform_incidents_pages["incidents"]:::pages
   platform_incidents_pages --- platform_incidents_widgets["incident notice"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Procurement
+
+Buy for a company under its rules.
+
+```mermaid
+flowchart LR
+  procurement(["<b>procurement</b>"])
+  procurement --- procurement_home["<b>home</b>"]
+  procurement_home --- procurement_home_pages["my buying<br/>buying task<br/>start a purchase<br/>buying today<br/>hand over my tasks"]:::pages
+  procurement_home_pages --- procurement_home_widgets["waiting for me<br/>my open purchases<br/>buying shortcuts"]:::widgets
+  procurement --- procurement_guided-buying["<b>guided-buying</b>"]
+  procurement_guided-buying --- procurement_guided-buying_pages["buying guides<br/>buying guide<br/>ask for something new<br/>where to buy it<br/>suggest a guide"]:::pages
+  procurement_guided-buying_pages --- procurement_guided-buying_widgets["preferred choice<br/>off-contract warning<br/>guide finder"]:::widgets
+  procurement --- procurement_punchout["<b>punchout</b>"]
+  procurement_punchout --- procurement_punchout_pages["punchout sessions<br/>punchout session<br/>connect a buying system<br/>punchout health<br/>map buyer fields"]:::pages
+  procurement_punchout_pages --- procurement_punchout_widgets["failed transfers<br/>connected buyers<br/>last session"]:::widgets
+  procurement --- procurement_hosted-catalogs["<b>hosted-catalogs</b>"]
+  procurement_hosted-catalogs --- procurement_hosted-catalogs_pages["hosted catalogs<br/>hosted catalog<br/>upload a catalog<br/>catalog coverage<br/>map catalog columns"]:::pages
+  procurement_hosted-catalogs_pages --- procurement_hosted-catalogs_widgets["catalogs to renew<br/>price changes<br/>upload state"]:::widgets
+  procurement --- procurement_purchase-lists["<b>purchase-lists</b>"]
+  procurement_purchase-lists --- procurement_purchase-lists_pages["shared purchase lists<br/>purchase list<br/>build a purchase list<br/>list usage<br/>share a purchase list"]:::pages
+  procurement_purchase-lists_pages --- procurement_purchase-lists_widgets["my usual items<br/>list total<br/>unavailable entries"]:::widgets
+  procurement --- procurement_blanket-orders["<b>blanket-orders</b>"]
+  procurement_blanket-orders --- procurement_blanket-orders_pages["blanket orders<br/>blanket order<br/>set up a blanket order<br/>blanket consumption<br/>call off a quantity"]:::pages
+  procurement_blanket-orders_pages --- procurement_blanket-orders_widgets["quantity left<br/>next call-off<br/>expiring blankets"]:::widgets
+  procurement --- procurement_goods-receipt["<b>goods-receipt</b>"]
+  procurement_goods-receipt --- procurement_goods-receipt_pages["expected receipts<br/>goods receipt<br/>record a receipt<br/>receiving accuracy<br/>report a short delivery"]:::pages
+  procurement_goods-receipt_pages --- procurement_goods-receipt_widgets["arriving today<br/>unconfirmed receipts<br/>damaged goods"]:::widgets
+  procurement --- procurement_invoice-matching["<b>invoice-matching</b>"]
+  procurement_invoice-matching --- procurement_invoice-matching_pages["invoices to match<br/>match result<br/>resolve a mismatch<br/>matching rate<br/>set tolerances"]:::pages
+  procurement_invoice-matching_pages --- procurement_invoice-matching_widgets["mismatch count<br/>discount deadlines<br/>blocked value"]:::widgets
+  procurement --- procurement_purchase-cards["<b>purchase-cards</b>"]
+  procurement_purchase-cards --- procurement_purchase-cards_pages["purchase cards<br/>purchase card<br/>request a card<br/>card spending<br/>change a card limit"]:::pages
+  procurement_purchase-cards_pages --- procurement_purchase-cards_widgets["card balance<br/>missing receipts<br/>declined payments"]:::widgets
+  procurement --- procurement_delivery-points["<b>delivery-points</b>"]
+  procurement_delivery-points --- procurement_delivery-points_pages["delivery points<br/>delivery point<br/>add a delivery point<br/>delivery point usage<br/>book a delivery slot"]:::pages
+  procurement_delivery-points_pages --- procurement_delivery-points_widgets["my delivery point<br/>gate instructions<br/>next arrivals"]:::widgets
+  procurement --- procurement_buyer-intake["<b>buyer-intake</b>"]
+  procurement_buyer-intake --- procurement_buyer-intake_pages["intake requests<br/>intake request<br/>new intake request<br/>intake turnaround<br/>route an intake request"]:::pages
+  procurement_buyer-intake_pages --- procurement_buyer-intake_widgets["request status<br/>stuck requests<br/>request types"]:::widgets
+  procurement --- procurement_savings["<b>savings</b>"]
+  procurement_savings --- procurement_savings_pages["savings projects<br/>savings project<br/>log a saving<br/>savings pipeline<br/>validate a saving"]:::pages
+  procurement_savings_pages --- procurement_savings_widgets["savings this year<br/>target gap<br/>top categories"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Sourcing
+
+Find suppliers and make them compete.
+
+```mermaid
+flowchart LR
+  sourcing(["<b>sourcing</b>"])
+  sourcing --- sourcing_home["<b>home</b>"]
+  sourcing_home --- sourcing_home_pages["sourcing events<br/>sourcing event<br/>start a sourcing event<br/>sourcing overview<br/>clone a sourcing event"]:::pages
+  sourcing_home_pages --- sourcing_home_widgets["events closing soon<br/>unanswered suppliers<br/>my events"]:::widgets
+  sourcing --- sourcing_requests-for-information["<b>requests-for-information</b>"]
+  sourcing_requests-for-information --- sourcing_requests-for-information_pages["information requests<br/>information request<br/>write an information request<br/>response rate<br/>score the answers"]:::pages
+  sourcing_requests-for-information_pages --- sourcing_requests-for-information_widgets["answers pending<br/>top respondents<br/>closing date"]:::widgets
+  sourcing --- sourcing_requests-for-proposal["<b>requests-for-proposal</b>"]
+  sourcing_requests-for-proposal --- sourcing_requests-for-proposal_pages["proposal requests<br/>proposal request<br/>write a proposal request<br/>proposal comparison<br/>evaluate a proposal"]:::pages
+  sourcing_requests-for-proposal_pages --- sourcing_requests-for-proposal_widgets["weighted ranking<br/>evaluator progress<br/>clarification queue"]:::widgets
+  sourcing --- sourcing_reverse-auctions["<b>reverse-auctions</b>"]
+  sourcing_reverse-auctions --- sourcing_reverse-auctions_pages["reverse auctions<br/>reverse auction<br/>set up a reverse auction<br/>auction savings<br/>invite bidders to compete"]:::pages
+  sourcing_reverse-auctions_pages --- sourcing_reverse-auctions_widgets["live lowest bid<br/>auction clock<br/>participants online"]:::widgets
+  sourcing --- sourcing_supplier-discovery["<b>supplier-discovery</b>"]
+  sourcing_supplier-discovery --- sourcing_supplier-discovery_pages["supplier search results<br/>supplier candidate<br/>describe what you need<br/>market coverage<br/>invite a candidate"]:::pages
+  sourcing_supplier-discovery_pages --- sourcing_supplier-discovery_widgets["new candidates<br/>shortlist size<br/>regional spread"]:::widgets
+  sourcing --- sourcing_qualification["<b>qualification</b>"]
+  sourcing_qualification --- sourcing_qualification_pages["qualification queue<br/>qualification file<br/>send a qualification questionnaire<br/>qualification status<br/>approve a supplier for spend"]:::pages
+  sourcing_qualification_pages --- sourcing_qualification_widgets["expiring certificates<br/>files to review<br/>approved share"]:::widgets
+  sourcing --- sourcing_scorecards["<b>scorecards</b>"]
+  sourcing_scorecards --- sourcing_scorecards_pages["supplier scorecards<br/>supplier scorecard<br/>rate a supplier<br/>scorecard trends<br/>plan an improvement"]:::pages
+  sourcing_scorecards_pages --- sourcing_scorecards_widgets["lowest scores<br/>score movement<br/>reviews due"]:::widgets
+  sourcing --- sourcing_awards["<b>awards</b>"]
+  sourcing_awards --- sourcing_awards_pages["award decisions<br/>award decision<br/>propose an award<br/>award savings<br/>split an award"]:::pages
+  sourcing_awards_pages --- sourcing_awards_widgets["awaiting sign-off<br/>awarded value<br/>unsuccessful bidders"]:::widgets
+  sourcing --- sourcing_category-plans["<b>category-plans</b>"]
+  sourcing_category-plans --- sourcing_category-plans_pages["category plans<br/>category plan<br/>draft a category plan<br/>spend by category<br/>review a category plan"]:::pages
+  sourcing_category-plans_pages --- sourcing_category-plans_widgets["plans due<br/>category spend<br/>supplier concentration"]:::widgets
+  sourcing --- sourcing_supplier-portal["<b>supplier-portal</b>"]
+  sourcing_supplier-portal --- sourcing_supplier-portal_pages["orders from buyers<br/>buyer order<br/>confirm a buyer order<br/>supplier overview<br/>announce a shipment"]:::pages
+  sourcing_supplier-portal_pages --- sourcing_supplier-portal_widgets["unconfirmed orders<br/>payment status<br/>document requests"]:::widgets
+  sourcing --- sourcing_supplier-changes["<b>supplier-changes</b>"]
+  sourcing_supplier-changes --- sourcing_supplier-changes_pages["change requests<br/>change request<br/>request a data change<br/>change volume<br/>verify a bank change"]:::pages
+  sourcing_supplier-changes_pages --- sourcing_supplier-changes_widgets["risky changes<br/>pending verification<br/>turnaround time"]:::widgets
+  sourcing --- sourcing_spend-analysis["<b>spend-analysis</b>"]
+  sourcing_spend-analysis --- sourcing_spend-analysis_pages["spend records<br/>spend breakdown<br/>upload spend data<br/>spend cube<br/>classify spend"]:::pages
+  sourcing_spend-analysis_pages --- sourcing_spend-analysis_widgets["maverick spend<br/>top suppliers<br/>classified share"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Organization
+
+Run a buying company and its people.
+
+```mermaid
+flowchart LR
+  organization(["<b>organization</b>"])
+  organization --- organization_home["<b>home</b>"]
+  organization_home --- organization_home_pages["company accounts<br/>company account<br/>register a subsidiary<br/>organization overview<br/>merge two accounts"]:::pages
+  organization_home_pages --- organization_home_widgets["members joining<br/>account health<br/>setup steps"]:::widgets
+  organization --- organization_units["<b>units</b>"]
+  organization_units --- organization_units_pages["business units<br/>business unit<br/>add a business unit<br/>organization chart<br/>move a unit"]:::pages
+  organization_units_pages --- organization_units_widgets["unit switcher<br/>units without approver<br/>unit spending"]:::widgets
+  organization --- organization_members["<b>members</b>"]
+  organization_members --- organization_members_pages["company members<br/>company member<br/>invite a member<br/>member activity<br/>change member access"]:::pages
+  organization_members_pages --- organization_members_widgets["my colleagues<br/>inactive members<br/>invite status"]:::widgets
+  organization --- organization_roles["<b>roles</b>"]
+  organization_roles --- organization_roles_pages["company roles<br/>company role<br/>create a company role<br/>permission coverage<br/>assign a role in bulk"]:::pages
+  organization_roles_pages --- organization_roles_widgets["my permissions<br/>roles without holders<br/>risky combinations"]:::widgets
+  organization --- organization_approval-rules["<b>approval-rules</b>"]
+  organization_approval-rules --- organization_approval-rules_pages["approval rules<br/>approval rule<br/>write an approval rule<br/>approval paths<br/>test an approval rule"]:::pages
+  organization_approval-rules_pages --- organization_approval-rules_widgets["who approves this<br/>rule conflicts<br/>slow approvals"]:::widgets
+  organization --- organization_spending-limits["<b>spending-limits</b>"]
+  organization_spending-limits --- organization_spending-limits_pages["spending limits<br/>spending limit<br/>set a spending limit<br/>limit usage<br/>request a higher limit"]:::pages
+  organization_spending-limits_pages --- organization_spending-limits_widgets["my remaining limit<br/>near the limit<br/>raise requests"]:::widgets
+  organization --- organization_delegations["<b>delegations</b>"]
+  organization_delegations --- organization_delegations_pages["delegations<br/>delegation<br/>hand over approvals<br/>delegation calendar<br/>end a delegation"]:::pages
+  organization_delegations_pages --- organization_delegations_widgets["who covers for whom<br/>starting soon<br/>my delegation"]:::widgets
+  organization --- organization_payment-terms["<b>payment-terms</b>"]
+  organization_payment-terms --- organization_payment-terms_pages["payment terms<br/>payment term<br/>request payment terms<br/>credit overview<br/>submit credit documents"]:::pages
+  organization_payment-terms_pages --- organization_payment-terms_widgets["credit left<br/>overdue total<br/>next due date"]:::widgets
+  organization --- organization_tax-exemptions["<b>tax-exemptions</b>"]
+  organization_tax-exemptions --- organization_tax-exemptions_pages["exemption certificates<br/>exemption certificate<br/>upload a certificate<br/>exemption coverage<br/>renew a certificate"]:::pages
+  organization_tax-exemptions_pages --- organization_tax-exemptions_widgets["certificates expiring<br/>covered regions<br/>review state"]:::widgets
+  organization --- organization_account-contacts["<b>account-contacts</b>"]
+  organization_account-contacts --- organization_account-contacts_pages["account contacts<br/>account contact<br/>add a contact<br/>relationship overview<br/>message an account team"]:::pages
+  organization_account-contacts_pages --- organization_account-contacts_widgets["my account manager<br/>escalation contact<br/>open conversations"]:::widgets
+  organization --- organization_standing-instructions["<b>standing-instructions</b>"]
+  organization_standing-instructions --- organization_standing-instructions_pages["standing instructions<br/>standing instruction<br/>add an instruction<br/>instruction coverage<br/>change packing rules"]:::pages
+  organization_standing-instructions_pages --- organization_standing-instructions_widgets["active instructions<br/>unread changes<br/>unit exceptions"]:::widgets
+  organization --- organization_account-documents["<b>account-documents</b>"]
+  organization_account-documents --- organization_account-documents_pages["company documents<br/>company document<br/>file a company document<br/>document completeness<br/>request a document"]:::pages
+  organization_account-documents_pages --- organization_account-documents_widgets["missing documents<br/>recently filed<br/>signature requests"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Contract-pricing
+
+Agree who pays what and keep the prices right.
+
+```mermaid
+flowchart LR
+  contract-pricing(["<b>contract-pricing</b>"])
+  contract-pricing --- contract-pricing_home["<b>home</b>"]
+  contract-pricing_home --- contract-pricing_home_pages["price lists<br/>price list<br/>create a price list<br/>pricing overview<br/>copy a price list"]:::pages
+  contract-pricing_home_pages --- contract-pricing_home_widgets["lists going live<br/>margin warnings<br/>price list reach"]:::widgets
+  contract-pricing --- contract-pricing_tiers["<b>tiers</b>"]
+  contract-pricing_tiers --- contract-pricing_tiers_pages["volume tiers<br/>tier table<br/>define volume tiers<br/>tier uptake<br/>simulate a tier change"]:::pages
+  contract-pricing_tiers_pages --- contract-pricing_tiers_widgets["next tier<br/>tier revenue<br/>unused tiers"]:::widgets
+  contract-pricing --- contract-pricing_customer-prices["<b>customer-prices</b>"]
+  contract-pricing_customer-prices --- contract-pricing_customer-prices_pages["customer prices<br/>customer price sheet<br/>add a customer price<br/>customer margin<br/>import customer prices"]:::pages
+  contract-pricing_customer-prices_pages --- contract-pricing_customer-prices_widgets["prices expiring<br/>below floor<br/>recent overrides"]:::widgets
+  contract-pricing --- contract-pricing_catalogs["<b>catalogs</b>"]
+  contract-pricing_catalogs --- contract-pricing_catalogs_pages["assigned catalogs<br/>assigned catalog<br/>build an assigned catalog<br/>catalog visibility<br/>assign a catalog to accounts"]:::pages
+  contract-pricing_catalogs_pages --- contract-pricing_catalogs_widgets["catalog preview<br/>accounts without catalog<br/>new items"]:::widgets
+  contract-pricing --- contract-pricing_discount-agreements["<b>discount-agreements</b>"]
+  contract-pricing_discount-agreements --- contract-pricing_discount-agreements_pages["discount agreements<br/>discount agreement<br/>draft a discount agreement<br/>discount leakage<br/>amend a discount"]:::pages
+  contract-pricing_discount-agreements_pages --- contract-pricing_discount-agreements_widgets["agreements ending<br/>discount earned<br/>pending amendments"]:::widgets
+  contract-pricing --- contract-pricing_rebates["<b>rebates</b>"]
+  contract-pricing_rebates --- contract-pricing_rebates_pages["rebate programs<br/>rebate program<br/>set up a rebate<br/>rebate accruals<br/>settle a rebate"]:::pages
+  contract-pricing_rebates_pages --- contract-pricing_rebates_widgets["rebate progress<br/>accrued total<br/>due settlements"]:::widgets
+  contract-pricing --- contract-pricing_price-floors["<b>price-floors</b>"]
+  contract-pricing_price-floors --- contract-pricing_price-floors_pages["price floors<br/>price floor<br/>set a price floor<br/>floor breaches<br/>request a floor exception"]:::pages
+  contract-pricing_price-floors_pages --- contract-pricing_price-floors_widgets["blocked quotes<br/>exceptions waiting<br/>floor coverage"]:::widgets
+  contract-pricing --- contract-pricing_price-changes["<b>price-changes</b>"]
+  contract-pricing_price-changes --- contract-pricing_price-changes_pages["planned price changes<br/>price change<br/>schedule a price change<br/>change impact<br/>approve a price change"]:::pages
+  contract-pricing_price-changes_pages --- contract-pricing_price-changes_widgets["changes this week<br/>affected accounts<br/>rollback ready"]:::widgets
+  contract-pricing --- contract-pricing_currencies["<b>currencies</b>"]
+  contract-pricing_currencies --- contract-pricing_currencies_pages["currency price books<br/>currency price book<br/>add a currency price book<br/>exchange exposure<br/>set rounding rules"]:::pages
+  contract-pricing_currencies_pages --- contract-pricing_currencies_widgets["rate movement<br/>unpriced currencies<br/>next refresh"]:::widgets
+  contract-pricing --- contract-pricing_cost-inputs["<b>cost-inputs</b>"]
+  contract-pricing_cost-inputs --- contract-pricing_cost-inputs_pages["cost records<br/>cost record<br/>update costs<br/>margin by item<br/>upload a cost file"]:::pages
+  contract-pricing_cost-inputs_pages --- contract-pricing_cost-inputs_widgets["margin at risk<br/>stale costs<br/>largest increases"]:::widgets
+  contract-pricing --- contract-pricing_competitor-watch["<b>competitor-watch</b>"]
+  contract-pricing_competitor-watch --- contract-pricing_competitor-watch_pages["tracked competitor prices<br/>competitor offer<br/>track a competitor price<br/>price position<br/>set a matching rule"]:::pages
+  contract-pricing_competitor-watch_pages --- contract-pricing_competitor-watch_widgets["cheaper elsewhere<br/>position shift<br/>watch coverage"]:::widgets
+  contract-pricing --- contract-pricing_promotion-budgets["<b>promotion-budgets</b>"]
+  contract-pricing_promotion-budgets --- contract-pricing_promotion-budgets_pages["promotion budgets<br/>promotion budget<br/>open a promotion budget<br/>budget burn<br/>move promotion money"]:::pages
+  contract-pricing_promotion-budgets_pages --- contract-pricing_promotion-budgets_widgets["budget remaining<br/>overspend risk<br/>campaign split"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Quoting
+
+Configure an offer, price it and close it.
+
+```mermaid
+flowchart LR
+  quoting(["<b>quoting</b>"])
+  quoting --- quoting_home["<b>home</b>"]
+  quoting_home --- quoting_home_pages["quote pipeline<br/>quote file<br/>start a quote<br/>quoting overview<br/>duplicate a quote"]:::pages
+  quoting_home_pages --- quoting_home_widgets["quotes expiring<br/>my quotes<br/>win rate"]:::widgets
+  quoting --- quoting_configurator["<b>configurator</b>"]
+  quoting_configurator --- quoting_configurator_pages["configurable offers<br/>configurable offer<br/>model a configurable offer<br/>option popularity<br/>add a compatibility rule"]:::pages
+  quoting_configurator_pages --- quoting_configurator_widgets["configuration check<br/>popular options<br/>broken rules"]:::widgets
+  quoting --- quoting_templates["<b>templates</b>"]
+  quoting_templates --- quoting_templates_pages["quote templates<br/>quote template<br/>design a quote template<br/>template usage<br/>add a legal block"]:::pages
+  quoting_templates_pages --- quoting_templates_widgets["default template<br/>outdated clauses<br/>top templates"]:::widgets
+  quoting --- quoting_negotiations["<b>negotiations</b>"]
+  quoting_negotiations --- quoting_negotiations_pages["negotiations<br/>negotiation thread<br/>send a counter offer<br/>negotiation outcomes<br/>set walk-away terms"]:::pages
+  quoting_negotiations_pages --- quoting_negotiations_widgets["awaiting our reply<br/>discount asked<br/>deal temperature"]:::widgets
+  quoting --- quoting_deal-desk["<b>deal-desk</b>"]
+  quoting_deal-desk --- quoting_deal-desk_pages["deal requests<br/>deal request<br/>submit a deal<br/>deal desk load<br/>decide on a deal"]:::pages
+  quoting_deal-desk_pages --- quoting_deal-desk_widgets["deals waiting<br/>approval time<br/>largest deals"]:::widgets
+  quoting --- quoting_bundles["<b>bundles</b>"]
+  quoting_bundles --- quoting_bundles_pages["quote bundles<br/>quote bundle<br/>compose a bundle<br/>bundle margin<br/>retire a bundle"]:::pages
+  quoting_bundles_pages --- quoting_bundles_widgets["best bundle<br/>bundle savings<br/>missing stock"]:::widgets
+  quoting --- quoting_opportunities["<b>opportunities</b>"]
+  quoting_opportunities --- quoting_opportunities_pages["sales opportunities<br/>sales opportunity<br/>log an opportunity<br/>sales forecast<br/>plan next steps"]:::pages
+  quoting_opportunities_pages --- quoting_opportunities_widgets["closing this month<br/>stalled opportunities<br/>forecast value"]:::widgets
+  quoting --- quoting_territories["<b>territories</b>"]
+  quoting_territories --- quoting_territories_pages["sales territories<br/>sales territory<br/>draw a territory<br/>territory balance<br/>reassign accounts"]:::pages
+  quoting_territories_pages --- quoting_territories_widgets["my territory<br/>coverage gaps<br/>account count"]:::widgets
+  quoting --- quoting_quotas["<b>quotas</b>"]
+  quoting_quotas --- quoting_quotas_pages["sales quotas<br/>sales quota<br/>set a quota<br/>quota attainment<br/>adjust a quota"]:::pages
+  quoting_quotas_pages --- quoting_quotas_widgets["my attainment<br/>team leaders<br/>days remaining"]:::widgets
+  quoting --- quoting_incentives["<b>incentives</b>"]
+  quoting_incentives --- quoting_incentives_pages["sales incentives<br/>incentive plan<br/>create an incentive plan<br/>incentive forecast<br/>dispute an incentive"]:::pages
+  quoting_incentives_pages --- quoting_incentives_widgets["earned so far<br/>next threshold<br/>open disputes"]:::widgets
+  quoting --- quoting_renewals["<b>renewals</b>"]
+  quoting_renewals --- quoting_renewals_pages["upcoming renewals<br/>renewal file<br/>prepare a renewal<br/>renewal rate<br/>record a churn reason"]:::pages
+  quoting_renewals_pages --- quoting_renewals_widgets["renewals at risk<br/>renewal value<br/>owner workload"]:::widgets
+  quoting --- quoting_order-conversion["<b>order-conversion</b>"]
+  quoting_order-conversion --- quoting_order-conversion_pages["accepted quotes<br/>conversion check<br/>convert to an order<br/>conversion funnel<br/>fix conversion errors"]:::pages
+  quoting_order-conversion_pages --- quoting_order-conversion_widgets["ready to convert<br/>blocked conversions<br/>converted today"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Recurring
+
+Sell by subscription and keep subscribers.
+
+```mermaid
+flowchart LR
+  recurring(["<b>recurring</b>"])
+  recurring --- recurring_home["<b>home</b>"]
+  recurring_home --- recurring_home_pages["subscriptions<br/>subscription file<br/>start a subscription<br/>recurring overview<br/>change a subscription in bulk"]:::pages
+  recurring_home_pages --- recurring_home_widgets["recurring revenue<br/>new this week<br/>churn today"]:::widgets
+  recurring --- recurring_plans["<b>plans</b>"]
+  recurring_plans --- recurring_plans_pages["subscription plans<br/>subscription plan<br/>design a plan<br/>plan mix<br/>compare plan changes"]:::pages
+  recurring_plans_pages --- recurring_plans_widgets["popular plan<br/>trial conversion<br/>plan margin"]:::widgets
+  recurring --- recurring_usage["<b>usage</b>"]
+  recurring_usage --- recurring_usage_pages["usage meters<br/>usage meter<br/>define a meter<br/>usage trends<br/>correct usage records"]:::pages
+  recurring_usage_pages --- recurring_usage_widgets["usage spikes<br/>unbilled usage<br/>meter status"]:::widgets
+  recurring --- recurring_billing-runs["<b>billing-runs</b>"]
+  recurring_billing-runs --- recurring_billing-runs_pages["billing runs<br/>billing run<br/>schedule a billing run<br/>billing calendar<br/>rerun failed invoices"]:::pages
+  recurring_billing-runs_pages --- recurring_billing-runs_widgets["next run<br/>invoices held<br/>run duration"]:::widgets
+  recurring --- recurring_dunning["<b>dunning</b>"]
+  recurring_dunning --- recurring_dunning_pages["failed renewals<br/>recovery case<br/>write a dunning schedule<br/>recovery rate<br/>offer a payment pause"]:::pages
+  recurring_dunning_pages --- recurring_dunning_widgets["at-risk revenue<br/>retry queue<br/>expiring cards"]:::widgets
+  recurring --- recurring_delivery-schedules["<b>delivery-schedules</b>"]
+  recurring_delivery-schedules --- recurring_delivery-schedules_pages["delivery schedules<br/>delivery schedule<br/>change a schedule<br/>upcoming volume<br/>skip a delivery"]:::pages
+  recurring_delivery-schedules_pages --- recurring_delivery-schedules_widgets["next boxes<br/>packing demand<br/>paused schedules"]:::widgets
+  recurring --- recurring_boxes["<b>boxes</b>"]
+  recurring_boxes --- recurring_boxes_pages["subscription boxes<br/>box edition<br/>plan a box edition<br/>box satisfaction<br/>choose box contents"]:::pages
+  recurring_boxes_pages --- recurring_boxes_widgets["this month's box<br/>swap deadline<br/>stock for boxes"]:::widgets
+  recurring --- recurring_retention["<b>retention</b>"]
+  recurring_retention --- recurring_retention_pages["cancellation requests<br/>cancellation case<br/>build a save offer<br/>retention results<br/>record why they left"]:::pages
+  recurring_retention_pages --- recurring_retention_widgets["save rate<br/>cancel reasons<br/>offers running"]:::widgets
+  recurring --- recurring_entitlements["<b>entitlements</b>"]
+  recurring_entitlements --- recurring_entitlements_pages["entitlements<br/>entitlement<br/>grant an entitlement<br/>entitlement usage<br/>revoke access"]:::pages
+  recurring_entitlements_pages --- recurring_entitlements_widgets["seats in use<br/>expiring access<br/>over-used"]:::widgets
+  recurring --- recurring_trials["<b>trials</b>"]
+  recurring_trials --- recurring_trials_pages["free trials<br/>free trial<br/>set up a trial<br/>trial funnel<br/>extend a trial"]:::pages
+  recurring_trials_pages --- recurring_trials_widgets["trials ending<br/>activation rate<br/>extension requests"]:::widgets
+  recurring --- recurring_memberships["<b>memberships</b>"]
+  recurring_memberships --- recurring_memberships_pages["member tiers<br/>member tier<br/>create a member tier<br/>membership value<br/>move members between tiers"]:::pages
+  recurring_memberships_pages --- recurring_memberships_widgets["member count<br/>benefit use<br/>renewals due"]:::widgets
+  recurring --- recurring_revenue-schedules["<b>revenue-schedules</b>"]
+  recurring_revenue-schedules --- recurring_revenue-schedules_pages["revenue schedules<br/>revenue schedule<br/>adjust a schedule<br/>deferred revenue<br/>close a revenue month"]:::pages
+  recurring_revenue-schedules_pages --- recurring_revenue-schedules_widgets["recognised this month<br/>deferred balance<br/>unposted lines"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Seller-success
+
+Help sellers start well and stay in good standing.
+
+```mermaid
+flowchart LR
+  seller-success(["<b>seller-success</b>"])
+  seller-success --- seller-success_home["<b>home</b>"]
+  seller-success_home --- seller-success_home_pages["seller tasks<br/>seller task<br/>ask for help with a task<br/>seller today<br/>set selling goals"]:::pages
+  seller-success_home_pages --- seller-success_home_widgets["health score<br/>next best action<br/>policy news"]:::widgets
+  seller-success --- seller-success_account-health["<b>account-health</b>"]
+  seller-success_account-health --- seller-success_account-health_pages["health issues<br/>health issue<br/>appeal a health issue<br/>account health<br/>write an action plan"]:::pages
+  seller-success_account-health_pages --- seller-success_account-health_widgets["standing<br/>metric at risk<br/>appeal status"]:::widgets
+  seller-success --- seller-success_service-levels["<b>service-levels</b>"]
+  seller-success_service-levels --- seller-success_service-levels_pages["late orders report<br/>order breach<br/>explain a late order<br/>service levels<br/>set handling times"]:::pages
+  seller-success_service-levels_pages --- seller-success_service-levels_widgets["ship on time<br/>response time<br/>cancellation rate"]:::widgets
+  seller-success --- seller-success_policy-center["<b>policy-center</b>"]
+  seller-success_policy-center --- seller-success_policy-center_pages["selling policies<br/>selling policy<br/>acknowledge a policy<br/>policy compliance<br/>ask about a policy"]:::pages
+  seller-success_policy-center_pages --- seller-success_policy-center_widgets["unread policies<br/>upcoming changes<br/>my acknowledgements"]:::widgets
+  seller-success --- seller-success_verification["<b>verification</b>"]
+  seller-success_verification --- seller-success_verification_pages["verification steps<br/>verification step<br/>submit business proof<br/>verification progress<br/>update ownership details"]:::pages
+  seller-success_verification_pages --- seller-success_verification_widgets["what is missing<br/>review time<br/>payout hold"]:::widgets
+  seller-success --- seller-success_permits["<b>permits</b>"]
+  seller-success_permits --- seller-success_permits_pages["category permits<br/>category permit<br/>apply to sell a category<br/>permit coverage<br/>renew a permit"]:::pages
+  seller-success_permits_pages --- seller-success_permits_widgets["open categories<br/>permits expiring<br/>application state"]:::widgets
+  seller-success --- seller-success_listing-quality["<b>listing-quality</b>"]
+  seller-success_listing-quality --- seller-success_listing-quality_pages["listings to improve<br/>listing diagnosis<br/>fix a listing<br/>quality score<br/>rewrite titles in bulk"]:::pages
+  seller-success_listing-quality_pages --- seller-success_listing-quality_widgets["worst listings<br/>score trend<br/>quick fixes"]:::widgets
+  seller-success --- seller-success_growth-advisor["<b>growth-advisor</b>"]
+  seller-success_growth-advisor --- seller-success_growth-advisor_pages["growth opportunities<br/>growth opportunity<br/>accept a suggestion<br/>growth potential<br/>dismiss suggestions"]:::pages
+  seller-success_growth-advisor_pages --- seller-success_growth-advisor_widgets["missed sales<br/>demand near you<br/>price advice"]:::widgets
+  seller-success --- seller-success_academy["<b>academy</b>"]
+  seller-success_academy --- seller-success_academy_pages["seller lessons<br/>seller lesson<br/>book a coaching call<br/>learning progress<br/>rate a lesson"]:::pages
+  seller-success_academy_pages --- seller-success_academy_widgets["recommended lesson<br/>certificate progress<br/>next webinar"]:::widgets
+  seller-success --- seller-success_holidays["<b>holidays</b>"]
+  seller-success_holidays --- seller-success_holidays_pages["closures<br/>closure<br/>plan a closure<br/>selling calendar<br/>set an away message"]:::pages
+  seller-success_holidays_pages --- seller-success_holidays_widgets["shop closed soon<br/>peak dates<br/>affected orders"]:::widgets
+  seller-success --- seller-success_seller-support["<b>seller-support</b>"]
+  seller-success_seller-support --- seller-success_seller-support_pages["my support cases<br/>my support case<br/>open a support case<br/>support response<br/>escalate a case"]:::pages
+  seller-success_seller-support_pages --- seller-success_seller-support_widgets["open cases<br/>suggested answers<br/>callback slot"]:::widgets
+  seller-success --- seller-success_fee-estimator["<b>fee-estimator</b>"]
+  seller-success_fee-estimator --- seller-success_fee-estimator_pages["fee schedules<br/>fee schedule<br/>estimate my fees<br/>fee breakdown<br/>compare selling plans"]:::pages
+  seller-success_fee-estimator_pages --- seller-success_fee-estimator_widgets["fee preview<br/>take rate<br/>upcoming fee changes"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Catalog-ops
+
+Get many products listed, matched and kept complete.
+
+```mermaid
+flowchart LR
+  catalog-ops(["<b>catalog-ops</b>"])
+  catalog-ops --- catalog-ops_home["<b>home</b>"]
+  catalog-ops_home --- catalog-ops_home_pages["catalog batches<br/>catalog batch<br/>upload products<br/>catalog health<br/>retry a batch"]:::pages
+  catalog-ops_home_pages --- catalog-ops_home_widgets["batches running<br/>error rate<br/>products live"]:::widgets
+  catalog-ops --- catalog-ops_feeds["<b>feeds</b>"]
+  catalog-ops_feeds --- catalog-ops_feeds_pages["product feeds<br/>product feed<br/>add a product feed<br/>feed freshness<br/>map feed fields"]:::pages
+  catalog-ops_feeds_pages --- catalog-ops_feeds_widgets["stale feeds<br/>last import<br/>rows rejected"]:::widgets
+  catalog-ops --- catalog-ops_matching["<b>matching</b>"]
+  catalog-ops_matching --- catalog-ops_matching_pages["match candidates<br/>match candidate<br/>confirm a match<br/>match rate<br/>propose a new product"]:::pages
+  catalog-ops_matching_pages --- catalog-ops_matching_widgets["to review<br/>confident matches<br/>unmatched offers"]:::widgets
+  catalog-ops --- catalog-ops_offers["<b>offers</b>"]
+  catalog-ops_offers --- catalog-ops_offers_pages["offers<br/>offer<br/>add an offer<br/>offer competitiveness<br/>update offers in bulk"]:::pages
+  catalog-ops_offers_pages --- catalog-ops_offers_widgets["winning offers<br/>out of stock offers<br/>price gaps"]:::widgets
+  catalog-ops --- catalog-ops_variants["<b>variants</b>"]
+  catalog-ops_variants --- catalog-ops_variants_pages["variant families<br/>variant family<br/>group variants<br/>family completeness<br/>split a family"]:::pages
+  catalog-ops_variants_pages --- catalog-ops_variants_widgets["broken families<br/>missing sizes<br/>merge suggestions"]:::widgets
+  catalog-ops --- catalog-ops_attribute-mapping["<b>attribute-mapping</b>"]
+  catalog-ops_attribute-mapping --- catalog-ops_attribute-mapping_pages["attribute maps<br/>attribute map<br/>map an attribute<br/>mapping coverage<br/>test a mapping"]:::pages
+  catalog-ops_attribute-mapping_pages --- catalog-ops_attribute-mapping_widgets["unmapped count<br/>new source values<br/>auto mapped"]:::widgets
+  catalog-ops --- catalog-ops_media-intake["<b>media-intake</b>"]
+  catalog-ops_media-intake --- catalog-ops_media-intake_pages["image batches<br/>image review<br/>upload product images<br/>image coverage<br/>crop and tag images"]:::pages
+  catalog-ops_media-intake_pages --- catalog-ops_media-intake_widgets["missing images<br/>low resolution<br/>background problems"]:::widgets
+  catalog-ops --- catalog-ops_content-enrichment["<b>content-enrichment</b>"]
+  catalog-ops_content-enrichment --- catalog-ops_content-enrichment_pages["enrichment jobs<br/>enrichment job<br/>request better content<br/>content lift<br/>review suggested text"]:::pages
+  catalog-ops_content-enrichment_pages --- catalog-ops_content-enrichment_widgets["drafts to check<br/>language gaps<br/>lift estimate"]:::widgets
+  catalog-ops --- catalog-ops_identifiers["<b>identifiers</b>"]
+  catalog-ops_identifiers --- catalog-ops_identifiers_pages["product identifiers<br/>identifier record<br/>claim an identifier range<br/>identifier conflicts<br/>request an exemption"]:::pages
+  catalog-ops_identifiers_pages --- catalog-ops_identifiers_widgets["duplicates found<br/>invalid codes<br/>free numbers"]:::widgets
+  catalog-ops --- catalog-ops_brand-registry["<b>brand-registry</b>"]
+  catalog-ops_brand-registry --- catalog-ops_brand-registry_pages["registered brands<br/>registered brand<br/>register a brand<br/>brand usage<br/>report a brand misuse"]:::pages
+  catalog-ops_brand-registry_pages --- catalog-ops_brand-registry_widgets["my brands<br/>unauthorised sellers<br/>claim status"]:::widgets
+  catalog-ops --- catalog-ops_lifecycle["<b>lifecycle</b>"]
+  catalog-ops_lifecycle --- catalog-ops_lifecycle_pages["product lifecycle<br/>product record<br/>retire a product<br/>lifecycle stages<br/>announce a successor"]:::pages
+  catalog-ops_lifecycle_pages --- catalog-ops_lifecycle_widgets["ending soon<br/>stock of retiring<br/>successor gaps"]:::widgets
+  catalog-ops --- catalog-ops_validation-rules["<b>validation-rules</b>"]
+  catalog-ops_validation-rules --- catalog-ops_validation-rules_pages["validation rules<br/>validation rule<br/>write a validation rule<br/>rule hit rate<br/>try a rule on samples"]:::pages
+  catalog-ops_validation-rules_pages --- catalog-ops_validation-rules_widgets["noisiest rule<br/>blocked rows<br/>draft rules"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Wholesale
+
+Sell in quantity to dealers and resellers.
+
+```mermaid
+flowchart LR
+  wholesale(["<b>wholesale</b>"])
+  wholesale --- wholesale_home["<b>home</b>"]
+  wholesale_home --- wholesale_home_pages["wholesale orders<br/>wholesale order<br/>key in a wholesale order<br/>wholesale today<br/>release held orders"]:::pages
+  wholesale_home_pages --- wholesale_home_widgets["order intake<br/>credit holds<br/>fill rate"]:::widgets
+  wholesale --- wholesale_dealers["<b>dealers</b>"]
+  wholesale_dealers --- wholesale_dealers_pages["dealers<br/>dealer profile<br/>appoint a dealer<br/>dealer network<br/>change a dealer level"]:::pages
+  wholesale_dealers_pages --- wholesale_dealers_widgets["new dealers<br/>dealer ranking<br/>inactive dealers"]:::widgets
+  wholesale --- wholesale_applications["<b>applications</b>"]
+  wholesale_applications --- wholesale_applications_pages["dealer applications<br/>dealer application<br/>apply as a dealer<br/>application funnel<br/>ask for more proof"]:::pages
+  wholesale_applications_pages --- wholesale_applications_widgets["to review<br/>time to approve<br/>regions wanted"]:::widgets
+  wholesale --- wholesale_line-sheets["<b>line-sheets</b>"]
+  wholesale_line-sheets --- wholesale_line-sheets_pages["line sheets<br/>line sheet<br/>compose a line sheet<br/>line sheet reach<br/>schedule a release"]:::pages
+  wholesale_line-sheets_pages --- wholesale_line-sheets_widgets["latest collection<br/>opened by<br/>order by date"]:::widgets
+  wholesale --- wholesale_order-grids["<b>order-grids</b>"]
+  wholesale_order-grids --- wholesale_order-grids_pages["order grids<br/>order grid<br/>build an order grid<br/>grid ordering<br/>paste an order"]:::pages
+  wholesale_order-grids_pages --- wholesale_order-grids_widgets["matrix totals<br/>minimum check<br/>cut sizes"]:::widgets
+  wholesale --- wholesale_allocations["<b>allocations</b>"]
+  wholesale_allocations --- wholesale_allocations_pages["allocations<br/>allocation<br/>allocate scarce stock<br/>allocation fairness<br/>release unused stock"]:::pages
+  wholesale_allocations_pages --- wholesale_allocations_widgets["unallocated<br/>unused share<br/>next drop"]:::widgets
+  wholesale --- wholesale_pre-season["<b>pre-season</b>"]
+  wholesale_pre-season --- wholesale_pre-season_pages["season orders<br/>season order<br/>book a season order<br/>booking progress<br/>amend before cut-off"]:::pages
+  wholesale_pre-season_pages --- wholesale_pre-season_widgets["booked value<br/>amendment window<br/>delivery drops"]:::widgets
+  wholesale --- wholesale_stock-orders["<b>stock-orders</b>"]
+  wholesale_stock-orders --- wholesale_stock-orders_pages["replenishment orders<br/>replenishment order<br/>set auto replenishment<br/>dealer stock levels<br/>upload dealer stock"]:::pages
+  wholesale_stock-orders_pages --- wholesale_stock-orders_widgets["dealers running low<br/>suggested order<br/>sell through"]:::widgets
+  wholesale --- wholesale_consigned-stock["<b>consigned-stock</b>"]
+  wholesale_consigned-stock --- wholesale_consigned-stock_pages["stock at dealers<br/>dealer consignment<br/>place consigned stock<br/>consignment turnover<br/>report consigned sales"]:::pages
+  wholesale_consigned-stock_pages --- wholesale_consigned-stock_widgets["unsold at dealers<br/>to invoice<br/>counting due"]:::widgets
+  wholesale --- wholesale_territory-rules["<b>territory-rules</b>"]
+  wholesale_territory-rules --- wholesale_territory-rules_pages["dealer territories<br/>dealer territory<br/>grant a territory<br/>territory overlap<br/>request an exclusive area"]:::pages
+  wholesale_territory-rules_pages --- wholesale_territory-rules_widgets["overlaps<br/>uncovered demand<br/>expiring grants"]:::widgets
+  wholesale --- wholesale_marketing-support["<b>marketing-support</b>"]
+  wholesale_marketing-support --- wholesale_marketing-support_pages["co-marketing funds<br/>co-marketing request<br/>claim marketing funds<br/>fund usage<br/>share dealer materials"]:::pages
+  wholesale_marketing-support_pages --- wholesale_marketing-support_widgets["funds left<br/>claims waiting<br/>top assets"]:::widgets
+  wholesale --- wholesale_dealer-finance["<b>dealer-finance</b>"]
+  wholesale_dealer-finance --- wholesale_dealer-finance_pages["dealer accounts<br/>dealer statement<br/>request a credit extension<br/>receivable ageing<br/>record a dealer payment"]:::pages
+  wholesale_dealer-finance_pages --- wholesale_dealer-finance_widgets["overdue dealers<br/>limit usage<br/>cash expected"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
