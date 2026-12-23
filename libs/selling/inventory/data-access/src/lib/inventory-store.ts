@@ -43,6 +43,13 @@ export class InventoryStore {
     return this.listingsLoader.one(id);
   }
 
+  /** These ones, in this order. */
+  many(
+    ids: () => readonly string[],
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.many(ids);
+  }
+
   /** How many there are, such as `count({ status: 'draft' })`. */
   count(
     filters: Readonly<Record<string, string>> = {},
