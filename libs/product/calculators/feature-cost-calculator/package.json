@@ -1,0 +1,27 @@
+{
+  "name": "@marketplace/product/calculators/feature-cost-calculator",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/charts/ui": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/documents/data-access": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/slider": "0.0.1",
+    "@marketplace/design-system/stat": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/product/basics/data-access": "0.0.1",
+    "@marketplace/product/basics/ui": "0.0.1",
+    "@marketplace/product/calculators/data-access": "0.0.1",
+    "@marketplace/product/calculators/ui": "0.0.1",
+    "@marketplace/product/calculators/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

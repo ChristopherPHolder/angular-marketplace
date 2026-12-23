@@ -1,0 +1,107 @@
+<core-page-layout
+  page="product/calculators/cost-calculator"
+  [context]="{ listingId: listing.id() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <article #result>
+      <header>
+        <h1>{{ 'What it costs over the years' | text }}</h1>
+        @if (title(); as title) {
+          <a dsLink [coreMarketLink]="'listing/details/' + listing.id()">{{
+            title
+          }}</a>
+        }
+      </header>
+      <product-frame
+        [of]="listing"
+        like="form"
+        nothing="Nobody knows what this costs over the years"
+      >
+        <ng-template>
+          <div class="view">
+            <section [attr.aria-label]="'About you' | text">
+              <div>
+                <span aria-hidden="true">{{
+                  'How long you keep it' | text
+                }}</span>
+                <ds-slider
+                  showValue
+                  [label]="'How long you keep it' | text"
+                  [min]="1"
+                  [max]="12"
+                  [format]="inYears"
+                  [(value)]="years"
+                />
+              </div>
+              <div>
+                <span aria-hidden="true">{{
+                  'Value it loses every year' | text
+                }}</span>
+                <ds-slider
+                  showValue
+                  [label]="'Value it loses every year' | text"
+                  [max]="60"
+                  [format]="inPercent"
+                  [(value)]="loses"
+                />
+              </div>
+              @if (asks().length) {
+                <product-number-questions
+                  [of]="asks()"
+                  [answers]="sums.answers()"
+                  [attr.aria-label]="options().title | text"
+                  (said)="sums.say($event)"
+                />
+              }
+            </section>
+            <section>
+              <ds-stat-group role="status">
+                <ds-stat
+                  [label]="'Together' | text"
+                  [value]="figures().total | amount: 'money'"
+                />
+                <ds-stat
+                  [label]="'A month' | text"
+                  [value]="figures().month | amount: 'money'"
+                />
+                <ds-stat
+                  [label]="'What you still get for it' | text"
+                  [value]="figures().worth | amount: 'money'"
+                />
+              </ds-stat-group>
+              @defer (on viewport; hydrate on viewport) {
+                <core-stacked-bar-chart
+                  [label]="'What it costs in each year' | text"
+                  [categories]="categories()"
+                  [series]="series()"
+                  [format]="money()"
+                />
+              } @placeholder {
+                <div class="chart"></div>
+              }
+              <dl>
+                @for (part of parts(); track part.name) {
+                  <div>
+                    <dt>{{ part.name | text }}</dt>
+                    <dd>{{ part.amount | amount: 'money' }}</dd>
+                  </div>
+                }
+              </dl>
+              @if (options().note) {
+                <p>{{ options().note | text }}</p>
+              }
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                (click)="print()"
+              >
+                {{ 'Print' | text }}
+              </button>
+            </section>
+          </div>
+        </ng-template>
+      </product-frame>
+    </article>
+  </ng-template>
+</core-page-layout>
