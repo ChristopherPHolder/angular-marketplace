@@ -1,0 +1,39 @@
+<ul>
+  @for (row of rows(); track row.zone.id) {
+    <li [style.--zone]="row.color">
+      <div class="zone">
+        <strong>{{ row.zone.name }}</strong>
+        <span
+          >{{ row.places.length | number }} × {{ row.zone.price | money }}</span
+        >
+        <strong class="total">{{ row.total | money }}</strong>
+      </div>
+      @for (seat of row.seats; track seat) {
+        <span>{{ seat }}</span>
+      }
+      @for (area of row.areas; track area.id) {
+        <venues-number-field
+          [label]="area.name"
+          unit="people"
+          [min]="1"
+          [max]="area.most"
+          [value]="area.people"
+          (valueChange)="stand(area.id, $event)"
+        />
+      }
+      @if (row.zone.reduced; as reducedPrice) {
+        <venues-number-field
+          label="Of them reduced"
+          [help]="'Ask for proof.'"
+          [min]="0"
+          [max]="row.places.length"
+          [value]="row.reduced"
+          (valueChange)="reduce(row.zone.id, $event)"
+        />
+        <span>{{
+          '{price} each' | text: { price: (reducedPrice | money) }
+        }}</span>
+      }
+    </li>
+  }
+</ul>

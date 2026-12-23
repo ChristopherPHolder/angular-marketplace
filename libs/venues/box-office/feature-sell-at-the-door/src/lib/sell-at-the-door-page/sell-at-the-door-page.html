@@ -1,0 +1,112 @@
+<core-page-layout page="venues/box-office/sell-at-the-door">
+  <ng-template coreSlot="main">
+    @if (event.hasValue() && hall.hasValue()) {
+      @let one = event.value();
+      <core-page-heading
+        [heading]="one.title"
+        intro="Choose places, take the money, hand over the tickets."
+      >
+        <a dsButton variant="ghost" coreMarketLink="venues/box-office">{{
+          'Box office' | text
+        }}</a>
+      </core-page-heading>
+      <p class="when">
+        {{ one.startsAt | time: 'with-day' }} · {{ one.venueName }}
+        @if (desk()) {
+          · {{ desk() }}
+        }
+      </p>
+      @if (sold().length) {
+        <venues-sold-tickets
+          [event]="one"
+          [tickets]="sold()"
+          (done)="sold.set([])"
+        />
+      } @else if (!canSell()) {
+        <ds-alert>{{ notOnSale | text }}</ds-alert>
+      } @else {
+        <div class="desk">
+          <div [attr.inert]="counter() ? '' : null">
+            <venues-best-places-form
+              [zones]="zones()"
+              [most]="most()"
+              (wished)="find($event)"
+            />
+            <venues-place-chooser
+              hidesCount
+              label="The hall and its prices"
+              [plan]="plan()"
+              [colors]="colors()"
+              [states]="states()"
+              [textOf]="textOf()"
+              [(chosen)]="chosen"
+            />
+          </div>
+          <section>
+            <h2>
+              {{ (counter() ? 'Take the money' : 'What they want') | text }}
+            </h2>
+            @if (working.problem() ?? note(); as problem) {
+              <ds-alert tone="warning" role="alert">{{
+                problem | text
+              }}</ds-alert>
+            }
+            @if (counter(); as counter) {
+              <venues-desk-payment
+                [counter]="counter"
+                [currency]="currency()"
+                [busy]="working.isBusy()"
+                (paid)="sell($event)"
+                (dropped)="drop()"
+                (expired)="expire()"
+              />
+            } @else if (count()) {
+              <venues-desk-basket
+                [plan]="plan()"
+                [lines]="lines()"
+                [room]="room()"
+                [(standing)]="standing"
+                [(reduced)]="reduced"
+              />
+              <p class="total">
+                <span>{{
+                  '{count} tickets' | text: { count: (count() | number) }
+                }}</span>
+                <strong>{{ total() | money }}</strong>
+              </p>
+              @if (count() > most()) {
+                <ds-alert tone="warning">{{
+                  'Not more than {count} at once. Sell the others right after.'
+                    | text: { count: (most() | number) }
+                }}</ds-alert>
+              }
+              <button
+                dsButton
+                type="button"
+                [disabled]="working.isBusy() || count() > most()"
+                (click)="keep()"
+              >
+                {{ 'Take the money' | text }}
+              </button>
+            } @else {
+              <p class="hint">
+                {{
+                  'Press places on the plan, or let us find the best ones.'
+                    | text
+                }}
+              </p>
+            }
+          </section>
+        </div>
+      }
+    } @else if (event.error() ?? hall.error(); as error) {
+      <core-load-failure
+        [error]="error"
+        (retry)="event.reload(); hall.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="60vh" />
+    }
+  </ng-template>
+</core-page-layout>
