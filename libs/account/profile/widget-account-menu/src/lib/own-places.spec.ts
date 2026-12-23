@@ -7,6 +7,7 @@ describe(ownSections, () => {
     );
 
     expect(buying?.places.map(({ label }) => label)).toEqual([
+      'My purchases',
       'Orders',
       'Invoices',
       'Favourites',

@@ -32,6 +32,7 @@ export const OWN_PLACES: readonly OwnSection[] = [
   {
     label: 'Buying',
     places: [
+      place('My purchases', 'orders/overview'),
       place('Orders', 'orders/history'),
       place('Returns', 'orders/returns'),
       place('Invoices', 'orders/invoices'),
