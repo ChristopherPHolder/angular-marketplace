@@ -17,6 +17,7 @@ export const shippingDesk: Words = {
   'Next claim deadline': 'Próximo plazo de reclamación',
   'No claims are open': 'No hay reclamaciones abiertas',
   'No deadline runs': 'No corre ningún plazo',
+  'Per kilo': 'Por kilo',
   'Pictures and receipts make the difference.':
     'Las fotos y los recibos marcan la diferencia.',
   'The carrier has the claim.': 'El transportista ya tiene la reclamación.',

@@ -11,6 +11,7 @@ export const quality: Words = {
   'Audits planned and done.': 'Geplante und durchgeführte Audits.',
   'Choose who to visit and what to look at.':
     'Wählen Sie, wen Sie besuchen und was Sie prüfen.',
+  Defects: 'Mängel',
   'Every report is done': 'Alle Berichte sind fertig',
   'Every supplier does well': 'Alle Lieferanten schneiden gut ab',
   'Low scores': 'Niedrige Bewertungen',

@@ -38,6 +38,7 @@ export const trustSafety: Words = {
   Threshold: 'Umbral',
   'Turn a pattern you keep seeing into a rule.':
     'Convierte en regla un patrón que veas a menudo.',
+  'Units sold': 'Unidades vendidas',
   'Which signals fire and how often they are right.':
     'Qué señales saltan y con qué frecuencia aciertan.',
   'Why and how long': 'Por qué y cuánto tiempo',

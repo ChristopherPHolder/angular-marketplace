@@ -12,6 +12,7 @@ export const recurring: Words = {
   'Hold for review first': 'Erst zur Prüfung zurückhalten',
   'Invoices produced by recurring billing.':
     'Rechnungen aus der wiederkehrenden Abrechnung.',
+  Meters: 'Zähler',
   'Month ends': 'Monatsenden',
   'Next billing run': 'Nächster Abrechnungslauf',
   'No bill is held': 'Keine Rechnung wird zurückgehalten',

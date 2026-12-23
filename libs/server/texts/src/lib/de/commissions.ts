@@ -8,6 +8,7 @@ export const commissions: Words = {
   'Agreed discount': 'Vereinbarter Rabatt',
   'Applied: highest first': 'Angewendet: höchste zuerst',
   'Before any discount': 'Vor jedem Rabatt',
+  'Billed by': 'Abrechnung nach',
   'Category concerned': 'Betroffene Kategorie',
   'Change on last month': 'Änderung zum Vormonat',
   'Commission in euro': 'Provision in Euro',
