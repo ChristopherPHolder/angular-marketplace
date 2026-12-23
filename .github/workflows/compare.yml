@@ -21,9 +21,9 @@ jobs:
     strategy:
       fail-fast: false
       # Leaves machines for the checks of other branches.
-      max-parallel: 6
+      max-parallel: 8
       matrix:
-        what: [serve, build, test]
+        what: [serve, build, test, one]
         # Only the whole suite has parts.
         part: [1]
         round: [1, 2, 3, 4, 5]
