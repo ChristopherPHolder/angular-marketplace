@@ -7,7 +7,12 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { OrderLoader } from '@marketplace/entities/order/data-access';
@@ -33,13 +38,15 @@ export class DeliveryStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Shipment> | undefined> {
-    return this.shipmentsLoader.list(() => {
+    const found = this.shipmentsLoader.list(() => {
+      const asked = request();
+      return asked && { side: 'buying', ...asked };
+    });
+    return reloadOn(found, () => {
       this.version();
       this.notifications.about('order.shipped')();
       this.notifications.about('order.packed')();
       this.notifications.about('parcel.delivered')();
-      const asked = request();
-      return asked && { side: 'buying', ...asked };
     });
   }
 
