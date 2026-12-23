@@ -46,6 +46,7 @@ describe(HallPage, () => {
     );
 
     await expect.poll(() => getVenue().status).toBe('open');
+    await screen.findByRole('button', { name: 'Close it' });
   });
 
   it('can’t open a hall nobody can sit in', async () => {
