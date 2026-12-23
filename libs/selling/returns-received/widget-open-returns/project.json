@@ -1,0 +1,31 @@
+{
+  "name": "selling-returns-received-widget-open-returns",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/selling/returns-received/widget-open-returns/src",
+  "prefix": "selling",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:selling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/selling/returns-received/widget-open-returns/ng-package.json",
+        "tsConfig": "libs/selling/returns-received/widget-open-returns/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/selling/returns-received/widget-open-returns/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

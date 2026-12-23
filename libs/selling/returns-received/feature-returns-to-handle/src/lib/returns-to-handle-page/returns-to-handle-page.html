@@ -1,0 +1,98 @@
+<core-page-layout page="selling/returns-received/returns-to-handle">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Returns to handle"
+      intro="You have three days to answer. After that we decide for you."
+    />
+    <selling-stage-tabs
+      [tabs]="tabs"
+      [value]="address.filters()['stage']"
+      (valueChange)="address.show({ stage: $event })"
+    />
+    <core-list-toolbar
+      searchLabel="Search by order, buyer or words"
+      [text]="address.text()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @if (rows().length) {
+        <ul>
+          @for (row of rows(); track row.claim.id) {
+            <li [class.mine]="row.isMine">
+              <div class="names">
+                <a
+                  [coreMarketLink]="
+                    'selling/returns-received/return-decision/' + row.claim.id
+                  "
+                  >{{ row.claim | claimTitle }}</a
+                >
+                @if (row.isMine) {
+                  <selling-due [at]="row.claim.answerBy" />
+                } @else {
+                  <entity-claim-label [claim]="row.claim" />
+                }
+              </div>
+              <p>{{ row.claim.description }}</p>
+              <dl>
+                <div>
+                  <dt>{{ 'What is wrong' | text }}</dt>
+                  <dd>{{ row.claim.reason | choice: reasons }}</dd>
+                </div>
+                <div>
+                  <dt>{{ 'They wish' | text }}</dt>
+                  <dd>{{ row.claim.wish | choice: wishes }}</dd>
+                </div>
+                <div>
+                  <dt>{{ 'Amount' | text }}</dt>
+                  <dd>{{ row.claim.amount | money }}</dd>
+                </div>
+                <div>
+                  <dt>{{ 'Buyer' | text }}</dt>
+                  <dd>
+                    {{ row.claim.openedByName }},
+                    {{ row.claim.openedAt | date }}
+                  </dd>
+                </div>
+              </dl>
+              @if (row.claim.evidence.length) {
+                <span class="photos">
+                  <ds-icon name="image" [size]="16" />
+                  {{
+                    'Photos: {count}'
+                      | text: { count: row.claim.evidence.length }
+                  }}
+                </span>
+              }
+            </li>
+          }
+        </ul>
+        <core-list-pages
+          [count]="address.pageCount(list.value().total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="check"
+          heading="Everybody is happy"
+          hint="When a buyer wants to send something back, you find it here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the returns"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

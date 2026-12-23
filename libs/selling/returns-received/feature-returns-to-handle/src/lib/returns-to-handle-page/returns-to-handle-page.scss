@@ -1,0 +1,68 @@
+ul {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: 0 0 calc(var(--space) * 5);
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.mine {
+  border-inline-start-color: var(--color-warning);
+}
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+}
+a {
+  color: inherit;
+  font: 600 1.125rem / 1.3 var(--font-heading);
+  text-decoration: none;
+
+  /* All of the card can be pressed. */
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+}
+p {
+  display: -webkit-box;
+  overflow: hidden;
+  max-inline-size: 65ch;
+  margin-block: calc(var(--space) * 2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2) calc(var(--space) * 6);
+  margin: 0;
+}
+dt,
+.photos {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+dd {
+  margin: 0;
+}
+.photos {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  margin-block-start: calc(var(--space) * 3);
+}
