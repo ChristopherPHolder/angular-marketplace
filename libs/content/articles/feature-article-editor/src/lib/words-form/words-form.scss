@@ -1,0 +1,79 @@
+:host,
+.start {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+/* It looks like what people read, so it has no frame until somebody writes. */
+textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: calc(var(--space) * 2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+
+  &:hover:not(:read-only) {
+    border-color: var(--color-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 0;
+  }
+}
+
+.title {
+  font: 700 clamp(1.5rem, 4vi, 2.25rem) / 1.2 var(--font-heading);
+}
+
+.summary {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+figure {
+  position: relative;
+  margin: 0;
+}
+
+core-media-image {
+  display: block;
+  overflow: hidden;
+  max-block-size: 24rem;
+  border-radius: var(--radius-card);
+}
+
+figcaption {
+  position: absolute;
+  inset: auto calc(var(--space) * 3) calc(var(--space) * 3) auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: calc(var(--space) * 2);
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: calc(var(--space) * 20);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+}

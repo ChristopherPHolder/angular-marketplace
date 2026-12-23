@@ -1,0 +1,134 @@
+@let facts = writing.facts();
+<ds-form-field [label]="'Kind' | text">
+  <select
+    dsSelect
+    [disabled]="isFixed()"
+    [value]="facts.kind"
+    (valueChange)="chooseKind($event)"
+  >
+    @for (kind of kinds; track kind.value) {
+      <option [value]="kind.value">{{ kind.label | text }}</option>
+    }
+  </select>
+</ds-form-field>
+<ds-form-field
+  [label]="'Topic' | text"
+  [help]="'Articles with the same topic stand together.' | text"
+>
+  <input
+    dsInput
+    list="content-facts-form-topics"
+    maxlength="60"
+    [readonly]="isFixed()"
+    [value]="facts.topic"
+    (valueChange)="writing.describe({ topic: $event })"
+  />
+</ds-form-field>
+<datalist id="content-facts-form-topics">
+  @for (topic of topics(); track topic) {
+    <option [value]="topic"></option>
+  }
+</datalist>
+<ds-form-field [label]="'Tags' | text">
+  <ds-tag-input
+    [label]="'Tags' | text"
+    [removeLabel]="'Remove' | text"
+    [placeholder]="'Type a word and press Enter' | text"
+    [maxLength]="40"
+    [readonly]="isFixed()"
+    [value]="facts.tags"
+    (valueChange)="writing.describe({ tags: $event })"
+  />
+</ds-form-field>
+<div class="address">
+  <ds-form-field
+    [label]="'Address' | text"
+    [help]="
+      (hasMoved()
+        ? 'Links to the old address stop working.'
+        : 'Small letters, numbers and dashes.'
+      ) | text
+    "
+  >
+    <input
+      dsInput
+      maxlength="120"
+      autocapitalize="off"
+      spellcheck="false"
+      [readonly]="isFixed()"
+      [value]="facts.slug"
+      (valueChange)="writeSlug($event)"
+    />
+  </ds-form-field>
+  @if (!isFixed()) {
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="secondary"
+      (click)="takeFromTitle()"
+    >
+      {{ 'Take it from the title' | text }}
+    </button>
+  }
+</div>
+<ds-switch
+  [disabled]="isFixed()"
+  [checked]="facts.unlisted"
+  (checkedChange)="writing.describe({ unlisted: $event })"
+>
+  {{ 'Only for people who have the link' | text }}
+</ds-switch>
+@if (facts.kind === 'story') {
+  <fieldset [disabled]="isFixed()">
+    <legend>{{ 'Customer story' | text }}</legend>
+    <ds-form-field [label]="'Who is it about?' | text">
+      <input
+        dsInput
+        maxlength="120"
+        [value]="facts.customerName ?? ''"
+        (valueChange)="writing.describe({ customerName: $event })"
+      />
+    </ds-form-field>
+    @for (figure of facts.figures; track $index) {
+      <div class="figure">
+        <input
+          dsInput
+          maxlength="20"
+          placeholder="+40 %"
+          [attr.aria-label]="'Number' | text"
+          [value]="figure.value"
+          (valueChange)="writeFigure($index, { value: $event })"
+        />
+        <input
+          dsInput
+          maxlength="80"
+          [placeholder]="'More orders in a year' | text"
+          [attr.aria-label]="'What it counts' | text"
+          [value]="figure.label"
+          (valueChange)="writeFigure($index, { label: $event })"
+        />
+        <button
+          type="button"
+          dsButton
+          variant="ghost"
+          [attr.aria-label]="'Remove' | text"
+          (click)="removeFigure($index)"
+        >
+          <ds-icon name="close" />
+        </button>
+      </div>
+    }
+    @if (canAddFigure()) {
+      <button
+        type="button"
+        dsButton
+        size="small"
+        variant="secondary"
+        (click)="addFigure()"
+      >
+        <ds-icon name="plus" /> {{ 'Add a number' | text }}
+      </button>
+    }
+  </fieldset>
+}

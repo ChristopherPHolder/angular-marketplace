@@ -1,0 +1,99 @@
+<core-page-layout page="content/articles/article-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Article editor">
+      <a dsButton variant="ghost" coreMarketLink="content/articles">
+        <ds-icon name="arrow-left" /> {{ 'All articles' | text }}
+      </a>
+      @if (writing.isOpen()) {
+        <button
+          type="button"
+          dsButton
+          variant="secondary"
+          (click)="isShowing.set(true)"
+        >
+          <ds-icon name="eye" /> {{ 'Preview' | text }}
+        </button>
+        @if (store.canWrite()) {
+          <button
+            type="button"
+            dsButton
+            [disabled]="!writing.isChanged() || work.isBusy()"
+            (click)="save()"
+          >
+            {{ (hasJustSaved() ? 'Saved' : 'Save') | text }}
+          </button>
+        }
+      }
+    </core-page-heading>
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (writing.isOpen()) {
+      <div class="editor">
+        <content-words-form [(block)]="block" />
+        <aside [attr.aria-label]="'About the article' | text">
+          <ds-tabs [label]="'About the article' | text">
+            <ds-tab value="publish" [label]="'Publish' | text">
+              <ng-template
+                ><content-publish-panel
+                  [article]="writing.article()"
+                  [changed]="writing.isChanged()"
+                  [stopped]="writing.blocking().length > 0"
+                  [busy]="work.isBusy()"
+                  [canWrite]="store.canWrite()"
+                  [canPublish]="store.canPublish()"
+                  (taken)="take($event)"
+              /></ng-template>
+            </ds-tab>
+            <ds-tab value="details" [label]="'Details' | text">
+              <ng-template><content-facts-form /></ng-template>
+            </ds-tab>
+            <ds-tab value="search" [label]="'Search' | text">
+              <ng-template
+                ><content-search-form
+                  [fields]="searchFields()"
+                  [market]="market().name"
+                  [locked]="!store.canWrite()"
+                  (changed)="writing.describe($event)"
+              /></ng-template>
+            </ds-tab>
+            <ds-tab
+              value="checks"
+              [label]="'Checks' | text"
+              [badge]="writing.issues().length || undefined"
+            >
+              <ng-template>
+                <content-issue-list
+                  [issues]="writing.issues()"
+                  [length]="writing.length()"
+                  (opened)="goTo($event)"
+                />
+              </ng-template>
+            </ds-tab>
+          </ds-tabs>
+        </aside>
+      </div>
+      <ds-dialog
+        size="large"
+        [(open)]="isShowing"
+        [heading]="'Preview' | text"
+        [closeLabel]="'Close' | text"
+      >
+        @if (isShowing()) {
+          @defer {
+            <content-article-preview />
+          }
+        }
+      </ds-dialog>
+    } @else if (saved.error()) {
+      <core-load-failure
+        [error]="saved.error()"
+        message="We couldn’t load the article"
+        (retry)="saved.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="480px" />
+    }
+    <core-leave-question />
+  </ng-template>
+</core-page-layout>
