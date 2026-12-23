@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'messages/contact-seller': () =>
@@ -18,10 +19,16 @@ export const loads: WidgetLoads = {
     import('@marketplace/communication/inbox/widget-notification-bell').then(
       (m) => m.NotificationBellWidget,
     ),
-  'inbox/latest-notifications': () =>
-    import('@marketplace/communication/inbox/widget-latest-notifications').then(
-      (m) => m.LatestNotificationsWidget,
-    ),
+  'inbox/latest-notifications': preset('records/explorer/record-list', {
+    kind: 'notification',
+    title: 'Latest news for you',
+    empty: 'There is nothing new',
+    as: 'grid',
+    count: 4,
+    sort: '-sentAt',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'announcements/announcement-bar': () =>
     import(
       '@marketplace/communication/announcements/widget-announcement-bar'
@@ -30,10 +37,17 @@ export const loads: WidgetLoads = {
     import('@marketplace/communication/help/widget-help-search').then(
       (m) => m.HelpSearchWidget,
     ),
-  'help/suggested-articles': () =>
-    import('@marketplace/communication/help/widget-suggested-articles').then(
-      (m) => m.SuggestedArticlesWidget,
-    ),
+  'help/suggested-articles': preset('records/explorer/record-list', {
+    kind: 'guide',
+    title: 'Read by many',
+    empty: 'There are no articles yet',
+    as: 'grid',
+    count: 3,
+    sort: '-views',
+    filters: [{ name: 'status', value: 'published' }],
+    link: 'communication/help/help-topic',
+    whenEmpty: 'hide',
+  }),
   'cases/case-status': () =>
     import('@marketplace/communication/cases/widget-case-status').then(
       (m) => m.CaseStatusWidget,

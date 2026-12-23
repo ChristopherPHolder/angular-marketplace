@@ -229,6 +229,7 @@ export const blocks: AreaBlocks = {
       module: 'communication/inbox',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'communication/announcements/announcement-bar',
@@ -250,6 +251,7 @@ export const blocks: AreaBlocks = {
       module: 'communication/help',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'communication/cases/case-status',
