@@ -101,7 +101,7 @@ flowchart LR
   contract["<b>entities/listing/contract</b>"] -. "both sides follow it" .- data & router
 ```
 
-Our server is a **backend for frontend**: the one backend the app knows. It is the same server that renders the pages, a [Fastify app](decisions/0020-fastify.md) in `apps/marketplace/src/server`.
+Our server is a **backend for frontend**: the one backend the app knows. It is the same server that renders the pages, a [Fastify app](decisions/0020-fastify.md). Its parts are in `libs/server`, and the app puts them together.
 
 | It does                                               | It doesn't                                                        |
 | ----------------------------------------------------- | ----------------------------------------------------------------- |
