@@ -1,6 +1,15 @@
 /** `company-site`: what the company tells about itself. */
+import { worklist } from '../../families/company-work.mjs';
+import {
+  explainer,
+  facts,
+  steps,
+  records,
+  checklist,
+} from '../../families/reading.mjs';
+import { opening, milestones } from './shared/story.mjs';
 import { finder } from '../../families/choosing.mjs';
-import { goal } from '../../families/numbers.mjs';
+import { goal, chart } from '../../families/numbers.mjs';
 import { spotlight } from '../../families/telling.mjs';
 
 export default {
@@ -46,5 +55,257 @@ export default {
     words: '{{ one().summary }}',
     linkLabel: 'Read the story',
     path: 'company-site/customers-stories',
+  }),
+  'home/opening': opening({
+    doc: 'The first thing visitors read.',
+    title: 'Welcome',
+    rows: [
+      'Buy, sell and rent in one place|One account for everything you offer and everything you look for.',
+      'Built for markets of any size|From one town to many countries.',
+      'Help when you need it|People who answer, not only forms.',
+    ],
+  }),
+  'home/what-we-do': explainer({
+    doc: 'What the company does, in a few short pieces.',
+    title: 'What we do',
+    rows: [
+      'Marketplaces|We bring buyers and sellers together.',
+      'Payments|We hold money until both sides are content.',
+      'Delivery|We get things from one door to another.',
+    ],
+  }),
+  'home/company-in-numbers': facts({
+    doc: 'A few numbers that say how large it is.',
+    title: 'The company in numbers',
+    rows: ['Markets|24', 'People|1,200', 'Listings|3 million'],
+    as: 'tiles',
+  }),
+  'home/ways-on': explainer({
+    doc: 'Ways into the rest of the site.',
+    title: 'Where to go next',
+    rows: [
+      'Join us|We are looking for people.',
+      'Read the news|What happened lately.',
+      'Talk to us|Sales and support are close.',
+    ],
+    as: 'boxes',
+  }),
+  'about/principles': explainer({
+    doc: 'What the company holds itself to.',
+    title: 'Our principles',
+    rows: [
+      'Honest|We say what things cost.',
+      'Careful|We treat your data as yours.',
+      'Patient|We build for the long run.',
+    ],
+    as: 'boxes',
+  }),
+  'about/where-the-money-goes': facts({
+    doc: 'How each part of the income is used.',
+    title: 'Where the money goes',
+    rows: [
+      'Product|40 %',
+      'Support|25 %',
+      'Running costs|20 %',
+      'Set aside|15 %',
+    ],
+  }),
+  'about/milestones': milestones({
+    doc: 'What happened on the way.',
+    title: 'Milestones',
+    columns: 'name:Year|text:What happened',
+    rows: [
+      '2015|The first market opens',
+      '2018|The first million listings',
+      '2021|Rentals and services join',
+      '2025|Live shows begin',
+    ],
+  }),
+  'about/leadership-team': facts({
+    doc: 'Who leads which part.',
+    title: 'Leadership',
+    rows: [
+      'Chief executive|Maren Holt',
+      'Technology|Ines Falk',
+      'Operations|Jonas Reeve',
+    ],
+  }),
+  'about/who-decides-what': facts({
+    doc: 'Which group has the last word.',
+    title: 'Who decides what',
+    rows: [
+      'Prices|The commercial board',
+      'Rules of the market|The trust council',
+      'Hiring|Each team',
+    ],
+  }),
+  'press/latest-press-releases': worklist({
+    entity: 'article',
+    doc: 'The newest announcements.',
+    title: 'Latest press releases',
+    empty: 'There is no news',
+    status: ['published'],
+    by: ['-publishedAt'],
+    as: 'list',
+  }),
+  'press/press-releases': worklist({
+    entity: 'article',
+    doc: 'Every announcement, to go through.',
+    title: 'All press releases',
+    empty: 'There are no releases',
+    status: ['published'],
+    by: ['-publishedAt'],
+    as: 'compact rows',
+  }),
+  'press/press-release-text': spotlight({
+    entity: 'article',
+    doc: 'The newest announcement with its summary.',
+    title: 'Newest release',
+    empty: 'There is no news',
+    filters: "status: 'published'",
+    with: "status: 'published'",
+    sort: '-publishedAt',
+    words: '{{ one().summary }}',
+    path: 'company-site/press',
+    linkLabel: 'Open newest release',
+  }),
+  'press/press-pictures': worklist({
+    entity: 'media-asset',
+    doc: 'Pictures that may be used with a credit.',
+    title: 'Pictures for the press',
+    empty: 'There are no pictures',
+    status: ['ready'],
+    as: 'grid',
+  }),
+  'press/press-contact': facts({
+    doc: 'Whom journalists can reach.',
+    title: 'Press contact',
+    rows: [
+      'Email|press@example.com',
+      'Phone|+00 123 456 789',
+      'Hours|Weekdays 9 to 5',
+    ],
+  }),
+  'careers/open-jobs': worklist({
+    entity: 'job',
+    doc: 'The jobs one can apply for.',
+    title: 'Open jobs',
+    empty: 'There is no open job',
+    status: ['open'],
+    by: ['-publishedAt'],
+    as: 'rows',
+  }),
+  'careers/job-description': spotlight({
+    entity: 'job',
+    doc: 'One open job and what it asks.',
+    title: 'A job to look at',
+    empty: 'No job is open',
+    filters: "status: 'open'",
+    with: "status: 'open'",
+    words: '{{ one().summary }}',
+    path: 'company-site/careers',
+    linkLabel: 'Open a job to look at',
+  }),
+  'careers/application-form': steps({
+    doc: 'What to have ready before writing.',
+    title: 'How to apply',
+    rows: [
+      'Pick a job|Read what it asks for.',
+      'Write to us|A letter and a short profile are enough.',
+      'Meet us|We talk, you ask.',
+    ],
+  }),
+  'careers/how-we-hire': steps({
+    doc: 'What happens after applying.',
+    title: 'How we hire',
+    rows: [
+      'Application|We read every one.',
+      'Call|Half an hour to get to know each other.',
+      'Interview|You meet the team.',
+      'Offer|We decide within a week.',
+    ],
+  }),
+  'careers/what-you-get': explainer({
+    doc: 'What the company offers its people.',
+    title: 'What you get',
+    rows: [
+      'Time|Thirty days off.',
+      'Learning|A budget for courses.',
+      'Flexibility|Work where it suits you.',
+    ],
+  }),
+  'careers/a-week-here': records({
+    doc: 'What a usual week looks like.',
+    title: 'A week here',
+    columns: 'name:Day|text:What happens',
+    rows: [
+      'Monday|Plan the week together',
+      'Wednesday|Show what was built',
+      'Friday|Learn something new',
+    ],
+  }),
+  'careers/jobs-like-this': worklist({
+    entity: 'job',
+    doc: 'Other jobs that may suit.',
+    title: 'More jobs',
+    empty: 'No other job is open',
+    status: ['open'],
+    as: 'compact rows',
+  }),
+  'applications/new-applicants': worklist({
+    entity: 'job-application',
+    doc: 'Applications nobody has read yet.',
+    title: 'New applicants',
+    empty: 'Nobody has applied lately',
+    status: ['new'],
+    by: ['-appliedAt'],
+    as: 'table',
+  }),
+  'investors/share-price': chart({
+    doc: 'How the share moved over the last months.',
+    title: 'Share price',
+    measure: 'Price',
+    axis: 'Month',
+    rows: ['Jan|24', 'Feb|27', 'Mar|26', 'Apr|31'],
+  }),
+  'pricing/plans': facts({
+    doc: 'What each plan costs a month.',
+    title: 'Plans and prices',
+    rows: ['Starter|Free', 'Seller|29', 'Business|149'],
+    as: 'tiles',
+  }),
+  'trust/service-status-now': checklist({
+    doc: 'Which services work right now.',
+    title: 'Service status',
+    rows: ['Website|yes', 'Payments|yes', 'Search|yes', 'Messages|no'],
+    there: 'Working',
+    missing: 'Disrupted',
+  }),
+  'contact/ways-to-reach-us': facts({
+    doc: 'Every way to get in touch.',
+    title: 'Ways to reach us',
+    rows: [
+      'Email|hello@example.com',
+      'Phone|+00 123 456 789',
+      'Visit|1 Harbour Street',
+    ],
+  }),
+  'contact/talk-to-sales': steps({
+    doc: 'How a conversation with sales goes.',
+    title: 'Talk to sales',
+    rows: [
+      'Tell us about you|What you sell and where.',
+      'We listen|A short call with no slides.',
+      'You decide|An offer in writing.',
+    ],
+  }),
+  'contact/book-a-demo': steps({
+    doc: 'How to see the product in action.',
+    title: 'Book a demo',
+    rows: [
+      'Pick a time|Choose what suits you.',
+      'Tell us the topic|So that we show the right part.',
+      'Watch and ask|Half an hour with a real person.',
+    ],
   }),
 };

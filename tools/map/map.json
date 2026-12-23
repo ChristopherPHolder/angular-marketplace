@@ -8739,6 +8739,7 @@
     },
     {
       "name": "rentals",
+      "split": true,
       "purpose": "Rent things out by the day and get them back",
       "core": [],
       "domains": [
@@ -8904,6 +8905,7 @@
     },
     {
       "name": "helpdesk",
+      "split": true,
       "purpose": "Answer every question and keep the promise on time",
       "core": [],
       "domains": [
@@ -9069,6 +9071,7 @@
     },
     {
       "name": "projects",
+      "split": true,
       "purpose": "Plan work across teams and see it done",
       "core": [],
       "domains": [
@@ -9234,6 +9237,7 @@
     },
     {
       "name": "planning",
+      "split": true,
       "purpose": "Forecast demand and have the right stock",
       "core": [],
       "domains": [
@@ -9399,6 +9403,7 @@
     },
     {
       "name": "facilities",
+      "split": true,
       "purpose": "Keep buildings and equipment working",
       "core": [],
       "domains": [
@@ -9564,6 +9569,7 @@
     },
     {
       "name": "quality",
+      "split": true,
       "purpose": "Check what is sold and fix what goes wrong",
       "core": [],
       "domains": [
@@ -9737,6 +9743,7 @@
     },
     {
       "name": "sustainability",
+      "split": true,
       "purpose": "Measure the footprint and shrink it",
       "core": [],
       "domains": [
@@ -9902,6 +9909,7 @@
     },
     {
       "name": "treasury",
+      "split": true,
       "purpose": "Look after money, risk and credit",
       "core": [],
       "domains": [
@@ -10067,6 +10075,7 @@
     },
     {
       "name": "field-service",
+      "split": true,
       "purpose": "Send someone to install, fix or set up",
       "core": [],
       "domains": [
