@@ -1,3 +1,4 @@
+import { AUCTION_SALES, LEDGER_ACCOUNTS } from './finance-names';
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type {
   ListingType,
@@ -168,6 +169,8 @@ export interface World {
   nameOf(kind: WorldKind, id: string): string | undefined;
 }
 export type WorldKind =
+  | 'ledger-account'
+  | 'auction-sale'
   | 'user'
   | 'address'
   | 'seller'
@@ -295,6 +298,12 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     Partial<Record<WorldKind, ReadonlyMap<string, string>>>
   > = {
     user: named(people),
+    'ledger-account': new Map(
+      LEDGER_ACCOUNTS.map(([, name], index) => [`demo:${index + 1}`, name]),
+    ),
+    'auction-sale': new Map(
+      AUCTION_SALES.map((name, index) => [`demo:${index + 1}`, name]),
+    ),
     address: new Map(
       world.addresses.map(({ id, street, city }) => [
         id,
