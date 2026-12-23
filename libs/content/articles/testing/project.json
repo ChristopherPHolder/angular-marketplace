@@ -1,0 +1,25 @@
+{
+  "name": "content-articles-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/content/articles/testing/src",
+  "prefix": "content",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:content"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/content/articles/testing/ng-package.json",
+        "tsConfig": "libs/content/articles/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/content/articles/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

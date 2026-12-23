@@ -1,0 +1,19 @@
+{
+  "name": "@marketplace/content/articles/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/content/articles/util": "0.0.1",
+    "@marketplace/core/activity/data-access": "0.0.1",
+    "@marketplace/core/activity/util": "0.0.1",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/entities/article/data-access": "0.0.1",
+    "@marketplace/entities/article/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
