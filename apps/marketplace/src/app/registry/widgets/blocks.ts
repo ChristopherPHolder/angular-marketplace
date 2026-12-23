@@ -78,6 +78,18 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/media/widget-audio-block').then(
       (m) => m.AudioBlockWidget,
     ),
+  'social-proof/testimonials': () =>
+    import('@marketplace/blocks/social-proof/widget-testimonials').then(
+      (m) => m.TestimonialsWidget,
+    ),
+  'social-proof/rating-bar': () =>
+    import('@marketplace/blocks/social-proof/widget-rating-bar').then(
+      (m) => m.RatingBarWidget,
+    ),
+  'social-proof/activity-ticker': () =>
+    import('@marketplace/blocks/social-proof/widget-activity-ticker').then(
+      (m) => m.ActivityTickerWidget,
+    ),
   'text/rich-text': () =>
     import('@marketplace/blocks/text/widget-rich-text').then(
       (m) => m.RichTextWidget,

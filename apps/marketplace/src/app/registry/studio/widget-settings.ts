@@ -65,6 +65,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,
     ),
+  'blocks/social-proof/testimonials': () =>
+    import('@marketplace/blocks/social-proof/widget-testimonials').then(
+      (m) => m.testimonialsSettings,
+    ),
   'blocks/text/quote': () =>
     import('@marketplace/blocks/text/widget-quote').then(
       (m) => m.quoteSettings,

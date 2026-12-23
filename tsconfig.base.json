@@ -155,6 +155,21 @@
       "@marketplace/blocks/showcases/widget-video-reel": [
         "./libs/blocks/showcases/widget-video-reel/src/index.ts"
       ],
+      "@marketplace/blocks/social-proof/data-access": [
+        "./libs/blocks/social-proof/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/social-proof/testing": [
+        "./libs/blocks/social-proof/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/social-proof/widget-activity-ticker": [
+        "./libs/blocks/social-proof/widget-activity-ticker/src/index.ts"
+      ],
+      "@marketplace/blocks/social-proof/widget-rating-bar": [
+        "./libs/blocks/social-proof/widget-rating-bar/src/index.ts"
+      ],
+      "@marketplace/blocks/social-proof/widget-testimonials": [
+        "./libs/blocks/social-proof/widget-testimonials/src/index.ts"
+      ],
       "@marketplace/blocks/text/widget-contents-list": [
         "./libs/blocks/text/widget-contents-list/src/index.ts"
       ],

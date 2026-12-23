@@ -158,6 +158,7 @@ export const widgets: readonly WidgetDefinition[] = [
       listings: ['listing-carousel', 'listing-grid'],
       showcases: ['brand-wall', 'lookbook', 'seller-grid', 'video-reel'],
       media: ['image-block', 'gallery-block', 'video-block', 'audio-block'],
+      'social-proof': ['testimonials', 'rating-bar', 'activity-ticker'],
       text: [
         'rich-text',
         'quote',

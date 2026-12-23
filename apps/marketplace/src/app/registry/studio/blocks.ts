@@ -2829,6 +2829,27 @@ export const blocks: Blocks = {
       isForStaff: false,
     },
     {
+      name: 'blocks/social-proof/testimonials',
+      label: 'Testimonials',
+      module: 'blocks/social-proof',
+      designs: ['wall', 'single'],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/social-proof/rating-bar',
+      label: 'Rating bar',
+      module: 'blocks/social-proof',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/social-proof/activity-ticker',
+      label: 'Activity ticker',
+      module: 'blocks/social-proof',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'blocks/text/rich-text',
       label: 'Rich text',
       module: 'blocks/text',
