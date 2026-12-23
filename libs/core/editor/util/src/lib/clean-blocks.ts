@@ -1,4 +1,8 @@
-import { Options } from '@marketplace/core/configuration/util';
+import {
+  Condition,
+  Options,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
 import {
   BLOCK_KINDS,
   BLOCK_WIDTHS,
@@ -6,6 +10,7 @@ import {
   BlockKind,
   ContentBlock,
   NOTICE_TONES,
+  SECTION_GROUNDS,
   TitledText,
   nextBlockId,
 } from './content-block';
@@ -16,6 +21,7 @@ type Raw = Readonly<Record<string, unknown>>;
 /** More than anybody can read, and few enough to draw. */
 const MOST_BLOCKS = 200;
 const MOST_COLUMNS = 12;
+const LAYOUT_NAME = /^[a-z0-9-]+$/;
 const WIDGET_NAME = /^[a-z0-9-]+(\/[a-z0-9-]+){2}$/;
 
 /** What of each kind can be used. Without a part it needs, there is nothing. */
@@ -59,19 +65,19 @@ const READ: {
   }),
   divider: () => ({}),
   widget: ({ placement }) => {
-    if (!isRecord(placement)) return undefined;
-    const { widget, design, options } = placement;
-    if (typeof widget !== 'string' || !WIDGET_NAME.test(widget)) {
-      return undefined;
-    }
-    return {
-      placement: {
-        widget,
-        ...(typeof design === 'string' && { design }),
-        ...(isRecord(options) && { options: options as Options }),
-      },
-    };
+    const cleaned = cleanPlacement(placement);
+    return cleaned && { placement: cleaned };
   },
+  section: ({ name, arrangement, options, ground, picture, when }) => ({
+    name: words(name),
+    arrangement: LAYOUT_NAME.test(words(arrangement))
+      ? words(arrangement)
+      : 'stack',
+    options: isRecord(options) ? (options as Options) : {},
+    ground: SECTION_GROUNDS.find((one) => one === ground) ?? 'plain',
+    ...withPicture('picture', picture),
+    ...cleanWhen(when),
+  }),
 };
 
 /**
@@ -101,6 +107,34 @@ const words = (value: unknown) => (typeof value === 'string' ? value : '');
 
 const list = (value: unknown): readonly unknown[] =>
   Array.isArray(value) ? value : [];
+
+function cleanPlacement(value: unknown): WidgetPlacement | undefined {
+  if (!isRecord(value)) return undefined;
+  const { widget, design, options, label, only, when } = value;
+  if (typeof widget !== 'string' || !WIDGET_NAME.test(widget)) return undefined;
+  return {
+    widget,
+    ...(typeof design === 'string' && { design }),
+    ...(isRecord(options) && { options: options as Options }),
+    ...(typeof label === 'string' && { label }),
+    ...((only === 'phone' || only === 'desktop') && { only }),
+    ...cleanWhen(when),
+  };
+}
+
+/**
+ * A condition that isn't one would show a part to everybody that somebody meant
+ * for a few, so what can't be read is kept as something that never holds.
+ */
+function cleanWhen(value: unknown): { readonly when?: Condition } {
+  if (value === undefined || value === null) return {};
+  const isFine =
+    isRecord(value) &&
+    [value['audiences'], value['listingTypes']].every(
+      (names) => names === undefined || Array.isArray(names),
+    );
+  return { when: isFine ? (value as Condition) : { audiences: [''] } };
+}
 
 function withPicture<Name extends string>(name: Name, value: unknown) {
   const picture = cleanPicture(value);

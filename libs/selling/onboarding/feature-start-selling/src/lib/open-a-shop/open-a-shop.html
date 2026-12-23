@@ -1,0 +1,55 @@
+<form (submit)="$event.preventDefault(); send()">
+  <ds-radio
+    appearance="card"
+    [label]="'How do you sell?' | text"
+    [value]="kind()"
+    (valueChange)="choose($event)"
+  >
+    <ds-radio-option
+      value="private"
+      [description]="
+        'Things you don’t need any more, or make now and then' | text
+      "
+      >{{ 'As a private person' | text }}</ds-radio-option
+    >
+    <ds-radio-option
+      value="professional"
+      [description]="
+        'You buy or make things to sell them. Buyers can send them back.' | text
+      "
+      >{{ 'As a business' | text }}</ds-radio-option
+    >
+  </ds-radio>
+  <ds-form-field
+    [label]="
+      (kind() === 'professional' ? 'Name of your shop' : 'What buyers call you')
+        | text
+    "
+  >
+    <input dsInput type="text" maxlength="60" [(value)]="name" />
+  </ds-form-field>
+  <ds-form-field
+    [label]="'City' | text"
+    [help]="'Where people pick things up, or where you send them from.' | text"
+  >
+    <input
+      dsInput
+      type="text"
+      autocomplete="address-level2"
+      maxlength="60"
+      [(value)]="city"
+    />
+  </ds-form-field>
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <button
+    dsButton
+    size="large"
+    type="submit"
+    [disabled]="!isReady()"
+    [loading]="work.isBusy()"
+  >
+    {{ 'Ask for a shop' | text }}
+  </button>
+</form>

@@ -1,0 +1,76 @@
+<core-page-layout page="operations/fraud/fraud-alerts">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Fraud alerts"
+      intro="Accounts whose payments look wrong. The rules only point them out. People decide."
+    >
+      @if (canDecide()) {
+        <a dsLink coreMarketLink="operations/fraud/fraud-rules">{{
+          'Rules' | text
+        }}</a>
+      }
+    </core-page-heading>
+    <core-record-table
+      label="Fraud alerts"
+      searchLabel="Search for an account"
+      emptyHeading="Nobody stands out"
+      emptyHint="When a payment looks wrong, its account appears here."
+      emptyIcon="shield"
+      live
+      [fields]="fields"
+      [columns]="columns"
+      [id]="idOf"
+      [state]="address"
+      [page]="page()"
+      [error]="cases.error()"
+      (retry)="cases.reload()"
+    >
+      <ng-template coreTableCell="name" [coreTableCellOf]="rows()" let-one>
+        <span class="who">
+          <a
+            dsLink
+            [coreMarketLink]="'operations/fraud/fraud-case/' + one.id"
+            >{{ one.name }}</a
+          >
+          <ds-badge size="small" [tone]="statusOf(one).tone">{{
+            statusOf(one).label | text
+          }}</ds-badge>
+        </span>
+      </ng-template>
+      <ng-template coreTableCell="score" [coreTableCellOf]="rows()" let-one>
+        <span class="score">
+          <strong>{{ one.score }}</strong>
+          <ds-meter
+            [hideText]="true"
+            [label]="'Risk' | text"
+            [value]="one.score"
+            [low]="30"
+            [high]="70"
+            [optimum]="0"
+          />
+        </span>
+      </ng-template>
+      <ng-template coreTableCell="why" [coreTableCellOf]="rows()" let-one>
+        <span class="why">
+          @for (hit of one.hits; track hit.id) {
+            <span>{{ hit.name | text }}</span>
+          } @empty {
+            <span>{{ 'Nothing right now' | text }}</span>
+          }
+        </span>
+      </ng-template>
+      <ng-template coreTableCell="atStake" [coreTableCellOf]="rows()" let-one>{{
+        one.atStake.amount ? (one.atStake | money) : '–'
+      }}</ng-template>
+      <ng-template
+        coreTableCell="lastPaymentAt"
+        [coreTableCellOf]="rows()"
+        let-one
+        >{{ one.lastPaymentAt | date }}</ng-template
+      >
+      <ng-template coreTableCell="who" [coreTableCellOf]="rows()" let-one>{{
+        one.handledByName ?? ('Nobody yet' | text)
+      }}</ng-template>
+    </core-record-table>
+  </ng-template>
+</core-page-layout>

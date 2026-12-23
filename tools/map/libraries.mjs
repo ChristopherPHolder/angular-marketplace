@@ -327,7 +327,7 @@ export function planLibraries() {
           );
         }
       }
-      if (library === 'util') {
+      if (library === 'util' || library === 'contract') {
         imports.push(...uses.map((used) => core(used, 'util')));
       }
       // A page that many domains open, each with a description of its own.
@@ -531,6 +531,8 @@ export function planLibraries() {
         ...(thing === 'authentication' && provides.includes('entities/user')
           ? [`sources/${name}/user`]
           : []),
+        // And may work for a company, with a role there.
+        ...(thing === 'authentication' ? [core('session', 'util')] : []),
         ...translating,
       ]);
     }
@@ -866,6 +868,10 @@ export function planLibraries() {
             // They take pictures in, if somebody may add some.
             ...((domain.core ?? []).includes('media')
               ? [core('media', 'data-access'), core('permissions', 'util')]
+              : []),
+            // They let people choose one, for whoever asks.
+            ...((domain.core ?? []).includes('widgets')
+              ? [core('widgets', 'data-access')]
               : []),
             // What a seller said about a listing is in its attributes.
             ...(domain.entities.includes('listing')

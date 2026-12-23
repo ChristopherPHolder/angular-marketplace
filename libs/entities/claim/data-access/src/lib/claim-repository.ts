@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { ClaimSource } from '@marketplace/entities/claim/contract';
@@ -61,7 +62,9 @@ export class ClaimRepository implements ClaimSource {
   }
 
   async change(id: string, changes: Partial<ClaimDraft>): Promise<Claim> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

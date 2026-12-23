@@ -35,4 +35,29 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'applications',
+    canMatch: [moduleGuard('company-site/applications')],
+    data: { domainPermission: 'company-site.applications.view' },
+    loadChildren: () =>
+      import('@marketplace/company-site/applications/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'pricing',
+    canMatch: [moduleGuard('company-site/pricing')],
+    loadChildren: () =>
+      import('@marketplace/company-site/pricing/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'contact',
+    canMatch: [moduleGuard('company-site/contact')],
+    loadChildren: () =>
+      import('@marketplace/company-site/contact/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

@@ -138,5 +138,12 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     listeners,
     tell: (personId, notification, market) =>
       tellPerson(hub, personId, notification, market),
+    signOut(personId, sellerId, market) {
+      const { market: name } = market.configuration;
+      for (const { id } of sessions.whereWorkingFor(personId, sellerId, name)) {
+        sessions.close(id);
+        hub.closeSession(id);
+      }
+    },
   });
 };

@@ -1,0 +1,84 @@
+<core-page-layout page="company-site/applications/hiring-board">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hiring board"
+      intro="Who stands where. In every column, whoever has waited longest comes first."
+    >
+      <a
+        dsButton
+        variant="secondary"
+        coreMarketLink="company-site/applications"
+        >{{ 'All applicants' | text }}</a
+      >
+    </core-page-heading>
+    <core-list-filters
+      [fields]="fields()"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (late(); as count) {
+      <p class="late">
+        {{
+          count === 1
+            ? ('One of them waits for an answer for too long.' | text)
+            : ('{count} of them wait for an answer for too long.'
+              | text: { count })
+        }}
+      </p>
+    }
+    @if (isTooFar()) {
+      <p class="late" role="alert">
+        {{ 'Nobody can skip a step or go back.' | text }}
+      </p>
+    }
+    @if (moving.problem(); as problem) {
+      <core-error-message [message]="problem" [canRetry]="false" />
+    }
+    @if (loaded.hasValue()) {
+      @if (loaded.value().items.length) {
+        <ds-kanban
+          [(columns)]="columns"
+          [label]="'Hiring board' | text"
+          [handleLabel]="handleLabel"
+          [placeText]="placeText"
+          [emptyText]="'Nobody' | text"
+          [help]="
+            'Press Space, move with the arrow keys, and press Space again.'
+              | text
+          "
+          [disabled]="!canChange || moving.isBusy()"
+          (moved)="move($event)"
+        >
+          <ng-template let-one>
+            <a
+              dsLink
+              look="quiet"
+              [coreMarketLink]="'company-site/applications/applicant/' + one.id"
+              >{{ one.name }}</a
+            >
+            <span>{{ one.jobName }}</span>
+            <span [class.late]="isLate(one)">{{ one.updatedAt | date }}</span>
+            @if (scoreOf(one); as score) {
+              <span>{{ score }} / 5</span>
+            }
+          </ng-template>
+        </ds-kanban>
+      } @else {
+        <core-list-empty
+          icon="users"
+          heading="Nobody has applied yet"
+          hint="Whoever applies for a job shows up here right away."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (loaded.error()) {
+      <core-error-message
+        message="We couldn’t load the applicants"
+        (retry)="loaded.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

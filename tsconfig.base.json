@@ -452,6 +452,36 @@
       "@marketplace/company-site/about/widget-who-decides-what": [
         "./libs/company-site/about/widget-who-decides-what/src/index.ts"
       ],
+      "@marketplace/company-site/applications/data-access": [
+        "./libs/company-site/applications/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-applicant": [
+        "./libs/company-site/applications/feature-applicant/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-applicants": [
+        "./libs/company-site/applications/feature-applicants/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-hiring-board": [
+        "./libs/company-site/applications/feature-hiring-board/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-shell": [
+        "./libs/company-site/applications/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-vacancies": [
+        "./libs/company-site/applications/feature-vacancies/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-vacancy": [
+        "./libs/company-site/applications/feature-vacancy/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/testing": [
+        "./libs/company-site/applications/testing/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/util": [
+        "./libs/company-site/applications/util/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/widget-new-applicants": [
+        "./libs/company-site/applications/widget-new-applicants/src/index.ts"
+      ],
       "@marketplace/company-site/careers/data-access": [
         "./libs/company-site/careers/data-access/src/index.ts"
       ],
@@ -467,6 +497,9 @@
       "@marketplace/company-site/careers/widget-a-week-here": [
         "./libs/company-site/careers/widget-a-week-here/src/index.ts"
       ],
+      "@marketplace/company-site/careers/widget-application-form": [
+        "./libs/company-site/careers/widget-application-form/src/index.ts"
+      ],
       "@marketplace/company-site/careers/widget-how-we-hire": [
         "./libs/company-site/careers/widget-how-we-hire/src/index.ts"
       ],
@@ -481,6 +514,24 @@
       ],
       "@marketplace/company-site/careers/widget-what-you-get": [
         "./libs/company-site/careers/widget-what-you-get/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/data-access": [
+        "./libs/company-site/contact/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/feature-shell": [
+        "./libs/company-site/contact/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/util": [
+        "./libs/company-site/contact/util/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-book-a-demo": [
+        "./libs/company-site/contact/widget-book-a-demo/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-talk-to-sales": [
+        "./libs/company-site/contact/widget-talk-to-sales/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-ways-to-reach-us": [
+        "./libs/company-site/contact/widget-ways-to-reach-us/src/index.ts"
       ],
       "@marketplace/company-site/home/feature-shell": [
         "./libs/company-site/home/feature-shell/src/index.ts"
@@ -529,6 +580,15 @@
       ],
       "@marketplace/company-site/press/widget-press-releases": [
         "./libs/company-site/press/widget-press-releases/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/feature-shell": [
+        "./libs/company-site/pricing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/util": [
+        "./libs/company-site/pricing/util/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/widget-plans": [
+        "./libs/company-site/pricing/widget-plans/src/index.ts"
       ],
       "@marketplace/content/articles/data-access": [
         "./libs/content/articles/data-access/src/index.ts"
@@ -2881,6 +2941,54 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/operations/disputes/data-access": [
+        "./libs/operations/disputes/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-dispute-rules": [
+        "./libs/operations/disputes/feature-dispute-rules/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-dispute": [
+        "./libs/operations/disputes/feature-dispute/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-disputes": [
+        "./libs/operations/disputes/feature-disputes/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-shell": [
+        "./libs/operations/disputes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/testing": [
+        "./libs/operations/disputes/testing/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/util": [
+        "./libs/operations/disputes/util/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/widget-open-disputes": [
+        "./libs/operations/disputes/widget-open-disputes/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/data-access": [
+        "./libs/operations/fraud/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-alerts": [
+        "./libs/operations/fraud/feature-fraud-alerts/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-case": [
+        "./libs/operations/fraud/feature-fraud-case/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-rules": [
+        "./libs/operations/fraud/feature-fraud-rules/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-shell": [
+        "./libs/operations/fraud/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/testing": [
+        "./libs/operations/fraud/testing/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/util": [
+        "./libs/operations/fraud/util/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/widget-risk-score": [
+        "./libs/operations/fraud/widget-risk-score/src/index.ts"
+      ],
       "@marketplace/operations/moderation/data-access": [
         "./libs/operations/moderation/data-access/src/index.ts"
       ],
@@ -2904,6 +3012,21 @@
       ],
       "@marketplace/operations/moderation/widget-queue-size": [
         "./libs/operations/moderation/widget-queue-size/src/index.ts"
+      ],
+      "@marketplace/operations/reported/data-access": [
+        "./libs/operations/reported/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-report": [
+        "./libs/operations/reported/feature-report/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-reports": [
+        "./libs/operations/reported/feature-reports/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-shell": [
+        "./libs/operations/reported/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/reported/testing": [
+        "./libs/operations/reported/testing/src/index.ts"
       ],
       "@marketplace/operations/reported/util": [
         "./libs/operations/reported/util/src/index.ts"
@@ -3826,6 +3949,27 @@
       "@marketplace/selling/inventory/widget-stock-alerts": [
         "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
+      "@marketplace/selling/onboarding/data-access": [
+        "./libs/selling/onboarding/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-business-details": [
+        "./libs/selling/onboarding/feature-business-details/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-shell": [
+        "./libs/selling/onboarding/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-start-selling": [
+        "./libs/selling/onboarding/feature-start-selling/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/testing": [
+        "./libs/selling/onboarding/testing/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/util": [
+        "./libs/selling/onboarding/util/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/widget-setup-checklist": [
+        "./libs/selling/onboarding/widget-setup-checklist/src/index.ts"
+      ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
       "@marketplace/selling/promotions/data-access": [
         "./libs/selling/promotions/data-access/src/index.ts"
@@ -3875,6 +4019,7 @@
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/selling/server": ["./libs/selling/server/src/index.ts"],
       "@marketplace/selling/shopfront/data-access": [
         "./libs/selling/shopfront/data-access/src/index.ts"
       ],
@@ -3892,6 +4037,24 @@
       ],
       "@marketplace/selling/shopfront/widget-shopfront-status": [
         "./libs/selling/shopfront/widget-shopfront-status/src/index.ts"
+      ],
+      "@marketplace/selling/team/data-access": [
+        "./libs/selling/team/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-shell": [
+        "./libs/selling/team/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-team-roles": [
+        "./libs/selling/team/feature-team-roles/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-team": [
+        "./libs/selling/team/feature-team/src/index.ts"
+      ],
+      "@marketplace/selling/team/testing": [
+        "./libs/selling/team/testing/src/index.ts"
+      ],
+      "@marketplace/selling/team/util": [
+        "./libs/selling/team/util/src/index.ts"
       ],
       "@marketplace/server/domains": ["./libs/server/domains/src/index.ts"],
       "@marketplace/server/entities": ["./libs/server/entities/src/index.ts"],

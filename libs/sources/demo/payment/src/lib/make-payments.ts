@@ -1,5 +1,5 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
-import { type Chance } from '@marketplace/sources/made-up/world';
+import { type Chance, pursesOf } from '@marketplace/sources/made-up/world';
 import type { Payment } from '@marketplace/entities/payment/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
@@ -17,13 +17,9 @@ const STATUS = {
 } as const;
 const SHOWN = {
   wallet: 'Wallet',
-  'bank-transfer': 'Account ending in 0119',
   installments: 'Four payments',
   'gift-card': 'Gift card',
 };
-
-/** Three buyers with one card. Somebody at the fraud desk should find them. */
-const SHARED_CARD = [6, 7, 8];
 
 /** Payments on the first day, the same ones every time the server starts. */
 export function makePayments(
@@ -31,9 +27,7 @@ export function makePayments(
   chance: Chance,
 ): readonly PaymentRecord[] {
   const orders = demo.world.orders.slice(0, 110);
-  const buyers = [...new Set(orders.map(({ buyerId }) => buyerId))];
-  const cardOf = (buyer: number) =>
-    SHARED_CARD.includes(buyer) ? 4207 : 1000 + ((buyer * 739) % 9000);
+  const purseOf = pursesOf(orders.map(({ buyerId }) => buyerId));
   return orders.map(
     ({ id, number, buyerId, status, total, placedAt }, index) => {
       const method = chance.weighted({
@@ -43,12 +37,16 @@ export function makePayments(
         installments: 1,
         'gift-card': 1,
       });
-      const buyer = buyers.indexOf(buyerId);
-      const usesSharedCard = method === 'card' && SHARED_CARD.includes(buyer);
+      const { digits, isStolen } = purseOf(buyerId);
+      const shown = {
+        ...SHOWN,
+        card: `Card ending in ${digits}`,
+        'bank-transfer': `Account ending in ${digits}`,
+      };
       const wasFine = STATUS[status];
       // Whoever the card belongs to had some of it taken back.
       const state =
-        wasFine === 'paid' && (usesSharedCard || index % 29 === 11)
+        wasFine === 'paid' && (isStolen || index % 29 === 11)
           ? ('disputed' as const)
           : wasFine;
       const isPartly = state === 'paid' && index % 17 === 0;
@@ -67,9 +65,8 @@ export function makePayments(
               ? demo.money(total.amount / 4)
               : undefined,
         method,
-        methodText:
-          method === 'card' ? `Card ending in ${cardOf(buyer)}` : SHOWN[method],
-        risk: usesSharedCard ? 88 : Math.round(chance.mostlyLow(0, 95)),
+        methodText: shown[method],
+        risk: isStolen ? 88 : Math.round(chance.mostlyLow(0, 95)),
         createdAt: placedAt,
         settledAt:
           state === 'pending' || state === 'cancelled' ? undefined : placedAt,

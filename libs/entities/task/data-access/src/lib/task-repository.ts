@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { TaskSource } from '@marketplace/entities/task/contract';
@@ -57,7 +58,9 @@ export class TaskRepository implements TaskSource {
   }
 
   async change(id: string, changes: Partial<TaskDraft>): Promise<Task> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

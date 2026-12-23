@@ -608,6 +608,9 @@
     {
       "name": "selling",
       "purpose": "Run a business on the marketplace",
+      "server": {
+        "core": ["session"]
+      },
       "core": [],
       "parts": ["due", "device preview", "listing choice", "stage tabs"],
       "partsAbout": ["listing"],
@@ -624,8 +627,10 @@
           "pages": ["start selling", "business details"],
           "widgets": ["setup checklist"],
           "uses": [],
-          "entities": ["seller"],
+          "entities": ["seller", "listing"],
           "util": true,
+          "core": ["session"],
+          "needs": ["localization", "permissions", "processes", "tables"],
           "access": "signed-in"
         },
         {
@@ -748,8 +753,10 @@
           "pages": ["team", "team roles"],
           "widgets": [],
           "uses": [],
-          "entities": ["user"],
-          "util": true
+          "entities": [],
+          "util": true,
+          "core": ["session"],
+          "needs": ["api", "localization", "permissions", "session"]
         },
         {
           "name": "plans",
@@ -1214,8 +1221,7 @@
           "pages": ["identity check", "business check"],
           "widgets": [],
           "uses": ["profile"],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         },
         {
           "name": "organizations",
@@ -1224,8 +1230,7 @@
           "widgets": ["company switcher"],
           "uses": ["access"],
           "entities": ["order"],
-          "core": ["session"],
-          "later": true
+          "core": ["session"]
         },
         {
           "name": "referrals",
@@ -1233,8 +1238,7 @@
           "pages": ["invite friends"],
           "widgets": ["referral banner"],
           "uses": ["loyalty"],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         }
       ],
       "access": "signed-in",
@@ -1443,8 +1447,7 @@
             "interstitial",
             "video ad",
             "shoppable ad"
-          ],
-          "later": true
+          ]
         },
         {
           "name": "media",
@@ -2852,6 +2855,7 @@
       "domains": [
         {
           "name": "home",
+          "later": true,
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
@@ -2865,19 +2869,54 @@
           "uses": [],
           "entities": ["article"],
           "util": true,
-          "parts": ["issue list", "publish panel", "search form"],
+          "parts": [
+            "article marks",
+            "issue list",
+            "publish panel",
+            "search form"
+          ],
           "core": ["session", "media", "permissions", "modules"],
-          "needs": ["media", "editor", "localization", "tables", "activity"]
+          "needs": [
+            "media",
+            "editor",
+            "localization",
+            "tables",
+            "activity",
+            "widgets"
+          ]
         },
         {
           "name": "page-builder",
           "pages": ["content pages", "page builder", "page preview"],
           "widgets": [],
-          "uses": ["media"],
-          "entities": ["article", "media-asset"]
+          "uses": ["articles"],
+          "shows": ["articles"],
+          "entities": ["article"],
+          "util": true,
+          "parts": ["page sketch", "page view", "section view"],
+          "needs": [
+            "configuration",
+            "media",
+            "editor",
+            "localization",
+            "tables",
+            "layout",
+            "widgets"
+          ]
+        },
+        {
+          "name": "pages",
+          "pages": ["page"],
+          "widgets": [],
+          "uses": [],
+          "shows": ["page-builder"],
+          "needs": ["localization"],
+          "entities": ["article"],
+          "access": "anyone"
         },
         {
           "name": "emails",
+          "later": true,
           "pages": ["email templates", "email editor", "test an email"],
           "widgets": [],
           "uses": ["media"],
@@ -2886,6 +2925,7 @@
         },
         {
           "name": "forms",
+          "later": true,
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
@@ -2926,6 +2966,7 @@
         },
         {
           "name": "calendar",
+          "later": true,
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
@@ -2934,8 +2975,10 @@
         },
         {
           "name": "approvals",
-          "pages": ["content to approve", "review content"],
-          "widgets": ["content to approve"],
+          "pages": [],
+          "laterPages": ["content to approve", "review content"],
+          "widgets": [],
+          "laterWidgets": ["content to approve"],
           "uses": ["articles"],
           "entities": ["article", "task"],
           "later": true,
@@ -2943,6 +2986,7 @@
         },
         {
           "name": "translation-desk",
+          "later": true,
           "pages": [
             "content to translate",
             "translate side by side",
@@ -2955,6 +2999,7 @@
         },
         {
           "name": "search-engines",
+          "later": true,
           "pages": ["search engine check", "page titles", "redirects"],
           "widgets": ["search engine score"],
           "uses": ["articles"],
@@ -3158,30 +3203,39 @@
         },
         {
           "name": "careers",
-          "pages": ["open jobs", "job", "life at the company"],
+          "pages": ["open jobs", "job", "apply", "life at the company"],
           "widgets": [
             "open jobs",
             "job description",
+            "application form",
             "how we hire",
             "what you get",
             "a week here",
             "jobs like this"
           ],
           "uses": ["home"],
-          "entities": ["job"],
-          "arranged": ["open jobs", "job", "life at the company"],
+          "entities": ["job", "job-application"],
+          "arranged": ["open jobs", "job", "apply", "life at the company"],
           "util": true,
-          "needs": ["seo"],
-          "core": ["seo", "navigation"]
+          "needs": ["forms", "seo"],
+          "core": ["seo", "navigation", "forms"]
         },
         {
           "name": "applications",
-          "later": true,
-          "pages": ["applicants", "applicant", "hiring board"],
+          "pages": [
+            "applicants",
+            "applicant",
+            "hiring board",
+            "vacancies",
+            "vacancy"
+          ],
           "widgets": ["new applicants"],
           "uses": ["careers", "home"],
-          "entities": ["job-application", "job", "user"],
-          "access": "permission"
+          "entities": ["job-application", "job"],
+          "access": "permission",
+          "util": true,
+          "needs": ["forms", "activity", "tables"],
+          "core": ["processes"]
         },
         {
           "name": "investors",
@@ -3209,11 +3263,12 @@
         },
         {
           "name": "pricing",
-          "later": true,
-          "pages": ["pricing", "price calculator"],
-          "widgets": ["plan advice"],
+          "pages": ["pricing"],
+          "widgets": ["plans"],
           "uses": ["home"],
-          "entities": ["price"]
+          "entities": [],
+          "arranged": ["pricing"],
+          "util": true
         },
         {
           "name": "customers-stories",
@@ -3249,11 +3304,15 @@
         },
         {
           "name": "contact",
-          "later": true,
           "pages": ["contact", "talk to sales", "book a demo"],
-          "widgets": [],
+          "widgets": ["ways to reach us", "talk to sales", "book a demo"],
           "uses": ["home"],
-          "entities": ["booking"]
+          "entities": [],
+          "asks": true,
+          "arranged": ["contact", "talk to sales", "book a demo"],
+          "util": true,
+          "needs": ["forms"],
+          "core": ["forms"]
         }
       ],
       "access": "anyone",
@@ -3954,7 +4013,8 @@
           "widgets": ["widget picker"],
           "parts": ["placement form", "widget choice"],
           "uses": ["markets"],
-          "needs": ["configuration", "forms", "layout", "widgets"],
+          "core": ["widgets"],
+          "needs": ["configuration", "forms", "layout", "modules", "widgets"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -4352,10 +4412,22 @@
         },
         {
           "name": "fraud",
-          "pages": ["fraud alerts", "fraud case"],
+          "pages": ["fraud alerts", "fraud case", "fraud rules"],
           "widgets": ["risk score"],
-          "uses": ["people"],
-          "entities": ["user", "payment"]
+          "uses": [],
+          "entities": ["user", "payment", "order", "address"],
+          "util": true,
+          "needs": [
+            "activity",
+            "charts",
+            "editor",
+            "localization",
+            "notifications",
+            "permissions",
+            "processes",
+            "session",
+            "tables"
+          ]
         },
         {
           "name": "support-desk",
@@ -5076,7 +5148,14 @@
       "group": "page",
       "purpose": "Finds, loads and renders a widget by name",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "errors", "forms", "tracking", "modules"]
+      "uses": [
+        "actions",
+        "configuration",
+        "errors",
+        "forms",
+        "tracking",
+        "modules"
+      ]
     },
     {
       "name": "page-state",
@@ -6451,6 +6530,14 @@
     },
     {
       "via": "action",
+      "name": "widget.pick",
+      "from": "content/page-builder",
+      "to": "studio/widget-library",
+      "in": "widget-widget-picker",
+      "permission": "view"
+    },
+    {
+      "via": "action",
       "name": "sign.start",
       "from": "purchase/contracts",
       "to": "documents/signing"
@@ -6500,7 +6587,13 @@
       "purpose": "What the server gives to an area that has routes of its own",
       "forAreas": true,
       "uses": ["http", "session"],
-      "core": ["api", "configuration", "notifications", "session"]
+      "core": [
+        "api",
+        "authentication",
+        "configuration",
+        "notifications",
+        "session"
+      ]
     },
     {
       "name": "texts",

@@ -68,6 +68,20 @@ export class SessionStore {
       .sort((one, other) => other.lastSeenAt - one.lastSeenAt);
   }
 
+  /** @param market whose accounts said who they are: the same id is somebody else in another */
+  whereWorkingFor(
+    personId: string,
+    sellerId: string,
+    market: string,
+  ): readonly OpenSession[] {
+    return [...this.sessions.values()].filter(
+      ({ person, signedInAt }) =>
+        person.id === personId &&
+        person.sellerId === sellerId &&
+        (signedInAt ?? market) === market,
+    );
+  }
+
   close(id: string): void {
     this.sessions.delete(id);
   }

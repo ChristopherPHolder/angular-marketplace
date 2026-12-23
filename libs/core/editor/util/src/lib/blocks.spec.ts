@@ -113,7 +113,7 @@ describe(isEmptyBlock, () => {
       (kind) => !isEmptyBlock(emptyBlock(kind, 'b1')),
     );
 
-    expect(filled).toEqual(['divider']);
+    expect(filled).toEqual(['divider', 'section']);
     expect(isEmptyBlock(HEADING)).toBe(false);
   });
 });

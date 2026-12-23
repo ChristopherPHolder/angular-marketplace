@@ -47,13 +47,13 @@ describe('settingsRoutes', () => {
   it('takes one permission to read and another to save', async () => {
     const server = await createTestServer();
     const sales = '/api/markets/sneakers/settings/selling/sales/sales';
-    const [ben, ada] = [
-      await server.signedIn('ben'),
+    const [milo, ada] = [
+      await server.signedIn('milo'),
       await server.signedIn('ada'),
     ];
 
-    expect((await ben.get(sales)).statusCode).toBe(200);
-    expect((await ben.put(sales, { days: 7 })).statusCode).toBe(403);
+    expect((await milo.get(sales)).statusCode).toBe(200);
+    expect((await milo.put(sales, { days: 7 })).statusCode).toBe(403);
     expect((await ada.get(PAGE)).statusCode).toBe(403);
     expect((await server.visitor().get(PAGE)).statusCode).toBe(401);
   });

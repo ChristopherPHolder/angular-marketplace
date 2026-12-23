@@ -10,4 +10,28 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'reported',
+    data: { domainPermission: 'operations.reported.view' },
+    loadChildren: () =>
+      import('@marketplace/operations/reported/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'disputes',
+    data: { domainPermission: 'operations.disputes.view' },
+    loadChildren: () =>
+      import('@marketplace/operations/disputes/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'fraud',
+    data: { domainPermission: 'operations.fraud.view' },
+    loadChildren: () =>
+      import('@marketplace/operations/fraud/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

@@ -1,0 +1,72 @@
+@let one = rule();
+<header>
+  <h3>{{ name() }}</h3>
+  <ds-switch
+    [label]="name()"
+    [checked]="one.isOn"
+    (checkedChange)="change({ isOn: $event })"
+    >{{ 'On' | text }}</ds-switch
+  >
+</header>
+@if (open()) {
+  <ds-form-field [label]="'Name' | text">
+    <input
+      dsInput
+      [required]="true"
+      maxlength="80"
+      [value]="one.name"
+      (valueChange)="change({ name: '' + $event })"
+    />
+  </ds-form-field>
+  <ds-rule-builder
+    [label]="'When is it true?' | text"
+    [fields]="fields"
+    [comparisons]="comparisons"
+    [texts]="labels"
+    [depth]="2"
+    [value]="one.when"
+    (valueChange)="setWhen($event)"
+  />
+  <ds-form-field [label]="'Points' | text"
+    ><ds-slider
+      showValue
+      [min]="0"
+      [max]="100"
+      [step]="5"
+      [value]="one.points"
+      (valueChange)="change({ points: $event })"
+  /></ds-form-field>
+} @else {
+  <p>{{ sentence() }}</p>
+}
+<footer>
+  <p>
+    {{ '{points} points' | text: { points: one.points } }}
+    @if (hits() !== undefined) {
+      · {{ 'found {count} before' | text: { count: hits() ?? 0 } }}
+    }
+  </p>
+  <span>
+    @if (open()) {
+      <button
+        dsButton
+        type="button"
+        size="small"
+        variant="ghost"
+        (click)="removed.emit()"
+      >
+        {{ 'Remove' | text }}
+      </button>
+    }
+    <button
+      dsButton
+      type="button"
+      size="small"
+      variant="secondary"
+      [attr.aria-expanded]="open()"
+      (click)="open.set(!open())"
+    >
+      {{ (open() ? 'Done' : 'Change') | text }}
+    </button>
+  </span>
+</footer>

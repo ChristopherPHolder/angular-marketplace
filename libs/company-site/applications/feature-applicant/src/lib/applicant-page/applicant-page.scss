@@ -1,0 +1,47 @@
+core-status-way {
+  display: block;
+  margin-block: calc(var(--space) * 6);
+}
+.parts {
+  display: grid;
+  gap: calc(var(--space) * 10);
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 4);
+  font: 700 1.25rem / 1.3 var(--font-heading);
+}
+p {
+  margin: 0;
+  line-height: 1.6;
+}
+section > p + p,
+section > p + dl {
+  margin-block-start: calc(var(--space) * 4);
+}
+.letter {
+  max-inline-size: 64ch;
+  font-size: 1.125rem;
+  white-space: pre-line;
+}
+.nothing {
+  color: var(--color-text-muted);
+}
+dl {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+}
+dt {
+  color: var(--color-text-muted);
+}
+dd {
+  margin: 0;
+}
+[slot='summary'] {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+[slot='summary'] h2,
+[slot='summary'] p {
+  margin: 0;
+}

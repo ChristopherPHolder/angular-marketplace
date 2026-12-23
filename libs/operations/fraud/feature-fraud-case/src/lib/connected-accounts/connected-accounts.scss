@@ -1,0 +1,85 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.thing,
+.account {
+  position: absolute;
+  translate: -50% -50%;
+  max-inline-size: 9.5rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.thing {
+  display: grid;
+  justify-items: center;
+  padding: var(--space);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.account {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.middle {
+  border-color: var(--color-primary);
+}
+
+.blocked {
+  border-style: dashed;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--space) * 2);
+
+  > span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space) calc(var(--space) * 3);
+  }
+
+  strong {
+    flex: 1 1 100%;
+    font-weight: 600;
+  }
+}
+
+.note,
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}

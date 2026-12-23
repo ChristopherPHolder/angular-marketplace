@@ -1,0 +1,38 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+}
+
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  flex: 1;
+  font: 600 1.0625rem / 1.3 var(--font-heading);
+}
+
+footer p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+footer span {
+  display: flex;
+  gap: calc(var(--space) * 2);
+}

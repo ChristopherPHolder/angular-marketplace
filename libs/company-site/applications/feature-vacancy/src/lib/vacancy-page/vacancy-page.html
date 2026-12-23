@@ -1,0 +1,31 @@
+<core-page-layout page="company-site/applications/vacancy">
+  <ng-template coreSlot="main">
+    @if (isNew()) {
+      <core-record-heading
+        back="company-site/applications/vacancies"
+        backLabel="All jobs"
+        [heading]="'Write a job' | text"
+      />
+      @for (one of [round()]; track one) {
+        <company-site-vacancy-form (again)="round.set(one + 1)" />
+      }
+    } @else if (job.hasValue()) {
+      @let one = job.value();
+      <core-record-heading
+        back="company-site/applications/vacancies"
+        backLabel="All jobs"
+        [heading]="one.title"
+      >
+        <entity-job-label state [job]="one" />
+      </core-record-heading>
+      <company-site-vacancy-form [job]="one" (again)="job.reload()" />
+    } @else if (job.error()) {
+      <core-error-message
+        message="We couldn’t load this job"
+        (retry)="job.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

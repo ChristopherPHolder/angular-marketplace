@@ -62,6 +62,26 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/showcases/widget-video-reel').then(
       (m) => m.VideoReelWidget,
     ),
+  'ads/display-ad': () =>
+    import('@marketplace/blocks/ads/widget-display-ad').then(
+      (m) => m.DisplayAdWidget,
+    ),
+  'ads/native-ad': () =>
+    import('@marketplace/blocks/ads/widget-native-ad').then(
+      (m) => m.NativeAdWidget,
+    ),
+  'ads/interstitial': () =>
+    import('@marketplace/blocks/ads/widget-interstitial').then(
+      (m) => m.InterstitialWidget,
+    ),
+  'ads/video-ad': () =>
+    import('@marketplace/blocks/ads/widget-video-ad').then(
+      (m) => m.VideoAdWidget,
+    ),
+  'ads/shoppable-ad': () =>
+    import('@marketplace/blocks/ads/widget-shoppable-ad').then(
+      (m) => m.ShoppableAdWidget,
+    ),
   'media/image-block': () =>
     import('@marketplace/blocks/media/widget-image-block').then(
       (m) => m.ImageBlockWidget,

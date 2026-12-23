@@ -16,6 +16,17 @@ ds-split-view {
   background: var(--color-surface);
 }
 
+/* On a phone, an open listing gets the screen, so its buttons are in sight. */
+@media (width < 48rem) {
+  .behind {
+    display: none;
+  }
+
+  .behind ~ ds-split-view {
+    block-size: max(20rem, var(--frame-height, 100dvh) - 10rem);
+  }
+}
+
 /* Without a keyboard, buttons next to the decision do what the keys do. */
 .moves {
   display: flex;

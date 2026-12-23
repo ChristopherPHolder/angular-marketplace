@@ -2,6 +2,10 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'onboarding/setup-checklist': () =>
+    import('@marketplace/selling/onboarding/widget-setup-checklist').then(
+      (m) => m.SetupChecklistWidget,
+    ),
   'editor/listing-quality': () =>
     import('@marketplace/selling/editor/widget-listing-quality').then(
       (m) => m.ListingQualityWidget,

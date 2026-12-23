@@ -1,0 +1,83 @@
+@if (work.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+<ul>
+  @for (member of team().members; track member.id) {
+    <li>
+      <ds-avatar [name]="member.name" />
+      <div class="who">
+        <strong>{{ member.name }}</strong>
+        @if (isSelf(member)) {
+          <span class="muted">{{ 'That is you' | text }}</span>
+        }
+        <span class="muted email">{{ member.email }}</span>
+        @if (!member.joinedAt) {
+          <ds-badge tone="warning"
+            >{{ 'Invited' | text }} {{ member.invitedAt | date }}</ds-badge
+          >
+        }
+      </div>
+      @if (mayChange(member)) {
+        <select
+          dsSelect
+          [attr.aria-label]="'Role of {name}' | text: { name: member.name }"
+          [disabled]="work.isBusy()"
+          [value]="member.roleId"
+          (valueChange)="giveRole(member, $event)"
+        >
+          @for (one of rolesFor(member); track one.id) {
+            <option [value]="one.id" [selected]="one.id === member.roleId">
+              {{ one.name | text }}
+            </option>
+          }
+        </select>
+        <button
+          dsButton
+          variant="ghost"
+          type="button"
+          [attr.aria-label]="'Remove {name}' | text: { name: member.name }"
+          (click)="leaving.set(member)"
+        >
+          {{ 'Remove' | text }}
+        </button>
+      } @else {
+        <span>{{ roleOf(member)?.name ?? '' | text }}</span>
+      }
+    </li>
+  }
+</ul>
+@if (leaving(); as member) {
+  <ds-dialog
+    [open]="true"
+    size="small"
+    [heading]="'Remove {name}?' | text: { name: member.name }"
+    [closeLabel]="'Close' | text"
+    (openChange)="leaving.set(undefined)"
+  >
+    <p>
+      {{
+        'They can’t work for your shop any more, starting now. What they did stays.'
+          | text
+      }}
+    </p>
+    <ng-container slot="actions">
+      <button
+        dsButton
+        variant="secondary"
+        type="button"
+        (click)="leaving.set(undefined)"
+      >
+        {{ 'Keep them' | text }}
+      </button>
+      <button
+        dsButton
+        variant="danger"
+        type="button"
+        [loading]="work.isBusy()"
+        (click)="remove(member)"
+      >
+        {{ 'Remove' | text }}
+      </button>
+    </ng-container>
+  </ds-dialog>
+}

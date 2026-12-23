@@ -6,4 +6,12 @@ export const loads: WidgetLoads = {
     import('@marketplace/operations/moderation/widget-queue-size').then(
       (m) => m.QueueSizeWidget,
     ),
+  'disputes/open-disputes': () =>
+    import('@marketplace/operations/disputes/widget-open-disputes').then(
+      (m) => m.OpenDisputesWidget,
+    ),
+  'fraud/risk-score': () =>
+    import('@marketplace/operations/fraud/widget-risk-score').then(
+      (m) => m.RiskScoreWidget,
+    ),
 };

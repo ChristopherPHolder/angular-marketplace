@@ -57,6 +57,11 @@ export interface EntityRules {
   readonly systemFields?: readonly string[];
   /** Settled once it is made, such as what an order costs. */
   readonly fixedFields?: readonly string[];
+  /**
+   * What somebody in a shop's team needs, one of these, to change what is the
+   * shop's. Without it, whatever `create` asks for. Just looking isn't enough.
+   */
+  readonly teamNeeds?: readonly string[];
   /** Steps only the seller can take. */
   readonly sellerStatuses?: readonly string[];
   /**
@@ -151,6 +156,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'sellers',
     read: 'anyone',
     create: 'signed-in',
+    teamNeeds: ['selling.shopfront.manage'],
     staff: ['operations.seller-admin.manage'],
     look: ['operations.seller-admin.view'],
     publicStatuses: ['active', 'away'],
@@ -303,6 +309,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'reviews',
     read: 'anyone',
     create: 'signed-in',
+    teamNeeds: ['selling.reputation.manage'],
     staff: ['operations.moderation.manage'],
     publicStatuses: ['published'],
     people: ['authorId'],
@@ -314,6 +321,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'questions',
     read: 'anyone',
     create: 'signed-in',
+    teamNeeds: ['selling.reputation.manage', 'selling.editor.manage'],
     staff: ['operations.moderation.manage'],
     publicStatuses: ['open', 'answered'],
     people: ['askedById'],
@@ -325,6 +333,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'bookings',
     read: 'theirs',
     create: 'signed-in',
+    teamNeeds: ['selling.sales.manage'],
     staff: ['operations.order-admin.manage'],
     people: ['guestId'],
     throughListing: true,
@@ -335,6 +344,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'offers',
     read: 'theirs',
     create: 'signed-in',
+    teamNeeds: ['selling.offers-received.manage'],
     staff: ['operations.order-admin.manage'],
     people: ['buyerId'],
     seller: 'sellerId',
@@ -357,6 +367,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'orders',
     read: 'theirs',
     create: 'anyone',
+    teamNeeds: ['selling.sales.manage', 'selling.shipping.manage'],
     staff: ['operations.order-admin.manage'],
     look: ['operations.order-admin.view', 'operations.disputes.view'],
     people: ['buyerId'],
@@ -378,6 +389,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'payments',
     read: 'theirs',
     create: 'anyone',
+    teamNeeds: ['selling.sales.manage'],
     staff: ['operations.payment-admin.manage'],
     look: ['operations.payment-admin.view', 'operations.fraud.view'],
     partly: { 'operations.fraud.manage': ['status'] },
@@ -406,6 +418,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     plural: 'claims',
     read: 'theirs',
     create: 'signed-in',
+    teamNeeds: ['selling.returns-received.manage', 'selling.sales.manage'],
     staff: ['operations.disputes.manage'],
     look: ['operations.disputes.view'],
     people: ['openedById'],

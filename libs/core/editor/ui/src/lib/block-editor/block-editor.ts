@@ -11,10 +11,10 @@ import {
   signal,
 } from '@angular/core';
 import {
-  BLOCK_KINDS,
   BlockKind,
   ContentBlock,
   EditHistory,
+  WRITING_KINDS,
   duplicateBlock,
   insertBlock,
   isEmptyBlock,
@@ -64,8 +64,10 @@ export class BlockEditor {
   /** What the content is, such as "Text of the article". */
   readonly label = input.required<string>();
   /** What may be put in. Everything, when left out. */
-  readonly kinds = input<readonly BlockKind[]>(BLOCK_KINDS);
+  readonly kinds = input<readonly BlockKind[]>(WRITING_KINDS);
   readonly disabled = input(false);
+  /** Ids that others in the same content have, when this is only a part of it. */
+  readonly taken = input<readonly string[]>([]);
   /** The block somebody works on, such as to show what is wrong with it. */
   readonly current = model<string>();
 
@@ -112,7 +114,12 @@ export class BlockEditor {
   }
 
   protected insert(kind: BlockKind): void {
-    const { blocks, id } = insertBlock(this.value(), kind, this.menuAfter());
+    const { blocks, id } = insertBlock(
+      this.value(),
+      kind,
+      this.menuAfter(),
+      this.taken(),
+    );
     this.menuAfter.set(undefined);
     this.apply(blocks);
     this.focus(id);
@@ -131,7 +138,7 @@ export class BlockEditor {
   }
 
   protected copy(id: string): void {
-    this.apply(duplicateBlock(this.value(), id));
+    this.apply(duplicateBlock(this.value(), id, this.taken()));
   }
 
   protected remove(id: string): void {

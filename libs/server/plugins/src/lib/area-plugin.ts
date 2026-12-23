@@ -1,4 +1,9 @@
 import { FastifyInstance, FastifyPluginAsync, FastifyRequest } from 'fastify';
+import {
+  CompanySource,
+  NewCompany,
+  TeamSource,
+} from '@marketplace/core/authentication/contract';
 import { ListRequest } from '@marketplace/core/api/util';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { NewNotification } from '@marketplace/core/notifications/util';
@@ -50,7 +55,20 @@ export interface MarketPeople {
   find(personId: string): Promise<MarketPerson | undefined>;
   /** At once, or by email if they aren't looking. */
   tell(personId: string, notification: NewNotification): Promise<void>;
+  /**
+   * Wherever they work for this company, they have to come in again. For when
+   * they may do something else there, or nothing at all.
+   */
+  signOut(personId: string, sellerId: string): void;
+  /**
+   * New companies, and who works for them. Missing where a provider keeps that
+   * to itself. It does what it is told, so check first who is asking.
+   */
+  readonly companies?: MarketCompanies;
 }
+
+export type MarketCompanies = Pick<CompanySource, 'open' | 'teams'>;
+export type { NewCompany, TeamSource };
 
 /** Without anything their identity provider gave us to keep. */
 export type MarketPerson = SessionUser & Pick<Visitor, 'sellerId'>;

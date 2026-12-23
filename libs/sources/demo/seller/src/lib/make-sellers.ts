@@ -15,6 +15,12 @@ const ABOUT = [
   'We only sell what we would keep ourselves.',
   'Come by on Saturdays, the coffee is on us.',
 ];
+const businessOf = (name: string, index: number) => ({
+  legalName: `${name} Ltd`,
+  registrationNumber: `HR ${20_400 + index * 7}`,
+  contactEmail: `hello@${name.toLowerCase().replaceAll(/[^a-z]+/g, '-')}.invalid`,
+  contactPhone: `+43 1 555${String(100 + index).padStart(4, '0')}`,
+});
 
 /** Sellers on the first day, the same ones every time the server starts. */
 export function makeSellers(
@@ -67,6 +73,9 @@ export function makeSellers(
           .map((listing) => listing.id),
         addressId,
         city: city.name,
+        ...(kind === 'professional' && status !== 'pending'
+          ? businessOf(name, index)
+          : {}),
         rating: status === 'pending' ? 0 : chance.between(36, 50) / 10,
         reviews: Math.round(chance.mostlyLow(2, 800)),
         sales: Math.round(chance.mostlyLow(5, 4_000)),

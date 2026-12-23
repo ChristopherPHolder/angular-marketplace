@@ -10,6 +10,7 @@ export * from './lib/page-section/page-section';
 export * from './lib/page-sections/page-sections';
 export * from './lib/with-summary/with-summary';
 export * from './lib/arrangement/arrangement';
+export * from './lib/arranged/arranged';
 export * from './lib/each/each';
 export * from './lib/record-heading/record-heading';
 export * from './lib/when-form/when-form';

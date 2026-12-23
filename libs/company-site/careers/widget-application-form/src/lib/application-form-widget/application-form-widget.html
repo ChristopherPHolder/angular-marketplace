@@ -1,0 +1,51 @@
+@if (job(); as wanted) {
+  <header>
+    <p>
+      <a [coreMarketLink]="'company-site/careers/job/' + wanted.id">{{
+        wanted.title
+      }}</a
+      >, {{ wanted.city }}
+    </p>
+    <h1>{{ 'Tell us about you' | text }}</h1>
+    <p>{{ options.promise | companyText }}</p>
+  </header>
+  <div role="status">
+    @if (isSent()) {
+      <ds-empty-state
+        icon="success"
+        [heading]="'We have it. Thank you.' | text"
+      >
+        <p>
+          {{
+            'You hear from us within {count} days, also when it is a no.'
+              | text: { count: options.answerDays }
+          }}
+        </p>
+        <a dsButton variant="secondary" coreMarketLink="company-site/careers">{{
+          'Other jobs' | text
+        }}</a>
+      </ds-empty-state>
+    }
+  </div>
+  @if (!isSent()) {
+    @if (isTaking()) {
+      <company-site-application-steps
+        [job]="wanted"
+        (sent)="isSent.set(true)"
+      />
+    } @else {
+      <ds-empty-state
+        icon="clock"
+        [heading]="'Nobody can apply for this job any more' | text"
+      >
+        <a dsButton variant="secondary" coreMarketLink="company-site/careers">{{
+          'Other jobs' | text
+        }}</a>
+      </ds-empty-state>
+    }
+  }
+} @else if (loaded.error()) {
+  <core-load-failure [error]="loaded.error()" (retry)="loaded.reload()" />
+} @else {
+  <ds-loading-state like="form" [label]="'Loading' | text" />
+}

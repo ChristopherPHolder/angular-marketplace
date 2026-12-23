@@ -15,6 +15,10 @@ export interface Seller {
   readonly about?: string;
   readonly specialties: readonly string[];
   readonly featuredIds?: readonly string[];
+  readonly legalName?: string;
+  readonly registrationNumber?: string;
+  readonly contactEmail?: string;
+  readonly contactPhone?: string;
   readonly addressId?: string;
   readonly addressName?: string;
   readonly city: string;

@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/company-site/applications/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/activity/testing": "0.0.1",
+    "@marketplace/core/api/testing": "0.0.1",
+    "@marketplace/core/configuration/testing": "0.0.1",
+    "@marketplace/core/layout/testing": "0.0.1",
+    "@marketplace/core/session/testing": "0.0.1",
+    "@marketplace/core/tracking/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1",
+    "@marketplace/entities/job-application/model": "0.0.1",
+    "@marketplace/entities/job-application/testing": "0.0.1",
+    "@marketplace/entities/job/model": "0.0.1",
+    "@marketplace/entities/job/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

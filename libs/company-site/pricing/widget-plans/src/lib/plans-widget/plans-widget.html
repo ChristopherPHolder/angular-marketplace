@@ -1,0 +1,75 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @if (hasYearly) {
+    <ds-segmented-control [label]="'How you pay' | text" [(value)]="pays">
+      <ds-segmented-option value="monthly">{{
+        'Every month' | text
+      }}</ds-segmented-option>
+      <ds-segmented-option value="yearly">{{
+        'Once a year' | text
+      }}</ds-segmented-option>
+    </ds-segmented-control>
+  }
+  <ul class="plans">
+    @for (plan of plans(); track plan.name) {
+      <li [class.best]="plan.isBest">
+        <h3>
+          {{ plan.name | companyText }}
+          @if (plan.isBest) {
+            <ds-badge tone="success">{{ 'Costs you least' | text }}</ds-badge>
+          }
+        </h3>
+        @if (plan.text) {
+          <p>{{ plan.text | companyText }}</p>
+        }
+        <p class="price">
+          <strong>{{ plan.price | amount: 'money' }}</strong>
+          {{ 'a month' | text }}
+        </p>
+        <p>
+          {{
+            (plan.perSale
+              ? 'and {percent} of every sale plus {amount}'
+              : 'and {percent} of every sale'
+            )
+              | text
+                : {
+                    percent: (plan.percent | amount: '%'),
+                    amount: (plan.perSale | amount: 'money'),
+                  }
+          }}
+        </p>
+        @if (plan.cost !== undefined) {
+          <p class="cost">
+            {{
+              '{amount} a month for what you sell'
+                | text: { amount: (plan.cost | amount: 'money') }
+            }}
+          </p>
+        }
+        <a
+          dsButton
+          wide
+          [variant]="plan.isBest ? 'primary' : 'secondary'"
+          [coreMarketLink]="options.startPath"
+          >{{
+            options.startLabel
+              | companyText: { plan: (plan.name | companyText) }
+          }}</a
+        >
+      </li>
+    }
+  </ul>
+  @if (options.givesAdvice && options.plans.length > 1) {
+    <company-site-plan-advice
+      [plans]="options.plans"
+      [selling]="selling()"
+      (changed)="sells.set($event)"
+    />
+  }
+  @if (options.features.length) {
+    <company-site-plan-features
+      [plans]="options.plans"
+      [features]="options.features"
+    />
+  }
+</company-site-part>

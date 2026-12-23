@@ -1,6 +1,7 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideJobApplicationRepositoryFake } from '@marketplace/entities/job-application/testing';
 import type { Job } from '@marketplace/entities/job/model';
 import {
   jobMother,
@@ -8,11 +9,14 @@ import {
 } from '@marketplace/entities/job/testing';
 
 /** Everything the parts of the job pages need. Tell the repositories what there is. */
-export function provideCareersFakes(): EnvironmentProviders {
+export function provideCareersFakes({
+  modules = [],
+}: { readonly modules?: readonly string[] } = {}): EnvironmentProviders {
   return makeEnvironmentProviders([
-    provideMarket({ name: 'Tidewater' }),
+    provideMarket({ name: 'Tidewater', modules }),
     provideRouter([]),
     provideJobRepositoryFake(),
+    provideJobApplicationRepositoryFake(),
   ]);
 }
 

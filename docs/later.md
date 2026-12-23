@@ -36,7 +36,7 @@ One domain after the other works best, each with a commit of its own.
 | [`account`](#account)             |       3 |     6 |       2 |
 | [`communication`](#communication) |       8 |    15 |      12 |
 | [`community`](#community)         |       5 |    12 |       5 |
-| [`blocks`](#blocks)               |       5 |     0 |      17 |
+| [`blocks`](#blocks)               |       4 |     0 |      12 |
 | [`product`](#product)             |      17 |    24 |      59 |
 | [`warehouse`](#warehouse)         |      10 |    22 |       9 |
 | [`fleet`](#fleet)                 |      10 |    22 |       8 |
@@ -52,7 +52,7 @@ One domain after the other works best, each with a commit of its own.
 | [`saleroom`](#saleroom)           |      10 |    23 |       8 |
 | [`content`](#content)             |      11 |    25 |       6 |
 | [`marketing`](#marketing)         |      14 |    40 |      11 |
-| [`company-site`](#company-site)   |      10 |    24 |       7 |
+| [`company-site`](#company-site)   |       7 |    16 |       5 |
 | [`developers`](#developers)       |      12 |    27 |       6 |
 | [`automation`](#automation)       |       8 |    18 |       4 |
 | [`learning`](#learning)           |      10 |    21 |       6 |
@@ -211,23 +211,16 @@ Connections that wait for it:
 
 ## Blocks
 
-Fill any page with ready-made sections. 5 of its 15 domains are left out, the others exist.
+Fill any page with ready-made sections. 4 of its 15 domains are left out, the others exist.
 
-| Domain           | Pages | Widgets                                                     | Needs first |
-| ---------------- | ----- | ----------------------------------------------------------- | ----------- |
-| `ads`            |       | display ad, native ad, interstitial, video ad, shoppable ad |             |
-| `questionnaires` |       | survey, poll, enquiry                                       |             |
-| `feeds`          |       | activity feed, social feed, live stream                     |             |
-| `numbers`        |       | figure row, chart block                                     |             |
-| `shopfronts`     |       | shop header, about the shop, shop policies, shop hours      |             |
+| Domain           | Pages | Widgets                                                | Needs first |
+| ---------------- | ----- | ------------------------------------------------------ | ----------- |
+| `questionnaires` |       | survey, poll, enquiry                                  |             |
+| `feeds`          |       | activity feed, social feed, live stream                |             |
+| `numbers`        |       | figure row, chart block                                |             |
+| `shopfronts`     |       | shop header, about the shop, shop policies, shop hours |             |
 
-Works with entities that don't wait: `campaign`, `listing`, `guide`, `review`, `category`, `seller`, `collection`.
-
-Connections that wait for it:
-
-- `discovery/landing` shows "display ad" from `blocks/ads`
-- `search/results` shows "native ad" from `blocks/ads`
-- `blocks/ads` starts `bag.add` in `purchase/bag`
+Works with entities that don't wait: `listing`, `guide`, `review`, `category`, `seller`, `collection`.
 
 ## Product
 
@@ -652,28 +645,21 @@ Connections that wait for it:
 
 ## Company-site
 
-Tell the world who the company is. 10 of its 14 domains are left out, the others exist.
+Tell the world who the company is. 7 of its 14 domains are left out, the others exist.
 
-| Domain              | Pages                                     | Widgets            | Needs first       |
-| ------------------- | ----------------------------------------- | ------------------ | ----------------- |
-| `applications`      | applicants, applicant, hiring board       | new applicants     | `careers`, `home` |
-| `investors`         | investors, financial reports, share price | share price        | `home`            |
-| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`            |
-| `product-tour`      | product tour, features, feature           | feature finder     | `home`            |
-| `pricing`           | pricing, price calculator                 | plan advice        | `home`            |
-| `customers-stories` | customer stories, customer story          | story of the week  | `home`            |
-| `partners`          | find a partner, partner profile           |                    | `home`            |
-| `trust`             | trust center, security questions          | service status now | `home`            |
-| `locations`         | offices, office                           |                    | `home`            |
-| `contact`           | contact, talk to sales, book a demo       |                    | `home`            |
+| Domain              | Pages                                     | Widgets            | Needs first |
+| ------------------- | ----------------------------------------- | ------------------ | ----------- |
+| `investors`         | investors, financial reports, share price | share price        | `home`      |
+| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`      |
+| `product-tour`      | product tour, features, feature           | feature finder     | `home`      |
+| `customers-stories` | customer stories, customer story          | story of the week  | `home`      |
+| `partners`          | find a partner, partner profile           |                    | `home`      |
+| `trust`             | trust center, security questions          | service status now | `home`      |
+| `locations`         | offices, office                           |                    | `home`      |
 
-Works with entities that don't wait: `job-application`, `job`, `user`, `metric`, `article`, `price`, `store`, `booking`.
+Works with entities that don't wait: `metric`, `article`, `store`.
 
 Needs entities that wait too: `document`, `partner`.
-
-Connections that wait for it:
-
-- `company-site/careers` tells `company-site/applications` about `application.received`
 
 ## Developers
 

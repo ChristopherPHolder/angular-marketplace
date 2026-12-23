@@ -1,0 +1,81 @@
+<core-page-layout page="content/page-builder/content-pages">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pages"
+      intro="Pages you build yourself, section by section."
+    >
+      @if (store.canWrite('page')) {
+        <button type="button" dsButton (click)="isStarting.set(true)">
+          <ds-icon name="plus" /> {{ 'New page' | text }}
+        </button>
+      }
+    </core-page-heading>
+    <div class="list">
+      <core-list-toolbar
+        searchLabel="Search in pages"
+        [text]="address.text()"
+        [total]="total()"
+        [orders]="orders"
+        [sort]="address.sort()"
+        (textChange)="address.show({ text: $event })"
+        (sortChange)="address.show({ sort: $event })"
+      />
+      <core-list-filters
+        [fields]="filters"
+        [filters]="address.filters()"
+        (filtersChange)="address.show($event)"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (pages.hasValue()) {
+        @let found = pages.value();
+        @if (found.items.length) {
+          <ul class="tiles" [attr.aria-label]="'Pages' | text">
+            @for (page of found.items; track page.id) {
+              <li>
+                <content-page-tile
+                  [page]="page"
+                  [canWrite]="store.canWrite('page')"
+                  [busy]="work.isBusy()"
+                  (copied)="copy(page)"
+                  (removed)="remove(page)"
+                />
+              </li>
+            }
+          </ul>
+          <core-list-pages
+            [count]="address.pageCount(found.total)"
+            [page]="address.page()"
+            (pageChange)="address.show({ page: $event })"
+          />
+        } @else {
+          <core-list-empty
+            icon="file"
+            heading="No pages here"
+            hint="Build one about you, an offer or an event."
+            [isNarrowed]="address.isNarrowed()"
+            (cleared)="address.clear()"
+          />
+        }
+      } @else if (pages.error()) {
+        <core-error-message
+          message="We couldn’t load the pages"
+          (retry)="pages.reload()"
+        />
+      } @else {
+        <ds-loading-state like="card" [count]="6" [label]="'Loading' | text" />
+      }
+    </div>
+    <ds-dialog
+      size="large"
+      [(open)]="isStarting"
+      [heading]="'New page' | text"
+      [closeLabel]="'Close' | text"
+    >
+      @if (isStarting()) {
+        <content-new-page (started)="open($event)" />
+      }
+    </ds-dialog>
+  </ng-template>
+</core-page-layout>

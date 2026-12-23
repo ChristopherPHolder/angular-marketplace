@@ -1,4 +1,8 @@
-import { WidgetPlacement } from '@marketplace/core/configuration/util';
+import {
+  Condition,
+  Options,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
 import { Picture } from '@marketplace/core/media/util';
 import { EMPTY_TEXT, RichText, toPlainText } from './rich-text';
 
@@ -8,6 +12,10 @@ export type BlockWidth = (typeof BLOCK_WIDTHS)[number];
 
 export const NOTICE_TONES = ['info', 'success', 'warning', 'danger'] as const;
 export type NoticeTone = (typeof NOTICE_TONES)[number];
+
+/** What a section stands on: the page itself, a color or a picture. */
+export const SECTION_GROUNDS = ['plain', 'soft', 'strong', 'picture'] as const;
+export type SectionGround = (typeof SECTION_GROUNDS)[number];
 
 /** A title with a text below: a step, or a question and its answer. */
 export interface TitledText {
@@ -50,6 +58,18 @@ export interface BlockContents {
   readonly divider: object;
   /** Anything a market has: listings, a form, a map. */
   readonly widget: { readonly placement: WidgetPlacement };
+  /** Starts a section of a page: everything up to the next one is in it. */
+  readonly section: {
+    /** For the people who build the page. Never shown. */
+    readonly name: string;
+    /** Of the arrangement that places what is in it, such as `columns`. */
+    readonly arrangement: string;
+    readonly options: Options;
+    readonly ground: SectionGround;
+    readonly picture?: Picture;
+    /** Who sees it, and when. Everybody and always, when it is missing. */
+    readonly when?: Condition;
+  };
 }
 
 export type BlockKind = keyof BlockContents;
@@ -89,9 +109,12 @@ const EMPTY: { readonly [Kind in BlockKind]: BlockContents[Kind] } = {
   video: { address: '', title: '' },
   divider: {},
   widget: { placement: { widget: '' } },
+  section: { name: '', arrangement: 'stack', options: {}, ground: 'plain' },
 };
 
 export const BLOCK_KINDS = Object.keys(EMPTY) as readonly BlockKind[];
+/** What people can put into a text. Only pages have sections. */
+export const WRITING_KINDS = BLOCK_KINDS.filter((kind) => kind !== 'section');
 
 export function emptyBlock<Kind extends BlockKind>(
   kind: Kind,
@@ -100,10 +123,15 @@ export function emptyBlock<Kind extends BlockKind>(
   return { id, kind, ...EMPTY[kind] } as BlockOf<Kind>;
 }
 
-/** An id that none of the others has. */
-export function nextBlockId(blocks: readonly ContentBlock[]): string {
-  const taken = blocks.map(({ id }) => Number(/^b(\d+)$/.exec(id)?.[1] ?? 0));
-  return `b${Math.max(0, ...taken) + 1}`;
+/** An id that none of the others has, and none of these. */
+export function nextBlockId(
+  blocks: readonly ContentBlock[],
+  taken: readonly string[] = [],
+): string {
+  const numbers = [...blocks.map(({ id }) => id), ...taken].map((id) =>
+    Number(/^b(\d+)$/.exec(id)?.[1] ?? 0),
+  );
+  return `b${Math.max(0, ...numbers) + 1}`;
 }
 
 /** Every word in it, for search, counting and comparing. */
@@ -162,6 +190,7 @@ export function isEmptyBlock(block: ContentBlock): boolean {
     case 'button':
       return !block.label.trim() || !block.link;
     case 'divider':
+    case 'section':
       return false;
     default:
       return !wordsOfBlock(block).replace(/[\s·]/g, '');

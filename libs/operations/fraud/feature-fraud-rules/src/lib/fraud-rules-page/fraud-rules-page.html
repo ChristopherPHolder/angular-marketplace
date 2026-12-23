@@ -1,0 +1,84 @@
+<core-page-layout page="operations/fraud/fraud-rules">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Fraud rules"
+      intro="Every rule that is true adds its points. With enough of them, somebody looks at the account."
+    >
+      <a dsLink coreMarketLink="operations/fraud">{{
+        'Fraud alerts' | text
+      }}</a>
+    </core-page-heading>
+    <core-leave-question />
+    @if (draft(); as draft) {
+      <div class="beside">
+        <section [attr.aria-label]="'Rules' | text">
+          <ds-form-field
+            [label]="'Somebody looks at it from so many points' | text"
+            ><ds-slider
+              showValue
+              [min]="5"
+              [max]="100"
+              [step]="5"
+              [value]="draft.lookFrom"
+              (valueChange)="setLookFrom($event)"
+          /></ds-form-field>
+          @for (rule of draft.rules; track rule.id) {
+            <operations-rule-card
+              [rule]="rule"
+              [open]="rule.id === added()"
+              [hits]="trials()?.now?.hits?.get(rule.id)"
+              (ruleChange)="replace($event)"
+              (removed)="remove(rule.id)"
+            />
+          }
+          <button dsButton type="button" variant="secondary" (click)="add()">
+            {{ 'Add a rule' | text }}
+          </button>
+        </section>
+        <section class="test">
+          <h2>{{ 'Before you save' | text }}</h2>
+          @if (trials(); as trials) {
+            <operations-rules-test
+              [trial]="trials.now"
+              [before]="trials.before"
+            />
+          } @else if (past.error()) {
+            <core-error-message
+              message="We couldn’t load the payments to try it on"
+              (retry)="past.reload()"
+            />
+          } @else {
+            <ds-loading-state like="text" [label]="'Loading' | text" />
+          }
+          @if (saving.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          <div class="buttons">
+            <button
+              dsButton
+              type="button"
+              [disabled]="!isChanged()"
+              [loading]="saving.isBusy()"
+              (click)="save()"
+            >
+              {{ 'Save the rules' | text }}
+            </button>
+            <button
+              dsButton
+              type="button"
+              variant="ghost"
+              [disabled]="!isChanged()"
+              (click)="discard()"
+            >
+              {{ 'Take the changes back' | text }}
+            </button>
+          </div>
+        </section>
+      </div>
+    } @else if (rules.error()) {
+      <core-load-failure [error]="rules.error()" (retry)="rules.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

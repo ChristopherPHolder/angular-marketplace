@@ -1,0 +1,29 @@
+@switch (view()) {
+  @case ('steps') {
+    <ds-checklist
+      [heading]="label ?? options.title | text"
+      [valueText]="
+        '{count} of {total}' | text: { count: done(), total: steps().length }
+      "
+    >
+      @for (step of steps(); track step.name) {
+        <ds-checklist-item
+          [done]="step.isDone"
+          [doneLabel]="'Done' | text"
+          [openLabel]="'Still to do' | text"
+        >
+          <a [coreMarketLink]="step.link">{{ step.label | text }}</a>
+        </ds-checklist-item>
+      }
+    </ds-checklist>
+  }
+  @case ('done') {
+    <p>{{ 'Your shop is ready. Now it is up to the buyers.' | text }}</p>
+  }
+  @case ('invitation') {
+    <h2>{{ 'You have something to sell?' | text }}</h2>
+    <a dsButton coreMarketLink="selling/onboarding">{{
+      'Start selling' | text
+    }}</a>
+  }
+}

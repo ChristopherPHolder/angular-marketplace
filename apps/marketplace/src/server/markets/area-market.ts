@@ -16,11 +16,17 @@ export type TellPerson = (
   market: OpenMarket,
 ) => Promise<void>;
 
+export type SignOutPerson = (
+  personId: string,
+  sellerId: string,
+  market: OpenMarket,
+) => void;
+
 /** What the areas get of a market. It writes the way a page does, so nobody misses it. */
 export function createAreaMarket(
   market: OpenMarket,
   onChange: (change: EntityChange) => void,
-  tell: TellPerson,
+  { tell, signOut }: { tell: TellPerson; signOut: SignOutPerson },
 ): AreaMarket {
   const { data, history, audit } = market;
   const sideOf = (kind: string, item: Item, visitor: Visitor) => {
@@ -41,6 +47,10 @@ export function createAreaMarket(
         );
       },
       tell: (personId, notification) => tell(personId, notification, market),
+      get companies() {
+        return data.service<AuthenticationSource>('authentication')?.companies;
+      },
+      signOut: (personId, sellerId) => signOut(personId, sellerId, market),
     },
     data: {
       all: (kind, request) => data.all(kind, request),

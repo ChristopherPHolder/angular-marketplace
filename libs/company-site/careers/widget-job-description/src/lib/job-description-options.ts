@@ -2,9 +2,12 @@
 export interface JobDescriptionOptions {
   /** Shows who decides. */
   readonly showsManager: boolean;
-  /** The email address applications go to. Empty: only what is said below. */
+  /**
+   * Where applications go in a market without `company-site/applications`, which
+   * has a form for them. Empty: only what is said below.
+   */
   readonly applyTo: string;
-  /** What to write, or where to go instead. */
+  /** What to write there, or where to go instead. */
   readonly applyHint: string;
 }
 

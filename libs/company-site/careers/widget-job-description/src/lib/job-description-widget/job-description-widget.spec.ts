@@ -10,6 +10,8 @@ import { Job } from '@marketplace/entities/job/model';
 import { JobRepositoryFake } from '@marketplace/entities/job/testing';
 import { JobDescriptionWidget } from './job-description-widget';
 
+const WITH_FORM = ['company-site/applications'];
+
 describe(JobDescriptionWidget, () => {
   it('says what the job is, and how to apply', async () => {
     mountJob({ title: 'Bookkeeper', tasks: ['Close the month'] });
@@ -34,6 +36,15 @@ describe(JobDescriptionWidget, () => {
     expect(screen.queryByRole('link', { name: 'Apply by email' })).toBeNull();
   });
 
+  it('leads to the form where somebody reads what comes in', async () => {
+    mountJob({}, {}, WITH_FORM);
+
+    expect(
+      await screen.findByRole('link', { name: 'Apply for this job' }),
+    ).toHaveProperty('pathname', '/company-site/careers/apply/demo:1');
+    expect(screen.queryByRole('link', { name: 'Apply by email' })).toBeNull();
+  });
+
   it('only says what to do where a market takes no emails', async () => {
     mountJob({}, { applyTo: '', applyHint: 'Come by on a Tuesday.' });
 
@@ -50,10 +61,14 @@ describe(JobDescriptionWidget, () => {
     expect(screen.queryByText('Noor Vale')).toBeNull();
   });
 
-  function mountJob(job: Partial<Job>, options = {}) {
+  function mountJob(
+    job: Partial<Job>,
+    options = {},
+    modules: readonly string[] = [],
+  ) {
     TestBed.configureTestingModule({
       providers: [
-        provideCareersFakes(),
+        provideCareersFakes({ modules }),
         provideWidget({ context: { jobId: 'demo:1' }, options }),
       ],
     });

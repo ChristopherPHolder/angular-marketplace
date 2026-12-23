@@ -1,0 +1,82 @@
+@if (building.section(); as section) {
+  @let look = section.look;
+  <ds-form-field
+    [label]="'Name' | text"
+    [help]="'Only for you, in the list of sections.' | text"
+  >
+    <input
+      dsInput
+      maxlength="80"
+      [value]="look.name"
+      (valueChange)="building.dress({ name: $event })"
+    />
+  </ds-form-field>
+  <ds-form-field
+    [label]="'Arrangement' | text"
+    [help]="arrangement().hint | text"
+  >
+    <select
+      dsSelect
+      [value]="arrangement().name"
+      (valueChange)="arrange($event)"
+    >
+      @for (one of arrangements; track one.name) {
+        <option [value]="one.name">{{ one.label | text }}</option>
+      }
+    </select>
+  </ds-form-field>
+  @if (arrangement().options; as declaration) {
+    <core-layout-settings
+      [declaration]="declaration"
+      [options]="look.options"
+      (optionsChange)="building.dress({ options: $event })"
+    />
+    <p class="hint">
+      {{ 'A line between two blocks starts the next part.' | text }}
+    </p>
+  }
+  <div class="ground">
+    <ds-segmented-control
+      [label]="'Background' | text"
+      [value]="look.ground"
+      (valueChange)="stand($event)"
+    >
+      @for (ground of grounds; track ground.value) {
+        <ds-segmented-option [value]="ground.value">
+          {{ ground.label | text }}
+        </ds-segmented-option>
+      }
+    </ds-segmented-control>
+    @if (look.ground === 'picture' && media.isThere()) {
+      <button
+        type="button"
+        dsButton
+        size="small"
+        variant="secondary"
+        (click)="choosePicture()"
+      >
+        <ds-icon name="image" />
+        {{ (look.picture ? 'Another picture' : 'Choose a picture') | text }}
+      </button>
+    }
+  </div>
+  <details [open]="!!look.when">
+    <summary>{{ 'Who sees it, and when' | text }}</summary>
+    <core-when-form
+      [when]="look.when"
+      [audiences]="audiences()"
+      (changed)="building.dress({ when: $event })"
+    />
+  </details>
+  <core-block-editor
+    [label]="'What is in this section' | text"
+    [kinds]="kinds"
+    [taken]="building.taken()"
+    [value]="section.blocks"
+    (valueChange)="building.fill($event)"
+    (pictureWanted)="givePicture($event)"
+    (widgetWanted)="giveWidget($event)"
+  />
+} @else {
+  <p class="hint">{{ 'Add a section to start.' | text }}</p>
+}

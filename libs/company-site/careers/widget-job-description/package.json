@@ -6,6 +6,7 @@
     "@marketplace/company-site/careers/data-access": "0.0.1",
     "@marketplace/core/errors/ui": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/alert": "0.0.1",

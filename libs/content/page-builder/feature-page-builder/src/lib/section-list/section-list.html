@@ -1,0 +1,79 @@
+<div class="tools">
+  <h2>{{ 'Sections' | text }}</h2>
+  <button
+    type="button"
+    dsButton
+    size="small"
+    variant="ghost"
+    [disabled]="!building.canUndo()"
+    [attr.aria-label]="'Undo' | text"
+    [title]="'Undo' | text"
+    (click)="building.undo()"
+  >
+    <ds-icon name="returns" />
+  </button>
+  <button
+    type="button"
+    dsButton
+    size="small"
+    variant="ghost"
+    [disabled]="!building.canRedo()"
+    [attr.aria-label]="'Redo' | text"
+    [title]="'Redo' | text"
+    (click)="building.redo()"
+  >
+    <ds-icon name="refresh" />
+  </button>
+</div>
+<ds-drag-list
+  [items]="ids()"
+  (itemsChange)="building.sort($event)"
+  [label]="'Sections' | text"
+  [handleLabel]="handleLabel"
+  [placeText]="placeText"
+  [help]="'Press Space to lift it, then the arrow keys' | text"
+>
+  <ng-template let-id>
+    @if (rows().get(id); as row) {
+      <div class="row">
+        <button
+          type="button"
+          class="name"
+          [attr.aria-current]="id === building.current()"
+          (click)="building.choose(id)"
+        >
+          <span>{{ row.name }}</span>
+          <small>
+            {{ row.arrangement | text }}
+            @if (row.isLimited) {
+              · {{ 'Not for everybody' | text }}
+            }
+          </small>
+        </button>
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="ghost"
+          [attr.aria-label]="'Copy {title}' | text: { title: row.name }"
+          (click)="building.copy(id)"
+        >
+          <ds-icon name="copy" />
+        </button>
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="ghost"
+          [attr.aria-label]="'Remove {name}' | text: { name: row.name }"
+          (click)="building.remove(id)"
+        >
+          <ds-icon name="trash" />
+        </button>
+      </div>
+    }
+  </ng-template>
+</ds-drag-list>
+<button type="button" dsButton variant="secondary" (click)="addWanted.emit()">
+  <ds-icon name="plus" /> {{ 'Add a section' | text }}
+</button>

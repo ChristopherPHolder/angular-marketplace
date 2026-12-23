@@ -1,0 +1,69 @@
+<form (submit)="$event.preventDefault(); save()">
+  <ds-form-field [label]="'Name of the role' | text">
+    <input
+      dsInput
+      type="text"
+      autocomplete="off"
+      maxlength="80"
+      [(value)]="name"
+    />
+  </ds-form-field>
+  <ul>
+    @for (one of jobs(); track one.job.id) {
+      <li>
+        <div>
+          <strong>{{ one.job.label | text }}</strong>
+          <span>{{ one.job.about | text }}</span>
+          @if (one.level === 'partly') {
+            <span>{{ 'Only a part of it now' | text }}</span>
+          }
+        </div>
+        <ds-segmented-control
+          size="small"
+          [label]="one.job.label | text"
+          [value]="one.level"
+          (valueChange)="set(one.job, $event)"
+        >
+          @for (level of levels; track level.value) {
+            <ds-segmented-option
+              [value]="level.value"
+              [disabled]="!canChoose(one.most, level.value)"
+              >{{ level.label | text }}</ds-segmented-option
+            >
+          }
+        </ds-segmented-control>
+      </li>
+    }
+  </ul>
+  @if (role().id && people() > 0) {
+    <p>
+      {{
+        'People with this role: {count}. They have to choose the shop again after a change.'
+          | text: { count: people() }
+      }}
+    </p>
+  }
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <div class="buttons">
+    <button
+      dsButton
+      type="submit"
+      [disabled]="!isReady()"
+      [loading]="work.isBusy()"
+    >
+      {{ 'Save' | text }}
+    </button>
+    <button dsButton variant="secondary" type="button" (click)="closed.emit()">
+      {{ 'Cancel' | text }}
+    </button>
+    @if (role().id; as id) {
+      @if (people() === 0) {
+        <button dsButton variant="ghost" type="button" (click)="remove(id)">
+          {{ 'Remove this role' | text }}
+        </button>
+      }
+    }
+  </div>
+</form>

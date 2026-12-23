@@ -93,10 +93,9 @@ function setUp() {
     ),
     history,
   } as unknown as OpenMarket;
-  const area: AreaMarket = createAreaMarket(
-    market,
-    (one) => heard.push(one),
-    async (personId, { text }) => void told.push([personId, text]),
-  );
+  const area: AreaMarket = createAreaMarket(market, (one) => heard.push(one), {
+    tell: async (personId, { text }) => void told.push([personId, text]),
+    signOut: () => undefined,
+  });
   return { area, history, heard, told };
 }

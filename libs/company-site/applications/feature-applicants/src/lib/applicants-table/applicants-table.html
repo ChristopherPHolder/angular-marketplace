@@ -1,0 +1,66 @@
+<ds-table-container [label]="'Applicants' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="name">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Job' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="updatedAt" data-numeric>{{ 'Waiting' | text }}</th>
+        <th scope="col" data-numeric>{{ 'What we think' | text }}</th>
+        <th scope="col">{{ 'Came from' | text }}</th>
+        <th dsSortHeader="appliedAt">{{ 'Applied' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.one.id) {
+        <tr>
+          <th scope="row">
+            <a
+              dsLink
+              look="quiet"
+              [coreMarketLink]="
+                'company-site/applications/applicant/' + row.one.id
+              "
+              >{{ row.one.name }}</a
+            >
+          </th>
+          <td [attr.data-label]="'Job' | text">{{ row.one.jobName }}</td>
+          <td [attr.data-label]="'Status' | text">
+            <entity-job-application-label [jobApplication]="row.one" />
+          </td>
+          <td
+            data-numeric
+            [attr.data-label]="'Waiting' | text"
+            [class.late]="row.isLate"
+          >
+            @switch (row.waits) {
+              @case (undefined) {
+                –
+              }
+              @case (0) {
+                {{ 'Since today' | text }}
+              }
+              @case (1) {
+                {{ 'One day' | text }}
+              }
+              @default {
+                {{ '{count} days' | text: { count: row.waits ?? 0 } }}
+              }
+            }
+          </td>
+          <td data-numeric [attr.data-label]="'What we think' | text">
+            {{ row.score === undefined ? '–' : row.score + ' / 5' }}
+          </td>
+          <td [attr.data-label]="'Came from' | text">
+            {{ row.one.source | choice: sources }}
+          </td>
+          <td [attr.data-label]="'Applied' | text">
+            <time [attr.datetime]="row.one.appliedAt">{{
+              row.one.appliedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

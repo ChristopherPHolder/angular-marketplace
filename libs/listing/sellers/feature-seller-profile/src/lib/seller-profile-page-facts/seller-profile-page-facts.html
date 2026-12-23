@@ -7,6 +7,36 @@
       <span>{{ shown.userName }}</span>
     </dd>
   </div>
+  @if (shown.kind === 'professional') {
+    @if (shown.legalName; as name) {
+      <div>
+        <dt>{{ 'Registered name' | text }}</dt>
+        <dd>{{ name }}</dd>
+      </div>
+    }
+    @if (shown.registrationNumber; as number) {
+      <div>
+        <dt>{{ 'Registration number' | text }}</dt>
+        <dd>{{ number }}</dd>
+      </div>
+    }
+    @if (shown.contactEmail; as email) {
+      <div>
+        <dt>{{ 'Email' | text }}</dt>
+        <dd>
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        </dd>
+      </div>
+    }
+    @if (shown.contactPhone; as phone) {
+      <div>
+        <dt>{{ 'Phone' | text }}</dt>
+        <dd>
+          <a [href]="'tel:' + phone">{{ phone }}</a>
+        </dd>
+      </div>
+    }
+  }
   @if (shown.addressId) {
     <div>
       <dt>{{ 'Address' | text }}</dt>

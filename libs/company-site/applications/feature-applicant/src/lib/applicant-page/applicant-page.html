@@ -1,0 +1,125 @@
+<core-page-layout page="company-site/applications/applicant">
+  <ng-template coreSlot="main">
+    @if (applicant(); as one) {
+      <core-record-heading
+        back="company-site/applications"
+        backLabel="All applicants"
+        [heading]="one.name"
+      >
+        <entity-job-application-label state [jobApplication]="one" />
+        <p summary>
+          <a dsLink [href]="emailTo(one)">{{ one.email }}</a>
+          @if (one.phone) {
+            · <a dsLink [href]="'tel:' + one.phone">{{ one.phone }}</a>
+          }
+          @if (one.city) {
+            · {{ one.city }}
+          }
+        </p>
+      </core-record-heading>
+      <core-status-way
+        [status]="one.status"
+        [statuses]="statuses"
+        [way]="way"
+      />
+      <core-with-summary>
+        <div class="parts">
+          <section aria-labelledby="letter">
+            <h2 id="letter">{{ one.jobName }}</h2>
+            @if (one.letter) {
+              <p class="letter">{{ one.letter }}</p>
+            } @else {
+              <p class="nothing">
+                {{ 'They didn’t write why they want this job.' | text }}
+              </p>
+            }
+            @if (one.profile) {
+              <p>
+                <a dsLink [href]="one.profile" target="_blank" rel="noopener">{{
+                  'Their CV or work' | text
+                }}</a>
+              </p>
+            }
+            @if (one.answers.length) {
+              <dl>
+                @for (answer of one.answers; track answer.question) {
+                  <div>
+                    <dt>{{ answer.question }}</dt>
+                    <dd>{{ answer.answer }}</dd>
+                  </div>
+                }
+              </dl>
+            }
+          </section>
+          <company-site-interview-plan
+            [interviews]="one.interviews ?? []"
+            [readonly]="!canChange"
+            [busy]="saving.isBusy()"
+            (made)="plan(one, $event)"
+            (cancelled)="cancel(one, $event)"
+          />
+          <company-site-opinions
+            [scores]="one.scores ?? []"
+            [readonly]="!canChange"
+            [busy]="saving.isBusy()"
+            (given)="score(one, $event)"
+          />
+          @if (saving.problem(); as problem) {
+            <core-error-message [message]="problem" [canRetry]="false" />
+          }
+        </div>
+        <section slot="summary" aria-labelledby="next">
+          <h2 id="next">{{ 'What happens next' | text }}</h2>
+          @if (one.reason) {
+            <p>{{ 'Why not' | text }}: {{ one.reason | text }}</p>
+          }
+          @if (toSend(); as words) {
+            <p role="status">
+              {{ 'They don’t know yet. Send it now.' | text }}
+            </p>
+            <a
+              dsButton
+              wide
+              [href]="emailTo(one, words)"
+              (click)="toSend.set(undefined)"
+              >{{ 'Open the email' | text }}</a
+            >
+          }
+          @if (canChange && choices().length) {
+            <core-decision-form
+              [choices]="choices()"
+              [busy]="deciding.isBusy()"
+              [problem]="deciding.problem()"
+              (decided)="decide(one, $event)"
+            />
+          } @else if (!choices().length) {
+            <p>{{ 'Nothing is open here.' | text }}</p>
+          }
+          <p class="nothing">
+            {{ 'Will be deleted on' | text }} {{ one.deleteAt | date: 'long' }}.
+            @if (one.mayKeep) {
+              {{ 'You may ask them about other jobs.' | text }}
+            } @else {
+              {{ 'They only want to hear about this job.' | text }}
+            }
+          </p>
+        </section>
+        <core-record-history
+          slot="more"
+          entities="job-applications"
+          [id]="one.id"
+          [fields]="fields"
+          [seen]="one"
+          [readonly]="!canChange"
+        />
+      </core-with-summary>
+    } @else if (loaded.error()) {
+      <core-error-message
+        message="We couldn’t load this applicant"
+        (retry)="loaded.reload()"
+      />
+    } @else {
+      <ds-loading-state like="text" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

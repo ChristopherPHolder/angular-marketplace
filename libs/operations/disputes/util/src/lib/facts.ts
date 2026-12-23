@@ -141,7 +141,7 @@ function pictures({ evidence }: Claim): Fact {
     ? {
         id: 'pictures',
         speaksFor: 'buyer',
-        label: 'The buyer sent {count} pictures',
+        label: 'Pictures of the buyer: {count}',
         values: { count: evidence.length },
       }
     : {

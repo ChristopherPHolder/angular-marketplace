@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { GuideSource } from '@marketplace/entities/guide/contract';
@@ -61,7 +62,9 @@ export class GuideRepository implements GuideSource {
   }
 
   async change(id: string, changes: Partial<GuideDraft>): Promise<Guide> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

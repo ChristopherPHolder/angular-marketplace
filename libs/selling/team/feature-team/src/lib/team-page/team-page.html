@@ -1,0 +1,45 @@
+<core-page-layout page="selling/team/team">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Team">
+      <a
+        dsButton
+        variant="secondary"
+        coreMarketLink="selling/team/team-roles"
+        >{{ 'What each role may do' | text }}</a
+      >
+    </core-page-heading>
+    @if (team.hasValue()) {
+      @let now = team.value();
+      <core-page-sections>
+        <core-page-section name="members" heading="Who works here">
+          <selling-team-members
+            [team]="now"
+            [own]="user()?.permissions ?? []"
+            [personId]="user()?.id"
+            [canManage]="canManage()"
+          />
+        </core-page-section>
+        @if (canManage()) {
+          <core-page-section name="invite" heading="Ask somebody to help">
+            <selling-invite-somebody
+              [team]="now"
+              [own]="user()?.permissions ?? []"
+            />
+          </core-page-section>
+        }
+      </core-page-sections>
+    } @else if (isElsewhere()) {
+      <ds-alert>{{
+        'This market keeps its accounts somewhere else. Ask there who may work for your shop.'
+          | text
+      }}</ds-alert>
+    } @else if (team.error()) {
+      <core-error-message
+        message="We couldn’t load your team"
+        (retry)="team.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

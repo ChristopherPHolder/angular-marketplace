@@ -7,6 +7,7 @@
     "@marketplace/core/activity/util": "0.0.1",
     "@marketplace/core/api/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/editor/util": "0.0.1",
     "@marketplace/core/modules/util": "0.0.1",
     "@marketplace/core/permissions/util": "0.0.1",
     "@marketplace/core/session/util": "0.0.1",

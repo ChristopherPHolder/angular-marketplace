@@ -1,6 +1,7 @@
 <core-page-layout page="operations/moderation/review-queue">
   <ng-template coreSlot="main">
     <core-page-heading
+      [class.behind]="!!view().listing"
       heading="Review queue"
       intro="Listings wait here until somebody has looked at them."
     >
@@ -12,7 +13,7 @@
     </core-page-heading>
     <div [dsShortcuts]="shortcuts()" [dsShortcutsOff]="keysOff()">
       @if (queue.hasValue()) {
-        <p class="count" role="status">
+        <p class="count" role="status" [class.behind]="!!view().listing">
           {{ '{count} waiting' | text: { count: total() } }}
           @if (doneCount()) {
             · {{ '{count} decided by you' | text: { count: doneCount() } }}

@@ -27,6 +27,8 @@ export { CITIES, personName, streetNames } from './lib/made-up-names';
 export type { City } from './lib/made-up-names';
 export * from './lib/marketing';
 export * from './lib/venues';
+export { pursesOf } from './lib/purses';
+export type { Purse } from './lib/purses';
 export { MADE_UP_MESSAGES, messageAbout } from './lib/message-about';
 export type { MadeUpMessage } from './lib/message-about';
 export * from './lib/world';

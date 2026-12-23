@@ -1,0 +1,43 @@
+@let page = words();
+<header>
+  <h1>{{ page.title || ('Title' | text) }}</h1>
+  @if (page.summary) {
+    <p>{{ page.summary }}</p>
+  }
+  @if (page.picture; as picture) {
+    <core-media-image [picture]="picture" ratio="21 / 9" />
+  }
+</header>
+@for (section of sections(); track section.look.id) {
+  <section
+    [class]="section.look.ground"
+    [class.current]="editing() && section.look.id === current()"
+    [attr.data-section]="section.look.id"
+    [style.--picture]="pictureOf(section)"
+  >
+    <content-section-view
+      [section]="section"
+      [editing]="editing()"
+      [inert]="editing()"
+    />
+    @if (editing()) {
+      @if (!section.blocks.length) {
+        <p class="empty">{{ 'Nothing in it yet' | text }}</p>
+      }
+      <button
+        type="button"
+        [attr.aria-label]="
+          'Edit {what}'
+            | text
+              : {
+                  what:
+                    nameOf(section) ||
+                    ('Section {count}' | text: { count: $index + 1 }),
+                }
+        "
+        [attr.aria-pressed]="section.look.id === current()"
+        (click)="chosen.emit(section.look.id)"
+      ></button>
+    }
+  </section>
+}

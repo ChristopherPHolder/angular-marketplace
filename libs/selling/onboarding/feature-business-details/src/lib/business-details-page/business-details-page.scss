@@ -1,0 +1,17 @@
+form {
+  display: grid;
+  gap: calc(var(--space) * 6);
+  max-inline-size: 36rem;
+}
+
+p {
+  max-inline-size: 60ch;
+  margin: 0 0 calc(var(--space) * 4);
+  line-height: 1.6;
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 4);
+}

@@ -1,0 +1,42 @@
+<p>
+  {{
+    'With the last {count} payments, these rules would have done this:'
+      | text: { count: trial().payments }
+  }}
+</p>
+<dl aria-live="polite">
+  @for (row of rows(); track row.label) {
+    <div>
+      <dt>{{ row.label | text }}</dt>
+      <dd>
+        {{ row.count }}
+        @if (row.by) {
+          <span>{{
+            '({change} from now)' | text: { change: row.change }
+          }}</span>
+        }
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Money kept safe' | text }}</dt>
+    <dd>{{ saved() | money }}</dd>
+  </div>
+</dl>
+@if (news().length) {
+  <h3>{{ 'Newly found' | text }}</h3>
+  <ul>
+    @for (one of news(); track one.id) {
+      <li>
+        <span>{{ one.payerName }} · {{ one.reference }}</span>
+        <span>{{ one.amount | money }}</span>
+        <small>{{
+          (one.wentWrong ? 'It was fraud' : 'It went well') | text
+        }}</small>
+      </li>
+    }
+  </ul>
+  @if (others() > 0) {
+    <p>{{ 'and {count} more' | text: { count: others() } }}</p>
+  }
+}

@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { AbuseReportSource } from '@marketplace/entities/abuse-report/contract';
@@ -64,7 +65,9 @@ export class AbuseReportRepository implements AbuseReportSource {
     id: string,
     changes: Partial<AbuseReportDraft>,
   ): Promise<AbuseReport> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

@@ -1,10 +1,12 @@
 import { Component, computed, inject, model } from '@angular/core';
+import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { BlockEditor, Wanted } from '@marketplace/core/editor/ui';
-import { BLOCK_KINDS } from '@marketplace/core/editor/util';
+import { WRITING_KINDS } from '@marketplace/core/editor/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaChoice } from '@marketplace/core/media/data-access';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetChoice } from '@marketplace/core/widgets/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import {
@@ -22,6 +24,7 @@ import {
 export class WordsForm {
   protected readonly writing = inject(ArticleWriting);
   protected readonly media = inject(MediaChoice);
+  private readonly widgets = inject(WidgetChoice);
   private readonly store = inject(ArticleStore);
 
   /** The block somebody works on. */
@@ -30,8 +33,10 @@ export class WordsForm {
   protected readonly isFixed = computed(
     () => !this.store.canWrite(this.writing.article().kind),
   );
-  /** A block that shows a widget needs the page builder to set it up. */
-  protected readonly kinds = BLOCK_KINDS.filter((kind) => kind !== 'widget');
+  /** Without anybody who knows the widgets, nobody can choose one. */
+  protected readonly kinds = WRITING_KINDS.filter(
+    (kind) => kind !== 'widget' || this.widgets.isThere(),
+  );
 
   protected write(name: 'title' | 'summary', event: Event): void {
     const { value } = event.target as HTMLTextAreaElement;
@@ -48,5 +53,10 @@ export class WordsForm {
   protected async givePicture(give: Wanted<Picture>): Promise<void> {
     const [picture] = await this.media.ask();
     if (picture) give(picture);
+  }
+
+  protected async giveWidget(give: Wanted<WidgetPlacement>): Promise<void> {
+    const placement = await this.widgets.ask();
+    if (placement) give(placement);
   }
 }

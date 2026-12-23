@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { ApiKeySource } from '@marketplace/entities/api-key/contract';
@@ -61,7 +62,9 @@ export class ApiKeyRepository implements ApiKeySource {
   }
 
   async change(id: string, changes: Partial<ApiKeyDraft>): Promise<ApiKey> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

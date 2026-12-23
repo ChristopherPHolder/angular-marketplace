@@ -1,0 +1,107 @@
+<core-page-layout page="company-site/applications/vacancies">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Jobs"
+      intro="What you look for people for. Only open jobs can be found and applied for."
+    >
+      @if (canChange) {
+        <a dsButton coreMarketLink="company-site/applications/vacancy/new">{{
+          'Write a job' | text
+        }}</a>
+      }
+    </core-page-heading>
+    <core-list-toolbar
+      searchLabel="Search in jobs"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="jobs.hasValue() ? jobs.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (moving.problem(); as problem) {
+      <core-error-message [message]="problem" [canRetry]="false" />
+    }
+    @if (jobs.hasValue()) {
+      @let found = jobs.value();
+      <ul>
+        @for (job of found.items; track job.id) {
+          <li>
+            <div>
+              <h2>
+                <a
+                  dsLink
+                  look="quiet"
+                  [coreMarketLink]="
+                    'company-site/applications/vacancy/' + job.id
+                  "
+                  >{{ job.title }}</a
+                >
+                <entity-job-label [job]="job" />
+              </h2>
+              <p>
+                {{ job.team | choice: teams }} · {{ job.city }}
+                @if (job.closesAt) {
+                  · {{ 'Until' | text }} {{ job.closesAt | date }}
+                }
+              </p>
+            </div>
+            <a
+              dsLink
+              coreMarketLink="company-site/applications/hiring-board"
+              [marketLinkParams]="{ jobId: job.id }"
+              >{{
+                job.applicants === 1
+                  ? ('One applicant' | text)
+                  : ('{count} applicants'
+                    | text: { count: job.applicants ?? 0 })
+              }}</a
+            >
+            @if (canChange) {
+              <div class="moves">
+                @for (move of movesOf(job); track move.value) {
+                  <button
+                    type="button"
+                    dsButton
+                    size="small"
+                    [variant]="$first ? 'secondary' : 'ghost'"
+                    [disabled]="moving.isBusy()"
+                    [attr.aria-label]="(move.label | text) + ': ' + job.title"
+                    (click)="this.move(job, move.value)"
+                  >
+                    {{ move.label | text }}
+                  </button>
+                }
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="empty">
+            <core-list-empty
+              icon="users"
+              heading="No jobs yet"
+              hint="Write one, and publish it when it is ready."
+              [isNarrowed]="address.isNarrowed()"
+              (cleared)="address.clear()"
+            />
+          </li>
+        }
+      </ul>
+      <core-list-pages
+        [count]="address.pageCount(found.total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (jobs.error()) {
+      <core-error-message
+        message="We couldn’t load the jobs"
+        (retry)="jobs.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

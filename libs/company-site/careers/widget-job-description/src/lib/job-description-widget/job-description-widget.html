@@ -38,13 +38,21 @@
         }
       </dl>
       @if (isTaking()) {
-        @if (options.applyTo) {
+        @if (hasForm()) {
+          <a
+            dsButton
+            size="large"
+            wide
+            [coreMarketLink]="'company-site/careers/apply/' + shown.id"
+            >{{ 'Apply for this job' | text }}</a
+          >
+        } @else if (options.applyTo) {
           <a dsButton size="large" wide [href]="emailFor(shown)">{{
             'Apply by email' | text
           }}</a>
           <p>{{ options.applyTo }}</p>
         }
-        @if (options.applyHint) {
+        @if (options.applyHint && !hasForm()) {
           <p>{{ options.applyHint | text }}</p>
         }
         @if (shown.closesAt) {

@@ -1,0 +1,61 @@
+<ds-table-container [label]="'What each role may do' | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Work' | text }}</th>
+        @for (column of columns(); track column.role.id) {
+          <th scope="col">
+            <span class="role">{{ column.role.name | text }}</span>
+            <span class="people">{{
+              'People: {count}' | text: { count: column.people }
+            }}</span>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.job.id) {
+        <tr>
+          <th scope="row">
+            {{ row.job.label | text }}
+            <span class="about">{{ row.job.about | text }}</span>
+          </th>
+          @for (cell of row.cells; track cell.id) {
+            <td [attr.data-level]="cell.level">
+              @if (cell.level === 'change') {
+                <ds-icon name="check" [label]="cell.label | text" />
+              } @else {
+                {{ cell.label | text }}
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+    @if (changeable().length) {
+      <tfoot>
+        <tr>
+          <td></td>
+          @for (column of columns(); track column.role.id) {
+            <td>
+              @if (column.canChange) {
+                <button
+                  dsButton
+                  variant="secondary"
+                  size="small"
+                  type="button"
+                  [attr.aria-label]="
+                    'Change {role}' | text: { role: (column.role.name | text) }
+                  "
+                  (click)="chosen.emit(column.role)"
+                >
+                  {{ 'Change' | text }}
+                </button>
+              }
+            </td>
+          }
+        </tr>
+      </tfoot>
+    }
+  </table>
+</ds-table-container>

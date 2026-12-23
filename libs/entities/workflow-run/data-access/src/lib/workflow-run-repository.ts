@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { WorkflowRunSource } from '@marketplace/entities/workflow-run/contract';
@@ -64,7 +65,9 @@ export class WorkflowRunRepository implements WorkflowRunSource {
     id: string,
     changes: Partial<WorkflowRunDraft>,
   ): Promise<WorkflowRun> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

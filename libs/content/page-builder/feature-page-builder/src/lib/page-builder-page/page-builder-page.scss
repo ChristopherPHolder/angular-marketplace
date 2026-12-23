@@ -1,0 +1,57 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  align-items: center;
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+  align-items: start;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 4);
+  justify-items: center;
+  min-inline-size: 0;
+}
+
+.paper {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: calc(var(--space) * 5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  transition: max-inline-size 200ms;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+aside {
+  min-inline-size: 0;
+}
+
+/* The list and the form stay in sight beside a long page. */
+@media (width >= 1100px) {
+  .builder {
+    grid-template-columns: 14rem minmax(0, 1fr) 21rem;
+  }
+
+  .builder.fixed {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .list,
+  aside {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + var(--space) * 4);
+    overflow-y: auto;
+    max-block-size: calc(100dvh - var(--frame-top, 0px) - var(--space) * 8);
+  }
+}

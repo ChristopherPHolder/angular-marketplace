@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/content/page-builder/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/content/page-builder/feature-content-pages": "0.0.1",
+    "@marketplace/content/page-builder/feature-page-builder": "0.0.1",
+    "@marketplace/content/page-builder/feature-page-preview": "0.0.1",
+    "@marketplace/core/editor/util": "0.0.1",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/modules/data-access": "0.0.1",
+    "@marketplace/core/permissions/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

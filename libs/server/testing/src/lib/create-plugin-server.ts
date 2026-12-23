@@ -11,6 +11,7 @@ import {
   ChangeCheck,
   ChangeListener,
   MarketChange,
+  MarketCompanies,
   MarketItem,
   MarketWish,
   registerAreaPlugins,
@@ -31,6 +32,8 @@ export interface PluginServerOptions {
   readonly configuration?: ConfigurationLayer;
   /** Who keeps a kind of thing and can do more with it: `{ ticket: desk }`. */
   readonly services?: Readonly<Record<string, unknown>>;
+  /** New companies, and who works for them. */
+  readonly companies?: MarketCompanies;
 }
 
 /**
@@ -39,11 +42,17 @@ export interface PluginServerOptions {
  */
 export async function createPluginServer(
   plugin: AreaPlugin,
-  { items = {}, configuration = {}, services = {} }: PluginServerOptions = {},
+  {
+    items = {},
+    configuration = {},
+    services = {},
+    companies,
+  }: PluginServerOptions = {},
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
   const told: { to: string; topic: string }[] = [];
+  const signedOut: { who: string; of: string }[] = [];
   const listeners: ChangeListener[] = [];
   const checks: { kind: string; check: ChangeCheck }[] = [];
   const audited: { who?: string; did: string; toWhat: string }[] = [];
@@ -56,6 +65,7 @@ export async function createPluginServer(
       listeners.forEach((hear) => void hear(change, market)),
     ),
     people: {
+      companies,
       async find(id) {
         const person: Person | undefined = await createAccounts().find?.(id);
         return (
@@ -63,6 +73,7 @@ export async function createPluginServer(
         );
       },
       tell: async (to, { topic }) => void told.push({ to, topic }),
+      signOut: (who, of) => signedOut.push({ who, of }),
     },
     audit: {
       add: ({ user }, did, toWhat) =>
@@ -122,6 +133,8 @@ export async function createPluginServer(
     audited,
     /** Who got which notification. */
     told,
+    /** Who had to come in again, and to which shop. */
+    signedOut,
     /** What the market has now. */
     data: market.data,
   };
