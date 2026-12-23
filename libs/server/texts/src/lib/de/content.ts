@@ -127,7 +127,7 @@ export const content: Words = {
   'Only films can be cut here': 'Hier lassen sich nur Filme schneiden',
   'Only pictures can be edited here': 'Hier lassen sich nur Bilder bearbeiten',
   'Open {name}': '{name} öffnen',
-  optional: 'optional',
+  optional: 'freiwillig',
   'Paragraphs and lists': 'Absätze und Listen',
   'Paste one from a spreadsheet': 'Aus einer Tabellenkalkulation einfügen',
   Photo: 'Foto',
