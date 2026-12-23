@@ -1022,7 +1022,7 @@
           "pages": ["boost a listing"],
           "widgets": ["sponsored listings", "sponsored sellers"],
           "uses": ["campaigns"],
-          "entities": ["campaign", "listing"],
+          "entities": ["campaign", "listing", "seller"],
           "designs": {
             "sponsored listings": ["in a grid", "carousel"]
           }
