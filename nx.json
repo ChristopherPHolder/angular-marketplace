@@ -53,6 +53,20 @@
           ]
         }
       ]
+    },
+    "test-legacy": {
+      "cache": true,
+      "executor": "@nx/angular:unit-test",
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/tools/testing/setup.ts"
+      ],
+      "options": {
+        "isolate": true,
+        "setupFiles": ["tools/testing/setup.ts"],
+        "watch": false
+      }
     }
   },
   "plugins": [

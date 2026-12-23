@@ -110,7 +110,7 @@ export default await libraryConfig('${prefixOf(path)}');
         },
         ...(tested
           ? // How is in `targetDefaults` of nx.json, the same for every library.
-            { test: {} }
+            { test: {}, 'test-legacy': {} }
           : {}),
       },
     }),
