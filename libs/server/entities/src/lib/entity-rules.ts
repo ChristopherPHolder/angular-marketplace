@@ -239,11 +239,15 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
       ],
     },
     publicStatuses: ['published'],
+    // Whose words these are decides who may approve them.
+    systemFields: ['editorId'],
     privateFields: [
       'changes',
       'posts',
       'keyword',
       'stage',
+      'editorId',
+      'editorName',
       'reviewerId',
       'reviewerName',
     ],

@@ -2787,6 +2787,7 @@
     {
       "name": "content",
       "purpose": "Create, translate and publish what people read and see",
+      "server": { "core": ["notifications"] },
       "core": [],
       "domains": [
         {
