@@ -22,6 +22,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/selling/promotions/widget-promotion-status').then(
       (m) => m.PromotionStatusWidget,
     ),
+  'shopfront/shopfront-status': () =>
+    import('@marketplace/selling/shopfront/widget-shopfront-status').then(
+      (m) => m.ShopfrontStatusWidget,
+    ),
   'reputation/reputation-score': () =>
     import('@marketplace/selling/reputation/widget-reputation-score').then(
       (m) => m.ReputationScoreWidget,

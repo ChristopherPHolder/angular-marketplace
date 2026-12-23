@@ -3684,6 +3684,24 @@
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/selling/shopfront/data-access": [
+        "./libs/selling/shopfront/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/shopfront/feature-edit-shopfront": [
+        "./libs/selling/shopfront/feature-edit-shopfront/src/index.ts"
+      ],
+      "@marketplace/selling/shopfront/feature-shell": [
+        "./libs/selling/shopfront/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/shopfront/testing": [
+        "./libs/selling/shopfront/testing/src/index.ts"
+      ],
+      "@marketplace/selling/shopfront/util": [
+        "./libs/selling/shopfront/util/src/index.ts"
+      ],
+      "@marketplace/selling/shopfront/widget-shopfront-status": [
+        "./libs/selling/shopfront/widget-shopfront-status/src/index.ts"
+      ],
       "@marketplace/server/domains": ["./libs/server/domains/src/index.ts"],
       "@marketplace/server/entities": ["./libs/server/entities/src/index.ts"],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],

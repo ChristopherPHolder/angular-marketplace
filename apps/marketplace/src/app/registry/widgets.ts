@@ -125,6 +125,7 @@ export const widgets: readonly WidgetDefinition[] = [
       editor: ['listing-quality', 'photo-tips'],
       inventory: ['stock-alerts', 'expiring-listings'],
       promotions: ['promotion-status'],
+      shopfront: ['shopfront-status'],
       reputation: ['reputation-score'],
     },
     () => import('./widgets/selling').then((m) => m.loads),

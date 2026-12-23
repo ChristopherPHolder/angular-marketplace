@@ -29,6 +29,15 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'shopfront',
+    canMatch: [moduleGuard('selling/shopfront')],
+    data: { domainPermission: 'selling.shopfront.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/shopfront/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'reputation',
     canMatch: [moduleGuard('selling/reputation')],
     data: { domainPermission: 'selling.reputation.view' },
