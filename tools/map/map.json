@@ -1424,7 +1424,8 @@
           "name": "places",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "store"],
+          "entities": ["store"],
+          "parts": ["day", "open now", "opening hours"],
           "widgets": ["store locator", "branch card"]
         },
         {
