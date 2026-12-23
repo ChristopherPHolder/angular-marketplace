@@ -10193,7 +10193,7 @@
     {
       "name": "user",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "address",
@@ -10208,11 +10208,12 @@
     {
       "name": "metric",
       "uses": [],
-      "views": ["row", "tile"]
+      "views": ["row", "tile", "highlight"]
     },
     {
       "name": "media-asset",
-      "uses": []
+      "uses": [],
+      "views": ["highlight", "tile", "row"]
     },
     {
       "name": "client",
@@ -10243,7 +10244,8 @@
         "minimal card",
         "overlay card",
         "comparison card",
-        "sponsored card"
+        "sponsored card",
+        "collection"
       ]
     },
     {
@@ -10260,7 +10262,7 @@
     {
       "name": "review",
       "uses": ["user", "media-asset"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "question",
@@ -10269,7 +10271,8 @@
     },
     {
       "name": "booking",
-      "uses": ["user", "listing"]
+      "uses": ["user", "listing"],
+      "views": ["highlight", "tile", "row"]
     },
     {
       "name": "offer",
@@ -10289,12 +10292,12 @@
     {
       "name": "shipment",
       "uses": ["order", "address"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "payment",
       "uses": ["order", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "payout",
@@ -10303,12 +10306,12 @@
     {
       "name": "invoice",
       "uses": ["order", "price"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "claim",
       "uses": ["order", "user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "promotion",
@@ -10320,7 +10323,8 @@
     },
     {
       "name": "conversation",
-      "uses": ["user"]
+      "uses": ["user"],
+      "views": ["tile", "row"]
     },
     {
       "name": "notification",
@@ -10328,11 +10332,13 @@
     },
     {
       "name": "abuse-report",
-      "uses": ["user", "listing"]
+      "uses": ["user", "listing"],
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "case",
-      "uses": ["user", "conversation"]
+      "uses": ["user", "conversation"],
+      "views": ["highlight", "tile", "row"]
     },
     {
       "name": "source-connection",
@@ -10341,32 +10347,33 @@
     },
     {
       "name": "quote",
-      "uses": ["price"]
+      "uses": ["price"],
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "task",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "document",
       "uses": ["media-asset"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "company",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "budget",
       "uses": ["company", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "item",
       "uses": ["category", "media-asset"],
-      "views": ["row", "tile"]
+      "views": ["row", "tile", "highlight"]
     },
     {
       "name": "segment",
@@ -10376,7 +10383,7 @@
     {
       "name": "supplier",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "supplier-price",
@@ -10386,7 +10393,7 @@
     {
       "name": "purchase-order",
       "uses": ["supplier", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "storage-place",
@@ -10396,12 +10403,12 @@
     {
       "name": "stock-item",
       "uses": ["item", "storage-place"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "stock-movement",
       "uses": ["stock-item", "user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "vehicle",
@@ -10411,7 +10418,7 @@
     {
       "name": "route",
       "uses": ["vehicle", "user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "delivery-area",
@@ -10421,7 +10428,7 @@
     {
       "name": "store",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "till",
@@ -10436,7 +10443,7 @@
     {
       "name": "time-entry",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "absence",
@@ -10461,12 +10468,12 @@
     {
       "name": "bank-transaction",
       "uses": ["price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "requisition",
       "uses": ["user", "company", "listing", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "recall",
@@ -10502,19 +10509,19 @@
       "name": "article",
       "uses": ["user", "media-asset"],
       "core": ["editor"],
-      "views": ["row", "tile"]
+      "views": ["row", "tile", "highlight"]
     },
     {
       "name": "message-template",
       "uses": ["media-asset", "user"],
       "core": ["editor"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "form",
       "uses": ["user"],
       "core": ["forms"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "form-answer",
@@ -10530,7 +10537,7 @@
     {
       "name": "partner",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "job",
@@ -10620,12 +10627,12 @@
     {
       "name": "plan",
       "uses": ["price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "asset",
       "uses": ["store", "media-asset"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "carrier",
@@ -10640,7 +10647,7 @@
     {
       "name": "business-rule",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "catalog",
@@ -10650,12 +10657,12 @@
     {
       "name": "certificate",
       "uses": ["company", "document"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "contract",
       "uses": ["company", "document"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "cover",
@@ -10665,37 +10672,37 @@
     {
       "name": "experiment",
       "uses": ["user", "metric"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "goal",
       "uses": ["user", "metric"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "incident",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "policy",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "price-list",
       "uses": ["company", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "project",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "rate-card",
       "uses": ["carrier", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "release",
@@ -10705,12 +10712,12 @@
     {
       "name": "rental",
       "uses": ["asset", "user", "price"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "report",
       "uses": ["user", "metric"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "reward",
@@ -10720,7 +10727,7 @@
     {
       "name": "role",
       "uses": ["user"],
-      "views": ["row"]
+      "views": ["row", "highlight", "tile"]
     },
     {
       "name": "subscription",
