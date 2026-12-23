@@ -839,7 +839,7 @@ export const selling: Words = {
   'Listings we couldn’t accept': 'Angebote, die wir nicht annehmen konnten',
   'Out of stock': 'Nicht vorrätig',
   'Drafts to finish': 'Entwürfe fertigzustellen',
-  'What to do next': 'Was als Nächstes ansteht',
+  'What to do next': 'Wie es weitergeht',
   'All done': 'Alles erledigt',
   'That was the last one: {title}': 'Das war das letzte Stück: {title}',
   'It costs less now: {title}': 'Es kostet jetzt weniger: {title}',
@@ -872,4 +872,5 @@ export const selling: Words = {
   'Write down once how you send small parcels, furniture or letters, and where to.':
     'Schreiben Sie einmal auf, wie Sie kleine Pakete, Möbel oder Briefe verschicken und wohin.',
   'Usual: {low} to {high}': 'Üblich: {low} bis {high}',
+  Sale: 'Verkauf',
 };

@@ -868,4 +868,5 @@ export const selling: Words = {
   'Write down once how you send small parcels, furniture or letters, and where to.':
     'Apunta una vez cómo envías paquetes pequeños, muebles o cartas, y adónde.',
   'Usual: {low} to {high}': 'Habitual: de {low} a {high}',
+  Sale: 'Venta',
 };
