@@ -1,0 +1,32 @@
+.beside,
+.about,
+aside {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+
+aside {
+  gap: calc(var(--space) * 5);
+
+  > p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  small {
+    display: block;
+  }
+}
+
+@media (width >= 64rem) {
+  .beside {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  }
+}

@@ -1,0 +1,65 @@
+@if (things().length) {
+  <ds-canvas
+    [label]="'Connected accounts' | text"
+    [width]="placed().width"
+    [height]="placed().height"
+    [readable]="[0.55, 1.2]"
+    [labels]="labels()"
+  >
+    <ds-canvas-links [arrows]="false">
+      @for (link of placed().links; track $index) {
+        <svg:path
+          dsCanvasLink
+          shape="straight"
+          [from]="link.from"
+          [to]="link.to"
+        />
+      }
+    </ds-canvas-links>
+    @for (thing of things(); track thing.id) {
+      <span
+        class="thing"
+        [style.left.px]="thing.at?.x"
+        [style.top.px]="thing.at?.y"
+      >
+        <ds-icon [name]="icons[thing.kind]" [size]="20" />
+        <span>{{ thing.name }}</span>
+      </span>
+    }
+    @for (account of accounts(); track account.id) {
+      <a
+        class="account"
+        [class.middle]="account.isMiddle"
+        [class.blocked]="account.isBlocked"
+        [attr.aria-current]="account.isMiddle ? 'page' : null"
+        [style.left.px]="account.at?.x"
+        [style.top.px]="account.at?.y"
+        [coreMarketLink]="'operations/fraud/fraud-case/' + account.id"
+        (pointerdown)="$event.preventDefault()"
+        >{{ account.name }}</a
+      >
+    }
+  </ds-canvas>
+  <ul>
+    @for (thing of things(); track thing.id) {
+      <li>
+        <ds-icon [name]="icons[thing.kind]" [size]="18" />
+        <span>
+          <strong>{{ thing.name }}</strong>
+          @for (account of thing.sharedBy; track account.id) {
+            <a
+              dsLink
+              [coreMarketLink]="'operations/fraud/fraud-case/' + account.id"
+              >{{ account.name }}</a
+            >
+            @if (account.isBlocked) {
+              <span class="note">{{ '(blocked)' | text }}</span>
+            }
+          }
+        </span>
+      </li>
+    }
+  </ul>
+} @else {
+  <p>{{ 'Nobody else uses their card, address or number.' | text }}</p>
+}

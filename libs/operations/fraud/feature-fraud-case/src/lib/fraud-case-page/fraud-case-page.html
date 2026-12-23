@@ -1,0 +1,88 @@
+<core-page-layout page="operations/fraud/fraud-case">
+  <ng-template coreSlot="main">
+    @if (file.hasValue()) {
+      @let one = file.value();
+      <core-record-heading
+        [heading]="one.name"
+        back="operations/fraud"
+        backLabel="Fraud alerts"
+      >
+        <ds-badge state [tone]="status().tone">{{
+          status().label | text
+        }}</ds-badge>
+        <p summary>
+          {{ 'Joined {when}' | text: { when: one.joinedAt | date } }} ·
+          {{
+            (one.verified
+              ? 'We checked who they are'
+              : 'Nobody checked who they are'
+            ) | text
+          }}
+          @if (one.city) {
+            · {{ one.city }}
+          }
+        </p>
+      </core-record-heading>
+      <div class="beside">
+        <div class="about">
+          <core-score
+            [label]="'Risk' | text"
+            [score]="one.score"
+            [verdict]="verdict()"
+            [parts]="parts()"
+          />
+          <section>
+            <h2>{{ 'Connected accounts' | text }}</h2>
+            @defer (on viewport) {
+              <operations-connected-accounts [connections]="one.connections" />
+            } @placeholder {
+              <ds-loading-state like="chart" [label]="'Loading' | text" />
+            }
+          </section>
+          <section>
+            <h2>{{ 'Their payments' | text }}</h2>
+            <operations-scored-payments [payments]="one.payments" />
+          </section>
+        </div>
+        <aside>
+          <core-taken-by
+            [name]="one.handledByName"
+            [isMine]="isMine()"
+            [canTake]="canDecide()"
+            canGiveBack
+            [busy]="taking.isBusy()"
+            (taken)="take(true)"
+            (givenBack)="take(false)"
+          />
+          @if (one.decided; as decided) {
+            <p>
+              {{ decided.reason }}
+              <small>{{ decided.byName }} · {{ decided.at | date }}</small>
+            </p>
+          }
+          @if (canDecide() && one.status !== 'blocked') {
+            <core-decision-form
+              wordsLabel="What others will read about it"
+              wordsHelp="Only people who work here see this."
+              [choices]="verdicts"
+              [busy]="deciding.isBusy()"
+              [problem]="deciding.problem() ?? taking.problem()"
+              (decided)="decide($event)"
+            />
+          }
+          <core-record-history
+            entities="users"
+            [id]="one.id"
+            [fields]="fields"
+            [seen]="one.status"
+            readonly
+          />
+        </aside>
+      </div>
+    } @else if (file.error()) {
+      <core-load-failure [error]="file.error()" (retry)="file.reload()" />
+    } @else {
+      <ds-loading-state like="card" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
