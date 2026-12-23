@@ -296,6 +296,30 @@ describe('entityRoutes', () => {
     });
   });
 
+  it('lets a seller go on holiday, but not in without the market', async () => {
+    const seller = [
+      sellerMother.build({ id: 'demo:kicks', status: 'active' }),
+      sellerMother.build({
+        id: 'demo:new',
+        status: 'pending',
+        userId: 'demo:ada',
+      }),
+    ];
+    const server = await setup({ seller });
+    const ben = await server.signedIn('ben');
+    const ada = await server.signedIn('ada');
+    const move = async (client: Client, id: string, status: string) =>
+      (await client.put(`${MARKET}/sellers/${id}`, { status })).statusCode;
+
+    expect(await move(ben, 'demo:kicks', 'away')).toBe(200);
+    expect(await move(ben, 'demo:kicks', 'active')).toBe(200);
+    expect(await move(ada, 'demo:new', 'active')).toBe(403);
+    expect(
+      await move(await server.signedIn('dora'), 'demo:kicks', 'blocked'),
+    ).toBe(200);
+    expect(await move(ben, 'demo:kicks', 'active')).toBe(403);
+  });
+
   it('lets a seller answer a review, but not improve it', async () => {
     const review = reviewMother.build({
       id: 'demo:1',

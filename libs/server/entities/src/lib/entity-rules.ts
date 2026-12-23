@@ -155,7 +155,6 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     seller: 'id',
     // The rest is counted, or checked by somebody from the market.
     staffFields: [
-      'status',
       'rating',
       'reviews',
       'sales',
@@ -163,6 +162,14 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
       'verified',
       'joinedAt',
     ],
+    // Sellers go on holiday and close, but nobody lets themselves in.
+    approvals: {
+      pending: ['active', 'away', 'blocked', 'closed'],
+      active: ['pending', 'blocked'],
+      away: ['pending', 'blocked'],
+      blocked: ['pending', 'active', 'away', 'closed'],
+      closed: ['pending', 'active', 'away', 'blocked'],
+    },
   },
   listing: {
     plural: 'listings',

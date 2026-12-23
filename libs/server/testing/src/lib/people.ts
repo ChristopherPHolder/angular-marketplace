@@ -37,6 +37,7 @@ export const people = {
     permissions: [
       'operations.moderation.manage',
       'operations.order-admin.manage',
+      'operations.seller-admin.manage',
     ],
   },
   elif: {
