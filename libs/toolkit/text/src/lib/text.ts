@@ -32,6 +32,15 @@ export function slugify(text: string, language = 'en'): string {
     .replace(/^-|-$/g, '');
 }
 
+/** One that nothing has yet: `shoe-size-2`. */
+export function freeSlug(text: string, taken: readonly string[]): string {
+  const slug = slugify(text) || 'other';
+  if (!taken.includes(slug)) return slug;
+  let next = 2;
+  while (taken.includes(`${slug}-${next}`)) next++;
+  return `${slug}-${next}`;
+}
+
 /** The first and last word's first character, to show when there is no picture. */
 export function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
