@@ -1,0 +1,45 @@
+@let one = warranty();
+<div class="picture">
+  @if (one.line.picture; as picture) {
+    <core-media-image
+      ratio="1"
+      [picture]="picture"
+      [sizes]="{ phone: '88px', desktop: '88px' }"
+    />
+  }
+</div>
+<div class="words">
+  <h3>
+    <a [coreMarketLink]="'orders/history/order/' + one.orderId">{{
+      one.line.listingName
+    }}</a>
+  </h3>
+  <p>
+    {{
+      'From {seller}, arrived on {day}'
+        | text: { seller: one.sellerName, day: (one.since | date) }
+    }}
+  </p>
+  @if (one.state === 'over') {
+    <p>{{ 'Over since {day}' | text: { day: (one.until | date) } }}</p>
+  } @else {
+    <ds-progress
+      [label]="'Covered until {day}' | text: { day: (one.until | date) }"
+      [value]="one.monthsLeft"
+      [max]="24"
+      [tone]="tone()"
+      [valueText]="one.monthsLeft | amount: 'months left'"
+    />
+  }
+</div>
+@if (canReport()) {
+  <a
+    dsButton
+    variant="secondary"
+    size="small"
+    coreMarketLink="orders/claims/open-a-claim"
+    [marketLinkParams]="{ orderId: one.orderId, wish: 'repair' }"
+    [attr.aria-label]="'Report {name}' | text: { name: one.line.listingName }"
+    >{{ 'It broke' | text }}</a
+  >
+}
