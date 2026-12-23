@@ -1,3 +1,4 @@
+import { runningTests } from '@marketplace/core/experiments/util';
 import { FastifyPluginAsync } from 'fastify';
 import { anyObject } from '@marketplace/server/http';
 import { translate } from '@marketplace/server/texts';
@@ -32,6 +33,11 @@ const configuration = {
     interactions: values,
     notifications: list,
     experiments: values,
+    consent: anyObject,
+    selling: anyObject,
+    legal: anyObject,
+    addresses: anyObject,
+    tests: list,
   },
 } as const;
 
@@ -45,7 +51,10 @@ export const configurationRoutes: FastifyPluginAsync = async (app) => {
       // With every text of its language, because the app asks for no more of it.
       const { texts } = await translate(market, configuration.language);
       reply.header('Cache-Control', PUBLIC);
-      return { ...configuration, texts };
+      // Search and groups of people stay here: the server is who uses them.
+      const today = new Date().toISOString().slice(0, 10);
+      const tests = runningTests(configuration.tests, today);
+      return { ...configuration, texts, tests };
     },
   );
 
