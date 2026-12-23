@@ -1,0 +1,37 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    <div class="ask">
+      @if (systems().length > 2) {
+        <ds-form-field [label]="'You think in' | text">
+          <select dsSelect [options]="systems()" [(value)]="system"></select>
+        </ds-form-field>
+      }
+      <ds-form-field [label]="'Size' | text">
+        <select dsSelect [options]="choices()" [(value)]="size"></select>
+      </ds-form-field>
+    </div>
+    <dl aria-live="polite">
+      @for (other of others(); track other.name) {
+        <div>
+          <dt>{{ other.label | text }}</dt>
+          <dd>{{ other.text }}</dd>
+        </div>
+      }
+    </dl>
+    @if (options.remembers) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        [attr.aria-pressed]="isUsual()"
+        (click)="sizes.say(isUsual() ? undefined : size())"
+      >
+        {{
+          (isUsual() ? 'This is your usual size' : 'Keep it as my usual size')
+            | text
+        }}
+      </button>
+    }
+  </ng-template>
+</product-frame>
