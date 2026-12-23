@@ -1,0 +1,101 @@
+@let block = shape();
+<venues-number-field
+  label="Rows"
+  [min]="1"
+  [max]="mostRows"
+  [value]="block.rows"
+  (valueChange)="reshape({ rows: $event })"
+/>
+<venues-number-field
+  label="Seats in front"
+  [min]="1"
+  [max]="mostSeats"
+  [value]="block.seats"
+  (valueChange)="reshape({ seats: $event })"
+/>
+<venues-number-field
+  label="More in each row"
+  [min]="-4"
+  [max]="4"
+  [step]="0.5"
+  [value]="block.growth"
+  (valueChange)="reshape({ growth: $event })"
+/>
+<venues-number-field
+  label="Bent around"
+  unit="m"
+  [min]="0"
+  [max]="200"
+  [value]="part().curve ?? 0"
+  (valueChange)="change({ curve: $event || undefined })"
+/>
+<venues-number-field
+  label="From seat to seat"
+  unit="m"
+  [min]="0.45"
+  [max]="2"
+  [step]="0.05"
+  [value]="part().seatGap ?? seatGap"
+  (valueChange)="change({ seatGap: $event })"
+/>
+<venues-number-field
+  label="From row to row"
+  unit="m"
+  [min]="0.7"
+  [max]="3"
+  [step]="0.05"
+  [value]="part().rowGap ?? rowGap"
+  (valueChange)="change({ rowGap: $event })"
+/>
+<ds-form-field [label]="'Rows are called' | text">
+  <select
+    dsSelect
+    [value]="block.naming"
+    (valueChange)="
+      reshape(
+        $event === 'letters'
+          ? { naming: 'letters', firstName: 'A' }
+          : { naming: 'numbers', firstName: '1' }
+      )
+    "
+  >
+    <option value="numbers">1, 2, 3</option>
+    <option value="letters">A, B, C</option>
+  </select>
+</ds-form-field>
+<ds-form-field [label]="'The first one is' | text">
+  <input
+    #first
+    dsInput
+    maxlength="3"
+    [value]="block.firstName"
+    (change)="reshape({ firstName: first.value() })"
+  />
+</ds-form-field>
+<ds-form-field class="wide" [label]="'Seats count' | text">
+  <select dsSelect [value]="block.numbering" (valueChange)="count($event)">
+    @for (numbering of numberings; track numbering.value) {
+      <option [value]="numbering.value">{{ numbering.label | text }}</option>
+    }
+  </select>
+</ds-form-field>
+<ds-form-field
+  class="wide"
+  [label]="'Aisles after seat' | text"
+  [help]="'Counted from the left, such as 6, 18' | text"
+>
+  <input
+    #typed
+    dsInput
+    inputmode="numeric"
+    [value]="aisles()"
+    (change)="readAisles(typed.value())"
+  />
+</ds-form-field>
+<ds-switch
+  class="wide"
+  [label]="'Every other row stands half a seat aside' | text"
+  [checked]="block.isStaggered"
+  (checkedChange)="reshape({ isStaggered: $event })"
+/>
+<venues-single-rows class="wide" [part]="part()" />

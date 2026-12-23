@@ -1,0 +1,48 @@
+<ds-search-field
+  [label]="'Find a listing' | text"
+  [clearLabel]="'Clear' | text"
+  [placeholder]="'Find a listing' | text"
+  [value]="text()"
+  (valueChange)="search($event)"
+/>
+<div class="count" role="status">
+  @if (most(); as limit) {
+    {{
+      '{count} of {most} chosen' | text: { count: chosen().length, most: limit }
+    }}
+  } @else {
+    {{ '{count} chosen' | text: { count: chosen().length } }}
+  }
+  @if (chosen().length) {
+    <button
+      dsButton
+      variant="ghost"
+      size="small"
+      type="button"
+      (click)="chosen.set([])"
+    >
+      {{ 'Choose none' | text }}
+    </button>
+  }
+</div>
+<ul>
+  @for (entry of entries(); track entry.listing.id) {
+    <li>
+      <entity-listing-picture
+        plain
+        ratio="1"
+        aria-hidden="true"
+        [listing]="entry.listing"
+      />
+      <ds-checkbox
+        [checked]="entry.isChosen"
+        [disabled]="entry.isOff"
+        [hint]="entry.listing.price | money"
+        (checkedChange)="toggle(entry.listing.id, $event)"
+        >{{ entry.listing.title }}</ds-checkbox
+      >
+    </li>
+  } @empty {
+    <li class="none">{{ 'Nothing found' | text }}</li>
+  }
+</ul>

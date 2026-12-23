@@ -30,6 +30,23 @@ export interface RecordWords {
   say(field: string, value: unknown): string;
 }
 
+/**
+ * The fields of a record in English: `{ price: 'Price', status: { label: 'Status', options: LISTING_STATUSES } }`.
+ */
+export type RecordFields = Readonly<
+  Record<
+    string,
+    | string
+    | {
+        readonly label: string;
+        readonly options: readonly {
+          readonly value: string;
+          readonly label: string;
+        }[];
+      }
+  >
+>;
+
 const LABELS = {
   created: 'Created',
   removed: 'Removed',

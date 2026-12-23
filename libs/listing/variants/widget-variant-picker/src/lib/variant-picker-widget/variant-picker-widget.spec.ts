@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { PageState } from '@marketplace/core/page-state/util';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import { CHOSEN_VARIANT } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -27,15 +29,16 @@ const listing = listingMother.build({
 });
 
 describe(VariantPickerWidget, () => {
-  it('puts what somebody picks into the address', async () => {
+  it('tells the rest of the page what somebody picks', async () => {
     mountVariantPicker({ design: 'buttons' });
 
     await userEvent.click(await screen.findByRole('button', { name: 'Ink' }));
 
     expect(await screen.findByText('3 left')).toBeInstanceOf(HTMLElement);
-    await expect
-      .poll(() => TestBed.inject(Router).url)
-      .toContain('variant=ink-m');
+    expect(TestBed.inject(PageState).get(CHOSEN_VARIANT)).toEqual({
+      Colour: 'Ink',
+      Size: 'M',
+    });
   });
 
   it('says what is sold out, and lets people look at it', async () => {

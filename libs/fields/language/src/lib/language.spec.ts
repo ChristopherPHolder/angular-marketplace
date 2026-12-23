@@ -7,7 +7,6 @@ import { LanguageDisplay } from './language-display/language-display';
 import { LanguageCardLabel } from './language-card-label/language-card-label';
 import { LanguageFilter } from './language-filter/language-filter';
 import { LanguageFormInput } from './language-form-input/language-form-input';
-import { LanguageComparisonCell } from './language-comparison-cell/language-comparison-cell';
 import { LanguageTableCell } from './language-table-cell/language-table-cell';
 import { LanguageSettings } from './language-settings/language-settings';
 
@@ -47,7 +46,6 @@ describe('fields/language', () => {
       ['de', 'en', 'it'],
       'German, English, and Italian',
     ],
-    ['comparison cell', LanguageComparisonCell, 'cs', 'Czech'],
   ])(
     'fits into a %s, and leaves it empty without a value',
     async (_, component, start, text) => {

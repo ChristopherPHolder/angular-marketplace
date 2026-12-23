@@ -463,9 +463,9 @@ p { margin: 0 0 calc(var(--space) * 2); }
 ${SOLD_OUT}`;
   return {
     ...base,
-    doc: 'Sizes, colours and versions. What somebody picks goes into the address, so the bag and a shared link know it.',
+    doc: 'Sizes, colours and versions. The pictures, the price and the bag follow what somebody picks, and so does a shared link.',
     injects: `${base.injects}
-  private readonly router = inject(Router);`,
+  private readonly chosen = shareWithPage(CHOSEN_VARIANT);`,
     options: [text('title', 'Heading', 'Choose yours')],
     above: HEADING,
     styles: `${WITH_HEADING}
@@ -473,7 +473,7 @@ ${SOLD_OUT}`;
     inputs: [
       {
         name: 'variants',
-        type: 'readonly VariantPickerVariant[]',
+        type: 'readonly ListingVariant[]',
         value: 'variants()',
       },
       { name: 'picked', type: 'Picked', value: 'picked()' },
@@ -483,84 +483,16 @@ ${SOLD_OUT}`;
         value: 'listing.value().pictures',
       },
     ],
-    outputs: [{ name: 'chosen', type: 'Picked', call: 'pick($event)' }],
-    parts: [
-      plain(
-        'VariantPickerVariant',
-        `/** One version somebody can buy. */
-export interface VariantPickerVariant extends Variant {
-  readonly left: number;
-  /** By value: the colour to show for it, when it has one. */
-  readonly colors: Readonly<Record<string, string>>;
-}
-
-const COLOR = /\\s*(#[\\da-f]{6})$/i;
-
-/** \`Colour=Moss #6b7d4f; Size=M | 4 | 1\`: what it is, how many are left, and its picture. */
-export function readVariant([told = '', left = '0', picture = '']: readonly string[]): VariantPickerVariant {
-  const pairs = told.split(';').map((pair) => pair.split('=').map((part) => part.trim()));
-  const nameOf = (value = '') => value.replace(COLOR, '');
-  const options = Object.fromEntries(pairs.map(([name, value]) => [name, nameOf(value)]));
-  return {
-    id: Object.values(options).join('-').toLowerCase().replaceAll(' ', '-'),
-    options,
-    left: Number(left),
-    isAvailable: Number(left) > 0,
-    ...(picture && { image: Number(picture) - 1 }),
-    colors: Object.fromEntries(
-      pairs.flatMap(([, value = '']) => {
-        const color = COLOR.exec(value)?.[1];
-        return color ? [[nameOf(value), color]] : [];
-      }),
-    ),
-  };
-}
-`,
-        { isPrivate: true },
-      ),
-      spec(
-        'VariantPickerVariant',
-        `describe(readVariant, () => {
-  it('knows what it is, how it looks and how many there are', () => {
-    expect(readVariant(['Colour=Moss #6b7d4f; Size=M', '4', '2'])).toEqual({
-      id: 'moss-m',
-      options: { Colour: 'Moss', Size: 'M' },
-      left: 4,
-      isAvailable: true,
-      image: 1,
-      colors: { Moss: '#6b7d4f' },
-    });
+    outputs: [{ name: 'chosen', type: 'Picked', call: 'chosen.set($event)' }],
+    members: `  protected readonly variants = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return listing ? listingVariants(listing) : [];
   });
-
-  it('is sold out when nobody says how many there are', () => {
-    expect(readVariant(['Size=M']).isAvailable).toBe(false);
-  });
-});
-`,
-      ),
-    ],
-    members: `  protected readonly variants = computed(() =>
-    this.listing.hasValue() ? rowsIn(this.listing.value()?.attributes['variants']).map(readVariant) : [],
-  );
-  /** The one from the address, or the first one that can be bought. */
-  protected readonly picked = linkedSignal((): Picked => {
-    const variants = this.variants();
-    const asked = this.router.parseUrl(this.router.url).queryParams['variant'];
-    const start = variants.find(({ id }) => id === asked) ?? variants.find(({ isAvailable }) => isAvailable);
-    return start?.options ?? {};
-  });
+  /** The same one the other widgets of the page show, also before anybody chose. */
   protected readonly variant = computed(() =>
-    this.variants().find(({ options }) =>
-      Object.entries(options).every(([name, value]) => this.picked()[name] === value),
-    ),
+    chosenVariant(this.listing.hasValue() ? this.listing.value() : undefined, this.chosen()),
   );
-
-  protected pick(picked: Picked): void {
-    this.picked.set(picked);
-    const address = this.router.parseUrl(this.router.url);
-    address.queryParams = { ...address.queryParams, variant: this.variant()?.id };
-    void this.router.navigateByUrl(address, { replaceUrl: true, scroll: 'manual' });
-  }`,
+  protected readonly picked = computed((): Picked => this.variant()?.options ?? {});`,
     wrapDesigns: (inside) => `${inside}
 <p class="left" role="status">
   @if (variant(); as one) {
@@ -648,12 +580,12 @@ button { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--co
         members: `  protected readonly rows = computed(() => this.optionAt(0));
   protected readonly columns = computed(() => this.optionAt(1));
 
-  protected find(row: string, column: string): VariantPickerVariant | undefined {
+  protected find(row: string, column: string): ListingVariant | undefined {
     const [first, second] = [this.rows().name, this.columns().name];
     return this.variants().find(({ options }) => options[first] === row && (!second || options[second] === column));
   }
 
-  protected isPicked({ options }: VariantPickerVariant): boolean {
+  protected isPicked({ options }: ListingVariant): boolean {
     return Object.entries(options).every(([name, value]) => this.picked()[name] === value);
   }
 
@@ -673,13 +605,13 @@ ${PILL}`,
     skeleton: 'form',
     proof: "'4 left'",
     tests: [
-      `  it('puts what somebody picks into the address', async () => {
+      `  it('tells the rest of the page what somebody picks', async () => {
     mountVariantPicker({ design: 'buttons' });
 
     await userEvent.click(await screen.findByRole('button', { name: 'Ink' }));
 
     expect(await screen.findByText('3 left')).toBeInstanceOf(HTMLElement);
-    await expect.poll(() => TestBed.inject(Router).url).toContain('variant=ink-m');
+    expect(TestBed.inject(PageState).get(CHOSEN_VARIANT)).toEqual({ Colour: 'Ink', Size: 'M' });
   });`,
       `  it('says what is sold out, and lets people look at it', async () => {
     mountVariantPicker({ design: 'matrix' });
@@ -698,6 +630,6 @@ variantPicker.attributes = [
     label: 'Versions',
     type: 'tags',
     example: VARIANTS,
-    help: 'One per line: Colour=Moss #6b7d4f; Size=M | how many are left | number of its picture',
+    help: 'One per line: Colour=Moss #6b7d4f; Size=M | how many are left | number of its picture | its price, when it has one of its own',
   },
 ];

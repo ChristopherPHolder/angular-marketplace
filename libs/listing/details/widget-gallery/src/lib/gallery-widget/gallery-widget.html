@@ -11,7 +11,7 @@
       @case ('grid') {
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-grid
-            [pictures]="listing.value().pictures"
+            [pictures]="pictures()"
             (opened)="open($event)"
           />
         } @placeholder {
@@ -21,7 +21,7 @@
       @case ('full-bleed') {
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-full-bleed
-            [pictures]="listing.value().pictures"
+            [pictures]="pictures()"
             (opened)="open($event)"
           />
         } @placeholder {
@@ -33,7 +33,7 @@
           <listing-gallery-scroller
             [options]="options"
             [listing]="listing.value()"
-            [pictures]="listing.value().pictures"
+            [pictures]="pictures()"
             (opened)="open($event)"
           />
         } @placeholder {
@@ -45,7 +45,7 @@
           <listing-gallery-thumbnails-beside
             [options]="options"
             [listing]="listing.value()"
-            [pictures]="listing.value().pictures"
+            [pictures]="pictures()"
             (opened)="open($event)"
           />
         } @placeholder {
@@ -54,7 +54,7 @@
       }
     }
     <ds-lightbox
-      [pictures]="listing.value().pictures"
+      [pictures]="pictures()"
       [(open)]="isOpen"
       [(index)]="index"
       [label]="'Pictures' | text"

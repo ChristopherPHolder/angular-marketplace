@@ -1,9 +1,9 @@
 import { Component, computed, input, output } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Table, TableContainer } from '@marketplace/design-system/table';
+import { ListingVariant } from '@marketplace/entities/listing/model';
 import { Picked } from '@marketplace/interactions/picking-a-variant';
 import { VariantPickerOptions } from '../variant-picker-options';
-import { VariantPickerVariant } from '../variant-picker-variant';
 
 /** A table of everything that goes together, to see at once what is left. */
 @Component({
@@ -33,17 +33,14 @@ import { VariantPickerVariant } from '../variant-picker-variant';
 })
 export class VariantPickerMatrix {
   readonly options = input.required<VariantPickerOptions>();
-  readonly variants = input.required<readonly VariantPickerVariant[]>();
+  readonly variants = input.required<readonly ListingVariant[]>();
   readonly picked = input.required<Picked>();
   readonly chosen = output<Picked>();
 
   protected readonly rows = computed(() => this.optionAt(0));
   protected readonly columns = computed(() => this.optionAt(1));
 
-  protected find(
-    row: string,
-    column: string,
-  ): VariantPickerVariant | undefined {
+  protected find(row: string, column: string): ListingVariant | undefined {
     const [first, second] = [this.rows().name, this.columns().name];
     return this.variants().find(
       ({ options }) =>
@@ -51,7 +48,7 @@ export class VariantPickerMatrix {
     );
   }
 
-  protected isPicked({ options }: VariantPickerVariant): boolean {
+  protected isPicked({ options }: ListingVariant): boolean {
     return Object.entries(options).every(
       ([name, value]) => this.picked()[name] === value,
     );

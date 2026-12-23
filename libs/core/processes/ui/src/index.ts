@@ -1,3 +1,4 @@
+export * from './lib/decision-form/decision-form';
 export * from './lib/moments/moments';
 export * from './lib/next-steps/next-steps';
 export * from './lib/process-progress/process-progress';

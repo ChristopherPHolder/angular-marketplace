@@ -11,7 +11,7 @@ import {
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from './server/create-server';
-import { markets } from './server/markets';
+import { markets } from '@marketplace/server/markets';
 import { plannedSources } from './server/markets/planned-sources';
 
 const angularApp = new AngularNodeAppEngine();

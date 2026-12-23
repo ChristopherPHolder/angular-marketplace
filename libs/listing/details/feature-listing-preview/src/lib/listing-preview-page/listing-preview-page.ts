@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, viewChild } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import {
@@ -12,6 +12,9 @@ import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CHOSEN_VARIANT,
+  asVariant,
+  chosenVariant,
   listingPrice,
   listingTitle,
 } from '@marketplace/entities/listing/model';
@@ -61,6 +64,8 @@ import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-p
 export class ListingPreviewPage {
   private readonly store = inject(DetailsStore);
 
+  private readonly layout = viewChild.required(PageLayout);
+
   protected readonly id = injectRouteId();
   protected readonly listing = this.store.one(this.id);
   private readonly around = this.store.list(() => ({ pageSize: 5 }));
@@ -69,10 +74,15 @@ export class ListingPreviewPage {
       ? this.around.value().items.filter(({ id }) => id !== this.id())
       : [],
   );
+  /** In the size or colour somebody chose in a widget of this page. */
+  private readonly version = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const chosen = this.layout().state.get(CHOSEN_VARIANT);
+    return listing && asVariant(listing, chosenVariant(listing, chosen));
+  });
   protected readonly price = computed(() => {
-    return this.listing.hasValue()
-      ? listingPrice(this.listing.value())
-      : undefined;
+    const version = this.version();
+    return version && listingPrice(version);
   });
 
   constructor() {

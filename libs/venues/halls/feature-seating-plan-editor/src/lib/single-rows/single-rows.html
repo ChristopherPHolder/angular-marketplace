@@ -1,0 +1,71 @@
+<button
+  type="button"
+  class="toggle"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
+>
+  <ds-icon [name]="isOpen() ? 'chevron-up' : 'chevron-down'" [size]="16" />
+  {{ 'Single rows' | text }}
+</button>
+@if (isOpen()) {
+  <table [attr.aria-label]="'Single rows' | text">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Row' | text }}</th>
+        <th scope="col">{{ 'Seats' | text }}</th>
+        <th scope="col">{{ 'Aside, m' | text }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of part().rows; track $index) {
+        <tr>
+          <td>
+            <input
+              #name
+              dsInput
+              maxlength="4"
+              [attr.aria-label]="'Name of row {row}' | text: { row: row.name }"
+              [value]="row.name"
+              (change)="rename($index, name.value())"
+            />
+          </td>
+          <td>
+            <input
+              #seats
+              dsInput
+              inputmode="numeric"
+              [attr.aria-label]="'Seats in row {row}' | text: { row: row.name }"
+              [value]="row.seats + ''"
+              (change)="resize($index, seats.value())"
+            />
+          </td>
+          <td>
+            <input
+              #shift
+              dsInput
+              inputmode="decimal"
+              [attr.aria-label]="'Row {row} aside' | text: { row: row.name }"
+              [value]="(row.shift ?? 0) + ''"
+              (change)="pull($index, shift.value())"
+            />
+          </td>
+          <td>
+            <button
+              dsButton
+              type="button"
+              variant="ghost"
+              size="small"
+              iconOnly
+              [attr.aria-label]="'Remove row {row}' | text: { row: row.name }"
+              [disabled]="part().rows.length === 1"
+              (click)="remove($index)"
+            >
+              <ds-icon name="trash" [size]="16" />
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

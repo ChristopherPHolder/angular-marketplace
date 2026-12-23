@@ -13,7 +13,7 @@
           [options]="options"
           [items]="items()"
           [total]="total()"
-          (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+          (changed)="store.changeQuantity($event.id, $event.quantity)"
         />
       }
       @default {
@@ -21,7 +21,7 @@
           [options]="options"
           [items]="items()"
           [total]="total()"
-          (changed)="store.changeQuantity($event.listingId, $event.quantity)"
+          (changed)="store.changeQuantity($event.id, $event.quantity)"
         />
       }
     }

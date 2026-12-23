@@ -3,20 +3,20 @@
     <thead>
       <tr>
         <td></td>
-        @for (column of columns(); track column.offer.id) {
-          <th scope="col" [class.current]="column.offer.id === current()">
-            @if (column.offer.id === current()) {
-              {{ column.offer.provider }}
+        @for (column of offers(); track column.id) {
+          <th scope="col" [class.current]="column.id === current()">
+            @if (column.id === current()) {
+              {{ column.provider }}
               <small>{{ 'This one' | text }}</small>
             } @else {
               <a
                 [coreMarketLink]="
-                  'services/overview/service-offer/' + column.offer.id
+                  'services/overview/service-offer/' + column.id
                 "
-                >{{ column.offer.provider }}</a
+                >{{ column.provider }}</a
               >
             }
-            @if (column.offer.id === cheapest()) {
+            @if (column.id === cheapest()) {
               <ds-badge tone="success" size="small">{{
                 'Costs least' | text
               }}</ds-badge>
@@ -28,32 +28,30 @@
     <tbody>
       <tr>
         <th scope="row">{{ 'Price' | text }}</th>
-        @for (column of columns(); track column.offer.id) {
-          <td [class.current]="column.offer.id === current()">
-            <strong>{{
-              column.offer.monthly ?? column.offer.total | money
-            }}</strong>
-            @if (column.offer.monthly) {
+        @for (column of offers(); track column.id) {
+          <td [class.current]="column.id === current()">
+            <strong>{{ column.monthly ?? column.total | money }}</strong>
+            @if (column.monthly) {
               <small>{{ 'a month' | text }}</small>
             }
           </td>
         }
       </tr>
-      @if (hasExtra()) {
+      @if (isMonthly()) {
         <tr>
-          <th scope="row">{{ 'What it costs on top' | text }}</th>
-          @for (column of columns(); track column.offer.id) {
-            <td [class.current]="column.offer.id === current()">
-              {{ column.extra ?? 0 | amount: 'money' }}
+          <th scope="row">{{ 'In all' | text }}</th>
+          @for (column of offers(); track column.id) {
+            <td [class.current]="column.id === current()">
+              {{ column.total | money }}
             </td>
           }
         </tr>
       }
       <tr>
         <th scope="row">{{ 'Holds until' | text }}</th>
-        @for (column of columns(); track column.offer.id) {
-          <td [class.current]="column.offer.id === current()">
-            {{ column.offer.validUntil | date }}
+        @for (column of offers(); track column.id) {
+          <td [class.current]="column.id === current()">
+            {{ column.validUntil | date }}
           </td>
         }
       </tr>

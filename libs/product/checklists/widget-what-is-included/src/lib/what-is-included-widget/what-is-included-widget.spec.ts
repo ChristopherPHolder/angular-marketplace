@@ -47,7 +47,7 @@ describe(WhatIsIncludedWidget, () => {
 
     const share = await screen.findByRole('progressbar');
     expect(share.getAttribute('aria-valuetext')).toBe('2 of 3 parts');
-    expect(share.textContent?.trim()).toBe('66 %');
+    expect(share.textContent?.trim()).toBe('66%');
     expect(wordsOfAll(screen.getAllByRole('listitem'))).toEqual([
       'Case State: Worn',
       '1981 penny',

@@ -9,37 +9,38 @@ import {
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { QuoteRepositoryFake } from '@marketplace/entities/quote/testing';
+import { quoteMother } from '@marketplace/entities/quote/testing';
 import { provideFinanceFakes } from '@marketplace/services/finance/testing';
 import { FinanceApplicationPage } from './finance-application-page';
 
+const OFFERS = 'markets/wheels/areas/services/offers/loan';
+
 describe(FinanceApplicationPage, () => {
   it('asks the bank somebody chose for the loan they put together', async () => {
-    const { quotes, api } = await openPage();
+    const { api } = await openPage();
 
     await fillInEverything({ income: 3400, costs: 1600 });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Send it to the bank' }),
     );
 
-    expect(
-      await screen.findByText(
-        'The bank has it. You hear from them within two days.',
-      ),
-    ).toBeInstanceOf(HTMLElement);
-    expect(quotes.getQuotes()).toMatchObject([
-      {
-        title: 'Loan over 24 months',
-        provider: 'Fairlane Finance',
-        kind: 'loan',
-        listingId: 'demo:7',
-        interest: 5.4,
-        months: 24,
-        status: 'requested',
-      },
-    ]);
+    const answer = await screen.findByRole('link', { name: 'See the answer' });
+    expect(answer.getAttribute('href')).toBe(
+      '/wheels/services/overview/service-offer/demo:9',
+    );
     expect(api.writes).toMatchObject([
-      { body: { about: 'demo:new-1', answers: { income: 3400, work: 'job' } } },
+      {
+        body: {
+          listingId: 'demo:7',
+          choice: {
+            months: 24,
+            lender: 'Fairlane Finance',
+            income: 3400,
+            costs: 1600,
+          },
+        },
+      },
+      { body: { about: 'demo:9', answers: { work: 'job' } } },
     ]);
   });
 
@@ -59,9 +60,9 @@ describe(FinanceApplicationPage, () => {
   );
 
   it('keeps the answers when the bank can’t be reached', async () => {
-    const { quotes } = await openPage();
+    const { api } = await openPage();
     await fillInEverything({ income: 3400, costs: 1600 });
-    quotes.refuse(503);
+    api.fail('POST', OFFERS, 503);
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Send it to the bank' }),
@@ -106,14 +107,13 @@ describe(FinanceApplicationPage, () => {
         ]),
       ],
     });
+    const api = TestBed.inject(ApiClientFake);
+    api.onPost(OFFERS, quoteMother.build({ id: 'demo:9' }));
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(
       '/apply?price=15000&down=3000&months=24&lender=Fairlane%20Finance&listing=demo:7',
     );
     await screen.findByText('Comet 3');
-    return {
-      quotes: TestBed.inject(QuoteRepositoryFake),
-      api: TestBed.inject(ApiClientFake),
-    };
+    return { api };
   }
 });

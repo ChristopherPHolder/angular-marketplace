@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface));
+  direction: ltr;
+}
+
+.back {
+  fill: color-mix(in srgb, var(--color-primary) 45%, var(--color-text));
+}
+
+.top {
+  fill: color-mix(in srgb, var(--color-text) 35%, var(--color-surface));
+}
+
+.front {
+  fill: color-mix(in srgb, var(--color-text) 75%, var(--color-surface));
+}
+
+.screen.back {
+  fill: var(--color-background);
+}
+
+.pitch.top {
+  fill: color-mix(in srgb, var(--color-success) 40%, var(--color-surface));
+}
+
+.person {
+  fill: var(--color-background);
+}
+
+.head {
+  fill: color-mix(in srgb, var(--color-text) 88%, var(--color-surface));
+  stroke: color-mix(in srgb, var(--color-text) 55%, var(--color-surface));
+  stroke-width: 0.12;
+}

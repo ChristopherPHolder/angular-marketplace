@@ -56,7 +56,6 @@ export const content: Words = {
   'Move up': 'Subir',
   'Move {what}': 'Mover {what}',
   'Name of column {column}': 'Nombre de la columna {column}',
-  News: 'Noticia',
   'Nobody has read this yet': 'Nadie lo ha leído todavía',
   'Nothing in it yet': 'Todavía no hay nada',
   'Nothing is called that': 'Nada se llama así',

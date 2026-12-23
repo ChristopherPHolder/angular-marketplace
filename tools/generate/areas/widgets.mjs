@@ -9,6 +9,7 @@ import { LISTING } from './widgets/listing.mjs';
 import { ORDERS } from './widgets/orders.mjs';
 import { PURCHASE } from './widgets/purchase.mjs';
 import { SEARCH } from './widgets/search.mjs';
+import { SELLING } from './widgets/selling.mjs';
 
 /** By area, then by `<domain>/<widget>`: a function that says how it looks and works. */
 const AREAS = {
@@ -17,6 +18,7 @@ const AREAS = {
   search: SEARCH,
   purchase: PURCHASE,
   orders: ORDERS,
+  selling: SELLING,
   insights: INSIGHTS,
   blocks: BLOCKS,
 };

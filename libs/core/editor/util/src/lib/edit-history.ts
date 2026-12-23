@@ -8,6 +8,14 @@ export class EditHistory<T> {
   private readonly future: T[] = [];
   private lastTyped = -Infinity;
 
+  get canUndo(): boolean {
+    return this.past.length > 0;
+  }
+
+  get canRedo(): boolean {
+    return this.future.length > 0;
+  }
+
   /** Remembers how it was before a change. `typedAt` joins quick letters. */
   remember(before: T, typedAt?: number): void {
     const isSameWord =

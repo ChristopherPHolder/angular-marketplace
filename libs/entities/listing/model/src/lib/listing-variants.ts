@@ -60,8 +60,9 @@ export function listingVariants({
 
 /**
  * The version somebody gets: what they chose, completed where they left
- * something open, or the first one that can be bought. Every widget asks this,
- * so all of them show the same one before anybody chose.
+ * something open, or the first one that can be bought. Where all are sold out it
+ * is the first one. Every widget asks this, so all of them show the same one
+ * before anybody chose.
  */
 export function chosenVariant(
   listing: Listing | undefined,
@@ -75,7 +76,8 @@ export function chosenVariant(
   return (
     variants.find((variant) => fits(variant) && isLeft(variant)) ??
     variants.find(fits) ??
-    variants.find(isLeft)
+    variants.find(isLeft) ??
+    variants.at(0)
   );
 }
 

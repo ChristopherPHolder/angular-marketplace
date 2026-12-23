@@ -73,7 +73,7 @@ export class BagSummaryDrawer {
   readonly items = input.required<readonly BagItem[]>();
   readonly total = input.required<Money | undefined>();
   readonly changed = output<{
-    readonly listingId: string;
+    readonly id: string;
     readonly quantity: number;
   }>();
 

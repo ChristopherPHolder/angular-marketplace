@@ -1,5 +1,5 @@
 import { schemaOf } from '../versions/sections';
-import { MarketDefinition, Preset } from './market-definition';
+import { MarketDefinition, Preset } from '@marketplace/server/markets';
 import { OpenMarket } from './open-market';
 
 /** What somebody in the studio says about a market they open. */

@@ -85,7 +85,9 @@ function fits(selector, template) {
     ([name]) => name,
   );
   return (
-    attributes.every((name) => template.includes(name)) &&
+    attributes.every(
+      (name) => template.includes(name) || isFromDirective(name, template),
+    ) &&
     tags.every((name) => new RegExp(`<${name}[\\s/>]`).test(template)) &&
     (/\[class\]=|\[ngClass\]/.test(template) ||
       classes.every((name) =>
@@ -95,3 +97,8 @@ function fits(selector, template) {
       ))
   );
 }
+
+/** Directives say on their element what is chosen or going on: `aria-pressed`, `data-state`. */
+const isFromDirective = (name, template) =>
+  /^(aria|data)-/.test(name) &&
+  /[\s[](interaction|core|ds)[A-Z]\w*/.test(template);

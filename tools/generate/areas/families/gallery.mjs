@@ -13,7 +13,8 @@ const DESIGNS = {
     styles: `.gallery { display: grid; gap: calc(var(--space) * 3); }
 @container (width >= 36rem) { .gallery { grid-template-columns: 5rem minmax(0, 1fr); } }
 @container (width < 36rem) { listing-gallery-stage { order: -1; } }`,
-    members: '  protected readonly index = signal(0);',
+    members: `  /** Starts with the first one again when others come. */
+  protected readonly index = linkedSignal({ source: this.pictures, computation: () => 0 });`,
   },
   grid: {
     doc: 'The first five pictures at once, and a button for the rest.',
@@ -131,15 +132,22 @@ export function gallery(at) {
       {
         name: 'pictures',
         type: 'readonly Picture[]',
-        value: 'listing.value().pictures',
+        value: 'pictures()',
       },
     ],
     outputs: [{ name: 'opened', type: 'number', call: 'open($event)' }],
     parts: [stagePart, thumbnailsPart],
     designs: DESIGNS,
-    below: `<ds-lightbox [pictures]="listing.value().pictures" [(open)]="isOpen" [(index)]="index" [label]="'Pictures' | text" [closeLabel]="'Close' | text" [previousLabel]="'Previous picture' | text" [nextLabel]="'Next picture' | text" />`,
+    below: `<ds-lightbox [pictures]="pictures()" [(open)]="isOpen" [(index)]="index" [label]="'Pictures' | text" [closeLabel]="'Close' | text" [previousLabel]="'Previous picture' | text" [nextLabel]="'Next picture' | text" />`,
+    injects: `${base.injects}
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);`,
     members: `  protected readonly isOpen = signal(false);
   protected readonly index = signal(0);
+  /** What somebody chose comes first. */
+  protected readonly pictures = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    return listing ? asVariant(listing, chosenVariant(listing, this.chosen())).pictures : [];
+  });
 
   protected open(index: number): void {
     this.index.set(index);

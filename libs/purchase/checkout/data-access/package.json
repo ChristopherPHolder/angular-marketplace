@@ -12,6 +12,8 @@
     "@marketplace/core/processes/util": "0.0.1",
     "@marketplace/entities/address/data-access": "0.0.1",
     "@marketplace/entities/address/model": "0.0.1",
+    "@marketplace/entities/listing/data-access": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/order/data-access": "0.0.1",
     "@marketplace/entities/order/model": "0.0.1",
     "@marketplace/purchase/payments/data-access": "0.0.1",

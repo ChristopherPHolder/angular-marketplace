@@ -2,13 +2,13 @@ import { Component, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { ListingVariant } from '@marketplace/entities/listing/model';
 import {
   Picked,
   VariantOption,
   VariantPicker,
 } from '@marketplace/interactions/picking-a-variant';
 import { VariantPickerOptions } from '../variant-picker-options';
-import { VariantPickerVariant } from '../variant-picker-variant';
 
 /** What the first option changes as pictures, everything else as buttons. */
 @Component({
@@ -38,6 +38,15 @@ import { VariantPickerVariant } from '../variant-picker-variant';
       font: inherit;
       cursor: pointer;
     }
+    .pill[aria-pressed='true'] {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+    [data-state='sold-out'] {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
     .picture {
       inline-size: 5.5rem;
       padding: 0;
@@ -49,6 +58,9 @@ import { VariantPickerVariant } from '../variant-picker-variant';
       font: 0.8125rem var(--font-body);
       cursor: pointer;
     }
+    .picture[aria-pressed='true'] {
+      border-color: var(--color-primary);
+    }
     .picture span {
       display: block;
       padding: var(--space);
@@ -57,7 +69,7 @@ import { VariantPickerVariant } from '../variant-picker-variant';
 })
 export class VariantPickerImages {
   readonly options = input.required<VariantPickerOptions>();
-  readonly variants = input.required<readonly VariantPickerVariant[]>();
+  readonly variants = input.required<readonly ListingVariant[]>();
   readonly picked = input.required<Picked>();
   readonly pictures = input.required<readonly Picture[]>();
   readonly chosen = output<Picked>();

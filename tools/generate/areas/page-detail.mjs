@@ -51,9 +51,11 @@ export function detailParts({ domain, page }) {
       (one, other) =>
         Number(BUYING.includes(other.name)) - Number(BUYING.includes(one.name)),
     );
-  const related = isMain
-    ? (domain.others.find(({ name }) => name === 'listing') ?? entity)
-    : entity;
+  // Who just ordered looks for their other orders, not for listings.
+  const related =
+    isMain && page.slug !== 'confirmation'
+      ? (domain.others.find(({ name }) => name === 'listing') ?? entity)
+      : entity;
   const isStaff = isStaffPage(domain);
   const dates = entity.fields.filter(
     (field) =>
@@ -120,9 +122,27 @@ const BUYING: Readonly<Record<string, { readonly modes: readonly ListingSaleMode
   'offer.start': { modes: ['offers'], widget: 'purchase/offers/offer-button' },
   'message.start': { modes: ['rental', 'booking', 'contact'] },
 };`;
+const VERSION = `  /** In the size or colour somebody chose in a widget of this page. */
+  private readonly version = computed(() => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const chosen = this.layout().state.get(CHOSEN_VARIANT);
+    return listing && asVariant(listing, chosenVariant(listing, chosen));
+  });`;
 const fittingActions = (
   page,
-) => `  /** Only what fits how it is sold, and what no widget on the page does already. */
+) => `  /** With the size or colour somebody chose in a widget of this page. */
+  protected readonly params = computed((): ActionParams => {
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const { state } = this.layout();
+    const variant = chosenVariant(listing, state.get(CHOSEN_VARIANT))?.id;
+    const quantity = state.get(CHOSEN_QUANTITY);
+    return {
+      ...(listing && { listingId: listing.id }),
+      ...(variant && { variant }),
+      ...(quantity && { quantity: String(quantity) }),
+    };
+  });
+  /** Only what fits how it is sold, and what no widget on the page does already. */
   protected readonly actions = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
     const page = this.market.configuration().pages['${page}'];
@@ -157,6 +177,8 @@ function pagePart({
   relatedLink,
 }) {
   const { typeName: Type, variable, propertyName, contextKey } = entity;
+  // Only these pages have widgets to choose a size or colour with.
+  const follows = isListing && !isStaff && domain.name === 'details';
   const story = HAS_WIDGETS.includes(entity.name) ? ' use="default"' : '';
   // Next to large pictures there is room for one column, which has both.
   const factsSlot = isListing ? 'summary' : 'side';
@@ -196,7 +218,7 @@ function pagePart({
       <core-record-heading ${headingInputs({ domain, entity, media })}>
         ${headingContent({ entity, isStaff, isListing, hasHighlight })}
         ${steps ? `<core-next-steps [steps]="steps()" [busy]="moving.isBusy()" (chosen)="move($event)" />` : ''}
-        <core-actions-menu ${actions.length ? `[actions]="actions${isSold ? '()' : ''}" ` : ''}[params]="{ ${contextKey}: shown.id }" />
+        <core-actions-menu ${actions.length ? `[actions]="actions${isSold ? '()' : ''}" ` : ''}[params]="${isSold ? 'params()' : `{ ${contextKey}: shown.id }`}" />
       </core-record-heading>
       ${
         steps
@@ -254,7 +276,10 @@ section:first-child { margin-block-start: 0; }
 .amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
-${isSold ? '  private readonly market = inject(MarketStore);' : ''}
+${
+  isSold ? '  private readonly market = inject(MarketStore);' : ''
+}
+${follows ? '  private readonly layout = viewChild.required(PageLayout);' : ''}
 
   protected readonly id = injectRouteId();
   protected readonly ${variable} = ${call};
@@ -262,7 +287,7 @@ ${isSold ? '  private readonly market = inject(MarketStore);' : ''}
   protected readonly others = computed(() =>
     this.around.hasValue() ? this.around.value().items${related === entity ? '.filter(({ id }) => id !== this.id())' : ''} : [],
   );
-${isListing ? '  protected readonly price = computed(() => {\n    return this.listing.hasValue() ? listingPrice(this.listing.value()) : undefined;\n  });' : ''}
+${follows ? `${VERSION}\n` : ''}${isListing ? `  protected readonly price = computed(() => {\n    ${follows ? 'const version = this.version();\n    return version && listingPrice(version);' : 'return this.listing.hasValue() ? listingPrice(this.listing.value()) : undefined;'}\n  });` : ''}
 ${isSold ? fittingActions(page.configName) : actions.length ? '  protected readonly actions = ACTIONS;' : ''}
 ${
   dates.length

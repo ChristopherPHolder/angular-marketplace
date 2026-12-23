@@ -1,5 +1,5 @@
 export * from './lib/phone-number-display/phone-number-display';
-export * from './lib/phone-number-card-label/phone-number-card-label';
+export { PhoneNumberComparisonCell as PhoneNumberCardLabel } from './lib/phone-number-comparison-cell/phone-number-comparison-cell';
 export * from './lib/phone-number-filter/phone-number-filter';
 export * from './lib/phone-number-form-input/phone-number-form-input';
 export * from './lib/phone-number-comparison-cell/phone-number-comparison-cell';

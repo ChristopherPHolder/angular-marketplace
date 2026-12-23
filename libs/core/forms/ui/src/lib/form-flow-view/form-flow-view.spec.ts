@@ -71,6 +71,23 @@ describe(FormFlowView, () => {
     expect(screen.getByLabelText(/Subject/)).toHaveProperty('value', 'Lamp');
   });
 
+  it('goes back by the name of a step, and never ahead of an answer', async () => {
+    const { flow } = mountFlow([WHAT, WISH]);
+    flow.next({ subject: 'Lamp' });
+    await screen.findByLabelText(/Your wish/);
+    const lookOver = screen.getByRole('button', { name: /Look it over/ });
+    expect(lookOver).toHaveProperty('disabled', true);
+
+    await userEvent.click(
+      screen.getByRole('button', { name: /What happened.*Done/ }),
+    );
+
+    expect(await screen.findByLabelText(/Subject/)).toHaveProperty(
+      'value',
+      'Lamp',
+    );
+  });
+
   it('does not go on while something is missing', async () => {
     const { flow } = mountFlow([WHAT, WISH]);
 

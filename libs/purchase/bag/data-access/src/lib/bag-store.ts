@@ -11,7 +11,7 @@ import { Notifications } from '@marketplace/core/notifications/util';
 import { BrowserStorage } from '@marketplace/core/storage/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { BagLine } from './bag-line';
+import { BagLine, lineId } from './bag-line';
 
 interface KeptBag {
   readonly lines: readonly BagLine[];
@@ -62,13 +62,15 @@ export class BagStore {
   }
 
   /** More of the same makes one line with a higher quantity. */
-  add(listingId: string, quantity = 1): void {
-    const known = this.lines().find((line) => line.listingId === listingId);
+  add(listingId: string, quantity = 1, variant?: string): void {
+    const added: BagLine = { listingId, quantity, ...(variant && { variant }) };
+    const id = lineId(added);
+    const known = this.lines().find((line) => lineId(line) === id);
     this.keep({
       lines: known
-        ? this.linesWith(listingId, known.quantity + quantity)
-        : [...this.lines(), { listingId, quantity }],
-      later: this.later().filter((id) => id !== listingId),
+        ? this.linesWith(id, known.quantity + quantity)
+        : [...this.lines(), added],
+      later: this.later().filter((one) => one !== listingId),
     });
     this.notifications.push({
       topic: 'bag.item-added',
@@ -78,19 +80,24 @@ export class BagStore {
     });
   }
 
-  /** Zero takes it out. */
-  changeQuantity(listingId: string, quantity: number): void {
-    this.keep({ ...this.kept(), lines: this.linesWith(listingId, quantity) });
+  /** Zero takes it out. The `id` is the one of the line, see `lineId()`. */
+  changeQuantity(id: string, quantity: number): void {
+    this.keep({ ...this.kept(), lines: this.linesWith(id, quantity) });
   }
 
-  remove(listingId: string): void {
-    this.changeQuantity(listingId, 0);
+  remove(id: string): void {
+    this.changeQuantity(id, 0);
   }
 
-  moveToLater(listingId: string): void {
+  /**
+   * Keeps the listing, also one that was never in the bag. Which version it was
+   * is chosen again when it comes back.
+   */
+  moveToLater(id: string): void {
+    const line = this.lines().find((one) => lineId(one) === id);
     this.keep({
-      lines: this.linesWith(listingId, 0),
-      later: [...new Set([...this.later(), listingId])],
+      lines: this.linesWith(id, 0),
+      later: [...new Set([...this.later(), line?.listingId ?? id])],
     });
   }
 
@@ -99,11 +106,9 @@ export class BagStore {
     this.keep({ lines: [], later: this.later() });
   }
 
-  private linesWith(listingId: string, quantity: number): BagLine[] {
+  private linesWith(id: string, quantity: number): BagLine[] {
     return this.lines()
-      .map((line) =>
-        line.listingId === listingId ? { ...line, quantity } : line,
-      )
+      .map((line) => (lineId(line) === id ? { ...line, quantity } : line))
       .filter((line) => line.quantity > 0);
   }
 

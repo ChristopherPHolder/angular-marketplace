@@ -17,8 +17,11 @@ import { Component, input } from '@angular/core';
 })
 export class ToastRegion {
   readonly label = input.required<string>();
-  /** On a narrow screen they span the width at that edge. */
-  readonly position = input<'bottom' | 'bottom-end' | 'top' | 'top-end'>(
-    'bottom',
-  );
+  /**
+   * On a narrow screen they span the width at that edge. There, the bottom
+   * often belongs to tabs and the thumb: a `corner` is at the top then.
+   */
+  readonly position = input<
+    'bottom' | 'bottom-end' | 'top' | 'top-end' | 'corner'
+  >('bottom');
 }

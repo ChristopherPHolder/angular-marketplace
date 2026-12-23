@@ -2,7 +2,7 @@
 import { onTestFinished } from 'vitest';
 import { createServer } from '../create-server';
 import { Client } from '@marketplace/server/testing';
-import { markets } from './index';
+import { markets } from '@marketplace/server/markets';
 import { plannedSources } from './planned-sources';
 
 interface Listing {

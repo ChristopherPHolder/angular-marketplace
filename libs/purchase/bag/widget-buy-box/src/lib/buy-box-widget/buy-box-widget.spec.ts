@@ -6,8 +6,10 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import { PageState } from '@marketplace/core/page-state/util';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import { CHOSEN_VARIANT } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -37,6 +39,30 @@ describe(BuyBoxWidget, () => {
 
     expect(TestBed.inject(ActionsFake).ran()).toEqual([
       { name: 'bag.add', params: { listingId: 'demo:1', quantity: '2' } },
+    ]);
+  });
+
+  it('sells the version somebody chose elsewhere on the page', async () => {
+    const attributes = {
+      variants: ['Size=M | 3 | | 900', 'Size=L | 2 | | 950'],
+    };
+    mountBuyBox({
+      design: 'stacked',
+      seed: { listings: [{ ...listing, attributes }] },
+    });
+    await screen.findByText('€900');
+
+    TestBed.inject(PageState).set(CHOSEN_VARIANT, { Size: 'L' });
+    expect(await screen.findByText('€950')).toBeInstanceOf(HTMLElement);
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Put it in the bag' }),
+    );
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      {
+        name: 'bag.add',
+        params: { listingId: 'demo:1', quantity: '1', variant: 'l' },
+      },
     ]);
   });
 

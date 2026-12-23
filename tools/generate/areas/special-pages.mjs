@@ -23,7 +23,7 @@ function bagParts({ domain, page }) {
 @if (listings.hasValue()) {
   @if (items().length) {
     <div class="columns">
-      <purchase-bag-page-main-section [items]="items()" (changed)="store.changeQuantity($event.listingId, $event.quantity)" (asideForLater)="store.moveToLater($event)" />
+      <purchase-bag-page-main-section [items]="items()" (changed)="store.changeQuantity($event.id, $event.quantity)" (asideForLater)="store.moveToLater($event)" />
       <aside><purchase-bag-page-figures [items]="items()" /></aside>
     </div>
   } @else {
@@ -57,21 +57,24 @@ function bagParts({ domain, page }) {
       name: 'BagPageMainSection',
       doc: 'One line for each thing, with how many of it.',
       template: `<ul>
-  @for (item of items(); track item.listingId) {
+  @for (item of items(); track item.id) {
     <li>
       <entity-listing-row [listing]="item.listing" [link]="'listing/details/' + item.listingId">
         <div slot="actions" class="actions">
+          @if (item.version) {
+            <span>{{ item.version }}</span>
+          }
           <ds-number-input
             [value]="item.quantity"
-            (valueChange)="changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })"
+            (valueChange)="changed.emit({ id: item.id, quantity: $event ?? 1 })"
             [min]="1"
             [max]="item.listing.quantity || 1"
             [label]="'How many' | text"
             [decreaseLabel]="'One less' | text"
             [increaseLabel]="'One more' | text"
           />
-          <button type="button" dsButton variant="ghost" size="small" (click)="asideForLater.emit(item.listingId)">{{ 'Keep for later' | text }}</button>
-          <button type="button" dsButton variant="ghost" size="small" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.listing.title }" (click)="changed.emit({ listingId: item.listingId, quantity: 0 })">
+          <button type="button" dsButton variant="ghost" size="small" (click)="asideForLater.emit(item.id)">{{ 'Keep for later' | text }}</button>
+          <button type="button" dsButton variant="ghost" size="small" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.version ? item.listing.title + ', ' + item.version : item.listing.title }" (click)="changed.emit({ id: item.id, quantity: 0 })">
             <ds-icon name="trash" />
           </button>
         </div>
@@ -80,9 +83,12 @@ function bagParts({ domain, page }) {
   }
 </ul>`,
       styles: `ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }`,
+/* Below the name where there is no room for both. */
+entity-listing-row { flex-wrap: wrap; }
+.actions { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
+@container (width > 40rem) { .actions { flex: none; } }`,
       members: `  readonly items = input.required<readonly BagItem[]>();
-  readonly changed = output<BagLine>();
+  readonly changed = output<{ readonly id: string; readonly quantity: number }>();
   readonly asideForLater = output<string>();`,
     }),
     component({
@@ -162,6 +168,18 @@ ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-sty
     expect(await screen.findByText('Your bag is empty')).toBeInstanceOf(HTMLElement);
   });
 
+  it('says which size each line is, and takes out the right one', async () => {
+    const store = openPage({ variants: ['Size=M | 4', 'Size=L | 2'] });
+    store.add('demo:1', 1, 'm');
+    store.add('demo:1', 1, 'l');
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Take Small lamp, M out' }));
+
+    expect(await screen.findByText('1 things')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('L')).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText('M')).toBeNull();
+  });
+
   it('puts something aside and back', async () => {
     const store = openPage();
     store.add('demo:1');
@@ -172,12 +190,13 @@ ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-sty
     expect(await screen.findByText('1 things')).toBeInstanceOf(HTMLElement);
   });
 
-  function openPage() {
+  function openPage(attributes: Listing['attributes'] = {}) {
     const lamp = listingMother.build({
       id: 'demo:1',
       title: 'Small lamp',
       price: { amount: 20, currency: 'EUR' },
       quantity: 5,
+      attributes,
     });
     TestBed.configureTestingModule({
       providers: [provideBagFakes({ listings: [lamp] }), provideBrowserStorageFake(), provideRouter([])],

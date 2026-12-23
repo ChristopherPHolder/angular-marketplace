@@ -1,0 +1,77 @@
+<core-page-layout
+  page="orders/cancellations/cancel-an-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    @if (stopped(); as was) {
+      <orders-cancelled [order]="was" [wasPaid]="was.status !== 'placed'" />
+    } @else {
+      <core-page-heading
+        heading="Cancel an order"
+        intro="Until it leaves, you can stop an order without a reason and without any costs."
+      />
+      @if (orderId()) {
+        @if (order.hasValue()) {
+          @if (canStop()) {
+            <orders-cancel-form
+              [order]="order.value()"
+              (cancelled)="stopped.set(order.value())"
+            />
+          } @else {
+            <ds-empty-state
+              icon="package"
+              [level]="2"
+              [heading]="'It is too late to cancel this one' | text"
+            >
+              @if (order.value().status === 'cancelled') {
+                <p>{{ 'It was cancelled already.' | text }}</p>
+              } @else {
+                <p>
+                  {{
+                    'It is on its way. When it is with you, you can send it back within 30 days.'
+                      | text
+                  }}
+                </p>
+              }
+              <a
+                dsButton
+                variant="secondary"
+                [coreMarketLink]="'orders/history/order/' + order.value().id"
+                >{{ 'Back to the order' | text }}</a
+              >
+            </ds-empty-state>
+          }
+        } @else if (order.error()) {
+          <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+        } @else {
+          <ds-loading-state like="form" [label]="'Loading' | text" />
+        }
+      } @else if (orders.hasValue()) {
+        @if (orders.value().items.length) {
+          <entity-order-choice
+            path="orders/cancellations"
+            [orders]="orders.value().items"
+          />
+        } @else {
+          <ds-empty-state
+            icon="package"
+            [level]="2"
+            [heading]="'There is nothing to cancel' | text"
+          >
+            <p>
+              {{ 'Everything you ordered is with you or on its way.' | text }}
+            </p>
+          </ds-empty-state>
+        }
+      } @else if (orders.error()) {
+        <core-load-failure
+          [error]="orders.error()"
+          message="We couldn’t load the orders"
+          (retry)="orders.reload()"
+        />
+      } @else {
+        <ds-loading-state like="list" [label]="'Loading' | text" />
+      }
+    }
+  </ng-template>
+</core-page-layout>

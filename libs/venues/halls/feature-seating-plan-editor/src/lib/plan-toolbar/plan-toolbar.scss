@@ -1,0 +1,18 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+ds-toolbar {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin-inline-start: auto;
+}

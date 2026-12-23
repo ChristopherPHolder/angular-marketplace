@@ -53,6 +53,26 @@ describe(makeWorld, () => {
     });
   });
 
+  it('says about a pair of shoes what belongs together, where somebody thought of it', () => {
+    const attributes = [
+      { name: 'cushioning', label: 'Cushioning', type: 'number' },
+      { name: 'tread', label: 'Tread left', type: 'measurement', unit: 'mm' },
+    ];
+    const shoes = mergeConfiguration({
+      market: 'shoes',
+      catalog: { shoe: { label: 'Shoes', attributes } },
+    });
+
+    const { listings } = makeWorld(shoes, fixedClock().now());
+
+    const softest = listings.filter(
+      ({ attributes }) => attributes['cushioning'] === 9,
+    );
+    expect(
+      new Set(softest.map(({ attributes }) => attributes['tread'])),
+    ).toEqual(new Set([{ value: 4.4, unit: 'mm' }, undefined]));
+  });
+
   it('says what help somebody offers', () => {
     const trades = mergeConfiguration({
       market: 'trades',

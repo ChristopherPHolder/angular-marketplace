@@ -31,6 +31,19 @@ describe(Toast, () => {
     expect(screen.queryByText('Saved')).toBeNull();
   });
 
+  it('starts no new count after somebody read it', async () => {
+    const user = useFakeTimers();
+    mountToast();
+    await vi.advanceTimersByTimeAsync(2500);
+
+    await user.hover(screen.getByText('Saved'));
+    await vi.advanceTimersByTimeAsync(10_000);
+    await user.unhover(screen.getByText('Saved'));
+    await vi.advanceTimersByTimeAsync(800);
+
+    expect(screen.queryByText('Saved')).toBeNull();
+  });
+
   it('stays without a duration, until it is dismissed', async () => {
     const user = useFakeTimers();
     const { duration } = mountToast();

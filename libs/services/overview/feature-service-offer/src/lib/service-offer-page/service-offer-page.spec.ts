@@ -49,7 +49,7 @@ describe(ServiceOfferPage, () => {
       dialog.getByRole('button', { name: 'Say no to this offer' }),
     );
 
-    await screen.findByText('You said no to this one.');
+    await screen.findByText('Nothing came of this one.');
     expect(api.writes).toMatchObject([
       { body: { answers: { why: 'Something is missing' } } },
     ]);
@@ -90,7 +90,7 @@ describe(ServiceOfferPage, () => {
       ...OFFER,
       kind: 'loan',
       status: 'accepted',
-      total: { amount: 1200, currency: 'EUR' },
+      total: { amount: 1320, currency: 'EUR' },
       monthly: { amount: 110, currency: 'EUR' },
       months: 12,
     });
@@ -100,9 +100,9 @@ describe(ServiceOfferPage, () => {
     expect(link.getAttribute('href')).toBe(
       '/wheels/services/finance/my-loan/demo:4',
     );
-    expect(
-      screen.getByText('What it costs on top').parentElement?.textContent,
-    ).toContain('€120');
+    expect(screen.getByText('In all').parentElement?.textContent).toContain(
+      '€1,320',
+    );
   });
 
   it('turns into a page to sign', async () => {

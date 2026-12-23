@@ -19,6 +19,11 @@ export interface MarketItems {
   find(kind: string, ids: readonly string[]): Promise<readonly MarketItem[]>;
   /** Fails with a 404 if it doesn't exist. */
   findOne(kind: string, id: string): Promise<MarketItem>;
+  /**
+   * For what a browser can't make itself, such as an offer with a price we
+   * worked out. Whoever is asking has to stand in it.
+   */
+  create(kind: string, draft: Body): Promise<MarketItem>;
 }
 
 /** The market a request is about, as far as an area needs it. */

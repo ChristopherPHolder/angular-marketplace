@@ -1,0 +1,80 @@
+<core-page-layout page="venues/halls/hall">
+  <ng-template coreSlot="main">
+    @if (hall.hasValue()) {
+      @let venue = hall.value();
+      <core-page-heading [heading]="venue.name">
+        @if (canManage()) {
+          <a
+            dsButton
+            [coreMarketLink]="'venues/halls/seating-plan-editor/' + venue.id"
+          >
+            <ds-icon name="edit" />
+            {{ 'Change the plan' | text }}
+          </a>
+        }
+      </core-page-heading>
+      <p class="where">
+        <entity-venue-label [venue]="venue" />
+        {{ kind() | text }} · {{ venue.city }}
+      </p>
+      @if (venue.plan.parts.length) {
+        <venues-hall-look [plan]="venue.plan" />
+      } @else {
+        <ds-empty-state icon="edit" [heading]="'Nothing is drawn yet' | text">
+          <p>{{ 'Draw where people sit and stand first.' | text }}</p>
+        </ds-empty-state>
+      }
+      <section aria-labelledby="hall-events">
+        <h2 id="hall-events">{{ 'What is on here' | text }}</h2>
+        @if (events.hasValue()) {
+          <ul>
+            @for (event of events.value().items; track event.id) {
+              <li>
+                <time [attr.datetime]="event.startsAt">{{
+                  event.startsAt | time: 'with-day'
+                }}</time>
+                @if (hasEventPages()) {
+                  <a
+                    [coreMarketLink]="'venues/events/event-page/' + event.id"
+                    >{{ event.title }}</a
+                  >
+                } @else {
+                  <span>{{ event.title }}</span>
+                }
+                <entity-venue-event-label [venueEvent]="event" />
+              </li>
+            } @empty {
+              <li>{{ 'Nothing planned' | text }}</li>
+            }
+          </ul>
+        } @else if (events.error()) {
+          <core-load-failure
+            [error]="events.error()"
+            (retry)="events.reload()"
+          />
+        } @else {
+          <ds-skeleton [lines]="3" />
+        }
+      </section>
+    } @else if (hall.error()) {
+      <core-load-failure [error]="hall.error()" (retry)="hall.reload()" />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="50vh" />
+    }
+  </ng-template>
+  <ng-template coreSlot="side" use="default">
+    @if (hall.hasValue()) {
+      <div class="side">
+        <h2>{{ 'About this hall' | text }}</h2>
+        <venues-hall-facts [venue]="hall.value()" [editable]="canManage()" />
+        @if (canManage()) {
+          <venues-hall-status
+            [venue]="hall.value()"
+            [events]="events.hasValue() ? events.value().total : 0"
+          />
+        }
+      </div>
+    }
+  </ng-template>
+</core-page-layout>

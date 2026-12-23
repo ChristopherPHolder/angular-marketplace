@@ -225,4 +225,116 @@ export const orders: Words = {
   'You took it back, so nothing happens any more.':
     'La has retirado, así que ya no pasa nada más.',
   'It is decided.': 'Está decidido.',
+  'A part of {amount}': 'Una parte de {amount}',
+  'All of it, delivery included, the way you paid. Banks take up to three days to show it.':
+    'Todo, envío incluido, por la misma vía por la que pagaste. Los bancos tardan hasta tres días en mostrarlo.',
+  'All your orders': 'Todos tus pedidos',
+  'Came back in {year}': 'Devuelto en {year}',
+  'Cancel an order': 'Cancelar un pedido',
+  'Cancel the order': 'Cancelar el pedido',
+  'Everything you ordered is with you or on its way.':
+    'Todo lo que has pedido ya lo tienes o está en camino.',
+  'Follow the money': 'Seguir el dinero',
+  'For order {number}': 'Por el pedido {number}',
+  'For payment {number}': 'Por el pago {number}',
+  'I don’t need it any more': 'Ya no lo necesito',
+  'I found it for less somewhere else':
+    'Lo he encontrado más barato en otro sitio',
+  'I ordered the wrong thing': 'He pedido lo que no era',
+  'Invoice {number}': 'Factura {number}',
+  'Invoices {year}': 'Facturas {year}',
+  'It hasn’t left yet, so you get all your money back.':
+    'Todavía no ha salido, así que recuperas todo tu dinero.',
+  'It is on its way. When it is with you, you can send it back within 30 days.':
+    'Está en camino. Cuando lo tengas, puedes devolverlo durante 30 días.',
+  'It is too late to cancel this one': 'Este ya no se puede cancelar',
+  'It should be with you on {day}.': 'Debería llegarte el {day}.',
+  'It takes too long': 'Tarda demasiado',
+  'It was cancelled already.': 'Ya se había cancelado.',
+  'No money is on its way back to you': 'No hay dinero de vuelta hacia ti',
+  'Not there after that? Ask your bank for {number}.':
+    '¿No ha llegado después de eso? Pregunta a tu banco por {number}.',
+  'Nothing came back of this payment': 'De este pago no se ha devuelto nada',
+  'Order {number} from {seller}': 'Pedido {number} de {seller}',
+  'Order {number} is cancelled': 'El pedido {number} está cancelado',
+  'Order {number} of {day}': 'Pedido {number} del {day}',
+  'Please pay {amount} by {day}.': 'Paga {amount} antes del {day}.',
+  'Print {count}': 'Imprimir {count}',
+  'Print, or save as PDF': 'Imprimir o guardar como PDF',
+  Refund: 'Reembolso',
+  Refunds: 'Reembolsos',
+  'Save as a table': 'Guardar como tabla',
+  'See the order': 'Ver el pedido',
+  'See the refund': 'Ver el reembolso',
+  'The address is wrong': 'La dirección está mal',
+  'The order is cancelled': 'El pedido está cancelado',
+  'The seller called this invoice off. You don’t have to pay it.':
+    'El vendedor ha anulado esta factura. No tienes que pagarla.',
+  'The seller doesn’t have to do anything for this.':
+    'El vendedor no tiene que hacer nada para esto.',
+  'The seller is getting it ready. Only cancel if you are sure.':
+    'El vendedor lo está preparando. Cancela solo si estás seguro.',
+  'The seller keeps': 'El vendedor se queda',
+  'The way of your money': 'El camino de tu dinero',
+  'There is nothing to cancel': 'No hay nada que cancelar',
+  'We sent it back': 'Lo hemos devuelto',
+  'We told the seller. You have nothing to pay.':
+    'Hemos avisado al vendedor. No tienes que pagar nada.',
+  'We told the seller. Your {amount} is on its way back.':
+    'Hemos avisado al vendedor. Tus {amount} están en camino de vuelta.',
+  'What it was for': 'Para qué era',
+  'When you cancel the order or send something back, you can follow the money here.':
+    'Cuando canceles el pedido o devuelvas algo, podrás seguir el dinero aquí.',
+  'When you cancel an order or send something back, you can follow the money here.':
+    'Cuando canceles un pedido o devuelvas algo, podrás seguir el dinero aquí.',
+  'Why? You don’t have to say.': '¿Por qué? No tienes que decirlo.',
+  'Write to the seller first. As long as nobody packed it, they can still change the address.':
+    'Escribe primero al vendedor. Mientras nadie lo haya empaquetado, todavía puede cambiar la dirección.',
+  'You can order the right one at once. Nobody has to send this back.':
+    'Puedes pedir el correcto enseguida. Nadie tiene que devolver esto.',
+  'You get back': 'Te devolvemos',
+  'You haven’t paid yet, so there is nothing to give back.':
+    'Todavía no has pagado, así que no hay nada que devolver.',
+  'You paid': 'Pagaste',
+  'Your refund': 'Tu reembolso',
+  '{amount} in total': '{amount} en total',
+  '{amount} of it tax': '{amount} de impuestos',
+  '{amount} should have been paid by {day}.':
+    'Había que pagar {amount} antes del {day}.',
+  '1 to 2 working days': '1 o 2 días laborables',
+  '3 to 5 working days': 'De 3 a 5 días laborables',
+  'A few minutes': 'Unos minutos',
+  'At once': 'Al momento',
+  'It is back in your wallet': 'Está de vuelta en tu monedero',
+  'It is back on the gift card': 'Está de vuelta en la tarjeta regalo',
+  'It is on the account you paid from':
+    'Está en la cuenta desde la que pagaste',
+  'It shows up on your card statement': 'Aparece en el extracto de tu tarjeta',
+  'Money goes back the way you paid. How fast that is depends on your bank.':
+    'El dinero vuelve por la vía por la que pagaste. La rapidez depende de tu banco.',
+  'No invoices yet': 'Todavía no hay facturas',
+  'No refunds': 'No hay reembolsos',
+  'Print one, or take a whole year along for your taxes.':
+    'Imprime una o llévate un año entero para tus impuestos.',
+  'Search by number or seller': 'Buscar por número o vendedor',
+  'The order was cancelled before it left.':
+    'El pedido se canceló antes de salir.',
+  'The seller writes one when your order leaves.':
+    'El vendedor emite una cuando sale tu pedido.',
+  'Until it leaves, you can stop an order without a reason and without any costs.':
+    'Hasta que salga, puedes parar un pedido sin motivo y sin coste.',
+  'We couldn’t load the invoices': 'No hemos podido cargar las facturas',
+  'We couldn’t load the refunds': 'No hemos podido cargar los reembolsos',
+  'We sent it. Banks take up to three days to show it.':
+    'Lo hemos enviado. Los bancos tardan hasta tres días en mostrarlo.',
+  'With the next instalment': 'Con el próximo plazo',
+  'You and the seller agreed on it, or we decided so.':
+    'Lo acordaste con el vendedor, o lo decidimos nosotros.',
+  'You sent it back, and the seller has it.':
+    'Lo devolviste, y el vendedor lo tiene.',
+  'Your next instalments are smaller': 'Tus próximos plazos serán menores',
+  Net: 'Neto',
+  'Tax rate': 'Tipo de impuesto',
+  Currency: 'Moneda',
+  'Paid on': 'Pagado el',
 };

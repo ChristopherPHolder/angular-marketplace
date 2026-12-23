@@ -7,7 +7,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { injectListing } from '@marketplace/product/basics/data-access';
 import { Frame } from '@marketplace/product/basics/ui';
 import { SUITED_FOR } from '../suited-for-options';
-import { keepsRule } from '../suits';
+import { keepsRule, whatDecides } from '../suits';
 
 /** What decided: the field, and what the listing says there. */
 interface Reason {
@@ -56,10 +56,15 @@ export class SuitedForWidget {
     return {
       name,
       isGood: !broken,
-      reasons: decided.flatMap(({ rule: { field } }): Reason[] => {
-        const attribute = this.listing.field(field);
+      reasons: decided.flatMap(({ rule }): Reason[] => {
+        const attribute = this.listing.field(rule.field);
         return attribute
-          ? [{ attribute, value: this.listing.values()[field] }]
+          ? [
+              {
+                attribute,
+                value: whatDecides(this.listing.values()[rule.field], rule),
+              },
+            ]
           : [];
       }),
     };

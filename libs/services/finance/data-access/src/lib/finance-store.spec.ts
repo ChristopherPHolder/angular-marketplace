@@ -6,47 +6,42 @@ import {
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
-  QuoteRepositoryFake,
   provideQuoteRepositoryFake,
   quoteMother,
 } from '@marketplace/entities/quote/testing';
 import { FinanceStore } from './finance-store';
 
 describe(FinanceStore, () => {
-  it('sends what somebody earns to the bank, and keeps it out of the quote', async () => {
-    const { store, api, quotes } = createStore();
-
-    const quote = await store.apply(
-      quoteMother.build({ title: 'Loan over 48 months', status: 'requested' }),
-      { income: 3200 },
+  it('sends what somebody said about themselves to the bank only', async () => {
+    const { store, api } = createStore();
+    api.onPost(
+      'markets/wheels/areas/services/offers/loan',
+      quoteMother.build({ id: 'demo:9' }),
     );
 
-    expect(quotes.getQuotes()).toMatchObject([
-      { id: quote.id, title: 'Loan over 48 months' },
-    ]);
-    expect(JSON.stringify(quotes.getQuotes())).not.toContain('3200');
+    await store.apply(WISH, { work: 'job' }, 'demo:7');
+
     expect(api.writes).toMatchObject([
+      { body: { choice: WISH, listingId: 'demo:7' } },
       {
-        method: 'POST',
         path: 'markets/wheels/requests',
         body: {
           kind: 'services/finance/finance-application',
-          about: quote.id,
-          answers: { income: 3200 },
+          about: 'demo:9',
+          answers: { work: 'job' },
         },
       },
     ]);
+    expect(JSON.stringify(api.writes[0])).not.toContain('job');
   });
 
-  it('asks nobody when the quote could not be kept', async () => {
-    const { store, api, quotes } = createStore();
-    quotes.refuse(503);
+  it('sends nothing more when nobody lends the money', async () => {
+    const { store, api } = createStore();
+    api.fail('POST', 'markets/wheels/areas/services/offers/loan', 422);
 
-    await expect(store.apply(quoteMother.build(), {})).rejects.toMatchObject({
-      status: 503,
-    });
+    await expect(store.apply(WISH, {})).rejects.toMatchObject({ status: 422 });
 
-    expect(api.writes).toEqual([]);
+    expect(api.writes).toHaveLength(1);
   });
 
   function createStore() {
@@ -61,7 +56,18 @@ describe(FinanceStore, () => {
     return {
       store: TestBed.inject(FinanceStore),
       api: TestBed.inject(ApiClientFake),
-      quotes: TestBed.inject(QuoteRepositoryFake),
     };
   }
 });
+
+const WISH = {
+  price: 12_000,
+  down: 2000,
+  months: 48,
+  lender: '',
+  way: 'equal',
+  extra: 0,
+  income: 3200,
+  costs: 1600,
+  loans: 0,
+} as const;

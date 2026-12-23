@@ -25,6 +25,12 @@ const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
 };
 const LARGE_STEP = 10;
 
+/** How somebody chose something. */
+export interface CanvasChoice {
+  /** With Shift, Ctrl or ⌘, which means: together with what was chosen before. */
+  readonly isTogether: boolean;
+}
+
 interface Drag {
   readonly from: Point;
   readonly pointer: Point;
@@ -86,7 +92,7 @@ export class CanvasItem {
   /** Can be chosen, but stays where it is. */
   readonly locked = input(false, { transform: booleanAttribute });
 
-  readonly chosen = output<void>();
+  readonly chosen = output<CanvasChoice>();
   /** Once, when it is let go somewhere else, or after a key. */
   readonly moved = output<Point>();
   /** Once, when a grip is let go. */
@@ -155,7 +161,7 @@ export class CanvasItem {
     // The canvas stays, and so does the focus unless we move it.
     event.preventDefault();
     this.host.focus({ preventScroll: true });
-    this.chosen.emit();
+    this.chosen.emit(choiceOf(event));
     if (this.locked()) return;
     this.host.setPointerCapture?.(event.pointerId);
     this.drag.set({
@@ -199,7 +205,7 @@ export class CanvasItem {
     if (event.key === 'Escape' && this.drag()) {
       this.putBack();
     } else if (event.key === 'Enter' || event.key === ' ') {
-      this.chosen.emit();
+      this.chosen.emit(choiceOf(event));
     } else if (arrow && !this.locked()) {
       const step = this.step() * (event.shiftKey ? LARGE_STEP : 1);
       this.place(this.x() + arrow[0] * step, this.y() + arrow[1] * step);
@@ -239,6 +245,14 @@ export class CanvasItem {
     return Math.min(end, Math.max(0, stop));
   }
 }
+
+const choiceOf = ({
+  shiftKey,
+  ctrlKey,
+  metaKey,
+}: PointerEvent | KeyboardEvent): CanvasChoice => ({
+  isTogether: shiftKey || ctrlKey || metaKey,
+});
 
 function measure(element: HTMLElement | SVGElement): Rectangle {
   // jsdom has no layout, so it has neither of them.

@@ -1,25 +1,55 @@
-import { Listing } from '@marketplace/entities/listing/model';
+import {
+  Listing,
+  asVariant,
+  chosenVariant,
+  listingVariants,
+} from '@marketplace/entities/listing/model';
 import { Money, sumMoney } from '@marketplace/toolkit/money';
 
 /** One thing in the bag, as it is remembered. */
 export interface BagLine {
   readonly listingId: string;
   readonly quantity: number;
+  /** Id of the size, colour or version, for a listing that has some. */
+  readonly variant?: string;
 }
 
-/** The same, with the listing it is about. */
+/** The same, with what it is about. */
 export interface BagItem extends BagLine {
+  /** Of the line: two sizes of one listing are two lines. */
+  readonly id: string;
+  /** With the price, the stock and the picture of the version. */
   readonly listing: Listing;
+  /** What people call the version, such as `Moss, M`. */
+  readonly version?: string;
 }
 
-/** Lines whose listing is gone are left out. */
+export function lineId({
+  listingId,
+  variant,
+}: Pick<BagLine, 'listingId' | 'variant'>): string {
+  return variant ? `${listingId}#${variant}` : listingId;
+}
+
+/** Lines whose listing or version is gone are left out. */
 export function bagItems(
   lines: readonly BagLine[],
   listings: readonly Listing[],
 ): BagItem[] {
   return lines.flatMap((line) => {
     const listing = listings.find(({ id }) => id === line.listingId);
-    return listing ? [{ ...line, listing }] : [];
+    if (!listing) return [];
+    const item = { ...line, id: lineId(line), listing };
+    const variants = listingVariants(listing);
+    if (!variants.length) return [item];
+    // Whoever added it without one saw the first that is left.
+    const variant = line.variant
+      ? variants.find(({ id }) => id === line.variant)
+      : chosenVariant(listing);
+    const version = variant && Object.values(variant.options).join(', ');
+    return variant
+      ? [{ ...item, version, listing: asVariant(listing, variant) }]
+      : [];
   });
 }
 

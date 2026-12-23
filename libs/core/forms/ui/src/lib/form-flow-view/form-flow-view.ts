@@ -1,15 +1,17 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { FormFlow, FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Progress } from '@marketplace/design-system/progress';
+import { Step, Stepper } from '@marketplace/design-system/stepper';
 import { FormReview } from '../form-review/form-review';
 import { SchemaForm } from '../schema-form/schema-form';
 
 /**
  * A form from its first question to sending it. One step is a plain form, several
- * are asked one after the other and looked over at the end:
+ * are asked one after the other and looked over at the end. The names of the steps
+ * stay in sight, and lead back to what somebody answered:
  *
  * ```html
  * <core-form-flow [flow]="flow" submitLabel="Open the claim" (sent)="open()" />
@@ -19,7 +21,16 @@ import { SchemaForm } from '../schema-form/schema-form';
  */
 @Component({
   selector: 'core-form-flow',
-  imports: [Alert, Button, FormReview, Progress, SchemaForm, TextPipe],
+  imports: [
+    Alert,
+    Button,
+    FormReview,
+    NgTemplateOutlet,
+    SchemaForm,
+    Step,
+    Stepper,
+    TextPipe,
+  ],
   templateUrl: './form-flow-view.html',
   styleUrl: './form-flow-view.scss',
 })

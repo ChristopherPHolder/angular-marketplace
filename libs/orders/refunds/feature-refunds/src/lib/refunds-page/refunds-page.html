@@ -1,0 +1,37 @@
+<core-page-layout page="orders/refunds/refunds">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Refunds"
+      intro="Money goes back the way you paid. How fast that is depends on your bank."
+    />
+    <orders-refunds-year />
+    @if (list.hasValue()) {
+      <ul>
+        @for (payment of list.value().items; track payment.id) {
+          <li><orders-refund-row [payment]="payment" /></li>
+        }
+      </ul>
+      @if (!list.value().items.length) {
+        <core-list-empty
+          icon="returns"
+          heading="No refunds"
+          hint="When you cancel an order or send something back, you can follow the money here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+      <core-list-pages
+        [count]="address.pageCount(list.value().total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the refunds"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

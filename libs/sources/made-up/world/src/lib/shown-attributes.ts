@@ -2,7 +2,7 @@ import type { Money } from '@marketplace/toolkit/money';
 import { draw } from './artwork';
 import type { Chance } from './chance';
 import { Goods, Motif, roundPrice } from './goods';
-import type { KitAttribute } from './kit-attributes';
+import type { SaidAnywhere } from './said-anywhere';
 
 const DAY = 86_400_000;
 /** What "today" is in the examples. */
@@ -57,7 +57,7 @@ export const fits = (name: string, goods: Goods): boolean =>
 
 /** A value for something a widget shows, or nothing: not everybody fills in everything. */
 export function shownValue(
-  { name, options, example }: KitAttribute,
+  { name, options, example }: SaidAnywhere,
   { price, today }: { readonly price: Money; readonly today: Date },
   chance: Chance,
 ): unknown {
@@ -85,18 +85,17 @@ function upTo(amount: number, example: unknown): unknown {
 }
 
 /**
- * What a kit asks for, as one of its examples. Examples are written so that all
- * first ones fit together, all second ones and so on.
+ * What a listing of this kind says, as one of its examples: in the money of the
+ * market, and with days around today.
  *
  * @param which of them this listing has, from 0
  */
 export function exampleValue(
-  { example, others = [] }: KitAttribute,
+  examples: readonly unknown[],
   which: number,
   { currency, today }: { readonly currency: string; readonly today: Date },
 ): unknown {
-  const all = [example, ...others];
-  const value = all[which % all.length];
+  const value = examples[which % examples.length];
   return isMoney(value) ? { ...value, currency } : aroundToday(value, today);
 }
 

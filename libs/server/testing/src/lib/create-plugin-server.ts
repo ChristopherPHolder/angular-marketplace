@@ -83,7 +83,11 @@ export async function createPluginServer(
 function itemsOf(
   items: NonNullable<PluginServerOptions['items']>,
 ): AreaMarket['data'] {
-  const all = (kind: string) => (items[kind] ?? []) as readonly MarketItem[];
+  const made = new Map<string, MarketItem[]>();
+  const all = (kind: string) => [
+    ...((items[kind] ?? []) as readonly MarketItem[]),
+    ...(made.get(kind) ?? []),
+  ];
   const find = (kind: string, ids: readonly string[]) =>
     ids.flatMap((id) => all(kind).find((item) => item.id === id) ?? []);
   return {
@@ -96,6 +100,12 @@ function itemsOf(
       const [found] = find(kind, [id]);
       if (!found) throw new HttpError(404, "This doesn't exist");
       return found;
+    },
+    create: async (kind, draft) => {
+      const before = made.get(kind) ?? [];
+      const item = { ...draft, id: `demo:new-${before.length + 1}` };
+      made.set(kind, [...before, item]);
+      return item;
     },
   };
 }

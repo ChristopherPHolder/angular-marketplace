@@ -28,7 +28,7 @@
     }
     @for (part of parts(); track $index) {
       @if (part.name && part.items.length > 1) {
-        <details [open]="$first">
+        <details [open]="$first || isShort()">
           <summary>
             <span>{{ part.name | text }}</span>
             <small>

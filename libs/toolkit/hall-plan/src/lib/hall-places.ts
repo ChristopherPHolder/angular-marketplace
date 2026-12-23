@@ -98,20 +98,34 @@ export function cornersOf({
   return outline.map((corner) => turned(corner, angle, at));
 }
 
+/** Where everybody looks. A stage comes before a screen, and a pitch last. */
+export function stageOf({
+  landmarks,
+}: Pick<HallPlan, 'landmarks'>):
+  | { readonly landmark: HallLandmark; readonly middle: HallPoint }
+  | undefined {
+  const landmark = ['stage', 'screen', 'pitch']
+    .map((kind) => landmarks.find((one) => one.kind === kind))
+    .find((one) => one !== undefined);
+  if (!landmark) return undefined;
+  const corners = cornersOf(landmark);
+  return {
+    landmark,
+    middle: {
+      x: average(corners.map(({ x }) => x)),
+      y: average(corners.map(({ y }) => y)),
+    },
+  };
+}
+
 /** How far the stage is, in meters, and how far to its side one sits, in degrees. */
 export function sightOf(
   plan: HallPlan,
   from: HallPoint,
 ): { readonly distance: number; readonly angle: number } | undefined {
-  const stage = ['stage', 'screen', 'pitch']
-    .map((kind) => plan.landmarks.find((one) => one.kind === kind))
-    .find((one) => one !== undefined);
-  if (!stage) return undefined;
-  const corners = cornersOf(stage);
-  const middle = {
-    x: average(corners.map(({ x }) => x)),
-    y: average(corners.map(({ y }) => y)),
-  };
+  const found = stageOf(plan);
+  if (!found) return undefined;
+  const { landmark: stage, middle } = found;
   // As if the stage looked down, whichever way it was turned.
   const seen = turned(
     { x: from.x - middle.x, y: from.y - middle.y },

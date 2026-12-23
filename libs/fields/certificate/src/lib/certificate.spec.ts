@@ -7,7 +7,6 @@ import { CertificateDisplay } from './certificate-display/certificate-display';
 import { CertificateCardLabel } from './certificate-card-label/certificate-card-label';
 import { CertificateFilter } from './certificate-filter/certificate-filter';
 import { CertificateFormInput } from './certificate-form-input/certificate-form-input';
-import { CertificateComparisonCell } from './certificate-comparison-cell/certificate-comparison-cell';
 import { CertificateTableCell } from './certificate-table-cell/certificate-table-cell';
 import { CertificateSettings } from './certificate-settings/certificate-settings';
 
@@ -83,12 +82,7 @@ describe('fields/certificate', () => {
       ['Organic', 'Fair trade'],
       'Organic and Fair trade',
     ],
-    [
-      'comparison cell',
-      CertificateComparisonCell,
-      [{ name: 'Organic' }],
-      'Organic',
-    ],
+    ['comparison cell', CertificateTableCell, [{ name: 'Organic' }], 'Organic'],
   ])(
     'fits into a %s, and leaves it empty without a value',
     async (_, component, start, text) => {

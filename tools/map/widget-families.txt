@@ -131,7 +131,7 @@ services/inspections: inspection offer = plans
 services/transport: transport estimate = calculator
 services/valuation: valuation teaser = form
 services/paperwork: paperwork checklist = checklist
-services/rentals: rental offer = calculator
+services/rentals: rental price = calculator
 account/access: sign in prompt = notice
 account/profile: profile completeness = goal
 account/addresses: address picker = picker
@@ -155,7 +155,6 @@ community/experts: expert answer = spotlight
 
 product/facts: fact table = facts
 product/scales: level = scale
-product/compatibility: fits mine = check, space check = check, combination check = check, code lookup = check, coverage check = check
 product/sizes: size table = sizes, size converter = sizes, size finder = finder, how it fits = scale
 product/calculators: running costs = calculator, quantity needed = calculator, bulk price = calculator, return on investment = calculator
 product/advice: needs quiz = finder, match score = match

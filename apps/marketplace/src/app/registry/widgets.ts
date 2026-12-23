@@ -108,7 +108,9 @@ export const widgets: readonly WidgetDefinition[] = [
     {
       history: ['latest-order'],
       returns: ['return-eligibility'],
+      refunds: ['refund-status'],
       claims: ['claim-status'],
+      cancellations: ['cancel-button'],
     },
     () => import('./widgets/orders').then((m) => m.loads),
   ),
@@ -156,6 +158,7 @@ export const widgets: readonly WidgetDefinition[] = [
       listings: ['listing-carousel', 'listing-grid'],
       showcases: ['brand-wall', 'lookbook', 'seller-grid', 'video-reel'],
       media: ['image-block', 'gallery-block', 'video-block', 'audio-block'],
+      'social-proof': ['testimonials', 'rating-bar', 'activity-ticker'],
       text: [
         'rich-text',
         'quote',

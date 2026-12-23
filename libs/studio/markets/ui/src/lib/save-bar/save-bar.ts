@@ -3,6 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
+import { TooltipTrigger } from '@marketplace/design-system/tooltip';
 
 /**
  * Stays at the bottom of a page of the studio: whether something is new, and
@@ -10,7 +11,7 @@ import { Icon } from '@marketplace/design-system/icon';
  */
 @Component({
   selector: 'studio-save-bar',
-  imports: [Button, Icon, MarketLink, TextPipe],
+  imports: [Button, Icon, MarketLink, TextPipe, TooltipTrigger],
   templateUrl: './save-bar.html',
   styleUrl: './save-bar.scss',
 })

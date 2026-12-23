@@ -1,0 +1,86 @@
+@if (draft.chosen().size) {
+  <div class="actions">
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      (click)="draft.duplicate()"
+    >
+      <ds-icon name="copy" [size]="16" />
+      {{ 'Copy' | text }}
+    </button>
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      (click)="draft.mirror()"
+    >
+      <ds-icon name="compare" [size]="16" />
+      {{ 'Same on the other side' | text }}
+    </button>
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      (click)="draft.remove()"
+    >
+      <ds-icon name="trash" [size]="16" />
+      {{ 'Remove' | text }}
+    </button>
+  </div>
+}
+@if (thing(); as thing) {
+  <div class="names">
+    <ds-form-field [label]="'Name' | text">
+      <input
+        dsInput
+        [value]="thing.name ?? ''"
+        (valueChange)="rename($event)"
+      />
+    </ds-form-field>
+    @if (part()) {
+      <ds-form-field [label]="'On tickets' | text">
+        <input
+          #short
+          dsInput
+          maxlength="6"
+          [value]="thing.id"
+          (change)="shorten(short.value()); short.value.set(thing.id)"
+        />
+      </ds-form-field>
+    }
+  </div>
+  @if (part(); as part) {
+    @switch (part.kind) {
+      @case ('rows') {
+        <venues-rows-settings [part]="part" />
+      }
+      @case ('table') {
+        <venues-table-settings [part]="part" />
+      }
+      @case ('standing') {
+        <venues-standing-settings [part]="part" />
+      }
+    }
+  }
+  @if (landmark(); as landmark) {
+    <venues-landmark-settings [landmark]="landmark" />
+  }
+  <h3>{{ 'Where it is' | text }}</h3>
+  <venues-thing-place [thing]="thing" />
+} @else if (draft.chosen().size) {
+  <h3>
+    {{ '{count} things chosen' | text: { count: draft.chosen().size } }}
+  </h3>
+  <venues-several-settings />
+} @else {
+  <p>
+    {{
+      'Choose something on the plan to change it. With Shift you choose several.'
+        | text
+    }}
+  </p>
+}

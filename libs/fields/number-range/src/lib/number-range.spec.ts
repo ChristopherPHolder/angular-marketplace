@@ -7,7 +7,6 @@ import { NumberRangeDisplay } from './number-range-display/number-range-display'
 import { NumberRangeCardLabel } from './number-range-card-label/number-range-card-label';
 import { NumberRangeFilter } from './number-range-filter/number-range-filter';
 import { NumberRangeFormInput } from './number-range-form-input/number-range-form-input';
-import { NumberRangeComparisonCell } from './number-range-comparison-cell/number-range-comparison-cell';
 import { NumberRangeTableCell } from './number-range-table-cell/number-range-table-cell';
 import { NumberRangeSettings } from './number-range-settings/number-range-settings';
 
@@ -68,7 +67,7 @@ describe('fields/number-range', () => {
     ['table cell', NumberRangeTableCell, { to: 3 }, '0–3', { unit: 'years' }],
     [
       'comparison cell',
-      NumberRangeComparisonCell,
+      NumberRangeDisplay,
       6,
       'from 6 years',
       { unit: 'years' },

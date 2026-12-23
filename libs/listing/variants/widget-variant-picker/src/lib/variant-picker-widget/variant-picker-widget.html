@@ -17,7 +17,7 @@
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"
-            (chosen)="pick($event)"
+            (chosen)="chosen.set($event)"
           />
         } @placeholder {
           <ds-loading-state like="form" [label]="'Loading' | text" />
@@ -30,7 +30,7 @@
             [variants]="variants()"
             [picked]="picked()"
             [pictures]="listing.value().pictures"
-            (chosen)="pick($event)"
+            (chosen)="chosen.set($event)"
           />
         } @placeholder {
           <ds-loading-state like="form" [label]="'Loading' | text" />
@@ -42,7 +42,7 @@
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"
-            (chosen)="pick($event)"
+            (chosen)="chosen.set($event)"
           />
         } @placeholder {
           <ds-loading-state like="form" [label]="'Loading' | text" />
@@ -54,7 +54,7 @@
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"
-            (chosen)="pick($event)"
+            (chosen)="chosen.set($event)"
           />
         } @placeholder {
           <ds-loading-state like="form" [label]="'Loading' | text" />

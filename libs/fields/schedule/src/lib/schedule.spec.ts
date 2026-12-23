@@ -7,7 +7,6 @@ import { ScheduleDisplay } from './schedule-display/schedule-display';
 import { ScheduleCardLabel } from './schedule-card-label/schedule-card-label';
 import { ScheduleFilter } from './schedule-filter/schedule-filter';
 import { ScheduleFormInput } from './schedule-form-input/schedule-form-input';
-import { ScheduleComparisonCell } from './schedule-comparison-cell/schedule-comparison-cell';
 import { ScheduleTableCell } from './schedule-table-cell/schedule-table-cell';
 import { ScheduleSettings } from './schedule-settings/schedule-settings';
 
@@ -108,7 +107,7 @@ describe('fields/schedule', () => {
     ],
     [
       'comparison cell',
-      ScheduleComparisonCell,
+      ScheduleTableCell,
       [
         { weekday: 6, starts: '18:00' },
         { weekday: 7, starts: '18:00' },

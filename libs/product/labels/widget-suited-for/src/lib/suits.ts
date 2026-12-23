@@ -15,9 +15,22 @@ export function keepsRule(
     if (limit === undefined || number === undefined) return undefined;
     return is === 'at-least' ? number >= limit : number <= limit;
   }
-  const words = than.split(',').map((word) => word.trim());
-  const isAmong = said(value).some((word) => words.includes(word));
+  const isAmong = namedIn(value, than).length > 0;
   return is === 'one-of' ? isAmong : !isAmong;
+}
+
+/** What of it a rule is about: of a long list, only the words the rule names. */
+export function whatDecides(
+  value: unknown,
+  { than }: Pick<SuitedRule, 'than'>,
+): unknown {
+  const named = Array.isArray(value) ? namedIn(value, than) : [];
+  return named.length ? named : value;
+}
+
+function namedIn(value: unknown, than: string): readonly string[] {
+  const words = than.split(',').map((word) => word.trim());
+  return said(value).filter((word) => words.includes(word));
 }
 
 /** A yes or a no is a word too. */

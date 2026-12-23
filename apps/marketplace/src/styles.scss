@@ -58,6 +58,14 @@ h3 {
   outline-offset: 2px;
 }
 
+/* A widget with nothing to show gives its place back: the cell around it, and a section of nothing else. */
+:has(> core-widget-host:only-child > [hidden]:only-child),
+core-section:has(core-widget-host > [hidden]):not(
+    :has(core-widget-host > :not([hidden]))
+  ) {
+  display: none;
+}
+
 /* A menu in one line scrolls sideways instead of breaking its words. */
 .mkt-menu[data-arrange='row'] li {
   flex: none;

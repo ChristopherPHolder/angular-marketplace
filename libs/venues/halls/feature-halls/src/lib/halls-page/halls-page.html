@@ -1,0 +1,80 @@
+<core-page-layout page="venues/halls/halls">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Halls"
+      intro="Every hall, with its places and what is on there."
+    >
+      @if (canManage()) {
+        <button dsButton type="button" (click)="isAdding.set(true)">
+          <ds-icon name="plus" />
+          {{ 'New hall' | text }}
+        </button>
+      }
+    </core-page-heading>
+    <div class="filters">
+      <ds-segmented-control
+        [label]="'Status' | text"
+        [value]="address.filters().status"
+        (valueChange)="address.show({ status: $event })"
+      >
+        @for (status of statuses; track status.value) {
+          <ds-segmented-option [value]="status.value">{{
+            status.label | text
+          }}</ds-segmented-option>
+        }
+      </ds-segmented-control>
+      <select
+        dsSelect
+        [attr.aria-label]="'Room for' | text"
+        [value]="address.filters().capacity"
+        (valueChange)="address.show({ capacity: $event })"
+      >
+        @for (size of sizes; track size.value) {
+          <option [value]="size.value">{{ size.label | text }}</option>
+        }
+      </select>
+    </div>
+    <core-list-toolbar
+      searchLabel="Search by name or city"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    @if (list.hasValue()) {
+      <ul>
+        @for (venue of list.value().items; track venue.id) {
+          <li>
+            <venues-hall-entry [venue]="venue" [next]="next().get(venue.id)" />
+          </li>
+        }
+      </ul>
+      @if (!list.value().items.length) {
+        <core-list-empty
+          icon="store"
+          heading="No halls yet"
+          hint="Draw the first one, or start with one of ours."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+      <core-list-pages
+        [count]="address.pageCount(list.value().total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the halls"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-venue-skeleton like="card" [count]="6" />
+    }
+    @defer (when isAdding()) {
+      <venues-new-hall [(open)]="isAdding" />
+    }
+  </ng-template>
+</core-page-layout>

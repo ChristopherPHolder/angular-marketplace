@@ -6,6 +6,7 @@ import {
   input,
   Renderer2,
 } from '@angular/core';
+import { Spinner } from '@marketplace/design-system/spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'small' | 'medium' | 'large';
@@ -15,6 +16,7 @@ export type ButtonSize = 'small' | 'medium' | 'large';
   // It has to be the native element, for the keyboard, forms and routerLink.
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'button[dsButton], a[dsButton]',
+  imports: [Spinner],
   templateUrl: './button.html',
   styleUrl: './button.scss',
   host: {

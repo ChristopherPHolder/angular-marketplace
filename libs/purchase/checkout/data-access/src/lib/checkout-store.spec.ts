@@ -64,8 +64,8 @@ describe(CheckoutStore, () => {
         provideApiClientFake(),
         provideOrderRepositoryFake(),
         provideAddressRepositoryFake(),
-        providePaymentRepositoryFake(),
         provideListingRepositoryFake(),
+        providePaymentRepositoryFake(),
       ],
     });
     return {

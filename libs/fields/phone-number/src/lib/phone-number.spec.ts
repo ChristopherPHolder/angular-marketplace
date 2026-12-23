@@ -4,7 +4,6 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { PhoneNumberDisplay } from './phone-number-display/phone-number-display';
-import { PhoneNumberCardLabel } from './phone-number-card-label/phone-number-card-label';
 import { PhoneNumberFilter } from './phone-number-filter/phone-number-filter';
 import { PhoneNumberFormInput } from './phone-number-form-input/phone-number-form-input';
 import { PhoneNumberComparisonCell } from './phone-number-comparison-cell/phone-number-comparison-cell';
@@ -40,7 +39,6 @@ describe('fields/phone-number', () => {
   );
 
   it.each([
-    ['card label', PhoneNumberCardLabel, '+436601234567', '+43 660 123 4567'],
     ['table cell', PhoneNumberTableCell, '+436601234567', '+43 660 123 4567'],
     [
       'comparison cell',

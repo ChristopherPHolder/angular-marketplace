@@ -71,13 +71,23 @@ describe(Notes, () => {
     expect(removed).toHaveBeenCalledExactlyOnceWith(NOTE);
   });
 
-  function mountNotes(all: readonly Note[]) {
+  it('only shows them to people who may not write', async () => {
+    mountNotes([NOTE], true);
+
+    await screen.findByText('Called twice, nobody answered');
+
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  function mountNotes(all: readonly Note[], isReadonly = false) {
     const notes = signal(all);
     const written = vi.fn();
     const removed = vi.fn();
     TestBed.createComponent(Notes, {
       bindings: [
         inputBinding('notes', notes),
+        inputBinding('readonly', () => isReadonly),
         outputBinding('written', written),
         outputBinding('removed', removed),
       ],

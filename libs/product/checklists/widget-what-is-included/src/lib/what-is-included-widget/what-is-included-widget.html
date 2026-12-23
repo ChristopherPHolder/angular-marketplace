@@ -11,7 +11,7 @@
           [value]="share().percent"
           [label]="'How complete it is' | text"
           [valueText]="counted"
-          >{{ share().percent }} %</ds-progress
+          >{{ share().percent | amount: '%' }}</ds-progress
         >
         <p>{{ counted }}</p>
       </div>

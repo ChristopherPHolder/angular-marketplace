@@ -10,8 +10,16 @@ export const loads: WidgetLoads = {
     import('@marketplace/orders/returns/widget-return-eligibility').then(
       (m) => m.ReturnEligibilityWidget,
     ),
+  'refunds/refund-status': () =>
+    import('@marketplace/orders/refunds/widget-refund-status').then(
+      (m) => m.RefundStatusWidget,
+    ),
   'claims/claim-status': () =>
     import('@marketplace/orders/claims/widget-claim-status').then(
       (m) => m.ClaimStatusWidget,
+    ),
+  'cancellations/cancel-button': () =>
+    import('@marketplace/orders/cancellations/widget-cancel-button').then(
+      (m) => m.CancelButtonWidget,
     ),
 };

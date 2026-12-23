@@ -1,0 +1,10 @@
+{
+  "name": "@marketplace/orders/refunds/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/payment/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

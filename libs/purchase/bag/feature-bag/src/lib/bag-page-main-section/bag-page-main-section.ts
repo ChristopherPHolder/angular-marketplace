@@ -4,7 +4,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { ListingRow } from '@marketplace/entities/listing/ui';
-import { BagItem, BagLine } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/data-access';
 
 /** One line for each thing, with how many of it. */
 @Component({
@@ -19,16 +19,29 @@ import { BagItem, BagLine } from '@marketplace/purchase/bag/data-access';
       padding: 0;
       list-style: none;
     }
+    /* Below the name where there is no room for both. */
+    entity-listing-row {
+      flex-wrap: wrap;
+    }
     .actions {
       display: flex;
+      flex: 1 0 100%;
       flex-wrap: wrap;
       align-items: center;
       gap: calc(var(--space) * 2);
+    }
+    @container (width > 40rem) {
+      .actions {
+        flex: none;
+      }
     }
   `,
 })
 export class BagPageMainSection {
   readonly items = input.required<readonly BagItem[]>();
-  readonly changed = output<BagLine>();
+  readonly changed = output<{
+    readonly id: string;
+    readonly quantity: number;
+  }>();
   readonly asideForLater = output<string>();
 }

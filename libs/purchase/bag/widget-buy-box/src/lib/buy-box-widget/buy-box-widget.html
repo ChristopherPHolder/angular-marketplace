@@ -11,7 +11,7 @@
       @case ('sticky-bar') {
         <purchase-buy-box-sticky-bar
           [options]="options"
-          [listing]="listing.value()"
+          [listing]="version() ?? listing.value()"
           [way]="way()"
           [isAvailable]="isAvailable()"
           (pressed)="press()"
@@ -20,11 +20,11 @@
       @default {
         <purchase-buy-box-stacked
           [options]="options"
-          [listing]="listing.value()"
+          [listing]="version() ?? listing.value()"
           [way]="way()"
           [isAvailable]="isAvailable()"
           [quantity]="quantity()"
-          (changed)="quantity.set($event)"
+          (changed)="howMany.set($event)"
           (pressed)="press()"
         />
       }

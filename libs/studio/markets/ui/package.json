@@ -15,7 +15,8 @@
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1"
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/design-system/tooltip": "0.0.1"
   },
   "sideEffects": false,
   "private": true

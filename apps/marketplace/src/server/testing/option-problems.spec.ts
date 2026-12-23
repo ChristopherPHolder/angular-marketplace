@@ -5,7 +5,7 @@ import {
   wholeNumber,
   yesNo,
 } from '@marketplace/core/layout/util';
-import { unread } from './option-problems';
+import { lost, unread } from './option-problems';
 
 describe(unread, () => {
   const declaration = defineOptions({
@@ -26,5 +26,18 @@ describe(unread, () => {
       '"look" can\'t be "shy"',
       '"rows" isn\'t an option',
     ]);
+  });
+});
+
+describe(lost, () => {
+  it('finds what a widget reads in another way, also inside of lists', () => {
+    const written = { title: 'Wear', parts: [{ field: 'tread', worn: 'low' }] };
+    const read = {
+      title: 'Wear',
+      parts: [{ field: 'tread', worn: 0 }],
+      asks: true,
+    };
+
+    expect(lost(written, read)).toEqual(['options.parts.0.worn']);
   });
 });

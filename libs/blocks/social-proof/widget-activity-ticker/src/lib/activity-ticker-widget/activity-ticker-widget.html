@@ -1,0 +1,37 @@
+@if (news().length) {
+  <div class="ticker">
+    @if (options.title) {
+      <strong>{{ options.title | text }}</strong>
+    }
+    <ds-marquee
+      [seconds]="options.seconds"
+      [label]="options.title || 'New here' | text"
+      [pauseLabel]="'Pause' | text"
+      [playLabel]="'Play' | text"
+    >
+      <ng-template>
+        @for (one of news(); track one.id) {
+          <a [coreMarketLink]="'listing/details/' + one.listingId">
+            @if (one.author) {
+              <b>{{
+                '{name} gave {stars} stars'
+                  | text: { name: one.author, stars: one.stars ?? 0 }
+              }}</b>
+              {{ one.name }}
+            } @else {
+              @if (one.picture; as picture) {
+                <core-media-image
+                  [picture]="picture"
+                  [sizes]="{ phone: '2rem', desktop: '2rem' }"
+                  ratio="1"
+                />
+              }
+              <b>{{ 'New from {city}' | text: { city: one.city ?? '' } }}</b>
+              {{ one.name }}
+            }
+          </a>
+        }
+      </ng-template>
+    </ds-marquee>
+  </div>
+}

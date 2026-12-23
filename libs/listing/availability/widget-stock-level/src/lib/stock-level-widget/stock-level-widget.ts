@@ -1,9 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { readFromPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  CHOSEN_VARIANT,
+  asVariant,
+  chosenVariant,
+} from '@marketplace/entities/listing/model';
 import { AvailabilityStore } from '@marketplace/listing/availability/data-access';
 import { StockLevelDial } from '../stock-level-dial/stock-level-dial';
 import {
@@ -46,12 +52,16 @@ export class StockLevelWidget {
   private readonly widget = injectWidget<StockLevelOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(AvailabilityStore);
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'steps';
   protected readonly options = readStockLevelOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
+  /** Of the size or colour somebody chose elsewhere on the page. */
   protected readonly value = computed(() => {
-    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    const loaded = this.listing.hasValue() ? this.listing.value() : undefined;
+    const listing =
+      loaded && asVariant(loaded, chosenVariant(loaded, this.chosen()));
     return listing && listing.quantity;
   });
   protected readonly standing = computed((): StockLevelStanding | undefined => {

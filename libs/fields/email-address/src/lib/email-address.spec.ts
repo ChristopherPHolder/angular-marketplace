@@ -5,7 +5,6 @@ import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { likelyAddress } from './email-address';
 import { EmailAddressDisplay } from './email-address-display/email-address-display';
-import { EmailAddressCardLabel } from './email-address-card-label/email-address-card-label';
 import { EmailAddressFilter } from './email-address-filter/email-address-filter';
 import { EmailAddressFormInput } from './email-address-form-input/email-address-form-input';
 import { EmailAddressComparisonCell } from './email-address-comparison-cell/email-address-comparison-cell';
@@ -47,7 +46,7 @@ describe('fields/email-address', () => {
   it.each([
     [
       'card label',
-      EmailAddressCardLabel,
+      EmailAddressComparisonCell,
       'shop@example.com',
       'shop@example.com',
     ],

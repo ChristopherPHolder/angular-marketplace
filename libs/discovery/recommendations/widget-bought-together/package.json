@@ -7,6 +7,7 @@
     "@marketplace/core/errors/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/page-state/util": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/checkbox": "0.0.1",

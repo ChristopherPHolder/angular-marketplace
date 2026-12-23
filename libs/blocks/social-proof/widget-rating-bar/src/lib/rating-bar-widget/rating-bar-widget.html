@@ -1,0 +1,57 @@
+@if (reviews.hasValue()) {
+  @if (!reviews.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nobody wrote a review yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <div class="bar">
+      <p class="stars">
+        <ds-rating
+          [value]="average() ?? 0"
+          [label]="
+            '{stars} of 5 stars' | text: { stars: (average() ?? 0 | number) }
+          "
+        />
+        <strong>{{
+          '{stars} of 5' | text: { stars: (average() ?? 0 | number) }
+        }}</strong>
+      </p>
+      <p>
+        @if (reviews.value().total > reviews.value().items.length) {
+          {{
+            'from the {count} newest of {total} reviews'
+              | text
+                : {
+                    count: (reviews.value().items.length | number),
+                    total: (reviews.value().total | number),
+                  }
+          }}
+        } @else {
+          {{
+            'from {total} reviews'
+              | text: { total: (reviews.value().total | number) }
+          }}
+        }
+      </p>
+      @if (reviews.value().items[0]; as latest) {
+        <p class="latest">
+          {{
+            '{name} about {thing}'
+              | text: { name: latest.authorName, thing: latest.listingName }
+          }}: <q>{{ latest.title || latest.text }}</q>
+        </p>
+      }
+      @if (options.link) {
+        <a dsLink [coreMarketLink]="options.link">{{ 'All reviews' | text }}</a>
+      }
+    </div>
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
+}

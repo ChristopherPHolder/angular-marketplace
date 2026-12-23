@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { CanvasItem } from '../canvas-item/canvas-item';
+import { CanvasChoice, CanvasItem } from '../canvas-item/canvas-item';
 import { CanvasLink } from '../canvas-links/canvas-link';
 import { CanvasLinks } from '../canvas-links/canvas-links';
 import { Canvas } from './canvas';
@@ -78,6 +78,17 @@ describe(CanvasItem, () => {
     expect(page.pressed()).toBeUndefined();
   });
 
+  it('says whether something is chosen together with others', async () => {
+    const { page, table } = await mountHall();
+
+    fireEvent.pointerDown(table, { pointerId: 1, shiftKey: true });
+    fireEvent.pointerUp(table, { pointerId: 1 });
+    table.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(page.choices()).toEqual([true, false]);
+  });
+
   it('moves with the arrow keys and stays on the canvas', async () => {
     const { page, table } = await mountHall();
     table.focus();
@@ -125,6 +136,7 @@ describe(CanvasLink, () => {
       [(x)]="x"
       [(y)]="y"
       (moved)="add($event)"
+      (chosen)="choose($event)"
     ></div>
   </ds-canvas>`,
 })
@@ -134,6 +146,12 @@ class Hall {
   readonly y = signal(2);
   readonly pressed = signal<Point | undefined>(undefined);
   readonly moves = signal<readonly Point[]>([]);
+
+  readonly choices = signal<readonly boolean[]>([]);
+
+  protected choose({ isTogether }: CanvasChoice): void {
+    this.choices.update((choices) => [...choices, isTogether]);
+  }
 
   protected add(move: Point): void {
     this.moves.update((moves) => [...moves, move]);

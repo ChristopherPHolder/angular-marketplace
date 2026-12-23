@@ -1,12 +1,12 @@
 import { Component, computed, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { ListingVariant } from '@marketplace/entities/listing/model';
 import {
   Picked,
   VariantOption,
   VariantPicker,
 } from '@marketplace/interactions/picking-a-variant';
 import { VariantPickerOptions } from '../variant-picker-options';
-import { VariantPickerVariant } from '../variant-picker-variant';
 
 /** Round colours to press, and buttons for everything without a colour. */
 @Component({
@@ -36,6 +36,15 @@ import { VariantPickerVariant } from '../variant-picker-variant';
       font: inherit;
       cursor: pointer;
     }
+    .pill[aria-pressed='true'] {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+    [data-state='sold-out'] {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
     .swatch {
       inline-size: 44px;
       block-size: 44px;
@@ -44,11 +53,14 @@ import { VariantPickerVariant } from '../variant-picker-variant';
       box-shadow: 0 0 0 1px var(--color-border);
       cursor: pointer;
     }
+    .swatch[aria-pressed='true'] {
+      box-shadow: 0 0 0 2px var(--color-primary);
+    }
   `,
 })
 export class VariantPickerSwatches {
   readonly options = input.required<VariantPickerOptions>();
-  readonly variants = input.required<readonly VariantPickerVariant[]>();
+  readonly variants = input.required<readonly ListingVariant[]>();
   readonly picked = input.required<Picked>();
   readonly chosen = output<Picked>();
 

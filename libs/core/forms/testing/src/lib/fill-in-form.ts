@@ -14,7 +14,11 @@ export async function fillInForm(
   for (const [label, answer] of Object.entries(answers)) {
     // Fields say "(optional)" behind their label.
     const name = new RegExp(`^${escape(label)}( \\(|$)`);
-    await answerOne(await screen.findByLabelText(name), answer);
+    // A step of a longer form may be called like the question in it.
+    const control = await screen.findByLabelText(name, {
+      selector: ':not(ds-step)',
+    });
+    await answerOne(control, answer);
   }
 }
 

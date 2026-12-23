@@ -401,7 +401,7 @@
           "pages": ["checkout", "guest checkout", "confirmation"],
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
-          "entities": ["order", "address"],
+          "entities": ["order", "address", "listing"],
           "core": ["processes"]
         },
         {
@@ -535,6 +535,7 @@
           "widgets": ["refund status"],
           "uses": [],
           "entities": ["payment", "order"],
+          "util": true,
           "needs": ["modules"]
         },
         {
@@ -561,6 +562,8 @@
           "widgets": [],
           "uses": [],
           "entities": ["invoice", "order"],
+          "util": true,
+          "needs": ["documents", "reporting", "localization"],
           "core": ["documents"]
         },
         {
@@ -590,6 +593,8 @@
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "core": [],
+      "parts": ["due", "device preview", "listing choice"],
+      "partsAbout": ["listing"],
       "domains": [
         {
           "name": "overview",
@@ -906,6 +911,7 @@
     {
       "name": "services",
       "purpose": "Finance, insure, inspect and move it",
+      "server": {},
       "core": [],
       "domains": [
         {
@@ -915,7 +921,7 @@
           "uses": [],
           "entities": ["quote", "booking", "listing"],
           "signedInPages": ["my services", "service offer"],
-          "core": ["session"],
+          "core": ["navigation", "session"],
           "needs": [
             "api",
             "configuration",
@@ -923,14 +929,14 @@
             "localization",
             "modules"
           ],
-          "parts": ["offer line"]
+          "parts": ["offer line", "priced choice", "ask for offer"]
         },
         {
           "name": "finance",
           "util": true,
           "pages": ["finance calculator", "finance application", "my loan"],
           "widgets": ["monthly cost", "affordable price"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["listing", "quote"],
           "signedInPages": ["finance application", "my loan"],
           "needs": ["charts", "configuration", "forms", "localization"],
@@ -947,62 +953,95 @@
         {
           "name": "insurance",
           "util": true,
-          "pages": ["insurance quote", "my policies"],
+          "pages": ["insurance quote", "my policy"],
           "widgets": ["insurance offer"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["listing", "quote"],
-          "signedInPages": ["my policies"]
+          "signedInPages": ["my policy"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "forms", "localization"],
+          "parts": [
+            "insurance questions",
+            "cover comparison",
+            "payout example",
+            "damage form"
+          ]
         },
         {
           "name": "inspections",
           "util": true,
-          "pages": ["book an inspection", "my inspections", "inspection"],
+          "pages": ["book an inspection", "inspection"],
           "widgets": ["inspection offer"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["booking", "listing"],
-          "signedInPages": [
-            "book an inspection",
-            "my inspections",
-            "inspection"
+          "signedInPages": ["book an inspection", "inspection"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": [
+            "visit time",
+            "inspection drawing",
+            "finding list",
+            "checked parts"
           ]
         },
         {
           "name": "transport",
           "util": true,
-          "pages": ["transport quote", "book transport", "my transports"],
+          "pages": ["transport quote", "my transport"],
           "widgets": ["transport estimate"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["quote", "listing"],
-          "signedInPages": ["book transport", "my transports"],
-          "core": ["maps"],
-          "needs": ["maps"]
+          "signedInPages": ["my transport"],
+          "core": ["maps", "session"],
+          "needs": ["api", "configuration", "forms", "localization", "maps"],
+          "shows": ["overview"],
+          "parts": ["place search", "load questions", "route map"]
         },
         {
           "name": "valuation",
           "util": true,
           "pages": ["value my item"],
           "widgets": ["valuation teaser"],
-          "uses": [],
-          "entities": ["listing", "quote"]
+          "uses": ["overview"],
+          "entities": ["listing", "quote"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": [
+            "api",
+            "catalog",
+            "charts",
+            "configuration",
+            "forms",
+            "localization"
+          ],
+          "parts": ["price spread", "condition choice"]
         },
         {
           "name": "paperwork",
           "util": true,
-          "pages": ["paperwork help", "order paperwork", "my paperwork"],
+          "pages": ["paperwork help", "my paperwork"],
           "widgets": ["paperwork checklist"],
-          "uses": [],
+          "uses": ["overview"],
           "entities": ["quote"],
-          "signedInPages": ["order paperwork", "my paperwork"]
+          "signedInPages": ["my paperwork"],
+          "shows": ["overview"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": ["needed papers"]
         },
         {
           "name": "rentals",
           "util": true,
-          "pages": ["rentals", "rental booking"],
-          "widgets": ["rental offer"],
+          "pages": ["rental handover"],
+          "widgets": ["rental price"],
           "uses": [],
           "entities": ["booking", "listing"],
-          "signedInPages": ["rentals", "rental booking"],
-          "core": ["processes"]
+          "signedInPages": ["rental handover"],
+          "core": ["session"],
+          "needs": ["api", "configuration", "localization"],
+          "parts": ["handover check"]
         }
       ],
       "access": "anyone",
@@ -1499,12 +1538,11 @@
             "fits mine",
             "space check",
             "combination check",
-            "code lookup",
-            "coverage check"
+            "code lookup"
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my things", "add a thing"]
+          "asks": "browser"
         },
         {
           "name": "sizes",
@@ -3499,7 +3537,10 @@
           "pages": ["halls", "hall", "seating plan editor"],
           "widgets": [],
           "uses": [],
-          "entities": ["venue"]
+          "entities": ["venue", "venue-event"],
+          "util": true,
+          "needs": ["editor", "localization", "forms", "modules"],
+          "parts": ["hall details", "hall numbers", "number field"]
         },
         {
           "name": "price-plans",
@@ -5652,7 +5693,7 @@
       "via": "widget",
       "name": "fits mine",
       "from": "product/compatibility",
-      "to": "search/results"
+      "to": "listing/details"
     },
     {
       "via": "action",
@@ -6027,6 +6068,18 @@
       "purpose": "German and Spanish, by area, and what a market says its own way",
       "uses": ["http"],
       "core": ["configuration", "localization"]
+    },
+    {
+      "name": "kinds",
+      "purpose": "Kinds of product: what a listing of each one says, and what its page shows",
+      "uses": [],
+      "core": ["configuration"]
+    },
+    {
+      "name": "markets",
+      "purpose": "The demo markets, the presets they start from, and what both are made of",
+      "uses": ["kinds"],
+      "core": ["configuration", "sources"]
     },
     {
       "name": "testing",

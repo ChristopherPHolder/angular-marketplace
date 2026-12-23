@@ -11,7 +11,7 @@ import {
   provideListingRepositoryFake,
 } from '@marketplace/entities/listing/testing';
 import { bagAdd } from './bag-add';
-import { bagItems, bagTotal } from './bag-line';
+import { bagItems, bagTotal, lineId } from './bag-line';
 import { BagStore } from './bag-store';
 
 describe(BagStore, () => {
@@ -51,6 +51,28 @@ describe(BagStore, () => {
       .toEqual({ amount: 72, currency: 'EUR' });
   });
 
+  it('keeps two sizes of one listing apart, each at its own price', () => {
+    const store = createStore();
+    const jacket = listingMother.build({
+      id: 'demo:1',
+      price: { amount: 30, currency: 'EUR' },
+      attributes: { variants: ['Size=M | 4', 'Size=L | 2 | | 35'] },
+    });
+    store.add('demo:1', 1, 'm');
+    store.add('demo:1', 2, 'l');
+    store.add('demo:1', 1, 'gone');
+
+    const items = bagItems(store.lines(), [jacket]);
+    expect(items.map(({ id, version }) => [id, version])).toEqual([
+      ['demo:1#m', 'M'],
+      ['demo:1#l', 'L'],
+    ]);
+    expect(bagTotal(items)).toEqual({ amount: 100, currency: 'EUR' });
+
+    store.remove('demo:1#m');
+    expect(store.lines().map(lineId)).toEqual(['demo:1#l', 'demo:1#gone']);
+  });
+
   it('takes something out at zero, and puts something aside', () => {
     const store = createStore();
     store.add('demo:1');
@@ -58,9 +80,10 @@ describe(BagStore, () => {
 
     store.changeQuantity('demo:1', 0);
     store.moveToLater('demo:2');
+    store.moveToLater('demo:3');
 
     expect(store.lines()).toEqual([]);
-    expect(store.later()).toEqual(['demo:2']);
+    expect(store.later()).toEqual(['demo:2', 'demo:3']);
   });
 
   it('finds its bag again on the next visit', async () => {

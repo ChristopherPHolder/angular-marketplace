@@ -1,0 +1,17 @@
+{
+  "name": "@marketplace/venues/halls/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/editor/util": "0.0.1",
+    "@marketplace/entities/venue-event/data-access": "0.0.1",
+    "@marketplace/entities/venue-event/model": "0.0.1",
+    "@marketplace/entities/venue/data-access": "0.0.1",
+    "@marketplace/entities/venue/model": "0.0.1",
+    "@marketplace/toolkit/hall-plan": "0.0.1",
+    "@marketplace/venues/halls/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

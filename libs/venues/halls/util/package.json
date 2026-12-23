@@ -1,0 +1,9 @@
+{
+  "name": "@marketplace/venues/halls/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/toolkit/hall-plan": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

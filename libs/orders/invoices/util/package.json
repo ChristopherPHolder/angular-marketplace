@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/orders/invoices/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/documents/util": "0.0.1",
+    "@marketplace/core/reporting/util": "0.0.1",
+    "@marketplace/entities/invoice/model": "0.0.1",
+    "@marketplace/toolkit/collections": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

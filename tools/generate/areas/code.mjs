@@ -7,6 +7,7 @@ import { declarationsIn, symbolsOf } from './symbols.mjs';
 const OUTSIDE = {
   '@angular/common': ['NgTemplateOutlet', 'isPlatformBrowser'],
   '@angular/core': [
+    'ApplicationRef',
     'Component',
     'DOCUMENT',
     'DestroyRef',

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { markets } from '../markets';
+import { markets } from '@marketplace/server/markets';
 import { listedTexts, usedTexts } from './used-texts';
 import { allWords, de, es } from '@marketplace/server/texts';
 

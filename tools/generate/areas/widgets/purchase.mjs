@@ -136,25 +136,44 @@ export const PURCHASE = {
     label: 'Buy it now',
     text: 'With the card or wallet you used last. You check everything before you pay.',
     about: null,
-    withoutStore: true,
-    injects: '  private readonly actions = inject(Actions);',
+    injects: `  private readonly actions = inject(Actions);
+  private readonly listing = this.store.listing(() => this.widget.context['listingId']);
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);
+  private readonly howMany = readFromPage(CHOSEN_QUANTITY);`,
     when: "this.actions.isAvailable('checkout.start')",
     run: `{
       const listingId = this.widget.context['listingId'];
-      if (listingId) await this.actions.run({ name: 'bag.add', params: { listingId } });
+      const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+      const variant = chosenVariant(listing, this.chosen())?.id;
+      const quantity = this.howMany();
+      if (listingId) {
+        await this.actions.run({
+          name: 'bag.add',
+          params: { listingId, ...(quantity && { quantity: String(quantity) }), ...(variant && { variant }) },
+        });
+      }
       await this.actions.run({ name: 'checkout.start', params: {} });
     }`,
+    testing: ['entities/listing/testing'],
     providers: ['provideActionsFake()'],
     testDone:
       "expect(TestBed.inject(ActionsFake).ran()).toEqual([{ name: 'checkout.start', params: {} }]);",
     tests: [
       `  it('takes along what the page is about', async () => {
-    mountExpressCheckout({ context: { listingId: 'demo:4' } });
+    const attributes = { variants: ['Size=M | 3', 'Size=L | 2'] };
+    mountExpressCheckout({
+      context: { listingId: 'demo:4' },
+      seed: { listings: [listingMother.build({ id: 'demo:4', attributes })] },
+    });
+    const page = TestBed.inject(PageState);
+    page.set(CHOSEN_VARIANT, { Size: 'L' });
+    page.set(CHOSEN_QUANTITY, 2);
+    await TestBed.inject(ApplicationRef).whenStable();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Buy it now' }));
 
     await expect.poll(() => TestBed.inject(ActionsFake).ran()).toEqual([
-      { name: 'bag.add', params: { listingId: 'demo:4' } },
+      { name: 'bag.add', params: { listingId: 'demo:4', quantity: '2', variant: 'l' } },
       { name: 'checkout.start', params: {} },
     ]);
   });`,

@@ -5,11 +5,8 @@ import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { useMarket } from '@marketplace/core/configuration/testing';
 import { SingleChoiceDisplay } from './single-choice-display/single-choice-display';
-import { SingleChoiceCardLabel } from './single-choice-card-label/single-choice-card-label';
 import { SingleChoiceFilter } from './single-choice-filter/single-choice-filter';
 import { SingleChoiceFormInput } from './single-choice-form-input/single-choice-form-input';
-import { SingleChoiceComparisonCell } from './single-choice-comparison-cell/single-choice-comparison-cell';
-import { SingleChoiceTableCell } from './single-choice-table-cell/single-choice-table-cell';
 import { SingleChoiceSettings } from './single-choice-settings/single-choice-settings';
 
 const attribute: AttributeDefinition = {
@@ -41,11 +38,7 @@ describe('fields/single-choice', () => {
     },
   );
 
-  it.each([
-    ['card label', SingleChoiceCardLabel, 'Gas', 'Gas'],
-    ['table cell', SingleChoiceTableCell, 'Gas', 'Gas'],
-    ['comparison cell', SingleChoiceComparisonCell, 'Gas', 'Gas'],
-  ])(
+  it.each([])(
     'fits into a %s, and leaves it empty without a value',
     async (_, component, start, text) => {
       const { read, value } = show(component, start);

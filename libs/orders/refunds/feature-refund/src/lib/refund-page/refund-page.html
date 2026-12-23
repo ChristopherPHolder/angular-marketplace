@@ -1,0 +1,68 @@
+<core-page-layout
+  page="orders/refunds/refund"
+  [context]="{
+    orderId: payment.hasValue() ? (payment.value().orderId ?? '') : '',
+  }"
+>
+  <ng-template coreSlot="main">
+    @if (payment.hasValue()) {
+      @let shown = payment.value();
+
+      <core-page-heading heading="Refund" />
+      @if (hasMoney()) {
+        <section>
+          <orders-refund-steps [payment]="shown" />
+        </section>
+      } @else {
+        <ds-empty-state
+          icon="credit-card"
+          [level]="2"
+          [heading]="'Nothing came back of this payment' | text"
+        >
+          <p>
+            {{
+              'When you cancel the order or send something back, you can follow the money here.'
+                | text
+            }}
+          </p>
+        </ds-empty-state>
+      }
+      @if (order.hasValue()) {
+        <section>
+          <h2>{{ 'What it was for' | text }}</h2>
+          <p>
+            <a
+              dsLink
+              [coreMarketLink]="'orders/history/order/' + order.value().id"
+              >{{
+                'Order {number} of {day}'
+                  | text
+                    : {
+                        number: order.value().number,
+                        day: (order.value().placedAt | date),
+                      }
+              }}</a
+            >
+          </p>
+          <ul>
+            @for (line of order.value().lines; track $index) {
+              <li>{{ line.quantity }} × {{ line.listingName }}</li>
+            }
+          </ul>
+          @if (hasMoney()) {
+            <p>{{ why() | text }}</p>
+          }
+        </section>
+      }
+    } @else if (payment.error()) {
+      <core-load-failure [error]="payment.error()" (retry)="payment.reload()" />
+    } @else {
+      <ds-loading-state like="text" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  @if (payment.hasValue() && hasMoney()) {
+    <ng-template coreSlot="side">
+      <orders-refund-share [payment]="payment.value()" />
+    </ng-template>
+  }
+</core-page-layout>

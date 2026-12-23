@@ -44,18 +44,36 @@ export const SPECIAL_STORES = {
 export interface BagLine {
   readonly listingId: string;
   readonly quantity: number;
+  /** Id of the size, colour or version, for a listing that has some. */
+  readonly variant?: string;
 }
 
-/** The same, with the listing it is about. */
+/** The same, with what it is about. */
 export interface BagItem extends BagLine {
+  /** Of the line: two sizes of one listing are two lines. */
+  readonly id: string;
+  /** With the price, the stock and the picture of the version. */
   readonly listing: Listing;
+  /** What people call the version, such as \`Moss, M\`. */
+  readonly version?: string;
 }
 
-/** Lines whose listing is gone are left out. */
+export function lineId({ listingId, variant }: Pick<BagLine, 'listingId' | 'variant'>): string {
+  return variant ? \`\${listingId}#\${variant}\` : listingId;
+}
+
+/** Lines whose listing or version is gone are left out. */
 export function bagItems(lines: readonly BagLine[], listings: readonly Listing[]): BagItem[] {
   return lines.flatMap((line) => {
     const listing = listings.find(({ id }) => id === line.listingId);
-    return listing ? [{ ...line, listing }] : [];
+    if (!listing) return [];
+    const item = { ...line, id: lineId(line), listing };
+    const variants = listingVariants(listing);
+    if (!variants.length) return [item];
+    // Whoever added it without one saw the first that is left.
+    const variant = line.variant ? variants.find(({ id }) => id === line.variant) : chosenVariant(listing);
+    const version = variant && Object.values(variant.options).join(', ');
+    return variant ? [{ ...item, version, listing: asVariant(listing, variant) }] : [];
   });
 }
 
@@ -108,13 +126,15 @@ export class BagStore {
   }
 
   /** More of the same makes one line with a higher quantity. */
-  add(listingId: string, quantity = 1): void {
-    const known = this.lines().find((line) => line.listingId === listingId);
+  add(listingId: string, quantity = 1, variant?: string): void {
+    const added: BagLine = { listingId, quantity, ...(variant && { variant }) };
+    const id = lineId(added);
+    const known = this.lines().find((line) => lineId(line) === id);
     this.keep({
       lines: known
-        ? this.linesWith(listingId, known.quantity + quantity)
-        : [...this.lines(), { listingId, quantity }],
-      later: this.later().filter((id) => id !== listingId),
+        ? this.linesWith(id, known.quantity + quantity)
+        : [...this.lines(), added],
+      later: this.later().filter((one) => one !== listingId),
     });
     this.notifications.push({
       topic: 'bag.item-added',
@@ -124,19 +144,24 @@ export class BagStore {
     });
   }
 
-  /** Zero takes it out. */
-  changeQuantity(listingId: string, quantity: number): void {
-    this.keep({ ...this.kept(), lines: this.linesWith(listingId, quantity) });
+  /** Zero takes it out. The \`id\` is the one of the line, see \`lineId()\`. */
+  changeQuantity(id: string, quantity: number): void {
+    this.keep({ ...this.kept(), lines: this.linesWith(id, quantity) });
   }
 
-  remove(listingId: string): void {
-    this.changeQuantity(listingId, 0);
+  remove(id: string): void {
+    this.changeQuantity(id, 0);
   }
 
-  moveToLater(listingId: string): void {
+  /**
+   * Keeps the listing, also one that was never in the bag. Which version it was
+   * is chosen again when it comes back.
+   */
+  moveToLater(id: string): void {
+    const line = this.lines().find((one) => lineId(one) === id);
     this.keep({
-      lines: this.linesWith(listingId, 0),
-      later: [...new Set([...this.later(), listingId])],
+      lines: this.linesWith(id, 0),
+      later: [...new Set([...this.later(), line?.listingId ?? id])],
     });
   }
 
@@ -145,9 +170,9 @@ export class BagStore {
     this.keep({ lines: [], later: this.later() });
   }
 
-  private linesWith(listingId: string, quantity: number): BagLine[] {
+  private linesWith(id: string, quantity: number): BagLine[] {
     return this.lines()
-      .map((line) => (line.listingId === listingId ? { ...line, quantity } : line))
+      .map((line) => (lineId(line) === id ? { ...line, quantity } : line))
       .filter((line) => line.quantity > 0);
   }
 
@@ -160,9 +185,9 @@ export class BagStore {
     ),
     plain(
       'bag-add',
-      `/** Answers \`bag.add\`: puts \`listingId\` in the bag, \`quantity\` times. */
-export const bagAdd: ActionHandler = ({ listingId, quantity }) => {
-  inject(BagStore).add(listingId, Number(quantity ?? 1));
+      `/** Answers \`bag.add\`: puts \`listingId\` in the bag, \`quantity\` times, as that \`variant\`. */
+export const bagAdd: ActionHandler = ({ listingId, quantity, variant }) => {
+  inject(BagStore).add(listingId, Number(quantity ?? 1), variant);
 };
 `,
     ),
@@ -197,6 +222,28 @@ export const bagAdd: ActionHandler = ({ listingId, quantity }) => {
     await expect.poll(() => bagTotal(bagItems(store.lines(), listings.value() ?? []))).toEqual({ amount: 72, currency: 'EUR' });
   });
 
+  it('keeps two sizes of one listing apart, each at its own price', () => {
+    const store = createStore();
+    const jacket = listingMother.build({
+      id: 'demo:1',
+      price: { amount: 30, currency: 'EUR' },
+      attributes: { variants: ['Size=M | 4', 'Size=L | 2 | | 35'] },
+    });
+    store.add('demo:1', 1, 'm');
+    store.add('demo:1', 2, 'l');
+    store.add('demo:1', 1, 'gone');
+
+    const items = bagItems(store.lines(), [jacket]);
+    expect(items.map(({ id, version }) => [id, version])).toEqual([
+      ['demo:1#m', 'M'],
+      ['demo:1#l', 'L'],
+    ]);
+    expect(bagTotal(items)).toEqual({ amount: 100, currency: 'EUR' });
+
+    store.remove('demo:1#m');
+    expect(store.lines().map(lineId)).toEqual(['demo:1#l', 'demo:1#gone']);
+  });
+
   it('takes something out at zero, and puts something aside', () => {
     const store = createStore();
     store.add('demo:1');
@@ -204,9 +251,10 @@ export const bagAdd: ActionHandler = ({ listingId, quantity }) => {
 
     store.changeQuantity('demo:1', 0);
     store.moveToLater('demo:2');
+    store.moveToLater('demo:3');
 
     expect(store.lines()).toEqual([]);
-    expect(store.later()).toEqual(['demo:2']);
+    expect(store.later()).toEqual(['demo:2', 'demo:3']);
   });
 
   it('finds its bag again on the next visit', async () => {

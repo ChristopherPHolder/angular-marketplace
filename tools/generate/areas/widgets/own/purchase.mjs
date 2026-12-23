@@ -29,7 +29,9 @@ export function buyBox(at) {
     ...base,
     doc: 'What it costs, and the way to get it: into the bag, or in touch with the seller.',
     injects: `${base.injects}
-  private readonly actions = inject(Actions);`,
+  private readonly actions = inject(Actions);
+  private readonly chosen = readFromPage(CHOSEN_VARIANT);
+  private readonly howMany = shareWithPage(CHOSEN_QUANTITY);`,
     resources: [
       {
         ...listing,
@@ -64,19 +66,30 @@ export type BuyBoxWay = 'buy' | 'ask';`,
       ),
     ],
     inputs: [
-      ...base.inputs,
+      { name: 'listing', type: 'Listing', value: 'version() ?? listing.value()' },
       { name: 'way', type: 'BuyBoxWay | undefined', value: 'way()' },
       { name: 'isAvailable', type: 'boolean', value: 'isAvailable()' },
       { name: 'quantity', type: 'number', value: 'quantity()' },
     ],
     outputs: [
-      { name: 'changed', type: 'number', call: 'quantity.set($event)' },
+      { name: 'changed', type: 'number', call: 'howMany.set($event)' },
       { name: 'pressed', call: 'press()' },
     ],
-    members: `  protected readonly quantity = signal(1);
-  protected readonly isAvailable = computed(() => {
+    members: `  protected readonly variant = computed(() =>
+    chosenVariant(this.listing.hasValue() ? this.listing.value() : undefined, this.chosen()),
+  );
+  /** With the price of the version somebody chose, and how many of it are left. */
+  protected readonly version = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
-    return listing !== undefined && isListingAvailable(listing);
+    return listing && asVariant(listing, this.variant());
+  });
+  /** Never more than there are: there may be fewer of another version. */
+  protected readonly quantity = computed(() =>
+    Math.max(1, Math.min(this.howMany() ?? 1, this.version()?.quantity ?? 1)),
+  );
+  protected readonly isAvailable = computed(() => {
+    const listing = this.version();
+    return listing !== undefined && isListingAvailable(listing) && this.variant()?.isAvailable !== false;
   });
   /** Undefined where this market has nobody to do it. */
   protected readonly way = computed((): BuyBoxWay | undefined => {
@@ -90,7 +103,9 @@ export type BuyBoxWay = 'buy' | 'ask';`,
     const way = this.way();
     if (!listing || !way) return;
     const { id: listingId, sellerId } = listing;
-    const more: Record<string, string> = way === 'buy' ? { quantity: String(this.quantity()) } : { sellerId };
+    const variant = this.variant()?.id;
+    const more: Record<string, string> =
+      way === 'buy' ? { quantity: String(this.quantity()), ...(variant && { variant }) } : { sellerId };
     void this.actions.run({ name: ACTIONS[way], params: { listingId, ...more } });
   }`,
     designs: {
@@ -148,6 +163,19 @@ strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space:
       { name: 'bag.add', params: { listingId: 'demo:1', quantity: '2' } },
     ]);
   });`,
+      `  it('sells the version somebody chose elsewhere on the page', async () => {
+    const attributes = { variants: ['Size=M | 3 | | 900', 'Size=L | 2 | | 950'] };
+    mountBuyBox({ design: 'stacked', seed: { listings: [{ ...listing, attributes }] } });
+    await screen.findByText('€900');
+
+    TestBed.inject(PageState).set(CHOSEN_VARIANT, { Size: 'L' });
+    expect(await screen.findByText('€950')).toBeInstanceOf(HTMLElement);
+    await userEvent.click(screen.getByRole('button', { name: 'Put it in the bag' }));
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'bag.add', params: { listingId: 'demo:1', quantity: '1', variant: 'l' } },
+    ]);
+  });`,
       `  it('gets people in touch where there is no price to pay right away', async () => {
     mountBuyBox({ seed: { listings: [{ ...listing, saleMode: 'contact', sellerId: 'demo:7' }] } });
 
@@ -180,7 +208,7 @@ export function bagSummary(at) {
   const pay = `<a dsButton size="large" wide coreMarketLink="purchase/checkout">{{ options().button | text }}</a>`;
   const bag = `<a dsLink coreMarketLink="purchase/bag">{{ 'See the whole bag' | text }}</a>`;
   const TOTAL = `.total { display: flex; justify-content: space-between; margin: 0; font-size: 1.125rem; }`;
-  const change = '{ readonly listingId: string; readonly quantity: number }';
+  const change = '{ readonly id: string; readonly quantity: number }';
   return {
     injects: injectStore(at),
     resources: [
@@ -208,7 +236,7 @@ export function bagSummary(at) {
       {
         name: 'changed',
         type: change,
-        call: 'store.changeQuantity($event.listingId, $event.quantity)',
+        call: 'store.changeQuantity($event.id, $event.quantity)',
       },
     ],
     members: `  protected readonly items = computed(() =>
@@ -221,15 +249,18 @@ export function bagSummary(at) {
         isPrivate: true,
         doc: 'Everything in the bag, with how many of each.',
         template: `<ul>
-  @for (item of items(); track item.listingId) {
+  @for (item of items(); track item.id) {
     <li>
       <ds-image ratio="1" [src]="item.listing.pictures[0]?.src" alt="" />
       <div>
         <a dsLink look="quiet" [coreMarketLink]="'listing/details/' + item.listingId">{{ item.listing | listingTitle }}</a>
+        @if (item.version) {
+          <span>{{ item.version }}</span>
+        }
         <span>{{ item.listing.price | money }}</span>
         <div class="many">
-          ${HOW_MANY('item.quantity', 'item.listing.quantity || 1', 'changed.emit({ listingId: item.listingId, quantity: $event ?? 1 })')}
-          <button type="button" dsButton variant="ghost" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.listing.title }" (click)="changed.emit({ listingId: item.listingId, quantity: 0 })"><ds-icon name="trash" /></button>
+          ${HOW_MANY('item.quantity', 'item.listing.quantity || 1', 'changed.emit({ id: item.id, quantity: $event ?? 1 })')}
+          <button type="button" dsButton variant="ghost" iconOnly [attr.aria-label]="'Take {title} out' | text: { title: item.listing.title }" (click)="changed.emit({ id: item.id, quantity: 0 })"><ds-icon name="trash" /></button>
         </div>
       </div>
     </li>

@@ -9,6 +9,7 @@ export interface Load {
 
 /** How soon somebody comes. */
 export interface CarriageService {
+  readonly id: 'tour' | 'day' | 'tomorrow';
   readonly name: string;
   readonly text: string;
   /** Compared with a day somebody chooses. */
@@ -24,12 +25,18 @@ export interface CarriagePrice {
 /** From slow to fast. */
 export const CARRIAGE_SERVICES: readonly CarriageService[] = [
   {
+    id: 'tour',
     name: 'On the next tour',
     text: 'Within ten days, together with others',
     share: 0.8,
   },
-  { name: 'On your day', text: 'You choose the day', share: 1 },
-  { name: 'Tomorrow', text: 'A driver only for you', share: 1.5 },
+  { id: 'day', name: 'On your day', text: 'You choose the day', share: 1 },
+  {
+    id: 'tomorrow',
+    name: 'Tomorrow',
+    text: 'A driver only for you',
+    share: 1.5,
+  },
 ];
 
 /** What each kilometer costs with the vehicle it takes, up to so many kilograms. */
