@@ -58,7 +58,9 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.what }}-${{ matrix.round }}
-          path: tmp/compare/*.json
+          path: |
+            tmp/compare/*.json
+            tmp/compare/*.log
 
   # Every test once with each of them, spread like in ci.yml.
   suite:

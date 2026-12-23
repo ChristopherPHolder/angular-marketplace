@@ -50,7 +50,9 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.what }}-${{ matrix.round }}
-          path: tmp/compare/*.json
+          path: |
+            tmp/compare/*.json
+            tmp/compare/*.log
 
   suite:
     name: Whole suite, part ${{ matrix.round }} of 8

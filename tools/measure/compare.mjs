@@ -270,14 +270,20 @@ async function done(tool, command) {
   clearTimeout(late);
   running.delete(task);
   // A failed run is quicker than a good one, so its time says nothing.
-  if (code) fail(`${tool.name} failed:\n${task.said()}`);
+  if (code) {
+    // The end of it rarely says which test it was.
+    const log = join(folder, `${tool.id}-failed-${Date.now()}.log`);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(log, task.saidAll());
+    fail(`${tool.name} failed, see ${log}:\n${task.said()}`);
+  }
   return { seconds: task.seconds(), peak: task.peak() };
 }
 
 function run({ id, variant }, command) {
   const start = performance.now();
   const state = join(folder, 'nx', id);
-  let output = '';
+  const output = [];
   let peak = 0;
   let stopped;
   const child = spawn(process.execPath, command, {
@@ -298,7 +304,7 @@ function run({ id, variant }, command) {
     },
   });
   for (const stream of [child.stdout, child.stderr])
-    stream.on('data', (chunk) => (output = (output + chunk).slice(-6000)));
+    stream.on('data', (chunk) => output.push(chunk));
   const memory = () => memoryOf(child.pid);
   const watching = setInterval(() => (peak = Math.max(peak, memory())), 500);
   const exit = once(child, 'exit').then(([code]) => {
@@ -310,7 +316,8 @@ function run({ id, variant }, command) {
     exit,
     memory,
     peak: () => peak,
-    said: () => output,
+    said: () => Buffer.concat(output).toString().slice(-6000),
+    saidAll: () => Buffer.concat(output),
     seconds: () => stopped ?? since(start),
     hasStopped: () => stopped !== undefined,
     async stop() {
