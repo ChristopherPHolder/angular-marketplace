@@ -22,7 +22,7 @@ import { UserRepository } from '@marketplace/entities/user/data-access';
 import { WorkflowsApi } from './workflows-api';
 
 /** No company has more of one kind. */
-const ALL = 200;
+const ALL = 100;
 
 /** What somebody says before there is anything to edit. */
 export type NewWorkflow = Pick<
