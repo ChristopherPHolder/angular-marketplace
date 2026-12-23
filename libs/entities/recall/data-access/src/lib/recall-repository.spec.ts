@@ -22,10 +22,7 @@ const recall: Recall = {
   reason: 'A screw can come loose.',
   remedy: 'refund',
   batches: ['B-26-04'],
-  sold: 10,
   returned: 0,
-  ownerId: 'demo:1',
-  ownerName: 'Somebody',
 };
 const createMany = (count: number) =>
   Array.from({ length: count }, (_, index) => ({

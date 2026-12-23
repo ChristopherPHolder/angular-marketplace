@@ -512,9 +512,9 @@ export default {
         repair: 'Repair',
       }),
       list('batches', 'Batches', { examples: ['B-26-04', 'B-26-07'] }),
-      number('sold', 'Sold', { range: [10, 400] }),
+      number('sold', 'Sold', { ...optional, range: [10, 400] }),
       number('returned', 'Came back', { ...system, range: [0, 10] }),
-      reference('ownerId', 'Looked after by', 'user'),
+      reference('ownerId', 'Looked after by', 'user', optional),
       date('startedAt', 'Started', { ...own, ...past(200) }),
     ],
     statuses: status(

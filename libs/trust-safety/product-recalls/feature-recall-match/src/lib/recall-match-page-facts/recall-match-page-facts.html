@@ -25,12 +25,14 @@
       <dd>{{ shown.batches.join(', ') }}</dd>
     </div>
   }
-  <div>
-    <dt>{{ 'Looked after by' | text }}</dt>
-    <dd>
-      <span>{{ shown.ownerName }}</span>
-    </dd>
-  </div>
+  @if (shown.ownerId) {
+    <div>
+      <dt>{{ 'Looked after by' | text }}</dt>
+      <dd>
+        <span>{{ shown.ownerName }}</span>
+      </dd>
+    </div>
+  }
   @if (shown.startedAt) {
     <div>
       <dt>{{ 'Started' | text }}</dt>

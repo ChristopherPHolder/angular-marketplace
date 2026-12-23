@@ -14,10 +14,10 @@ export interface Recall {
   readonly instructions?: string;
   readonly remedy: RecallRemedy;
   readonly batches: readonly string[];
-  readonly sold: number;
+  readonly sold?: number;
   readonly returned: number;
-  readonly ownerId: string;
-  readonly ownerName: string;
+  readonly ownerId?: string;
+  readonly ownerName?: string;
   readonly startedAt?: string;
 }
 

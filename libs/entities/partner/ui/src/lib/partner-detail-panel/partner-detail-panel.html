@@ -12,8 +12,10 @@
     <dd>{{ partner().name }}</dd>
     <dt>{{ 'Who it is' | text }}</dt>
     <dd>{{ partner().userName }}</dd>
-    <dt>{{ 'Email' | text }}</dt>
-    <dd>{{ partner().email }}</dd>
+    @if (partner().email !== undefined) {
+      <dt>{{ 'Email' | text }}</dt>
+      <dd>{{ partner().email }}</dd>
+    }
     @if (partner().website !== undefined) {
       <dt>{{ 'Website' | text }}</dt>
       <dd>{{ partner().website }}</dd>
@@ -29,14 +31,22 @@
 <details>
   <summary>{{ 'Numbers' | text }}</summary>
   <dl>
-    <dt>{{ 'Share of a sale' | text }}</dt>
-    <dd>{{ partner().commission | number }} %</dd>
-    <dt>{{ 'Orders' | text }}</dt>
-    <dd>{{ partner().orders | number }}</dd>
-    <dt>{{ 'Earned' | text }}</dt>
-    <dd>{{ partner().earned | money }}</dd>
-    <dt>{{ 'Paid' | text }}</dt>
-    <dd>{{ partner().paid | money }}</dd>
+    @if (partner().commission !== undefined) {
+      <dt>{{ 'Share of a sale' | text }}</dt>
+      <dd>{{ partner().commission | number }} %</dd>
+    }
+    @if (partner().orders !== undefined) {
+      <dt>{{ 'Orders' | text }}</dt>
+      <dd>{{ partner().orders | number }}</dd>
+    }
+    @if (partner().earned !== undefined) {
+      <dt>{{ 'Earned' | text }}</dt>
+      <dd>{{ partner().earned | money }}</dd>
+    }
+    @if (partner().paid !== undefined) {
+      <dt>{{ 'Paid' | text }}</dt>
+      <dd>{{ partner().paid | money }}</dd>
+    }
   </dl>
 </details>
 <details>

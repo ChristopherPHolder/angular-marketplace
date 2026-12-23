@@ -33,9 +33,11 @@
               >{{ 'Level' | text }}:
               {{ words(PARTNER_LEVEL_OPTIONS, one.level) | text }}</span
             >
-            <span class="muted"
-              >{{ 'Earned' | text }}: {{ one.earned | money }}</span
-            >
+            @if (one.earned !== undefined) {
+              <span class="muted"
+                >{{ 'Earned' | text }}: {{ one.earned | money }}</span
+              >
+            }
           </div>
         </li>
       }

@@ -19,7 +19,7 @@ describe(StartARecallPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({ Risk: 'Low', 'What people get': 'Money back', Sold: 5 });
+    await fillInForm({ Risk: 'Low', 'What people get': 'Money back' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );
@@ -59,7 +59,7 @@ describe(StartARecallPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({ Risk: 'Low', 'What people get': 'Money back', Sold: 5 });
+    await fillInForm({ Risk: 'Low', 'What people get': 'Money back' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );
@@ -90,7 +90,7 @@ describe(StartARecallPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({ Risk: 'Low', 'What people get': 'Money back', Sold: 5 });
+    await fillInForm({ Risk: 'Low', 'What people get': 'Money back' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );

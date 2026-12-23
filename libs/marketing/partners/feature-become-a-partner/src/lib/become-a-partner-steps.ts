@@ -17,7 +17,7 @@ export const STEPS: readonly FormStep[] = [
           required: true,
           autocomplete: 'name',
         },
-        { name: 'email', label: 'Email', type: 'email', required: true },
+        { name: 'email', label: 'Email', type: 'email' },
         { name: 'website', label: 'Website', type: 'text' },
         {
           name: 'city',
@@ -53,7 +53,6 @@ export const STEPS: readonly FormStep[] = [
           name: 'commission',
           label: 'Share of a sale',
           type: 'number',
-          required: true,
           min: 0,
           max: 100,
         },

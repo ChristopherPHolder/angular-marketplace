@@ -22,8 +22,7 @@ export function recallDraftFrom(
       : undefined,
     remedy: answers.choice('remedy', 'refund'),
     batches: answers.list('batches'),
-    sold: answers.number('sold'),
+    sold: answers.has('sold') ? answers.number('sold') : undefined,
     itemId: '',
-    ownerId: from.personId,
   };
 }

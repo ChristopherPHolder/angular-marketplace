@@ -19,10 +19,12 @@
         <th scope="row">{{ 'Level' | text }}</th>
         <td>{{ words(PARTNER_LEVEL_OPTIONS, partner().level) | text }}</td>
       </tr>
-      <tr>
-        <th scope="row">{{ 'Email' | text }}</th>
-        <td>{{ partner().email }}</td>
-      </tr>
+      @if (partner().email !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Email' | text }}</th>
+          <td>{{ partner().email }}</td>
+        </tr>
+      }
       @if (partner().website !== undefined) {
         <tr>
           <th scope="row">{{ 'Website' | text }}</th>
@@ -37,22 +39,30 @@
         <th scope="row">{{ 'Country' | text }}</th>
         <td>{{ partner().country }}</td>
       </tr>
-      <tr>
-        <th scope="row">{{ 'Share of a sale' | text }}</th>
-        <td>{{ partner().commission | number }} %</td>
-      </tr>
-      <tr>
-        <th scope="row">{{ 'Orders' | text }}</th>
-        <td>{{ partner().orders | number }}</td>
-      </tr>
-      <tr>
-        <th scope="row">{{ 'Earned' | text }}</th>
-        <td>{{ partner().earned | money }}</td>
-      </tr>
-      <tr>
-        <th scope="row">{{ 'Paid' | text }}</th>
-        <td>{{ partner().paid | money }}</td>
-      </tr>
+      @if (partner().commission !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Share of a sale' | text }}</th>
+          <td>{{ partner().commission | number }} %</td>
+        </tr>
+      }
+      @if (partner().orders !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Orders' | text }}</th>
+          <td>{{ partner().orders | number }}</td>
+        </tr>
+      }
+      @if (partner().earned !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Earned' | text }}</th>
+          <td>{{ partner().earned | money }}</td>
+        </tr>
+      }
+      @if (partner().paid !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Paid' | text }}</th>
+          <td>{{ partner().paid | money }}</td>
+        </tr>
+      }
       <tr>
         <th scope="row">{{ 'Partner since' | text }}</th>
         <td>{{ partner().joinedAt | date }}</td>

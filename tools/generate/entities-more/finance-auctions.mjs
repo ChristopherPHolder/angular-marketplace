@@ -320,7 +320,7 @@ export default {
         gold: ['Gold', 'warning'],
       }),
       reference('userId', 'Who it is', 'user'),
-      text('email', 'Email', { examples: MADE_UP_MAIL }),
+      text('email', 'Email', { ...optional, examples: MADE_UP_MAIL }),
       text('website', 'Website', {
         ...optional,
         examples: ['lantern.invalid'],
@@ -330,10 +330,13 @@ export default {
       long('about', 'About', {
         examples: ['Eight people who set up shops and stay until it runs.'],
       }),
-      percentage('commission', 'Share of a sale', { range: [2, 12] }),
-      number('orders', 'Orders', { ...system, range: [0, 240] }),
-      money('earned', 'Earned', { ...system, range: [0, 1900] }),
-      money('paid', 'Paid', { ...system, range: [0, 1500] }),
+      percentage('commission', 'Share of a sale', {
+        ...optional,
+        range: [2, 12],
+      }),
+      number('orders', 'Orders', { ...system, ...optional, range: [0, 240] }),
+      money('earned', 'Earned', { ...system, ...optional, range: [0, 1900] }),
+      money('paid', 'Paid', { ...system, ...optional, range: [0, 1500] }),
       date('joinedAt', 'Partner since', { ...system, ...past(900) }),
     ],
     statuses: status(

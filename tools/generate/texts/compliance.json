@@ -158,7 +158,6 @@
     "Say what happened, even if you are not sure yet.": "data-incidents/feature-report-a-data-incident",
     "Set it up": "audits/feature-prepare-an-audit",
     "Sold": "recalls/feature-recalls",
-    "Sold: highest first": "recalls/feature-recalls",
     "Start a recall": "recalls/feature-shell",
     "Start on it": "audits/data-access",
     "Start the recall": "recalls/feature-start-a-recall",

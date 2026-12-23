@@ -18,13 +18,13 @@ const read = object<Recall>(
     reason: text,
     remedy: oneOf(RECALL_REMEDY_OPTIONS),
     batches: listOf(text),
-    sold: number,
     returned: number,
-    ownerId: text,
-    ownerName: text,
   },
   {
     instructions: text,
+    sold: number,
+    ownerId: text,
+    ownerName: text,
     startedAt: moment,
   },
 );
