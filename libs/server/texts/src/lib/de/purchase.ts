@@ -292,4 +292,5 @@ export const purchase: Words = {
   '{count} things': '{count} Artikel',
   'The seller has your offer for {what}':
     'Ihr Preisvorschlag für {what} liegt beim Anbieter',
+  Promotions: 'Aktionen',
 };
