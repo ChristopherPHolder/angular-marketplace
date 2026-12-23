@@ -7,14 +7,7 @@
       [level]="3"
     />
   } @else {
-    @switch (design) {
-      @case ('table') {
-        <listing-key-facts-table [facts]="facts()" />
-      }
-      @default {
-        <listing-key-facts-icons [facts]="facts()" />
-      }
-    }
+    <listing-key-facts-list [facts]="facts()" [look]="look" />
   }
 } @else if (listing.error()) {
   <core-error-message

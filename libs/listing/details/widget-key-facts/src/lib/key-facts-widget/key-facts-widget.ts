@@ -7,21 +7,13 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { KeyFactsIcons } from '../key-facts-icons/key-facts-icons';
+import { KeyFactsList } from '../key-facts-list/key-facts-list';
 import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
-import { KeyFactsTable } from '../key-facts-table/key-facts-table';
 
 /** The few facts people decide by, which the market picked for its cards. */
 @Component({
   selector: 'listing-key-facts-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    KeyFactsIcons,
-    KeyFactsTable,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [EmptyState, ErrorMessage, KeyFactsList, LoadingState, TextPipe],
   templateUrl: './key-facts-widget.html',
   styles: `
     :host {
@@ -38,7 +30,7 @@ export class KeyFactsWidget {
   private readonly store = inject(DetailsStore);
   private readonly market = inject(MarketStore);
   protected readonly listingId = this.widget.context['listingId'];
-  protected readonly design = this.widget.design ?? 'icons';
+  protected readonly look = this.widget.design === 'table' ? 'table' : 'icons';
   protected readonly options = readKeyFactsOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   protected readonly facts = computed(() => {
