@@ -1381,4 +1381,11 @@ export const shared: Words = {
   '{tax} tax included': 'inkl. {tax} Steuer',
   '{value} left': 'Noch {value}',
   '“{name}” is gone.': '„{name}“ ist weg.',
+  'You look after this.': 'Sie kümmern sich darum.',
+  '{name} looks after this.': '{name} kümmert sich darum.',
+  'Nobody looks after this yet.': 'Noch kümmert sich niemand darum.',
+  'Take over': 'Übernehmen',
+  'I’ll do it': 'Ich mache das',
+  'Give it back': 'Zurückgeben',
+  'Saved. It counts from now on.': 'Gespeichert. Es gilt ab jetzt.',
 };
