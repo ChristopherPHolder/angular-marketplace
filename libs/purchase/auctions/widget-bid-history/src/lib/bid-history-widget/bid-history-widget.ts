@@ -1,23 +1,25 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { BidCard, BidRow } from '@marketplace/entities/bid/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
-import { BidHistoryCarousel } from '../bid-history-carousel/bid-history-carousel';
 import {
   BidHistoryOptions,
   readBidHistoryOptions,
 } from '../bid-history-options';
-import { BidHistoryRows } from '../bid-history-rows/bid-history-rows';
 
 /** Who bid what, the highest first. */
 @Component({
   selector: 'purchase-bid-history-widget',
   imports: [
-    BidHistoryCarousel,
-    BidHistoryRows,
+    Arrangement,
+    BidCard,
+    BidRow,
+    Each,
     EmptyState,
     ErrorMessage,
     LoadingState,
