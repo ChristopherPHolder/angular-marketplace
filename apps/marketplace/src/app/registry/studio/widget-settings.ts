@@ -341,6 +341,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/company-site/careers/widget-job-description').then(
       (m) => m.jobDescriptionSettings,
     ),
+  'company-site/careers/application-form': () =>
+    import('@marketplace/company-site/careers/widget-application-form').then(
+      (m) => m.applicationFormSettings,
+    ),
   'company-site/careers/how-we-hire': () =>
     import('@marketplace/company-site/careers/widget-how-we-hire').then(
       (m) => m.howWeHireSettings,
@@ -356,6 +360,26 @@ export const widgetSettings: Readonly<
   'company-site/careers/jobs-like-this': () =>
     import('@marketplace/company-site/careers/widget-jobs-like-this').then(
       (m) => m.jobsLikeThisSettings,
+    ),
+  'company-site/applications/new-applicants': () =>
+    import('@marketplace/company-site/applications/widget-new-applicants').then(
+      (m) => m.newApplicantsSettings,
+    ),
+  'company-site/pricing/plans': () =>
+    import('@marketplace/company-site/pricing/widget-plans').then(
+      (m) => m.plansSettings,
+    ),
+  'company-site/contact/ways-to-reach-us': () =>
+    import('@marketplace/company-site/contact/widget-ways-to-reach-us').then(
+      (m) => m.waysToReachUsSettings,
+    ),
+  'company-site/contact/talk-to-sales': () =>
+    import('@marketplace/company-site/contact/widget-talk-to-sales').then(
+      (m) => m.talkToSalesSettings,
+    ),
+  'company-site/contact/book-a-demo': () =>
+    import('@marketplace/company-site/contact/widget-book-a-demo').then(
+      (m) => m.bookADemoSettings,
     ),
   'venues/price-plans/places-left': () =>
     import('@marketplace/venues/price-plans/widget-places-left').then(

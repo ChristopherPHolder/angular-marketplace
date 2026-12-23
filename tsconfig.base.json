@@ -452,6 +452,36 @@
       "@marketplace/company-site/about/widget-who-decides-what": [
         "./libs/company-site/about/widget-who-decides-what/src/index.ts"
       ],
+      "@marketplace/company-site/applications/data-access": [
+        "./libs/company-site/applications/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-applicant": [
+        "./libs/company-site/applications/feature-applicant/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-applicants": [
+        "./libs/company-site/applications/feature-applicants/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-hiring-board": [
+        "./libs/company-site/applications/feature-hiring-board/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-shell": [
+        "./libs/company-site/applications/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-vacancies": [
+        "./libs/company-site/applications/feature-vacancies/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/feature-vacancy": [
+        "./libs/company-site/applications/feature-vacancy/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/testing": [
+        "./libs/company-site/applications/testing/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/util": [
+        "./libs/company-site/applications/util/src/index.ts"
+      ],
+      "@marketplace/company-site/applications/widget-new-applicants": [
+        "./libs/company-site/applications/widget-new-applicants/src/index.ts"
+      ],
       "@marketplace/company-site/careers/data-access": [
         "./libs/company-site/careers/data-access/src/index.ts"
       ],
@@ -467,6 +497,9 @@
       "@marketplace/company-site/careers/widget-a-week-here": [
         "./libs/company-site/careers/widget-a-week-here/src/index.ts"
       ],
+      "@marketplace/company-site/careers/widget-application-form": [
+        "./libs/company-site/careers/widget-application-form/src/index.ts"
+      ],
       "@marketplace/company-site/careers/widget-how-we-hire": [
         "./libs/company-site/careers/widget-how-we-hire/src/index.ts"
       ],
@@ -481,6 +514,24 @@
       ],
       "@marketplace/company-site/careers/widget-what-you-get": [
         "./libs/company-site/careers/widget-what-you-get/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/data-access": [
+        "./libs/company-site/contact/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/feature-shell": [
+        "./libs/company-site/contact/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/util": [
+        "./libs/company-site/contact/util/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-book-a-demo": [
+        "./libs/company-site/contact/widget-book-a-demo/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-talk-to-sales": [
+        "./libs/company-site/contact/widget-talk-to-sales/src/index.ts"
+      ],
+      "@marketplace/company-site/contact/widget-ways-to-reach-us": [
+        "./libs/company-site/contact/widget-ways-to-reach-us/src/index.ts"
       ],
       "@marketplace/company-site/home/feature-shell": [
         "./libs/company-site/home/feature-shell/src/index.ts"
@@ -529,6 +580,15 @@
       ],
       "@marketplace/company-site/press/widget-press-releases": [
         "./libs/company-site/press/widget-press-releases/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/feature-shell": [
+        "./libs/company-site/pricing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/util": [
+        "./libs/company-site/pricing/util/src/index.ts"
+      ],
+      "@marketplace/company-site/pricing/widget-plans": [
+        "./libs/company-site/pricing/widget-plans/src/index.ts"
       ],
       "@marketplace/content/articles/data-access": [
         "./libs/content/articles/data-access/src/index.ts"

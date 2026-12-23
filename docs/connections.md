@@ -164,7 +164,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `form`              |                                                                                                                |
 | `form-answer`       |                                                                                                                |
 | `job`               | company-site                                                                                                   |
-| `job-application`   |                                                                                                                |
+| `job-application`   | company-site                                                                                                   |
 | `app`               |                                                                                                                |
 | `workflow`          | automation                                                                                                     |
 | `workflow-run`      | automation                                                                                                     |
@@ -180,12 +180,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,756 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,777 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            826 |
-| `core/session/data-access`              |            783 |
+| `core/api/data-access`                  |            843 |
+| `core/session/data-access`              |            800 |
 | `entities/listing/ui`                   |            449 |
 | `core/reporting/ui`                     |             89 |
 | `entities/order/data-access`            |            155 |

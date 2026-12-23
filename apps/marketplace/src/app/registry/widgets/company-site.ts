@@ -66,6 +66,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/careers/widget-job-description').then(
       (m) => m.JobDescriptionWidget,
     ),
+  'careers/application-form': () =>
+    import('@marketplace/company-site/careers/widget-application-form').then(
+      (m) => m.ApplicationFormWidget,
+    ),
   'careers/how-we-hire': () =>
     import('@marketplace/company-site/careers/widget-how-we-hire').then(
       (m) => m.HowWeHireWidget,
@@ -81,5 +85,25 @@ export const loads: WidgetLoads = {
   'careers/jobs-like-this': () =>
     import('@marketplace/company-site/careers/widget-jobs-like-this').then(
       (m) => m.JobsLikeThisWidget,
+    ),
+  'applications/new-applicants': () =>
+    import('@marketplace/company-site/applications/widget-new-applicants').then(
+      (m) => m.NewApplicantsWidget,
+    ),
+  'pricing/plans': () =>
+    import('@marketplace/company-site/pricing/widget-plans').then(
+      (m) => m.PlansWidget,
+    ),
+  'contact/ways-to-reach-us': () =>
+    import('@marketplace/company-site/contact/widget-ways-to-reach-us').then(
+      (m) => m.WaysToReachUsWidget,
+    ),
+  'contact/talk-to-sales': () =>
+    import('@marketplace/company-site/contact/widget-talk-to-sales').then(
+      (m) => m.TalkToSalesWidget,
+    ),
+  'contact/book-a-demo': () =>
+    import('@marketplace/company-site/contact/widget-book-a-demo').then(
+      (m) => m.BookADemoWidget,
     ),
 };

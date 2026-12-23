@@ -156,7 +156,15 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'company-site',
-    domains: ['home', 'about', 'press', 'careers'],
+    domains: [
+      'home',
+      'about',
+      'press',
+      'careers',
+      'applications',
+      'pricing',
+      'contact',
+    ],
     load: () => import('./areas/company-site').then((m) => m.domains),
   },
   {
