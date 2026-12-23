@@ -916,7 +916,7 @@
           "uses": [],
           "entities": ["quote", "booking", "listing"],
           "signedInPages": ["my services", "service offer"],
-          "core": ["session"],
+          "core": ["navigation", "session"],
           "needs": [
             "api",
             "configuration",
@@ -924,7 +924,7 @@
             "localization",
             "modules"
           ],
-          "parts": ["offer line"]
+          "parts": ["offer line", "priced choice", "ask for offer"]
         },
         {
           "name": "finance",
@@ -958,7 +958,6 @@
           "needs": ["api", "configuration", "forms", "localization"],
           "parts": [
             "insurance questions",
-            "cover choice",
             "cover comparison",
             "payout example",
             "damage form"
@@ -976,7 +975,6 @@
           "core": ["session"],
           "needs": ["api", "configuration", "localization"],
           "parts": [
-            "plan choice",
             "visit time",
             "inspection drawing",
             "finding list",
@@ -994,12 +992,7 @@
           "core": ["maps", "session"],
           "needs": ["api", "configuration", "forms", "localization", "maps"],
           "shows": ["overview"],
-          "parts": [
-            "place search",
-            "load questions",
-            "route map",
-            "carriage choice"
-          ]
+          "parts": ["place search", "load questions", "route map"]
         },
         {
           "name": "valuation",
@@ -1031,7 +1024,7 @@
           "shows": ["overview"],
           "core": ["session"],
           "needs": ["api", "configuration", "localization"],
-          "parts": ["job choice", "needed papers"]
+          "parts": ["needed papers"]
         },
         {
           "name": "rentals",
