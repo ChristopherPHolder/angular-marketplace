@@ -74,7 +74,7 @@ export class DemoAccounts implements AccountSource {
 
   /** Nobody can take the people of the demo away from everybody else. */
   async changePassword(personId: string, password: string): Promise<void> {
-    if (!this.has(personId)) return;
+    if (!this.byId(personId)) return;
     this.passwords.set(personId, await hashOf(personId, password));
   }
 
