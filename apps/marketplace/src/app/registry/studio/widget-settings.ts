@@ -69,6 +69,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/inspections/widget-inspection-offer').then(
       (m) => m.inspectionOfferSettings,
     ),
+  'services/transport/transport-estimate': () =>
+    import('@marketplace/services/transport/widget-transport-estimate').then(
+      (m) => m.transportEstimateSettings,
+    ),
   'account/profile/profile-completeness': () =>
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.profileCompletenessSettings,

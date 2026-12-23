@@ -144,6 +144,7 @@ export const widgets: readonly WidgetDefinition[] = [
       finance: ['monthly-cost', 'affordable-price'],
       insurance: ['insurance-offer'],
       inspections: ['inspection-offer'],
+      transport: ['transport-estimate'],
     },
     () => import('./widgets/services').then((m) => m.loads),
   ),

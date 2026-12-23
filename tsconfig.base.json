@@ -3519,8 +3519,29 @@
         "./libs/services/rentals/util/src/index.ts"
       ],
       "@marketplace/services/server": ["./libs/services/server/src/index.ts"],
+      "@marketplace/services/transport/data-access": [
+        "./libs/services/transport/data-access/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-my-transport": [
+        "./libs/services/transport/feature-my-transport/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-shell": [
+        "./libs/services/transport/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-transport-quote": [
+        "./libs/services/transport/feature-transport-quote/src/index.ts"
+      ],
+      "@marketplace/services/transport/testing": [
+        "./libs/services/transport/testing/src/index.ts"
+      ],
+      "@marketplace/services/transport/ui": [
+        "./libs/services/transport/ui/src/index.ts"
+      ],
       "@marketplace/services/transport/util": [
         "./libs/services/transport/util/src/index.ts"
+      ],
+      "@marketplace/services/transport/widget-transport-estimate": [
+        "./libs/services/transport/widget-transport-estimate/src/index.ts"
       ],
       "@marketplace/services/valuation/util": [
         "./libs/services/valuation/util/src/index.ts"
