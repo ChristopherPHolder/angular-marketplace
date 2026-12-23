@@ -603,7 +603,8 @@
         }
       ],
       "access": "signed-in",
-      "group": "buying"
+      "group": "buying",
+      "server": { "core": ["notifications"] }
     },
     {
       "name": "selling",
@@ -618,9 +619,20 @@
         {
           "name": "overview",
           "pages": ["seller home"],
-          "widgets": ["sales today", "to-do list", "seller news"],
-          "uses": ["sales", "inventory"],
-          "entities": ["order", "listing"]
+          "widgets": ["sales today", "to-do list"],
+          "uses": ["sales", "inventory", "offers-received", "returns-received"],
+          "entities": ["order"],
+          "util": true,
+          "parts": ["task board", "today figures"],
+          "needs": [
+            "actions",
+            "configuration",
+            "errors",
+            "localization",
+            "modules",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "onboarding",
@@ -691,14 +703,36 @@
           "uses": [],
           "entities": ["order", "shipment", "claim"],
           "util": true,
-          "needs": ["charts", "documents", "media", "modules", "reporting"]
+          "needs": [
+            "actions",
+            "catalog",
+            "charts",
+            "configuration",
+            "documents",
+            "errors",
+            "localization",
+            "media",
+            "modules",
+            "navigation",
+            "processes",
+            "reporting"
+          ]
         },
         {
           "name": "repricing",
           "pages": ["pricing rules", "price suggestions"],
           "widgets": ["price suggestion"],
-          "uses": ["inventory"],
-          "entities": ["price", "listing"]
+          "uses": ["sales"],
+          "entities": ["listing"],
+          "util": true,
+          "parts": ["market scale"],
+          "needs": [
+            "charts",
+            "configuration",
+            "errors",
+            "localization",
+            "navigation"
+          ]
         },
         {
           "name": "promotions",
@@ -732,21 +766,50 @@
           "pages": ["shipping profiles", "shipping labels"],
           "widgets": ["labels to print"],
           "uses": ["sales"],
-          "entities": ["shipment"]
+          "entities": ["shipment", "order"],
+          "util": true,
+          "knows": ["editor"],
+          "shows": ["editor"],
+          "needs": [
+            "configuration",
+            "documents",
+            "errors",
+            "localization",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "returns-received",
           "pages": ["returns to handle", "return decision"],
           "widgets": ["open returns"],
           "uses": ["sales"],
-          "entities": ["order", "claim"]
+          "entities": ["order", "claim", "shipment"],
+          "util": true,
+          "needs": [
+            "errors",
+            "localization",
+            "media",
+            "navigation",
+            "notifications"
+          ]
         },
         {
           "name": "offers-received",
           "pages": ["offers received", "answer an offer"],
           "widgets": ["new offers"],
           "uses": ["inventory"],
-          "entities": ["offer"]
+          "entities": ["offer", "listing"],
+          "util": true,
+          "needs": [
+            "actions",
+            "configuration",
+            "errors",
+            "localization",
+            "navigation",
+            "page-state",
+            "processes"
+          ]
         },
         {
           "name": "team",
@@ -769,7 +832,11 @@
         }
       ],
       "access": "permission",
-      "group": "selling"
+      "group": "selling",
+      "server": {
+        "core": ["notifications", "documents"],
+        "entities": ["address", "payment", "seller"]
+      }
     },
     {
       "name": "insights",
