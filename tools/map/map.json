@@ -1067,7 +1067,7 @@
           "uses": ["overview"],
           "entities": ["listing", "quote"],
           "shows": ["overview"],
-          "core": ["session"],
+          "core": ["navigation"],
           "needs": [
             "api",
             "catalog",
