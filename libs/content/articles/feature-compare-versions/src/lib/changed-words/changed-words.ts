@@ -37,13 +37,13 @@ import { Piece } from '@marketplace/toolkit/text';
     }
 
     ins {
-      background: var(--color-success-soft);
+      background: color-mix(in srgb, var(--color-success) 20%, transparent);
       text-decoration-thickness: 1px;
       text-underline-offset: 0.2em;
     }
 
     del {
-      background: var(--color-danger-soft);
+      background: color-mix(in srgb, var(--color-danger) 15%, transparent);
     }
 
     .heard {

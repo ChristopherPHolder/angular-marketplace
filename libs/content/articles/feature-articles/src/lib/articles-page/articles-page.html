@@ -50,31 +50,33 @@
               (cleared)="selected.set(nothing)"
             />
             <ng-template coreTableCell="title" let-article>
-              <div class="title">
-                <a
-                  [coreMarketLink]="
-                    'content/articles/article-editor/' + article.id
-                  "
-                  >{{ article.title }}</a
-                >
-                <small>{{ article.kind | choice: kinds }}</small>
+              <div class="article">
+                <div class="title">
+                  <a
+                    [coreMarketLink]="
+                      'content/articles/article-editor/' + article.id
+                    "
+                    >{{ article.title }}</a
+                  >
+                  <small>{{ article.kind | choice: kinds }}</small>
+                </div>
+                @if (store.canWrite()) {
+                  <button
+                    type="button"
+                    dsButton
+                    size="small"
+                    variant="ghost"
+                    [disabled]="work.isBusy()"
+                    [attr.aria-label]="
+                      'Copy {title}' | text: { title: article.title }
+                    "
+                    [title]="'Copy' | text"
+                    (click)="copy(article)"
+                  >
+                    <ds-icon name="copy" />
+                  </button>
+                }
               </div>
-              @if (store.canWrite()) {
-                <button
-                  type="button"
-                  dsButton
-                  size="small"
-                  variant="ghost"
-                  [disabled]="work.isBusy()"
-                  [attr.aria-label]="
-                    'Copy {title}' | text: { title: article.title }
-                  "
-                  [title]="'Copy' | text"
-                  (click)="copy(article)"
-                >
-                  <ds-icon name="copy" />
-                </button>
-              }
             </ng-template>
             <ng-template coreTableCell="status" let-article>
               <content-article-marks [article]="article" />

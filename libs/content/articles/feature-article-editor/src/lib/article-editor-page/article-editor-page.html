@@ -1,29 +1,31 @@
 <core-page-layout page="content/articles/article-editor">
   <ng-template coreSlot="main">
     <core-page-heading heading="Article editor">
-      <a dsButton variant="ghost" coreMarketLink="content/articles">
-        <ds-icon name="arrow-left" /> {{ 'All articles' | text }}
-      </a>
-      @if (writing.isOpen()) {
-        <button
-          type="button"
-          dsButton
-          variant="secondary"
-          (click)="isShowing.set(true)"
-        >
-          <ds-icon name="eye" /> {{ 'Preview' | text }}
-        </button>
-        @if (store.canWrite()) {
+      <div class="actions">
+        <a dsButton variant="ghost" coreMarketLink="content/articles">
+          <ds-icon name="arrow-left" /> {{ 'All articles' | text }}
+        </a>
+        @if (writing.isOpen()) {
           <button
             type="button"
             dsButton
-            [disabled]="!writing.isChanged() || work.isBusy()"
-            (click)="save()"
+            variant="secondary"
+            (click)="isShowing.set(true)"
           >
-            {{ (hasJustSaved() ? 'Saved' : 'Save') | text }}
+            <ds-icon name="eye" /> {{ 'Preview' | text }}
           </button>
+          @if (store.canWrite()) {
+            <button
+              type="button"
+              dsButton
+              [disabled]="!writing.isChanged() || work.isBusy()"
+              (click)="save()"
+            >
+              {{ (hasJustSaved() ? 'Saved' : 'Save') | text }}
+            </button>
+          }
         }
-      }
+      </div>
     </core-page-heading>
     @if (work.problem(); as problem) {
       <ds-alert tone="danger">{{ problem | text }}</ds-alert>

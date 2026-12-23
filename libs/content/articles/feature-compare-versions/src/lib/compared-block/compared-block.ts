@@ -81,6 +81,7 @@ const MARKS: Readonly<
 
     core-content-blocks {
       flex: 1 1 18rem;
+      max-inline-size: 45rem;
       min-inline-size: 0;
     }
 

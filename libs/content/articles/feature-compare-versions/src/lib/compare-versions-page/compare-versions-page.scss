@@ -31,6 +31,7 @@ article {
   gap: calc(var(--space) * 5);
   min-inline-size: 0;
   padding: calc(var(--space) * 5);
+  padding-inline-start: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
@@ -38,6 +39,8 @@ article {
 h2,
 .summary {
   margin: 0;
+  /* In line with the blocks below, which have a mark in front. */
+  padding-inline-start: calc(var(--space) * 5);
 }
 
 .summary {
