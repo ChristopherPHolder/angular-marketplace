@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  margin-block-end: calc(var(--space) * 8);
+}
+
+.role {
+  display: block;
+}
+
+.people,
+.about {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+tbody th {
+  min-inline-size: 10rem;
+  text-align: start;
+  white-space: normal;
+}
+
+td[data-level='none'] {
+  color: var(--color-text-muted);
+}
+
+td[data-level='change'] {
+  color: var(--color-success);
+}

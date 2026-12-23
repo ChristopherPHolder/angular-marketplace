@@ -1,0 +1,43 @@
+<core-page-layout page="selling/team/team-roles">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="What each role may do">
+      <a dsButton variant="secondary" coreMarketLink="selling/team">{{
+        'Team' | text
+      }}</a>
+      @if (canManage() && team.hasValue()) {
+        <button dsButton type="button" (click)="begin()">
+          {{ 'New role' | text }}
+        </button>
+      }
+    </core-page-heading>
+    @if (team.hasValue()) {
+      <selling-role-overview
+        [team]="team.value()"
+        [all]="all()"
+        [changeable]="changeable()"
+        (chosen)="edit($event)"
+      />
+      @if (open(); as role) {
+        <core-page-section
+          name="role"
+          [heading]="role.id ? 'Change a role' : 'New role'"
+        >
+          <selling-role-form
+            [role]="role"
+            [all]="all()"
+            [own]="own()"
+            [people]="peopleInIt() ?? 0"
+            (closed)="open.set(undefined)"
+          />
+        </core-page-section>
+      }
+    } @else if (team.error()) {
+      <core-error-message
+        message="We couldn’t load your team"
+        (retry)="team.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
