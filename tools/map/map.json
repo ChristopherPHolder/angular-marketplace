@@ -2784,7 +2784,8 @@
           "uses": [],
           "entities": ["article"],
           "util": true,
-          "core": ["session", "media"],
+          "parts": ["issue list", "publish panel", "search form"],
+          "core": ["session", "media", "permissions", "modules", "activity"],
           "needs": ["media", "editor", "localization", "tables", "activity"]
         },
         {

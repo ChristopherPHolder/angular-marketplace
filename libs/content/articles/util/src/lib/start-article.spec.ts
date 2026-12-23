@@ -1,14 +1,27 @@
-import { articleProblem } from '@marketplace/entities/article/model';
-import { articleMother } from '@marketplace/entities/article/testing';
+import {
+  Article,
+  ArticleDraft,
+  articleProblem,
+} from '@marketplace/entities/article/model';
 import { copyArticle, startArticle } from './start-article';
 
-describe(startArticle, () => {
-  const by = { language: 'de', authorId: 'demo:7' };
+const BY = { kind: 'guide', language: 'de', authorId: 'demo:7' } as const;
 
+/** As it comes back once it is saved. */
+const saved = (draft: ArticleDraft): Article => ({
+  status: 'draft',
+  ...draft,
+  id: 'demo:1',
+  authorName: 'Ada',
+  updatedAt: '2026-03-01T09:00:00Z',
+  views: 0,
+});
+
+describe(startArticle, () => {
   it('begins with what such an article usually has', () => {
     const story = startArticle(' Größer als gedacht ', {
+      ...BY,
       kind: 'story',
-      ...by,
     });
 
     expect(story).toMatchObject({
@@ -24,21 +37,22 @@ describe(startArticle, () => {
   });
 
   it('has an address whatever its title is made of', () => {
-    const draft = startArticle('!?', { kind: 'news', ...by });
+    const draft = startArticle('!?', { ...BY, kind: 'news' });
 
-    expect(articleProblem(articleMother.build(draft))).toBeUndefined();
+    expect(articleProblem(saved(draft))).toBeUndefined();
   });
 });
 
 describe(copyArticle, () => {
   it('copies what its editors see, and nothing about where it stands', () => {
-    const { summary, body } = articleMother.build({});
+    const { body } = startArticle('Old', BY);
     const copy = copyArticle(
-      articleMother.build({
+      saved({
+        ...startArticle('Old', BY),
         status: 'published',
         stage: 'approved',
         changes: { title: 'New', summary: 'Newer', body },
-        summary,
+        summary: 'Old',
       }),
       'Copy of it',
       'demo:7',
