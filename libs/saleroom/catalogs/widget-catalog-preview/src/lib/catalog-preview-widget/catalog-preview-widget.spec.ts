@@ -18,7 +18,7 @@ describe(CatalogPreviewWidget, () => {
     mountCatalogPreview({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = lotMother.list(4).map((one) => one.title);
+    const names = [...new Set(lotMother.list(4).map((one) => one.title))];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);
