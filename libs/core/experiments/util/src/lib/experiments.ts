@@ -1,6 +1,7 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, computed, inject, signal } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { bucketOf } from '@marketplace/toolkit/ids';
+import { groupOf } from './group-of';
+import { versionFor, withTests } from './market-tests';
 
 /** The normal version first: it is shown to whoever isn't in the experiment. */
 export type Variants<Name extends string = string> = readonly [Name, ...Name[]];
@@ -25,22 +26,23 @@ export class Experiments {
     const visitor = this.visitor();
     if (visitor === undefined) return variants[0];
     // With its name, or the same people would be the test group every time.
-    return variants[mix(`${experiment}:${visitor}`) % variants.length];
+    return variants[groupOf(`${experiment}:${visitor}`, variants.length)];
   }
+
+  /** The tests this visitor takes part in, and what they see there. */
+  readonly takesPart = computed((): Readonly<Record<string, string>> => {
+    const tests = this.market.configuration().tests ?? [];
+    return Object.fromEntries(
+      tests.flatMap((test) => {
+        const version = versionFor(test, this.visitor());
+        return version ? [[test.name, version.name]] : [];
+      }),
+    );
+  });
 
   /** Called by `provideExperiments()`. */
   useVisitor(id: string | undefined): void {
     this.visitor.set(id);
+    this.market.adaptWith((configuration) => withTests(configuration, id));
   }
-}
-
-/**
- * `bucketOf()` alone gives ids with the same ending related numbers, so somebody's
- * group in one experiment would say something about their group in the next.
- */
-function mix(text: string): number {
-  let hash = bucketOf(text, 2 ** 32);
-  hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
-  hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
-  return (hash ^ (hash >>> 16)) >>> 0;
 }
