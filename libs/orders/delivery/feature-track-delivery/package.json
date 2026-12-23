@@ -20,9 +20,7 @@
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/timeline": "0.0.1",
     "@marketplace/entities/shipment/model": "0.0.1",
-    "@marketplace/entities/shipment/ui": "0.0.1",
     "@marketplace/orders/delivery/data-access": "0.0.1",
-    "@marketplace/orders/delivery/ui": "0.0.1",
     "@marketplace/orders/delivery/util": "0.0.1"
   },
   "sideEffects": false,
