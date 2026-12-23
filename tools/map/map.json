@@ -1569,11 +1569,15 @@
             "size table",
             "size converter",
             "size finder",
-            "how it fits"
+            "how it fits",
+            "compare with mine"
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my sizes"]
+          "util": true,
+          "asks": "browser",
+          "parts": ["measure fields", "unit switch"],
+          "needs": ["catalog", "configuration", "forms"]
         },
         {
           "name": "calculators",
