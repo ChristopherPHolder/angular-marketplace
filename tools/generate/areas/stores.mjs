@@ -325,9 +325,9 @@ export class ${storeName} {
   return [plain(storeName, code), spec(storeName, storeSpec(domain, topics))];
 }
 
-/** The store of another domain, without taking the name of a list. */
+/** A domain named after what it keeps, such as `lots`, would hide the list of them. */
 const storeField = (domain, used) =>
-  domain.entities.some((entity) => many(entity) === camel(used))
+  allEntities(domain).some((entity) => many(entity) === camel(used))
     ? `${camel(used)}Store`
     : camel(used);
 
