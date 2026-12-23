@@ -280,7 +280,7 @@ export default {
     'Open gaps',
     'Local rules we do not meet yet.',
     'No gaps are open',
-    { status: ['draft'], by: ['title'], as: 'rows' },
+    { status: ['draft'], by: ['effectiveAt'], as: 'rows' },
   ),
   'local-rules/rule-owners': list(
     'market',

@@ -88,7 +88,7 @@ export default {
     'Open places',
     'Which places are open and where.',
     'No places are open',
-    { status: ['open'], by: ['city'], as: 'table' },
+    { status: ['open'], by: ['openedAt'], as: 'table' },
   ),
   'availability-promise/low-availability': list(
     'stock-item',
@@ -180,7 +180,7 @@ export default {
     'Allocation gaps',
     'Items without enough set aside.',
     'Every preorder is covered',
-    { status: ['approved'], by: ['name'], as: 'cards' },
+    { status: ['approved'], by: ['updatedAt'], as: 'cards' },
   ),
   'store-fulfilment/waiting-in-store': list(
     'order',

@@ -107,7 +107,7 @@ export default {
     'Paused approvals',
     'Approvals that were stopped.',
     'Nothing was stopped',
-    { status: ['paused'], as: 'compact rows' },
+    { by: ['threshold'], status: ['paused'], as: 'compact rows' },
   ),
   'rule-releases/next-release': until(
     'release',

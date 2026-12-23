@@ -298,7 +298,7 @@ export default {
     'Terms not yet in force',
     'Terms that members have not been asked about.',
     'Everything is accepted',
-    { status: ['draft', 'review'], as: 'rows' },
+    { by: ['effectiveAt'], status: ['draft', 'review'], as: 'rows' },
   ),
   'program-terms/next-change': until(
     'policy',

@@ -56,7 +56,7 @@ export default {
     'Outages',
     'Carriers that are not taking parcels.',
     'All carriers work',
-    { status: ['paused'], as: 'compact rows' },
+    { by: ['maxWeight'], status: ['paused'], as: 'compact rows' },
   ),
   'rate-cards/cheapest-lane': list(
     'rate-card',
@@ -120,7 +120,7 @@ export default {
     'Uncovered regions',
     'Areas where delivery is paused.',
     'Every region is covered',
-    { status: ['paused'], by: ['name'], as: 'table' },
+    { status: ['paused'], by: ['leadDays'], as: 'table' },
   ),
   'zones/zone-demand': line(
     'delivery-area',
@@ -155,7 +155,7 @@ export default {
     'Box stock',
     'Packing material and what is left of it.',
     'No boxes listed',
-    { status: ['approved'], by: ['name'], as: 'list' },
+    { status: ['approved'], by: ['updatedAt'], as: 'list' },
   ),
   'packaging/dimension-gaps': list(
     'item',
@@ -272,7 +272,7 @@ export default {
     'Staged parcels',
     'Parcels waiting at the door.',
     'Nothing is staged',
-    { status: ['preparing'], by: ['trackingNumber'], as: 'compact rows' },
+    { status: ['preparing'], by: ['expectedAt'], as: 'compact rows' },
   ),
   'pickups/missed-today': list(
     'task',
