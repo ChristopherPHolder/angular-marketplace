@@ -276,6 +276,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'catalog-gaps',
       ],
       texts: ['missing-translations'],
+      'selling-rules': ['kinds-and-ways', 'fee-calculator', 'checkout-preview'],
       publishing: ['unpublished-changes'],
       modules: ['module-status'],
       presets: ['preset-preview'],

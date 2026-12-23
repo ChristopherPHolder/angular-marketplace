@@ -8,7 +8,7 @@ It isn't one thing but a set of mechanisms:
 
 ```mermaid
 flowchart TB
-  market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
+  market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, selling, processes"]
   page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, page-state, actions, forms, search, media, charts, maps, reporting, activity, tables, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
   base["<b>Everything relies on</b><br/>authentication, session, permissions, consent, tracking, errors, storage, api, sources"]
@@ -23,6 +23,7 @@ flowchart TB
 | `localization`   | Language, currency, units and formats                                                       |
 | `experiments`    | Feature flags and test variants                                                             |
 | `catalog`        | Knows listing types and their attributes; draws specifications, filters and forms from them |
+| `selling`        | Knows what a market lets sellers do, what a sale costs, and what buyers go through          |
 | `processes`      | Runs the steps of a sale, booking or claim, in the order the market chose                   |
 | `navigation`     | Menus and links that work in every market                                                   |
 | `layout`         | Picks the frame, page template and arrangements, and fills their slots                      |

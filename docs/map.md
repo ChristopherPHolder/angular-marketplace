@@ -22,7 +22,7 @@ flowchart TB
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 50 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 34 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 35 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
   app --> areas --> entities --> core --> base
@@ -58,32 +58,32 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |         69 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        50 |         92 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      53 |      22 |       146 |        278 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        80 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        211 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
-| [Core](core.md)                                             |                      |      37 |         |         |       123 |        122 |
+| [Core](core.md)                                             |                      |      38 |         |         |       124 |        122 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **411** | **471** | **419** | **2,404** |  **3,545** |
+| **Total**                                                   |                      | **412** | **472** | **422** | **2,409** |  **3,558** |
 
-These libraries import each other 31,074 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 31,233 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       445 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       419 | A self-contained piece that a layout can place on any page                       |
+| `feature`     |       446 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       422 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       317 | Presentational components                                                        |
 | `data-access` |       324 | State and API calls                                                              |
 | `testing`     |       317 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       144 | Types and plain functions                                                        |
+| `util`        |       145 | Types and plain functions                                                        |
 | `server`      |       141 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        59 | What the app needs from a source, as an interface                                |
 
@@ -961,7 +961,8 @@ flowchart LR
   studio_experiments --- studio_experiments_pages["experiments<br/>experiment<br/>feature flags"]:::pages
   studio_experiments_pages --- studio_experiments_widgets["experiment result"]:::widgets
   studio --- studio_selling-rules["<b>selling-rules</b>"]
-  studio_selling-rules --- studio_selling-rules_pages["ways to sell<br/>fees and limits<br/>sale steps"]:::pages
+  studio_selling-rules --- studio_selling-rules_pages["ways to sell<br/>fees and limits<br/>sale steps<br/>checkout steps"]:::pages
+  studio_selling-rules_pages --- studio_selling-rules_widgets["kinds and ways<br/>fee calculator<br/>checkout preview"]:::widgets
   studio --- studio_search-tuning["<b>search-tuning</b>"]
   studio_search-tuning --- studio_search-tuning_pages["ranking<br/>synonyms"]:::pages
   studio_search-tuning_pages --- studio_search-tuning_widgets["ranking preview"]:::widgets

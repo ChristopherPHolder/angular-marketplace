@@ -150,6 +150,7 @@ export const areas: readonly Area[] = [
       'navigation',
       'texts',
       'notification-rules',
+      'selling-rules',
       'publishing',
       'modules',
       'presets',

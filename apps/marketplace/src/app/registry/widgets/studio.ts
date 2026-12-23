@@ -42,6 +42,18 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/texts/widget-missing-translations').then(
       (m) => m.MissingTranslationsWidget,
     ),
+  'selling-rules/kinds-and-ways': () =>
+    import('@marketplace/studio/selling-rules/widget-kinds-and-ways').then(
+      (m) => m.KindsAndWaysWidget,
+    ),
+  'selling-rules/fee-calculator': () =>
+    import('@marketplace/studio/selling-rules/widget-fee-calculator').then(
+      (m) => m.FeeCalculatorWidget,
+    ),
+  'selling-rules/checkout-preview': () =>
+    import('@marketplace/studio/selling-rules/widget-checkout-preview').then(
+      (m) => m.CheckoutPreviewWidget,
+    ),
   'publishing/unpublished-changes': () =>
     import('@marketplace/studio/publishing/widget-unpublished-changes').then(
       (m) => m.UnpublishedChangesWidget,

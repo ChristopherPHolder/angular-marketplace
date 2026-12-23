@@ -2032,7 +2032,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.selling-rules.manage',
     isAlwaysOn: true,
     uses: ['studio/markets'],
-    pages: ['ways-to-sell', 'fees-and-limits', 'sale-steps'],
+    pages: ['ways-to-sell', 'fees-and-limits', 'sale-steps', 'checkout-steps'],
   },
   {
     module: 'studio/search-tuning',

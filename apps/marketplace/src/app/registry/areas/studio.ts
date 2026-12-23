@@ -57,6 +57,14 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'selling-rules',
+    data: { domainPermission: 'studio.selling-rules.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/selling-rules/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'publishing',
     data: { domainPermission: 'studio.publishing.view' },
     loadChildren: () =>

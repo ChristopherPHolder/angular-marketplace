@@ -669,6 +669,9 @@
         "./libs/core/search/testing/src/index.ts"
       ],
       "@marketplace/core/search/util": ["./libs/core/search/util/src/index.ts"],
+      "@marketplace/core/selling/util": [
+        "./libs/core/selling/util/src/index.ts"
+      ],
       "@marketplace/core/seo/data-access": [
         "./libs/core/seo/data-access/src/index.ts"
       ],
@@ -4331,6 +4334,33 @@
       ],
       "@marketplace/studio/publishing/widget-unpublished-changes": [
         "./libs/studio/publishing/widget-unpublished-changes/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/data-access": [
+        "./libs/studio/selling-rules/data-access/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/feature-checkout-steps": [
+        "./libs/studio/selling-rules/feature-checkout-steps/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/feature-fees-and-limits": [
+        "./libs/studio/selling-rules/feature-fees-and-limits/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/feature-sale-steps": [
+        "./libs/studio/selling-rules/feature-sale-steps/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/feature-shell": [
+        "./libs/studio/selling-rules/feature-shell/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/feature-ways-to-sell": [
+        "./libs/studio/selling-rules/feature-ways-to-sell/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/widget-checkout-preview": [
+        "./libs/studio/selling-rules/widget-checkout-preview/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/widget-fee-calculator": [
+        "./libs/studio/selling-rules/widget-fee-calculator/src/index.ts"
+      ],
+      "@marketplace/studio/selling-rules/widget-kinds-and-ways": [
+        "./libs/studio/selling-rules/widget-kinds-and-ways/src/index.ts"
       ],
       "@marketplace/studio/texts/data-access": [
         "./libs/studio/texts/data-access/src/index.ts"
