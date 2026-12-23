@@ -55,13 +55,18 @@
             <ds-list>
               @for (one of planned(); track one.id) {
                 <ds-list-item>
-                  <div class="day">
-                    <ds-icon name="calendar" [size]="24" />
-                    <time [attr.datetime]="one.startsAt">{{
-                      one.startsAt | date
-                    }}</time>
-                    <span>{{ one.listingName }} · {{ one.place }}</span>
-                  </div>
+                  <services-visit-line [visit]="one" [opens]="hasInspections" />
+                </ds-list-item>
+              }
+            </ds-list>
+          </core-page-section>
+        }
+        @if (reports().length) {
+          <core-page-section heading="Reports" name="reports">
+            <ds-list>
+              @for (one of reports(); track one.id) {
+                <ds-list-item>
+                  <services-visit-line [visit]="one" isOver opens />
                 </ds-list-item>
               }
             </ds-list>

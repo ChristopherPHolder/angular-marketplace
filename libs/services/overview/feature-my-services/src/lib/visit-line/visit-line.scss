@@ -1,0 +1,21 @@
+:host {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--space) * 3);
+  padding-block: calc(var(--space) * 3);
+}
+
+ds-icon {
+  grid-row: span 2;
+  color: var(--color-primary);
+}
+
+time {
+  font-weight: 600;
+}
+
+span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
