@@ -2,9 +2,15 @@ import { Words } from '../words';
 
 /** What only `company-site` says, in Spanish. */
 export const companySite: Words = {
+  'A day of trying it': 'Un día de prueba',
+  'A fair': 'Una feria',
   'A few pictures, a price, and it is online':
     'Unas fotos, un precio y ya está en línea',
+  'A few words': 'Unas palabras',
+  'A few years': 'Unos años',
+  'A job board': 'Un portal de empleo',
   'A list on a wall': 'Una lista en la pared',
+  'A number': 'Un número',
   'A person answers': 'Responde una persona',
   'A principle that costs nothing isn’t one. So we also say what we don’t do because of it.':
     'Un principio que no cuesta nada no lo es. Por eso también decimos a qué renunciamos por él.',
@@ -17,19 +23,25 @@ export const companySite: Words = {
     'Un acuerdo que se lee en diez minutos',
   'And never this': 'Y nunca esto',
   'And what {company} does with {amount}': 'Y qué hace {company} con {amount}',
+  Applied: 'Solicitud enviada',
+  Apprenticeship: 'Formación',
   'Ask about': 'Temas',
   'Asked four weeks after they paid':
     'Preguntados cuatro semanas después de pagar',
   'Being found': 'Darse a conocer',
   'Being listed costs nothing': 'Publicar no cuesta nada',
+  'Being read': 'En lectura',
   Bookkeeping: 'Contabilidad',
   'Both sides have to win': 'Las dos partes tienen que ganar',
   'Building it': 'Desarrollo',
+  'By phone': 'Por teléfono',
+  'Came from': 'Llegó por',
   Chair: 'Presidencia',
   'Chief executive': 'Dirección general',
   'Companies connect their stock, look after our customers nearby or build something on top of {company}.':
     'Hay empresas que conectan sus existencias, atienden a nuestros clientes cercanos o construyen algo sobre {company}.',
   'Counted on {date}': 'Contado el {date}',
+  'Customer care': 'Atención al cliente',
   'Customer service': 'Atención al cliente',
   'Customer service and checks': 'Atención al cliente y comprobaciones',
   'Decisions belong to whoever knows most about them. Open a group to see who is in it.':
@@ -43,18 +55,23 @@ export const companySite: Words = {
     'Todos aquí pasan dos días al año en atención al cliente.',
   'Fees and shipping are part of the price from the first page on.':
     'Las comisiones y el envío forman parte del precio desde la primera página.',
+  Filled: 'Cubierto',
   Finance: 'Finanzas',
   'Find something': 'Encontrar algo',
+  'For a while': 'Temporal',
   'For moving the money, and holding it until all is well':
     'Por mover el dinero y guardarlo hasta que todo esté bien',
   'For whom we are here, and how large we are':
     'Para quién estamos y qué tamaño tenemos',
+  'From anywhere': 'Desde cualquier lugar',
+  'Full-time': 'Jornada completa',
   'Get to know us': 'Conózcanos',
   'Good things deserve another owner': 'Las cosas buenas merecen otro dueño',
   Group: 'Grupo',
   'Hedda led a chain of repair shops for twenty years. The board meets six times a year and appoints the management.':
     'Hedda dirigió durante veinte años una cadena de talleres de reparación. El consejo se reúne seis veces al año y nombra al equipo directivo.',
   'Hide {count} below': 'Ocultar {count} por debajo',
+  Hired: 'Contratado',
   Hiring: 'Contratación',
   'How money is held, and when it is paid out':
     'Cómo se guarda el dinero y cuándo se paga',
@@ -64,6 +81,7 @@ export const companySite: Words = {
   'In four cities': 'En cuatro ciudades',
   'Ines sold bicycles before joining, first in a shop and later here. Every Friday morning is reserved for calls from customers.':
     'Ines vendía bicicletas antes de incorporarse, primero en una tienda y luego aquí. Las mañanas de los viernes son para las llamadas de clientes.',
+  Interview: 'Entrevista',
   Investors: 'Inversores',
   'It started with a list on a wall': 'Todo empezó con una lista en la pared',
   'It was a used bread knife. Both sides wrote to us because they couldn’t believe it.':
@@ -71,34 +89,54 @@ export const companySite: Words = {
   Jobs: 'Empleo',
   'Jonte looks after how we hire, learn and work together, and after the four houses we do it in.':
     'Jonte se ocupa de cómo contratamos, aprendemos y trabajamos juntos, y de las cuatro casas donde lo hacemos.',
+  'Just starting': 'Para empezar',
   Leadership: 'Dirección',
   'Lioba works in customer service and brings to the board what goes wrong every day.':
     'Lioba trabaja en atención al cliente y lleva al consejo lo que falla cada día.',
+  'Loading applicants': 'Cargando candidaturas',
+  'Loading jobs': 'Cargando empleos',
+  Logistics: 'Logística',
   Management: 'Equipo directivo',
+  'Many years': 'Muchos años',
+  Marketing: 'Marketing',
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela escribió el primer buscador del mercado y sigue respondiendo cuando falla. Dirige a 140 personas que lo construyen y mantienen todo.',
   'Money and planning': 'Dinero y planificación',
   'News, pictures and somebody who picks up the phone':
     'Noticias, imágenes y alguien que atiende el teléfono',
+  'Nobody can apply for this job any more':
+    'Ya no es posible presentarse a este empleo',
+  'Nobody could apply in time': 'Nadie podría presentarse a tiempo',
   'of buyers would buy here again':
     'de los compradores volverían a comprar aquí',
   'of us work on it': 'personas trabajamos en ello',
+  'Offer made': 'Oferta hecha',
   Offices: 'Oficinas',
   'One million trades': 'Un millón de ventas',
   'One person who knows you': 'Una persona que le conoce',
   'Open jobs, and what a week looks like':
     'Puestos abiertos y cómo es una semana',
   'Our history': 'Nuestra historia',
+  'Our site': 'Nuestra web',
+  'Part-time': 'Jornada parcial',
   'Payment provider': 'Proveedor de pagos',
   Payments: 'Pagos',
   'People and places': 'Personas y lugares',
   'people and shops sell here': 'personas y tiendas venden aquí',
   'People who help': 'Personas que ayudan',
   'People you can ask': 'Personas a las que puede preguntar',
+  Product: 'Producto',
   'Product and technology': 'Producto y tecnología',
   'Refunds we pay ourselves': 'Reembolsos que pagamos nosotros',
+  'Said no': 'Rechazado',
   'Samir sells restored radios and speaks for everybody who sells here. A change of the fees needs this vote.':
     'Samir vende radios restauradas y habla por todos los que venden aquí. Sin este voto no cambian las comisiones.',
+  'Say what it pays before you publish it':
+    'Indique el sueldo antes de publicarlo',
+  'Say what people do before you publish it':
+    'Indique las tareas antes de publicarlo',
+  'Say why, so that nobody has to guess later':
+    'Diga por qué, para que luego nadie tenga que adivinarlo',
   Security: 'Seguridad',
   Sellers: 'Vendedores',
   'Sellers get a say': 'Los vendedores tienen voz',
@@ -113,14 +151,21 @@ export const companySite: Words = {
   'Software, servers and design': 'Software, servidores y diseño',
   'Sold and not sent back, since the first day':
     'Vendidas y no devueltas, desde el primer día',
+  'Somebody has to say what they think first':
+    'Antes alguien tiene que dar su opinión',
+  'Somebody who works here': 'Alguien que trabaja aquí',
   'Start selling': 'Empezar a vender',
+  Stores: 'Tiendas',
   Strategy: 'Estrategia',
   'Supervisory board': 'Consejo de supervisión',
+  Team: 'Equipo',
   'The best thing is often the one that exists already.':
     'Lo mejor suele ser lo que ya existe.',
   'The company': 'La empresa',
   'The first version was built in eleven evenings. It could show forty things, and forgot them every night.':
     'La primera versión se hizo en once tardes. Podía mostrar cuarenta cosas y las olvidaba cada noche.',
+  'The highest pay is below the lowest':
+    'El sueldo máximo es menor que el mínimo',
   'The list goes online': 'La lista pasa a internet',
   'The price is the price': 'El precio es el precio',
   'The seller': 'El vendedor',
@@ -134,6 +179,8 @@ export const companySite: Words = {
   'Twelve sellers, elected by the others, can stop a change of the fees. They have done it once.':
     'Doce vendedores, elegidos por los demás, pueden frenar un cambio de comisiones. Lo han hecho una vez.',
   'Used is good': 'Lo usado es bueno',
+  'Video call': 'Videollamada',
+  'Waits for an answer': 'Espera respuesta',
   'We are 380 people in four cities, and we still answer the phone.':
     'Somos 380 personas en cuatro ciudades y seguimos atendiendo el teléfono.',
   'We earn something when a trade works out, and nothing when it doesn’t. Move the price to see who gets what.':
@@ -179,6 +226,7 @@ export const companySite: Words = {
   'What we do': 'Qué hacemos',
   'What we hold ourselves to': 'A qué nos comprometemos',
   'What we keep': 'Lo que nos queda',
+  'What we think': 'Qué opinamos',
   'What went wrong': 'Lo que salió mal',
   'What worked, what didn’t, and what we learned from it.':
     'Lo que salió bien, lo que no y lo que aprendimos.',
@@ -190,6 +238,7 @@ export const companySite: Words = {
     'Cuando algo sale mal, se quiere hablar con alguien que pueda decidir.',
   'When something has to be switched off, at any hour':
     'Cuándo hay que apagar algo, a cualquier hora',
+  'Where people work': 'Dónde se trabaja',
   'Where we go, and what we don’t do': 'Hacia dónde vamos y qué no hacemos',
   'Where your money goes': 'Adónde va su dinero',
   'Whether everybody can use it': 'Si todo el mundo puede usarlo',
@@ -207,6 +256,8 @@ export const companySite: Words = {
   'Who we are': 'Quiénes somos',
   'With at least one sale in the last twelve months':
     'Con al menos una venta en los últimos doce meses',
+  'With us': 'Con nosotros',
+  'With us and at home': 'Con nosotros y en casa',
   'Work here': 'Trabajar aquí',
   'Work with us': 'Colaborar con nosotros',
   'You can ask before you decide': 'Puede preguntar antes de decidir',
@@ -218,4 +269,5 @@ export const companySite: Words = {
   '{company} exists because somebody always needs what somebody else no longer does. We make sure that both of them are glad about it.':
     '{company} existe porque siempre hay alguien que necesita lo que otra persona ya no usa. Nos ocupamos de que las dos se alegren.',
   '{company} in numbers': '{company} en cifras',
+  '{count} hours a week': '{count} horas a la semana',
 };
