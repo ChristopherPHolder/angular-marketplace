@@ -546,7 +546,9 @@ export const match = family(
         `  it('weighs all parts the same', async () => {
     mount${at.name}();
 
-    expect((await screen.findByRole('progressbar')).getAttribute('aria-valuenow')).toBe('${score}');
+    const ring = await screen.findByRole('progressbar');
+
+    await expect.poll(() => ring.getAttribute('aria-valuenow')).toBe('${score}');
   });`,
       ],
     });

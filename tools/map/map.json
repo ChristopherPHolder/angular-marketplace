@@ -1766,7 +1766,9 @@
           "pages": ["find what suits me", "my result"],
           "widgets": ["needs quiz", "match score"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "configurator",
@@ -1780,6 +1782,7 @@
           ],
           "uses": [],
           "entities": ["listing"],
+          "asks": true,
           "signedInPages": ["my builds"]
         },
         {
@@ -1787,7 +1790,8 @@
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "bookings",
@@ -1820,14 +1824,16 @@
           "pages": ["drawing viewer"],
           "widgets": ["marked drawing", "dimensions", "floor plan"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "seating",
           "pages": ["choose your places"],
           "widgets": ["seat map", "view from the seat", "price zones"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "previews",
@@ -1839,7 +1845,8 @@
             "before and after"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "samples",
@@ -1851,7 +1858,8 @@
             "example gallery"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "places",
@@ -1863,14 +1871,17 @@
             "where it comes from"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "measurements",
           "pages": [],
           "widgets": ["measured curve", "benchmark", "what it saves"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "proof",
@@ -1882,21 +1893,24 @@
             "licence check"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "people",
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "seasons",
           "pages": [],
           "widgets": ["month calendar", "best period", "due dates"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "guidance",
@@ -1908,14 +1922,17 @@
             "warning"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "progress",
           "pages": ["follow it"],
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "sets",
@@ -1923,6 +1940,7 @@
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
           "entities": ["listing"],
+          "asks": true,
           "signedInPages": ["my collection"]
         }
       ]
