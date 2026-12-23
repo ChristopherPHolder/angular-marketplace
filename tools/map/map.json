@@ -3731,7 +3731,14 @@
           "uses": [],
           "entities": ["venue", "venue-event", "ticket"],
           "util": true,
-          "needs": ["editor", "localization", "forms", "modules", "errors"],
+          "needs": [
+            "editor",
+            "localization",
+            "forms",
+            "modules",
+            "errors",
+            "storage"
+          ],
           "parts": ["hall details", "hall numbers", "number field"]
         },
         {
@@ -3766,8 +3773,19 @@
           "name": "box-office",
           "pages": ["box office", "sell at the door"],
           "widgets": [],
-          "uses": ["events"],
-          "entities": ["ticket", "payment"]
+          "uses": ["halls", "events"],
+          "entities": ["ticket", "venue-event", "venue"],
+          "shows": ["halls", "events"],
+          "util": true,
+          "needs": [
+            "localization",
+            "forms",
+            "storage",
+            "documents",
+            "charts",
+            "layout",
+            "tables"
+          ]
         },
         {
           "name": "entry",
