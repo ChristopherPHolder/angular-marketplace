@@ -53,24 +53,10 @@ export const WORK_PAGES = {
   'selling/overview/seller-home': {
     template: 'tabs',
     slots: {
-      side: [
+      main: [
         section('stack', [
           'selling/sales/sales-chart',
           widget('selling/repricing/price-suggestion', { whenEmpty: 'hide' }),
-        ]),
-      ],
-    },
-  },
-  'selling/sales/sales': {
-    template: 'tabs',
-    slots: {
-      side: [
-        section('stack', [
-          widget('selling/shipping/labels-to-print', { whenEmpty: 'hide' }),
-          widget('selling/returns-received/open-returns', {
-            whenEmpty: 'hide',
-          }),
-          widget('selling/offers-received/new-offers', { whenEmpty: 'hide' }),
         ]),
       ],
     },
