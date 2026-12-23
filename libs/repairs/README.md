@@ -4,13 +4,11 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [today/feature-shell](today/feature-shell/README.md): Fix it, grade it and sell it again (today). The routes.
 - [today/feature-workshop-today](today/feature-workshop-today/README.md): Fix it, grade it and sell it again (today). The "workshop today" page.
-- [today/widget-workshop-load](today/widget-workshop-load/README.md): Fix it, grade it and sell it again (today). The "workshop load" widget.
 - [today/data-access](today/data-access/README.md): Fix it, grade it and sell it again (today). Loads, keeps and changes it.
 - [today/testing](today/testing/README.md): Fix it, grade it and sell it again (today). Fakes and sample data for tests.
 - [intake/feature-shell](intake/feature-shell/README.md): Fix it, grade it and sell it again (intake). The routes.
 - [intake/feature-items-taken-in](intake/feature-items-taken-in/README.md): Fix it, grade it and sell it again (intake). The "items taken in" page.
 - [intake/feature-take-in-an-item](intake/feature-take-in-an-item/README.md): Fix it, grade it and sell it again (intake). The "take in an item" page.
-- [intake/widget-waiting-items](intake/widget-waiting-items/README.md): Fix it, grade it and sell it again (intake). The "waiting items" widget.
 - [intake/data-access](intake/data-access/README.md): Fix it, grade it and sell it again (intake). Loads, keeps and changes it.
 - [intake/testing](intake/testing/README.md): Fix it, grade it and sell it again (intake). Fakes and sample data for tests.
 - [grading/feature-shell](grading/feature-shell/README.md): Fix it, grade it and sell it again (grading). The routes.
@@ -29,7 +27,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [estimates/feature-shell](estimates/feature-shell/README.md): Fix it, grade it and sell it again (estimates). The routes.
 - [estimates/feature-repair-estimates](estimates/feature-repair-estimates/README.md): Fix it, grade it and sell it again (estimates). The "repair estimates" page.
 - [estimates/feature-estimate-a-repair](estimates/feature-estimate-a-repair/README.md): Fix it, grade it and sell it again (estimates). The "estimate a repair" page.
-- [estimates/widget-estimates-to-approve](estimates/widget-estimates-to-approve/README.md): Fix it, grade it and sell it again (estimates). The "estimates to approve" widget.
 - [estimates/data-access](estimates/data-access/README.md): Fix it, grade it and sell it again (estimates). Loads, keeps and changes it.
 - [estimates/testing](estimates/testing/README.md): Fix it, grade it and sell it again (estimates). Fakes and sample data for tests.
 - [spare-parts/feature-shell](spare-parts/feature-shell/README.md): Fix it, grade it and sell it again (spare parts). The routes.
