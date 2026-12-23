@@ -1,12 +1,17 @@
 form {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: start;
   gap: calc(var(--space) * 3);
 }
 
 ds-form-field {
   flex: 1 1 12rem;
+}
+
+/* Next to the field, not to the example below it. */
+form button {
+  margin-block-start: calc(1lh + var(--space) * 1.5);
 }
 
 ds-alert {

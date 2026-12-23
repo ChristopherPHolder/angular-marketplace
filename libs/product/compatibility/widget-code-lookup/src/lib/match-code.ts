@@ -21,8 +21,10 @@ function isInArea(area: string, code: string): boolean {
   const ends = area.split(/\s*[-–]\s*/).map(plain);
   if (ends.length !== 2 || !ends[0] || !ends[1]) return isLike(area, code);
   const [from, to] = ends;
+  // Where letters follow, as in 1072 AB, areas often only name the digits.
+  const asked = /\p{L}/u.test(from + to) ? code : code.replace(/\p{L}.*$/u, '');
   // Only postcodes as long as these ones: 1011 isn't between 10100 and 10200.
-  return code.length === from.length && code >= from && code <= to;
+  return asked.length === from.length && asked >= from && asked <= to;
 }
 
 function isLike(written: string, code: string): boolean {
