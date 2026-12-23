@@ -216,6 +216,15 @@ async function writeRegistry() {
   for (const [file, content] of Object.entries(registry.files)) {
     await write(join(root, file), content);
   }
+  // An area that waits for later has nothing to say, not even in its settings.
+  for (const folder of globSync('libs/*/registration', { cwd: root })) {
+    const isNeeded = Object.keys(registry.files).some((file) =>
+      file.startsWith(`${folder}/`),
+    );
+    if (isNeeded) continue;
+    if (checkOnly) outOfStep.push(folder);
+    else rmSync(join(root, folder), { recursive: true });
+  }
   for (const folder of REGISTRY_FOLDERS) {
     for (const file of globSync(`${folder}/**/*.ts`, { cwd: root })) {
       if (registry.files[file]) continue;
