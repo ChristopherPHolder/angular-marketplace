@@ -9,6 +9,8 @@ import { ListRequest, Page } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Picture } from '@marketplace/core/media/util';
 import { Session } from '@marketplace/core/session/util';
+import { ArticleRepository } from '@marketplace/entities/article/data-access';
+import { Article } from '@marketplace/entities/article/model';
 import {
   MediaAssetLoader,
   MediaAssetRepository,
@@ -39,6 +41,7 @@ export interface EditedPicture {
 export class MediaStore {
   private readonly repository = inject(MediaAssetRepository);
   private readonly loader = inject(MediaAssetLoader);
+  private readonly articles = inject(ArticleRepository);
   private readonly market = inject(MarketStore);
   private readonly session = inject(Session);
   private readonly shown = new Set<ResourceRef<unknown>>();
@@ -61,6 +64,23 @@ export class MediaStore {
 
   file(id: () => string | undefined): ResourceRef<MediaAsset | undefined> {
     return this.follow(this.loader.one(id));
+  }
+
+  /** Articles with this file in them, so that nobody removes what is in use. */
+  articlesWith(
+    file: () => MediaAsset | undefined,
+  ): ResourceRef<readonly Article[] | undefined> {
+    return resource({
+      params: () => file()?.address.split('#')[0],
+      loader: async ({ params: address }) => {
+        const { items } = await this.articles.list({ pageSize: MOST });
+        // As it stands in the text of an article.
+        const written = JSON.stringify(address).slice(1, -1);
+        return items.filter((article) =>
+          JSON.stringify(article).includes(written),
+        );
+      },
+    });
   }
 
   /** With how much is in them, by name. */

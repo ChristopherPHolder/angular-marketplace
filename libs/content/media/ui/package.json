@@ -10,6 +10,7 @@
     "@marketplace/design-system/badge": "0.0.1",
     "@marketplace/design-system/checkbox": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/video": "0.0.1",
     "@marketplace/entities/media-asset/model": "0.0.1",
     "@marketplace/entities/media-asset/ui": "0.0.1",
     "@marketplace/toolkit/geometry": "0.0.1",

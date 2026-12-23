@@ -4,6 +4,11 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { Picture } from '@marketplace/core/media/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import {
+  ArticleRepositoryFake,
+  articleMother,
+  provideArticleRepositoryFake,
+} from '@marketplace/entities/article/testing';
+import {
   MediaAssetRepositoryFake,
   mediaAssetMother,
   provideMediaAssetRepositoryFake,
@@ -87,11 +92,32 @@ describe(MediaStore, () => {
     await expect.poll(banners).toHaveLength(2);
   });
 
+  it('finds the articles a file is in', async () => {
+    const { fake, store } = setup();
+    const file = await fake.get('demo:1');
+    TestBed.inject(ArticleRepositoryFake).setArticles([
+      articleMother.build({
+        id: 'demo:10',
+        body: [{ kind: 'picture', picture: picture(file.address) }] as never,
+      }),
+      articleMother.build({ id: 'demo:11', body: [], picture: undefined }),
+    ]);
+
+    const found = TestBed.runInInjectionContext(() =>
+      store.articlesWith(() => file),
+    );
+
+    await expect
+      .poll(() => found.value()?.map(({ id }) => id))
+      .toEqual(['demo:10']);
+  });
+
   function setup() {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
         provideSignedInUser({ id: 'demo:7', name: 'Edda', permissions: [] }),
+        provideArticleRepositoryFake(),
         provideMediaAssetRepositoryFake(),
       ],
     });
@@ -106,6 +132,7 @@ describe(MediaStore, () => {
         tags: [],
         alt: 'The pier',
         picture: before,
+        address: `/${name}`,
         original: undefined,
         uploadedAt: `2026-01-0${9 - number}T00:00:00.000Z`,
       });

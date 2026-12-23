@@ -1,10 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRoute,
-  convertToParamMap,
-  provideRouter,
-} from '@angular/router';
-import { of } from 'rxjs';
+import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { UPLOADED } from '@marketplace/core/media/testing';
@@ -16,6 +11,7 @@ import {
   film,
   image,
   provideMediaFakes,
+  provideRouteId,
 } from '@marketplace/content/media/testing';
 import { MediaAsset } from '@marketplace/entities/media-asset/model';
 import { MediaAssetRepositoryFake } from '@marketplace/entities/media-asset/testing';
@@ -137,10 +133,7 @@ describe(PictureEditorPage, () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        {
-          provide: ActivatedRoute,
-          useValue: { paramMap: of(convertToParamMap({ id: asset.id })) },
-        },
+        provideRouteId(asset.id),
         provideMediaFakes({ files: [asset] }),
         {
           provide: PictureMaker,
