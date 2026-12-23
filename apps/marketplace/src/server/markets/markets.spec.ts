@@ -10,7 +10,11 @@ import {
 } from '../testing/option-problems';
 import { readPlan } from '../testing/plan';
 import { expandModules } from '@marketplace/server/domains';
-import { MarketDefinition, markets } from '@marketplace/server/markets';
+import {
+  MarketDefinition,
+  WORK_PAGES,
+  markets,
+} from '@marketplace/server/markets';
 
 const named = markets.map((market) => ({
   name: market.configuration.name,
@@ -40,7 +44,9 @@ describe('demo markets', () => {
     const { modules, pages, navigation, catalog } = merge(market);
     const on = expandModules(modules);
 
-    const shown = [...Object.values(pages), ...Object.values(catalog)]
+    // Those are the same everywhere, and leave out what a market doesn't do.
+    const own = Object.entries(pages).filter(([page]) => !(page in WORK_PAGES));
+    const shown = [...own.map(([, page]) => page), ...Object.values(catalog)]
       .flatMap(({ slots = {} }) => Object.values(slots).flat())
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));
     const linked = navigation.flatMap(({ module }) => module ?? []);

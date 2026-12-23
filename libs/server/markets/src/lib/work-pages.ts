@@ -6,18 +6,21 @@ import { section, widget } from './page-parts';
  * sell. They work the same in every market, so every preset starts with them.
  * Whatever is about something a market doesn’t do, it leaves out by itself.
  */
-export const WORK_PAGES: ConfigurationLayer['pages'] = {
+export const WORK_PAGES = {
   'orders/overview/my-purchases': {
+    template: 'tabs',
     slots: {
       main: [section('stack', ['orders/overview/spending-summary'])],
     },
   },
   'orders/history/orders': {
+    template: 'tabs',
     slots: {
-      summary: [section('stack', ['orders/overview/waiting-for-you'])],
+      header: [section('stack', ['orders/overview/waiting-for-you'])],
     },
   },
   'orders/history/order': {
+    template: 'tabs',
     slots: {
       main: [
         section('stack', [
@@ -32,8 +35,9 @@ export const WORK_PAGES: ConfigurationLayer['pages'] = {
     },
   },
   'orders/delivery/track-delivery': {
+    template: 'tabs',
     slots: {
       main: [section('stack', ['orders/delivery/pickup-points'])],
     },
   },
-};
+} satisfies ConfigurationLayer['pages'];
