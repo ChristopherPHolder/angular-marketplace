@@ -21,6 +21,8 @@ export class NotificationPreferencesFake extends NotificationPreferences {
   readonly status = this.state.asReadonly();
 
   async change(changes: Partial<DeliveryPreferences>): Promise<void> {
+    // As with a backend, the page is drawn once more before the answer comes.
+    await new Promise((resolve) => setTimeout(resolve));
     if (this.fails) {
       this.fails = false;
       throw new Error('Not kept');

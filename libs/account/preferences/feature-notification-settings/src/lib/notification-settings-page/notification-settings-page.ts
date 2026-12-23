@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, linkedSignal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import {
@@ -44,6 +44,8 @@ import { TopicChoices } from '../topic-choices/topic-choices';
 })
 export class NotificationSettingsPage {
   protected readonly preferences = inject(NotificationPreferences);
+  /** Shows a choice at once, and takes it back when it couldn't be kept. */
+  protected readonly wishes = linkedSignal(this.preferences.current);
   protected readonly saving = new Attempt(
     'We couldn’t keep that, so everything is as before. Try it again in a moment.',
   );
@@ -52,7 +54,11 @@ export class NotificationSettingsPage {
     describePage(() => ({ title: 'What we write to you', isPrivate: true }));
   }
 
-  protected change(changes: Partial<DeliveryPreferences>): void {
-    void this.saving.run(() => this.preferences.change(changes));
+  protected async change(changes: Partial<DeliveryPreferences>): Promise<void> {
+    this.wishes.update((wishes) => ({ ...wishes, ...changes }));
+    const isKept = await this.saving.run(() =>
+      this.preferences.change(changes),
+    );
+    if (!isKept) this.wishes.set(this.preferences.current());
   }
 }

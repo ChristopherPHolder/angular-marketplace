@@ -11,28 +11,28 @@
             <ds-alert tone="danger">{{ problem | text }}</ds-alert>
           }
         </div>
-        @let wishes = preferences.current();
+        @let mine = wishes();
         <core-page-sections>
           <core-page-section name="topics" heading="About what, and where">
             <account-topic-choices
-              [channels]="wishes.channels"
+              [channels]="mine.channels"
               (channelsChange)="change({ channels: $event })"
             />
           </core-page-section>
           <core-page-section name="times" heading="When">
             <account-delivery-times
-              [preferences]="wishes"
+              [preferences]="mine"
               (chosen)="change($event)"
             />
           </core-page-section>
           <core-page-section name="break" heading="A break">
             <account-pause-choice
-              [until]="wishes.pausedUntil"
+              [until]="mine.pausedUntil"
               (chosen)="change({ pausedUntil: $event })"
             />
           </core-page-section>
           <core-page-section name="try" heading="Try it">
-            <account-delivery-preview [preferences]="wishes" />
+            <account-delivery-preview [preferences]="mine" />
           </core-page-section>
         </core-page-sections>
       }
