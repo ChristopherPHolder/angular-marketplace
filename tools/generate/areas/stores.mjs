@@ -1,4 +1,6 @@
 /** `<area>/<domain>/data-access`: the store, and what answers its actions. */
+import { planLibraries } from '../../map/libraries.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf, sideOf } from './domain.mjs';
@@ -33,10 +35,11 @@ export function dataAccessFiles(at) {
     prefix: at.prefix,
     parts: [...parts, ...handlers],
     testing: [
+      // Theirs first: `marketMother` is also a name in the configuration's.
+      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
       'core/api/testing',
       'core/configuration/testing',
       'core/storage/testing',
-      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
     ],
   });
 }
@@ -352,9 +355,33 @@ const storeField = (domain, used) =>
     : camel(used);
 
 /** Whether the store of a domain in the same area keeps a list. */
+const PLANNED = planLibraries();
+
+/** Whether the store of a used domain is there, under the usual name. */
+const canInject = (domain, used) => {
+  const path = `${domain.areaName}/${used}`;
+  return PLANNED.has(`${path}/data-access`) && !isHandWritten(path);
+};
+
 const canRefresh = (domain, used) => {
   const other = domainOf(`${domain.areaName}/${used}`);
-  return Boolean(other.main) && !SPECIAL_STORES[other.path];
+  return (
+    Boolean(other.main) &&
+    !SPECIAL_STORES[other.path] &&
+    !isHandWritten(other.path)
+  );
+};
+
+/** One written by hand may work in its own way. */
+const isHandWritten = (path) => {
+  const readme = new URL(
+    `../../../libs/${path}/data-access/README.md`,
+    import.meta.url,
+  );
+  return (
+    existsSync(readme) &&
+    !readFileSync(readme, 'utf8').includes('origin:generated')
+  );
 };
 
 export const constantOf = (name) =>
@@ -582,8 +609,8 @@ export const hasApiAround = (domain) =>
       one.asks ||
       one.keeps ||
       one.area.core.includes('reporting') ||
-      // Written by hand, with an address of its own.
-      one.path === 'automation/workflows',
+      // Written by hand, it may talk to the server in its own way.
+      isHandWritten(one.path),
   );
 
 function handlerParts(domain, action) {

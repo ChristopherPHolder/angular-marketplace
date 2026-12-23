@@ -190,6 +190,7 @@ export const OPENS = {
   'insurance.quote': 'insurance-quote',
   'transport.quote': 'transport-quote',
   'valuation.start': 'value-my-item',
+  'quote.start': 'ask-for-a-quote',
   'identity.confirm': 'confirm-identity',
   'company.switch': 'choose-a-company',
   'repricing.start': 'price-suggestions',

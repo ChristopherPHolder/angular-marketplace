@@ -1577,7 +1577,8 @@
           "uses": [],
           "entities": [],
           "asks": true,
-          "widgets": ["survey", "poll", "enquiry"]
+          "widgets": ["survey", "poll", "enquiry"],
+          "asks": true
         },
         {
           "name": "places",
@@ -1605,7 +1606,8 @@
           "widgets": ["figure row", "chart block"],
           "designs": {
             "chart block": ["line", "bars", "donut"]
-          }
+          },
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "shopfronts",
@@ -1768,7 +1770,9 @@
           "pages": ["find what suits me", "my result"],
           "widgets": ["needs quiz", "match score"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "configurator",
@@ -1783,6 +1787,7 @@
           ],
           "uses": [],
           "entities": ["listing"],
+          "asks": true,
           "signedInPages": ["my builds"]
         },
         {
@@ -1791,7 +1796,8 @@
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "bookings",
@@ -1825,7 +1831,8 @@
           "pages": ["drawing viewer"],
           "widgets": ["marked drawing", "dimensions", "floor plan"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "seating",
@@ -1833,7 +1840,8 @@
           "pages": ["choose your places"],
           "widgets": ["seat map", "view from the seat", "price zones"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "previews",
@@ -1846,7 +1854,8 @@
             "before and after"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "samples",
@@ -1859,7 +1868,8 @@
             "example gallery"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "places",
@@ -1872,14 +1882,17 @@
             "where it comes from"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "measurements",
           "pages": [],
           "widgets": ["measured curve", "benchmark", "what it saves"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "proof",
@@ -1892,7 +1905,8 @@
             "licence check"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "people",
@@ -1900,14 +1914,16 @@
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "seasons",
           "pages": [],
           "widgets": ["month calendar", "best period", "due dates"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "guidance",
@@ -1920,7 +1936,8 @@
             "warning"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true
         },
         {
           "name": "progress",
@@ -1928,7 +1945,9 @@
           "pages": ["follow it"],
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "asks": true,
+          "needs": ["charts"]
         },
         {
           "name": "sets",
@@ -1937,6 +1956,7 @@
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
           "entities": ["listing"],
+          "asks": true,
           "signedInPages": ["my collection"]
         }
       ]
@@ -3309,7 +3329,8 @@
           "pages": ["responsibility", "footprint calculator"],
           "widgets": ["climate progress"],
           "uses": ["home"],
-          "entities": ["metric", "article"]
+          "entities": ["metric", "article"],
+          "needs": ["charts"]
         },
         {
           "name": "product-tour",
@@ -3397,7 +3418,8 @@
           "pages": ["api explorer", "endpoint"],
           "widgets": ["try a request"],
           "uses": [],
-          "entities": ["api-key"]
+          "entities": ["api-key"],
+          "asks": true
         },
         {
           "name": "api-keys",
@@ -3916,7 +3938,8 @@
           "pages": ["ticket check", "entry gates"],
           "widgets": ["people inside"],
           "uses": ["events"],
-          "entities": ["ticket"]
+          "entities": ["ticket"],
+          "needs": ["charts"]
         },
         {
           "name": "programs",
@@ -4281,24 +4304,21 @@
           "pages": ["market health"],
           "widgets": ["metric tile", "live activity"],
           "uses": ["sales", "supply"],
-          "entities": ["metric", "market"],
-          "asks": false
+          "entities": ["metric", "market"]
         },
         {
           "name": "sales",
           "pages": ["market sales"],
           "widgets": ["market sales chart"],
           "uses": [],
-          "entities": ["metric", "order"],
-          "asks": false
+          "entities": ["metric", "order"]
         },
         {
           "name": "acquisition",
           "pages": ["acquisition", "acquisition channel"],
           "widgets": ["channel chart"],
           "uses": [],
-          "entities": ["metric"],
-          "asks": false
+          "entities": ["metric"]
         },
         {
           "name": "funnels",
@@ -4319,8 +4339,7 @@
           "pages": ["supply and demand"],
           "widgets": ["supply gauge"],
           "uses": [],
-          "entities": ["metric", "category"],
-          "asks": false
+          "entities": ["metric", "category"]
         },
         {
           "name": "cohorts",
@@ -4334,24 +4353,21 @@
           "pages": ["seller performance"],
           "widgets": ["top sellers"],
           "uses": ["sales"],
-          "entities": ["metric", "seller"],
-          "asks": false
+          "entities": ["metric", "seller"]
         },
         {
           "name": "widget-performance",
           "pages": ["widget performance"],
           "widgets": ["widget score"],
           "uses": ["funnels"],
-          "entities": ["metric", "market"],
-          "asks": false
+          "entities": ["metric", "market"]
         },
         {
           "name": "service-quality",
           "pages": ["quality of service"],
           "widgets": ["complaint rate"],
           "uses": [],
-          "entities": ["metric", "claim"],
-          "asks": false
+          "entities": ["metric", "claim"]
         },
         {
           "name": "dashboards",
@@ -4550,14 +4566,16 @@
           "pages": ["packages", "package"],
           "widgets": ["package usage"],
           "uses": [],
-          "entities": ["client"]
+          "entities": ["client"],
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "source-catalog",
           "pages": ["available sources"],
           "widgets": ["source popularity"],
           "uses": [],
-          "entities": ["source-connection"]
+          "entities": ["source-connection"],
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "releases",

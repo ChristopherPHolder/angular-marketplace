@@ -51,7 +51,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        52 |         80 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        33 |         54 |
 | [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        87 |         87 |
-| [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       186 |        267 |
+| [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
 | [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        62 |        108 |
 | [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        107 |
 | [`stores`](#stores)                                         | Running the company  |       10 |       21 |        8 |         1 |        60 |        102 |
@@ -74,7 +74,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`live`](#live)                                             | For everyone         |       10 |       18 |        5 |         1 |        54 |         92 |
 | [`venues`](#venues)                                         | Running the company  |       14 |       32 |        4 |         1 |        85 |        155 |
 | [`studio`](#studio)                                         | Running a market     |       21 |       55 |       22 |        22 |       139 |        292 |
-| [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        39 |         40 |
+| [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        53 |         40 |
 | [`operations`](#operations)                                 | Running a market     |       14 |       29 |        7 |         1 |        84 |        138 |
 | [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        35 |         46 |
 | [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
@@ -110,7 +110,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |         1 |       133 |        312 |
-| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2003 |
+| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2002 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
 | [Fields](components.md#fields)                              |                      |       34 |          |          |         1 |        35 |        238 |
@@ -120,17 +120,17 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        33 |            |
-| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,294** | **17,562** |
+| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,312** | **17,561** |
 
-The parts import each other 126,557 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 126,829 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2826 | A page opened by a route, or a few that always change together                   |
 | `widget`       |  1750 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   383 | Presentational components                                                        |
-| `data-access`  |   964 | State and API calls                                                              |
-| `testing`      |   941 | Fakes and sample data for the tests of other parts                               |
+| `data-access`  |   973 | State and API calls                                                              |
+| `testing`      |   950 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   818 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    75 | The names of what an area has, and where to load it                              |
 | `util`         |   223 | Types and plain functions                                                        |
