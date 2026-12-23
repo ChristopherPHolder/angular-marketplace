@@ -869,6 +869,10 @@ export function planLibraries() {
             ...((domain.core ?? []).includes('media')
               ? [core('media', 'data-access'), core('permissions', 'util')]
               : []),
+            // They let people choose one, for whoever asks.
+            ...((domain.core ?? []).includes('widgets')
+              ? [core('widgets', 'data-access')]
+              : []),
             // What a seller said about a listing is in its attributes.
             ...(domain.entities.includes('listing')
               ? [core('catalog', 'util')]

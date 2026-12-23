@@ -2855,6 +2855,7 @@
       "domains": [
         {
           "name": "home",
+          "later": true,
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
@@ -2868,19 +2869,54 @@
           "uses": [],
           "entities": ["article"],
           "util": true,
-          "parts": ["issue list", "publish panel", "search form"],
+          "parts": [
+            "article marks",
+            "issue list",
+            "publish panel",
+            "search form"
+          ],
           "core": ["session", "media", "permissions", "modules"],
-          "needs": ["media", "editor", "localization", "tables", "activity"]
+          "needs": [
+            "media",
+            "editor",
+            "localization",
+            "tables",
+            "activity",
+            "widgets"
+          ]
         },
         {
           "name": "page-builder",
           "pages": ["content pages", "page builder", "page preview"],
           "widgets": [],
-          "uses": ["media"],
-          "entities": ["article", "media-asset"]
+          "uses": ["articles"],
+          "shows": ["articles"],
+          "entities": ["article"],
+          "util": true,
+          "parts": ["page sketch", "page view", "section view"],
+          "needs": [
+            "configuration",
+            "media",
+            "editor",
+            "localization",
+            "tables",
+            "layout",
+            "widgets"
+          ]
+        },
+        {
+          "name": "pages",
+          "pages": ["page"],
+          "widgets": [],
+          "uses": [],
+          "shows": ["page-builder"],
+          "needs": ["localization"],
+          "entities": ["article"],
+          "access": "anyone"
         },
         {
           "name": "emails",
+          "later": true,
           "pages": ["email templates", "email editor", "test an email"],
           "widgets": [],
           "uses": ["media"],
@@ -2889,6 +2925,7 @@
         },
         {
           "name": "forms",
+          "later": true,
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
@@ -2929,6 +2966,7 @@
         },
         {
           "name": "calendar",
+          "later": true,
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
@@ -2937,8 +2975,10 @@
         },
         {
           "name": "approvals",
-          "pages": ["content to approve", "review content"],
-          "widgets": ["content to approve"],
+          "pages": [],
+          "laterPages": ["content to approve", "review content"],
+          "widgets": [],
+          "laterWidgets": ["content to approve"],
           "uses": ["articles"],
           "entities": ["article", "task"],
           "later": true,
@@ -2946,6 +2986,7 @@
         },
         {
           "name": "translation-desk",
+          "later": true,
           "pages": [
             "content to translate",
             "translate side by side",
@@ -2958,6 +2999,7 @@
         },
         {
           "name": "search-engines",
+          "later": true,
           "pages": ["search engine check", "page titles", "redirects"],
           "widgets": ["search engine score"],
           "uses": ["articles"],
@@ -3971,7 +4013,8 @@
           "widgets": ["widget picker"],
           "parts": ["placement form", "widget choice"],
           "uses": ["markets"],
-          "needs": ["configuration", "forms", "layout", "widgets"],
+          "core": ["widgets"],
+          "needs": ["configuration", "forms", "layout", "modules", "widgets"],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -5105,7 +5148,14 @@
       "group": "page",
       "purpose": "Finds, loads and renders a widget by name",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["configuration", "errors", "forms", "tracking", "modules"]
+      "uses": [
+        "actions",
+        "configuration",
+        "errors",
+        "forms",
+        "tracking",
+        "modules"
+      ]
     },
     {
       "name": "page-state",
@@ -6476,6 +6526,14 @@
       "from": "marketing/campaigns",
       "to": "content/media",
       "in": "widget-media-picker",
+      "permission": "view"
+    },
+    {
+      "via": "action",
+      "name": "widget.pick",
+      "from": "content/page-builder",
+      "to": "studio/widget-library",
+      "in": "widget-widget-picker",
       "permission": "view"
     },
     {

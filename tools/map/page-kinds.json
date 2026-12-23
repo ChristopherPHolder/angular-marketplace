@@ -616,6 +616,7 @@
   "content/page-builder/content-pages": "list",
   "content/page-builder/page-builder": "form",
   "content/page-builder/page-preview": "detail",
+  "content/pages/page": "detail",
   "content/emails/email-templates": "list",
   "content/emails/email-editor": "form",
   "content/emails/test-an-email": "form",
