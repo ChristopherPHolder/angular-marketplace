@@ -154,6 +154,7 @@ export const blocks: AreaBlocks = {
       module: 'community/forums',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'community/groups/group-card',

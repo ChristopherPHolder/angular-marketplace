@@ -30,7 +30,7 @@
     "It is up. We tell you when somebody answers.": "forums/feature-start-a-thread",
     "Kind": "forums/feature-start-a-thread",
     "Last message": "forums/feature-thread",
-    "Latest in the forums": "forums/widget-latest-threads",
+    "Latest in the forums": "registration",
     "Latest threads": "registration",
     "Listing": "forums/feature-thread",
     "Loading": "experts/feature-expert",
@@ -56,7 +56,7 @@
     "No people yet": "members/feature-member-directory",
     "No question has been answered yet": "experts/widget-expert-answer",
     "Nobody has joined yet": "groups/widget-group-card",
-    "Nobody has started a thread yet": "forums/widget-latest-threads",
+    "Nobody has started a thread yet": "registration",
     "Nothing here yet": "groups/feature-groups",
     "Oldest first": "forums/feature-forums",
     "People": "groups/feature-groups",
@@ -104,7 +104,7 @@
   },
   "studio": {
     "Heading": "experts/widget-expert-answer",
-    "How many at most": "forums/widget-latest-threads",
+    "How many at most": "stories/widget-story-strip",
     "Text of the link": "experts/widget-expert-answer",
     "When there is nothing to show": "experts/widget-expert-answer"
   }
