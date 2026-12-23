@@ -32,7 +32,11 @@ export const OWN_RECORDS: readonly OwnRecords[] = [
   { kind: 'question', label: 'Questions', theirs: ['askedById'] },
   { kind: 'claim', label: 'Problems with orders', theirs: ['openedById'] },
   { kind: 'case', label: 'Requests to our support', theirs: ['openedById'] },
-  { kind: 'abuse-report', label: 'Reports', theirs: ['reportedById'] },
+  {
+    kind: 'abuse-report',
+    label: 'What you reported',
+    theirs: ['reportedById'],
+  },
   { kind: 'notification', label: 'Notifications', theirs: ['recipientId'] },
   { kind: 'seller', label: 'Your shop', theirs: ['userId'] },
 ];
