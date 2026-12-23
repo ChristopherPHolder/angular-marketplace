@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/operations/fraud/feature-shell",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/editor/util": "0.0.1",
+    "@marketplace/core/layout/data-access": "0.0.1",
+    "@marketplace/core/permissions/data-access": "0.0.1",
+    "@marketplace/operations/fraud/feature-fraud-alerts": "0.0.1",
+    "@marketplace/operations/fraud/feature-fraud-case": "0.0.1",
+    "@marketplace/operations/fraud/feature-fraud-rules": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
