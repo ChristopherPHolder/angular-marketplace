@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-tag-shoppable-spots](feature-tag-shoppable-spots/README.md): Arrange what shoppers see and in what order (visual). The "tag shoppable spots" page.
 - [widget-top-image](widget-top-image/README.md): Arrange what shoppers see and in what order (visual). The "top image" widget.
 - [widget-spots-missing](widget-spots-missing/README.md): Arrange what shoppers see and in what order (visual). The "spots missing" widget.
-- [widget-fresh-looks](widget-fresh-looks/README.md): Arrange what shoppers see and in what order (visual). The "fresh looks" widget.
 - [data-access](data-access/README.md): Arrange what shoppers see and in what order (visual). Loads, keeps and changes it.
 - [testing](testing/README.md): Arrange what shoppers see and in what order (visual). Fakes and sample data for tests.
