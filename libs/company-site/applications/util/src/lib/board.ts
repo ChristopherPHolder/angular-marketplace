@@ -6,7 +6,7 @@ import {
 } from '@marketplace/entities/job-application/model';
 
 /** The way to a contract. Who said no or got a no isn't on the board any more. */
-const ON_THE_BOARD: readonly JobApplicationStatus[] = [
+export const ON_THE_BOARD: readonly JobApplicationStatus[] = [
   'new',
   'screening',
   'interview',

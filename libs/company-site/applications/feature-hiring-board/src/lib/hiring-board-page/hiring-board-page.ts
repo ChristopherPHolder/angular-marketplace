@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { Hiring } from '@marketplace/company-site/applications/data-access';
 import {
+  ON_THE_BOARD,
   boardOf,
   countLate,
 } from '@marketplace/company-site/applications/util';
@@ -69,9 +70,15 @@ export class HiringBoardPage {
   protected readonly address = injectListAddress({
     sort: 'updatedAt',
     filters: ['jobId'],
-    pageSize: 200,
+    pageSize: 100,
   });
-  protected readonly loaded = this.hiring.applicants(this.address.request);
+  protected readonly loaded = this.hiring.applicants(() => {
+    const request = this.address.request();
+    return {
+      ...request,
+      filters: { ...request.filters, status: ON_THE_BOARD.join(',') },
+    };
+  });
   private readonly found = computed(() =>
     this.loaded.hasValue() ? this.loaded.value().items : [],
   );
