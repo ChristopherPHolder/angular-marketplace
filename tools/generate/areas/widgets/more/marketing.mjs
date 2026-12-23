@@ -1,4 +1,6 @@
 /** `marketing`: how campaigns, coupons and games are doing. */
+import { spotlight } from '../../families/telling.mjs';
+import { worklist, tally, countdown } from '../../families/company-work.mjs';
 import { picker } from '../../families/choosing.mjs';
 import { collection } from '../../families/collection.mjs';
 import { checklist } from '../../families/reading.mjs';
@@ -53,5 +55,53 @@ export default {
     doc: 'Whether the price feeds answer.',
     title: 'Price feeds',
     empty: 'No feed is connected',
+  }),
+  'plan/running-campaigns': worklist({
+    entity: 'marketing-campaign',
+    doc: 'Campaigns that are out right now.',
+    title: 'Running campaigns',
+    empty: 'Nothing is running',
+    status: ['running'],
+    by: ['endsAt'],
+    as: 'table',
+  }),
+  'campaigns/campaign-result': tally({
+    entity: 'marketing-campaign',
+    doc: 'What campaigns spent, by channel.',
+    title: 'Spend by channel',
+    empty: 'No campaign ran',
+    by: ['channel'],
+    part: 'Channel',
+    value: 'Spent',
+    sum: ['spent'],
+  }),
+  'contests/running-contest': countdown({
+    entity: 'marketing-campaign',
+    doc: 'The time until the contest closes.',
+    title: 'Contest ends in',
+    empty: 'No contest is running',
+    when: ['endsAt'],
+    linkLabel: 'Have a look',
+    status: ['running'],
+  }),
+  'launches/launch-countdown': countdown({
+    entity: 'marketing-campaign',
+    doc: 'The time until the next launch.',
+    title: 'Next launch',
+    empty: 'No launch is planned',
+    when: ['startsAt'],
+    linkLabel: 'Have a look',
+    status: ['scheduled'],
+  }),
+  'partners/partner-link': spotlight({
+    entity: 'partner',
+    doc: 'A partner and where they are.',
+    title: 'Partner of the moment',
+    empty: 'There are no partners',
+    filters: "status: 'active'",
+    with: "status: 'active'",
+    words: '{{ one().about }}',
+    path: 'marketing/partners',
+    linkLabel: 'Open partner of the moment',
   }),
 };
