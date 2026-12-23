@@ -73,6 +73,25 @@ describe(makeWorld, () => {
     ).toEqual(new Set([{ value: 4.4, unit: 'mm' }, undefined]));
   });
 
+  it.each(['demo:1', 'demo:3'])(
+    'has orders of every kind for %s, who people sign in as',
+    (id) => {
+      const { orders } = makeWorld(homes, fixedClock().now());
+
+      const kinds = orders
+        .filter(({ buyerId }) => buyerId === id)
+        .map(({ status }) => status);
+      expect(kinds).toEqual(
+        expect.arrayContaining([
+          'placed',
+          'delivered',
+          'returned',
+          'cancelled',
+        ]),
+      );
+    },
+  );
+
   it('says what help somebody offers', () => {
     const trades = mergeConfiguration({
       market: 'trades',
