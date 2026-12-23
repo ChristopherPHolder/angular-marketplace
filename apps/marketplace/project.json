@@ -28,7 +28,7 @@
         "cwd": "apps/marketplace"
       }
     },
-    "build-cli": {
+    "build-legacy": {
       "executor": "@nx/angular:application",
       "dependsOn": [],
       "outputs": ["{options.outputPath}"],
@@ -80,11 +80,11 @@
         }
       }
     },
-    "build-incremental": {
+    "build-legacy-incremental": {
       "dependsOn": ["^build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx build-cli marketplace --buildLibsFromSource=false --outputStyle=static"
+        "command": "nx build-legacy marketplace --buildLibsFromSource=false --outputStyle=static"
       }
     },
     "serve": {
@@ -95,7 +95,7 @@
         "cwd": "apps/marketplace"
       }
     },
-    "serve-cli": {
+    "serve-legacy": {
       "continuous": true,
       "readyWhen": {
         "signal": true
@@ -104,25 +104,31 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "marketplace:build-cli:production"
+          "buildTarget": "marketplace:build-legacy:production"
         },
         "development": {
-          "buildTarget": "marketplace:build-cli:development"
+          "buildTarget": "marketplace:build-legacy:development"
         }
       }
     },
-    "serve-incremental": {
+    "serve-legacy-incremental": {
       "continuous": true,
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["^build", "watch-libs"],
+      "dependsOn": ["^build", "watch-libs-legacy"],
       "executor": "@angular/build:dev-server",
       "options": {
-        "buildTarget": "marketplace:build-cli:development,incremental"
+        "buildTarget": "marketplace:build-legacy:development,incremental"
       }
     },
     "test": {},
+    "test-legacy": {
+      "options": {
+        "buildTarget": "marketplace:build-legacy:development",
+        "tsConfig": "apps/marketplace/tsconfig.spec.json"
+      }
+    },
     "test-ssr": {
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
@@ -137,7 +143,7 @@
         "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
       }
     },
-    "watch-libs": {
+    "watch-libs-legacy": {
       "continuous": true,
       "executor": "nx:run-commands",
       "options": {

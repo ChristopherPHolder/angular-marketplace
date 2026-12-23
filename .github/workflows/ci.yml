@@ -62,7 +62,7 @@ jobs:
             memory: 20480
             swap: true
           - name: Build, libraries first
-            run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static
+            run: npx nx build-legacy-incremental marketplace --parallel=4 --outputStyle=static
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code
