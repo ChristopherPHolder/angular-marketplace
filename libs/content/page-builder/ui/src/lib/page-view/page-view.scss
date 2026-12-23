@@ -1,0 +1,104 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 10);
+  container-type: inline-size;
+}
+
+header {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+h1,
+header p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font: 700 clamp(1.75rem, 6cqi, 3.25rem) / 1.15 var(--font-heading);
+  text-wrap: balance;
+}
+
+header p {
+  max-inline-size: 60ch;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+core-media-image {
+  display: block;
+  overflow: hidden;
+  margin-block-start: calc(var(--space) * 2);
+  border-radius: var(--radius-card);
+}
+
+section {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.soft,
+.strong,
+.picture {
+  padding: clamp(calc(var(--space) * 5), 5cqi, calc(var(--space) * 14));
+  border-radius: var(--radius-card);
+}
+
+.soft {
+  background: var(--color-surface);
+}
+
+/* What is inside follows, because it asks for the same names. */
+.strong {
+  --color-text: var(--color-on-primary);
+  --color-text-muted: var(--color-on-primary);
+  --color-border: color-mix(in srgb, var(--color-on-primary) 40%, transparent);
+
+  background: var(--color-primary);
+  color: var(--color-text);
+}
+
+.picture {
+  --color-text: #fff;
+  --color-text-muted: #eee;
+
+  background:
+    linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 65%)),
+    var(--picture, none) center / cover #333;
+  color: var(--color-text);
+}
+
+.empty {
+  margin: 0;
+  padding: calc(var(--space) * 6);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Lies over the section, so that nothing in it is pressed by mistake. */
+button {
+  position: absolute;
+  inset: calc(var(--space) * -2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+  background: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  }
+
+  .current > & {
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}

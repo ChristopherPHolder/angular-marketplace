@@ -1,0 +1,71 @@
+:host {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 1.5);
+  overflow: hidden;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.section {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+  gap: calc(var(--space) * 1.5);
+  padding: calc(var(--space) * 1.5);
+  border-radius: 3px;
+}
+
+.soft {
+  background: var(--color-surface);
+}
+
+.strong {
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.picture.section {
+  background: color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+.part {
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+}
+
+i {
+  display: block;
+  border-radius: 2px;
+}
+
+.heading {
+  inline-size: 55%;
+  block-size: 5px;
+  background: var(--color-text);
+  opacity: 0.6;
+}
+
+.lines {
+  block-size: 11px;
+  background: repeating-linear-gradient(
+    var(--color-border) 0 3px,
+    transparent 3px 4px
+  );
+}
+
+.button {
+  inline-size: 25%;
+  block-size: 6px;
+  background: var(--color-primary);
+}
+
+i.picture {
+  block-size: 26px;
+  background: color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+
+.widget {
+  block-size: 20px;
+  border: 1px dashed var(--color-primary);
+}
