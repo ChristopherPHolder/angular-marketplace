@@ -32,3 +32,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [27](0027-widgets-share-through-the-page.md)    | Widgets share what somebody chose through their page           | Accepted |
 | [28](0028-one-library-per-area.md)              | One library per area                                           | Accepted |
 | [29](0029-every-test-once.md)                   | Every test once                                                | Accepted |
+| [30](0030-tests-in-contexts.md)                 | A context for every test file, not a process                   | Accepted |
