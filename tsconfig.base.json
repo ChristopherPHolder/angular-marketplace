@@ -3096,8 +3096,29 @@
       "@marketplace/services/inspections/util": [
         "./libs/services/inspections/util/src/index.ts"
       ],
+      "@marketplace/services/insurance/data-access": [
+        "./libs/services/insurance/data-access/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-insurance-quote": [
+        "./libs/services/insurance/feature-insurance-quote/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-my-policy": [
+        "./libs/services/insurance/feature-my-policy/src/index.ts"
+      ],
+      "@marketplace/services/insurance/feature-shell": [
+        "./libs/services/insurance/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/insurance/testing": [
+        "./libs/services/insurance/testing/src/index.ts"
+      ],
+      "@marketplace/services/insurance/ui": [
+        "./libs/services/insurance/ui/src/index.ts"
+      ],
       "@marketplace/services/insurance/util": [
         "./libs/services/insurance/util/src/index.ts"
+      ],
+      "@marketplace/services/insurance/widget-insurance-offer": [
+        "./libs/services/insurance/widget-insurance-offer/src/index.ts"
       ],
       "@marketplace/services/overview/data-access": [
         "./libs/services/overview/data-access/src/index.ts"
