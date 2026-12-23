@@ -12,6 +12,8 @@ form {
 
 button {
   justify-self: start;
+  /* A field keeps this much room below itself for what is wrong with it. */
+  margin-block-end: calc(var(--space) * 1.5);
 }
 
 ul {

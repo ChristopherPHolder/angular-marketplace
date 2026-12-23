@@ -10,22 +10,24 @@
     </core-page-heading>
     @if (team.hasValue()) {
       @let now = team.value();
-      <core-page-section name="members" heading="Who works here">
-        <selling-team-members
-          [team]="now"
-          [own]="user()?.permissions ?? []"
-          [personId]="user()?.id"
-          [canManage]="canManage()"
-        />
-      </core-page-section>
-      @if (canManage()) {
-        <core-page-section name="invite" heading="Ask somebody to help">
-          <selling-invite-somebody
+      <core-page-sections>
+        <core-page-section name="members" heading="Who works here">
+          <selling-team-members
             [team]="now"
             [own]="user()?.permissions ?? []"
+            [personId]="user()?.id"
+            [canManage]="canManage()"
           />
         </core-page-section>
-      }
+        @if (canManage()) {
+          <core-page-section name="invite" heading="Ask somebody to help">
+            <selling-invite-somebody
+              [team]="now"
+              [own]="user()?.permissions ?? []"
+            />
+          </core-page-section>
+        }
+      </core-page-sections>
     } @else if (isElsewhere()) {
       <ds-alert>{{
         'This market keeps its accounts somewhere else. Ask there who may work for your shop.'

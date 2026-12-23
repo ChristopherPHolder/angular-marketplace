@@ -1,8 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import {
-  CompanyRole,
-  CompanyTeam,
-} from '@marketplace/core/session/util';
+import { CompanyRole, CompanyTeam } from '@marketplace/core/session/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';

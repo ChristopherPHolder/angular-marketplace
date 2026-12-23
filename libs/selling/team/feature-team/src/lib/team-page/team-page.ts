@@ -4,6 +4,7 @@ import {
   PageHeading,
   PageLayout,
   PageSection,
+  PageSections,
   Slot,
 } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -34,6 +35,7 @@ const ELSEWHERE = 405;
     PageHeading,
     PageLayout,
     PageSection,
+    PageSections,
     Slot,
     TeamMembers,
     TextPipe,

@@ -1,10 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
-import {
-  CompanyMember,
-  CompanyTeam,
-} from '@marketplace/core/session/util';
+import { CompanyMember, CompanyTeam } from '@marketplace/core/session/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Badge } from '@marketplace/design-system/badge';

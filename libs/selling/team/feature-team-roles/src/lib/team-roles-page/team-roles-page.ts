@@ -5,6 +5,7 @@ import {
   PageHeading,
   PageLayout,
   PageSection,
+  PageSections,
   Slot,
 } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -30,12 +31,14 @@ import { RoleOverview } from '../role-overview/role-overview';
     PageHeading,
     PageLayout,
     PageSection,
+    PageSections,
     RoleForm,
     RoleOverview,
     Slot,
     TextPipe,
   ],
   templateUrl: './team-roles-page.html',
+  styleUrl: './team-roles-page.scss',
 })
 export class TeamRolesPage {
   private readonly permissions = inject(Permissions);
