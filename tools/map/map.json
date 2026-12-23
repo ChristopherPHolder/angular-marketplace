@@ -3089,9 +3089,21 @@
         {
           "name": "careers",
           "pages": ["open jobs", "job", "apply", "life at the company"],
-          "widgets": ["jobs near you"],
+          "widgets": [
+            "open jobs",
+            "job description",
+            "application form",
+            "how we hire",
+            "what you get",
+            "a week here",
+            "jobs like this"
+          ],
           "uses": ["home"],
-          "entities": ["job"]
+          "entities": ["job", "job-application"],
+          "arranged": ["open jobs", "job", "apply", "life at the company"],
+          "util": true,
+          "needs": ["forms", "seo"],
+          "core": ["seo", "navigation", "forms"]
         },
         {
           "name": "applications",

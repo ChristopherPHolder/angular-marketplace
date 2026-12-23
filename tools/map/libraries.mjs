@@ -825,6 +825,10 @@ export function planLibraries() {
             ...((domain.core ?? []).includes('forms')
               ? [core('forms', 'data-access')]
               : []),
+            // A list people can share: what they asked for is in the address.
+            ...((domain.core ?? []).includes('navigation')
+              ? [core('navigation', 'data-access')]
+              : []),
             // They ask the search engine, or read what is asked from the address.
             ...((domain.core ?? []).includes('search')
               ? [
