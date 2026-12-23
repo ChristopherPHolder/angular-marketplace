@@ -1,0 +1,66 @@
+<product-frame [of]="listing" [heading]="options.title" like="table">
+  <ng-template>
+    <table dsTable>
+      <thead>
+        <tr>
+          <th scope="col">{{ options.one | text }}</th>
+          <th scope="col">{{ 'Price for each' | text }}</th>
+          <th scope="col">{{ 'You save' | text }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.from) {
+          <tr
+            [class.now]="row.isNow"
+            [attr.aria-current]="row.isNow ? 'true' : null"
+          >
+            <th scope="row">
+              @if (!row.to) {
+                {{ 'From {count}' | text: { count: row.from | number } }}
+              } @else if (row.to === row.from) {
+                {{ row.from }}
+              } @else {
+                {{ row.from | number }}–{{ row.to | number }}
+              }
+            </th>
+            <td>{{ row.price | money }}</td>
+            <td>
+              @if (row.percent) {
+                {{ row.percent | amount: '%' }}
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div class="mine">
+      <ds-number-input
+        [value]="quantity()"
+        [min]="1"
+        [max]="most()"
+        [label]="'How many' | text"
+        [decreaseLabel]="'One less' | text"
+        [increaseLabel]="'One more' | text"
+        (valueChange)="take($event)"
+      />
+      <p role="status">
+        @if (total(); as total) {
+          <strong>{{ total | money }}</strong>
+        }
+      </p>
+      @if (next(); as next) {
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          (click)="take(next.count)"
+        >
+          {{ next.text }}
+        </button>
+      }
+    </div>
+    @if (options.note) {
+      <p class="note">{{ options.note | text }}</p>
+    }
+  </ng-template>
+</product-frame>
