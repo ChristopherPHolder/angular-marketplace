@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/product/compatibility/widget-space-check",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/product/basics/data-access": "0.0.1",
+    "@marketplace/product/basics/ui": "0.0.1",
+    "@marketplace/product/basics/util": "0.0.1",
+    "@marketplace/toolkit/units": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
