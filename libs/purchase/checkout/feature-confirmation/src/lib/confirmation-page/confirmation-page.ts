@@ -3,7 +3,8 @@ import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageLayout,
   RecordHeading,
   Slot,
@@ -34,9 +35,10 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     Alert,
-    CardGrid,
+    Arrangement,
     ConfirmationPageFacts,
     ConfirmationPageStory,
+    Each,
     LoadFailure,
     LoadingState,
     MoneyPipe,

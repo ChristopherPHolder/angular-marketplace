@@ -4,13 +4,12 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
-import { SavedForLaterCarousel } from '../saved-for-later-carousel/saved-for-later-carousel';
 import {
   SavedForLaterOptions,
   readSavedForLaterOptions,
 } from '../saved-for-later-options';
-import { SavedForLaterRows } from '../saved-for-later-rows/saved-for-later-rows';
 
 /** What somebody took out of the bag to think about. */
 @Component({
@@ -18,12 +17,35 @@ import { SavedForLaterRows } from '../saved-for-later-rows/saved-for-later-rows'
   imports: [
     EmptyState,
     ErrorMessage,
+    ListingCollection,
     LoadingState,
-    SavedForLaterCarousel,
-    SavedForLaterRows,
     TextPipe,
   ],
-  templateUrl: './saved-for-later-widget.html',
+  template: `@if (listings.hasValue()) {
+      @if (!shown().length) {
+        <ds-empty-state
+          [heading]="'You have kept nothing for later' | text"
+          [level]="3"
+        />
+      } @else {
+        @if (!label) {
+          <h2>{{ options.title | text }}</h2>
+        }
+        <entity-listing-collection
+          [like]="like"
+          [label]="options.title | text"
+          link="listing/details"
+          [listings]="shown()"
+        />
+      }
+    } @else if (listings.error()) {
+      <core-error-message
+        message="We couldn’t load the listings"
+        (retry)="listings.reload()"
+      />
+    } @else {
+      <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+    }`,
   styles: `
     :host {
       display: block;
@@ -52,4 +74,5 @@ export class SavedForLaterWidget {
       this.options.count,
     ),
   );
+  protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
 }
