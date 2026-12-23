@@ -27,14 +27,18 @@ export function piecesOf(
     .sort((a, b) => b.length - a.length)
     .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const found = new RegExp(
-    `(?<![\\p{L}\\d])(${words.join('|')})(?=(?:e?s)?(?![\\p{L}\\d]))`,
+    `(?<![\\p{L}\\d])((?:${words.join('|')})(?:e?s)?)(?![\\p{L}\\d])`,
     'giu',
   );
+  const nameOf = (word: string) =>
+    names.get(word) ??
+    names.get(word.replace(/s$/, '')) ??
+    names.get(word.replace(/es$/, ''));
   return text
     .split(found)
     .map((piece, index) =>
       index % 2
-        ? { text: piece, avoided: names.get(piece.toLowerCase()) }
+        ? { text: piece, avoided: nameOf(piece.toLowerCase()) }
         : { text: piece },
     )
     .filter((piece) => piece.text);

@@ -15,6 +15,13 @@ describe(piecesOf, () => {
     ]);
   });
 
+  it('marks the whole word when there are several of them', () => {
+    expect(piecesOf('almonds, oats', AVOIDED)).toEqual([
+      { text: 'almonds', avoided: 'Nuts' },
+      { text: ', oats' },
+    ]);
+  });
+
   it.each([
     ['coconut and nutmeg', []],
     ['almonds', ['Nuts']],
