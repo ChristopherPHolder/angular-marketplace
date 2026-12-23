@@ -112,12 +112,18 @@ for (const [name, parts] of partsOf) await writePackage(name, parts);
 await writePaths();
 tidyUp();
 
-problems.push(...findCircles((path) => path), ...findCircles(packageOf));
-if (checkOnly) problems.push(...findUnused(), ...findWrongSizes());
+problems.push(
+  ...findCircles((path) => path),
+  ...findCircles(packageOf),
+  ...findWrongSizes(),
+);
+if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
-console.log(`${paths.length} of ${plan.size} planned libraries exist`);
+console.log(
+  `${new Set(paths.map(packageOf)).size} libraries with ${paths.length} of ${plan.size} planned parts`,
+);
 if (problems.length || (checkOnly && outOfStep.length)) process.exitCode = 1;
 
 /**
