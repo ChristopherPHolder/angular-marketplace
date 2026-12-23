@@ -10,12 +10,11 @@ const COMPLETE: Partial<User> = {
   picture: { src: '/me.jpg', alt: '', width: 640, height: 640 },
   about: 'Restores wooden chairs since 1998.',
   city: 'Port Alder',
-  verified: true,
 };
 
 describe(ProfileCompletenessWidget, () => {
   it('leads to what is missing', async () => {
-    mountWidget({ ...COMPLETE, picture: undefined, verified: false });
+    mountWidget({ ...COMPLETE, picture: undefined, city: '' });
 
     const links = await screen.findAllByRole('link');
 
@@ -23,10 +22,10 @@ describe(ProfileCompletenessWidget, () => {
       links.map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
       ['Add a picture of you', '/wheels/account/profile'],
-      ['Show us that you are you', '/wheels/account/verification'],
+      ['Say where you are', '/wheels/account/profile'],
     ]);
     expect(screen.getByRole('meter').getAttribute('aria-valuetext')).toBe(
-      '2 of 4 done',
+      '1 of 3 done',
     );
   });
 

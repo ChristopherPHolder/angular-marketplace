@@ -40,11 +40,6 @@ const PARTS: Readonly<Record<ProfilePart, Step>> = {
     text: 'Say where you are',
     link: PROFILE,
   },
-  verified: {
-    done: { label: 'We know that you are you' },
-    text: 'Show us that you are you',
-    link: 'account/verification',
-  },
 };
 
 /** What makes others trust somebody, and what of it is still missing. */

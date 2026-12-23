@@ -234,7 +234,6 @@ export const account: Words = {
   'Set it up': 'Configurar',
   'Several people share this account': 'Varias personas comparten esta cuenta',
   'Show earlier ones': 'Mostrar anteriores',
-  'Show us that you are you': 'Demuéstranos que eres tú',
   'Sign in as one of these. Everything here is made up.':
     'Entra como una de estas personas. Aquí todo es inventado.',
   'Sign in with a code': 'Entrar con un código',
@@ -338,7 +337,6 @@ export const account: Words = {
   'We couldn’t reach our server. Try again.':
     'No hemos podido conectar con el servidor. Inténtalo de nuevo.',
   'We have news': 'Tenemos novedades',
-  'We know that you are you': 'Sabemos que eres tú',
   'We learn what to make better': 'Aprendemos qué mejorar',
   'We send you a code, and then you choose a new one.':
     'Te enviamos un código y después eliges una nueva.',
