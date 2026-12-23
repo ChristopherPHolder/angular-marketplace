@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { ENTITIES, entityOf } from '../generate/entities.mjs';
+import { waysOf } from '../generate/entities/ways.mjs';
 
 /** Everything we thought of, also what isn't built for now. */
 export const wholeMap = JSON.parse(
@@ -508,7 +510,12 @@ export function planLibraries() {
         library === 'ui'
           ? labelOnly
             ? ['label']
-            : [...map.entityViews, ...views]
+            : [
+                ...map.entityViews,
+                ...views,
+                // More ways to see it follow from what it is described with.
+                ...(ENTITIES[name] ? waysOf(entityOf(name)).all : []),
+              ]
           : [],
       );
     }
