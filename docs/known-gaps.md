@@ -4,7 +4,7 @@ What the demo doesn't do, or not well. We stopped adding to it on December 23, 2
 
 ## Kept only in memory
 
-The server forgets everything when it stops: orders, new shops and their teams, pricing rules, shipping profiles, fraud decisions and closed accounts.
+Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pricing rules, shipping profiles, fraud decisions and closed accounts. See [adopting](adopting.md#storage).
 
 ## Between areas
 
