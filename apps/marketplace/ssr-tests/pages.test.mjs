@@ -3,31 +3,15 @@
  * Angular draws pages only from a build. Run with `nx test-ssr marketplace`.
  */
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { after, test } from 'node:test';
+import { startServer } from '../built-server.mjs';
 
-const SERVER = fileURLToPath(
-  new URL('../../../dist/apps/marketplace/server/server.mjs', import.meta.url),
-);
-const PORT = 4390;
-const ORIGIN = `http://localhost:${PORT}`;
+const { origin: ORIGIN, stop } = await startServer();
 const PHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Mobile/15E148';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0';
 
-const server = spawn(process.execPath, [SERVER], {
-  env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1' },
-  stdio: ['ignore', 'pipe', 'inherit'],
-});
-
-before(() => once(server.stdout, 'data'));
-
-after(async () => {
-  server.kill('SIGTERM');
-  await once(server, 'exit');
-});
+after(stop);
 
 const get = async (path, headers = {}) => {
   const response = await fetch(`${ORIGIN}${path}`, {
