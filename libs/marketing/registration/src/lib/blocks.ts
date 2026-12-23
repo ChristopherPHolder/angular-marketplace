@@ -458,6 +458,7 @@ export const blocks: AreaBlocks = {
       module: 'marketing/plan',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/campaigns/campaign-result',
@@ -465,6 +466,7 @@ export const blocks: AreaBlocks = {
       module: 'marketing/campaigns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'marketing/newsletters/newsletter-result',
@@ -472,6 +474,7 @@ export const blocks: AreaBlocks = {
       module: 'marketing/newsletters',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/coupons/coupons-used',
@@ -479,6 +482,7 @@ export const blocks: AreaBlocks = {
       module: 'marketing/coupons',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/contests/running-contest',
@@ -528,6 +532,7 @@ export const blocks: AreaBlocks = {
       module: 'marketing/price-comparison',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},
