@@ -235,6 +235,7 @@ export const account: Words = {
   'Sending…': 'Enviando…',
   Sessions: 'Sesiones',
   'Set it up': 'Configurar',
+  'Several people share this account': 'Varias personas comparten esta cuenta',
   'Show earlier ones': 'Mostrar anteriores',
   'Show us that you are you': 'Demuéstranos que eres tú',
   'Sign in as one of these. Everything here is made up.':
@@ -282,6 +283,7 @@ export const account: Words = {
   'That didn’t work, and you still have your points. Try it again in a moment.':
     'No ha funcionado y conservas tus puntos. Inténtalo de nuevo en un momento.',
   'That doesn’t match. Have another look.': 'No coincide. Vuelve a mirarlo.',
+  'That takes more points': 'Para eso hacen falta más puntos',
   'That took a while. Confirm once more that it’s you.':
     'Ha pasado un rato. Confirma otra vez que eres tú.',
   'That took too long. Start again from the beginning.':
