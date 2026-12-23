@@ -14,6 +14,7 @@ import {
   LayoutKind,
   OptionsDeclaration,
   SLOT_NAMES,
+  Viewer,
   fitSlots,
 } from '@marketplace/core/layout/util';
 import {
@@ -107,6 +108,9 @@ export class LayoutsStore {
       : 'landing';
   });
   readonly places = computed(() => SLOT_NAMES[this.kind()]);
+
+  /** Who the previews are drawn for. */
+  readonly viewer = signal<Viewer>({});
 
   readonly frames = computed(() => this.layoutsOf('frame'));
   readonly arrangements = computed(() => this.layoutsOf('arrangement'));

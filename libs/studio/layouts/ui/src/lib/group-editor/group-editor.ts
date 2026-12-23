@@ -9,10 +9,11 @@ import {
 import {
   OF_THE_LISTING,
   Section,
+  Slots,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
 import { LayoutSettings } from '@marketplace/core/layout/ui';
-import { labelOf, toWords } from '@marketplace/core/layout/util';
+import { labelOf, toWords, whenInWords } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Badge } from '@marketplace/design-system/badge';
@@ -22,9 +23,12 @@ import { FormField } from '@marketplace/design-system/form-field';
 import { Icon } from '@marketplace/design-system/icon';
 import { Select } from '@marketplace/design-system/select';
 import { ArrangementParts } from '../arrangement-parts';
-import { Spot } from '../spots';
+import { Spot, canHoldGroups, duplicate, remove, replaceGroup } from '../spots';
 
-/** Widgets that stand together, how they are arranged, and in which order. */
+/**
+ * Widgets that stand together, how they are arranged, and in which order. A
+ * group can hold others, each with an editor of its own.
+ */
 @Component({
   selector: 'studio-group-editor',
   imports: [
@@ -54,9 +58,9 @@ export class GroupEditor {
   readonly removed = output<void>();
   readonly duplicated = output<void>();
   /** To choose one more. */
-  readonly added = output<void>();
-  /** The place of the widget somebody wants to change. */
-  readonly opened = output<number>();
+  readonly added = output<Spot>();
+  /** The widget or the group somebody wants to change. */
+  readonly opened = output<Spot>();
 
   protected readonly options = resource({
     params: () => ({
@@ -78,7 +82,9 @@ export class GroupEditor {
   );
   protected readonly name = computed(() =>
     this.texts.text('Group {number} in {place}', {
-      number: this.at().section + 1,
+      number: this.at()
+        .path.map((step) => step + 1)
+        .join('.'),
       place: this.texts.text(toWords(this.at().slot)),
     }),
   );
@@ -88,11 +94,24 @@ export class GroupEditor {
       name: this.texts.text(this.labelOf(placement)),
       at: { ...this.at(), index },
       isHidden: this.find(placement)?.isOff,
+      when: whenInWords(placement.when),
     })),
   );
   protected readonly end = computed(
     (): Spot => ({ ...this.at(), index: this.group().widgets.length }),
   );
+
+  protected readonly inside = computed(() =>
+    (this.group().sections ?? []).map((group, index) => ({
+      group,
+      at: this.placeInside(index),
+    })),
+  );
+  protected readonly nextInside = computed(() =>
+    this.placeInside(this.inside().length),
+  );
+  protected readonly canHoldGroups = computed(() => canHoldGroups(this.at()));
+  protected readonly when = computed(() => whenInWords(this.group().when));
 
   /** Options belong to an arrangement, so another one starts without. */
   protected arrange(arrange: string): void {
@@ -101,6 +120,31 @@ export class GroupEditor {
 
   protected change(changes: Partial<Section>): void {
     this.changed.emit({ ...this.group(), ...changes });
+  }
+
+  /** Those inside are changed like any group of a page. */
+  protected changeInside(index: number, group: Section): void {
+    this.within((slots, at) => replaceGroup(slots, at, group), index);
+  }
+
+  protected removeInside(index: number): void {
+    this.within(remove, index);
+  }
+
+  protected repeatInside(index: number): void {
+    this.within(duplicate, index);
+  }
+
+  private within(edit: (slots: Slots, at: Spot) => Slots, index: number): void {
+    const slot = 'inside';
+    const slots = { [slot]: this.group().sections ?? [] };
+    const sections = edit(slots, { slot, path: [index] })[slot];
+    this.change({ sections: sections.length ? sections : undefined });
+  }
+
+  private placeInside(index: number): Spot {
+    const { slot, path } = this.at();
+    return { slot, path: [...path, index] };
   }
 
   private labelOf(placement: WidgetPlacement): string {

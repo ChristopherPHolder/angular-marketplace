@@ -31,6 +31,23 @@
           }
         </select>
       </ds-form-field>
+      <section>
+        <h3>{{ 'Who sees this, and when' | text }}</h3>
+        <core-when-form
+          [when]="chosen.when"
+          [audiences]="parts().audiences()"
+          [listingTypes]="listingTypes()"
+          (changed)="set({ when: $event })"
+        />
+      </section>
+      <section>
+        <h3>{{ 'When it is missing' | text }}</h3>
+        <studio-fallback-form
+          [fallback]="chosen.fallback"
+          [parts]="parts()"
+          (changed)="set({ fallback: $event })"
+        />
+      </section>
     </div>
   } @else if (spot()) {
     <studio-widget-choice [widgets]="choices()" (chosen)="add($event)" />

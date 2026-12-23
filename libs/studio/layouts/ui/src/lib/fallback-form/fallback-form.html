@@ -1,0 +1,58 @@
+@if (isChoosing()) {
+  <studio-widget-choice
+    [widgets]="parts().widgets()"
+    (chosen)="choose($event)"
+  />
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    (click)="isChoosing.set(false)"
+  >
+    {{ 'Never mind' | text }}
+  </button>
+} @else {
+  @if (fallback(); as fallback) {
+    <p>
+      <strong>{{ label() | text }}</strong>
+      {{ 'takes its place.' | text }}
+    </p>
+    <details>
+      <summary>{{ 'How that looks' | text }}</summary>
+      <studio-placement-form
+        [placement]="fallback"
+        [designs]="block()?.designs ?? []"
+        [settings]="settings()"
+        (changed)="changed.emit($event)"
+      />
+    </details>
+  } @else {
+    <p>{{ 'Nothing is drawn, and the page closes the gap.' | text }}</p>
+  }
+  <div class="actions">
+    <button
+      dsButton
+      type="button"
+      variant="secondary"
+      size="small"
+      (click)="isChoosing.set(true)"
+    >
+      {{
+        (fallback() ? 'Choose another one' : 'Choose what takes its place')
+          | text
+      }}
+    </button>
+    @if (fallback()) {
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        (click)="changed.emit(undefined)"
+      >
+        {{ 'Nothing instead' | text }}
+      </button>
+    }
+  </div>
+}

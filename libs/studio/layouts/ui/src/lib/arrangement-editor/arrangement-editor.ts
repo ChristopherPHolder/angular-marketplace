@@ -17,6 +17,7 @@ import {
   Dropped,
 } from '@marketplace/design-system/drag-drop';
 import { ArrangementParts } from '../arrangement-parts';
+import { GroupDrawer } from '../group-drawer/group-drawer';
 import { GroupEditor } from '../group-editor/group-editor';
 import { Spot, canMove, duplicate, move, remove, replaceGroup } from '../spots';
 import { WidgetDrawer } from '../widget-drawer/widget-drawer';
@@ -27,7 +28,15 @@ import { WidgetDrawer } from '../widget-drawer/widget-drawer';
  */
 @Component({
   selector: 'studio-arrangement-editor',
-  imports: [Button, DropArea, DropPlace, GroupEditor, TextPipe, WidgetDrawer],
+  imports: [
+    Button,
+    DropArea,
+    DropPlace,
+    GroupDrawer,
+    GroupEditor,
+    TextPipe,
+    WidgetDrawer,
+  ],
   templateUrl: './arrangement-editor.html',
   styleUrl: './arrangement-editor.scss',
 })
@@ -45,8 +54,10 @@ export class ArrangementEditor {
   readonly locked = input(false);
   readonly changed = output<Slots>();
 
-  /** What somebody changes in the drawer, or where the next one goes. */
+  /** The widget somebody changes in the drawer, or where the next one goes. */
   protected readonly spot = signal<Spot | undefined>(undefined);
+  /** The group somebody names, or says who sees it. */
+  protected readonly group = signal<Spot | undefined>(undefined);
 
   protected readonly filled = computed(() =>
     this.places().map((name) => {
@@ -69,9 +80,9 @@ export class ArrangementEditor {
         })
       : `${name}: ${place}`;
 
-  /** Opens one of the widgets, for whoever found something about it. */
+  /** Opens one of the widgets or groups, for whoever found something about it. */
   open(spot: Spot): void {
-    this.spot.set(spot);
+    (spot.index === undefined ? this.group : this.spot).set(spot);
   }
 
   protected move({ item, place }: Dropped<Spot, Spot>): void {

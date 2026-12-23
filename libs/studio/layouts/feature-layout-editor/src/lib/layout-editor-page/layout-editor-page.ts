@@ -12,6 +12,7 @@ import {
   PageLayout,
   Slot,
 } from '@marketplace/core/layout/ui';
+import { PageClock } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -59,6 +60,7 @@ export class LayoutEditorPage {
 
   protected readonly store = inject(LayoutsStore);
   private readonly library = inject(WidgetLibraryStore);
+  private readonly clock = inject(PageClock);
   protected readonly places = viewChild.required(ArrangementEditor);
   protected readonly parts = arrangementParts();
   protected readonly notes = NOTES;
@@ -69,6 +71,7 @@ export class LayoutEditorPage {
     this.library.widgets()
       ? layoutHints(this.store.configuration().slots, {
           places: this.store.places(),
+          now: this.clock.now(),
           isKnown: (name) => this.library.find(name) !== undefined,
           isOn: (name) => {
             const widget = this.library.find(name);

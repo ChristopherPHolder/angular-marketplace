@@ -1,0 +1,57 @@
+<ds-drawer
+  [open]="group() !== undefined"
+  [heading]="'About this group' | text"
+  [closeLabel]="'Close' | text"
+  (openChange)="spot.set(undefined)"
+>
+  @if (group(); as group) {
+    <div class="group">
+      <ds-form-field
+        [label]="'What it is called' | text"
+        [help]="
+          'Only where the group around it has tabs, steps or folds' | text
+        "
+      >
+        <input
+          #label
+          dsInput
+          [value]="group.label ?? ''"
+          (change)="set({ label: label.value().trim() || undefined })"
+        />
+      </ds-form-field>
+      @if (isOutermost()) {
+        <ds-form-field
+          [label]="'On a phone' | text"
+          [help]="
+            'Only what people see moves. Somebody who uses a keyboard still comes to it in the order of this page.'
+              | text
+          "
+        >
+          <select
+            dsSelect
+            [value]="group.onPhone ?? ''"
+            (valueChange)="standOnPhone($event)"
+          >
+            @for (one of onPhone; track one.value) {
+              <option [value]="one.value">{{ one.label | text }}</option>
+            }
+          </select>
+        </ds-form-field>
+      }
+      <section>
+        <h3>{{ 'Who sees this, and when' | text }}</h3>
+        <core-when-form
+          [when]="group.when"
+          [audiences]="parts().audiences()"
+          [listingTypes]="listingTypes()"
+          (changed)="set({ when: $event })"
+        />
+      </section>
+    </div>
+    <ng-container ngProjectAs="[slot=actions]">
+      <button dsButton type="button" (click)="spot.set(undefined)">
+        {{ 'Done' | text }}
+      </button>
+    </ng-container>
+  }
+</ds-drawer>

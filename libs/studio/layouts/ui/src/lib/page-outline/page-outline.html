@@ -5,7 +5,11 @@
   >
     <h3>{{ place.label | text }}</h3>
     @for (section of place.sections; track $index) {
-      <p>{{ section.arrange | text }}</p>
+      <p>
+        @for (word of section.words; track $index) {
+          <span>{{ word | text }}</span>
+        }
+      </p>
       <ul>
         @for (widget of section.widgets; track $index) {
           <li>{{ widget | text }}</li>

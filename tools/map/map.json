@@ -3811,7 +3811,16 @@
             "choose a page template"
           ],
           "widgets": ["layout preview", "screen size preview"],
-          "parts": ["layout choice", "page outline"],
+          "parts": [
+            "arrangement editor",
+            "fallback form",
+            "group drawer",
+            "group editor",
+            "layout choice",
+            "page outline",
+            "viewer choice",
+            "widget drawer"
+          ],
           "uses": ["markets", "widget-library"],
           "needs": ["configuration", "layout", "widgets", "localization"],
           "shows": ["markets", "widget-library"],
@@ -4850,6 +4859,7 @@
         "frame layout",
         "section",
         "layout settings",
+        "when form",
         "record heading",
         "arrangement",
         "page skeleton",

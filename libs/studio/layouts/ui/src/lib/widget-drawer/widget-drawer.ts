@@ -5,9 +5,9 @@ import {
   input,
   model,
   output,
-  resource,
 } from '@angular/core';
 import { Slots, WidgetPlacement } from '@marketplace/core/configuration/util';
+import { WhenForm } from '@marketplace/core/layout/ui';
 import { labelOf, missingOnPage, toWords } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
@@ -20,14 +20,17 @@ import {
   WidgetChoice,
 } from '@marketplace/studio/widget-library/ui';
 import { ArrangementParts } from '../arrangement-parts';
+import { FallbackForm } from '../fallback-form/fallback-form';
 import {
   Spot,
   addWidget,
   duplicate,
+  groupAt,
   remove,
   replaceWidget,
   widgetAt,
 } from '../spots';
+import { settingsOf } from '../widget-settings';
 
 /** Chooses a widget for a place, then says how it looks there. */
 @Component({
@@ -35,10 +38,12 @@ import {
   imports: [
     Button,
     Drawer,
+    FallbackForm,
     FormField,
     PlacementForm,
     Select,
     TextPipe,
+    WhenForm,
     WidgetChoice,
   ],
   templateUrl: './widget-drawer.html',
@@ -53,6 +58,8 @@ export class WidgetDrawer {
   /** Every place of the template. */
   readonly places = input.required<readonly string[]>();
   readonly parts = input.required<ArrangementParts>();
+  /** Then something can be only for some kinds of listing. */
+  readonly forListings = input(false);
   readonly changed = output<Slots>();
 
   protected readonly placement = computed(() => {
@@ -65,17 +72,9 @@ export class WidgetDrawer {
       .widgets()
       .find(({ name }) => name === placement?.widget);
   });
-  private readonly read = resource({
-    params: () => {
-      const widget = this.placement()?.widget;
-      return widget === undefined ? undefined : { widget, parts: this.parts() };
-    },
-    // Nothing to choose is an answer too.
-    loader: async ({ params: { widget, parts } }) =>
-      (await parts.settingsOf(widget)) ?? null,
-  });
-  protected readonly settings = computed(() =>
-    this.read.hasValue() ? this.read.value() : undefined,
+  protected readonly settings = settingsOf(
+    () => this.placement()?.widget,
+    this.parts,
   );
   protected readonly choices = computed(() =>
     this.spot() && !this.placement() ? this.parts().widgets() : [],
@@ -99,6 +98,9 @@ export class WidgetDrawer {
       .map(({ label }) => this.texts.text(label))
       .join(', ');
   });
+  protected readonly listingTypes = computed(() =>
+    this.forListings() ? this.parts().listingTypes() : [],
+  );
   protected readonly toWords = toWords;
 
   /** Its form opens next, because most widgets have something to choose. */
@@ -107,8 +109,12 @@ export class WidgetDrawer {
     if (!spot) return;
     const slots = addWidget(this.slots(), spot, { widget });
     this.changed.emit(slots);
-    const widgets = slots[spot.slot][spot.section].widgets;
-    this.spot.set({ ...spot, index: widgets.length - 1 });
+    this.spot.set(lastIn(slots, spot));
+  }
+
+  protected set(changes: Partial<WidgetPlacement>): void {
+    const placement = this.placement();
+    if (placement) this.change({ ...placement, ...changes });
   }
 
   protected change(placement: WidgetPlacement): void {
@@ -135,9 +141,14 @@ export class WidgetDrawer {
     const spot = this.spot();
     const placement = this.placement();
     if (!spot || !placement || slot === spot.slot) return;
-    const target = { slot, section: 0 };
+    const target = { slot, path: [0] };
     const slots = addWidget(remove(this.slots(), spot), target, placement);
     this.changed.emit(slots);
-    this.spot.set({ ...target, index: slots[slot][0].widgets.length - 1 });
+    this.spot.set(lastIn(slots, target));
   }
 }
+
+const lastIn = (slots: Slots, spot: Spot): Spot => ({
+  ...spot,
+  index: (groupAt(slots, spot)?.widgets.length ?? 1) - 1,
+});

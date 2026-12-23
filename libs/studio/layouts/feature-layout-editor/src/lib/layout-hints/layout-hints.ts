@@ -18,14 +18,16 @@ import { WidgetLibraryStore } from '@marketplace/studio/widget-library/data-acce
         @for (row of rows(); track $index) {
           <li>
             {{ row.text }}
-            @if (row.isWidget) {
+            @if (row.isThere) {
               <button
                 dsButton
                 type="button"
                 variant="ghost"
                 size="small"
                 [attr.aria-label]="
-                  'Open {widget}' | text: { widget: row.widget }
+                  row.widget
+                    ? ('Open {widget}' | text: { widget: row.widget })
+                    : ('Open the group' | text)
                 "
                 (click)="opened.emit(row.spot)"
               >
@@ -49,13 +51,15 @@ import { WidgetLibraryStore } from '@marketplace/studio/widget-library/data-acce
 })
 export class LayoutHints {
   readonly hints = input.required<readonly LayoutHint[]>();
+  /** Those the template has. Elsewhere there is nothing to open. */
+  readonly places = input.required<readonly string[]>();
   readonly opened = output<Spot>();
 
   private readonly library = inject(WidgetLibraryStore);
   private readonly texts = inject(Texts);
 
   protected readonly rows = computed(() =>
-    this.hints().map(({ text, widget, slot, section, index }) => {
+    this.hints().map(({ text, widget, slot, path, index }) => {
       const label =
         widget === undefined
           ? ''
@@ -67,8 +71,8 @@ export class LayoutHints {
           place: this.texts.text(toWords(slot)),
         }),
         widget: name,
-        isWidget: index !== undefined,
-        spot: { slot, section, index },
+        isThere: this.places().includes(slot),
+        spot: { slot, path, index },
       };
     }),
   );

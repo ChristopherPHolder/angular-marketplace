@@ -40,6 +40,19 @@
         variant="ghost"
         size="small"
         iconOnly
+        [attr.aria-label]="
+          'Name of {widget}, and who sees it' | text: { widget: name() }
+        "
+        (click)="opened.emit(at())"
+      >
+        <ds-icon name="settings" />
+      </button>
+      <button
+        dsButton
+        type="button"
+        variant="ghost"
+        size="small"
+        iconOnly
         [attr.aria-label]="'Repeat {widget}' | text: { widget: name() }"
         (click)="duplicated.emit()"
       >
@@ -59,6 +72,21 @@
     </button>
   }
 </div>
+@if (group().label || group().onPhone || when().length) {
+  <p class="about">
+    @if (group().label; as label) {
+      <strong>{{ label | text }}</strong>
+    }
+    @for (one of when(); track one) {
+      <ds-badge size="small" tone="primary">{{ one | text }}</ds-badge>
+    }
+    @if (group().onPhone; as end) {
+      <ds-badge size="small">{{
+        (end === 'first' ? 'First on a phone' : 'Last on a phone') | text
+      }}</ds-badge>
+    }
+  </p>
+}
 @if (options.hasValue()) {
   @if (options.value(); as declaration) {
     <details>
@@ -95,7 +123,7 @@
           class="widget"
           type="button"
           [disabled]="locked()"
-          (click)="opened.emit($index)"
+          (click)="opened.emit(row.at)"
         >
           <span>{{ row.name }}</span>
           @if (row.placement.design; as design) {
@@ -105,6 +133,9 @@
             <ds-badge size="small">{{
               (only === 'phone' ? 'Phones only' : 'Large screens only') | text
             }}</ds-badge>
+          }
+          @for (one of row.when; track one) {
+            <ds-badge size="small" tone="primary">{{ one | text }}</ds-badge>
           }
           @if (row.isHidden) {
             <ds-badge size="small" tone="warning">{{
@@ -127,9 +158,55 @@
       type="button"
       variant="secondary"
       size="small"
-      (click)="added.emit()"
+      (click)="added.emit(at())"
     >
       {{ 'Add a widget' | text }}
     </button>
+  }
+  @if (canHoldGroups() && (inside().length || !locked())) {
+    <div class="inside" [class.empty]="!inside().length">
+      @for (one of inside(); track $index) {
+        @if (!locked()) {
+          <ds-drop-place
+            [place]="one.at"
+            [name]="
+              'as a group inside of {place}, number {number}'
+                | text: { place: name(), number: $index + 1 }
+            "
+          />
+        }
+        <studio-group-editor
+          [group]="one.group"
+          [at]="one.at"
+          [parts]="parts()"
+          [locked]="locked()"
+          (changed)="changeInside($index, $event)"
+          (removed)="removeInside($index)"
+          (duplicated)="repeatInside($index)"
+          (added)="added.emit($event)"
+          (opened)="opened.emit($event)"
+        />
+      }
+      @if (!locked()) {
+        <ds-drop-place
+          [place]="nextInside()"
+          [name]="
+            'as the last group inside of {place}' | text: { place: name() }
+          "
+        />
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          size="small"
+          [attr.aria-label]="
+            'Add a group inside of {place}' | text: { place: name() }
+          "
+          (click)="added.emit(nextInside())"
+        >
+          {{ 'Add a group inside' | text }}
+        </button>
+      }
+    </div>
   }
 }
