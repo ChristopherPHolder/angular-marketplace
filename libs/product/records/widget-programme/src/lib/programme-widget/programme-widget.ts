@@ -38,6 +38,9 @@ export class ProgrammeWidget {
     this.parts().reduce((sum, { items }) => sum + items.length, 0),
   );
 
+  /** Short enough to read without opening anything. */
+  protected readonly isShort = computed(() => this.count() <= 12);
+
   protected length(minutes: number): string {
     const hours = Math.floor(minutes / 60);
     const rest = Math.round(minutes % 60);
