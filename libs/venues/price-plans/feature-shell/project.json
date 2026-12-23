@@ -4,7 +4,7 @@
   "sourceRoot": "libs/venues/price-plans/feature-shell/src",
   "prefix": "venues",
   "projectType": "library",
-  "tags": ["layer:area", "type:shell", "scope:venues", "origin:generated"],
+  "tags": ["layer:area", "type:shell", "scope:venues"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

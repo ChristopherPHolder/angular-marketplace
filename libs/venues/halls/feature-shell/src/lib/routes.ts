@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { pageLayout } from '@marketplace/core/layout/data-access';
+import { unsavedGuard } from '@marketplace/core/editor/util';
 import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
@@ -33,6 +34,7 @@ export const routes: Routes = [
       {
         path: 'seating-plan-editor/:id',
         title: 'Seating plan editor',
+        canDeactivate: [unsavedGuard],
         resolve: { page: pageLayout('venues/halls/seating-plan-editor') },
         loadComponent: async () =>
           (

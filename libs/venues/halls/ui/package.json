@@ -3,6 +3,8 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/core": "^22.3.0",
+    "@marketplace/core/editor/ui": "0.0.1",
+    "@marketplace/core/editor/util": "0.0.1",
     "@marketplace/core/errors/util": "0.0.1",
     "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",

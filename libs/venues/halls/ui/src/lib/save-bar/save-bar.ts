@@ -1,4 +1,12 @@
-import { Component, booleanAttribute, input, output } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  inject,
+  input,
+  output,
+} from '@angular/core';
+import { LeaveQuestion } from '@marketplace/core/editor/ui';
+import { UnsavedWork } from '@marketplace/core/editor/util';
 import { Attempt } from '@marketplace/core/errors/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Alert } from '@marketplace/design-system/alert';
@@ -7,8 +15,9 @@ import { Button } from '@marketplace/design-system/button';
 /** Saves what somebody works on, always in reach, and warns before it is lost. */
 @Component({
   selector: 'venues-save-bar',
-  imports: [Alert, Button, TextPipe],
+  imports: [Alert, Button, LeaveQuestion, TextPipe],
   template: `
+    <core-leave-question />
     @if (saving().problem(); as problem) {
       <ds-alert tone="danger">{{ problem | text }}</ds-alert>
     } @else if (changed()) {
@@ -27,7 +36,6 @@ import { Button } from '@marketplace/design-system/button';
     </button>
   `,
   styleUrl: './save-bar.scss',
-  host: { '(window:beforeunload)': 'warn($event)' },
 })
 export class SaveBar {
   readonly saving = input.required<Attempt>();
@@ -39,7 +47,7 @@ export class SaveBar {
   readonly label = input('Save');
   readonly saved = output<void>();
 
-  protected warn(event: BeforeUnloadEvent): void {
-    if (this.changed()) event.preventDefault();
+  constructor() {
+    inject(UnsavedWork).watch(this.changed);
   }
 }
