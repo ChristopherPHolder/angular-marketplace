@@ -18,6 +18,7 @@ export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
 export type { MadeUpForm } from './lib/form-about';
 export * from './lib/developers';
 export * from './lib/fleet-staff';
+export * from './lib/planned-things';
 export { guideAbout } from './lib/guide-about';
 export type { MadeUpGuide } from './lib/guide-about';
 export {
