@@ -1,5 +1,7 @@
 /** What matters most about each of them, like ../entities/looks.mjs. */
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
+import { COMPANY_STOCK_LOOKS } from './stock-looks.mjs';
+
 export const COMPANY_LOOKS = {
   task: {
     subtitle: 'assigneeName',
@@ -68,4 +70,6 @@ export const COMPANY_LOOKS = {
 </span>`,
     },
   },
+
+  ...COMPANY_STOCK_LOOKS,
 };

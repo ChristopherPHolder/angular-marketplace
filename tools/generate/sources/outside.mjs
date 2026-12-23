@@ -9,8 +9,12 @@ const systems = new Map();
 async function systemOf(name, map) {
   if (!systems.has(name)) {
     const file = new URL(`./outside/${name}.mjs`, import.meta.url);
-    const system = existsSync(fileURLToPath(file)) ? (await import(file)).default : undefined;
-    const provides = map.sources.find((one) => one.name === name).provides.map((one) => one.split('/')[1]);
+    const system = existsSync(fileURLToPath(file))
+      ? (await import(file)).default
+      : undefined;
+    const provides = map.sources
+      .find((one) => one.name === name)
+      .provides.map((one) => one.split('/')[1]);
     systems.set(name, system && { ...system, provides });
   }
   return systems.get(name);

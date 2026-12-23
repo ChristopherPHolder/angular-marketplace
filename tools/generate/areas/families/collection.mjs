@@ -40,7 +40,7 @@ export function tableLook(at, entity, items, label = 'options().title') {
   const columns = columnsOf(entity, 3);
   const { variable } = entity;
   const path = detailPathFor(domainOf(at.domain), entity);
-  const title = `{{ item | ${variable}Title }}`;
+  const title = `{{ item | ${entity.propertyName}Title }}`;
   return {
     doc: 'Lines to compare, with the columns that say most.',
     template: `<ds-table-container [label]="${label} | text">
@@ -133,7 +133,7 @@ export const collection = family((at, say) => {
     one.again = `offered.reload(); ${plural}.reload()`;
     base.inputs = [{ ...base.inputs[0], value: 'others()' }];
     base.mount.context = "{ listingId: 'demo:4' }";
-    base.mount.emptySeed = `{ ${plural}: ${variable}Mother.list(4).slice(3) }`;
+    base.mount.emptySeed = `{ ${plural}: ${entity.propertyName}Mother.list(4).slice(3) }`;
   }
   if (say.where) {
     base.inputs = [{ ...base.inputs[0], value: 'shown()' }];
@@ -230,23 +230,29 @@ export const collection = family((at, say) => {
     skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
-    proof: say.proof ?? `${variable}Mother.list(1)[0].${title}`,
+    proof: say.proof ?? `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
     tests: [
       ...(say.moreTests ?? []),
       ...(say.tests ?? [
         `  it('shows no more than the market wants', async () => {
     mount${at.name}({ options: { count: 2 } });
 
-    await screen.findAllByText(${variable}Mother.list(1)[0].${title});
-    expect(screen.queryByText(${variable}Mother.list(3)[2].${title})).toBeNull();
+    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
+    expect(screen.queryByText(${sampleTitle(`${entity.propertyName}Mother.list(3)[2]`, title)})).toBeNull();
   });`,
         `  it('leaves the heading to a tab around it', async () => {
     mount${at.name}({ label: 'In a tab' });
 
-    await screen.findAllByText(${variable}Mother.list(1)[0].${title});
+    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
     expect(screen.queryByRole('heading', { name: ${quote(say.title)} })).toBeNull();
   });`,
       ]),
     ],
   };
 });
+
+/** The name of a sample in a test, also where it is made of several fields. */
+const sampleTitle = (item, title) =>
+  title.includes('{')
+    ? `\`${title.replace(/\{(\w+)\}/g, (_, field) => `\${${item}.${field}}`)}\``
+    : `${item}.${title}`;

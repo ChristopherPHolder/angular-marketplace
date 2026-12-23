@@ -7,6 +7,12 @@
       [level]="3"
     />
   } @else {
+    @if (ownPrice(); as own) {
+      <p class="own-price">
+        {{ own.label | text }}: <strong>{{ own.price | money }}</strong>
+        {{ '({percent}% off)' | text: { percent: own.percentOff } }}
+      </p>
+    }
     @switch (design) {
       @case ('sticky-bar') {
         <purchase-buy-box-sticky-bar

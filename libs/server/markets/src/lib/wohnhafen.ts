@@ -203,6 +203,12 @@ export const wohnhafen: MarketDefinition = {
               ...section('stack', ['discovery/saved/favourites-strip']),
               when: { signedIn: true },
             },
+            {
+              ...section('stack', [
+                'discovery/recommendations/picked-for-your-group',
+              ]),
+              when: { signedIn: true },
+            },
             section('stack', ['search/map-search/nearby-listings']),
             section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/categories/category-grid']),

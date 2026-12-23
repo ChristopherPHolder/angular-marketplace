@@ -57,6 +57,7 @@ import {
   system,
   text,
 } from './describe.mjs';
+import { readdirSync } from 'node:fs';
 import { camel, pascal } from './names.mjs';
 
 const DESCRIPTIONS = {
@@ -1724,6 +1725,12 @@ const DESCRIPTIONS = {
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */
+/** Further kinds of things, one file per group: `export default { '<entity>': { … } }`. */
+const more = new URL('./entities-more/', import.meta.url);
+for (const file of readdirSync(more).filter((name) => name.endsWith('.mjs'))) {
+  Object.assign(DESCRIPTIONS, (await import(new URL(file, more))).default);
+}
+
 export const ENTITIES = Object.fromEntries(
   Object.entries(DESCRIPTIONS).map(([name, description]) => [
     name,
@@ -1733,8 +1740,10 @@ export const ENTITIES = Object.fromEntries(
       typeName: pascal(name),
       /** `abuseReport` */
       propertyName: camel(name),
-      /** For a variable: `case` can't be one. */
-      variable: name === 'case' ? 'supportCase' : camel(name),
+      /** For a variable: `case` can't be one, and pages use `store` and `market` themselves. */
+      variable:
+        { case: 'supportCase', store: 'shop', market: 'tradingPlace' }[name] ??
+        camel(name),
       /** What a page about one passes to its widgets: `{ abuseReportId: 'demo:3' }`. */
       contextKey: `${camel(name)}Id`,
       ...description,

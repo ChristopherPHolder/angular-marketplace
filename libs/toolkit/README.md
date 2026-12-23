@@ -14,4 +14,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [geometry](geometry/README.md): Plain functions for geometry. No business meaning.
 - [hall-plan](hall-plan/README.md): Plain functions for hall plan. No business meaning.
 - [units](units/README.md): Plain functions for units. No business meaning.
+- [storage](storage/README.md): Plain functions for storage. No business meaning.
 - [testing](testing/README.md): Plain functions for testing. No business meaning.

@@ -16,9 +16,13 @@ import { EVENTS_LOOKS } from '../events/looks.mjs';
 import { MARKETING_LOOKS } from '../marketing/looks.mjs';
 import { CONTENT_LOOKS } from '../content/looks.mjs';
 import { PLATFORM_LOOKS } from '../platform/looks.mjs';
+import { FINANCE_AUCTION_LOOKS } from '../finance-auctions/looks.mjs';
+import { FLEET_STAFF_LOOKS } from '../fleet-staff/looks.mjs';
+import { PLANNED_LOOKS } from '../planned/looks.mjs';
 
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
-const unit = (name) => `number: { style: 'unit', unit: '${name}', unitDisplay: 'long' }`;
+const unit = (name) =>
+  `number: { style: 'unit', unit: '${name}', unitDisplay: 'long' }`;
 
 export const LOOKS = {
   user: {
@@ -31,7 +35,7 @@ export const LOOKS = {
       template: `@if ($.verified) {
   <span class="line good"><ds-icon name="shield" [size]="18" /> {{ 'Identity checked' | text }}</span>
 }
-<span class="line muted">{{ '{count} purchases' | text: { count: $.purchases } }}</span>`,
+<span class="line muted">{{ '{count} purchases' | text: { count: $.purchases ?? 0 } }}</span>`,
     },
   },
   address: {
@@ -692,4 +696,7 @@ code { font-size: 1.125em; letter-spacing: 0.08em; }`,
   ...MARKETING_LOOKS,
   ...CONTENT_LOOKS,
   ...PLATFORM_LOOKS,
+  ...FINANCE_AUCTION_LOOKS,
+  ...FLEET_STAFF_LOOKS,
+  ...PLANNED_LOOKS,
 };

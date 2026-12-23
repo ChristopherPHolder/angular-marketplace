@@ -1,12 +1,5 @@
 /** `blocks/places`: where the stores of a market are, and when they are open. */
-import {
-  block,
-  image,
-  join,
-  linked,
-  load,
-  words,
-} from '../families/block.mjs';
+import { block, image, join, linked, load, words } from '../families/block.mjs';
 import { plain } from '../code.mjs';
 import { flag, text } from '../options.mjs';
 
@@ -48,7 +41,10 @@ const storeLocator = block((at, { heading, openNow, openingHours }) => {
     ),
     mount: { ...loaded.mount, providers: ['provideApiClientFake()'] },
     testing: [...loaded.testing, 'core/maps/testing'],
-    proof: { by: 'Role', text: '\'button\', { name: /Eastmere store.*Harbour Street/ }' },
+    proof: {
+      by: 'Role',
+      text: "'button', { name: /Eastmere store.*Harbour Street/ }",
+    },
     tests: [
       `  it('puts the closest first', async () => {
     mount${at.name}();
@@ -128,9 +124,17 @@ const storeLocator = block((at, { heading, openNow, openingHours }) => {
       { name: 'stores', type: 'readonly NearbyStore[]', value: 'nearby()' },
       { name: 'services', type: 'readonly string[]', value: 'services()' },
       { name: 'service', type: 'string', value: 'service()' },
-      { name: 'from', type: '{ name: string; coordinates: Coordinates } | undefined', value: 'from()' },
+      {
+        name: 'from',
+        type: '{ name: string; coordinates: Coordinates } | undefined',
+        value: 'from()',
+      },
       { name: 'notFound', type: 'string', value: 'notFound()' },
-      { name: 'isRefused', type: 'boolean', value: "position.state() === 'refused'" },
+      {
+        name: 'isRefused',
+        type: 'boolean',
+        value: "position.state() === 'refused'",
+      },
     ],
     outputs: [
       { name: 'looked', type: 'string', call: 'look($event)' },

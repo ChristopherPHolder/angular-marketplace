@@ -1,0 +1,40 @@
+<core-page-layout page="operations/personalisation/group">
+  <ng-template coreSlot="main">
+    @if (group(); as group) {
+      <core-page-heading [heading]="group.label" />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger" role="alert">{{ problem | text }}</ds-alert>
+      }
+      <form (submit)="saveMembers($event)">
+        <label>
+          {{ 'People, one id per line' | text }}
+          <textarea
+            rows="5"
+            [disabled]="!mayChange()"
+            [value]="members()"
+            (input)="members.set($any($event.target).value)"
+          ></textarea>
+        </label>
+        @if (mayChange()) {
+          <button dsButton size="small" type="submit">
+            {{ 'Save people' | text }}
+          </button>
+        }
+      </form>
+      <operations-layer-editor
+        [values]="group.values"
+        [isReadOnly]="!mayChange()"
+        (changed)="change($event)"
+      />
+    } @else if (overview.error()) {
+      <core-load-failure
+        [error]="overview.error()"
+        (retry)="overview.reload()"
+      />
+    } @else if (overview.hasValue()) {
+      <core-page-heading heading="This group doesn’t exist" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

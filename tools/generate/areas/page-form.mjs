@@ -14,7 +14,8 @@ import { createVerb, many } from './stores.mjs';
 import { pascal } from '../names.mjs';
 
 const TYPES = { text: 'text', long: 'long-text', yes: 'yes-no' };
-const said = (value) => value.replaceAll("'", '’');
+// A form whose description says nothing about its button saves.
+const said = (value = 'Save') => value.replaceAll("'", '’');
 
 function schemaField(field) {
   return `{ name: '${field.name}', label: ${JSON.stringify(said(field.label))}, type: '${TYPES[field.type] ?? field.type}'${field.required ? ', required: true' : ''}${field.min === undefined ? '' : `, min: ${field.min}`}${field.max === undefined ? '' : `, max: ${field.max}`}${field.unit ? `, unit: '${field.unit}'` : ''}${
@@ -161,7 +162,7 @@ function pagePart(at) {
     ? `return this.flow.send(() => this.store.keep('${page.slug}', this.flow.answers()));`
     : isChange
       ? `return this.flow.send(async () => {
-      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, this.${entity.variable}.value()?.${moneyOf(entity).name}.currency ?? 'EUR'` : ''});
+      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, ${moneyOf(entity) ? `this.${entity.variable}.value()?.${moneyOf(entity).name}.currency ?? ` : ''}'EUR'` : ''});
       this.${entity.variable}.set(await this.store.change(this.id(), changes));
     });`
       : isEntity
@@ -220,6 +221,12 @@ export const moneyOf = (entity) =>
   entity.fields.find(
     ({ kind, optional, system }) => kind === 'money' && !optional && !system,
   );
+/** Where the currency of one that is there already can be read. */
+const currencyField = (entity) =>
+  (
+    moneyOf(entity) ??
+    entity.fields.find(({ kind, system }) => kind === 'money' && !system)
+  ).name;
 export const usesCurrency = (entity) =>
   entity.fields.some(({ kind, system }) => kind === 'money' && !system);
 
@@ -318,7 +325,7 @@ function specPart(at) {
       .find(({ type, required: must }) => type === 'text' && must);
     tests.push(`it('starts with what is there, and changes it', async () => {
     openPage();
-    await expect.poll(() => (screen.queryByLabelText(/^${field.label}/) as HTMLInputElement | null)?.value).toBe(ONE.${field.name});
+    await expect.poll(() => (screen.queryByLabelText(/^${field.label}(?!\\s*\\w)/) as HTMLInputElement | null)?.value).toBe(ONE.${field.name});
 
     await fillInForm({ ${JSON.stringify(field.label)}: 'Something better' });
     ${press(page.submit)}

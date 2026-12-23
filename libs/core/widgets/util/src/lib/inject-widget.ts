@@ -4,6 +4,8 @@ import { PageContext } from './widget-definition';
 
 /** What a widget was placed with. It never changes: a new placement is a new widget. */
 export interface PlacedWidget<O extends object = Options> {
+  /** Its name in the registry. */
+  readonly name?: string;
   readonly design: string | undefined;
   readonly options: Partial<O>;
   readonly context: PageContext;

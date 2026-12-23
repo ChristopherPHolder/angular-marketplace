@@ -77,7 +77,12 @@ export function jobProblem({ status, payFrom, payTo, tasks, publishedAt, closesA
 
   'job-application': {
     types: ['ApplicationScore'],
-    exports: ['applicationProblem', 'averageScore', 'daysWaiting', 'isAnswerLate'],
+    exports: [
+      'applicationProblem',
+      'averageScore',
+      'daysWaiting',
+      'isAnswerLate',
+    ],
     code: `
 const DAY = 86_400_000;
 /** Everybody gets an answer within so many days. */

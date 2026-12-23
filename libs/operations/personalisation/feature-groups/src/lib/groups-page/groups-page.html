@@ -1,0 +1,106 @@
+<core-page-layout page="operations/personalisation/groups">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Personalisation"
+      intro="What everybody starts with, what groups get, and what one person has."
+    />
+    @if (saving.problem(); as problem) {
+      <ds-alert tone="danger" role="alert">{{ problem | text }}</ds-alert>
+    }
+    @if (overview.hasValue()) {
+      <section>
+        <h2>{{ 'Groups' | text }}</h2>
+        <p>
+          {{ 'Of two groups, the one further down wins.' | text }}
+        </p>
+        <ul>
+          @for (group of overview.value()!.groups; track group.id) {
+            <li>
+              <a
+                dsLink
+                [coreMarketLink]="
+                  'operations/personalisation/group/' + group.id
+                "
+              >
+                {{ group.label }}
+              </a>
+              <span>{{
+                '{count} people' | text: { count: group.members.length }
+              }}</span>
+              @if (mayChange()) {
+                <button
+                  dsButton
+                  variant="ghost"
+                  size="small"
+                  type="button"
+                  [attr.aria-label]="
+                    'Delete {name}' | text: { name: group.label }
+                  "
+                  (click)="remove(group.id)"
+                >
+                  ✕
+                </button>
+              }
+            </li>
+          } @empty {
+            <li>{{ 'No groups yet.' | text }}</li>
+          }
+        </ul>
+        @if (mayChange()) {
+          <form (submit)="create($event)">
+            <label>
+              {{ 'Name of a new group' | text }}
+              <input
+                type="text"
+                maxlength="60"
+                [value]="label()"
+                (input)="label.set($any($event.target).value)"
+              />
+            </label>
+            <button dsButton size="small" type="submit">
+              {{ 'Add group' | text }}
+            </button>
+          </form>
+        }
+      </section>
+
+      <section>
+        <h2>{{ 'One person' | text }}</h2>
+        <label>
+          {{ 'Their id, such as demo:1' | text }}
+          <input
+            type="text"
+            [value]="person()"
+            (input)="person.set($any($event.target).value.trim())"
+          />
+        </label>
+        @if (person()) {
+          <a
+            dsLink
+            [coreMarketLink]="
+              'operations/personalisation/person-settings/' + person()
+            "
+          >
+            {{ 'Show what they get' | text }}
+          </a>
+        }
+      </section>
+
+      <section>
+        <h2>{{ 'Everybody, to start with' | text }}</h2>
+        <operations-layer-editor
+          [values]="overview.value()!.market"
+          [isReadOnly]="!mayChange()"
+          (changed)="change($event)"
+        />
+      </section>
+    } @else if (overview.error()) {
+      <core-load-failure
+        [error]="overview.error()"
+        (retry)="overview.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

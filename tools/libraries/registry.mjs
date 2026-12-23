@@ -256,26 +256,21 @@ export const layoutOptions: Readonly<
 > = {${options.join(',\n')}};
 `;
 
+  const surfaces = map.fields.surfaces.map((surface) => ({
+    surface: slug(surface),
+    suffix: pascal(surface),
+  }));
   const fields = map.fields.types.flatMap((type) => {
     const library = `fields/${slug(type)}`;
-    const surfaces = map.fields.surfaces.map((surface) => ({
-      surface: slug(surface),
-      name: pascal(type) + pascal(surface),
-    }));
-    if (!surfaces.every(({ name }) => has(library, name))) return [];
-    const loads = surfaces.map(
-      ({ surface, name }) => `'${surface}': ${load(library, name)}`,
-    );
-    return [`{ type: '${slug(type)}', load: { ${loads} } }`];
+    const name = pascal(type);
+    if (!surfaces.every(({ suffix }) => has(library, name + suffix))) return [];
+    return [
+      `field('${slug(type)}', '${name}', () => import('${importPathOf(library)}'))`,
+    ];
   });
   files[`${FIELDS}/index.ts`] =
     `${HEADER}export { fields } from './lib/fields';\n`;
-  files[`${FIELDS}/lib/fields.ts`] = list(
-    'fields',
-    'FieldDefinition',
-    '@marketplace/core/catalog/util',
-    fields,
-  );
+  files[`${FIELDS}/lib/fields.ts`] = fieldsFile(surfaces, fields);
 
   const imports = [];
   const sources = map.sources.flatMap(({ name: source, provides }) =>
@@ -367,6 +362,32 @@ export const domains: readonly Domain[] = [${facts.join(',\n')}];
 `;
 
   return { files, problems };
+}
+
+/**
+ * All of this is in the first download, and there is one line more for every
+ * type of field. So the surfaces are listed once, not once per type.
+ */
+function fieldsFile(surfaces, entries) {
+  return `${HEADER}import { Type } from '@angular/core';
+import { FieldDefinition } from '@marketplace/core/catalog/util';
+
+/** A field's components are named by its type and the surface, such as \`TextFilter\`. */
+function field(
+  type: string,
+  name: string,
+  library: () => Promise<Record<string, unknown>>,
+): FieldDefinition {
+  const load = (surface: string) => async () =>
+    (await library())[name + surface] as Type<unknown>;
+  return {
+    type,
+    load: {${surfaces.map(({ surface, suffix }) => `'${surface}': load('${suffix}')`).join(',\n')}},
+  };
+}
+
+export const fields: readonly FieldDefinition[] = [${entries.join(',\n')}];
+`;
 }
 
 function list(name, type, from, entries) {

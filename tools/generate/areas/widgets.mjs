@@ -1,4 +1,5 @@
 /** `<area>/<domain>/widget-<widget>`: what `widgets/<area>.mjs` says about it, put together. */
+import { readdirSync } from 'node:fs';
 import { pascal, slug } from '../names.mjs';
 import { designsOf, map } from '../../map/libraries.mjs';
 import { widgetLibrary } from './widget.mjs';
@@ -22,6 +23,14 @@ const AREAS = {
   insights: INSIGHTS,
   blocks: BLOCKS,
 };
+
+/** Further areas, one file each: `widgets/more/<area>.mjs` with `export default { … }`. */
+const more = new URL('./widgets/more/', import.meta.url);
+for (const file of readdirSync(more).filter((one) => one.endsWith('.mjs'))) {
+  const area = file.slice(0, -'.mjs'.length);
+  const { default: described } = await import(new URL(file, more));
+  AREAS[area] = { ...AREAS[area], ...described };
+}
 
 export function widgetFiles({ plan, path, prefix, area, domain, name }) {
   const [, domainName] = domain.split('/');

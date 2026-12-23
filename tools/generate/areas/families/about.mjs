@@ -120,7 +120,7 @@ export function about(
         empty &&
         without &&
         `{ ${plural}: [{ ...${variable}, ${without} }] }`,
-      fixtures: `const ${variable} = ${variable}Mother.build({ id: 'demo:1'${changes ? `, ${changes}` : ''} });`,
+      fixtures: `const ${variable} = ${entity.propertyName}Mother.build({ id: 'demo:1'${changes ? `, ${changes}` : ''} });`,
     },
     testing: [
       testingOf(at),
@@ -177,7 +177,7 @@ export function several(
       seed: seedOf(
         at,
         seed ??
-          `{ ${plural}: ${variable}Mother.list(4${changes ? `, { ${changes} }` : ''})${others ? `, ${others}` : ''} }`,
+          `{ ${plural}: ${entity.propertyName}Mother.list(4${changes ? `, { ${changes} }` : ''})${others ? `, ${others}` : ''} }`,
       ),
       repository: `${typeName}RepositoryFake`,
       emptySeed: `{ ${plural}: [] }`,

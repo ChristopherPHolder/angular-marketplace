@@ -11,6 +11,7 @@ import {
   presets as allPresets,
 } from '@marketplace/server/markets';
 import { OpenMarket } from '@marketplace/server/open-market';
+import { Records } from '@marketplace/toolkit/storage';
 import { summarize, summary } from './summarize';
 
 const presets = Object.values(allPresets);
@@ -28,13 +29,36 @@ export interface MarketListOptions {
   readonly markets: Map<string, OpenMarket>;
   /** Makes it run. */
   readonly start: (definition: MarketDefinition) => OpenMarket;
+  /** Where the markets opened here are kept, to open them again. */
+  readonly saved?: Records<NewMarket>;
+}
+
+/**
+ * A market that starts from a preset and does business like one that runs, or
+ * nothing when one of the two isn't there.
+ */
+export function openNewMarket(
+  wanted: NewMarket,
+  { markets, start }: Pick<MarketListOptions, 'markets' | 'start'>,
+): OpenMarket | undefined {
+  const like = markets.get(wanted.like);
+  const preset = presets.find(({ name }) => name === wanted.preset);
+  if (!like || !preset) return undefined;
+  const market = start(defineMarket(wanted, preset, like));
+  markets.set(wanted.market, market);
+  return market;
 }
 
 /** `/markets` and `/presets`: every market of this server, and what new ones start from. */
 export const marketListRoutes: FastifyPluginAsync<MarketListOptions> = async (
   app,
-  { markets, start },
+  { markets, start, saved },
 ) => {
+  // In the order they were opened: one may be like an earlier one.
+  for (const [address, wanted] of saved?.entries() ?? []) {
+    if (!markets.has(address)) openNewMarket(wanted, { markets, start });
+  }
+
   app.get(
     '/markets',
     { schema: { response: { 200: { type: 'array', items: summary } } } },
@@ -53,13 +77,11 @@ export const marketListRoutes: FastifyPluginAsync<MarketListOptions> = async (
       if (markets.has(body.market)) {
         throw new HttpError(409, 'There is a market at this address already');
       }
-      const like = markets.get(body.like);
-      const preset = presets.find(({ name }) => name === body.preset);
-      if (!like || !preset) {
+      const market = openNewMarket(body, { markets, start });
+      if (!market) {
         throw new HttpError(400, 'Nothing to start this market from');
       }
-      const market = start(defineMarket(body, preset, like));
-      markets.set(body.market, market);
+      saved?.set(body.market, body);
       return reply.code(201).send(summarize(market));
     },
   );

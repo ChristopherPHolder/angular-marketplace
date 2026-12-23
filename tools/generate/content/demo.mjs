@@ -90,18 +90,43 @@ export const CONTENT_DEMO_ENTITIES = {
       known.add(slug);
       return slug;
     }`,
-    from: ['MADE_UP_ARTICLES', 'articleAbout', 'draw', 'guideAbout', 'guideBlocks'],
-    types: [`import { articleStamp } from '@marketplace/entities/article/model';`],
+    from: [
+      'MADE_UP_ARTICLES',
+      'articleAbout',
+      'draw',
+      'guideAbout',
+      'guideBlocks',
+    ],
+    types: [
+      `import { articleStamp } from '@marketplace/entities/article/model';`,
+    ],
     settle: {
-      publishedAt: "item.publishedAt ?? (item.status === 'published' ? demo.at(0) : undefined)",
-      changes: 'item.changes && articleStamp(item.changes) !== articleStamp(item) ? item.changes : undefined',
+      publishedAt:
+        "item.publishedAt ?? (item.status === 'published' ? demo.at(0) : undefined)",
+      changes:
+        'item.changes && articleStamp(item.changes) !== articleStamp(item) ? item.changes : undefined',
     },
     problem: 'articleProblem(after) ?? taken(after)',
     helpers: `/** Two pages can't have the same address. */
   const taken = ({ id, slug, kind }: Article) =>
     table.all().some((one) => one.id !== id && one.slug === slug && one.kind === kind) ? 'Another one has this address already' : undefined;`,
     uses: ['articleProblem', 'articleStamp'],
-    draft: { kind: 'news', title: 'The pier is open', slug: 'pier-is-open', summary: 'Bring a coat.', body: [{ id: 'b1', kind: 'heading', title: 'Come early', level: 2 }], topic: 'Company', tags: [], language: 'en', authorId: 'demo:3', stage: 'writing', translations: [], figures: [], posts: [], unlisted: false },
+    draft: {
+      kind: 'news',
+      title: 'The pier is open',
+      slug: 'pier-is-open',
+      summary: 'Bring a coat.',
+      body: [{ id: 'b1', kind: 'heading', title: 'Come early', level: 2 }],
+      topic: 'Company',
+      tags: [],
+      language: 'en',
+      authorId: 'demo:3',
+      stage: 'writing',
+      translations: [],
+      figures: [],
+      posts: [],
+      unlisted: false,
+    },
     expects: { views: 0 },
     tests: `
   it('keeps changes until they are published, and says when that was', async () => {
@@ -159,7 +184,24 @@ export const CONTENT_DEMO_ENTITIES = {
     problem: 'messageProblem(after)',
     uses: ['messageProblem'],
     few: true,
-    draft: { name: 'The pier is closed', purpose: 'news', channel: 'email', topic: 'pier.closed', subject: 'Not today', blocks: [{ id: 'b1', kind: 'heading', title: 'Too windy', level: 2 }], look: { width: 600, background: '#eeeeee', paper: '#ffffff', accent: '#1f4e5f', rounded: false }, senderName: 'Harbour', language: 'en', ownerId: 'demo:3' },
+    draft: {
+      name: 'The pier is closed',
+      purpose: 'news',
+      channel: 'email',
+      topic: 'pier.closed',
+      subject: 'Not today',
+      blocks: [{ id: 'b1', kind: 'heading', title: 'Too windy', level: 2 }],
+      look: {
+        width: 600,
+        background: '#eeeeee',
+        paper: '#ffffff',
+        accent: '#1f4e5f',
+        rounded: false,
+      },
+      senderName: 'Harbour',
+      language: 'en',
+      ownerId: 'demo:3',
+    },
     expects: { sent: 0, opened: 0 },
     tests: `
   it('has nothing in it that breaks a rule', async () => {
@@ -193,7 +235,17 @@ export const CONTENT_DEMO_ENTITIES = {
     problem: 'formProblem(after)',
     uses: ['formProblem'],
     few: true,
-    draft: { name: 'Rent a boat', kind: 'form', questions: [{ name: 'day', label: 'Which day?', type: 'date' }], button: 'Ask', thanks: 'See you soon.', language: 'en', needsAccount: false, once: false, ownerId: 'demo:3' },
+    draft: {
+      name: 'Rent a boat',
+      kind: 'form',
+      questions: [{ name: 'day', label: 'Which day?', type: 'date' }],
+      button: 'Ask',
+      thanks: 'See you soon.',
+      language: 'en',
+      needsAccount: false,
+      once: false,
+      ownerId: 'demo:3',
+    },
     expects: { answers: 0 },
     tests: `
   it('has nothing in it that breaks a rule', async () => {
@@ -229,7 +281,13 @@ export const CONTENT_DEMO_ENTITIES = {
     });`,
     before: `const SOMEBODY = { en: 'Somebody', de: 'Jemand', es: 'Alguien' };`,
     from: ['MADE_UP_FORMS', 'answersTo', 'formAbout'],
-    draft: { formId: 'demo:1', from: 'Ada Field', values: { about: 'other', message: 'Is the pier open?' }, place: 'page', seconds: 40 },
+    draft: {
+      formId: 'demo:1',
+      from: 'Ada Field',
+      values: { about: 'other', message: 'Is the pier open?' },
+      place: 'page',
+      seconds: 40,
+    },
     tests: `
   it('has as many answers as each form says', async () => {
     const connection = createDemoConnection({ now: fixedClock().now });

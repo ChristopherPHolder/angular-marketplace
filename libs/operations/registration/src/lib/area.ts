@@ -4,7 +4,7 @@ import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 export const operationsArea: AreaRegistration = {
   path: 'operations',
   isForStaff: true,
-  domains: ['moderation', 'reported', 'disputes', 'fraud'],
+  domains: ['personalisation', 'moderation', 'reported', 'disputes', 'fraud'],
   load: () => import('./routes').then((m) => m.domains),
   widgets: widgetsOf(
     'operations',

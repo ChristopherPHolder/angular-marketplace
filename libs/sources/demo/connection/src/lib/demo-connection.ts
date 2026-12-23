@@ -6,11 +6,27 @@ import {
   WorldKind,
   makeWorld,
 } from '@marketplace/sources/made-up/world';
+import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { DemoTable } from './demo-table';
 
 export interface DemoOptions {
   /** What time it is. Everything in the demo happened shortly before. */
   readonly now?: () => Date;
+  /** Where changes are kept. In memory unless somebody says otherwise. */
+  readonly storage?: Storage;
+  readonly signIn?: DemoSignIn;
+}
+
+export interface DemoSignIn {
+  /**
+   * Anybody may try the demo: its people take any password, and codes are
+   * shown instead of sent. Turn it off before real people come.
+   */
+  readonly isOpen: boolean;
+  /** Who runs the markets, when the demo isn't open. */
+  readonly admin?: { readonly email: string; readonly password: string };
+  /** Gets a code to its owner, when the demo isn't open. */
+  readonly sendCode?: (email: string, code: string) => Promise<void>;
 }
 
 const DAY = 86_400_000;
@@ -66,7 +82,11 @@ export class DemoMarket extends DemoStart {
   private readonly drawers = new Map<string, Drawer>();
   private readonly start: DemoStart;
 
-  constructor(configuration: MarketConfiguration, now: () => Date) {
+  constructor(
+    configuration: MarketConfiguration,
+    now: () => Date,
+    private readonly storage: Storage = memoryStorage(),
+  ) {
     const firstDay = now();
     super(configuration, makeWorld(configuration, firstDay), now);
     this.start = new DemoStart(configuration, this.world, () => firstDay);
@@ -84,7 +104,8 @@ export class DemoMarket extends DemoStart {
     let drawer = this.drawers.get(kind);
     if (!drawer) {
       const items = fill(this.start, this.chanceFor(kind));
-      drawer = { table: new DemoTable(items), nameOf } as unknown as Drawer;
+      const table = new DemoTable(items, this.savedOf<T>(kind));
+      drawer = { table, nameOf } as unknown as Drawer;
       this.drawers.set(kind, drawer);
     }
     return drawer.table as unknown as DemoTable<T>;
@@ -105,7 +126,14 @@ export class DemoMarket extends DemoStart {
   /** What a listing costs and who sells it, also when it was added later. */
   listing(id: string): ListingFacts | undefined {
     const known = this.opened<ListingFacts>('listing')?.get(id);
-    return known ?? this.world.listings.find((one) => one.id === id);
+    // Nobody may have asked for listings since the server started.
+    const saved = known ?? this.savedOf<ListingFacts>('listing').get(id);
+    return saved ?? this.world.listings.find((one) => one.id === id);
+  }
+
+  private savedOf<T>(kind: string) {
+    const { market } = this.configuration;
+    return this.storage.records<T | null>(`demo/${market}/${kind}`);
   }
 
   private chanceFor(what: string): Chance {
@@ -113,18 +141,22 @@ export class DemoMarket extends DemoStart {
   }
 }
 
-/** Stands in for all the systems a client has. Keeps everything in memory. */
+/** Stands in for all the systems a client has. Keeps changes in `storage`. */
 export class DemoConnection {
   private readonly markets = new Map<string, DemoMarket>();
 
-  constructor(private readonly now: () => Date) {}
+  constructor(
+    private readonly now: () => Date,
+    readonly storage: Storage = memoryStorage(),
+    readonly signIn: DemoSignIn = { isOpen: true },
+  ) {}
 
   /** Two sources that name the same market share what is in it. */
   market(configuration: MarketConfiguration): DemoMarket {
     const { market } = configuration;
     const known = this.markets.get(market);
     if (known) return known;
-    const made = new DemoMarket(configuration, this.now);
+    const made = new DemoMarket(configuration, this.now, this.storage);
     this.markets.set(market, made);
     return made;
   }
@@ -133,6 +165,8 @@ export class DemoConnection {
 /** One per server: two of them would not see each other's changes. */
 export function createDemoConnection({
   now = () => new Date(),
+  storage,
+  signIn,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(now);
+  return new DemoConnection(now, storage, signIn);
 }

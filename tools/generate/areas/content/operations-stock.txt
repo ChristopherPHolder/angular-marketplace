@@ -1,0 +1,300 @@
+# warehouse/today | task | doing,done | What the warehouse has to do today.
+warehouse today | What has to be received, picked and sent before the last van leaves.
+# warehouse/receiving | purchase-order | partly-received,received | Taking in what was ordered.
+expected deliveries status=ordered | What suppliers still owe you, with the earliest on top.
+receive a delivery | ask | Book it in | Booked in. The stock is up to date. | Count what arrived before you sign for it.
+  Which delivery: Order number!; Number on the delivery note
+  What arrived: Parcels counted!~number 1-500; Condition!~choice All fine/Some damaged/Some missing; Remarks~long
+# warehouse/places | storage-place | blocked,open,closed | Where each thing lies.
+storage places | Every shelf, bay and locked cabinet, and how full it is.
+storage place | What lies here, how much room is left, and what to watch out for.
+warehouse plan | Zone by zone, where there is room and where it is getting tight.
+  * Reading the plan: Full places come first. A blocked place keeps its goods, but takes nothing new.
+# warehouse/stock | stock-item | blocked,available,written-off | How much there is of everything.
+stock | Everything on the shelves, what is promised, and what runs low.
+stock item | Where it lies, how many are free, and when it was last counted.
+correct the stock | ask | Correct it | Corrected. The change is noted with your name. | Only for what you have counted yourself.
+  What: Item number!; Place!
+  The count: Counted now!~number 0-100000; Why does it differ?!~choice Counting error/Damaged/Lost/Found again; A note~long
+# warehouse/movements | stock-movement | done,cancelled | Every time something changes its place.
+stock movements | Goods in, sales, moves and write-offs, newest first.
+move goods | ask | Move them | Noted. The stock shows the new place. | Scan the place you take from, then the place you put to.
+  What: Item number!; How many!~number 1-10000
+  Where: From which place!; To which place!
+  Why: Reason~choice Make room/Restock the shop/Keep it cool/Something else
+# warehouse/picking | task | doing,done | Fetching what was ordered.
+pick lists kind=prepare | What waits to be fetched, the most urgent first.
+pick a list | ask | Finish the list | Picked. The goods are ready for packing. | Walk the places in order and tick what you take.
+  The list: Number of the list!; Your box or trolley!
+  Result: Picked everything~yes; What was missing~long
+# warehouse/packing | order | preparing,shipped | Putting goods into parcels.
+orders to pack status=paid | Paid and waiting for a box.
+pack an order | ask | Close the parcel | Packed. The label is ready to print. | Check every line before you close the box.
+  Parcel: Box!~choice Small/Medium/Large/Pallet; Weight in kilograms!~number 0-800; Number of parcels!~number 1-20
+  Extras: Fragile~yes; A note for the carrier~long
+# warehouse/dispatch | shipment | sent,cancelled | Handing parcels to whoever takes them.
+loading dock | What stands ready, which carrier comes next, and what is late.
+hand over to a carrier | ask | Hand them over | Handed over. Buyers can follow their parcels now. | Count the parcels together with the driver.
+  Who takes them: Carrier!~choice Swift Parcel/Heavy Haul/Bike Courier/Our own van; Driver’s name!
+  What: Parcels handed over!~number 1-1000; Signed by the driver!~yes
+# warehouse/stocktaking | task | doing,done | Counting what is really there.
+stock counts kind=check | Counts that are planned, running or finished.
+count a place | ask | Save the count | Saved. Differences appear in their own list. | Count without looking at what the system says.
+  Place: Which place!; Item number!
+  Count: How many are there?!~number 0-100000; Anything unusual~long
+count differences | rows Place; Item; Expected~number; Counted~number; Checked~yes | Where the shelf and the system disagree.
+  A-01-1 | Comet 3 | 24 | 22 | no
+  B-02-1 | Harbour lamp | 12 | 13 | yes
+  C-03-3 | Fennel field kit | 40 | 36 | no
+# warehouse/returned-goods | claim | decided | Looking at what comes back.
+returned parcels @claim | What buyers sent back, waiting to be opened.
+check a returned item | ask | Finish the check | Checked. The buyer hears from us today. | Look at it before you decide where it goes.
+  Which: Return number!
+  State: Condition!~choice As new/Used/Damaged/Incomplete; Where does it go?!~choice Back to stock/Repair/Back to supplier/Recycle; What you saw~long
+
+# fleet/today | route | driving,finished | Deliveries of the day.
+deliveries today | Which rounds are out, which are late, and what is still in the yard.
+# fleet/routes | route | driving,finished,cancelled | Planning who drives where.
+routes | Every round, with its driver, vehicle and stops.
+route | The stops in order, and how far the round has come.
+plan a route | +route | Plan the round | Planned. The driver sees it on their phone. | A short name helps everybody find it.
+# fleet/my-tour | route | | The round of whoever drives it.
+my tour @route | Your stops for today, in the order you drive them.
+  * On the road: Don’t tap while you drive. Stop first, then mark the delivery.
+stop @shipment | The address, what to hand over, and what the buyer asked for.
+proof of delivery | ask | Confirm the delivery | Delivered. The buyer has been told. | Say who took it, or where you left it.
+  Who: Name of who took it!; Left where~choice In person/With a neighbour/At the door/In a safe place
+  Proof: Signature taken~yes; A note~long
+# fleet/drivers | user | blocked,active | People who drive for you.
+drivers role=staff | Who drives, and who is on the road now.
+driver | Contact, rounds and working times of one driver.
+# fleet/vehicles | vehicle | workshop,ready,retired | Your vans, trucks and bikes.
+vehicles | Everything with wheels, and when each has to be inspected.
+vehicle | How much it carries, how far it has driven, and what is wrong with it.
+add a vehicle | +vehicle | Add it | Added. You can put it on a round now. | Take the figures from the registration papers.
+# fleet/maintenance | task | doing,done | Keeping vehicles safe.
+maintenance plan | rows Vehicle; Work; Due~date; Kilometres~number; Booked~yes | Inspections and services, with the next one first.
+  Van 1 | Yearly inspection | 2027-01-12 | 84000 | yes
+  Box truck 2 | Brake check | 2027-02-03 | 152000 | no
+  Cargo bike 3 | Chain and tyres | 2027-03-15 | 6200 | no
+report a defect | ask | Report it | Reported. The workshop will look at it. | Say it early, even if it seems small.
+  Vehicle: Plate!; Kilometres now~number 0-2000000
+  What is wrong: Describe the defect!~long; Safe to drive?!~choice Yes/Only back to base/No
+# fleet/delivery-areas | delivery-area | paused,active | Where you deliver yourself.
+delivery areas | Each district, what delivery costs there, and how soon it arrives.
+delivery area | Postal codes, fee, days and lead time of one area.
+draw a delivery area | +delivery-area | Save the area | Saved. Buyers there can choose your own delivery. | Start small. You can add postal codes later.
+# fleet/time-windows | delivery-area | | When buyers can ask for delivery.
+time windows | rows Day; From; Until; Deliveries~number; Open~yes | The slots buyers can choose, and how many fit in each.
+  Monday | 08:00 | 12:00 | 14 | yes
+  Wednesday | 13:00 | 17:00 | 12 | yes
+  Saturday | 09:00 | 13:00 | 6 | no
+edit time windows | settings | Save the times | Saved. New orders use these times. | Orders already placed keep their time.
+  Slots: First slot starts!~time; Last slot ends!~time; Hours per slot!~number 1-8
+  Limits: Deliveries per slot!~number 1-100; Offer the same day~yes
+# fleet/failed-deliveries | shipment | sent,returned | What did not reach anybody.
+failed deliveries status=delayed | Stops where nobody opened, or the address was wrong.
+try again | ask | Plan another try | Planned. We tell the buyer the new day. | Ask the buyer what would work before you pick a day.
+  When: New day!~date; Time of day~choice Morning/Afternoon/Evening
+  Instructions: Where may we leave it?; Message to the driver~long
+# fleet/costs | metric | | What delivering costs.
+cost per delivery | Fuel, wages and vehicles divided by what was delivered.
+  * What counts: Only your own rounds. Parcel carriers are billed separately.
+
+# stores/today | order | ready,delivered | The day in one store.
+store today | Sales so far, orders to hand over, and who has an appointment.
+# stores/directory | store | on-a-break,open,closed | Your stores.
+stores | Every store, where it is and whether it is open.
+store | Address, hours, services and who runs it.
+edit a store | =store | Save the store | Saved. Visitors see it right away. | Keep the opening hours and the phone number current.
+# stores/counter | order | | Selling face to face.
+counter | What is being sold at this till, and what was sold last.
+  * No connection?: Keep selling. Cash is noted and sent once you are back online.
+take a payment @order | ask | Take the money | Paid. The receipt is ready. | Say the total out loud before you take it.
+  Payment: Amount!~number 0-100000; Paid with!~choice Cash/Card/Gift card/Bank transfer
+  Receipt: Send by e-mail~yes; E-mail for the receipt~email
+receipt | What was bought, what was paid, and how.
+# stores/tills | till | open,closed | The cash drawers.
+tills | Which tills are open, and what should be in each.
+till | The float, the takings and who is at it.
+close the till | ask | Close it | Closed. Any difference is noted. | Count twice. Then count once more if it does not add up.
+  Count: Cash counted!~number 0-1000000; Card slips~number 0-10000
+  Difference: Why does it differ?~long; Money taken to the safe~yes
+# stores/pickup-desk | order | delivered,cancelled | Orders waiting to be fetched.
+orders to pick up status=ready | Packed and waiting at the desk.
+hand over an order | ask | Hand it over | Handed over. Enjoy the rest of your day. | Ask for the order number or the code from the message.
+  Check: Order number or code!; How they proved it!~choice Code/ID card/E-mail
+  Result: Everything is there~yes; A note~long
+# stores/counter-returns | claim | decided,withdrawn | Returns brought to the store.
+returns at the counter | What people brought back to the counter.
+take back an item | ask | Take it back | Taken back. The money is on its way. | Look at the item together with the person who brought it.
+  Which: Receipt number!; Item!
+  Decision: State!~choice As new/Used/Damaged; Give back as!~choice Cash/Card/Voucher/Another item
+# stores/store-stock | stock-item | | What a store has on hand.
+stock in this store | What is on the floor and in the back room.
+ask another store | ask | Ask for it | Asked. They answer within a day. | Say who it is for, so they know how urgent it is.
+  What: Item!; How many!~number 1-100
+  Where and when: Which store!; Needed by~date; For a waiting customer~yes
+# stores/appointments | booking | confirmed,declined,cancelled | Visits people arranged.
+store appointments kind=appointment | Who is coming, when and what for.
+store appointment | Who comes, what they want to see, and what to prepare.
+# stores/price-tags | listing | | Labels on the shelves.
+price tags | rows Item; Price~number; Unit; Changed~date; Printed~yes | Which labels need printing after a price change.
+  Harbour lamp | 49 | each | 2026-12-18 | no
+  Orrin workbench | 320 | each | 2026-12-01 | yes
+  Fennel field kit | 89 | set | 2026-12-21 | no
+print price tags | ask | Print them | Sent to the printer. | Print only what changed, unless a shelf has lost its labels.
+  Which: Which tags?!~choice Changed only/One item/Whole shelf; Item or shelf
+  Paper: Size!~choice Small/Shelf strip/Poster; Copies~number 1-20
+# stores/comparison | metric | | Which stores do well.
+stores compared @metric | Sales, visitors and returns, store by store.
+  * Compare fairly: A small store in a village is not a flagship. Look at the change, not only the total.
+
+# purchasing/today | purchase-order | approved,cancelled | What buyers have to do today.
+purchasing today | Orders to approve, deliveries that are late and bills that wait.
+# purchasing/suppliers | supplier | approved,paused,blocked | Who you buy from.
+suppliers | Every supplier, how punctual and how reliable.
+supplier | Contact, terms and how the last deliveries went.
+add a supplier | +supplier | Add them | Added. Check their papers before the first order. | Name a contact who answers.
+# purchasing/supplier-prices | supplier-price | agreed,ended | What suppliers ask.
+supplier prices | Every offer, with minimum amounts and delivery times.
+compare suppliers @supplier-price | Price, delivery time and reliability next to each other.
+  * Cheapest is not best: A low price with a long wait can leave the shelf empty.
+# purchasing/purchase-orders | purchase-order | ordered,cancelled | What has been ordered.
+purchase orders | From first draft to received, newest first.
+purchase order | The goods, the total, the supplier and where it stands.
+order goods | ask | Send for approval | Sent. You hear as soon as it is approved. | Choose the supplier first. Their minimum order applies.
+  Supplier: Supplier!; Needed by!~date
+  Goods: Item number!; How many!~number 1-100000; Note to the approver~long
+# purchasing/reordering | stock-item | | Ordering before the shelf is empty.
+what to reorder status=available | What is at or below its reorder level.
+reorder rules | settings | Save the rules | Saved. Suggestions use these rules from tonight. | These apply when an item has no rule of its own.
+  When: Reorder when days of stock fall below!~number 1-90; Safety stock in days~number 0-60
+  How much: Order enough for how many days!~number 7-180; Round up to full boxes~yes
+# purchasing/approvals | purchase-order | approved,cancelled | Orders that need a second pair of eyes.
+purchases to approve status=waiting | Waiting for your yes, the oldest first.
+approve a purchase | What is bought, why, and what it does to the budget.
+# purchasing/supplier-bills | invoice | paid,cancelled | What suppliers charge.
+supplier bills kind=purchase | Bills by due date, with the overdue ones marked.
+check a supplier bill | ask | Release it | Released for payment. | Compare it with the order and the delivery note.
+  Which: Bill number!; Order number!
+  Check: Amount on the bill!~number 0-10000000; Does everything match?!~choice Yes/Price differs/Goods missing; What is wrong~long
+# purchasing/complaints | case | open,solved,closed | When a supplier lets you down.
+complaints to suppliers | What you raised, and what is still unanswered.
+complaint | What happened, what they said and what you agreed.
+file a complaint | +case | Send the complaint | Sent. We remind you if nobody answers. | Say what happened and what you expect.
+# purchasing/agreements | document | final,expired,archived | Contracts with suppliers.
+supply agreements kind=contract | What was agreed, and until when.
+supply agreement | Terms, amount, start and end of one agreement.
+add an agreement | +document | Save the agreement | Saved. We warn you before it ends. | Put the end date in, or nobody will remember it.
+# purchasing/supplier-quality | metric | | How good suppliers are.
+supplier quality | On time, complete and without faults, over the last months.
+
+# product-data/today | item | review,approved | What product data needs today.
+product data today | Items to approve, to translate and to finish.
+# product-data/items | item | review,retired | The catalogue.
+items | Every item, how complete it is and when it changed.
+item | Names, numbers, pictures and text of one item.
+edit an item | =item | Save the item | Saved. It goes out to the shop with the next update. | A good name says what it is, not how great it is.
+# product-data/missing-details | item | review | Items that are not finished.
+missing details status=draft | Items that still lack something a buyer needs.
+fill in details | ask | Save the details | Saved. The item is a step closer to the shop. | Fill in what you know. Leave the rest for the next person.
+  Which: Item number!
+  Details: Brand; Weight in kilograms~number 0-10000; Barcode; Description~long
+# product-data/translations | item | approved | Items in other languages.
+items to translate status=approved | Approved items that lack another language.
+translate an item | ask | Save the translation | Saved. Someone who speaks it reads it once. | Translate the meaning, not the words.
+  Which: Item number!; Language!~choice German/French/Spanish/Italian
+  Texts: Translated name!; Translated description!~long
+# product-data/pictures | media-asset | ready,rejected,archived | Pictures of items.
+item pictures kind=image | Pictures that are ready to be used.
+assign pictures | ask | Assign them | Assigned. The first one is the main picture. | A plain background and good light sell best.
+  Which: Item number!; File names!~long
+  Order: Main picture; Replace the old ones~yes
+# product-data/item-groups | item | | Items that belong together.
+item groups kind=set | Sets and families that are sold together.
+item group | What is in the group, and what each part is for.
+build an item group | ask | Build the group | Built. You can add more items later. | Group what people look for together.
+  Group: Name of the group!; Kind of group!~choice Set/Family/Spare parts
+  Items: Item numbers!~long; Which one comes first
+# product-data/related-items | item | | What goes with what.
+related items | rows Item; Goes with; Relation; Shown~yes | Accessories, spare parts and alternatives.
+  Comet 3 | Comet 3 charger | Accessory | yes
+  Orrin workbench | Orrin vice | Accessory | yes
+  Harbour lamp | Harbour lamp mini | Alternative | no
+relate items | ask | Relate them | Related. The shop shows it from tomorrow. | Only relate what really helps the buyer.
+  Items: First item number!; Second item number!
+  How: Relation!~choice Accessory/Spare part/Alternative/Successor; Both ways~yes
+# product-data/approvals | item | approved,retired | A second look before it goes out.
+items to approve status=review | Finished items that wait for your yes.
+approve an item | Everything a buyer will see, before they see it.
+# product-data/duplicates | item | retired | The same thing twice.
+possible duplicates | rows Item; Looks like; Same barcode~yes; Match~number | Pairs that may be one item.
+  Comet 3 | Comet III | yes | 96
+  Harbour lamp | Lamp Harbour | no | 81
+  Fennel field kit | Fennel kit | no | 64
+merge items | ask | Merge them | Merged. Old numbers lead to the item you kept. | Merging cannot be undone. Look twice.
+  Items: Keep this item number!; Remove this item number!
+  Check: Why are they the same?~long; I compared both!~yes
+# product-data/outlets | source-connection | off,connected | Where product data goes.
+where items appear | rows Place; Items~number; Errors~number; Last sent~date; On~yes | Shops and feeds that receive your items.
+  Our shop | 4180 | 0 | 2026-12-23 | yes
+  Price portal | 2950 | 14 | 2026-12-22 | yes
+  Printed catalogue | 610 | 2 | 2026-11-30 | no
+outlet rules | settings | Save the rules | Saved. The next update follows them. | Rules keep unfinished items out of the shop.
+  Quality: Smallest completeness in percent!~number 0-100; Only with a picture~yes
+  Timing: How often?!~choice Every hour/Every night/By hand
+
+# customers/today | task | doing,done | What to do for customers today.
+customers today | Follow-ups that are due, calls to make and who is new.
+# customers/timelines | user | blocked,active | Every contact with a customer.
+customers role=member | Everyone who bought or asked, and when they were last here.
+customer timeline | Orders, messages and calls of one person, newest first.
+# customers/segments | segment | active,paused,archived | Groups of customers.
+segments | Which groups there are, and how big each one is.
+segment | Who belongs to it, and why.
+build a segment | +segment | Save the segment | Saved. It fills itself from now on. | A name that says who is in it saves questions later.
+# customers/follow-ups | task | doing,done | Promises to get back to somebody.
+follow-ups kind=follow-up | Who waits to hear from you, and by when.
+plan a follow-up | ask | Plan it | Planned. We remind you that morning. | Write down what you promised.
+  Who: Customer!; Due on!~date
+  What: What did you promise?!~long; How important?~choice Low/Normal/High
+# customers/calls | conversation | | Phoning customers.
+call list | rows Customer; Phone; Why; Best time; Done~yes | Who to phone, and what about.
+  Ada Field | +00 555 0101 | Delivery was late | Morning | no
+  Milo Brandt | +00 555 0144 | Offer for a second desk | Afternoon | no
+  Noor Vale | +00 555 0162 | Thank you for the review | Evening | yes
+log a call | ask | Save the call | Saved to their history. | Write it down while you still remember.
+  Call: Customer!; How did it go?!~choice Reached/No answer/Call back later
+  Notes: What was said~long; Plan a follow-up~yes
+# customers/win-back | user | | Customers who stopped coming.
+customers at risk | rows Customer; Last order~date; Orders~number; Value~number; Contacted~yes | Once regulars, quiet for a while.
+  Ada Field | 2026-07-02 | 14 | 2310 | no
+  Milo Brandt | 2026-06-18 | 9 | 870 | yes
+  Noor Vale | 2026-05-29 | 22 | 4090 | no
+win a customer back | ask | Send it | Sent. We tell you if they come back. | Say something true and personal, not a mass offer.
+  Who: Customer!
+  What: What do you offer?!~choice A voucher/Free delivery/Just hello; Your message!~long
+# customers/key-accounts | company | active,paused,ended | Your biggest customers.
+key accounts | Companies that matter most, and who looks after each.
+key account | People, orders and notes of one company.
+account plan | ask | Save the plan | Saved. The team can read it. | One goal that is written down beats five in your head.
+  Account: Company!; Next review~date
+  Plan: Goal for the year!~long; Biggest risk~long; Expected sales~number 0-100000000
+# customers/goodwill | promotion | ended | Making up for what went wrong.
+goodwill | rows Customer; What; Value~number; Given~date; By | What was given, and why it was worth it.
+  Ada Field | Voucher for a late parcel | 10 | 2026-12-04 | Noor Vale
+  Milo Brandt | Free delivery | 8 | 2026-12-11 | Ada Field
+  Noor Vale | Money back for a scratch | 25 | 2026-12-19 | Milo Brandt
+offer goodwill | ask | Offer it | Offered. They get a message now. | Say sorry first. The voucher comes second.
+  Who: Customer!; What went wrong?!~long
+  Gift: What do you give?!~choice Voucher/Free delivery/Money back; Value!~number 1-500
+# customers/portfolios | user | | Who looks after whom.
+my customers | Customers in your care, with the latest contact.
+hand over customers | ask | Hand them over | Handed over. Your colleague has been told. | Add what your colleague should know.
+  Who: From!; To!
+  What: Which customers?!~long; From when~date; What to know~long
+# customers/letters | document | review,final,archived | Letters to customers.
+letters kind=record | What was written to whom, and what is still a draft.
+letter | The text, the reader and when it went out.
+write a letter | +document | Save the letter | Saved. Read it once more before it goes out. | Short sentences and a clear next step.

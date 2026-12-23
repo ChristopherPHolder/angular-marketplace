@@ -1,12 +1,12 @@
 /** Reads what `content/*.txt` says about domains and their pages. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { slug } from '../names.mjs';
 
-const lines = ['domains-1', 'domains-2', 'domains-venues'].flatMap((name) =>
-  readFileSync(new URL(`./content/${name}.txt`, import.meta.url), 'utf8').split(
-    '\n',
-  ),
-);
+const folder = new URL('./content/', import.meta.url);
+const lines = readdirSync(folder)
+  .filter((name) => name.endsWith('.txt'))
+  .sort()
+  .flatMap((name) => readFileSync(new URL(name, folder), 'utf8').split('\n'));
 
 /** Words that can't be the name of a variable: "For" and "With" are columns people write. */
 const RESERVED =

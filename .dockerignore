@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+.git
+.nx
+.angular
+.claude
+tmp
+data
+**/.env*

@@ -3,12 +3,14 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  inject,
   input,
   model,
   output,
 } from '@angular/core';
 import { Page } from '@marketplace/core/api/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { PersonalStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   ListChange,
@@ -18,7 +20,9 @@ import {
   Selection,
   TableColumn,
   TableSort,
+  readTableChoices,
   readTableSort,
+  shownColumns,
   writeTableSort,
 } from '@marketplace/core/tables/util';
 import { IconName } from '@marketplace/design-system/icon';
@@ -29,6 +33,7 @@ import { ListEmpty } from '../list-empty/list-empty';
 import { ListFilters } from '../list-filters/list-filters';
 import { ListPages } from '../list-pages/list-pages';
 import { ListToolbar } from '../list-toolbar/list-toolbar';
+import { TableChoicesPanel } from '../table-choices/table-choices';
 
 /**
  * A page full of records to search, narrow down, sort and leaf through. The page
@@ -54,6 +59,7 @@ import { ListToolbar } from '../list-toolbar/list-toolbar';
     ListToolbar,
     LoadFailure,
     LoadingState,
+    TableChoicesPanel,
     TextPipe,
   ],
   templateUrl: './record-table.html',
@@ -80,12 +86,24 @@ export class RecordTable<T> {
   readonly emptyHeading = input('Nothing here yet');
   readonly emptyHint = input('');
   readonly emptyIcon = input<IconName>('list');
+  /**
+   * A name for this table, such as `orders`. With one, people choose its
+   * columns and keep searches, and groups can be given theirs.
+   */
+  readonly keepAs = input('');
 
   readonly selected = model<Selection>(NOTHING_SELECTED);
   readonly retry = output();
 
   protected readonly cells = contentChildren<TableCell<T>>(TableCell);
   protected readonly sort = computed(() => readTableSort(this.state().sort()));
+  private readonly personal = inject(PersonalStore);
+  protected readonly shown = computed(() => {
+    const table = this.keepAs();
+    if (!table) return this.columns();
+    const { values } = this.personal.read(`table:${table}`);
+    return shownColumns(this.columns(), readTableChoices(values));
+  });
 
   protected show(changes: ListChange): void {
     // What isn't in sight anymore must not be changed by accident.

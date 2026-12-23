@@ -73,7 +73,7 @@ export const records = family((at, say) => {
     mount${at.name}({ design: 'table' });
 
     expect(await screen.findAllByRole('columnheader')).toHaveLength(${names.length});
-    expect(screen.getAllByRole('row')).toHaveLength(${count + 1});
+    await expect.poll(() => screen.getAllByRole('row').length).toBe(${count + 1});
   });`,
     ],
   });

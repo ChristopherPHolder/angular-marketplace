@@ -470,4 +470,9 @@ export const account: Words = {
     'Faltan {points} puntos para «{level}»',
   '{points} of them are lost after': '{points} de ellos se pierden después del',
   '{points} points': '{points} puntos',
+  Spacing: 'Espaciado',
+  Comfortable: 'Amplio',
+  Compact: 'Compacto',
+  'Follows you to your other devices':
+    'Se aplica también en sus otros dispositivos',
 };

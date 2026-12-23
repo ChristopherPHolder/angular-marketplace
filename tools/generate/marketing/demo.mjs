@@ -43,12 +43,32 @@ export const MARKETING_DEMO_ENTITIES = {
     });`,
     from: ['JOB_OFFERS', 'JOB_QUESTIONS'],
     settle: {
-      publishedAt: "item.publishedAt ?? (item.status === 'open' ? demo.at(0) : undefined)",
+      publishedAt:
+        "item.publishedAt ?? (item.status === 'open' ? demo.at(0) : undefined)",
     },
     problem: 'jobProblem(after)',
     uses: ['jobProblem'],
     few: true,
-    draft: { title: 'Keeper of the pier', team: 'stores', kind: 'part-time', workplace: 'on-site', level: 'starting', city: 'Port Alder', country: 'ES', summary: 'You keep it standing.', about: 'It is old.', tasks: ['Look for loose boards'], skills: ['You can swim'], offers: ['A coat'], payFrom: { amount: 2000, currency: 'EUR' }, payTo: { amount: 2400, currency: 'EUR' }, hours: 20, questions: [], managerId: 'demo:3', places: 1 },
+    draft: {
+      title: 'Keeper of the pier',
+      team: 'stores',
+      kind: 'part-time',
+      workplace: 'on-site',
+      level: 'starting',
+      city: 'Port Alder',
+      country: 'ES',
+      summary: 'You keep it standing.',
+      about: 'It is old.',
+      tasks: ['Look for loose boards'],
+      skills: ['You can swim'],
+      offers: ['A coat'],
+      payFrom: { amount: 2000, currency: 'EUR' },
+      payTo: { amount: 2400, currency: 'EUR' },
+      hours: 20,
+      questions: [],
+      managerId: 'demo:3',
+      places: 1,
+    },
     tests: `
   it('says since when people can apply', async () => {
     const source = setup();
@@ -117,17 +137,27 @@ export const MARKETING_DEMO_ENTITIES = {
     begin: { appliedAt: 'demo.at(0)', updatedAt: 'demo.at(0)' },
     settle: {
       // Kept for as long as somebody could complain, or for two years when they said so.
-      deleteAt: 'new Date(Date.parse(item.appliedAt) + (item.mayKeep ? 730 : 180) * 86_400_000).toISOString()',
+      deleteAt:
+        'new Date(Date.parse(item.appliedAt) + (item.mayKeep ? 730 : 180) * 86_400_000).toISOString()',
     },
     refuses: `const wanted = demo.opened<Job>('job')?.get(draft.jobId);
       if (wanted && !isJobTaking(wanted, demo.now())) throw new ApiError(409, 'Nobody can apply for this job any more');`,
     made: `const jobs = demo.opened<Job>('job');
       const job = jobs?.get(jobApplication.jobId);
       if (job) jobs?.put({ ...job, applicants: (job.applicants ?? 0) + 1 });`,
-    imports: [`import { isJobTaking, type Job } from '@marketplace/entities/job/model';`],
+    imports: [
+      `import { isJobTaking, type Job } from '@marketplace/entities/job/model';`,
+    ],
     problem: 'applicationProblem(after)',
     uses: ['applicationProblem'],
-    draft: { jobId: 'demo:1', name: 'Juno Hale', email: 'juno@mail.invalid', answers: [], source: 'site', mayKeep: false },
+    draft: {
+      jobId: 'demo:1',
+      name: 'Juno Hale',
+      email: 'juno@mail.invalid',
+      answers: [],
+      source: 'site',
+      mayKeep: false,
+    },
     expects: { status: 'new' },
     tests: `
   it('keeps nothing for longer than people agreed to', async () => {

@@ -3,6 +3,14 @@ import { Routes } from '@angular/router';
 
 export const domains: Routes = [
   {
+    path: 'personalisation',
+    data: { domainPermission: 'operations.personalisation.view' },
+    loadChildren: () =>
+      import('@marketplace/operations/personalisation/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'moderation',
     data: { domainPermission: 'operations.moderation.view' },
     loadChildren: () =>

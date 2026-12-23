@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { Records } from '@marketplace/toolkit/storage';
 import { Item } from './item';
 import { Visitor } from '@marketplace/server/session';
 
@@ -59,9 +60,13 @@ const OWN_HISTORY = ['workflow-run'];
 /** Enough for a long demo, and nobody can fill it up. */
 const MOST = 5000;
 
-/** What happened to the things of one market, in memory. */
+/** What happened to the things of one market. */
 export class History {
   private kept: readonly HistoryEntry[] = [];
+
+  constructor(private readonly saved?: Records<HistoryEntry>) {
+    this.kept = (saved?.entries() ?? []).map(([, entry]) => entry).reverse();
+  }
 
   /** The latest first. */
   get entries(): readonly HistoryEntry[] {
@@ -99,6 +104,7 @@ export class History {
 
   forget(id: string): void {
     this.kept = this.kept.filter((entry) => entry.id !== id);
+    this.saved?.delete(id);
   }
 
   private keep(
@@ -117,7 +123,10 @@ export class History {
       ...(side === 'seller' ? { sellerId: visitor?.sellerId } : {}),
       ...more,
     };
-    this.kept = [entry, ...this.kept].slice(0, MOST);
+    this.saved?.set(entry.id, entry);
+    const all = [entry, ...this.kept];
+    for (const old of all.slice(MOST)) this.saved?.delete(old.id);
+    this.kept = all.slice(0, MOST);
     return entry;
   }
 }

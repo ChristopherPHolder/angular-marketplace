@@ -1,7 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
+import {
+  PersonalStore,
+  personalSetting,
+  priceFor,
+  readPriceTerms,
+} from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { readFromPage, shareWithPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
@@ -43,6 +49,7 @@ const ACTIONS = { buy: 'bag.add', ask: 'message.start' } as const;
     EmptyState,
     ErrorMessage,
     LoadingState,
+    MoneyPipe,
     TextPipe,
   ],
   templateUrl: './buy-box-widget.html',
@@ -62,6 +69,11 @@ export class BuyBoxWidget {
   private readonly actions = inject(Actions);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
   private readonly howMany = shareWithPage(CHOSEN_QUANTITY);
+  private readonly terms = personalSetting(
+    inject(PersonalStore),
+    'prices',
+    readPriceTerms,
+  );
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'stacked';
   protected readonly options = readBuyBoxOptions(this.widget.options);
@@ -87,6 +99,14 @@ export class BuyBoxWidget {
     return (
       listing && asVariant(atQuantity(listing, this.quantity()), this.variant())
     );
+  });
+  /** What their group pays, which the server takes off the order. */
+  protected readonly ownPrice = computed(() => {
+    const terms = this.terms();
+    const price = this.priced()?.price;
+    return terms.percentOff && price && this.way() === 'buy'
+      ? { ...terms, price: priceFor(price, terms) }
+      : undefined;
   });
   protected readonly isAvailable = computed(() => {
     const listing = this.version();

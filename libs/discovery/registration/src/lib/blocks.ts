@@ -299,6 +299,13 @@ export const blocks: AreaBlocks = {
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
+      name: 'discovery/recommendations/picked-for-your-group',
+      label: 'Picked for your group',
+      module: 'discovery/recommendations',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'discovery/guides/guide-teaser',
       label: 'Guide teaser',
       module: 'discovery/guides',

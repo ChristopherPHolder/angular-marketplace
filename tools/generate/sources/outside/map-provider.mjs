@@ -2,13 +2,21 @@
 export default {
   name: 'map-provider',
   what: 'the map provider',
-  about: 'Finds places, names points, draws the ground, and keeps saved addresses.',
-  style: { names: 'snake', words: 'upper', date: 'iso', coordinates: 'position' },
+  about:
+    'Finds places, names points, draws the ground, and keeps saved addresses.',
+  style: {
+    names: 'snake',
+    words: 'upper',
+    date: 'iso',
+    coordinates: 'position',
+  },
   dialect: {
-    about: 'The key stands in the address of every request. Places come as GeoJSON, which says\n * the longitude first.',
+    about:
+      'The key stands in the address of every request. Places come as GeoJSON, which says\n * the longitude first.',
     address: 'https://maps.invalid/v3',
     headers: "Accept: 'application/geo+json'",
-    checkSent: "expect(new URL(requests[0].url).searchParams.get('key')).toBe('secret');",
+    checkSent:
+      "expect(new URL(requests[0].url).searchParams.get('key')).toBe('secret');",
     pageSize: 50,
     path: 'this.at(id ? `${resource}/${encodeURIComponent(id)}` : resource)',
     all: `const found: RECORD[] = [];
@@ -21,7 +29,8 @@ export default {
       path = answer.next && \`\${answer.next.replace(ADDRESS, '')}&key=\${encodeURIComponent(this.reach.key)}\`;
     }
     return found;`,
-    imports: "import type { GroundFeature, PlaceFeature } from './features';\nimport type { Position } from './formats';",
+    imports:
+      "import type { GroundFeature, PlaceFeature } from './features';\nimport type { Position } from './formats';",
     members: `
   /** The best answer first. */
   geocode(text: string, language: string, near?: Position): Promise<readonly PlaceFeature[]> {
@@ -48,14 +57,16 @@ export default {
   }
 `,
     // They say when, not how long.
-    waitFor: "Math.max(1000, Date.parse(response.headers.get('Retry-After') ?? '') - this.reach.now().getTime() || 0)",
+    waitFor:
+      "Math.max(1000, Date.parse(response.headers.get('Retry-After') ?? '') - this.reach.now().getTime() || 0)",
     busyHeaders: "{ 'Retry-After': 'Mon, 09 Mar 2026 12:00:20 GMT' }",
     waited: '20000',
     problemType: '{ error_message?: string }',
     problem: 'answer.error_message',
     allowed: "url.searchParams.get('key') === DEMO_KEY",
     refusal: '{ error_message: message }',
-    standInImports: "import { featureAt, findFeatures, groundIn } from './atlas';",
+    standInImports:
+      "import { featureAt, findFeatures, groundIn } from './atlas';",
     routes: `const asked = (name: string) => (url.searchParams.get(name) ?? '').split(',').map(Number);
     // Streets are called what people there call them, whatever language somebody asks in.
     const language = shelf?.books(resource).world.language ?? 'en';
@@ -196,11 +207,49 @@ const overlap = (one: Bounds, other: Bounds) =>
   },
   resources: [
     {
-      entity: 'address', path: 'places', record: 'SavedPlace', prefix: 'pl_', about: 'An address somebody saved.', big: true,
-      renames: { label: 'nickname', userId: 'owner_ref', userName: 'owner_name', recipient: 'addressee', street: 'line_1', extra: 'line_2', postalCode: 'postcode', city: 'locality', country: 'country_code', phone: 'contact_phone', coordinates: 'position', use: 'purpose', preferred: 'is_default', instructions: 'courier_note' },
-      values: { use: { delivery: 'SHIP_TO', billing: 'BILL_TO', pickup: 'COLLECT_FROM' } },
-      over: 'world.addresses', item: 'address', idOf: '`pl_${ownNumber(address.id)}`', weights: { use: { delivery: 8, billing: 2, pickup: 1 } },
-      seed: { label: 'address.label', userId: 'address.userId', recipient: "world.nameOf('user', address.userId) ?? address.label", street: 'address.street', postalCode: 'address.city.postalCode', city: 'address.city.name', country: 'address.city.country', coordinates: 'address.city.coordinates' },
+      entity: 'address',
+      path: 'places',
+      record: 'SavedPlace',
+      prefix: 'pl_',
+      about: 'An address somebody saved.',
+      big: true,
+      renames: {
+        label: 'nickname',
+        userId: 'owner_ref',
+        userName: 'owner_name',
+        recipient: 'addressee',
+        street: 'line_1',
+        extra: 'line_2',
+        postalCode: 'postcode',
+        city: 'locality',
+        country: 'country_code',
+        phone: 'contact_phone',
+        coordinates: 'position',
+        use: 'purpose',
+        preferred: 'is_default',
+        instructions: 'courier_note',
+      },
+      values: {
+        use: {
+          delivery: 'SHIP_TO',
+          billing: 'BILL_TO',
+          pickup: 'COLLECT_FROM',
+        },
+      },
+      over: 'world.addresses',
+      item: 'address',
+      idOf: '`pl_${ownNumber(address.id)}`',
+      weights: { use: { delivery: 8, billing: 2, pickup: 1 } },
+      seed: {
+        label: 'address.label',
+        userId: 'address.userId',
+        recipient: "world.nameOf('user', address.userId) ?? address.label",
+        street: 'address.street',
+        postalCode: 'address.city.postalCode',
+        city: 'address.city.name',
+        country: 'address.city.country',
+        coordinates: 'address.city.coordinates',
+      },
     },
   ],
 };

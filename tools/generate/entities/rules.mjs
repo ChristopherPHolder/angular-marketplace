@@ -7,6 +7,9 @@ import { EVENTS_RULES } from '../events/rules.mjs';
 import { MARKETING_RULES } from '../marketing/rules.mjs';
 import { CONTENT_RULES } from '../content/rules.mjs';
 import { PLATFORM_RULES } from '../platform/rules.mjs';
+import { FINANCE_AUCTION_RULES } from '../finance-auctions/rules.mjs';
+import { FLEET_STAFF_RULES } from '../fleet-staff/rules.mjs';
+import { PLANNED_RULES } from '../planned/rules.mjs';
 
 const MONEY = `import type { Money } from '@marketplace/toolkit/money';`;
 
@@ -315,7 +318,12 @@ export function isSellerNew({ reviews, sales }: Seller): boolean {
   },
 
   listing: {
-    exports: ['isAuctionRunning', 'isListingAvailable', 'isListingNew', 'listingPrice'],
+    exports: [
+      'isAuctionRunning',
+      'isListingAvailable',
+      'isListingNew',
+      'listingPrice',
+    ],
     imports: `import type { Price } from '@marketplace/entities/price/model';`,
     code: `
 const NEW_FOR = 3 * 86_400_000;
@@ -615,7 +623,12 @@ export function lowestNextBid(current: Money): Money {
   order: {
     types: ['OrderLine'],
     imports: `import { Money, sumMoney } from '@marketplace/toolkit/money';`,
-    exports: ['canCancelOrder', 'canReturnOrder', 'orderItemCount', 'orderSubtotal'],
+    exports: [
+      'canCancelOrder',
+      'canReturnOrder',
+      'orderItemCount',
+      'orderSubtotal',
+    ],
     code: `
 const RETURN_DAYS = 30;
 
@@ -1113,4 +1126,7 @@ export function bestQuote(quotes: readonly Quote[], now = new Date()): Quote | u
   ...MARKETING_RULES,
   ...CONTENT_RULES,
   ...PLATFORM_RULES,
+  ...FINANCE_AUCTION_RULES,
+  ...FLEET_STAFF_RULES,
+  ...PLANNED_RULES,
 };

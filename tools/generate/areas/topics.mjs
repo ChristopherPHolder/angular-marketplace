@@ -179,6 +179,7 @@ export const TOPICS = {
 /** The page an action opens, inside its domain. `undefined` is the first one. */
 export const OPENS = {
   'offer.start': 'make-an-offer',
+  'quote.start': 'ask-for-a-quote',
   'checkout.start': 'checkout',
   'message.start': undefined,
   'report.start': 'report-a-listing',
@@ -189,9 +190,16 @@ export const OPENS = {
   'insurance.quote': 'insurance-quote',
   'transport.quote': 'transport-quote',
   'valuation.start': 'value-my-item',
+  'quote.start': 'ask-for-a-quote',
   'identity.confirm': 'confirm-identity',
   'company.switch': 'choose-a-company',
   'repricing.start': 'price-suggestions',
+  'sign.start': 'sign',
+  'requisition.start': 'ask-to-buy-something',
+  'trade-in.start': 'trade-in-an-item',
+  'consignment.start': 'take-in-a-consignment',
+  'absentee-bid.start': 'leave-a-bid',
+  'task.start': 'hand-out-a-task',
 };
 
 /** What the button that leads to a status says. */
@@ -246,6 +254,47 @@ export const VERBS = {
   'waiting-for-seller': 'Ask the seller',
   withdrawn: 'Withdraw',
   planned: 'Plan it',
+  approved: 'Approve',
+  booked: 'Book it',
+  diagnosed: 'Mark as diagnosed',
+  doing: 'Start on it',
+  done: 'Mark as done',
+  ignored: 'Ignore',
+  listed: 'Put it in a sale',
+  locked: 'Lock',
+  matched: 'Mark as matched',
+  new: 'Match again',
+  offered: 'Offer it',
+  overdue: 'Mark as overdue',
+  passed: 'Mark as passed',
+  posted: 'Post it',
+  refused: 'Refuse',
+  settled: 'Settle',
+  working: 'Start work',
+  agreed: 'Agree',
+  available: 'Make available',
+  driving: 'Start the round',
+  expired: 'Mark as expired',
+  final: 'Make final',
+  finished: 'Finish',
+  'on-a-break': 'Take a break',
+  ordered: 'Mark as ordered',
+  'partly-received': 'Partly received',
+  received: 'Mark as received',
+  retired: 'Retire',
+  workshop: 'Send to the workshop',
+  'written-off': 'Write off',
+  'at-risk': 'Mark as at risk',
+  checking: 'Check it',
+  dropped: 'Give it up',
+  invited: 'Invite again',
+  missed: 'Mark as missed',
+  reached: 'Mark as reached',
+  resolved: 'Mark as resolved',
+  revoked: 'Revoke',
+  signed: 'Mark as signed',
+  testing: 'Try it out',
+  valid: 'Accept as valid',
 };
 /** Asks before it does these. */
 export const FINAL = [
@@ -486,9 +535,11 @@ export const OPERATIONS = {
       push,
     ) => `/** Takes money from the budget. Nothing left pauses the campaign. */
   async spend(campaign: Campaign, amount: number): Promise<Campaign> {
-    const spent = { ...campaign.spent, amount: campaign.spent.amount + amount };
-    const isUsedUp = spent.amount >= campaign.budget.amount;
-    const changed = await this.repository.change(campaign.id, { spent, ...(isUsedUp && { status: 'paused' }) });
+    const { budget } = campaign;
+    const spent = { currency: budget?.currency ?? ('EUR' as const), amount: (campaign.spent?.amount ?? 0) + amount };
+    const isUsedUp = !!budget && spent.amount >= budget.amount;
+    const changes = { spent, ...(isUsedUp && { status: 'paused' as const }) };
+    const changed = await this.repository.change(campaign.id, changes);
     if (isUsedUp) {
       ${push('changed')}
     }

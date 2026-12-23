@@ -12,6 +12,7 @@ import {
 } from './kinds.mjs';
 import { LISTING_CARDS, listingViews } from './listing-views.mjs';
 import { LOOKS } from './looks.mjs';
+import { wayParts, waysOf } from './ways.mjs';
 
 const DS = {
   Avatar: 'avatar',
@@ -46,6 +47,7 @@ const PIPES = [
 
 /** Parts of these libraries that somebody wrote. They stay as they are. */
 const BY_HAND = {
+  order: ['order-choice'],
   guide: ['guide-facts', 'guide-story'],
   listing: [
     'listing-collection',
@@ -80,6 +82,7 @@ export function uiFiles(entity, { views }) {
     ...(entity.name === 'listing'
       ? listingViews({ titleLink: titleLink(entity) })
       : {}),
+    ...(look.all.length && !entity.labelOnly ? wayParts(entity) : {}),
   };
   const missing = views.filter((view) => !all[view]);
   if (missing.length) throw new Error(`${entity.name} has no view ${missing}`);
@@ -102,10 +105,16 @@ export function uiFiles(entity, { views }) {
     files[`${folder}.scss`] = part.styles;
   }
   files[`lib/${entity.name}-title-pipe.ts`] = titlePipeFile(entity);
-  files[`lib/${entity.name}-ui.spec.ts`] = specFile(entity, look, views);
+  files[`lib/${entity.name}-ui.spec.ts`] = specFile(
+    entity,
+    look,
+    views.filter((view) => !waysOf(entity).all.includes(view)),
+  );
+  if (parts.ways)
+    files[`lib/${entity.name}-ways.spec.ts`] = waysSpec(entity, parts);
   Object.assign(files, writtenByHand(entity));
   files['index.ts'] = Object.keys(files)
-    .filter((name) => /^lib.*\.ts$/.test(name) && !/spec/.test(name))
+    .filter((name) => /^lib.*\.ts$/.test(name) && !/\.spec\./.test(name))
     .map((name) => `export * from './${name.replace(/\.ts$/, '')}';`)
     .sort()
     .join('\n');
@@ -148,7 +157,7 @@ function componentFile(entity, view, part, slug) {
   if (usesTitle) declares.push(`${typeName}TitlePipe`);
   const hasLink = /\blink\(\)/.test(template);
   const opens = /interactionOpening/.test(template);
-  const link = hasLink
+  const link = hasLink && !/readonly link\b/.test(inputs)
     ? '\n  /** The page about it, within the market: `listing/details/listing-details/demo:12`. */\n  readonly link = input<string>();'
     : '';
   const opening = opens
@@ -177,8 +186,10 @@ function componentFile(entity, view, part, slug) {
     (one) => one === 'Component' || new RegExp(`\\b${one}\\b`).test(body),
   );
   const model = [
-    ...(new RegExp(`\\b${typeName}\\b`).test(body) ? [typeName] : []),
-    ...uses.filter((one) => new RegExp(`\\b${one}\\b`).test(body)),
+    ...new Set([
+      ...(new RegExp(`\\b${typeName}\\b`).test(body) ? [typeName] : []),
+      ...uses.filter((one) => new RegExp(`\\b${one}\\b`).test(body)),
+    ]),
   ];
   const groups = Map.groupBy(ds, (one) => DS[one]);
   return `import { ${core.sort().join(', ')} } from '@angular/core';
@@ -684,6 +695,53 @@ dl > div { min-inline-size: 0; overflow-wrap: anywhere; }
     };
   },
 };
+
+/** Each way of looking opens, and shows the one that is there. */
+function waysSpec(entity) {
+  const { typeName, name, propertyName: item, plural } = entity;
+  const manyName = plural.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+  const { many, one } = waysOf(entity);
+  return `import { inputBinding } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import { ${item}Mother } from '@marketplace/entities/${name}/testing';
+import { screen } from '@testing-library/dom';
+import { provideRouter } from '@angular/router';
+import { ${typeName}Inspector } from './${name}-inspector/${name}-inspector';
+import { ${typeName}Ways } from './${name}-ways/${name}-ways';
+
+describe('ways of looking at ${entity.labelMany.toLowerCase().replaceAll("'", '')}', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideMarket({ market: 'orbit' })] });
+  });
+
+  it('opens each view of many', async () => {
+    const all = ${item}Mother.list(3);
+    const fixture = TestBed.createComponent(${typeName}Ways, {
+      bindings: [inputBinding('${manyName}', () => all)],
+    });
+    for (const tab of await screen.findAllByRole('tab')) {
+      tab.click();
+      await fixture.whenStable();
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+    }
+    expect(screen.getAllByRole('tab')).toHaveLength(${many.length + 1});
+  });
+
+  it('opens each view of one', async () => {
+    const fixture = TestBed.createComponent(${typeName}Inspector, {
+      bindings: [inputBinding('${item}', () => ${item}Mother.build()), inputBinding('editable', () => true)],
+    });
+    for (const tab of await screen.findAllByRole('tab')) {
+      tab.click();
+      await fixture.whenStable();
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+    }
+    expect(screen.getAllByRole('tab')).toHaveLength(${one.length});
+  });
+});
+`;
+}
 
 function specFile(entity, look, planned) {
   const {

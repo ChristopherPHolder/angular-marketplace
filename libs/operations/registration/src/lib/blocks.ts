@@ -5,6 +5,30 @@ export const blocks: AreaBlocks = {
   modules: [],
   pages: [
     {
+      name: 'operations/personalisation/groups',
+      label: 'Groups',
+      module: 'operations/personalisation',
+      path: 'operations/personalisation/groups',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'operations/personalisation/group',
+      label: 'Group',
+      module: 'operations/personalisation',
+      path: 'operations/personalisation/group',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'operations/personalisation/person-settings',
+      label: 'Person settings',
+      module: 'operations/personalisation',
+      path: 'operations/personalisation/person-settings',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
       name: 'operations/moderation/review-queue',
       label: 'Review queue',
       module: 'operations/moderation',

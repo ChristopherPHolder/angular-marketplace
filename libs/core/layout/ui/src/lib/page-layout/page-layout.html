@@ -18,6 +18,10 @@
   </ng-template>
 }
 
+@if (canArrange()) {
+  <core-arrange-page [page]="page()" [plan]="marketPlan()" />
+}
+
 <core-layout-outlet
   [name]="page()"
   [layout]="template()?.component"

@@ -66,7 +66,11 @@ export type BuyBoxWay = 'buy' | 'ask';`,
       ),
     ],
     inputs: [
-      { name: 'listing', type: 'Listing', value: 'priced() ?? listing.value()' },
+      {
+        name: 'listing',
+        type: 'Listing',
+        value: 'priced() ?? listing.value()',
+      },
       { name: 'way', type: 'BuyBoxWay | undefined', value: 'way()' },
       { name: 'isAvailable', type: 'boolean', value: 'isAvailable()' },
       { name: 'quantity', type: 'number', value: 'quantity()' },

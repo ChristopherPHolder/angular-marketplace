@@ -1,16 +1,31 @@
 const SOURCE = 'demo:';
 
+import type { Records } from '@marketplace/toolkit/storage';
+
 /** Asked with `12` or `demo:12`, it is the same thing. */
 const ownId = (id: string) => (id.startsWith(SOURCE) ? id : SOURCE + id);
 
-/** Everything of one kind in one market. It stays as long as the server runs. */
+/**
+ * Everything of one kind in one market. What people change is also written to
+ * `saved`, with `null` for what they removed, and applied on top of the first
+ * day the next time.
+ */
 export class DemoTable<T extends { readonly id: string }> {
   private readonly items: Map<string, T>;
   private last: number;
 
-  constructor(items: readonly T[]) {
+  constructor(
+    items: readonly T[],
+    private readonly saved?: Records<T | null>,
+  ) {
     this.items = new Map(items.map((item) => [item.id, item]));
     this.last = items.length;
+    for (const [id, item] of saved?.entries() ?? []) {
+      if (item) this.items.set(id, item);
+      else this.items.delete(id);
+      // An id isn't given out again, not even after it was removed.
+      this.last = Math.max(this.last, Number(id.slice(SOURCE.length)) || 0);
+    }
   }
 
   all(): readonly T[] {
@@ -27,10 +42,13 @@ export class DemoTable<T extends { readonly id: string }> {
 
   put(item: T): T {
     this.items.set(item.id, item);
+    this.saved?.set(item.id, item);
     return item;
   }
 
   delete(id: string): boolean {
-    return this.items.delete(ownId(id));
+    const isGone = this.items.delete(ownId(id));
+    if (isGone) this.saved?.set(ownId(id), null);
+    return isGone;
   }
 }

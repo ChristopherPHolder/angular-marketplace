@@ -1,7 +1,10 @@
 /** `<area>/<domain>/data-access`: the store, and what answers its actions. */
+import { planLibraries } from '../../map/libraries.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf, sideOf } from './domain.mjs';
+import { symbolsOf } from './symbols.mjs';
 import { MORE_STORES, SPECIAL_STORES } from './special-stores.mjs';
 import {
   OPENS,
@@ -32,15 +35,19 @@ export function dataAccessFiles(at) {
     prefix: at.prefix,
     parts: [...parts, ...handlers],
     testing: [
+      // Theirs first: `marketMother` is also a name in the configuration's.
+      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
       'core/api/testing',
       'core/configuration/testing',
       'core/storage/testing',
-      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
     ],
   });
 }
 
 export const many = (entity) => camel(entity.plural.replaceAll('-', ' '));
+/** `market` is the market a store works in. */
+export const readerOf = ({ variable }) =>
+  variable === 'market' ? 'oneMarket' : variable;
 const lower = (label) => label[0].toLowerCase() + label.slice(1);
 export const nameMany = (entity) => lower(entity.labelMany);
 export const nameOne = (entity) => lower(entity.label);
@@ -70,6 +77,12 @@ function pushOf({ name, when, text, value, tone, action }, subject) {
     : push;
 }
 
+/** The store of another domain. Not named like a method that lists records. */
+function usedName({ others }, used) {
+  const name = camel(used);
+  return others.some((entity) => many(entity) === name) ? `${name}Store` : name;
+}
+
 function storeParts(domain) {
   const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
     domain;
@@ -97,13 +110,23 @@ function storeParts(domain) {
   if (isNotifying)
     fields.push('private readonly notifications = inject(Notifications);');
   if (reports) fields.push('private readonly reports = inject(Reports);');
+  // A domain about markets has a `market()` of its own.
+  const marketStore = domain.entities.some(({ name }) => name === 'market')
+    ? 'marketStore'
+    : 'market';
   if (asks || keeps) {
     fields.push('private readonly api = inject(ApiClient);');
-    fields.push('private readonly market = inject(MarketStore);');
+    fields.push(`private readonly ${marketStore} = inject(MarketStore);`);
   }
-  for (const used of uses) {
+  // Some domains are written by hand and have no store to build on.
+  const stores = uses.filter((used) =>
+    symbolsOf(`${domain.areaName}/${used}/data-access`).names.has(
+      `${pascal(used)}Store`,
+    ),
+  );
+  for (const used of stores) {
     fields.push(
-      `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
+      `private readonly ${storeField(domain, used)} = inject(${pascal(used)}Store);`,
     );
   }
 
@@ -202,9 +225,9 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     methods.push(`/** Lists that are open load again${uses.length ? ', also where this one leaves traces' : ''}. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    ${uses
+    ${stores
       .filter((used) => canRefresh(domain, used))
-      .map((used) => `this.${camel(used)}.refresh();`)
+      .map((used) => `this.${storeField(domain, used)}.refresh();`)
       .join('\n    ')}
   }`);
   }
@@ -220,7 +243,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     });
   }
 
-  ${entity.variable}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
+  ${readerOf(entity)}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
     return this.${many(entity)}Loader.one(id);
   }`);
     // A market may choose what a block shows, one by one.
@@ -274,7 +297,7 @@ export interface SentForm {
    * @param about the id of what it is about, if anything
    */
   async send(what: string, answers: Readonly<Record<string, unknown>>, about?: string): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(\`markets/\${this.market.configuration().market}/requests\`, {
+    const sent = await this.api.post<SentForm>(\`markets/\${this.${marketStore}.configuration().market}/requests\`, {
       kind: \`${domain.path}/\${what}\`,
       about,
       answers,
@@ -286,7 +309,8 @@ export interface SentForm {
     return sent;
   }`);
   }
-  if (keeps) {
+  // A domain with nothing else to do still keeps what somebody chose.
+  if (keeps || (!methods.length && !asks)) {
     methods.push(`/** What was kept for a page. An empty object when nobody changed anything. */
   settings(page: string): ResourceRef<Readonly<Record<string, unknown>> | undefined> {
     const path = this.settingsPath(page);
@@ -304,7 +328,7 @@ export interface SentForm {
   }
 
   private settingsPath(page: string): string {
-    const { market } = this.market.configuration();
+    const { market } = this.${marketStore}.configuration();
     return \`markets/\${market}/settings/${domain.path}/\${page}\`;
   }`);
   }
@@ -324,10 +348,40 @@ export class ${storeName} {
   return [plain(storeName, code), spec(storeName, storeSpec(domain, topics))];
 }
 
+/** A domain named after what it keeps, such as `lots`, would hide the list of them. */
+const storeField = (domain, used) =>
+  allEntities(domain).some((entity) => many(entity) === camel(used))
+    ? `${camel(used)}Store`
+    : camel(used);
+
 /** Whether the store of a domain in the same area keeps a list. */
+const PLANNED = planLibraries();
+
+/** Whether the store of a used domain is there, under the usual name. */
+const canInject = (domain, used) => {
+  const path = `${domain.areaName}/${used}`;
+  return PLANNED.has(`${path}/data-access`) && !isHandWritten(path);
+};
+
 const canRefresh = (domain, used) => {
   const other = domainOf(`${domain.areaName}/${used}`);
-  return Boolean(other.main) && !SPECIAL_STORES[other.path];
+  return (
+    Boolean(other.main) &&
+    !SPECIAL_STORES[other.path] &&
+    !isHandWritten(other.path)
+  );
+};
+
+/** One written by hand may work in its own way. */
+const isHandWritten = (path) => {
+  const readme = new URL(
+    `../../../libs/${path}/data-access/README.md`,
+    import.meta.url,
+  );
+  return (
+    existsSync(readme) &&
+    !readFileSync(readme, 'utf8').includes('origin:generated')
+  );
 };
 
 export const constantOf = (name) =>
@@ -496,8 +550,8 @@ function storeSpec(domain, topics) {
     const { store, ${variable}Fake } = createStore();
     ${variable}Fake.set${manyName}(${propertyName}Mother.list(3));
 
-    const page = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => ({ pageSize: 2 })));
-    const nothing = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => undefined));
+    const page = TestBed.runInInjectionContext(() => store.${many(first)}(() => ({ pageSize: 2 })));
+    const nothing = TestBed.runInInjectionContext(() => store.${many(first)}(() => undefined));
 
     await expect.poll(() => page.value()?.items.length).toBe(2);
     expect(nothing.value()).toBeUndefined();
@@ -551,7 +605,12 @@ export const allEntities = (domain) => [
 ];
 export const hasApiAround = (domain) =>
   [...allDomains(domain).values()].some(
-    (one) => one.asks || one.keeps || one.area.core.includes('reporting'),
+    (one) =>
+      one.asks ||
+      one.keeps ||
+      one.area.core.includes('reporting') ||
+      // Written by hand, it may talk to the server in its own way.
+      isHandWritten(one.path),
   );
 
 function handlerParts(domain, action) {

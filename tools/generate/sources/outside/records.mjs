@@ -19,7 +19,15 @@ const literal = (value) => JSON.stringify(value);
 
 /** Something believable for a field nobody says anything special about, in our terms. */
 function anything(field) {
-  const { kind, field: { examples = ['Something'], range = [1, 9], days = [-60, 0], count = 2 } = {} } = field;
+  const {
+    kind,
+    field: {
+      examples = ['Something'],
+      range = [1, 9],
+      days = [-60, 0],
+      count = 2,
+    } = {},
+  } = field;
   switch (kind) {
     case 'text':
     case 'long-text':
@@ -32,7 +40,9 @@ function anything(field) {
     case 'money':
       return `money(chance.between(${range[0]}, ${range[1]}))`;
     case 'date':
-      return days[1] <= 0 ? `at(-chance.mostlyLow(${-days[1]}, ${-days[0]}))` : `at(chance.between(${days[0]}, ${days[1]}))`;
+      return days[1] <= 0
+        ? `at(-chance.mostlyLow(${-days[1]}, ${-days[0]}))`
+        : `at(chance.between(${days[0]}, ${days[1]}))`;
     case 'flag':
       return 'chance.happens(0.6)';
     case 'list':
@@ -45,16 +55,31 @@ function anything(field) {
 }
 
 export function recordsFile(system, resource) {
-  const { record, path, seed = {}, weights = {}, over = '60', item, before = '', fresh = {}, idOf, about } = resource;
+  const {
+    record,
+    path,
+    seed = {},
+    weights = {},
+    over = '60',
+    item,
+    before = '',
+    fresh = {},
+    idOf,
+    about,
+  } = resource;
   const { entity, fields } = describeResource(system, resource);
   const many = pascal(path);
-  const cannotMake = (resource.cannot ?? []).includes('create') && (resource.cannot ?? []).includes('change');
+  const cannotMake =
+    (resource.cannot ?? []).includes('create') &&
+    (resource.cannot ?? []).includes('change');
 
   /** Their ids count like the world's, only the beginning is different. */
   const theirId = (own, expression, target) => {
     if (!own) return expression;
     const prefix = prefixOf(system, target);
-    return prefix ? `\`${prefix}\${ownNumber(${expression})}\`` : `ownNumber(${expression})`;
+    return prefix
+      ? `\`${prefix}\${ownNumber(${expression})}\``
+      : `ownNumber(${expression})`;
   };
   const references = fields.filter(({ reference }) => reference);
   const constants = references.map((one) => {
@@ -65,12 +90,18 @@ export function recordsFile(system, resource) {
   const wordsOf = (field) => {
     const wanted = weights[field.ours];
     if (seed[field.ours]) return seed[field.ours];
-    if (!wanted) return `chance.pick(${literal([...new Set(Object.values(field.words))])})`;
-    return `chance.weighted({ ${Object.entries(wanted).map(([ours, weight]) => `'${field.words[ours]}': ${weight}`).join(', ')} })`;
+    if (!wanted)
+      return `chance.pick(${literal([...new Set(Object.values(field.words))])})`;
+    return `chance.weighted({ ${Object.entries(wanted)
+      .map(([ours, weight]) => `'${field.words[ours]}': ${weight}`)
+      .join(', ')} })`;
   };
   const seedOf = (field) => {
     const { ours, nameOf, reference, own } = field;
-    if (reference) return field.field.optional ? `${ours} ? ${theirId(own, ours, reference)} : null` : theirId(own, ours, reference);
+    if (reference)
+      return field.field.optional
+        ? `${ours} ? ${theirId(own, ours, reference)} : null`
+        : theirId(own, ours, reference);
     if (nameOf) {
       const name = `(world.nameOf('${nameOf.entity}', ${nameOf.name}) ?? '')`;
       return nameOf.optional ? `${nameOf.name} ? ${name} : null` : name;
@@ -78,21 +109,36 @@ export function recordsFile(system, resource) {
     if (field.words) return wordsOf(field);
     if (seed[ours]?.startsWith('undefined')) return 'null';
     if (seed[ours] !== undefined) {
-      return field.optional && /undefined|\?/.test(seed[ours]) ? `optional(${seed[ours]}, (it) => ${field.write('it')})` : field.write(seed[ours]);
+      return field.optional && /undefined|\?/.test(seed[ours])
+        ? `optional(${seed[ours]}, (it) => ${field.write('it')})`
+        : field.write(seed[ours]);
     }
     if (field.optional && field.kind.startsWith('picture')) return 'null';
-    if (field.optional) return `chance.happens(0.6) ? ${field.write(anything(field))} : null`;
+    if (field.optional)
+      return `chance.happens(0.6) ? ${field.write(anything(field))} : null`;
     return field.write(anything(field));
   };
 
   const system_ = fields.filter((one) => one.system);
-  const NOTHING = { number: '0', percentage: '0', rating: '0', flag: 'false', list: '[]', pictures: '[]', money: 'money(0)', date: 'at(0)', text: "''" };
+  const NOTHING = {
+    number: '0',
+    percentage: '0',
+    rating: '0',
+    flag: 'false',
+    list: '[]',
+    pictures: '[]',
+    money: 'money(0)',
+    date: 'at(0)',
+    text: "''",
+  };
   const freshOf = (field) => {
     const { ours, nameOf, own } = field;
     if (fresh[ours] !== undefined) return field.write(fresh[ours]);
     if (nameOf) {
       const id = `input.${fields.find((one) => one.ours === nameOf.name).theirs}`;
-      const name = own ? `world.nameOf('${nameOf.entity}', \`demo:\${numberIn(${id})}\`) ?? ${id}` : `world.nameOf('${nameOf.entity}', ${id}) ?? ${id}`;
+      const name = own
+        ? `world.nameOf('${nameOf.entity}', \`demo:\${numberIn(${id})}\`) ?? ${id}`
+        : `world.nameOf('${nameOf.entity}', ${id}) ?? ${id}`;
       return nameOf.optional ? `${id} ? (${name}) : null` : name;
     }
     if (field.optional) return 'null';
@@ -149,15 +195,48 @@ export function new${record}(input: ${record}Input, id: string, { BOOK2 }: Book)
 }`;
   const [firstPart, secondPart = ''] = code.split('/** Fills in what they add');
   const known = ['world', 'chance', 'at', 'money'];
-  const used = (part) => known.filter((name) => new RegExp(`\\b${name}\\b`).test(part.slice(part.indexOf('{ BOOK }: Book)'))));
-  const usedLater = known.filter((name) => new RegExp(`\\b${name}[.(]`).test(secondPart));
+  const used = (part) =>
+    known.filter((name) =>
+      new RegExp(`\\b${name}\\b`).test(
+        part.slice(part.indexOf('{ BOOK }: Book)')),
+      ),
+    );
+  const usedLater = known.filter((name) =>
+    new RegExp(`\\b${name}[.(]`).test(secondPart),
+  );
   let done = code
-    .replace('{ BOOK }: Book', `{ ${used(firstPart.slice(firstPart.indexOf('export function first'))).join(', ')} }: Book`)
-    .replace(', { BOOK2 }: Book', usedLater.length ? `, { ${usedLater.join(', ')} }: Book` : '');
-  if (!/\bindex\b/.test(done.slice(done.indexOf('index) => {') + 12))) done = done.replace(/, index\) => \{/, ') => {');
-  const formats = [...new Set([...done.matchAll(/\b(to[A-Z]\w+)\b/g)].map(([name]) => name))].filter((name) => name === 'toOwnId' || Object.values(FORMATS).some(({ to }) => to === name));
-  const types = [...new Set(fields.flatMap((one) => [one, ...(one.inner ?? [])]).flatMap(({ type }) => type.match(/\b(Cents|Minor|Decimal|Image|Spec|Point|Position|Localized)\b/g) ?? []))];
-  const helpers = ['ownNumber', 'numberIn', 'optional'].filter((name) => new RegExp(`\\b${name}\\(`).test(done));
+    .replace(
+      '{ BOOK }: Book',
+      `{ ${used(firstPart.slice(firstPart.indexOf('export function first'))).join(', ')} }: Book`,
+    )
+    .replace(
+      ', { BOOK2 }: Book',
+      usedLater.length ? `, { ${usedLater.join(', ')} }: Book` : '',
+    );
+  if (!/\bindex\b/.test(done.slice(done.indexOf('index) => {') + 12)))
+    done = done.replace(/, index\) => \{/, ') => {');
+  const formats = [
+    ...new Set([...done.matchAll(/\b(to[A-Z]\w+)\b/g)].map(([name]) => name)),
+  ].filter(
+    (name) =>
+      name === 'toOwnId' ||
+      Object.values(FORMATS).some(({ to }) => to === name),
+  );
+  const types = [
+    ...new Set(
+      fields
+        .flatMap((one) => [one, ...(one.inner ?? [])])
+        .flatMap(
+          ({ type }) =>
+            type.match(
+              /\b(Cents|Minor|Decimal|Image|Spec|Point|Position|Localized)\b/g,
+            ) ?? [],
+        ),
+    ),
+  ];
+  const helpers = ['ownNumber', 'numberIn', 'optional'].filter((name) =>
+    new RegExp(`\\b${name}\\(`).test(done),
+  );
   const demo = [...(resource.demo ?? [])];
   return {
     code: `${demo.length ? `import { ${demo.join(', ')} } from '@marketplace/sources/made-up/world';` : ''}

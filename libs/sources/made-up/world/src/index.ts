@@ -13,9 +13,12 @@ export * from './lib/city-map';
 export * from './lib/company';
 export * from './lib/company-goods';
 export * from './lib/company-stores';
+export * from './lib/company-warehouse';
 export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
 export type { MadeUpForm } from './lib/form-about';
 export * from './lib/developers';
+export * from './lib/fleet-staff';
+export * from './lib/planned-things';
 export { guideAbout } from './lib/guide-about';
 export type { MadeUpGuide } from './lib/guide-about';
 export {
@@ -32,3 +35,4 @@ export type { Purse } from './lib/purses';
 export { MADE_UP_MESSAGES, messageAbout } from './lib/message-about';
 export type { MadeUpMessage } from './lib/message-about';
 export * from './lib/world';
+export * from './lib/finance-names';

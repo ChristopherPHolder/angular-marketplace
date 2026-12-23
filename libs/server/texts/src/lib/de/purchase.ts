@@ -366,4 +366,5 @@ export const purchase: Words = {
     'Zu diesem Vertrag kann nichts mehr hinzukommen',
   Between: 'Zwischen',
   And: 'Und',
+  '({percent}% off)': '({percent} % günstiger)',
 };

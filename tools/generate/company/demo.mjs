@@ -4,6 +4,8 @@
  * What several of them mention, such as an item and where it lies, is made once in
  * `demo.world.company`, so the goods of an order exist and the numbers add up.
  */
+import { COMPANY_STOCK_DEMO } from './stock-demo.mjs';
+
 export const COMPANY_DEMO_ENTITIES = {
   task: {
     make: `const { company, orders, people, listings, venues } = demo.world;
@@ -54,7 +56,9 @@ export const COMPANY_DEMO_ENTITIES = {
         finishedAt: isDone ? demo.at(due - chance.next()) : undefined,
       };
     });`,
-    types: [`import type { TaskStep } from '@marketplace/entities/task/model';`],
+    types: [
+      `import type { TaskStep } from '@marketplace/entities/task/model';`,
+    ],
     before: `const KINDS = ['approve', 'check', 'prepare', 'follow-up', 'maintenance', 'other'] as const;
     const stepsOf = (...texts: readonly string[]): readonly TaskStep[] => texts.map((text) => ({ text, done: false }));
     const NOTES = ['This can wait until Friday.', 'Ask before you change anything.', 'Take somebody with you.'];
@@ -65,12 +69,23 @@ export const COMPANY_DEMO_ENTITIES = {
       other: [['Put up the winter window'], ['Order new name tags'], ['Describe the new lamps'], ['Tidy up the shared folder', 'Ask who needs what']],
     };`,
     settle: {
-      aboutName: 'item.aboutKind && item.aboutId ? demo.nameOf(item.aboutKind, item.aboutId) : undefined',
-      finishedAt: "item.status === 'done' ? (item.finishedAt ?? demo.at(0)) : undefined",
+      aboutName:
+        'item.aboutKind && item.aboutId ? demo.nameOf(item.aboutKind, item.aboutId) : undefined',
+      finishedAt:
+        "item.status === 'done' ? (item.finishedAt ?? demo.at(0)) : undefined",
     },
     problem: 'taskProblem(after)',
     uses: ['taskProblem'],
-    draft: { title: 'Sweep the pier', kind: 'other', priority: 'low', createdById: 'demo:3', aboutKind: 'store', aboutId: 'demo:1', steps: [{ text: 'Find a broom', done: false }], dueAt: '2026-03-12T12:00:00Z' },
+    draft: {
+      title: 'Sweep the pier',
+      kind: 'other',
+      priority: 'low',
+      createdById: 'demo:3',
+      aboutKind: 'store',
+      aboutId: 'demo:1',
+      steps: [{ text: 'Find a broom', done: false }],
+      dueAt: '2026-03-12T12:00:00Z',
+    },
     expects: { aboutName: 'Eastmere' },
     tests: `
   it('is only done once every step is, and then says when', async () => {
@@ -108,10 +123,20 @@ export const COMPANY_DEMO_ENTITIES = {
         updatedAt: demo.at(-chance.mostlyLow(0.1, 90)),
       };
     });`,
-    settle: { missing: 'missingItemDetails(item)', completeness: 'itemCompleteness(item)' },
+    settle: {
+      missing: 'missingItemDetails(item)',
+      completeness: 'itemCompleteness(item)',
+    },
     problem: 'itemProblem(after)',
     uses: ['itemCompleteness', 'itemProblem', 'missingItemDetails'],
-    draft: { name: 'Pier lantern', number: 'N-9001', kind: 'single', categoryId: 'demo:1', pictures: [], price: { amount: 40, currency: 'EUR' } },
+    draft: {
+      name: 'Pier lantern',
+      number: 'N-9001',
+      kind: 'single',
+      categoryId: 'demo:1',
+      pictures: [],
+      price: { amount: 40, currency: 'EUR' },
+    },
     expects: { completeness: 0 },
     tests: `
   it('is more complete with every detail', async () => {
@@ -163,11 +188,28 @@ export const COMPANY_DEMO_ENTITIES = {
     const DAYS = [1, 2, 3, 4, 5, 6];
     const SERVICES = ['Pick up orders', 'Return things', 'Repairs', 'Trade in'];`,
     from: ['draw'],
-    settle: { openedAt: "item.openedAt ?? (item.status === 'open' ? demo.at(0) : undefined)" },
+    settle: {
+      openedAt:
+        "item.openedAt ?? (item.status === 'open' ? demo.at(0) : undefined)",
+    },
     problem: 'storeProblem(after)',
     uses: ['storeProblem'],
     few: true,
-    draft: { name: 'The pier', managerId: 'demo:3', street: '3 Ferry Quay', postalCode: '30150', city: 'Port Alder', country: 'ES', phone: '+00 555 0199', coordinates: { latitude: 47.2, longitude: 9.6 }, timeZone: 'Europe/Vienna', hours: [], closures: [], services: [], area: 40 },
+    draft: {
+      name: 'The pier',
+      managerId: 'demo:3',
+      street: '3 Ferry Quay',
+      postalCode: '30150',
+      city: 'Port Alder',
+      country: 'ES',
+      phone: '+00 555 0199',
+      coordinates: { latitude: 47.2, longitude: 9.6 },
+      timeZone: 'Europe/Vienna',
+      hours: [],
+      closures: [],
+      services: [],
+      area: 40,
+    },
     tests: `
   it('opens once it says when', async () => {
     const source = setup();
@@ -235,12 +277,22 @@ export const COMPANY_DEMO_ENTITIES = {
     /** How many people belong to it today. */
     export const sizeOf = (demo: DemoStart, segment: Pick<Segment, 'match' | 'conditions'>): number =>
       factsOf(demo).filter((facts) => isInSegment(segment, facts)).length;`,
-    settle: { size: 'sizeOf(demo, item)', updatedAt: 'item.updatedAt ?? demo.at(0)' },
+    settle: {
+      size: 'sizeOf(demo, item)',
+      updatedAt: 'item.updatedAt ?? demo.at(0)',
+    },
     problem: 'segmentProblem(after)',
     shares: ['sizeOf'],
-    types: ["import { type SegmentFacts, isInSegment } from '@marketplace/entities/segment/model';"],
+    types: [
+      "import { type SegmentFacts, isInSegment } from '@marketplace/entities/segment/model';",
+    ],
     uses: ['segmentProblem'],
-    draft: { name: 'Friends of the harbour', match: 'all', conditions: [{ fact: 'orders', compare: 'at-least', value: '1' }], ownerId: 'demo:3' },
+    draft: {
+      name: 'Friends of the harbour',
+      match: 'all',
+      conditions: [{ fact: 'orders', compare: 'at-least', value: '1' }],
+      ownerId: 'demo:3',
+    },
     tests: `
   it('counts who belongs to it', async () => {
     const source = setup();
@@ -257,4 +309,6 @@ export const COMPANY_DEMO_ENTITIES = {
     expect(items.filter(({ size }) => !size).map(({ name }) => name)).toEqual([]);
   });`,
   },
+
+  ...COMPANY_STOCK_DEMO,
 };

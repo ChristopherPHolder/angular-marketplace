@@ -1,6 +1,6 @@
 /** Pages about one thing, whose id is in the address. */
 import { entityOf } from './about.mjs';
-import { arranged } from './arranged.mjs';
+import { arranged, hasView } from './arranged.mjs';
 import { permissionFor, pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -13,9 +13,11 @@ import {
 } from './facts-view.mjs';
 import { optionConstants, optionsConstant } from './fields-view.mjs';
 import { component, isPrivate, spec, titleOf } from './pages.mjs';
-import { many, nameMany, nameOne } from './stores.mjs';
+import { many, nameMany, nameOne, readerOf } from './stores.mjs';
 import { VERBS } from './topics.mjs';
 import { happyPath, hasWay } from './usual-way.mjs';
+import { SPECIAL_STORES } from './special-stores.mjs';
+import { canQuickEdit, hasInspector } from './ways.mjs';
 
 /** What each action is called on a button, and what it needs to know. */
 const ACTIONS = {
@@ -208,9 +210,16 @@ function pagePart({
     domain.access === 'permission'
       ? permissionFor(domain.areaName, domain.name, 'manage')
       : undefined;
+  const inspects = hasInspector(entity);
+  // Only the store of what a domain is about can change it.
+  const edits = isMain && !SPECIAL_STORES[domain.path] && canQuickEdit(entity);
+  const inspector = inspects
+    ? `<entity-${entity.name}-inspector [${variable}]="shown"${edits ? ` [editable]="${permission ? 'canEdit()' : 'true'}" (saved)="save($event)"` : ''} />
+      ${edits ? `@if (saving.problem(); as problem) {\n<ds-alert tone="danger">{{ problem | text }}</ds-alert>\n}` : ''}`
+    : '';
   const call = isMain
     ? 'this.store.one(this.id)'
-    : `this.store.${variable}(this.id)`;
+    : `this.store.${readerOf(entity)}(this.id)`;
   const field = entity.fields.find(({ kind }) => kind === 'long-text');
   const relatedCall = related === domain.main ? 'list' : many(related);
   const picture = pictureField(entity);
@@ -251,7 +260,7 @@ function pagePart({
       }
     </ng-template>
     ${
-      hasStory || dates.length
+      hasStory || dates.length || inspects
         ? `<ng-template coreSlot="main"${story}>
       ${hasStory ? `<${parts.story} [${variable}]="shown" />` : ''}
       ${
@@ -262,6 +271,7 @@ function pagePart({
       </section>`
           : ''
       }
+      ${inspector}
     </ng-template>`
         : ''
     }
@@ -275,7 +285,7 @@ function pagePart({
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ ${relatedLabel} | text }}</h2>
-        ${arranged(related, related.name === 'listing' ? 'grid' : 'equal', { items: 'others()', label: relatedLabel, link: relatedLink, isEven: true })}
+        ${arranged(related, related.name === 'listing' || !hasView(related, 'tile') ? 'grid' : 'equal', { items: 'others()', label: relatedLabel, link: relatedLink, isEven: true })}
       }
     </ng-template>
   } @else if (${variable}.error()) {
@@ -297,7 +307,12 @@ section:first-child { margin-block-start: 0; }
     }h2 { margin: 0 0 calc(var(--space) * 4); font: 600 1.25rem / 1.3 var(--font-heading); }
 .amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }`,
     members: `  private readonly store = inject(${domain.storeName});
-${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
+${permission && (steps || edits) ? '  private readonly permissions = inject(Permissions);' : ''}
+${
+  edits
+    ? `${permission ? `  protected readonly canEdit = computed(() => this.permissions.can('${permission}'));\n` : ''}  protected readonly saving = new Attempt();`
+    : ''
+}
 ${isSold ? '  private readonly market = inject(MarketStore);' : ''}
 ${follows ? '  private readonly layout = viewChild.required(PageLayout);' : ''}
 
@@ -346,6 +361,15 @@ ${
     await this.moving.run(async () => this.${variable}.set(await this.store.move(${variable}, status)));
   }`
     : ''
+}${
+  edits
+    ? `
+  protected async save(changes: Partial<${Type}>): Promise<void> {
+    const ${variable} = this.${variable}.value();
+    if (!${variable}) return;
+    await this.saving.run(async () => this.${variable}.set(await this.store.change(${variable}.id, changes)));
+  }`
+    : ''
 }`,
   });
 }
@@ -387,7 +411,9 @@ function headingInputs({ domain, entity, media }) {
     `[heading]="shown | ${propertyName}Title"`,
     back &&
       `back="${back.path}" backLabel="${titleOf(back).replaceAll("'", '’')}"`,
-    !media && image && `[cover]="shown.${image}"`,
+    !media &&
+      image &&
+      `[cover]="shown.${image}${entity.fields.some(({ name, kind }) => name === image && kind === 'pictures') ? '[0]' : ''}"`,
     avatar && `[mark]="shown.${avatar}"`,
   ]
     .filter(Boolean)
@@ -561,7 +587,8 @@ p { max-inline-size: 68ch; margin: 0; line-height: 1.6; white-space: pre-line; }
 function specPart(at) {
   const { domain, page, entity, name, steps, actions, dates } = at;
   const { typeName: Type, propertyName, contextKey } = entity;
-  const isSold = actions.some(({ name }) => name === 'bag.add');
+  const isSold =
+    entity.name === 'listing' && actions.some(({ name }) => name === 'bag.add');
   const seed = many(entity);
   const manyName = pascal(entity.plural);
   const title = `${propertyName}Title(ONE)`;

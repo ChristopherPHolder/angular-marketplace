@@ -1,0 +1,153 @@
+# content/home | task | done,cancelled | Where the people who write and publish start their day.
+content home @task | What waits for you: things to write, to check and to publish.
+  * Start here: Take the oldest task first. Somebody is usually waiting for it.
+# content/emails | message-template | active,paused,archived | The messages the market sends by email.
+email templates | Every email the market sends, and whether it is in use.
+email editor | =message-template | Save the email | Saved. | Change the words, and see the subject as readers will.
+test an email | ask | Send the test | Sent. Look into your inbox in a minute. | Send it to yourself first. Mistakes are cheaper there.
+  Test: Send it to!~email; Which email!; Pretend the reader is~choice A new buyer/A regular/A seller
+# content/forms | form | open,closed,archived | Questions people fill in, and what they answered.
+forms | Every form, how often it was opened, and how often answered.
+form builder | +form | Create the form | The form is ready. It collects nothing until you open it. | Ask only what you will really use.
+form answers @form-answer | What people sent in, newest first.
+# content/surveys | form | open,closed,archived | Asking people what they think.
+surveys kind=survey | Running and finished surveys.
+survey builder | +form | Create the survey | The survey is ready. Open it when the questions are right. | Few questions get more answers than many.
+survey results | How many answered, and which surveys still collect.
+  * Read with care: People who answer are rarely the average. Look at who did before you decide.
+# content/social-posts | article | published,archived | What the market says on social networks.
+social posts | Planned and published posts.
+write a social post | +article | Save the post | Saved. It goes out when its time comes. | One thought, one picture, one link.
+# content/calendar | article | scheduled,published | When what gets published.
+content calendar | What is planned, what is late, and what went out.
+  * A good rhythm: Two pieces a week that are kept beat five that slip.
+# content/approvals | article | published,archived | Nothing goes out without a second pair of eyes.
+content to approve status=draft | Texts that wait for somebody to read them.
+review content | Read it as your visitors will, then let it pass or send it back.
+# content/translation-desk | article | published | The same text in every language of the market.
+content to translate status=published | Published texts that are missing a language.
+translate side by side | =article | Save the translation | Saved. Readers see it at once. | The original on one side, your words on the other.
+glossary | rows Term; German; Spanish; Note | Words that must be translated the same way every time.
+  Buyer protection | Käuferschutz | Protección del comprador | Always written out
+  Listing | Anzeige | Anuncio | Never call it a product
+  Escrow | Treuhand | Depósito en garantía | Explain it on first use
+# content/search-engines | article | published,archived | How the market is found from outside.
+search engine check | Which texts search engines can read well, and which they can't.
+  * Titles first: A title under sixty characters that says what the page is about does more than any trick.
+page titles | rows Page; Title; Characters~number; Description | What search engines show for each page.
+  Home | Bikes, boats and homes near you | 33 | Buy and sell with people close by
+  Guides | Advice before you buy | 22 | What buyers wish they had known
+  Help | Answers to your questions | 25 | How buying and selling work here
+redirects | rows Old address; New address; Since~date; Visits~number | Where old addresses lead now, so no link is lost.
+  /bikes-old | /search?type=bicycle | 2026-09-02 | 418
+  /summer | /collections | 2026-10-01 | 96
+  /help/shipping.html | /help | 2026-04-17 | 1203
+# content/content-types | form | open,closed,archived | What kinds of content there are, and what each asks for.
+content types | The shapes content can take.
+content type editor | =form | Save the content type | Saved. New content of this type asks for these fields. | Fewer fields get filled in better.
+# content/print | document | final,archived | Catalogues, flyers and labels for paper.
+print layouts | Layouts that are ready for the printer, and those still in work.
+print editor | =document | Save the layout | Saved. | Check names and prices before it goes to print.
+
+# marketing/plan | marketing-campaign | | The year of the marketing team, in time and in money.
+marketing calendar | What runs now, and what comes next.
+  * Seasons: Plan the big weeks two months ahead. Pictures and words take longer than you think.
+marketing budget | What campaigns may spend, and what they have spent.
+  * Money left over: What a campaign doesn't spend goes back to the plan at the end of the month.
+# marketing/campaigns | marketing-campaign | running,paused,done | Messages with a goal, a budget and an end.
+campaigns | Every campaign, with what it spent and what it brought.
+campaign | Who it reaches, what it costs and how it goes.
+campaign planner | +marketing-campaign | Create the campaign | Saved as a draft. Nothing is sent before you start it. | Say what you want to happen, then how much it may cost.
+# marketing/landing-pages | marketing-campaign | running,paused,done | Pages that a campaign leads to.
+landing pages | Every page campaigns lead to.
+landing page | What visitors read, and whether they go on.
+landing page editor | =marketing-campaign | Save the page | Saved. | One promise, one picture, one button.
+# marketing/newsletters | message-template | active,paused,archived | Letters to the people who asked for them.
+newsletters | Written, waiting and sent letters.
+newsletter | What it says, and how many opened it.
+write a newsletter | +message-template | Save the newsletter | Saved. It is not sent before you say so. | Write to one person, even if thousands read it.
+# marketing/customer-journeys | marketing-campaign | running,paused | Messages that follow what somebody does.
+customer journeys | The journeys that run by themselves.
+journey canvas | =marketing-campaign | Save the journey | Saved. People already on it keep their place. | What starts it, what is sent, and when it stops.
+journey result | How many started, how many came back, and what it cost.
+# marketing/coupons | promotion | active,paused,ended | Codes that take something off the price.
+coupon codes | Every code, how often it was used, and until when it counts.
+coupon | What the code takes off, and for whom.
+create coupons | +promotion | Create the coupon | The coupon exists. It works from its first day. | Say until when. A code without an end gets forgotten.
+# marketing/contests | marketing-campaign | running,done | Draws and competitions.
+contests | Running and past contests.
+contest | What can be won, and until when.
+set up a contest | +marketing-campaign | Create the contest | The contest is saved as a draft. | Write the rules so that nobody has to ask.
+take part | ask | Take part | You are in. We write to you if you win. | One entry per person. Taking part costs nothing.
+  You: Your name!; Your email!~email; Why should it be you?~long; I have read the rules!~yes
+# marketing/launches | marketing-campaign | scheduled,running,done | Bringing something new into the market.
+product launches | Planned and past launches.
+launch room | Everything about one launch, on the day it happens.
+plan a launch | +marketing-campaign | Plan the launch | The launch is in the calendar. | Pick the day, then work backwards.
+# marketing/partners | partner | active,paused,declined,ended | People and companies who bring buyers.
+partner program | What partners earn, and who joined lately.
+  * How it pays: You get a share of the fee for every sale that starts with your link. We pay once a month.
+partners | Everyone in the program.
+partner | What they bring, what they earned and what is still owed.
+become a partner | +partner | Send the application | Thank you. We answer within a week. | Tell us who you reach, and how.
+# marketing/creators | partner | active,paused,ended | People who make pictures and videos about what is sold here.
+creators kind=creator | The creators who work with the market.
+creator | Who they are, whom they reach and what they made.
+creator brief | ask | Send the brief | The brief is on its way. | Say what you need, and leave the how to them.
+  The job: What should be shown?!~long; Format~choice Short video/Pictures/Article; Needed by!~date
+  Terms: Fee~number 0-100000; May we use it in advertising?~yes
+# marketing/recommendations | listing | | Which listings are suggested to whom.
+recommendation rules | rows Rule; Shown to; Shows; Clicks~number; Active~yes | What is suggested where. The first rule that fits wins.
+  Just looked at | Everyone | Things close to the last one | 5120 | yes
+  Come back | Buyers away a month | New in their categories | 870 | yes
+  Big spenders | Regulars | Listings above 500 | 214 | no
+recommendation editor | settings | Save the rules | Saved. | How suggestions are chosen.
+  Choice: Based on!~choice What was viewed/What was bought/What is new; Listings per row~number 2-12; Never show what somebody already bought~yes
+# marketing/spin-and-win | promotion | active,paused,ended | Little games that hand out offers.
+games | Wheels, scratch cards and calendars that are set up.
+game editor | =promotion | Save the game | Saved. | Say what can be won, and how often.
+# marketing/price-comparison | source-connection | | Sending listings to price comparison sites.
+product feeds | The sites that get your listings, and how the last run went.
+feed editor | +source-connection | Create the feed | The feed is set up. The first run starts tonight. | Where to send listings, and how often.
+feed errors | rows Listing; Site; Problem; Since~date | Listings a comparison site turned down, and why.
+  City bike, green | Pricewise | No picture large enough | 2026-12-18
+  Garden shed | Comparo | Price is missing its currency | 2026-12-20
+  Sail dinghy | Pricewise | Title is longer than allowed | 2026-12-21
+# marketing/brand-kit | media-asset | ready,archived | Logos, colours and pictures everyone should use.
+brand kit folder=brand | The files that are cleared for use.
+  * Use these: Never pull a logo from a website. Take it from here, so it is always the current one.
+brand guidelines | How one of the brand files is meant to be used.
+
+# company-site/investors | document | | What owners of the company need to know.
+investors | The newest papers and figures.
+  * Where to ask: Questions from investors go to the finance team, who answer within five working days.
+financial reports kind=report | Yearly and quarterly reports.
+share price @metric | The latest figures behind the share price.
+  * Not advice: Numbers here are for information. They are no recommendation to buy or sell.
+# company-site/responsibility | metric | | What the company does about its mark on the world.
+responsibility | Where we stand on our goals.
+  * Honest numbers: We publish a figure also when it got worse, and say why.
+footprint calculator | ask | Work it out | We send you the result by email. | What a purchase nearby saves compared with a delivery from far away.
+  Your purchase: Kind of thing!~choice Furniture/Bicycle/Electronics/Clothing; Distance in kilometres!~number 0-20000; Bought used~yes
+  Where to: Your email!~email
+# company-site/product-tour | article | | Showing what the market can do.
+product tour | The parts of the market, one after the other.
+features kind=feature | Everything it can do, one by one.
+feature | What it does, and when it helps.
+# company-site/customers-stories | article | | What others did with the market.
+customer stories kind=story | Sellers who grew here, in their own words.
+customer story | How they started, what changed and what they would do again.
+# company-site/partners | partner | | Companies that help you sell.
+find a partner status=active | Agencies and tool makers we work with.
+partner profile | What they do, where they are and how to reach them.
+# company-site/trust | document | | How data and money are protected.
+trust center kind=policy | Our rules, certificates and reports, in one place.
+  * Found a weakness: Tell us before you tell others. We answer within two working days and never take you to court for looking.
+security questions | rows Question; Short answer | What companies ask before they trust us with data.
+  Where is the data kept? | In the European Union
+  Is it encrypted? | On the way and at rest
+  Who can see it? | Only those who need it, and every look is noted
+  How long is it kept? | As long as the law asks, then deleted
+# company-site/locations | store | | Where to find the company.
+offices | Our offices and when they are open.
+office | Address, hours and how to get there.

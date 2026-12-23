@@ -1,3 +1,4 @@
+import { Records } from '@marketplace/toolkit/storage';
 import { History, HistoryEntry } from './history';
 import { Visitor } from '@marketplace/server/session';
 
@@ -31,7 +32,21 @@ export class AuditLog {
   private looked: readonly AccountLook[] = [];
   private count = 0;
 
-  constructor(private readonly history: History) {}
+  constructor(
+    private readonly history: History,
+    private readonly saved?: {
+      readonly lines: Records<AuditLine>;
+      readonly looks: Records<AccountLook>;
+    },
+  ) {
+    this.kept = (saved?.lines.entries() ?? []).map(([, one]) => one).reverse();
+    this.looked = (saved?.looks.entries() ?? [])
+      .map(([, one]) => one)
+      .reverse();
+    for (const { id } of [...this.kept, ...this.looked]) {
+      this.count = Math.max(this.count, Number(id.replace('line-', '')) || 0);
+    }
+  }
 
   /** Every look into somebody's account, the latest first. */
   get looks(): readonly AccountLook[] {
@@ -50,11 +65,13 @@ export class AuditLog {
 
   addLook(visitor: Visitor, whoseAccount: string, why: string): void {
     const look = { ...this.start(visitor), whoseAccount, why };
+    this.saved?.looks.set(look.id, look);
     this.looked = [look, ...this.looked].slice(0, MOST);
   }
 
   add(visitor: Visitor, did: string, toWhat: string): void {
     const line = { ...this.start(visitor), did, toWhat };
+    this.saved?.lines.set(line.id, line);
     this.kept = [line, ...this.kept].slice(0, MOST);
   }
 

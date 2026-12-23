@@ -36,9 +36,6 @@ rental handover | What it looks like when it changes hands, so nobody argues lat
 # account/privacy | user | | Who knows what.
 # account/preferences | notification | | How the market behaves for somebody.
 # account/loyalty | promotion | | Points for coming back.
-# account/verification | user | | Showing that somebody is real.
-# account/organizations | user | blocked,active | Buying for a company.
-# account/referrals | user | | Bringing friends.
 # communication/messages | conversation | archived,open,blocked | Buyers and sellers talking.
 conversations | Everything you wrote about, with the newest on top.
 conversation | Keep it here, and we can help if something goes wrong.

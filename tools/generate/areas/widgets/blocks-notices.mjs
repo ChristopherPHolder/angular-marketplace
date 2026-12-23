@@ -255,7 +255,10 @@ const ageCheck = block((at) => ({
     providers: ['provideBrowserStorageFake()'],
     returns: 'TestBed.inject(BrowserStorageFake)',
   },
-  proof: { by: 'Role', text: "'button', { name: 'I am 18 or older', hidden: true }" },
+  proof: {
+    by: 'Role',
+    text: "'button', { name: 'I am 18 or older', hidden: true }",
+  },
   tests: [
     `  it('asks only once', async () => {
     const storage = mount${at.name}();

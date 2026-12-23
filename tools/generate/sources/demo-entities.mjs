@@ -18,6 +18,9 @@ import { EVENTS_DEMO_ENTITIES } from '../events/demo.mjs';
 import { MARKETING_DEMO_ENTITIES } from '../marketing/demo.mjs';
 import { CONTENT_DEMO_ENTITIES } from '../content/demo.mjs';
 import { PLATFORM_DEMO_ENTITIES } from '../platform/demo.mjs';
+import { FINANCE_AUCTION_DEMO_ENTITIES } from '../finance-auctions/demo.mjs';
+import { FLEET_STAFF_DEMO_ENTITIES } from '../fleet-staff/demo.mjs';
+import { PLANNED_DEMO_ENTITIES } from '../planned/demo.mjs';
 export const DEMO_ENTITIES = {
   user: {
     make: `return demo.world.people.map(({ id, name, email, role, city }, index) => ({
@@ -44,7 +47,12 @@ export const DEMO_ENTITIES = {
       'Buys less, but better.',
     ];`,
     from: ['draw'],
-    draft: { name: 'Juno Hale', email: 'juno@mail.invalid', role: 'member', language: 'en' },
+    draft: {
+      name: 'Juno Hale',
+      email: 'juno@mail.invalid',
+      role: 'member',
+      language: 'en',
+    },
   },
   address: {
     make: `return demo.world.addresses.map(({ id, userId, label, street, city }, index) => ({
@@ -67,8 +75,20 @@ export const DEMO_ENTITIES = {
       latitude: latitude + chance.between(-90, 90) / 2_000,
       longitude: longitude + chance.between(-90, 90) / 2_000,
     });`,
-    types: [`import type { Coordinates } from '@marketplace/toolkit/geometry';`],
-    draft: { label: 'Summer house', userId: 'demo:1', recipient: 'Ada Field', street: '3 Ferry Quay', postalCode: '30150', city: 'Port Alder', country: 'ES', use: 'delivery', preferred: false },
+    types: [
+      `import type { Coordinates } from '@marketplace/toolkit/geometry';`,
+    ],
+    draft: {
+      label: 'Summer house',
+      userId: 'demo:1',
+      recipient: 'Ada Field',
+      street: '3 Ferry Quay',
+      postalCode: '30150',
+      city: 'Port Alder',
+      country: 'ES',
+      use: 'delivery',
+      preferred: false,
+    },
   },
   metric: {
     make: `return count(60, (number) => {
@@ -114,7 +134,17 @@ export const DEMO_ENTITIES = {
     ] as const;
     const PERIODS = ['day', 'week', 'month', 'quarter'] as const;
     const DAYS = { day: 1, week: 7, month: 30, quarter: 91 };`,
-    draft: { name: 'parcels-per-day', label: 'Parcels', group: 'service', explanation: 'Handed over today.', unit: 'count', value: 12, period: 'day', goodWhen: 'up', points: [] },
+    draft: {
+      name: 'parcels-per-day',
+      label: 'Parcels',
+      group: 'service',
+      explanation: 'Handed over today.',
+      unit: 'count',
+      value: 12,
+      period: 'day',
+      goodWhen: 'up',
+      points: [],
+    },
   },
   'media-asset': {
     before: `/** The one film the demo has. */
@@ -131,7 +161,10 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       ['coin', 'The first euro, framed', 'Der erste Euro, gerahmt', 'El primer euro, enmarcado'],
     ] as const;`,
     // Another picture means another file.
-    settle: { address: "item.kind === 'image' && item.picture ? item.picture.src : item.address" },
+    settle: {
+      address:
+        "item.kind === 'image' && item.picture ? item.picture.src : item.address",
+    },
     make: `const { language, listings } = demo.world;
     const ofSellers = listings.slice(0, 120).map(({ title, pictures, sellerId }, index) => {
       const view = index % 3;
@@ -180,7 +213,14 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     return [...ofSellers, ...forThePress];`,
     from: ['draw'],
     begin: { address: "draft.picture?.src ?? ''" },
-    draft: { bytes: 48_000, name: 'pier.jpg', kind: 'image', folder: 'Banners', tags: ['outdoor'], ownerId: 'demo:3' },
+    draft: {
+      bytes: 48_000,
+      name: 'pier.jpg',
+      kind: 'image',
+      folder: 'Banners',
+      tags: ['outdoor'],
+      ownerId: 'demo:3',
+    },
   },
   client: {
     make: `return demo.world.clients.map(({ id, name }, index) => {
@@ -204,7 +244,15 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     });`,
     before: `const FEES = { starter: 240, growth: 1_400, enterprise: 6_200 };`,
     from: ['drawLogo'],
-    draft: { name: 'Pellworth Boats', contactName: 'Nell Marsh', contactEmail: 'nell@mail.invalid', country: 'DE', package: 'starter', monthlyFee: { amount: 240, currency: 'EUR' }, renewsAt: '2027-01-01T00:00:00Z' },
+    draft: {
+      name: 'Pellworth Boats',
+      contactName: 'Nell Marsh',
+      contactEmail: 'nell@mail.invalid',
+      country: 'DE',
+      package: 'starter',
+      monthlyFee: { amount: 240, currency: 'EUR' },
+      renewsAt: '2027-01-01T00:00:00Z',
+    },
   },
   market: {
     make: `const { language, currency, modules } = demo.configuration;
@@ -234,8 +282,20 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     const MODULES = ['purchase/bag', 'purchase/offers', 'purchase/auctions', 'listing/reviews', 'listing/questions', 'search/map-search', 'discovery/guides', 'selling/editor'];`,
     from: ['drawLogo'],
     begin: { version: '1' },
-    settle: { publishedAt: "item.publishedAt ?? (item.status === 'live' ? demo.at(0) : undefined)" },
-    draft: { name: 'Pellworth Pier', clientId: 'demo:4', address: 'pier.invalid', country: 'DE', language: 'de', currency: 'EUR', blueprint: 'Goods', modules: [] },
+    settle: {
+      publishedAt:
+        "item.publishedAt ?? (item.status === 'live' ? demo.at(0) : undefined)",
+    },
+    draft: {
+      name: 'Pellworth Pier',
+      clientId: 'demo:4',
+      address: 'pier.invalid',
+      country: 'DE',
+      language: 'de',
+      currency: 'EUR',
+      blueprint: 'Goods',
+      modules: [],
+    },
   },
   category: {
     make: `return demo.world.categories.map(({ id, name, path, parentId, type, goods }, index) => ({
@@ -255,7 +315,13 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     from: ['draw'],
     begin: { marketId: "'demo:1'" },
     few: true,
-    draft: { name: 'Boat house', path: 'boat-house', types: ['item'], position: 99, featured: false },
+    draft: {
+      name: 'Boat house',
+      path: 'boat-house',
+      types: ['item'],
+      position: 99,
+      featured: false,
+    },
   },
   seller: {
     make: `return demo.world.sellers.map(({ id, name, userId, kind, city, addressId }, index) => {
@@ -296,7 +362,13 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     });`,
     from: ['draw', 'drawLogo'],
     begin: { answersWithin: '24' },
-    draft: { name: 'Pellworth Pier', userId: 'demo:70', kind: 'private', specialties: [], city: 'Port Alder' },
+    draft: {
+      name: 'Pellworth Pier',
+      userId: 'demo:70',
+      kind: 'private',
+      specialties: [],
+      city: 'Port Alder',
+    },
   },
   listing: {
     make: `return demo.world.listings.map((listing, index) => {
@@ -337,8 +409,26 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
 
     /** Markets with these show what a page looks like without a video. */
     const NOT_FILMED: ReadonlySet<string> = new Set(['chair', 'frame', 'lamp', 'ticket']);`,
-    types: [`import type { Coordinates } from '@marketplace/toolkit/geometry';`],
-    draft: { type: 'item', title: 'Pellworth rowing boat', price: { amount: 480, currency: 'EUR' }, per: 'once', saleMode: 'offers', sellerId: 'demo:1', categoryId: 'demo:1', attributes: { oars: 2 }, pictures: [], location: { city: 'Port Alder', country: 'ES', coordinates: { latitude: 43.8, longitude: -30.3 } }, quantity: 1 },
+    types: [
+      `import type { Coordinates } from '@marketplace/toolkit/geometry';`,
+    ],
+    draft: {
+      type: 'item',
+      title: 'Pellworth rowing boat',
+      price: { amount: 480, currency: 'EUR' },
+      per: 'once',
+      saleMode: 'offers',
+      sellerId: 'demo:1',
+      categoryId: 'demo:1',
+      attributes: { oars: 2 },
+      pictures: [],
+      location: {
+        city: 'Port Alder',
+        country: 'ES',
+        coordinates: { latitude: 43.8, longitude: -30.3 },
+      },
+      quantity: 1,
+    },
   },
   collection: {
     make: `return count(60, (number) => {
@@ -367,7 +457,13 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       ['Our favourites', 'editorial'], ['Quiet beauties', 'editorial'], ['Ending soon', 'automatic'],
     ] as const;`,
     from: ['draw', 'CITIES', 'personName'],
-    draft: { name: 'Down by the pier', curator: 'Noor Vale', kind: 'editorial', listingIds: ['demo:1', 'demo:2'], featured: false },
+    draft: {
+      name: 'Down by the pier',
+      curator: 'Noor Vale',
+      kind: 'editorial',
+      listingIds: ['demo:1', 'demo:2'],
+      featured: false,
+    },
   },
   guide: {
     make: `const { categories, language } = demo.world;
@@ -392,8 +488,19 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       };
     });`,
     from: ['draw', 'guideAbout', 'guideBlocks', 'personName'],
-    settle: { publishedAt: "item.publishedAt ?? (item.status === 'published' ? demo.at(0) : undefined)" },
-    draft: { title: 'How to row', summary: 'Sit down first.', sections: [], topic: 'Care', kind: 'article', authorName: 'Noor Vale', minutes: 3 },
+    settle: {
+      publishedAt:
+        "item.publishedAt ?? (item.status === 'published' ? demo.at(0) : undefined)",
+    },
+    draft: {
+      title: 'How to row',
+      summary: 'Sit down first.',
+      sections: [],
+      topic: 'Care',
+      kind: 'article',
+      authorName: 'Noor Vale',
+      minutes: 3,
+    },
   },
   review: {
     make: `return count(160, (number) => {
@@ -428,7 +535,15 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       [2, 'Needs work', 'It was dirty and one part was missing. They sent it later.'],
       [1, 'Not as described', 'It did not work when it arrived, and I waited a week for an answer.'],
     ] as const;`,
-    draft: { rating: 5, title: 'Floats', text: 'And it is fast.', authorId: 'demo:1', listingId: 'demo:4', sellerId: 'demo:1', pictures: [] },
+    draft: {
+      rating: 5,
+      title: 'Floats',
+      text: 'And it is fast.',
+      authorId: 'demo:1',
+      listingId: 'demo:4',
+      sellerId: 'demo:1',
+      pictures: [],
+    },
   },
   question: {
     make: `return count(90, (number) => {
@@ -458,7 +573,9 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       ['Would you take a little less?', 'For somebody who picks it up this week, yes.'],
       ['Are the papers still there?', 'All of them, in a folder.'],
     ] as const;`,
-    settle: { answeredAt: "item.answeredAt ?? (item.answer ? demo.at(0) : undefined)" },
+    settle: {
+      answeredAt: 'item.answeredAt ?? (item.answer ? demo.at(0) : undefined)',
+    },
     draft: { text: 'Does it float?', askedById: 'demo:1', listingId: 'demo:4' },
   },
   booking: {
@@ -487,7 +604,15 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       };
     });`,
     from: ['streetNames'],
-    draft: { listingId: 'demo:4', guestId: 'demo:1', kind: 'viewing', startsAt: '2026-04-01T10:00:00Z', endsAt: '2026-04-01T11:00:00Z', people: 2, place: 'Ferry Quay, Port Alder' },
+    draft: {
+      listingId: 'demo:4',
+      guestId: 'demo:1',
+      kind: 'viewing',
+      startsAt: '2026-04-01T10:00:00Z',
+      endsAt: '2026-04-01T11:00:00Z',
+      people: 2,
+      place: 'Ferry Quay, Port Alder',
+    },
   },
   offer: {
     make: `const listings = demo.world.listings.filter(({ saleMode }) => saleMode === 'offers');
@@ -511,8 +636,16 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         expiresAt: demo.at(2 - days),
       };
     });`,
-    begin: { askingPrice: 'demo.listing(draft.listingId)?.price ?? draft.amount' },
-    draft: { listingId: 'demo:4', buyerId: 'demo:1', sellerId: 'demo:1', amount: { amount: 20, currency: 'EUR' }, expiresAt: '2026-03-11T12:00:00Z' },
+    begin: {
+      askingPrice: 'demo.listing(draft.listingId)?.price ?? draft.amount',
+    },
+    draft: {
+      listingId: 'demo:4',
+      buyerId: 'demo:1',
+      sellerId: 'demo:1',
+      amount: { amount: 20, currency: 'EUR' },
+      expiresAt: '2026-03-11T12:00:00Z',
+    },
   },
   bid: {
     make: `const auctions = demo.world.listings.filter(({ saleMode }) => saleMode === 'auction');
@@ -537,7 +670,11 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         };
       });
     });`,
-    begin: { status: "'leading'", position: '1', endsAt: 'on(draft.listingId)[0]?.endsAt ?? demo.at(7)' },
+    begin: {
+      status: "'leading'",
+      position: '1',
+      endsAt: 'on(draft.listingId)[0]?.endsAt ?? demo.at(7)',
+    },
     helpers: `/** The other bids for the same thing. */
     const on = (listingId: string) => table.all().filter((bid) => bid.listingId === listingId);`,
     made: `for (const other of on(bid.listingId)) {
@@ -549,7 +686,11 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         throw new ApiError(409, 'Somebody already bids more than that');
       }`,
     uses: ['highestBid', 'isBidOpen'],
-    draft: { listingId: 'demo:4', bidderId: 'demo:1', amount: { amount: 9000000, currency: 'EUR' } },
+    draft: {
+      listingId: 'demo:4',
+      bidderId: 'demo:1',
+      amount: { amount: 9000000, currency: 'EUR' },
+    },
   },
   order: {
     make: `return demo.world.orders.map(({ lines, ...order }) => {
@@ -577,16 +718,37 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     });`,
     begin: {
       number: '`A-${10_400 + number}`',
-      delivery: "demo.money(draft.deliveryMode === 'parcel' && orderSubtotal(draft.lines, currency).amount <= 500 ? 5.9 : 0)",
+      delivery:
+        "demo.money(draft.deliveryMode === 'parcel' && orderSubtotal(draft.lines, currency).amount <= 500 ? 5.9 : 0)",
     },
     helpers: `const { currency } = market;`,
     settleBefore: `const subtotal = orderSubtotal(item.lines, currency);
       const total = sumMoney([subtotal, item.delivery], currency);`,
-    settle: { subtotal: 'subtotal', total: 'total', tax: '/* Twenty percent, which the prices already include. */ demo.money(total.amount / 6)' },
+    settle: {
+      subtotal: 'subtotal',
+      total: 'total',
+      tax: '/* Twenty percent, which the prices already include. */ demo.money(total.amount / 6)',
+    },
     uses: ['orderSubtotal'],
     imports: [`import { sumMoney } from '@marketplace/toolkit/money';`],
-    draft: { buyerId: 'demo:1', sellerId: 'demo:1', lines: [{ listingId: 'demo:4', listingName: '', quantity: 2, price: { amount: 30, currency: 'EUR' } }], addressId: 'demo:1', deliveryMode: 'parcel' },
-    expects: { total: { amount: 65.9, currency: 'EUR' }, tax: { amount: 10.98, currency: 'EUR' } },
+    draft: {
+      buyerId: 'demo:1',
+      sellerId: 'demo:1',
+      lines: [
+        {
+          listingId: 'demo:4',
+          listingName: '',
+          quantity: 2,
+          price: { amount: 30, currency: 'EUR' },
+        },
+      ],
+      addressId: 'demo:1',
+      deliveryMode: 'parcel',
+    },
+    expects: {
+      total: { amount: 65.9, currency: 'EUR' },
+      tax: { amount: 10.98, currency: 'EUR' },
+    },
   },
   shipment: {
     make: `const sent = demo.world.orders.filter(({ status }) => status !== 'placed' && status !== 'cancelled');
@@ -626,8 +788,21 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     } as const;
     const STEPS = ['Handed over', 'Sorted', 'On the van', 'Delivered'];`,
     from: ['CITIES'],
-    settle: { sentAt: "item.sentAt ?? (item.status === 'sent' ? demo.at(0) : undefined)" },
-    draft: { trackingNumber: 'HH1', orderId: 'demo:4', carrier: 'Pellworth Post', direction: 'outbound', fromAddressId: 'demo:2', toAddressId: 'demo:1', weight: 3, parcels: 1, events: [] },
+    settle: {
+      sentAt:
+        "item.sentAt ?? (item.status === 'sent' ? demo.at(0) : undefined)",
+    },
+    draft: {
+      trackingNumber: 'HH1',
+      orderId: 'demo:4',
+      carrier: 'Pellworth Post',
+      direction: 'outbound',
+      fromAddressId: 'demo:2',
+      toAddressId: 'demo:1',
+      weight: 3,
+      parcels: 1,
+      events: [],
+    },
   },
   payment: {
     make: `return demo.world.orders.slice(0, 110).map(({ id, number, buyerId, status, total, placedAt }, index) => {
@@ -660,10 +835,18 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     };`,
     begin: { reference: '`P-${10_400 + number}`', risk: '4' },
     settle: {
-      settledAt: "item.settledAt ?? (item.status === 'paid' ? demo.at(0) : undefined)",
+      settledAt:
+        "item.settledAt ?? (item.status === 'paid' ? demo.at(0) : undefined)",
       refunded: "item.status === 'refunded' ? item.amount : item.refunded",
     },
-    draft: { orderId: 'demo:4', payerId: 'demo:1', purpose: 'order', amount: { amount: 30, currency: 'EUR' }, method: 'card', methodText: 'Card ending in 1111' },
+    draft: {
+      orderId: 'demo:4',
+      payerId: 'demo:1',
+      purpose: 'order',
+      amount: { amount: 30, currency: 'EUR' },
+      method: 'card',
+      methodText: 'Card ending in 1111',
+    },
   },
   payout: {
     make: `return count(80, (number) => {
@@ -690,9 +873,22 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
     settleBefore: `const fees = demo.money(item.gross.amount * FEE);`,
     top: `/** What the marketplace keeps of every sale. */
 const FEE = 0.06;`,
-    settle: { fees: 'fees', amount: 'demo.money(item.gross.amount - fees.amount)' },
-    draft: { sellerId: 'demo:1', gross: { amount: 100, currency: 'EUR' }, accountText: 'Account ending in 0101', speed: 'standard', from: '2026-02-01T00:00:00Z', to: '2026-02-28T00:00:00Z' },
-    expects: { fees: { amount: 6, currency: 'EUR' }, amount: { amount: 94, currency: 'EUR' } },
+    settle: {
+      fees: 'fees',
+      amount: 'demo.money(item.gross.amount - fees.amount)',
+    },
+    draft: {
+      sellerId: 'demo:1',
+      gross: { amount: 100, currency: 'EUR' },
+      accountText: 'Account ending in 0101',
+      speed: 'standard',
+      from: '2026-02-01T00:00:00Z',
+      to: '2026-02-28T00:00:00Z',
+    },
+    expects: {
+      fees: { amount: 6, currency: 'EUR' },
+      amount: { amount: 94, currency: 'EUR' },
+    },
   },
   invoice: {
     make: `return demo.world.orders.slice(0, 90).map((order, index) => {
@@ -719,9 +915,27 @@ const FEE = 0.06;`,
     begin: { number: '`I-${10_400 + number}`' },
     settleBefore: `const total = item.lines.reduce((sum, { price, quantity }) => sum + price.amount * quantity, 0);
       const net = total / (1 + item.taxRate / 100);`,
-    settle: { net: 'demo.money(net)', tax: 'demo.money(total - net)', total: 'demo.money(total)', paidAt: "item.paidAt ?? (item.status === 'paid' ? demo.at(0) : undefined)" },
-    draft: { issuer: 'Harbour Supply', recipient: 'Ada Field', kind: 'purchase', lines: [{ text: 'Oars', quantity: 2, price: { amount: 60, currency: 'EUR' } }], taxRate: 20, dueAt: '2026-03-23T12:00:00Z' },
-    expects: { net: { amount: 100, currency: 'EUR' }, tax: { amount: 20, currency: 'EUR' } },
+    settle: {
+      net: 'demo.money(net)',
+      tax: 'demo.money(total - net)',
+      total: 'demo.money(total)',
+      paidAt:
+        "item.paidAt ?? (item.status === 'paid' ? demo.at(0) : undefined)",
+    },
+    draft: {
+      issuer: 'Harbour Supply',
+      recipient: 'Ada Field',
+      kind: 'purchase',
+      lines: [
+        { text: 'Oars', quantity: 2, price: { amount: 60, currency: 'EUR' } },
+      ],
+      taxRate: 20,
+      dueAt: '2026-03-23T12:00:00Z',
+    },
+    expects: {
+      net: { amount: 100, currency: 'EUR' },
+      tax: { amount: 20, currency: 'EUR' },
+    },
   },
   claim: {
     make: `const orders = demo.world.orders.filter(({ status }) => status !== 'placed' && status !== 'cancelled');
@@ -753,7 +967,17 @@ const FEE = 0.06;`,
       ['It stopped working', 'It worked for two days. Now nothing happens any more.', 'damaged', 'repair'],
       ['I don’t need it any more', 'It is still packed.', 'changed-mind', 'refund'],
     ] as const;`,
-    draft: { subject: 'It sinks', description: 'Slowly.', reason: 'not-as-described', wish: 'refund', orderId: 'demo:4', openedById: 'demo:1', amount: { amount: 30, currency: 'EUR' }, evidence: [], answerBy: '2026-03-14T12:00:00Z' },
+    draft: {
+      subject: 'It sinks',
+      description: 'Slowly.',
+      reason: 'not-as-described',
+      wish: 'refund',
+      orderId: 'demo:4',
+      openedById: 'demo:1',
+      amount: { amount: 30, currency: 'EUR' },
+      evidence: [],
+      answerBy: '2026-03-14T12:00:00Z',
+    },
   },
   promotion: {
     make: `return demo.world.promotions.map(({ id, name }, index) => {
@@ -777,7 +1001,13 @@ const FEE = 0.06;`,
         endsAt: demo.at(status === 'ended' ? -chance.between(1, 15) : chance.between(11, 60)),
       };
     });`,
-    draft: { name: 'Pier party', kind: 'percentage', percentage: 10, startsAt: '2026-03-10T00:00:00Z', endsAt: '2026-03-20T00:00:00Z' },
+    draft: {
+      name: 'Pier party',
+      kind: 'percentage',
+      percentage: 10,
+      startsAt: '2026-03-10T00:00:00Z',
+      endsAt: '2026-03-20T00:00:00Z',
+    },
   },
   campaign: {
     make: `return count(60, (number) => {
@@ -811,7 +1041,16 @@ const FEE = 0.06;`,
     });`,
     before: `const NAMES = ['Spring', 'Clear out', 'New arrivals', 'Weekend', 'Last chance'];`,
     begin: { spent: 'demo.money(0)' },
-    draft: { name: 'Boats ahoy', advertiserId: 'demo:1', goal: 'views', placement: 'home', listingIds: ['demo:1'], audience: 'Everybody', budget: { amount: 100, currency: 'EUR' }, startsAt: '2026-03-10T00:00:00Z' },
+    draft: {
+      name: 'Boats ahoy',
+      advertiserId: 'demo:1',
+      goal: 'views',
+      placement: 'home',
+      listingIds: ['demo:1'],
+      audience: 'Everybody',
+      budget: { amount: 100, currency: 'EUR' },
+      startsAt: '2026-03-10T00:00:00Z',
+    },
   },
   conversation: {
     make: `return demo.world.conversations.map(({ id, name: subject }, index) => {
@@ -851,7 +1090,21 @@ const FEE = 0.06;`,
       'Thank you, I am looking forward to it.',
     ];`,
     settle: { lastMessageAt: 'item.messages.at(-1)?.sentAt ?? demo.at(0)' },
-    draft: { subject: 'About the boat', startedById: 'demo:1', withId: 'demo:2', kind: 'private', messages: [{ id: '1', authorId: 'demo:1', authorName: '', text: 'Does it float?', sentAt: '2026-03-09T11:00:00Z' }] },
+    draft: {
+      subject: 'About the boat',
+      startedById: 'demo:1',
+      withId: 'demo:2',
+      kind: 'private',
+      messages: [
+        {
+          id: '1',
+          authorId: 'demo:1',
+          authorName: '',
+          text: 'Does it float?',
+          sentAt: '2026-03-09T11:00:00Z',
+        },
+      ],
+    },
     expects: { lastMessageAt: '2026-03-09T11:00:00Z' },
   },
   notification: {
@@ -883,8 +1136,18 @@ const FEE = 0.06;`,
       ['Your payment didn’t work', 'Try another card, we keep it for a day.', 'payment.failed', 'danger', 'purchase/payments'],
       ['Somebody wrote a review', 'Say thank you, or set something straight.', 'review.published', 'success', 'selling/reputation'],
     ] as const;`,
-    settle: { readAt: "item.readAt ?? (item.status === 'read' ? demo.at(0) : undefined)" },
-    draft: { title: 'High tide', text: 'Pull up the boat.', topic: 'tide.high', recipientId: 'demo:1', tone: 'warning', channel: 'inbox' },
+    settle: {
+      readAt:
+        "item.readAt ?? (item.status === 'read' ? demo.at(0) : undefined)",
+    },
+    draft: {
+      title: 'High tide',
+      text: 'Pull up the boat.',
+      topic: 'tide.high',
+      recipientId: 'demo:1',
+      tone: 'warning',
+      channel: 'inbox',
+    },
   },
   'abuse-report': {
     make: `return count(70, (number) => {
@@ -915,7 +1178,15 @@ const FEE = 0.06;`,
       ['The same review ten times', 'review', 'spam', 'Word for word the same, for ten different things.', 'normal'],
       ['Something nobody may sell here', 'listing', 'prohibited', 'I think this needs a licence.', 'high'],
     ] as const;`,
-    draft: { subjectText: 'A boat that isn’t one', subject: 'listing', listingId: 'demo:4', reason: 'wrong-information', description: 'It is a bathtub.', reportedById: 'demo:1', priority: 'low' },
+    draft: {
+      subjectText: 'A boat that isn’t one',
+      subject: 'listing',
+      listingId: 'demo:4',
+      reason: 'wrong-information',
+      description: 'It is a bathtub.',
+      reportedById: 'demo:1',
+      priority: 'low',
+    },
   },
   case: {
     make: `return count(80, (number) => {
@@ -949,7 +1220,13 @@ const FEE = 0.06;`,
       ['Can I get an invoice for a company?', 'The name on it has to be a different one.', 'other'],
     ] as const;`,
     begin: { number: '`C-${500 + number}`' },
-    draft: { subject: 'My boat is gone', text: 'It was there this morning.', topic: 'other', priority: 'urgent', openedById: 'demo:1' },
+    draft: {
+      subject: 'My boat is gone',
+      text: 'It was there this morning.',
+      topic: 'other',
+      priority: 'urgent',
+      openedById: 'demo:1',
+    },
   },
   'source-connection': {
     make: `return count(60, (number) => {
@@ -981,7 +1258,14 @@ const FEE = 0.06;`,
       ['Reviews', 'review-provider', ['review', 'question'], 'hourly'],
       ['Help desk', 'support-tool', ['case', 'conversation'], 'live'],
     ] as const;`,
-    draft: { name: 'Tide tables', source: 'content-system', marketId: 'demo:1', provides: ['guide'], address: 'https://tides.invalid', schedule: 'nightly' },
+    draft: {
+      name: 'Tide tables',
+      source: 'content-system',
+      marketId: 'demo:1',
+      provides: ['guide'],
+      address: 'https://tides.invalid',
+      schedule: 'nightly',
+    },
   },
   quote: {
     make: `return count(70, (number) => {
@@ -1019,7 +1303,15 @@ const FEE = 0.06;`,
       ['What it is worth', 'Quillstone Values', 'valuation', 0.01, ['A written report']],
       ['All the paperwork', 'Marrowby Desk', 'paperwork', 0.01, ['Forms', 'Fees']],
     ] as const;`,
-    draft: { title: 'Cover against storms', provider: 'Calm Cover', kind: 'insurance', customerId: 'demo:1', total: { amount: 60, currency: 'EUR' }, includes: ['Wind'], validUntil: '2026-04-01T00:00:00Z' },
+    draft: {
+      title: 'Cover against storms',
+      provider: 'Calm Cover',
+      kind: 'insurance',
+      customerId: 'demo:1',
+      total: { amount: 60, currency: 'EUR' },
+      includes: ['Wind'],
+      validUntil: '2026-04-01T00:00:00Z',
+    },
   },
 
   ...COMPANY_DEMO_ENTITIES,
@@ -1027,4 +1319,7 @@ const FEE = 0.06;`,
   ...MARKETING_DEMO_ENTITIES,
   ...CONTENT_DEMO_ENTITIES,
   ...PLATFORM_DEMO_ENTITIES,
+  ...FINANCE_AUCTION_DEMO_ENTITIES,
+  ...FLEET_STAFF_DEMO_ENTITIES,
+  ...PLANNED_DEMO_ENTITIES,
 };

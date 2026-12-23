@@ -1,3 +1,4 @@
+import { AUCTION_SALES, LEDGER_ACCOUNTS } from './finance-names';
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type {
   ListingType,
@@ -15,6 +16,8 @@ import {
   isCompanyKind,
   makeCompany,
 } from './company';
+import { WORLD_COURSES, WORLD_VEHICLES } from './fleet-staff';
+import { WORLD_ASSETS, WORLD_CARRIERS, WORLD_PLANS } from './planned-things';
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
 import { examplesOf } from './examples/examples-of';
@@ -168,6 +171,8 @@ export interface World {
   nameOf(kind: WorldKind, id: string): string | undefined;
 }
 export type WorldKind =
+  | 'ledger-account'
+  | 'auction-sale'
   | 'user'
   | 'address'
   | 'seller'
@@ -183,6 +188,11 @@ export type WorldKind =
   | 'app'
   | 'api-key'
   | 'webhook'
+  | 'vehicle'
+  | 'course'
+  | 'plan'
+  | 'asset'
+  | 'carrier'
   | CompanyKind
   | MarketingKind
   | VenueKind;
@@ -295,6 +305,12 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     Partial<Record<WorldKind, ReadonlyMap<string, string>>>
   > = {
     user: named(people),
+    'ledger-account': new Map(
+      LEDGER_ACCOUNTS.map(([, name], index) => [`demo:${index + 1}`, name]),
+    ),
+    'auction-sale': new Map(
+      AUCTION_SALES.map((name, index) => [`demo:${index + 1}`, name]),
+    ),
     address: new Map(
       world.addresses.map(({ id, street, city }) => [
         id,
@@ -314,9 +330,15 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     app: named(WORLD_APPS),
     'api-key': named(WORLD_KEYS),
     webhook: named(WORLD_WEBHOOKS),
+    vehicle: named(WORLD_VEHICLES),
+    course: named(WORLD_COURSES),
+    plan: named(WORLD_PLANS),
+    asset: named(WORLD_ASSETS),
+    carrier: named(WORLD_CARRIERS),
   };
   let company: CompanyWorld | undefined;
-  const behindTheShop = () => (company ??= makeCompany(world, market.market));
+  const behindTheShop = () =>
+    (company ??= makeCompany(world, market.market, market.currency));
   let venues: VenueWorld | undefined;
   const halls = () =>
     (venues ??= makeVenues(people, market.market, market.currency, now));

@@ -1,11 +1,5 @@
 /** `blocks/social-proof`: what others say and do here. Only what they really said and did. */
-import {
-  block,
-  image,
-  linked,
-  load,
-  words,
-} from '../families/block.mjs';
+import { block, image, linked, load, words } from '../families/block.mjs';
 import { plain } from '../code.mjs';
 import { number, text } from '../options.mjs';
 

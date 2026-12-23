@@ -4,6 +4,8 @@
  * `<entity>Problem()` says why something can't be like it is, in words for people, or
  * nothing when it can. Forms ask it before they send, and whoever keeps it asks again.
  */
+import { COMPANY_STOCK_RULES } from './stock-rules.mjs';
+
 export const COMPANY_RULES = {
   task: {
     exports: ['isTaskOverdue', 'taskProblem', 'taskProgress'],
@@ -48,7 +50,12 @@ export function taskProblem({ status, assigneeId, steps }: Task): string | undef
   },
 
   item: {
-    exports: ['isBarcodeValid', 'itemCompleteness', 'itemProblem', 'missingItemDetails'],
+    exports: [
+      'isBarcodeValid',
+      'itemCompleteness',
+      'itemProblem',
+      'missingItemDetails',
+    ],
     code: `
 type Described = Pick<Item, 'description' | 'pictures' | 'barcode' | 'brand' | 'weight'>;
 
@@ -175,7 +182,13 @@ export function storeProblem({ hours, closures, status }: Store): string | undef
 
   segment: {
     types: ['SegmentCondition'],
-    exports: ['isInSegment', 'SEGMENT_COMPARISONS', 'SEGMENT_FACTS', 'segmentGrowth', 'segmentProblem'],
+    exports: [
+      'isInSegment',
+      'SEGMENT_COMPARISONS',
+      'SEGMENT_FACTS',
+      'segmentGrowth',
+      'segmentProblem',
+    ],
     code: `
 /** What we know about somebody, for deciding whether they belong to it. */
 export interface SegmentFacts {
@@ -270,4 +283,6 @@ export function segmentProblem({ status, conditions }: Pick<Segment, 'status' | 
     expect(segmentGrowth(create({ size: 12, sizeBefore: undefined }))).toBe(0);
   });`,
   },
+
+  ...COMPANY_STOCK_RULES,
 };

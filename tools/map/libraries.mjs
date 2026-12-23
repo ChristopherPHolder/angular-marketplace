@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { ENTITIES, entityOf } from '../generate/entities.mjs';
+import { waysOf } from '../generate/entities/ways.mjs';
 
 /** Everything we thought of, also what isn't built for now. */
 export const wholeMap = JSON.parse(
@@ -134,7 +136,7 @@ function readFamilies(text) {
     if (line.startsWith('= ')) {
       const [name, about, list] = line.slice(2).split(': ');
       designs.set(name, { name, about, designs: list?.split(', ') ?? [] });
-    } else if (/^[a-z]+\//.test(line)) {
+    } else if (/^[a-z-]+\//.test(line)) {
       const at = line.indexOf(': ');
       for (const one of line.slice(at + 2).split(', ')) {
         const [widget, family] = one.split(' = ');
@@ -171,6 +173,7 @@ const FAMILY_NEEDS = {
   match: ['charts'],
   season: ['charts'],
   scale: ['charts'],
+  goal: ['charts'],
   progress: ['processes'],
   map: ['maps'],
   pictures: ['media'],
@@ -508,7 +511,12 @@ export function planLibraries() {
         library === 'ui'
           ? labelOnly
             ? ['label']
-            : [...map.entityViews, ...views]
+            : [
+                ...map.entityViews,
+                ...views,
+                // More ways to see it follow from what it is described with.
+                ...(ENTITIES[name] ? waysOf(entityOf(name)).all : []),
+              ]
           : [],
       );
     }
