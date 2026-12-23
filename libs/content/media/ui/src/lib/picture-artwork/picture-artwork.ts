@@ -17,6 +17,8 @@ import { shapeOf } from './mark-shape';
  * is saved are drawn by this same SVG, so they can't differ.
  */
 @Component({
+  // It has to be an SVG element.
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'svg[contentPictureArtwork]',
   templateUrl: './picture-artwork.svg',
   host: {
