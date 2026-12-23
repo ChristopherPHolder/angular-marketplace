@@ -264,6 +264,25 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: FORMS,
     staff: FORMS,
   },
+  job: {
+    plural: 'jobs',
+    read: 'anyone',
+    create: ['company-site.applications.manage'],
+    staff: ['company-site.applications.manage'],
+    look: ['company-site.applications.view'],
+    publicStatuses: ['open'],
+    // Somebody follows a link they kept. The page says that it is taken.
+    unlistedStatuses: ['paused', 'filled', 'closed'],
+    privateFields: ['applicants'],
+  },
+  'job-application': {
+    plural: 'job-applications',
+    read: ['company-site.applications.view'],
+    // Nobody needs an account to apply.
+    create: 'anyone',
+    staff: ['company-site.applications.manage'],
+    staffFields: ['status', 'interviews', 'scores', 'reason'],
+  },
   review: {
     plural: 'reviews',
     read: 'anyone',

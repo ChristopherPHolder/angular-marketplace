@@ -52,6 +52,8 @@ import { createDemoApiKeySource } from '@marketplace/sources/demo/api-key';
 import { createDemoWebhookSource } from '@marketplace/sources/demo/webhook';
 import { createDemoWebhookDeliverySource } from '@marketplace/sources/demo/webhook-delivery';
 import { createDemoApiRequestSource } from '@marketplace/sources/demo/api-request';
+import { createDemoJobSource } from '@marketplace/sources/demo/job';
+import { createDemoJobApplicationSource } from '@marketplace/sources/demo/job-application';
 import { createDemoVenueSource } from '@marketplace/sources/demo/venue';
 import { createDemoVenueEventSource } from '@marketplace/sources/demo/venue-event';
 import { createDemoSeasonSource } from '@marketplace/sources/demo/season';
@@ -209,6 +211,12 @@ export const sources: readonly PlannedSource[] = [
     create: createDemoWebhookDeliverySource,
   },
   { source: 'demo', kind: 'api-request', create: createDemoApiRequestSource },
+  { source: 'demo', kind: 'job', create: createDemoJobSource },
+  {
+    source: 'demo',
+    kind: 'job-application',
+    create: createDemoJobApplicationSource,
+  },
   { source: 'demo', kind: 'venue', create: createDemoVenueSource },
   { source: 'demo', kind: 'venue-event', create: createDemoVenueEventSource },
   { source: 'demo', kind: 'season', create: createDemoSeasonSource },
