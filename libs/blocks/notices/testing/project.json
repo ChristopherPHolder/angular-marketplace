@@ -1,0 +1,31 @@
+{
+  "name": "blocks-notices-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/blocks/notices/testing/src",
+  "prefix": "blocks",
+  "projectType": "library",
+  "tags": ["layer:area", "type:testing", "scope:blocks", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/blocks/notices/testing/ng-package.json",
+        "tsConfig": "libs/blocks/notices/testing/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/blocks/notices/testing/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

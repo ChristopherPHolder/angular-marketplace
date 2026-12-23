@@ -1,0 +1,34 @@
+<div class="lost">
+  <p class="code" aria-hidden="true">4<span></span>4</p>
+  <div class="words">
+    <blocks-block-heading
+      [heading]="options.title"
+      [text]="options.text"
+      [level]="1"
+    />
+    <blocks-block-search placeholder="What were you looking for?" />
+    @if (options.label) {
+      <a dsLink [coreMarketLink]="options.link">{{ options.label | text }}</a>
+    }
+  </div>
+  @if (listings().length) {
+    <ul [attr.aria-label]="'New here' | text">
+      @for (listing of listings(); track listing.id) {
+        <li>
+          <a
+            [coreMarketLink]="'listing/details/' + listing.id"
+            [attr.aria-label]="listing | listingTitle"
+          >
+            @if (listing.pictures[0]; as picture) {
+              <core-media-image
+                [picture]="picture"
+                [sizes]="{ phone: '30vw', desktop: '10rem' }"
+                ratio="1"
+              />
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>

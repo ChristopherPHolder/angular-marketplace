@@ -1,0 +1,20 @@
+<blocks-block-heading [heading]="options.title" [text]="options.text" />
+<ul>
+  @for (country of options.countries; track country.link) {
+    <li [class.suggested]="country === suggested()">
+      <a [coreMarketLink]="country.link">
+        <span class="code" aria-hidden="true">{{ country.code }}</span>
+        <span>
+          @if (country === suggested()) {
+            <small>{{ 'Your language' | text }}</small>
+          }
+          <b>{{ country.name }}</b>
+          @if (country.note) {
+            <i>{{ country.note }}</i>
+          }
+        </span>
+        <ds-icon name="arrow-right" />
+      </a>
+    </li>
+  }
+</ul>

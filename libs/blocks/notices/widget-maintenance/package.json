@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/blocks/notices/widget-maintenance",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/blocks/parts/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/countdown": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

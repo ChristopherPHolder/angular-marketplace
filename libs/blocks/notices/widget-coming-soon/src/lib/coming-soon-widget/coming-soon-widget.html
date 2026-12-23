@@ -1,0 +1,42 @@
+<div class="soon">
+  @if (pictures()[0]; as picture) {
+    <core-media-image
+      ratio="auto"
+      [picture]="picture"
+      [sizes]="{ phone: '100vw', desktop: '100vw' }"
+      priority
+    />
+  }
+  <div class="words">
+    <blocks-block-heading
+      [heading]="options.title"
+      [text]="options.text"
+      centred
+      [level]="1"
+    />
+    @if (options.opensAt) {
+      <ds-countdown
+        design="boxes"
+        [until]="options.opensAt"
+        [label]="'Opens in' | text"
+        [labels]="{
+          days: ('days' | text),
+          hours: ('hours' | text),
+          minutes: ('minutes' | text),
+          seconds: ('seconds' | text),
+        }"
+      >
+        <strong class="now">{{ 'It is open' | text }}</strong>
+      </ds-countdown>
+      <p class="day">{{ options.opensAt | date: 'full' }}</p>
+      <button dsButton type="button" (click)="keep()">
+        <ds-icon name="calendar" /> {{ 'Add to my calendar' | text }}
+      </button>
+    }
+    @if (options.label && options.link) {
+      <a dsButton variant="ghost" [coreMarketLink]="options.link">{{
+        options.label | text
+      }}</a>
+    }
+  </div>
+</div>
