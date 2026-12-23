@@ -89,6 +89,26 @@ describe(SellerProfilePage, () => {
     expect(screen.queryByText('Not ready yet')).toBeNull();
   });
 
+  it('says which business it is, and nothing of the kind about others', async () => {
+    const business = {
+      ...ONE,
+      kind: 'professional',
+      legalName: 'Harbour Supply Ltd',
+      contactEmail: 'hello@harbour.invalid',
+    } as const;
+    openPage({ seller: business });
+    expect(await screen.findByText('Harbour Supply Ltd')).toBeInstanceOf(
+      HTMLElement,
+    );
+    TestBed.resetTestingModule();
+
+    openPage({ seller: { ...business, kind: 'private' } });
+
+    await screen.findAllByText(sellerTitle(ONE));
+    expect(screen.queryByText('Harbour Supply Ltd')).toBeNull();
+    expect(screen.queryByText('hello@harbour.invalid')).toBeNull();
+  });
+
   it('offers only what this market can do', async () => {
     openPage({ unavailable: [] });
 
