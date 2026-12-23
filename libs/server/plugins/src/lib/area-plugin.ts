@@ -50,6 +50,11 @@ export interface MarketPeople {
   find(personId: string): Promise<MarketPerson | undefined>;
   /** At once, or by email if they aren't looking. */
   tell(personId: string, notification: NewNotification): Promise<void>;
+  /**
+   * Wherever they work for this company, they have to come in again. For when
+   * they may do something else there, or nothing at all.
+   */
+  signOut(personId: string, sellerId: string): void;
 }
 
 /** Without anything their identity provider gave us to keep. */

@@ -44,6 +44,7 @@ export async function createPluginServer(
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
   const told: { to: string; topic: string }[] = [];
+  const signedOut: { who: string; of: string }[] = [];
   const listeners: ChangeListener[] = [];
   const checks: { kind: string; check: ChangeCheck }[] = [];
   const audited: { who?: string; did: string; toWhat: string }[] = [];
@@ -63,6 +64,7 @@ export async function createPluginServer(
         );
       },
       tell: async (to, { topic }) => void told.push({ to, topic }),
+      signOut: (who, of) => signedOut.push({ who, of }),
     },
     audit: {
       add: ({ user }, did, toWhat) =>
@@ -122,6 +124,8 @@ export async function createPluginServer(
     audited,
     /** Who got which notification. */
     told,
+    /** Who had to come in again, and to which shop. */
+    signedOut,
     /** What the market has now. */
     data: market.data,
   };
