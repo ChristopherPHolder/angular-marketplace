@@ -26,14 +26,14 @@ const read = object<Campaign>(
     placement: oneOf(CAMPAIGN_PLACEMENT_OPTIONS),
     listingIds: listOf(text),
     audience: text,
+    startsAt: moment,
+  },
+  {
     budget: money,
     spent: money,
     impressions: number,
     clicks: number,
     sales: number,
-    startsAt: moment,
-  },
-  {
     promotionId: text,
     promotionName: text,
     picture: picture,

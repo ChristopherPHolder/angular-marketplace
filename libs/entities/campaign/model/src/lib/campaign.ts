@@ -21,11 +21,11 @@ export interface Campaign {
   readonly promotionName?: string;
   readonly picture?: Picture;
   readonly audience: string;
-  readonly budget: Money;
-  readonly spent: Money;
-  readonly impressions: number;
-  readonly clicks: number;
-  readonly sales: number;
+  readonly budget?: Money;
+  readonly spent?: Money;
+  readonly impressions?: number;
+  readonly clicks?: number;
+  readonly sales?: number;
   readonly startsAt: string;
   readonly endsAt?: string;
 }
