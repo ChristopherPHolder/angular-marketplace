@@ -22,9 +22,14 @@ function withoutLater({ areas, links, entities, sources, ...others }) {
         ({ name, later }) =>
           later && domains.some(({ knows }) => knows?.includes(name)),
       );
+      // Its rules and addresses work already, only its pages wait: "onServer": true.
+      const onServer = area.domains
+        .filter((domain) => domain.later && domain.onServer)
+        .map((domain) => ({ ...domain, uses: domain.uses.filter(isPlanned) }));
       return {
         ...area,
         ...(known.length && { known }),
+        onServer,
         domains: domains.map((domain) => ({
           ...domain,
           uses: domain.uses.filter(isPlanned),

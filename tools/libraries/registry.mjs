@@ -279,7 +279,14 @@ ${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`
 export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ area, plugin }) => `{ area: '${area}', plugin: ${plugin} }`).join(',\n')}];
 `;
 
-  const facts = domains.map(({ area, domain, path }) => {
+  const onServer = map.areas.flatMap((area) =>
+    area.onServer.map((domain) => ({
+      area,
+      domain,
+      path: `${area.name}/${domain.name}`,
+    })),
+  );
+  const facts = [...domains, ...onServer].map(({ area, domain, path }) => {
     const uses = domain.uses.map((used) => `'${area.name}/${used}'`);
     const pages = domain.pages.map((page) => `'${slug(page)}'`);
     const permission = (may) =>

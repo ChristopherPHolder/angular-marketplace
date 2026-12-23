@@ -9,6 +9,8 @@ interface PlanFile {
     readonly domains: readonly {
       readonly name: string;
       readonly later?: boolean;
+      /** Its pages wait, but a market can switch on what the server does. */
+      readonly onServer?: boolean;
       readonly pages?: readonly string[];
       readonly widgets?: readonly string[];
     }[];
@@ -64,7 +66,9 @@ export function readPlan() {
     );
   return {
     areas: plan.areas.filter(({ later }) => !later).map(({ name }) => name),
-    modules: domains.map(({ module }) => module),
+    modules: everything
+      .filter(({ later, onServer }) => !later || onServer)
+      .map(({ module }) => module),
     /** Also what comes later. */
     everyModule: everything.map(({ module }) => module),
     pages: below('pages'),

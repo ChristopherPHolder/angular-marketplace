@@ -2911,7 +2911,8 @@
           "widgets": ["content to approve"],
           "uses": ["articles"],
           "entities": ["article", "task"],
-          "later": true
+          "later": true,
+          "onServer": true
         },
         {
           "name": "translation-desk",
@@ -4305,7 +4306,8 @@
           "widgets": ["open cases"],
           "uses": ["people"],
           "entities": ["case", "conversation"],
-          "later": true
+          "later": true,
+          "onServer": true
         },
         {
           "name": "people",
@@ -4329,7 +4331,8 @@
           "widgets": ["support access banner"],
           "uses": ["people"],
           "entities": ["user", "case"],
-          "later": true
+          "later": true,
+          "onServer": true
         },
         {
           "name": "seller-admin",
@@ -4369,7 +4372,8 @@
           "widgets": [],
           "uses": ["people"],
           "entities": ["user"],
-          "later": true
+          "later": true,
+          "onServer": true
         },
         {
           "name": "system",
