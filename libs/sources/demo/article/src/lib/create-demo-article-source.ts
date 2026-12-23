@@ -27,6 +27,7 @@ export function createDemoArticleSource(
   const settle = (item: ArticleRecord): Article => ({
     ...item,
     authorName: demo.nameOf('user', item.authorId),
+    editorName: item.editorId ? demo.nameOf('user', item.editorId) : undefined,
     reviewerName: item.reviewerId
       ? demo.nameOf('user', item.reviewerId)
       : undefined,

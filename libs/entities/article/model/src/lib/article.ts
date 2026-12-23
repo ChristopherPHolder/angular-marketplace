@@ -48,6 +48,8 @@ export interface Article {
   readonly language: string;
   readonly authorId: string;
   readonly authorName: string;
+  readonly editorId?: string;
+  readonly editorName?: string;
   readonly reviewerId?: string;
   readonly reviewerName?: string;
   readonly stage?: ArticleStage;
@@ -72,6 +74,7 @@ export type ArticleDraft = Omit<
   Article,
   | 'id'
   | 'authorName'
+  | 'editorName'
   | 'reviewerName'
   | 'publishedAt'
   | 'updatedAt'
