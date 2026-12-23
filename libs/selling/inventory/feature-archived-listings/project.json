@@ -1,0 +1,31 @@
+{
+  "name": "selling-inventory-feature-archived-listings",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/selling/inventory/feature-archived-listings/src",
+  "prefix": "selling",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:selling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/selling/inventory/feature-archived-listings/ng-package.json",
+        "tsConfig": "libs/selling/inventory/feature-archived-listings/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/selling/inventory/feature-archived-listings/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

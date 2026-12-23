@@ -1,0 +1,60 @@
+<core-page-layout page="selling/inventory/archived-listings">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Archived listings"
+      intro="What was sold, and what ran out of time. Offer the good ones again."
+    >
+      <a dsButton variant="secondary" coreMarketLink="selling/inventory">{{
+        'My listings' | text
+      }}</a>
+    </core-page-heading>
+    <core-list-toolbar
+      searchLabel="Search in the archive"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      <ul>
+        @for (listing of found.items; track listing.id) {
+          <li>
+            <selling-archived-listing
+              [listing]="listing"
+              [canManage]="canManage()"
+            />
+          </li>
+        }
+      </ul>
+      @if (!found.items.length) {
+        <core-list-empty
+          icon="package"
+          heading="Nothing in the archive"
+          hint="What you sell, and what runs out of time, is kept here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+      <core-list-pages
+        [count]="address.pageCount(found.total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load your listings"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
