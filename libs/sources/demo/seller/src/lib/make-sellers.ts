@@ -59,6 +59,12 @@ export function makeSellers(
           ],
           2,
         ),
+        featuredIds: demo.world.listings
+          .filter(
+            (listing) => listing.sellerId === id && listing.status === 'live',
+          )
+          .slice(0, index % 3 ? 0 : 3)
+          .map((listing) => listing.id),
         addressId,
         city: city.name,
         rating: status === 'pending' ? 0 : chance.between(36, 50) / 10,

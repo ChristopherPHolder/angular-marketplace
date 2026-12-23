@@ -478,6 +478,12 @@ const DESCRIPTIONS = {
           'Home delivery',
         ],
       }),
+      // The seller chooses them, the best first.
+      list('featuredIds', 'In the window', {
+        ...optional,
+        entity: 'listing',
+        count: 3,
+      }),
       reference('addressId', 'Address', 'address', { ...optional }),
       text('city', 'City', { examples: CITIES }),
       rating('rating', 'Rating', { ...system, range: [3.4, 5] }),
