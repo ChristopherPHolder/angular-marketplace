@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { screen } from '@testing-library/dom';
+import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { Tab } from '../tab/tab';
 import { Tabs } from './tabs';
@@ -52,6 +52,27 @@ describe(Tabs, () => {
 
     await expect.poll(getOpenPanel).toBe('True to size.');
     expect(screen.queryByText('Great grip.')).not.toBeNull();
+  });
+
+  it('scrolls to the open tab where not all of them fit', async () => {
+    const { selected } = mountTabs();
+    await screen.findByRole('tab', { name: 'Reviews 12' });
+    const list = screen.getByRole('tablist');
+    // jsdom has no layout: the list is 100 wide, with "Reviews" outside of it.
+    Object.defineProperties(list, {
+      clientWidth: { get: () => 100 },
+      scrollWidth: { get: () => 400 },
+    });
+    list.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40);
+    screen.getByRole('tab', { name: 'Description' }).getBoundingClientRect =
+      () => new DOMRect(20, 0, 60, 40);
+    screen.getByRole('tab', { name: 'Reviews 12' }).getBoundingClientRect =
+      () => new DOMRect(200, 0, 60, 40);
+    fireEvent.scroll(list);
+
+    selected.set('reviews');
+
+    await expect.poll(() => list.scrollLeft).toBe(180);
   });
 
   it('opens the right one of a list that comes from data', async () => {

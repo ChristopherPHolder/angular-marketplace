@@ -1,20 +1,26 @@
 import {
   Component,
   ElementRef,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChildren,
   input,
   model,
+  viewChild,
   viewChildren,
 } from '@angular/core';
+import { FadingEdges } from '@marketplace/design-system/scroll-area';
 import { TabKeys } from '../tab-keys/tab-keys';
 import { TAB_SELECTION, Tab, TabSelection } from '../tab/tab';
 
-/** Content in the same place, one piece at a time. */
+/**
+ * Content in the same place, one piece at a time. Tabs that don't fit are swiped
+ * to, with the open one in sight.
+ */
 @Component({
   selector: 'ds-tabs',
-  imports: [TabKeys],
+  imports: [FadingEdges, TabKeys],
   templateUrl: './tabs.html',
   styleUrl: './tabs.scss',
   providers: [{ provide: TAB_SELECTION, useExisting: Tabs }],
@@ -32,6 +38,7 @@ export class Tabs implements TabSelection {
   protected readonly tabs = contentChildren(Tab);
   private readonly buttons =
     viewChildren<ElementRef<HTMLButtonElement>>('button');
+  private readonly edges = viewChild.required(FadingEdges);
 
   readonly selectedTab = computed(() => {
     const enabled = this.tabs().filter((tab) => !tab.disabled());
@@ -40,10 +47,20 @@ export class Tabs implements TabSelection {
     return selected ?? (isWaiting ? undefined : enabled.at(0));
   });
 
+  constructor() {
+    afterRenderEffect(() => {
+      const open = this.selectedTab();
+      if (open && this.edges().overflows())
+        this.edges().show(this.buttonOf(open));
+    });
+  }
+
   protected select(tab: Tab): void {
     this.selected.set(tab.value());
-    const button = this.buttons()[this.tabs().indexOf(tab)].nativeElement;
-    button.focus();
-    button.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    this.buttonOf(tab)?.focus();
+  }
+
+  private buttonOf(tab: Tab): HTMLButtonElement | undefined {
+    return this.buttons()[this.tabs().indexOf(tab)]?.nativeElement;
   }
 }
