@@ -179,11 +179,11 @@ export type WorldKind =
   | 'promotion'
   | 'conversation'
   | 'form'
-  | CompanyKind
   | 'workflow'
   | 'app'
   | 'api-key'
   | 'webhook'
+  | CompanyKind
   | MarketingKind
   | VenueKind;
 
