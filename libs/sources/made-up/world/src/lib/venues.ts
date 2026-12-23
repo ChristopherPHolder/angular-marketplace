@@ -401,6 +401,54 @@ const named = (
   things: readonly { readonly id: string; readonly name: string }[],
 ) => new Map(things.map(({ id, name }) => [id, name]));
 
+/** When it starts, the way it is written on a poster: on weekdays, and on weekends. */
+const STARTS: Readonly<Record<WorldEvent['kind'], readonly [number, number]>> =
+  {
+    concert: [20, 20],
+    theatre: [19.5, 15],
+    conference: [9, 9],
+    fair: [10, 10],
+    sport: [18.5, 15],
+    party: [22, 22],
+  };
+
+/** A supper isn't at ten in the evening, and a festival begins in the afternoon. */
+const OWN_STARTS: Readonly<Record<string, number>> = {
+  'Supper with Stories': 19,
+  'Harbour Lights': 15,
+};
+
+/**
+ * The time on the clock in the hall, written as UTC like every time of an event.
+ * So everybody reads the same, wherever they are and wherever the page is drawn.
+ */
+function timesOf(
+  { title, kind }: Pick<WorldEvent, 'title' | 'kind'>,
+  days: number,
+  hours: number,
+  now: number,
+): { readonly starts: number; readonly ends: number } {
+  const startOn = (day: number) => {
+    const isWeekend = [0, 6].includes(new Date(day).getUTCDay());
+    return day + (OWN_STARTS[title] ?? STARTS[kind][isWeekend ? 1 : 0]) * HOUR;
+  };
+  const today = Math.floor(now / DAY) * DAY;
+  if (days < 0 && days > -1) {
+    // On right now, for two days: from this morning, or since yesterday.
+    const starts = startOn(startOn(today) <= now ? today : today - DAY);
+    return { starts, ends: starts + DAY + hours * HOUR };
+  }
+  const starts = startOn(today + Math.round(days) * DAY);
+  const ends = starts + hours * HOUR;
+  // Tonight is tomorrow night once everybody has gone home.
+  return days > 0 && ends <= now
+    ? {
+        starts: startOn(today + DAY),
+        ends: startOn(today + DAY) + hours * HOUR,
+      }
+    : { starts, ends };
+}
+
 /** @param market its name, so the same market always gets the same */
 export function makeVenues(
   people: readonly WorldPerson[],
@@ -432,9 +480,12 @@ export function makeVenues(
       index,
     ): WorldEvent => {
       const [, , plan] = VENUES[venue - 1];
-      // On the hour, the way it is written on a poster.
-      const exact = now.getTime() + days * DAY;
-      const starts = Math.round(exact / HOUR) * HOUR;
+      const { starts, ends } = timesOf(
+        { title, kind },
+        days,
+        hours,
+        now.getTime(),
+      );
       const full =
         30 + ((index * 17) % 9) * 5 + (kind === 'conference' ? 120 : 0);
       return {
@@ -446,7 +497,7 @@ export function makeVenues(
         venueId: idOf(venue),
         doorsAt: at(starts - HOUR),
         startsAt: at(starts),
-        endsAt: at(starts + hours * HOUR),
+        endsAt: at(ends),
         ticketsEach: kind === 'conference' ? 4 : 8,
         resaleLimit: 100,
         fromAge:
