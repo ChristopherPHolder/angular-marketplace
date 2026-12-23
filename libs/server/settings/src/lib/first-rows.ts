@@ -197,29 +197,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
     },
     { id: 'row-3', what: 'Boost', when: 'While it runs', share: '–', least: 1 },
   ],
-  'account/security/sessions': [
-    {
-      id: 'row-1',
-      device: 'Laptop, Firefox',
-      place: 'Ghent',
-      lastSeen: '2026-03-09',
-      thisOne: true,
-    },
-    {
-      id: 'row-2',
-      device: 'Phone, app',
-      place: 'Ghent',
-      lastSeen: '2026-03-08',
-      thisOne: false,
-    },
-    {
-      id: 'row-3',
-      device: 'Tablet, Safari',
-      place: 'Lyon',
-      lastSeen: '2026-02-11',
-      thisOne: false,
-    },
-  ],
   'studio/themes/theme-gallery': [
     {
       id: 'row-1',
