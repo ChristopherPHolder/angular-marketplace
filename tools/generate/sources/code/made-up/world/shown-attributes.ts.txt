@@ -86,18 +86,35 @@ function upTo(amount: number, example: unknown): unknown {
 
 /**
  * What a listing of this kind says, as one of its examples: in the money of the
- * market, and with days around today.
+ * market, below its own price, and with days around today.
  *
  * @param which of them this listing has, from 0
  */
 export function exampleValue(
   examples: readonly unknown[],
   which: number,
-  { currency, today }: { readonly currency: string; readonly today: Date },
+  { price, today }: { readonly price: Money; readonly today: Date },
 ): unknown {
   const value = examples[which % examples.length];
-  return isMoney(value) ? { ...value, currency } : aroundToday(value, today);
+  if (isMoney(value)) return { ...value, currency: price.currency };
+  return aroundToday(
+    isShare(value) ? value.map(lessThan(price)) : value,
+    today,
+  );
 }
+
+/** `10 | -12%`: what they cost for whoever takes 10, by the price of this one. */
+const SHARE = /-(\d+)%$/;
+const isShare = (value: unknown): value is readonly string[] =>
+  Array.isArray(value) &&
+  value.length > 0 &&
+  value.every((one) => SHARE.test(one));
+const lessThan =
+  ({ amount }: Money) =>
+  (written: string) =>
+    written.replace(SHARE, (_, percent) =>
+      ((amount * (100 - Number(percent))) / 100).toFixed(2),
+    );
 
 const isMoney = (value: unknown): value is Money =>
   typeof value === 'object' && value !== null && 'amount' in value;
