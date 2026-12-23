@@ -1,4 +1,137 @@
 import { Words } from '../words';
 
 /** What only `communication` says, in German. */
-export const communication: Words = {};
+export const communication: Words = {
+  Dismiss: 'Verwerfen',
+  'Report a listing': 'Angebot melden',
+  'Report a person': 'Person melden',
+  'Report this listing': 'Dieses Angebot melden',
+  'Somebody reported {what}': 'Jemand hat {what} gemeldet',
+  'Thank you. We look at it today.': 'Danke. Wir sehen es uns heute an.',
+  'The seller won’t know who told us.':
+    'Der Verkäufer erfährt nicht, wer es uns gesagt hat.',
+  'They won’t know who told us.':
+    'Die Person erfährt nicht, wer es uns gesagt hat.',
+  'We have new ways to pay. Have a look.':
+    'Es gibt neue Zahlungsarten. Schauen Sie sie sich an.',
+  'What is new on this market.': 'Was es auf diesem Marktplatz Neues gibt.',
+  'Ask the assistant': 'Assistenten fragen',
+  'It knows your orders and our rules. A person takes over whenever you say so.':
+    'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
+  'Try this': 'Probieren Sie es so',
+  '“Where is my parcel?” or “I want to send something back.”':
+    '„Wo ist mein Paket?“ oder „Ich möchte etwas zurückschicken.“',
+  'A person reads it, and answers within a day.':
+    'Eine Person liest es und antwortet innerhalb eines Tages.',
+  Case: 'Fall',
+  'Mark as solved': 'Als gelöst markieren',
+  'More cases': 'Weitere Fälle',
+  'My cases': 'Meine Fälle',
+  'New case: {what}': 'Neuer Fall: {what}',
+  'No cases yet': 'Noch keine Fälle',
+  'See the case': 'Fall ansehen',
+  'Send it': 'Absenden',
+  'Somebody takes it on shortly.': 'Gleich kümmert sich jemand darum.',
+  'We are on it.': 'Wir sind dran.',
+  'We couldn’t load the cases': 'Die Fälle konnten nicht geladen werden',
+  'We have your message, and answer within a day.':
+    'Ihre Nachricht ist bei uns, und wir antworten innerhalb eines Tages.',
+  'We wait for your answer.': 'Wir warten auf Ihre Antwort.',
+  'What you asked us, and what we said.':
+    'Was Sie uns gefragt und was wir geantwortet haben.',
+  'You have no open case': 'Sie haben keinen offenen Fall',
+  'Your case': 'Ihr Fall',
+  'Give feedback': 'Feedback geben',
+  'How do you like it here?': 'Wie gefällt es Ihnen hier?',
+  'It is fine': 'Es ist in Ordnung',
+  'Not really': 'Nicht wirklich',
+  'Thank you for telling us': 'Danke, dass Sie es uns sagen',
+  'Thank you. We read every one.': 'Vielen Dank. Wir lesen jede Rückmeldung.',
+  'Two minutes of yours make this market better.':
+    'Zwei Minuten von Ihnen machen diesen Marktplatz besser.',
+  'Very much': 'Sehr',
+  'What could be better': 'Was besser sein könnte',
+  'What should be better?': 'Was soll besser werden?',
+  'What should we do better?': 'Was sollen wir besser machen?',
+  'You may write back to me': 'Sie dürfen mir zurückschreiben',
+  'Asked most often': 'Am häufigsten gefragt',
+  'Delivery parcel late': 'Lieferung Paket verspätet',
+  'Fees selling cost': 'Gebühren Verkaufskosten',
+  'Help article': 'Hilfeartikel',
+  'Help home': 'Hilfe-Startseite',
+  'Help topic': 'Hilfethema',
+  'How can we help?': 'Wie können wir helfen?',
+  'Most answers are here already. If not, write to us.':
+    'Die meisten Antworten finden Sie schon hier. Wenn nicht, schreiben Sie uns.',
+  'Nothing about {answer} yet. Write to us.':
+    'Noch nichts zu {answer}. Schreiben Sie uns.',
+  'Password sign in': 'Passwort Anmeldung',
+  'Read by many': 'Viel gelesen',
+  'Read “Getting back into your account” in the help':
+    '„Wieder in Ihr Konto kommen“ in der Hilfe lesen',
+  'Read “Getting your money back” in the help':
+    '„So bekommen Sie Ihr Geld zurück“ in der Hilfe lesen',
+  'Read “What selling costs” in the help':
+    '„Was das Verkaufen kostet“ in der Hilfe lesen',
+  'Read “Where is my parcel” in the help':
+    '„Wo ist mein Paket“ in der Hilfe lesen',
+  'Refund money back': 'Erstattung Geld zurück',
+  'There are no articles yet': 'Es gibt noch keine Artikel',
+  'We have something about {answer}': 'Wir haben etwas zu {answer}',
+  'What do you need help with?': 'Wobei brauchen Sie Hilfe?',
+  'Where is my order? How do I send something back? When do I get my money?':
+    'Wo ist meine Bestellung? Wie schicke ich etwas zurück? Wann bekomme ich mein Geld?',
+  'Latest news for you': 'Neuigkeiten für Sie',
+  'There is nothing new': 'Es gibt nichts Neues',
+  'What happened since you were last here.':
+    'Was seit Ihrem letzten Besuch passiert ist.',
+  'Ask what you want to know before you buy.':
+    'Fragen Sie vor dem Kauf, was Sie wissen möchten.',
+  Block: 'Blockieren',
+  'Blocked people': 'Blockierte Personen',
+  'Contact the seller': 'Verkäufer kontaktieren',
+  'Everything you wrote about, with the newest on top.':
+    'Alles, worüber Sie geschrieben haben, das Neueste oben.',
+  'Hello! What would you like to know?': 'Hallo! Was möchten Sie wissen?',
+  'I can send more pictures': 'Ich kann weitere Bilder schicken',
+  'Keep it here, and we can help if something goes wrong.':
+    'Bleiben Sie hier, dann können wir helfen, wenn etwas schiefgeht.',
+  'More conversations': 'Weitere Unterhaltungen',
+  'New messages': 'Neue Nachrichten',
+  'No conversations yet': 'Noch keine Unterhaltungen',
+  'Question about a listing': 'Frage zu einem Angebot',
+  'Quick replies': 'Schnellantworten',
+  'Rather talk? Leave your number and the seller calls you.':
+    'Lieber sprechen? Hinterlassen Sie Ihre Nummer, und der Verkäufer ruft Sie an.',
+  Send: 'Senden',
+  'Send message': 'Nachricht senden',
+  'The price is firm': 'Der Preis ist fest',
+  'They can’t write to you, and don’t know it.':
+    'Diese Person kann Ihnen nicht schreiben und weiß es nicht.',
+  'Unread: highest first': 'Ungelesen: höchste zuerst',
+  'We couldn’t load the conversations':
+    'Die Unterhaltungen konnten nicht geladen werden',
+  'Yes, it is still there': 'Ja, es ist noch da',
+  'You can pick it up today': 'Sie können es heute abholen',
+  'Your message is on its way': 'Ihre Nachricht ist unterwegs',
+  'Announcement bar': 'Ankündigungsleiste',
+  'Answers without waiting.': 'Antworten ohne Wartezeit.',
+  'Buyers and sellers talking.': 'Käufer und Verkäufer im Gespräch.',
+  'Case status': 'Fallstatus',
+  'Chat button': 'Chat-Button',
+  'Contact seller': 'Verkäufer kontaktieren',
+  Feedback: 'Feedback',
+  'Feedback prompt': 'Feedback-Abfrage',
+  'Help search': 'Hilfesuche',
+  'Latest notifications': 'Neueste Benachrichtigungen',
+  'News for everyone.': 'Neuigkeiten für alle.',
+  'Notification bell': 'Benachrichtigungsglocke',
+  'Quick answers by a machine.': 'Schnelle Antworten von einer Maschine.',
+  'Report button': 'Melden-Button',
+  'Saying that something is wrong.': 'Sagen, dass etwas nicht stimmt.',
+  'Suggested articles': 'Vorgeschlagene Artikel',
+  'Unread messages': 'Ungelesene Nachrichten',
+  'What people think of the market.': 'Was die Leute vom Marktplatz halten.',
+  'What the market has to say.': 'Was der Marktplatz zu sagen hat.',
+  'When somebody needs a person.': 'Wenn jemand einen Menschen braucht.',
+};

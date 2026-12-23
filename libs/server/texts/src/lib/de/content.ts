@@ -460,4 +460,209 @@ export const content: Words = {
   '“{title}” didn’t go online: nobody has approved it yet':
     '„{title}“ ist nicht online gegangen: Noch niemand hat es freigegeben',
   '“{title}” is online': '„{title}“ ist online',
+  'Content to approve': 'Freizugebende Inhalte',
+  'Goes online': 'Geht online',
+  'Review content': 'Inhalt prüfen',
+  'Texts that wait for somebody to read them.':
+    'Texte, die darauf warten, dass jemand sie liest.',
+  'Results show {room} letters of the description, it has {count}':
+    'In den Ergebnissen erscheinen {room} Zeichen der Beschreibung, sie hat {count}',
+  'Results show {room} letters of the title, it has {count}':
+    'In den Ergebnissen erscheinen {room} Zeichen des Titels, er hat {count}',
+  'A good rhythm': 'Ein guter Rhythmus',
+  'Content calendar': 'Redaktionskalender',
+  'Just published': 'Gerade veröffentlicht',
+  'Nothing went out lately': 'In letzter Zeit ist nichts erschienen',
+  'Two pieces a week that are kept beat five that slip.':
+    'Zwei Beiträge pro Woche, die eingehalten werden, sind besser als fünf, die verrutschen.',
+  'What is planned, what is late, and what went out.':
+    'Was geplant ist, was zu spät ist und was erschienen ist.',
+  'After sending': 'Nach dem Absenden',
+  'Closes after': 'Schließt nach',
+  'Content type editor': 'Editor für Inhaltstypen',
+  'Content types': 'Inhaltstypen',
+  'Fewer fields get filled in better.':
+    'Weniger Felder werden besser ausgefüllt.',
+  Introduction: 'Einleitung',
+  'No forms yet': 'Noch keine Formulare',
+  'Only once per person': 'Nur einmal pro Person',
+  'Only with an account': 'Nur mit Konto',
+  'Save the content type': 'Inhaltstyp speichern',
+  'Saved. New content of this type asks for these fields.':
+    'Gespeichert. Neue Inhalte dieses Typs fragen diese Felder ab.',
+  'The shapes content can take.': 'Die Formen, die Inhalte annehmen können.',
+  'We couldn’t load the forms': 'Die Formulare konnten nicht geladen werden',
+  'A new buyer': 'Ein neuer Käufer',
+  'A regular': 'Ein Stammkunde',
+  'A seller': 'Ein Verkäufer',
+  'Answers go to': 'Antworten gehen an',
+  'Change the words, and see the subject as readers will.':
+    'Ändern Sie die Worte und sehen Sie den Betreff so, wie ihn die Leser sehen.',
+  'Clicked: highest first': 'Geklickt: höchste zuerst',
+  'Email editor': 'E-Mail-Editor',
+  'Email templates': 'E-Mail-Vorlagen',
+  'Every email the market sends, and whether it is in use.':
+    'Jede E-Mail, die der Marktplatz verschickt, und ob sie genutzt wird.',
+  'No messages yet': 'Noch keine Nachrichten',
+  'Opened: highest first': 'Geöffnet: höchste zuerst',
+  'Pretend the reader is': 'So tun, als wäre der Leser',
+  'Preview line': 'Vorschauzeile',
+  'Save the email': 'E-Mail speichern',
+  'Saved.': 'Gespeichert.',
+  'Send it to yourself first. Mistakes are cheaper there.':
+    'Schicken Sie sie zuerst an sich selbst. Fehler sind dort billiger.',
+  'Send the test': 'Test senden',
+  'Sent when': 'Gesendet wenn',
+  'Sent. Look into your inbox in a minute.':
+    'Gesendet. Schauen Sie gleich in Ihren Posteingang.',
+  'Sent: highest first': 'Gesendet: höchste zuerst',
+  'Test an email': 'E-Mail testen',
+  'We couldn’t load the messages':
+    'Die Nachrichten konnten nicht geladen werden',
+  'Which email': 'Welche E-Mail',
+  'Ask only what you will really use.':
+    'Fragen Sie nur, was Sie wirklich nutzen werden.',
+  'Create the form': 'Formular erstellen',
+  'Every form, how often it was opened, and how often answered.':
+    'Jedes Formular, wie oft es geöffnet und wie oft beantwortet wurde.',
+  'Form answers': 'Formularantworten',
+  'Form builder': 'Formular-Baukasten',
+  Forms: 'Formulare',
+  'Latest answers': 'Neueste Antworten',
+  'New answers show up here by themselves.':
+    'Neue Antworten erscheinen hier von selbst.',
+  'No answers yet': 'Noch keine Antworten',
+  'The form is ready. It collects nothing until you open it.':
+    'Das Formular ist fertig. Es sammelt nichts, bis Sie es öffnen.',
+  'Time taken: highest first': 'Dauer: höchste zuerst',
+  'We couldn’t load the answers': 'Die Antworten konnten nicht geladen werden',
+  'What people sent in, newest first.':
+    'Was eingesendet wurde, neueste zuerst.',
+  'Content home': 'Inhalte-Startseite',
+  'Take the oldest task first. Somebody is usually waiting for it.':
+    'Nehmen Sie zuerst die älteste Aufgabe. Meistens wartet jemand darauf.',
+  'Waiting for me': 'Wartet auf mich',
+  'What waits for you: things to write, to check and to publish.':
+    'Was auf Sie wartet: Dinge zum Schreiben, Prüfen und Veröffentlichen.',
+  'Add pictures, and use them in everything you write.':
+    'Fügen Sie Bilder hinzu und verwenden Sie sie in allem, was Sie schreiben.',
+  'Black and white': 'Schwarz-Weiß',
+  'How many at once': 'Wie viele auf einmal',
+  'Only from this folder. Leave it empty for all of them':
+    'Nur aus diesem Ordner. Leer lassen für alle',
+  'The picture couldn’t be saved. What you did is still here: try it again.':
+    'Das Bild konnte nicht gespeichert werden. Ihre Bearbeitung ist noch da: Versuchen Sie es erneut.',
+  'All in a row have the same height': 'Alle in einer Reihe sind gleich hoch',
+  'Build one about you, an offer or an event.':
+    'Bauen Sie eine über sich, ein Angebot oder eine Veranstaltung.',
+  'Dots below': 'Punkte darunter',
+  'Give every tile a background': 'Jeder Kachel einen Hintergrund geben',
+  'In view at once': 'Gleichzeitig sichtbar',
+  'Lines between columns': 'Linien zwischen Spalten',
+  'Most columns': 'Meiste Spalten',
+  'Place of the tabs': 'Position der Tabs',
+  'Side of the largest tile': 'Seite der größten Kachel',
+  'Start with the first part open': 'Mit geöffnetem ersten Teil beginnen',
+  'The first': 'Der erste',
+  'The last': 'Der letzte',
+  'Which column is wider': 'Welche Spalte ist breiter',
+  'There is no page like this': 'Eine solche Seite gibt es nicht',
+  'Check names and prices before it goes to print.':
+    'Prüfen Sie Namen und Preise, bevor es in den Druck geht.',
+  'Layouts that are ready for the printer, and those still in work.':
+    'Layouts, die druckfertig sind, und solche, die noch in Arbeit sind.',
+  'Print editor': 'Druck-Editor',
+  'Print layouts': 'Drucklayouts',
+  'Save the layout': 'Layout speichern',
+  'Asking people what they think.': 'Menschen fragen, was sie denken.',
+  'Catalogues, flyers and labels for paper.':
+    'Kataloge, Flyer und Etiketten auf Papier.',
+  'Content pages': 'Inhaltsseiten',
+  'Create, translate and publish what people read and see.':
+    'Erstellen, übersetzen und veröffentlichen, was Menschen lesen und sehen.',
+  'Form answers today': 'Formularantworten heute',
+  'How the market is found from outside.':
+    'Wie der Marktplatz von außen gefunden wird.',
+  'Media details': 'Mediendetails',
+  'Media picker': 'Medienauswahl',
+  'Next posts': 'Nächste Beiträge',
+  'Nothing goes out without a second pair of eyes.':
+    'Nichts geht ohne ein zweites Paar Augen raus.',
+  'Page preview': 'Seitenvorschau',
+  'Published this week': 'Diese Woche veröffentlicht',
+  'Questions people fill in, and what they answered.':
+    'Fragen, die Menschen ausfüllen, und was sie geantwortet haben.',
+  'The messages the market sends by email.':
+    'Die Nachrichten, die der Marktplatz per E-Mail verschickt.',
+  'The same text in every language of the market.':
+    'Derselbe Text in jeder Sprache des Marktplatzes.',
+  'Translation desk': 'Übersetzungsplatz',
+  'Video trimmer': 'Video-Zuschnitt',
+  'What kinds of content there are, and what each asks for.':
+    'Welche Arten von Inhalten es gibt und was jede abfragt.',
+  'What the market says on social networks.':
+    'Was der Marktplatz in sozialen Netzwerken sagt.',
+  'When what gets published.': 'Wann was veröffentlicht wird.',
+  'Where the people who write and publish start their day.':
+    'Wo die Menschen, die schreiben und veröffentlichen, ihren Tag beginnen.',
+  'A title under sixty characters that says what the page is about does more than any trick.':
+    'Ein Titel unter sechzig Zeichen, der sagt, worum es auf der Seite geht, bringt mehr als jeder Trick.',
+  Characters: 'Zeichen',
+  Descriptions: 'Beschreibungen',
+  'Few lead nowhere': 'Wenige führen ins Leere',
+  Links: 'Links',
+  'Most are short and clear': 'Die meisten sind kurz und klar',
+  'Most have a description': 'Die meisten haben eine Beschreibung',
+  'New address': 'Neue Adresse',
+  'Old address': 'Alte Adresse',
+  'Page titles': 'Seitentitel',
+  Redirects: 'Weiterleitungen',
+  'Search engine check': 'Suchmaschinen-Check',
+  'Search engine score': 'Suchmaschinen-Bewertung',
+  'Some are missing': 'Einige fehlen',
+  Titles: 'Titel',
+  'Titles first': 'Titel zuerst',
+  'What search engines show for each page.':
+    'Was Suchmaschinen für jede Seite anzeigen.',
+  'Where old addresses lead now, so no link is lost.':
+    'Wohin alte Adressen jetzt führen, damit kein Link verloren geht.',
+  'Which texts search engines can read well, and which they can’t.':
+    'Welche Texte Suchmaschinen gut lesen können und welche nicht.',
+  'Next to post': 'Als Nächstes zu posten',
+  'Nothing is scheduled': 'Nichts ist eingeplant',
+  'One thought, one picture, one link.': 'Ein Gedanke, ein Bild, ein Link.',
+  'Planned and published posts.': 'Geplante und veröffentlichte Beiträge.',
+  'Save the post': 'Beitrag speichern',
+  'Saved. It goes out when its time comes.':
+    'Gespeichert. Er geht raus, wenn seine Zeit kommt.',
+  'Social posts': 'Social-Media-Beiträge',
+  'Write a social post': 'Social-Media-Beitrag schreiben',
+  'Create the survey': 'Umfrage erstellen',
+  'Few questions get more answers than many.':
+    'Wenige Fragen bekommen mehr Antworten als viele.',
+  'How many answered, and which surveys still collect.':
+    'Wie viele geantwortet haben und welche Umfragen noch sammeln.',
+  'People who answer are rarely the average. Look at who did before you decide.':
+    'Wer antwortet, ist selten der Durchschnitt. Sehen Sie sich an, wer geantwortet hat, bevor Sie entscheiden.',
+  'Read with care': 'Mit Vorsicht lesen',
+  'Running and finished surveys.': 'Laufende und abgeschlossene Umfragen.',
+  'Survey builder': 'Umfrage-Baukasten',
+  'Survey results': 'Umfrageergebnisse',
+  Surveys: 'Umfragen',
+  'The survey is ready. Open it when the questions are right.':
+    'Die Umfrage ist fertig. Öffnen Sie sie, wenn die Fragen stimmen.',
+  'Content to translate': 'Zu übersetzende Inhalte',
+  German: 'Deutsch',
+  Glossary: 'Glossar',
+  'Published texts that are missing a language.':
+    'Veröffentlichte Texte, denen eine Sprache fehlt.',
+  'Save the translation': 'Übersetzung speichern',
+  'Saved. Readers see it at once.': 'Gespeichert. Die Leser sehen es sofort.',
+  Spanish: 'Spanisch',
+  Term: 'Begriff',
+  'The original on one side, your words on the other.':
+    'Das Original auf der einen Seite, Ihre Worte auf der anderen.',
+  'Translate side by side': 'Nebeneinander übersetzen',
+  'Words that must be translated the same way every time.':
+    'Wörter, die immer gleich übersetzt werden müssen.',
 };

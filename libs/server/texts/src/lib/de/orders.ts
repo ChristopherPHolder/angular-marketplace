@@ -709,4 +709,40 @@ export const orders: Words = {
     'Ihr Käufer hat geantwortet. Jetzt sind Sie dran.',
   'We look into a claim ourselves now':
     'Wir sehen uns eine Reklamation jetzt selbst an',
+  'All papers are here': 'Alle Papiere sind da',
+  'Date of birth': 'Geburtsdatum',
+  'Marks or damage': 'Spuren oder Schäden',
+  'Meter reading': 'Zählerstand',
+  'Number of keys': 'Anzahl der Schlüssel',
+  'Waiting for your payment': 'Wartet auf Ihre Zahlung',
+  'Your orders right now': 'Ihre Bestellungen im Moment',
+  full: 'voll',
+  'When nothing has arrived a week after the last day we named, tell us.':
+    'Wenn eine Woche nach dem letzten genannten Tag nichts angekommen ist, sagen Sie uns Bescheid.',
+  'Cancel button': 'Schaltfläche „Stornieren“',
+  Cancellations: 'Stornierungen',
+  'Claim status': 'Status der Meldung',
+  'Delivery estimate': 'Voraussichtliche Lieferung',
+  'Everything somebody bought, at a glance.':
+    'Alles, was jemand gekauft hat, auf einen Blick.',
+  'Getting money back.': 'Geld zurückbekommen.',
+  'Handing over something large in person.':
+    'Etwas Großes persönlich übergeben.',
+  History: 'Verlauf',
+  'Latest order': 'Letzte Bestellung',
+  Protection: 'Schutz',
+  'Refund status': 'Status der Erstattung',
+  'Return eligibility': 'Rückgabemöglichkeit',
+  'Sending something back.': 'Etwas zurücksenden.',
+  'Stopping an order in time.': 'Eine Bestellung rechtzeitig stoppen.',
+  'Track delivery': 'Lieferung verfolgen',
+  'What belongs in the books.': 'Was in die Buchhaltung gehört.',
+  'What happens when something goes wrong.':
+    'Was passiert, wenn etwas schiefgeht.',
+  'What is still covered.': 'Was noch abgedeckt ist.',
+  'What somebody ordered so far.': 'Was jemand bisher bestellt hat.',
+  "When buyer and seller can't agree.":
+    'Wenn Käufer und Verkäufer sich nicht einigen.',
+  'Where a parcel is.': 'Wo ein Paket ist.',
+  never: 'nie',
 };
