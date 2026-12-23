@@ -84,6 +84,14 @@ export const actions: readonly ActionDefinition[] = [
       ),
   },
   {
+    name: 'valuation.start',
+    module: 'services/valuation',
+    load: () =>
+      import('@marketplace/services/valuation/data-access').then(
+        (m) => m.valuationStart,
+      ),
+  },
+  {
     name: 'identity.confirm',
     module: 'account/access',
     load: () =>

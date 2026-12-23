@@ -26,4 +26,16 @@ export const loads: WidgetLoads = {
     import('@marketplace/services/transport/widget-transport-estimate').then(
       (m) => m.TransportEstimateWidget,
     ),
+  'valuation/valuation-teaser': () =>
+    import('@marketplace/services/valuation/widget-valuation-teaser').then(
+      (m) => m.ValuationTeaserWidget,
+    ),
+  'paperwork/paperwork-checklist': () =>
+    import('@marketplace/services/paperwork/widget-paperwork-checklist').then(
+      (m) => m.PaperworkChecklistWidget,
+    ),
+  'rentals/rental-price': () =>
+    import('@marketplace/services/rentals/widget-rental-price').then(
+      (m) => m.RentalPriceWidget,
+    ),
 };

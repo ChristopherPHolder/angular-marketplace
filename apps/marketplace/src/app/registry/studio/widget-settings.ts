@@ -77,6 +77,18 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/transport/widget-transport-estimate').then(
       (m) => m.transportEstimateSettings,
     ),
+  'services/valuation/valuation-teaser': () =>
+    import('@marketplace/services/valuation/widget-valuation-teaser').then(
+      (m) => m.valuationTeaserSettings,
+    ),
+  'services/paperwork/paperwork-checklist': () =>
+    import('@marketplace/services/paperwork/widget-paperwork-checklist').then(
+      (m) => m.paperworkChecklistSettings,
+    ),
+  'services/rentals/rental-price': () =>
+    import('@marketplace/services/rentals/widget-rental-price').then(
+      (m) => m.rentalPriceSettings,
+    ),
   'account/profile/profile-completeness': () =>
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.profileCompletenessSettings,

@@ -3926,11 +3926,50 @@
       "@marketplace/services/overview/widget-open-service-offers": [
         "./libs/services/overview/widget-open-service-offers/src/index.ts"
       ],
+      "@marketplace/services/paperwork/data-access": [
+        "./libs/services/paperwork/data-access/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/feature-my-paperwork": [
+        "./libs/services/paperwork/feature-my-paperwork/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/feature-paperwork-help": [
+        "./libs/services/paperwork/feature-paperwork-help/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/feature-shell": [
+        "./libs/services/paperwork/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/testing": [
+        "./libs/services/paperwork/testing/src/index.ts"
+      ],
+      "@marketplace/services/paperwork/ui": [
+        "./libs/services/paperwork/ui/src/index.ts"
+      ],
       "@marketplace/services/paperwork/util": [
         "./libs/services/paperwork/util/src/index.ts"
       ],
+      "@marketplace/services/paperwork/widget-paperwork-checklist": [
+        "./libs/services/paperwork/widget-paperwork-checklist/src/index.ts"
+      ],
+      "@marketplace/services/rentals/data-access": [
+        "./libs/services/rentals/data-access/src/index.ts"
+      ],
+      "@marketplace/services/rentals/feature-rental-handover": [
+        "./libs/services/rentals/feature-rental-handover/src/index.ts"
+      ],
+      "@marketplace/services/rentals/feature-shell": [
+        "./libs/services/rentals/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/rentals/testing": [
+        "./libs/services/rentals/testing/src/index.ts"
+      ],
+      "@marketplace/services/rentals/ui": [
+        "./libs/services/rentals/ui/src/index.ts"
+      ],
       "@marketplace/services/rentals/util": [
         "./libs/services/rentals/util/src/index.ts"
+      ],
+      "@marketplace/services/rentals/widget-rental-price": [
+        "./libs/services/rentals/widget-rental-price/src/index.ts"
       ],
       "@marketplace/services/server": ["./libs/services/server/src/index.ts"],
       "@marketplace/services/transport/data-access": [
@@ -3957,8 +3996,26 @@
       "@marketplace/services/transport/widget-transport-estimate": [
         "./libs/services/transport/widget-transport-estimate/src/index.ts"
       ],
+      "@marketplace/services/valuation/data-access": [
+        "./libs/services/valuation/data-access/src/index.ts"
+      ],
+      "@marketplace/services/valuation/feature-shell": [
+        "./libs/services/valuation/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/valuation/feature-value-my-item": [
+        "./libs/services/valuation/feature-value-my-item/src/index.ts"
+      ],
+      "@marketplace/services/valuation/testing": [
+        "./libs/services/valuation/testing/src/index.ts"
+      ],
+      "@marketplace/services/valuation/ui": [
+        "./libs/services/valuation/ui/src/index.ts"
+      ],
       "@marketplace/services/valuation/util": [
         "./libs/services/valuation/util/src/index.ts"
+      ],
+      "@marketplace/services/valuation/widget-valuation-teaser": [
+        "./libs/services/valuation/widget-valuation-teaser/src/index.ts"
       ],
       "@marketplace/sources/commerce-platform/category": [
         "./libs/sources/commerce-platform/category/src/index.ts"
