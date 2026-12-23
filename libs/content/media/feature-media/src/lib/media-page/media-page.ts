@@ -78,9 +78,16 @@ export class MediaPage {
     pageSize: FILES_ON_A_PAGE,
   });
   protected readonly files = this.store.files(this.address.request);
-  protected readonly folders = this.store.folders();
+  private readonly folders = this.store.folders();
+  protected readonly folderList = computed(() =>
+    this.folders.hasValue() ? this.folders.value() : [],
+  );
   protected readonly folderNames = computed(() =>
-    (this.folders.value() ?? []).map(({ name }) => name),
+    this.folderList().map(({ name }) => name),
+  );
+
+  protected readonly total = computed(() =>
+    this.files.hasValue() ? this.files.value().total : undefined,
   );
 
   protected readonly orders = ORDERS;

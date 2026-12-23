@@ -56,11 +56,17 @@ export class MediaDetailsPage {
 
   protected readonly file = this.store.file(this.id);
   private readonly folders = this.store.folders();
-  protected readonly articles = this.store.articlesWith(() =>
-    this.file.value(),
+  private readonly shown = computed(() =>
+    this.file.hasValue() ? this.file.value() : undefined,
+  );
+  private readonly found = this.store.articlesWith(this.shown);
+  protected readonly articles = computed(() =>
+    this.found.hasValue() ? this.found.value() : undefined,
   );
   protected readonly folderNames = computed(() =>
-    (this.folders.value() ?? []).map(({ name }) => name),
+    (this.folders.hasValue() ? this.folders.value() : []).map(
+      ({ name }) => name,
+    ),
   );
   protected readonly canManage = computed(() =>
     this.permissions.can('content.media.manage'),
@@ -69,7 +75,7 @@ export class MediaDetailsPage {
 
   constructor() {
     describePage(() => ({
-      title: this.file.value()?.name ?? 'File',
+      title: this.shown()?.name ?? 'File',
       description: 'What a file shows, and who uses it.',
       isPrivate: true,
     }));

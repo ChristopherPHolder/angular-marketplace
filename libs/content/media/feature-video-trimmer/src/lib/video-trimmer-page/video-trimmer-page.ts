@@ -68,6 +68,9 @@ export class VideoTrimmerPage {
   protected readonly view = viewChild(FilmView);
 
   protected readonly file = this.store.file(this.id);
+  private readonly shown = computed(() =>
+    this.file.hasValue() ? this.file.value() : undefined,
+  );
   protected readonly canSave = computed(() =>
     this.permissions.can('content.media.manage'),
   );
@@ -75,10 +78,10 @@ export class VideoTrimmerPage {
   private readonly measured = signal<number | undefined>(undefined);
   /** What the browser found counts, not what somebody once wrote down. */
   protected readonly length = computed(
-    () => this.measured() ?? this.file.value()?.seconds ?? 0,
+    () => this.measured() ?? this.shown()?.seconds ?? 0,
   );
   private readonly saved = computed<FilmPart>(() => {
-    const file = this.file.value();
+    const file = this.shown();
     return fitPart(
       { from: file?.clipStart ?? 0, to: file?.clipEnd ?? this.length() },
       this.length(),

@@ -19,12 +19,12 @@
             [file]="one"
             [canManage]="canManage()"
             [busy]="work.isBusy()"
-            [inUse]="!!articles.value()?.length"
+            [inUse]="!!articles()?.length"
             (restored)="restore(one)"
             (moved)="change({ status: $event })"
             (removed)="remove()"
           />
-          <content-file-use [file]="one" [articles]="articles.value()" />
+          <content-file-use [file]="one" [articles]="articles()" />
         </div>
         <content-file-form
           [file]="one"

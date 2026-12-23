@@ -1,11 +1,10 @@
+import { ResourceRef, Service, inject, resource, signal } from '@angular/core';
 import {
-  DestroyRef,
-  ResourceRef,
-  Service,
-  inject,
-  resource,
-} from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+  ListRequest,
+  Page,
+  reloadOn,
+  wholeList,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Picture } from '@marketplace/core/media/util';
 import { Session } from '@marketplace/core/session/util';
@@ -21,8 +20,8 @@ import {
 } from '@marketplace/entities/media-asset/model';
 
 export const FILES_ON_A_PAGE = 24;
-/** To count folders. A library with more than this shows the most used ones. */
-const MOST = 200;
+/** To count folders, and to look where a file is. More would take too long. */
+const MOST = 1000;
 
 export interface MediaFolder {
   readonly name: string;
@@ -44,7 +43,8 @@ export class MediaStore {
   private readonly articles = inject(ArticleRepository);
   private readonly market = inject(MarketStore);
   private readonly session = inject(Session);
-  private readonly shown = new Set<ResourceRef<unknown>>();
+  /** One more after every change, so that whoever shows files loads them again. */
+  private readonly changes = signal(0);
 
   /** What was put away or refused only shows up when somebody asks for it. */
   files(
@@ -73,10 +73,10 @@ export class MediaStore {
     return resource({
       params: () => file()?.address.split('#')[0],
       loader: async ({ params: address }) => {
-        const { items } = await this.articles.list({ pageSize: MOST });
+        const all = await wholeList((ask) => this.articles.list(ask), MOST);
         // As it stands in the text of an article.
         const written = JSON.stringify(address).slice(1, -1);
-        return items.filter((article) =>
+        return all.filter((article) =>
           JSON.stringify(article).includes(written),
         );
       },
@@ -90,9 +90,9 @@ export class MediaStore {
       resource({
         id: `media-folders:${market}`,
         loader: async (): Promise<readonly MediaFolder[]> => {
-          const { items } = await this.repository.list({ pageSize: MOST });
+          const all = await wholeList((ask) => this.repository.list(ask), MOST);
           const counts = new Map<string, number>();
-          for (const { folder } of items) {
+          for (const { folder } of all) {
             counts.set(folder, (counts.get(folder) ?? 0) + 1);
           }
           return [...counts]
@@ -181,10 +181,8 @@ export class MediaStore {
     return id;
   }
 
-  private follow<T>(shown: ResourceRef<T>): ResourceRef<T> {
-    this.shown.add(shown);
-    inject(DestroyRef).onDestroy(() => this.shown.delete(shown));
-    return shown;
+  private follow<R extends ResourceRef<unknown>>(shown: R): R {
+    return reloadOn(shown, () => this.changes());
   }
 
   private async andRefresh<T>(change: Promise<T>): Promise<T> {
@@ -194,7 +192,7 @@ export class MediaStore {
   }
 
   private refresh(): void {
-    for (const one of this.shown) one.reload();
+    this.changes.update((count) => count + 1);
   }
 }
 

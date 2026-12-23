@@ -12,7 +12,7 @@
     </core-page-heading>
     <div class="library">
       <content-folder-list
-        [folders]="folders.value() ?? []"
+        [folders]="folderList()"
         [current]="address.filters().folder"
         (opened)="address.show({ folder: $event })"
       />
@@ -22,7 +22,7 @@
           [orders]="orders"
           [text]="address.text()"
           [sort]="address.sort()"
-          [total]="files.value()?.total"
+          [total]="total()"
           (textChange)="address.show({ text: $event })"
           (sortChange)="address.show({ sort: $event })"
         />

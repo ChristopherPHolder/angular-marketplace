@@ -31,7 +31,7 @@ import { MediaTile } from '@marketplace/content/media/ui';
     <core-list-toolbar
       searchLabel="Search in files"
       [text]="text()"
-      [total]="files.value()?.total"
+      [total]="total()"
       (textChange)="look($event)"
     />
     @if (files.hasValue()) {
@@ -126,8 +126,11 @@ export class FileSearch {
       },
     };
   });
+  protected readonly total = computed(() =>
+    this.files.hasValue() ? this.files.value().total : undefined,
+  );
   protected readonly pages = computed(() =>
-    Math.ceil((this.files.value()?.total ?? 0) / this.count()),
+    Math.ceil((this.total() ?? 0) / this.count()),
   );
   protected readonly chosenIds = computed(
     () => new Set(this.chosen().map(({ id }) => id)),
