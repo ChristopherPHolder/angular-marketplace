@@ -34,12 +34,6 @@ const PLACES: readonly Place[] = [
     module: 'discovery/saved',
   },
   {
-    label: 'Messages',
-    path: 'communication/messages',
-    icon: 'message',
-    module: 'communication/messages',
-  },
-  {
     label: 'Sell',
     path: 'selling/overview',
     icon: 'store',
