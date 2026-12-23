@@ -1137,12 +1137,12 @@
         {
           "name": "profile",
           "pages": ["profile"],
-          "widgets": ["profile completeness"],
+          "widgets": ["profile completeness", "account menu"],
           "uses": [],
           "entities": ["user"],
           "alwaysOn": true,
           "core": ["session"],
-          "needs": ["media", "localization"]
+          "needs": ["media", "localization", "modules"]
         },
         {
           "name": "addresses",

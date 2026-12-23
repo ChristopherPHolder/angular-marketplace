@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+h2 {
+  margin: calc(var(--space) * 4) 0 var(--space);
+  padding-inline: calc(var(--space) * 3);
+  color: var(--color-text-muted);
+  font: 600 0.75rem / 1.4 var(--font-body);
+
+  &:first-child {
+    margin-block-start: 0;
+  }
+}
+
+ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  &[aria-current] {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+/* The groups stand behind each other. What they are called is still read out. */
+:host([data-look='row']) {
+  display: flex;
+  gap: var(--space);
+
+  ul {
+    display: flex;
+    gap: var(--space);
+  }
+
+  h2 {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  a {
+    white-space: nowrap;
+  }
+}
