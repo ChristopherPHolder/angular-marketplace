@@ -4,6 +4,14 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'onboarding',
+    canMatch: [moduleGuard('selling/onboarding')],
+    loadChildren: () =>
+      import('@marketplace/selling/onboarding/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'editor',
     canMatch: [moduleGuard('selling/editor')],
     data: { domainPermission: 'selling.editor.view' },
@@ -45,5 +53,12 @@ export const domains: Routes = [
       import('@marketplace/selling/reputation/feature-shell').then(
         (m) => m.routes,
       ),
+  },
+  {
+    path: 'team',
+    canMatch: [moduleGuard('selling/team')],
+    data: { domainPermission: 'selling.team.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/team/feature-shell').then((m) => m.routes),
   },
 ];

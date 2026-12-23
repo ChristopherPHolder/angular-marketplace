@@ -122,6 +122,7 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'selling',
     {
+      onboarding: ['setup-checklist'],
       editor: ['listing-quality', 'photo-tips'],
       inventory: ['stock-alerts', 'expiring-listings'],
       promotions: ['promotion-status'],

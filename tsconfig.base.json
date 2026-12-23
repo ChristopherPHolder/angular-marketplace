@@ -3889,6 +3889,27 @@
       "@marketplace/selling/inventory/widget-stock-alerts": [
         "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
+      "@marketplace/selling/onboarding/data-access": [
+        "./libs/selling/onboarding/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-business-details": [
+        "./libs/selling/onboarding/feature-business-details/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-shell": [
+        "./libs/selling/onboarding/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/feature-start-selling": [
+        "./libs/selling/onboarding/feature-start-selling/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/testing": [
+        "./libs/selling/onboarding/testing/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/util": [
+        "./libs/selling/onboarding/util/src/index.ts"
+      ],
+      "@marketplace/selling/onboarding/widget-setup-checklist": [
+        "./libs/selling/onboarding/widget-setup-checklist/src/index.ts"
+      ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
       "@marketplace/selling/promotions/data-access": [
         "./libs/selling/promotions/data-access/src/index.ts"
@@ -3938,6 +3959,7 @@
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/selling/server": ["./libs/selling/server/src/index.ts"],
       "@marketplace/selling/shopfront/data-access": [
         "./libs/selling/shopfront/data-access/src/index.ts"
       ],
@@ -3955,6 +3977,24 @@
       ],
       "@marketplace/selling/shopfront/widget-shopfront-status": [
         "./libs/selling/shopfront/widget-shopfront-status/src/index.ts"
+      ],
+      "@marketplace/selling/team/data-access": [
+        "./libs/selling/team/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-shell": [
+        "./libs/selling/team/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-team-roles": [
+        "./libs/selling/team/feature-team-roles/src/index.ts"
+      ],
+      "@marketplace/selling/team/feature-team": [
+        "./libs/selling/team/feature-team/src/index.ts"
+      ],
+      "@marketplace/selling/team/testing": [
+        "./libs/selling/team/testing/src/index.ts"
+      ],
+      "@marketplace/selling/team/util": [
+        "./libs/selling/team/util/src/index.ts"
       ],
       "@marketplace/server/domains": ["./libs/server/domains/src/index.ts"],
       "@marketplace/server/entities": ["./libs/server/entities/src/index.ts"],
