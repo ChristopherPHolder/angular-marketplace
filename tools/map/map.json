@@ -604,13 +604,16 @@
       ],
       "access": "signed-in",
       "group": "buying",
-      "server": { "core": ["notifications"] }
+      "server": {
+        "core": ["notifications"]
+      }
     },
     {
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "server": {
-        "core": ["session"]
+        "core": ["notifications", "documents"],
+        "entities": ["address", "payment", "seller"]
       },
       "core": [],
       "parts": ["due", "device preview", "listing choice", "stage tabs"],
@@ -832,11 +835,7 @@
         }
       ],
       "access": "permission",
-      "group": "selling",
-      "server": {
-        "core": ["notifications", "documents"],
-        "entities": ["address", "payment", "seller"]
-      }
+      "group": "selling"
     },
     {
       "name": "insights",
@@ -2978,7 +2977,8 @@
           "shows": ["page-builder"],
           "needs": ["localization"],
           "entities": ["article"],
-          "access": "anyone"
+          "access": "anyone",
+          "testedWith": "page-builder"
         },
         {
           "name": "emails",
@@ -3373,7 +3373,8 @@
           "arranged": ["contact", "talk to sales", "book a demo"],
           "util": true,
           "needs": ["forms"],
-          "core": ["forms"]
+          "core": ["forms"],
+          "testedWith": "core/api"
         }
       ],
       "access": "anyone",
@@ -3929,7 +3930,8 @@
             "charts",
             "layout",
             "tables"
-          ]
+          ],
+          "testedWith": "halls"
         },
         {
           "name": "entry",

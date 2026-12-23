@@ -993,7 +993,7 @@ export function planLibraries() {
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
       // What only this browser keeps needs no fake of its own: "asks": "browser".
-      // Others are tested with the fakes of a domain they build on: "testedWith": "markets".
+      // Others are tested with fakes that exist, of a domain or of core: "testedWith": "markets".
       if (domain.asks === 'browser' || domain.testedWith) continue;
       add(at('testing'), 'area', 'testing', [
         at('data-access'),

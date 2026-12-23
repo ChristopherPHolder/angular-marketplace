@@ -48,10 +48,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        52 |         89 |
 | [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |        67 |         70 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        58 |         73 |
-| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        32 |         54 |
-| [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |        55 |         55 |
+| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        31 |         54 |
+| [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |        54 |         55 |
 | [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        19 |         29 |
-| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        37 |         57 |
+| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        36 |         57 |
 | [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        90 |        207 |
 | [`analytics`](#analytics)                                   | Running a market    |       7 |       8 |       0 |         8 |          0 |
 | [`operations`](#operations)                                 | Running a market    |       4 |      10 |       3 |        32 |         58 |
@@ -65,9 +65,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                     |         |         |         |        13 |            |
 | Shell                                                       |                     |         |         |         |        10 |         11 |
 | Server                                                      |                     |         |         |         |        32 |            |
-| **Total**                                                   |                     | **309** | **273** | **286** | **1,822** |  **2,486** |
+| **Total**                                                   |                     | **309** | **273** | **286** | **1,819** |  **2,486** |
 
-These libraries import each other 24,104 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 24,041 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type           | Libraries | Holds                                                                            |
 | -------------- | --------: | -------------------------------------------------------------------------------- |
@@ -75,7 +75,7 @@ These libraries import each other 24,104 times, before counting the design syste
 | `widget`       |       286 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |       328 | Presentational components                                                        |
 | `data-access`  |       228 | State and API calls                                                              |
-| `testing`      |       208 | Fakes and sample data for the tests of other libraries                           |
+| `testing`      |       205 | Fakes and sample data for the tests of other libraries                           |
 | `shell`        |       141 | A domain's routes, and how the app gives them an address                         |
 | `registration` |        20 | The names of what an area has, and where to load it                              |
 | `util`         |       163 | Types and plain functions                                                        |
