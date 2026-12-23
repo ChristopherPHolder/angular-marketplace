@@ -8,6 +8,7 @@ import {
   inject,
   makeStateKey,
   signal,
+  computed,
 } from '@angular/core';
 
 const DRAWN_AT = makeStateKey<number>('core-drawn-at');
@@ -24,7 +25,9 @@ const thisMinute = () => Math.floor(Date.now() / MINUTE) * MINUTE;
 export class PageClock {
   private readonly time = signal(this.start());
 
-  readonly now = this.time.asReadonly();
+  private readonly pretended = signal<number | undefined>(undefined);
+
+  readonly now = computed(() => this.pretended() ?? this.time());
 
   constructor() {
     const destroyed = inject(DestroyRef);
@@ -33,6 +36,11 @@ export class PageClock {
       const timer = setInterval(() => this.time.set(thisMinute()), MINUTE);
       destroyed.onDestroy(() => clearInterval(timer));
     });
+  }
+
+  /** For a preview, which can show a day that is still to come. */
+  pretend(moment: number | undefined): void {
+    this.pretended.set(moment);
   }
 
   private start(): number {

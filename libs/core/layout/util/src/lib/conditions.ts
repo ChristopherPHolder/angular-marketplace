@@ -1,8 +1,18 @@
-import { Injector, Service, inject, untracked } from '@angular/core';
+import { Injector, Service, inject, signal, untracked } from '@angular/core';
 import { Condition } from '@marketplace/core/configuration/util';
 import { Experiments } from '@marketplace/core/experiments/util';
-import { Session } from '@marketplace/core/session/util';
+import { Session, SessionUser } from '@marketplace/core/session/util';
 import { PageClock } from './page-clock';
+
+/** Who a preview is drawn for, and when. */
+export interface Viewer {
+  /** Whoever really looks, when it is missing. */
+  readonly who?: 'visitor' | 'person' | 'company';
+  /** Groups they belong to. */
+  readonly audiences?: readonly string[];
+  /** A moment, such as `2026-11-27T08:00:00Z`. Now, when it is missing. */
+  readonly at?: string;
+}
 
 /**
  * Whether something is for the person who looks, at this moment. It decides what
@@ -14,11 +24,12 @@ export class Conditions {
   private readonly session = inject(Session);
   private readonly injector = inject(Injector);
   private readonly experiments = inject(Experiments);
+  private readonly viewer = signal<Viewer>({});
 
   /** @param listingType the kind of listing the page is about, once it is known */
   hold(when: Condition | undefined, listingType?: string): boolean {
     if (!when) return true;
-    const user = this.session.user();
+    const user = this.user();
     const { signedIn, company, permission, audiences, listingTypes } = when;
     return (
       isAsWanted(signedIn, user !== undefined) &&
@@ -29,6 +40,30 @@ export class Conditions {
       this.isInGroup(when) &&
       this.isTime(when)
     );
+  }
+
+  /**
+   * Draws the page as somebody else sees it. Only for a preview: what they can
+   * do, and what the server gives them, stays the same.
+   */
+  lookAs(viewer: Viewer): void {
+    this.viewer.set(viewer);
+    const at = viewer.at ? Date.parse(viewer.at) : NaN;
+    this.injector.get(PageClock).pretend(Number.isNaN(at) ? undefined : at);
+  }
+
+  private user(): Omit<SessionUser, 'id' | 'name'> | undefined {
+    const { who, audiences } = this.viewer();
+    if (who === 'visitor') return undefined;
+    if (!who) {
+      const user = this.session.user();
+      return user && audiences ? { ...user, audiences } : user;
+    }
+    return {
+      permissions: [],
+      audiences,
+      ...(who === 'company' && { organization: who }),
+    };
   }
 
   private isInGroup({ experiment }: Condition): boolean {

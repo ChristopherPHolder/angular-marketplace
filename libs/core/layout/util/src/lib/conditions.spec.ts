@@ -79,6 +79,26 @@ describe(Conditions, () => {
     expect(holds(when)).toBe(false);
   });
 
+  it('can be drawn as somebody else sees it, on another day', () => {
+    signIn({ permissions: ['market.edit'], audiences: ['press'] });
+    const conditions = TestBed.inject(Conditions);
+
+    conditions.lookAs({ who: 'visitor' });
+    expect(holds({ signedIn: false })).toBe(true);
+
+    conditions.lookAs({ who: 'company', audiences: ['regulars'] });
+    expect(holds({ company: true, audiences: ['regulars'] })).toBe(true);
+    expect(holds({ permission: 'market.edit' })).toBe(false);
+
+    conditions.lookAs({ at: '2099-01-01T12:00:00Z' });
+    expect(holds({ from: '2099-01-01T00:00:00Z' })).toBe(true);
+    expect(holds({ permission: 'market.edit' })).toBe(true);
+
+    conditions.lookAs({});
+    expect(holds({ from: '2099-01-01T00:00:00Z' })).toBe(false);
+    expect(holds({ audiences: ['press'] })).toBe(true);
+  });
+
   const signIn = (about: Partial<SessionUser>) =>
     TestBed.inject(Session).use({
       id: 'user-1',

@@ -32,3 +32,4 @@ export {
   wholeNumber,
   yesNo,
 } from '@marketplace/core/configuration/util';
+export * from './lib/when-in-words';
