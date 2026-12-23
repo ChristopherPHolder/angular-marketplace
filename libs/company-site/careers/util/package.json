@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/company-site/careers/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/seo/util": "0.0.1",
+    "@marketplace/entities/job-application/model": "0.0.1",
+    "@marketplace/entities/job/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
