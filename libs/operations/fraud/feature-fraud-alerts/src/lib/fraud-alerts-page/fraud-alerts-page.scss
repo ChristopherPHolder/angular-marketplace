@@ -1,0 +1,14 @@
+.who,
+.why {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}
+
+.score {
+  display: grid;
+  grid-template-columns: 2.5ch minmax(4rem, 7rem);
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  font-variant-numeric: tabular-nums;
+}
