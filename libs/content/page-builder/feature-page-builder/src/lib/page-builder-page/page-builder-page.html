@@ -1,0 +1,130 @@
+<core-page-layout page="content/page-builder/page-builder">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Page builder">
+      <div class="actions">
+        <a dsButton variant="ghost" coreMarketLink="content/page-builder">
+          <ds-icon name="arrow-left" /> {{ 'All pages' | text }}
+        </a>
+        @if (writing.isOpen()) {
+          <a
+            dsButton
+            variant="secondary"
+            [coreMarketLink]="
+              'content/page-builder/page-preview/' + writing.article().id
+            "
+          >
+            <ds-icon name="eye" /> {{ 'Preview' | text }}
+          </a>
+          @if (store.canWrite('page')) {
+            <button
+              type="button"
+              dsButton
+              [disabled]="!writing.isChanged() || work.isBusy()"
+              (click)="save()"
+            >
+              {{ (hasJustSaved() ? 'Saved' : 'Save') | text }}
+            </button>
+          }
+        }
+      </div>
+    </core-page-heading>
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (writing.isOpen()) {
+      <div class="builder" [class.fixed]="!store.canWrite('page')">
+        @if (store.canWrite('page')) {
+          <content-section-list class="list" (addWanted)="isAdding.set(true)" />
+        }
+        <div class="page">
+          <ds-segmented-control [label]="'Screen' | text" [(value)]="screen">
+            @for (one of screens; track one.value) {
+              <ds-segmented-option [value]="one.value">
+                {{ one.label | text }}
+              </ds-segmented-option>
+            }
+          </ds-segmented-control>
+          <div class="paper" [style.max-inline-size]="width()">
+            <content-page-view
+              [words]="writing.words()"
+              [editing]="store.canWrite('page')"
+              [current]="building.current()"
+              (chosen)="choose($event)"
+            />
+          </div>
+        </div>
+        <aside #forms [attr.aria-label]="'About the page' | text">
+          <ds-tabs [label]="'About the page' | text" [(selected)]="tab">
+            @if (store.canWrite('page')) {
+              <ds-tab value="section" [label]="'Section' | text">
+                <ng-template><content-section-form /></ng-template>
+              </ds-tab>
+            }
+            @if (store.canWrite('page')) {
+              <ds-tab value="page" [label]="'Page' | text">
+                <ng-template><content-page-form /></ng-template>
+              </ds-tab>
+            }
+            <ds-tab value="search" [label]="'Search' | text">
+              <ng-template>
+                <content-search-form
+                  [fields]="searchFields()"
+                  [market]="market().name"
+                  [locked]="!store.canWrite('page')"
+                  (changed)="writing.describe($event)"
+                />
+              </ng-template>
+            </ds-tab>
+            <ds-tab
+              value="checks"
+              [label]="'Checks' | text"
+              [badge]="writing.issues().length || undefined"
+            >
+              <ng-template>
+                <content-issue-list
+                  [issues]="writing.issues()"
+                  [length]="writing.length()"
+                  (opened)="goTo($event)"
+                />
+              </ng-template>
+            </ds-tab>
+            <ds-tab value="publish" [label]="'Publish' | text">
+              <ng-template>
+                <content-publish-panel
+                  [article]="writing.article()"
+                  [changed]="writing.isChanged()"
+                  [stopped]="writing.blocking().length > 0"
+                  [busy]="work.isBusy()"
+                  [canWrite]="store.canWrite('page')"
+                  [canPublish]="
+                    store.canPublish(writing.article(), writing.isChanged())
+                  "
+                  (taken)="take($event)"
+                />
+              </ng-template>
+            </ds-tab>
+          </ds-tabs>
+        </aside>
+      </div>
+      <ds-dialog
+        size="large"
+        [(open)]="isAdding"
+        [heading]="'Add a section' | text"
+        [closeLabel]="'Close' | text"
+      >
+        @if (isAdding()) {
+          <content-add-section (chosen)="add($event)" />
+        }
+      </ds-dialog>
+    } @else if (saved.error()) {
+      <core-load-failure
+        [error]="saved.error()"
+        message="We couldn’t load the page"
+        (retry)="saved.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="480px" />
+    }
+    <core-leave-question />
+  </ng-template>
+</core-page-layout>
