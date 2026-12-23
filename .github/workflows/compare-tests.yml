@@ -4,6 +4,8 @@ name: Compare ways to run the tests
 # This measures some of them on a few libraries, and tries the fastest on all.
 on:
   workflow_dispatch:
+  push:
+    branches: [chore/fewer-tests]
 
 permissions:
   contents: read
