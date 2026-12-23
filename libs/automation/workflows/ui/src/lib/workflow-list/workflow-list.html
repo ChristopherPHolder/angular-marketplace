@@ -14,8 +14,12 @@
     [value]="shown()"
     (valueChange)="shown.set($event === 'archived' ? 'archived' : 'current')"
   >
-    <ds-segmented-option value="current" [label]="'In use' | text" />
-    <ds-segmented-option value="archived" [label]="'Archive' | text" />
+    <ds-segmented-option value="current">{{
+      'In use' | text
+    }}</ds-segmented-option>
+    <ds-segmented-option value="archived">{{
+      'Archive' | text
+    }}</ds-segmented-option>
   </ds-segmented-control>
 </div>
 <ul>
