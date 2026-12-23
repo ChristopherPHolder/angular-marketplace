@@ -381,6 +381,27 @@
       "@marketplace/company-site/press/widget-press-releases": [
         "./libs/company-site/press/widget-press-releases/src/index.ts"
       ],
+      "@marketplace/content/articles/data-access": [
+        "./libs/content/articles/data-access/src/index.ts"
+      ],
+      "@marketplace/content/articles/feature-article-editor": [
+        "./libs/content/articles/feature-article-editor/src/index.ts"
+      ],
+      "@marketplace/content/articles/feature-articles": [
+        "./libs/content/articles/feature-articles/src/index.ts"
+      ],
+      "@marketplace/content/articles/feature-compare-versions": [
+        "./libs/content/articles/feature-compare-versions/src/index.ts"
+      ],
+      "@marketplace/content/articles/feature-shell": [
+        "./libs/content/articles/feature-shell/src/index.ts"
+      ],
+      "@marketplace/content/articles/testing": [
+        "./libs/content/articles/testing/src/index.ts"
+      ],
+      "@marketplace/content/articles/ui": [
+        "./libs/content/articles/ui/src/index.ts"
+      ],
       "@marketplace/content/articles/util": [
         "./libs/content/articles/util/src/index.ts"
       ],

@@ -126,7 +126,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'content',
-    domains: ['media'],
+    domains: ['articles', 'media'],
     load: () => import('./areas/content').then((m) => m.domains),
   },
   {
