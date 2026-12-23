@@ -70,6 +70,12 @@ function pushOf({ name, when, text, value, tone, action }, subject) {
     : push;
 }
 
+/** The store of another domain. Not named like a method that lists records. */
+function usedName({ others }, used) {
+  const name = camel(used);
+  return others.some((entity) => many(entity) === name) ? `${name}Store` : name;
+}
+
 function storeParts(domain) {
   const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
     domain;
@@ -103,7 +109,7 @@ function storeParts(domain) {
   }
   for (const used of uses) {
     fields.push(
-      `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
+      `private readonly ${usedName(domain, used)} = inject(${pascal(used)}Store);`,
     );
   }
 
@@ -204,7 +210,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     this.version.update((version) => version + 1);
     ${uses
       .filter((used) => canRefresh(domain, used))
-      .map((used) => `this.${camel(used)}.refresh();`)
+      .map((used) => `this.${usedName(domain, used)}.refresh();`)
       .join('\n    ')}
   }`);
   }
