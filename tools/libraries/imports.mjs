@@ -1,6 +1,7 @@
-import { globSync, readFileSync } from 'node:fs';
+import { globSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
+import { textOf } from './files.mjs';
 
 /** The packages a library's code imports, and apart from them those of its tests: they aren't published. */
 export function findImports(src) {
@@ -9,9 +10,7 @@ export function findImports(src) {
   const files = globSync('**/*.ts', { cwd: src });
   for (const file of files) {
     const found = /\.(spec|test)\.ts$/.test(file) ? inSpecs : published;
-    const { importedFiles } = ts.preProcessFile(
-      readFileSync(join(src, file), 'utf8'),
-    );
+    const { importedFiles } = ts.preProcessFile(textOf(join(src, file)));
     for (const { fileName } of importedFiles) {
       // Node brings its own modules along.
       if (!/^(\.|node:)/.test(fileName)) found.add(packageOf(fileName));
