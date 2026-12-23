@@ -11,12 +11,7 @@ export const TICKET: Examples = {
     { value: 101, unit: 'dB' },
     undefined,
   ],
-  age: [
-    { from: 6 },
-    { from: 4 },
-    { from: 18 },
-    { from: 16 },
-  ],
+  age: [{ from: 6 }, { from: 4 }, { from: 18 }, { from: 16 }],
   'line-up': [
     [
       'Low Tide | Support | 40 | Two voices and a cello',
