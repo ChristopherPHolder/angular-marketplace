@@ -11,7 +11,7 @@ flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, processes"]
   page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, page-state, actions, forms, search, media, charts, maps, reporting, activity, tables, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
-  base["<b>Everything relies on</b><br/>authentication, session, permissions, tracking, errors, storage, api, sources"]
+  base["<b>Everything relies on</b><br/>authentication, session, permissions, consent, tracking, errors, storage, api, sources"]
   market --> page & live --> base
 ```
 
@@ -48,6 +48,7 @@ flowchart TB
 | `authentication` | Signs people in and out, and confirms it's them before something sensitive                  |
 | `session`        | Knows who is signed in and which company they act for                                       |
 | `permissions`    | Answers whether the current person may see or do something                                  |
+| `consent`        | What somebody agreed to, and what may be remembered about them                              |
 | `tracking`       | Page views, widget views and clicks                                                         |
 | `errors`         | Error reporting and fallback screens                                                        |
 | `storage`        | Browser storage that also works on the server                                               |
