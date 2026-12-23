@@ -1271,14 +1271,6 @@ export const blocks: Blocks = {
       isForStaff: false,
     },
     {
-      name: 'purchase/contracts/sign-a-contract',
-      label: 'Sign a contract',
-      module: 'purchase/contracts',
-      path: 'purchase/contracts/sign-a-contract',
-      kind: 'checkout',
-      isForStaff: false,
-    },
-    {
       name: 'orders/overview/my-purchases',
       label: 'My purchases',
       module: 'orders/overview',

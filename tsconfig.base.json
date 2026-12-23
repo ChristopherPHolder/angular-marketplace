@@ -3216,11 +3216,14 @@
       "@marketplace/purchase/contracts/feature-shell": [
         "./libs/purchase/contracts/feature-shell/src/index.ts"
       ],
-      "@marketplace/purchase/contracts/feature-sign-a-contract": [
-        "./libs/purchase/contracts/feature-sign-a-contract/src/index.ts"
-      ],
       "@marketplace/purchase/contracts/testing": [
         "./libs/purchase/contracts/testing/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/ui": [
+        "./libs/purchase/contracts/ui/src/index.ts"
+      ],
+      "@marketplace/purchase/contracts/util": [
+        "./libs/purchase/contracts/util/src/index.ts"
       ],
       "@marketplace/purchase/contracts/widget-contract-status": [
         "./libs/purchase/contracts/widget-contract-status/src/index.ts"
@@ -3321,6 +3324,7 @@
       "@marketplace/purchase/reservations/widget-reserve-button": [
         "./libs/purchase/reservations/widget-reserve-button/src/index.ts"
       ],
+      "@marketplace/purchase/server": ["./libs/purchase/server/src/index.ts"],
       "@marketplace/purchase/subscriptions/data-access": [
         "./libs/purchase/subscriptions/data-access/src/index.ts"
       ],

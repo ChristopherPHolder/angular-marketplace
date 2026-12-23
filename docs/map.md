@@ -40,7 +40,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`discovery`](#discovery)                                   | Buying               |      10 |      16 |      20 |        66 |        109 |
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        73 |         96 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        78 |        116 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        78 |        117 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |      20 |      22 |        80 |        116 |
 | [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        77 |        104 |
 | [`selling`](#selling)                                       | Selling              |      14 |      29 |      18 |       100 |        155 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
@@ -70,21 +70,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **412** | **472** | **422** | **2,414** |  **3,510** |
+| Server                                                      |                      |         |         |         |        28 |            |
+| **Total**                                                   |                      | **412** | **471** | **422** | **2,416** |  **3,509** |
 
-These libraries import each other 31,467 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 31,506 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       446 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       445 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       422 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       320 | Presentational components                                                        |
+| `ui`          |       321 | Presentational components                                                        |
 | `data-access` |       324 | State and API calls                                                              |
 | `testing`     |       317 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       147 | Types and plain functions                                                        |
-| `server`      |       141 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`        |       148 | Types and plain functions                                                        |
+| `server`      |       142 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        59 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -281,7 +281,7 @@ flowchart LR
   purchase_escrow --- purchase_escrow_pages["escrow status"]:::pages
   purchase_escrow_pages --- purchase_escrow_widgets["escrow explainer"]:::widgets
   purchase --- purchase_contracts["<b>contracts</b>"]
-  purchase_contracts --- purchase_contracts_pages["sales contract<br/>sign a contract"]:::pages
+  purchase_contracts --- purchase_contracts_pages["sales contract"]:::pages
   purchase_contracts_pages --- purchase_contracts_widgets["contract status"]:::widgets
   purchase --- purchase_taxes["<b>taxes</b>"]
   purchase_taxes --- purchase_taxes_widgets["tax estimate<br/>import duties"]:::widgets

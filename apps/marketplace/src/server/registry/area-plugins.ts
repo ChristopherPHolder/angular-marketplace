@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { RegisteredAreaPlugin } from '@marketplace/server/plugins';
+import { purchaseServer } from '@marketplace/purchase/server';
 import { insightsServer } from '@marketplace/insights/server';
 import { servicesServer } from '@marketplace/services/server';
 import { automationServer } from '@marketplace/automation/server';
@@ -8,6 +9,7 @@ import { operationsServer } from '@marketplace/operations/server';
 
 /** The areas with routes of their own on the server. */
 export const areaPlugins: readonly RegisteredAreaPlugin[] = [
+  { area: 'purchase', plugin: purchaseServer },
   { area: 'insights', plugin: insightsServer },
   { area: 'services', plugin: servicesServer },
   { area: 'automation', plugin: automationServer },

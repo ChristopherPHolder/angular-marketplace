@@ -410,7 +410,7 @@ export const domains: readonly Domain[] = [
     manage: 'purchase.contracts.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['sales-contract', 'sign-a-contract'],
+    pages: ['sales-contract'],
   },
   {
     module: 'purchase/taxes',
