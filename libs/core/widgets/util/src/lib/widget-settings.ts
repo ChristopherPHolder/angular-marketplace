@@ -72,6 +72,15 @@ export function widgetSettings<O extends object>(
   };
 }
 
+/** The questions about another widget, answered the way a preset of it does. */
+export const withPreset = (
+  settings: WidgetSettings,
+  preset: Options,
+): WidgetSettings => ({
+  ...settings,
+  toAnswers: (options) => settings.toAnswers({ ...preset, ...options }),
+});
+
 /** A widget can't do without a number or a choice. A text may be left out. */
 const needed = <F extends FieldSchema>(field: F): F =>
   field.type === 'number' || field.type === 'choice'
