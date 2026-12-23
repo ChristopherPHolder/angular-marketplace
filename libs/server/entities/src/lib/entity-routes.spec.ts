@@ -10,6 +10,7 @@ import { orderMother } from '@marketplace/entities/order/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
+import { sellerMother } from '@marketplace/entities/seller/testing';
 import {
   Client,
   MarketServerOptions,
@@ -247,6 +248,52 @@ describe('entityRoutes', () => {
       sellerId: 'demo:kicks',
     });
     expect((await make('hana')).statusCode).toBe(403);
+  });
+
+  it('keeps a bad review, whatever the seller would like', async () => {
+    const review = reviewMother.build({
+      id: 'demo:1',
+      status: 'published',
+      sellerId: 'demo:kicks',
+      authorId: 'demo:ada',
+      rating: 1,
+    });
+    const server = await setup({ review: [review] });
+    const url = `${MARKET}/reviews/demo:1`;
+
+    const bySeller = await (await server.signedIn('ben')).delete(url);
+    const byAuthor = await (await server.signedIn('ada')).delete(url);
+
+    expect(bySeller.statusCode).toBe(403);
+    expect(byAuthor.statusCode).toBe(204);
+  });
+
+  it('counts stars and sales, and asks no seller about them', async () => {
+    const seller = sellerMother.build({
+      id: 'demo:kicks',
+      status: 'active',
+      rating: 3.1,
+      reviews: 8,
+      sales: 20,
+      verified: false,
+    });
+    const ben = await (await setup({ seller: [seller] })).signedIn('ben');
+
+    const changed = await ben.put(`${MARKET}/sellers/demo:kicks`, {
+      about: 'Shoes since 1998',
+      rating: 5,
+      reviews: 900,
+      sales: 5000,
+      verified: true,
+    });
+
+    expect(changed.json()).toMatchObject({
+      about: 'Shoes since 1998',
+      rating: 3.1,
+      reviews: 8,
+      sales: 20,
+      verified: false,
+    });
   });
 
   it('lets a seller answer a review, but not improve it', async () => {

@@ -153,7 +153,16 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     publicStatuses: ['active', 'away'],
     people: ['userId'],
     seller: 'id',
-    staffFields: ['status'],
+    // The rest is counted, or checked by somebody from the market.
+    staffFields: [
+      'status',
+      'rating',
+      'reviews',
+      'sales',
+      'answersWithin',
+      'verified',
+      'joinedAt',
+    ],
   },
   listing: {
     plural: 'listings',
