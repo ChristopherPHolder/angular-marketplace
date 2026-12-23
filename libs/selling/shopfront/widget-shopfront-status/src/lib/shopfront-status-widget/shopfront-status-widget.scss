@@ -1,0 +1,33 @@
+:host:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 4);
+}
+h2 {
+  margin: 0;
+  font: 600 1.375rem / 1.3 var(--font-heading);
+  text-wrap: balance;
+}
+p {
+  margin: 0;
+}
+.shop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+
+  a {
+    color: inherit;
+    font-weight: 600;
+  }
+}
+ds-meter {
+  inline-size: 100%;
+}
+ul {
+  display: grid;
+  gap: calc(var(--space) * 1);
+  margin: 0;
+  padding-inline-start: calc(var(--space) * 5);
+}

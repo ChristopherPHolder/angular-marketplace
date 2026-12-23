@@ -1,0 +1,61 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (seller(); as shop) {
+  <p class="shop">
+    <a [coreMarketLink]="'listing/sellers/' + shop.id">{{ shop.name }}</a>
+    <entity-seller-label [seller]="shop" />
+  </p>
+  @if (shop.status === 'away' && canManage()) {
+    <button
+      dsButton
+      size="small"
+      type="button"
+      [loading]="work.isBusy()"
+      (click)="open(shop)"
+    >
+      {{ 'Open again' | text }}
+    </button>
+  }
+  @if (tips().length) {
+    <ds-meter
+      [label]="'How complete it is' | text"
+      [value]="share()"
+      [max]="1"
+      [valueText]="
+        share() | number: { style: 'percent', maximumFractionDigits: 0 }
+      "
+    />
+    <ul>
+      @for (tip of tips(); track tip.part) {
+        <li>{{ tip.label | text }}</li>
+      }
+    </ul>
+  } @else {
+    <p>{{ 'Nothing is missing. Buyers see who you are.' | text }}</p>
+  }
+  @if (canManage()) {
+    <a
+      dsButton
+      variant="secondary"
+      size="small"
+      coreMarketLink="selling/shopfront"
+      >{{ 'Edit shopfront' | text }}</a
+    >
+  }
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+} @else if (own.error()) {
+  <core-error-message
+    message="We couldn’t load your shop"
+    (retry)="own.reload()"
+  />
+} @else if (own.hasValue()) {
+  <p>{{ 'You don’t have a shop yet' | text }}</p>
+  <a dsButton size="small" coreMarketLink="selling/onboarding">{{
+    'Start selling' | text
+  }}</a>
+} @else {
+  <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
+}
