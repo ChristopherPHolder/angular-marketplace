@@ -3,15 +3,15 @@ import { SchemaForm } from '@marketplace/core/forms/ui';
 import { FormSchema, FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Dialog } from '@marketplace/design-system/dialog';
-import { Kind } from '@marketplace/studio/catalog/data-access';
+import { SelectOption } from '@marketplace/design-system/select';
 
-/** Asks what a new kind of listing is called, and what it starts with. */
+/** Asks what a new kind of something is called, and what it starts with. */
 @Component({
   selector: 'studio-new-kind',
   imports: [Dialog, SchemaForm, TextPipe],
   template: `<ds-dialog
     [(open)]="open"
-    [heading]="'A new kind of listing' | text"
+    [heading]="heading() | text"
     [closeLabel]="'Close' | text"
     size="small"
   >
@@ -26,7 +26,11 @@ import { Kind } from '@marketplace/studio/catalog/data-access';
   </ds-dialog>`,
 })
 export class NewKind {
-  readonly kinds = input.required<readonly Kind[]>();
+  readonly heading = input.required<string>();
+  /** How to call it, with an example. */
+  readonly help = input.required<string>();
+  /** Whose questions it can start with. */
+  readonly models = input.required<readonly SelectOption[]>();
   /** The one it starts with, such as when somebody copies it. */
   readonly like = input<string>();
   readonly open = model(false);
@@ -41,16 +45,13 @@ export class NewKind {
           type: 'text',
           required: true,
           max: 80,
-          help: 'In the words of a seller, such as “Road bike”.',
+          help: this.help(),
         },
         {
           name: 'like',
           label: 'Starts with the questions of',
           type: 'choice',
-          options: [
-            { value: '', label: 'None of them' },
-            ...this.kinds().map(({ name, label }) => ({ value: name, label })),
-          ],
+          options: [{ value: '', label: 'None of them' }, ...this.models()],
         },
       ],
     }),

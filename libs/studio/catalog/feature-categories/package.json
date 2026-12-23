@@ -20,7 +20,8 @@
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/tree": "0.0.1",
     "@marketplace/entities/category/model": "0.0.1",
-    "@marketplace/studio/catalog/data-access": "0.0.1"
+    "@marketplace/studio/catalog/data-access": "0.0.1",
+    "@marketplace/toolkit/text": "0.0.1"
   },
   "sideEffects": false,
   "private": true

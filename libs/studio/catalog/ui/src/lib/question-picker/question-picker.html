@@ -9,25 +9,22 @@
       [submitLabel]="'Ask this' | text"
       (submitted)="ask($event)"
     />
-    @if (known().length) {
+    @if (others().length) {
       <section>
-        <h3>{{ 'Other kinds ask' | text }}</h3>
-        <p>
-          {{
-            'Asked in the same way, buyers can filter both kinds at once.'
-              | text
-          }}
-        </p>
+        <h3>{{ 'What others ask' | text }}</h3>
+        @if (why(); as why) {
+          <p>{{ why | text }}</p>
+        }
         <ds-search-field
           [label]="'Search the questions' | text"
           [clearLabel]="'Clear' | text"
           [(value)]="wanted"
         />
         <ul role="list">
-          @for (use of found(); track use.name) {
+          @for (use of found(); track use.attribute.name) {
             <li>
               <button type="button" (click)="take(use)">
-                <strong>{{ use.label | text }}</strong>
+                <strong>{{ use.attribute.label | text }}</strong>
                 <small>{{ namesOf(use) }}</small>
               </button>
             </li>

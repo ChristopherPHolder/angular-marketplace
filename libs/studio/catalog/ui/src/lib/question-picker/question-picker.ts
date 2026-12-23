@@ -13,12 +13,10 @@ import { FormSchema, FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Drawer } from '@marketplace/design-system/drawer';
+import { SelectOption } from '@marketplace/design-system/select';
 import { SearchField } from '@marketplace/design-system/search-field';
-import {
-  AttributeUse,
-  CatalogStore,
-} from '@marketplace/studio/catalog/data-access';
 import { matchesSearch } from '@marketplace/toolkit/text';
+import { KnownQuestion, Question } from '../questions';
 
 /** Something new to ask, or something other kinds ask already. */
 @Component({
@@ -30,11 +28,15 @@ import { matchesSearch } from '@marketplace/toolkit/text';
 export class QuestionPicker {
   /** What this kind asks already. */
   readonly asked = input.required<readonly AttributeDefinition[]>();
+  /** What others ask, to ask it in the same way. */
+  readonly known = input<readonly KnownQuestion[]>([]);
+  readonly fieldTypes = input.required<readonly SelectOption[]>();
+  /** Why it helps to ask what others ask. */
+  readonly why = input<string>();
   readonly open = model(false);
-  readonly added = output<Pick<AttributeDefinition, 'label' | 'type'>>();
+  readonly added = output<Question>();
   readonly taken = output<AttributeDefinition>();
 
-  private readonly store = inject(CatalogStore);
   private readonly texts = inject(Texts);
   protected readonly wanted = signal('');
   protected readonly schema = computed(
@@ -52,31 +54,31 @@ export class QuestionPicker {
           label: 'How it is answered',
           type: 'choice',
           required: true,
-          options: this.store.fieldTypes(),
+          options: this.fieldTypes(),
         },
       ],
     }),
   );
-  protected readonly known = computed(() => {
+  protected readonly others = computed(() => {
     const asked = new Set(this.asked().map(({ name }) => name));
-    return this.store.uses().filter(({ name }) => !asked.has(name));
+    return this.known().filter(({ attribute }) => !asked.has(attribute.name));
   });
   protected readonly found = computed(() =>
-    this.known().filter(({ label }) =>
-      matchesSearch(this.texts.text(label), this.wanted()),
+    this.others().filter(({ attribute }) =>
+      matchesSearch(this.texts.text(attribute.label), this.wanted()),
     ),
   );
 
-  protected readonly namesOf = ({ askedBy }: AttributeUse) =>
-    askedBy.map(({ kind }) => this.texts.text(kind.label)).join(', ');
+  protected readonly namesOf = ({ askedBy }: KnownQuestion) =>
+    askedBy.map((kind) => this.texts.text(kind)).join(', ');
 
   protected ask({ label, type }: FormValues): void {
     this.open.set(false);
     this.added.emit({ label: String(label).trim(), type: String(type) });
   }
 
-  protected take({ askedBy }: AttributeUse): void {
+  protected take({ attribute }: KnownQuestion): void {
     this.open.set(false);
-    this.taken.emit(askedBy[0].attribute);
+    this.taken.emit(attribute);
   }
 }

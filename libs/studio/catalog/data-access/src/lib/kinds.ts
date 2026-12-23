@@ -3,7 +3,6 @@ import {
   ListingType,
   MarketConfiguration,
 } from '@marketplace/core/configuration/util';
-import { slugify } from '@marketplace/toolkit/text';
 
 export type Catalog = MarketConfiguration['catalog'];
 
@@ -38,17 +37,10 @@ const COMPARED = [
 ] as const satisfies readonly (keyof AttributeDefinition)[];
 export type AttributeDifference = (typeof COMPARED)[number];
 
-export const kindsIn = (catalog: Catalog): readonly Kind[] =>
-  Object.entries(catalog).map(([name, type]) => ({ ...type, name }));
-
-/** A name for the configuration that nothing has yet: `shoe-size-2`. */
-export function freeName(label: string, taken: readonly string[]): string {
-  const name = slugify(label) || 'other';
-  if (!taken.includes(name)) return name;
-  let next = 2;
-  while (taken.includes(`${name}-${next}`)) next++;
-  return `${name}-${next}`;
-}
+export const kindsIn = <Type>(
+  all: Readonly<Record<string, Type>>,
+): readonly (Type & { readonly name: string })[] =>
+  Object.entries(all).map(([name, type]) => ({ ...type, name }));
 
 /** Filters of a market work across kinds only when they ask the same way. */
 export function attributeUses(kinds: readonly Kind[]): readonly AttributeUse[] {
@@ -66,6 +58,13 @@ export function attributeUses(kinds: readonly Kind[]): readonly AttributeUse[] {
     differences: differencesOf(askedBy.map(({ attribute }) => attribute)),
   }));
 }
+
+/** For whoever wants to ask the same. The first one says how. */
+export const toKnown = (uses: readonly AttributeUse[]) =>
+  uses.map(({ askedBy }) => ({
+    attribute: askedBy[0].attribute,
+    askedBy: askedBy.map(({ kind }) => kind.label),
+  }));
 
 export function differencesOf(
   attributes: readonly AttributeDefinition[],

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Navigation } from '@marketplace/core/navigation/data-access';
@@ -9,10 +9,10 @@ import {
   CatalogStore,
   KindAnswers,
 } from '@marketplace/studio/catalog/data-access';
+import { NewKind } from '@marketplace/studio/catalog/ui';
 import { editSections } from '@marketplace/studio/markets/data-access';
 import { DraftEditor } from '@marketplace/studio/markets/ui';
 import { KindRow } from '../kind-row/kind-row';
-import { NewKind } from '../new-kind/new-kind';
 
 /** Everything a market sells, and the way to one more. */
 @Component({
@@ -37,6 +37,9 @@ export class ListingTypesPage {
   private readonly navigation = inject(Navigation);
   protected readonly counts = inject(KindAnswers).counts(() =>
     this.store.kinds().map(({ name }) => name),
+  );
+  protected readonly models = computed(() =>
+    this.store.kinds().map(({ name, label }) => ({ value: name, label })),
   );
   protected readonly isAdding = signal(false);
   protected readonly like = signal<string | undefined>(undefined);

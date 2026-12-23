@@ -7,8 +7,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
-import { Select } from '@marketplace/design-system/select';
-import { CatalogStore } from '@marketplace/studio/catalog/data-access';
+import { Select, SelectOption } from '@marketplace/design-system/select';
 import { UniqueIds } from '@marketplace/toolkit/ids';
 
 /** One question: what it says, how it is answered, and where the answer shows. */
@@ -21,6 +20,8 @@ import { UniqueIds } from '@marketplace/toolkit/ids';
 export class AttributeDrawer {
   /** It is closed without one. */
   readonly attribute = input<AttributeDefinition>();
+  /** How something can be asked, such as a number or a few choices. */
+  readonly fieldTypes = input.required<readonly SelectOption[]>();
   /** Of the listings that were read, how many say something here. */
   readonly answered = input(0);
   readonly read = input(0);
@@ -30,7 +31,6 @@ export class AttributeDrawer {
   readonly removed = output<void>();
   readonly closed = output<void>();
 
-  protected readonly store = inject(CatalogStore);
   protected readonly groupsId = inject(UniqueIds).next('groups');
 
   protected rename(label: string): void {

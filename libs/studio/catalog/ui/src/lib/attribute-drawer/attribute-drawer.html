@@ -20,7 +20,7 @@
           [value]="attribute.type"
           (valueChange)="become($event)"
         >
-          @for (type of store.fieldTypes(); track type.value) {
+          @for (type of fieldTypes(); track type.value) {
             <option [value]="type.value">{{ type.label | text }}</option>
           }
         </select>
