@@ -78,6 +78,17 @@ export class PromotionsStore {
     return promotion;
   }
 
+  /**
+   * One that isn't out yet, written anew. A change can't take a code or a
+   * limit away again, so this one makes way for the new one.
+   */
+  async replace(id: string, draft: PromotionDraft): Promise<Promotion> {
+    const promotion = await this.repository.create(draft);
+    await this.repository.remove(id);
+    this.refresh();
+    return promotion;
+  }
+
   async remove(id: string): Promise<void> {
     await this.repository.remove(id);
     this.refresh();

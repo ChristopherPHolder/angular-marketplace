@@ -65,6 +65,19 @@ describe(PromotionsStore, () => {
     ]);
   });
 
+  it('writes one anew without what it no longer has', async () => {
+    const { store, fake } = createStore();
+    const { id, name, kind, startsAt, endsAt } = promotionMother.build({
+      code: 'SPRING10',
+    });
+    fake.setPromotions([promotionMother.build({ id, code: 'SPRING10' })]);
+
+    await store.replace(id, { name, kind, startsAt, endsAt, code: undefined });
+
+    expect(fake.getPromotions()).toHaveLength(1);
+    expect(fake.getPromotions()[0].code).toBeUndefined();
+  });
+
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
