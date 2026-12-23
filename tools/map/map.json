@@ -517,7 +517,7 @@
           "uses": [],
           "entities": ["shipment", "order"],
           "util": true,
-          "needs": ["modules"]
+          "needs": ["modules", "localization"]
         },
         {
           "name": "returns",
