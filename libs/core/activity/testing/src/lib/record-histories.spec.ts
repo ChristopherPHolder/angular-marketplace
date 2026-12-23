@@ -4,7 +4,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { RecordHistories } from './record-histories';
+import { RecordHistories } from '@marketplace/core/activity/util';
 
 const LISTING = { entities: 'listings', id: 'demo:1' };
 const PATH = 'markets/wheels/history/listings/demo%3A1';
