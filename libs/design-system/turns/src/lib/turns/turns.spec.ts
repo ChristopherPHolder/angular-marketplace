@@ -4,12 +4,19 @@ import { screen } from '@testing-library/dom';
 import { Turns } from './turns';
 
 describe(Turns, () => {
+  // With real time, a slow machine moves on before the test looks.
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
   it('moves on by itself, and starts again after the last', async () => {
     mountTurns();
 
-    await expect.poll(whoseTurn).toBe('2 of 3');
-    await expect.poll(whoseTurn).toBe('3 of 3');
-    await expect.poll(whoseTurn).toBe('1 of 3');
+    await seconds(6.5);
+    expect(whoseTurn()).toBe('2 of 3');
+    await seconds(6);
+    expect(whoseTurn()).toBe('3 of 3');
+    await seconds(6);
+    expect(whoseTurn()).toBe('1 of 3');
   });
 
   it('waits while somebody is in it', async () => {
@@ -17,7 +24,7 @@ describe(Turns, () => {
     screen.getByRole('button').focus();
     const before = whoseTurn();
 
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await seconds(8);
 
     expect(whoseTurn()).toBe(before);
   });
@@ -27,7 +34,7 @@ describe(Turns, () => {
     onTestFinished(() => void vi.unstubAllGlobals());
     mountTurns();
 
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await seconds(8);
 
     expect(whoseTurn()).toBe('1 of 3');
   });
@@ -37,13 +44,15 @@ describe(Turns, () => {
     turns.toggle();
     const before = whoseTurn();
 
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await seconds(8);
     expect(whoseTurn()).toBe(before);
 
     turns.toggle();
-    await expect.poll(whoseTurn).not.toBe(before);
+    await seconds(6.5);
+    expect(whoseTurn()).not.toBe(before);
   });
 
+  const seconds = (count: number) => vi.advanceTimersByTimeAsync(count * 1000);
   const whoseTurn = () => screen.getByRole('button').textContent?.trim();
 
   function mountTurns() {
@@ -54,7 +63,7 @@ describe(Turns, () => {
 
   @Component({
     imports: [Turns],
-    template: `<div dsTurns #turns="turns" [count]="3" [seconds]="0.02">
+    template: `<div dsTurns #turns="turns" [count]="3" [seconds]="6">
       <button type="button">{{ turns.at() + 1 }} of 3</button>
     </div>`,
   })
