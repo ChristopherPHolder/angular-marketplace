@@ -497,8 +497,8 @@ function storeSpec(domain, topics) {
     const { store, ${variable}Fake } = createStore();
     ${variable}Fake.set${manyName}(${propertyName}Mother.list(3));
 
-    const page = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => ({ pageSize: 2 })));
-    const nothing = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => undefined));
+    const page = TestBed.runInInjectionContext(() => store.${many(first)}(() => ({ pageSize: 2 })));
+    const nothing = TestBed.runInInjectionContext(() => store.${many(first)}(() => undefined));
 
     await expect.poll(() => page.value()?.items.length).toBe(2);
     expect(nothing.value()).toBeUndefined();
