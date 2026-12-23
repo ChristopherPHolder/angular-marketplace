@@ -12,7 +12,10 @@ import {
   linkedSignal,
   resource,
 } from '@angular/core';
-import { WidgetPlacement } from '@marketplace/core/configuration/util';
+import {
+  PersonalStore,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
 import { Tracker } from '@marketplace/core/tracking/util';
 import {
   PageContext,
@@ -95,6 +98,7 @@ export class WidgetHost {
   private readonly registry = inject(WidgetRegistry);
   private readonly injector = inject(Injector);
   private readonly tracker = inject(Tracker);
+  private readonly personal = inject(PersonalStore);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly placement = input.required<WidgetPlacement>();
@@ -106,11 +110,14 @@ export class WidgetHost {
     computation: () => [],
   });
   /** The widget and what stands in for it, without those that broke. */
-  private readonly candidates = computed(() =>
-    withFallbacks(this.placement()).filter(
-      ({ widget }) => !this.broken().includes(widget),
-    ),
-  );
+  private readonly candidates = computed(() => {
+    // Operators can switch a widget off for a group or a person.
+    const { values: features } = this.personal.read('features');
+    return withFallbacks(this.placement()).filter(
+      ({ widget }) =>
+        features[widget] !== false && !this.broken().includes(widget),
+    );
+  });
 
   private readonly placed = computed<Placed | undefined>(
     () => {
@@ -123,6 +130,20 @@ export class WidgetHost {
     { equal: isSameWidget },
   );
 
+  /**
+   * Options the market, a group or the person set for this widget, over those of
+   * the placement. As text, so only a real change starts the widget again. What
+   * somebody chooses on the widget itself is under `choices`, and left to it.
+   */
+  private readonly overrides = computed(() => {
+    const name = this.placed()?.placement.widget;
+    if (!name) return '{}';
+    const { choices: _, ...options } = this.personal.read(
+      `widget:${name}`,
+    ).values;
+    return JSON.stringify(options);
+  });
+
   /** One or none. A list, because a changed widget has to start all over. */
   protected readonly widgets = computed(() => {
     const placed = this.placed();
@@ -130,10 +151,14 @@ export class WidgetHost {
     const { component, placement, context } = placed;
     const { widget: name, design } = placement;
     const label = placement.label ?? this.placement().label;
-    const options = { ...(label && SPOKEN_FOR), ...placement.options };
+    const options = {
+      ...(label && SPOKEN_FOR),
+      ...placement.options,
+      ...(JSON.parse(this.overrides()) as object),
+    };
     const injector = Injector.create({
       parent: this.injector,
-      providers: [provideWidget({ design, options, context, label })],
+      providers: [provideWidget({ name, design, options, context, label })],
     });
     return [{ name, component, injector }];
   });
