@@ -2,13 +2,14 @@ import { Service, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import {
+  Conditions,
   LayoutKind,
   ListingTypeLoader,
   PageStarts,
+  SectionLoader,
   TemplateName,
   planPage,
 } from '@marketplace/core/layout/util';
-import { WidgetRegistry } from '@marketplace/core/widgets/util';
 import { LazyLayoutRegistry } from '../registry/lazy-layout-registry';
 
 /**
@@ -19,7 +20,8 @@ import { LazyLayoutRegistry } from '../registry/lazy-layout-registry';
 export class PageLoader {
   private readonly market = inject(MarketStore);
   private readonly layouts = inject(LazyLayoutRegistry);
-  private readonly widgets = inject(WidgetRegistry);
+  private readonly sections = inject(SectionLoader);
+  private readonly conditions = inject(Conditions);
   private readonly errors = inject(ErrorReporter);
   private readonly listingTypes = inject(ListingTypeLoader);
   private readonly starts = inject(PageStarts);
@@ -30,15 +32,14 @@ export class PageLoader {
     const configured = page && this.starts.arrangementOf(page);
     const loading = [this.load('frame', frame)];
     if (configured) {
-      const { template, slots } = planPage(configured);
-      const sections = Object.values(slots).flat();
-      const placements = sections.flatMap(({ widgets }) => widgets);
+      // What isn't for this person, or not now, is loaded once it is.
+      const type = this.listingTypes.drawn();
+      const { template, slots } = planPage(configured, {}, (when) =>
+        this.conditions.hold(when, type),
+      );
       loading.push(
         this.load(this.kindOf(template), template.name),
-        ...sections.map(({ arrangement }) =>
-          this.load('arrangement', arrangement),
-        ),
-        this.widgets.preload(placements.map(({ widget }) => widget)),
+        this.sections.load(Object.values(slots).flat()),
         this.listingTypes.loadDrawn(),
       );
     }

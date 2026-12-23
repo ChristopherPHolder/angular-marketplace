@@ -485,7 +485,8 @@
           "uses": [],
           "entities": ["order", "claim", "shipment"],
           "util": true,
-          "needs": ["modules", "actions"]
+          "parts": ["waiting list"],
+          "needs": ["modules"]
         },
         {
           "name": "protection",
@@ -493,6 +494,7 @@
           "widgets": ["protection badge"],
           "uses": [],
           "entities": ["order"],
+          "needs": ["configuration", "modules", "session"],
           "access": "anyone"
         },
         {
@@ -517,7 +519,7 @@
           "uses": [],
           "entities": ["shipment", "order"],
           "util": true,
-          "needs": ["modules"]
+          "needs": ["modules", "localization"]
         },
         {
           "name": "returns",
@@ -572,8 +574,14 @@
           "widgets": ["handover status"],
           "uses": ["history"],
           "entities": ["order"],
-          "core": ["documents"],
-          "needs": ["actions"],
+          "needs": [
+            "actions",
+            "documents",
+            "forms",
+            "localization",
+            "media",
+            "storage"
+          ],
           "util": true
         },
         {
@@ -583,7 +591,7 @@
           "uses": [],
           "entities": ["order", "listing"],
           "util": true,
-          "needs": ["modules", "actions"]
+          "needs": ["media", "modules"]
         }
       ],
       "access": "signed-in",
@@ -593,7 +601,7 @@
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "core": [],
-      "parts": ["due", "device preview", "listing choice"],
+      "parts": ["due", "device preview", "listing choice", "stage tabs"],
       "partsAbout": ["listing"],
       "domains": [
         {
@@ -622,7 +630,37 @@
           ],
           "widgets": ["listing quality", "photo tips"],
           "uses": ["inventory"],
-          "entities": ["listing", "category", "media-asset"]
+          "entities": ["listing", "category"],
+          "util": true,
+          "parts": [
+            "kind form",
+            "words form",
+            "details form",
+            "photo board",
+            "price form",
+            "version matrix",
+            "region terms",
+            "sale form",
+            "place form",
+            "listing look",
+            "readiness list"
+          ],
+          "needs": [
+            "configuration",
+            "catalog",
+            "documents",
+            "editor",
+            "errors",
+            "localization",
+            "maps",
+            "media",
+            "modules",
+            "navigation",
+            "page-state",
+            "reporting",
+            "session",
+            "storage"
+          ]
         },
         {
           "name": "inventory",
@@ -638,7 +676,9 @@
           "pages": ["sales", "sale"],
           "widgets": ["open sales", "sales chart"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "shipment", "claim"],
+          "util": true,
+          "needs": ["charts", "documents", "media", "modules", "reporting"]
         },
         {
           "name": "repricing",
@@ -1569,11 +1609,15 @@
             "size table",
             "size converter",
             "size finder",
-            "how it fits"
+            "how it fits",
+            "compare with mine"
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my sizes"]
+          "util": true,
+          "asks": "browser",
+          "parts": ["measure fields", "unit switch"],
+          "needs": ["catalog", "configuration", "forms"]
         },
         {
           "name": "calculators",
@@ -4759,8 +4803,11 @@
         "widgets",
         "page-state",
         "errors",
-        "navigation"
+        "navigation",
+        "session",
+        "experiments"
       ],
+      "interactions": ["appearing-on-screen"],
       "components": [
         "page layout",
         "frame layout",
@@ -4986,7 +5033,8 @@
       "group": "live",
       "purpose": "Takes messages from anywhere and delivers them where they belong",
       "libraries": ["contract", "ui", "data-access", "util", "testing"],
-      "uses": ["realtime", "session", "configuration"]
+      "interactions": ["showing-feedback"],
+      "uses": ["realtime", "session", "configuration", "interactions"]
     },
     {
       "name": "realtime",
@@ -6803,7 +6851,7 @@
     },
     {
       "name": "showing feedback",
-      "options": ["toast", "inline", "banner", "dialog"]
+      "options": ["toast", "banner", "dialog"]
     },
     {
       "name": "confirming",
@@ -6811,7 +6859,7 @@
     },
     {
       "name": "waiting",
-      "options": ["skeleton", "spinner", "progress bar", "blurred preview"]
+      "options": ["skeleton", "spinner", "progress bar"]
     },
     {
       "name": "sharing",

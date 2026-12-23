@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const auctionHouse: Preset = {
   name: 'auction house',
@@ -14,6 +15,7 @@ export const auctionHouse: Preset = {
   configuration: {
     frame: 'side-menu',
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'shop-window',
         slots: {

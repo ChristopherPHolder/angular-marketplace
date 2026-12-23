@@ -1,0 +1,39 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+}
+th {
+  padding: calc(var(--space) * 2);
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--color-background);
+}
+td {
+  padding: calc(var(--space) * 1);
+}
+input {
+  inline-size: 5.5rem;
+  min-block-size: 44px;
+  padding-inline: calc(var(--space) * 2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  text-align: end;
+}
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}

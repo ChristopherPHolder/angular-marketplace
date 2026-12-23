@@ -1,0 +1,33 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    <p>{{ options.asks | text }}</p>
+    <product-unit-switch [unit]="my.unit()" (unitChange)="my.useUnit($event)" />
+    <product-measure-fields
+      [of]="measures()"
+      [mine]="mine()"
+      [unit]="my.unit()"
+      (measured)="keep($event)"
+    />
+    <ol aria-live="polite">
+      @for (one of compared(); track one.name) {
+        <li [class.nearest]="one.isNearest">
+          <strong>{{ one.name }}</strong>
+          @if (one.isNearest) {
+            <em>{{ 'Closest to yours' | text }}</em>
+          }
+          <dl>
+            @for (
+              difference of one.differences;
+              track difference.measure.name
+            ) {
+              <div [class.same]="difference.isSame">
+                <dt>{{ difference.label | text }}</dt>
+                <dd>{{ difference.text }}</dd>
+              </div>
+            }
+          </dl>
+        </li>
+      }
+    </ol>
+  </ng-template>
+</product-frame>

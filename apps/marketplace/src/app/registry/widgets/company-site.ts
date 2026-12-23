@@ -38,4 +38,24 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/about/widget-who-decides-what').then(
       (m) => m.WhoDecidesWhatWidget,
     ),
+  'press/latest-press-releases': () =>
+    import('@marketplace/company-site/press/widget-latest-press-releases').then(
+      (m) => m.LatestPressReleasesWidget,
+    ),
+  'press/press-releases': () =>
+    import('@marketplace/company-site/press/widget-press-releases').then(
+      (m) => m.PressReleasesWidget,
+    ),
+  'press/press-release-text': () =>
+    import('@marketplace/company-site/press/widget-press-release-text').then(
+      (m) => m.PressReleaseTextWidget,
+    ),
+  'press/press-pictures': () =>
+    import('@marketplace/company-site/press/widget-press-pictures').then(
+      (m) => m.PressPicturesWidget,
+    ),
+  'press/press-contact': () =>
+    import('@marketplace/company-site/press/widget-press-contact').then(
+      (m) => m.PressContactWidget,
+    ),
 };

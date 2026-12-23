@@ -346,4 +346,364 @@ export const orders: Words = {
   'Tax rate': 'Steuersatz',
   Currency: 'Währung',
   'Paid on': 'Bezahlt am',
+  'Order {number}, with {carrier}': 'Bestellung {number}, mit {carrier}',
+  'Where it was': 'Wo es war',
+  'The neighbours, also those across the street':
+    'Bei den Nachbarn, auch gegenüber',
+  'Behind the bins, in the shed, under the stairs':
+    'Hinter den Tonnen, im Schuppen, unter der Treppe',
+  'Somebody you live with already took it':
+    'Jemand aus dem Haushalt hat es schon angenommen',
+  'The mailbox, for a card from the driver':
+    'Im Briefkasten: Liegt dort eine Karte des Fahrers?',
+  'It says delivered, but it isn’t there?':
+    'Es gilt als zugestellt, ist aber nicht da?',
+  'Look here first. It turns up nearly every time.':
+    'Sehen Sie zuerst hier nach. Fast immer taucht es auf.',
+  'Report that it is missing': 'Melden, dass es fehlt',
+  '{count} parcels': '{count} Pakete',
+  'What the driver reads': 'Das liest der Fahrer',
+  'Change it': 'Ändern',
+  'More deliveries': 'Weitere Lieferungen',
+  'Track a delivery': 'Lieferung verfolgen',
+  'It hasn’t left yet': 'Es ist noch nicht unterwegs',
+  'Nothing is on its way': 'Nichts ist unterwegs',
+  'It should be with you on {day}. You can follow it as soon as the seller packed it.':
+    'Es soll am {day} bei Ihnen sein. Sie können es verfolgen, sobald es gepackt ist.',
+  'The carrier hasn’t told us anything yet.':
+    'Der Paketdienst hat noch nichts gemeldet.',
+  'Pick it up nearby': 'In der Nähe abholen',
+  'Harlow Station': 'Bahnhof Harlow',
+  'Lockers, open day and night': 'Schließfächer, Tag und Nacht offen',
+  'Tidewater Books': 'Buchhandlung Tidewater',
+  'Monday to Saturday, nine to seven':
+    'Montag bis Samstag, neun bis neunzehn Uhr',
+  'Eastmere Market Hall': 'Markthalle Eastmere',
+  'Every day until nine': 'Täglich bis einundzwanzig Uhr',
+  'Lower Quay Kiosk': 'Kiosk am unteren Kai',
+  'Every day, seven to eleven': 'Täglich, sieben bis dreiundzwanzig Uhr',
+  'Nobody there? Give it to {where}.': 'Niemand da? Bitte bei {where} abgeben.',
+  'Nobody there? Give it to any neighbour.':
+    'Niemand da? Bitte bei irgendeinem Nachbarn abgeben.',
+  'Nobody there? Put it here: {where}':
+    'Niemand da? Bitte hier ablegen: {where}',
+  'Nobody there? Take it to the nearest pickup point.':
+    'Niemand da? Bitte zur nächsten Abholstelle bringen.',
+  'Nobody there? Come again the next day.':
+    'Niemand da? Bitte am nächsten Tag wiederkommen.',
+  'The seller packs it': 'Es wird gepackt',
+  'As soon as the carrier has it, you can follow it here.':
+    'Sobald der Paketdienst es hat, können Sie es hier verfolgen.',
+  'It should be here on {day}': 'Es soll am {day} da sein',
+  'It travels to a depot near you now.':
+    'Es fährt jetzt zu einem Depot in Ihrer Nähe.',
+  'It comes later than planned': 'Es kommt später als geplant',
+  'You don’t have to do anything. We watch it for you.':
+    'Sie müssen nichts tun. Wir behalten es im Blick.',
+  'It comes today': 'Es kommt heute',
+  'It is in the van. Drivers come until eight in the evening.':
+    'Es ist im Lieferwagen. Die Fahrer kommen bis zwanzig Uhr.',
+  'It is there': 'Es ist da',
+  'Not with you? Look at the help below.':
+    'Nicht bei Ihnen? Unten finden Sie Hilfe.',
+  'It went back to the seller': 'Es ging an den Verkäufer zurück',
+  'Nobody could take it. Ask the seller to send it again.':
+    'Niemand konnte es annehmen. Bitten Sie darum, es noch einmal zu schicken.',
+  'The carrier can’t find it': 'Der Paketdienst findet es nicht',
+  'Tell us, and you get your money back or another one.':
+    'Sagen Sie uns Bescheid, dann bekommen Sie Ihr Geld zurück oder Ersatz.',
+  'It isn’t sent any more': 'Es wird nicht mehr verschickt',
+  'The order was cancelled before the parcel left.':
+    'Die Bestellung wurde storniert, bevor das Paket unterwegs war.',
+  'It should have been here on {day}': 'Es sollte am {day} da sein',
+  'Nobody told us why. If it isn’t here tomorrow, report it.':
+    'Den Grund kennen wir nicht. Ist es morgen nicht da, melden Sie es bitte.',
+  'It is on its way': 'Es ist unterwegs',
+  'Delivery preferences': 'Lieferwünsche',
+  'The seller packs it now.': 'Es wird gerade gepackt.',
+  'It is on its way to a depot near you.':
+    'Es ist auf dem Weg zu einem Depot in Ihrer Nähe.',
+  'It takes a little longer. We watch it for you.':
+    'Es dauert etwas länger. Wir behalten es im Blick.',
+  'It is in the van. It comes before eight tonight.':
+    'Es ist im Lieferwagen und kommt heute vor zwanzig Uhr.',
+  'It is with you, or with a neighbour.': 'Es ist bei Ihnen oder bei Nachbarn.',
+  'Nobody was there, so it went back. Write to the seller.':
+    'Niemand war da, deshalb ging es zurück. Schreiben Sie dem Verkäufer.',
+  'We can’t find it. Your money is on its way back.':
+    'Wir finden es nicht. Ihr Geld ist auf dem Rückweg.',
+  'Follow it': 'Verfolgen',
+  Expected: 'Erwartet',
+  'We couldn’t load the deliveries':
+    'Die Lieferungen konnten nicht geladen werden',
+  'Your next parcel': 'Ihr nächstes Paket',
+  'They go on the label of everything you order from now on.':
+    'Sie stehen ab jetzt auf dem Etikett von allem, was Sie bestellen.',
+  'Say where the driver should put it':
+    'Sagen Sie, wo der Fahrer es ablegen soll',
+  'A neighbour': 'Nachbarn',
+  'You find a card with their name.': 'Sie finden eine Karte mit dem Namen.',
+  'Which neighbour? Leave it empty for any.':
+    'Wer genau? Leer lassen, wenn es egal ist.',
+  'A safe place': 'Ein sicherer Ort',
+  'It counts as delivered once it lies there.':
+    'Es gilt als zugestellt, sobald es dort liegt.',
+  'Where is it?': 'Wo ist das?',
+  'A pickup point': 'Eine Abholstelle',
+  'It waits there for seven days.': 'Dort liegt es sieben Tage.',
+  Nobody: 'Niemand',
+  'The driver tries again on the next day, twice.':
+    'Der Fahrer versucht es an den nächsten zwei Tagen wieder.',
+  'When is somebody at home?': 'Wann ist jemand zu Hause?',
+  'Leave it with': 'Abgeben bei',
+  'The shop around the corner': 'Der Laden um die Ecke',
+  'Ring the bell': 'Bitte klingeln',
+  'Best day': 'Bester Tag',
+  Weekdays: 'Werktags',
+  Saturday: 'Samstag',
+  'Any day': 'Jeder Tag',
+  'Not before': 'Nicht vor',
+  'Anything else for the driver?': 'Noch etwas für den Fahrer?',
+  'Nothing is on its way to you': 'Nichts ist zu Ihnen unterwegs',
+  'Such as the code for the gate': 'Zum Beispiel der Code für das Tor',
+  'Who takes it when you are out?': 'Wer nimmt es an, wenn Sie nicht da sind?',
+  'Handover checklist': 'Übergabeliste',
+  'Go through it together, before the keys change hands.':
+    'Gehen Sie sie gemeinsam durch, bevor die Schlüssel den Besitzer wechseln.',
+  'The seller still gets it ready. Fill the list in on the day you meet.':
+    'Es wird noch vorbereitet. Füllen Sie die Liste am Tag der Übergabe aus.',
+  'Looked at': 'Angesehen',
+  '{done} of {count}': '{done} von {count}',
+  'Not the way it should be:': 'Nicht so, wie es sein soll:',
+  'You don’t have to take it. Talk about the price first.':
+    'Sie müssen es nicht nehmen. Sprechen Sie zuerst über den Preis.',
+  'You have nothing to pick up': 'Sie haben nichts abzuholen',
+  'This list is for what you fetch yourself, such as a car or a cupboard.':
+    'Diese Liste ist für alles, was Sie selbst holen, etwa ein Auto oder einen Schrank.',
+  'The thing itself': 'Die Sache selbst',
+  'It is what the listing said': 'Es ist so, wie es in der Anzeige stand',
+  'Hold the listing next to it, photo by photo.':
+    'Halten Sie die Anzeige daneben, Foto für Foto.',
+  'It works as it should': 'Es funktioniert, wie es soll',
+  'Switch it on, start it, open and close everything.':
+    'Einschalten, starten, alles öffnen und schließen.',
+  'The number on it is the one in the papers':
+    'Die Nummer daran ist die in den Papieren',
+  'A serial number, or the one on the frame.':
+    'Eine Seriennummer oder die am Rahmen.',
+  Papers: 'Papiere',
+  'The papers that say who owns it':
+    'Die Papiere, in denen steht, wem es gehört',
+  'Proof of repairs and services': 'Belege für Reparaturen und Wartung',
+  Instructions: 'Anleitung',
+  'What belongs to it': 'Was dazugehört',
+  'All keys and remote controls': 'Alle Schlüssel und Fernbedienungen',
+  'Everything the listing promised with it':
+    'Alles, was die Anzeige dazu versprach',
+  Fine: 'In Ordnung',
+  'Not fine': 'Nicht in Ordnung',
+  'Has none': 'Gibt es nicht',
+  Mileage: 'Kilometerstand',
+  'Operating hours': 'Betriebsstunden',
+  'Electricity meter': 'Stromzähler',
+  'Gas meter': 'Gaszähler',
+  'Water meter': 'Wasserzähler',
+  'Serial number': 'Seriennummer',
+  'What do you read?': 'Was lesen Sie ab?',
+  'It says': 'Dort steht',
+  'Write it down': 'Aufschreiben',
+  'Marks and damage': 'Spuren und Schäden',
+  'What do you see, and where?': 'Was sehen Sie, und wo?',
+  'Such as: scratch on the left door, as long as a hand':
+    'Zum Beispiel: Kratzer an der linken Tür, so lang wie eine Hand',
+  'Add a photo of it': 'Foto davon hinzufügen',
+  'Add it to the list': 'Auf die Liste setzen',
+  'Look at every point first': 'Sehen Sie sich zuerst jeden Punkt an',
+  'Write down what isn’t the way it should be':
+    'Schreiben Sie auf, was nicht so ist, wie es sein soll',
+  'The seller still has to sign': 'Der Verkäufer muss noch unterschreiben',
+  'You still have to sign': 'Sie müssen noch unterschreiben',
+  'Sign, both of you': 'Unterschreiben Sie beide',
+  'When both signed, the thing is yours and the seller gets the money.':
+    'Wenn beide unterschrieben haben, gehört es Ihnen, und das Geld geht an den Verkäufer.',
+  'Gives it away': 'Gibt es ab',
+  'Takes it home': 'Nimmt es mit',
+  'Or write the name': 'Oder den Namen schreiben',
+  'We agree': 'Wir sind uns einig',
+  'It is yours now': 'Jetzt gehört es Ihnen',
+  'Print the form for both of you, or save it as a PDF.':
+    'Drucken Sie das Formular für Sie beide oder speichern Sie es als PDF.',
+  'Print the form': 'Formular drucken',
+  'Handover {number}': 'Übergabe {number}',
+  'Write the transfer of ownership': 'Eigentumsübergang aufsetzen',
+  'Insure it from today': 'Ab heute versichern',
+  'Transfer of ownership': 'Eigentumsübergang',
+  'A paper that says whose it is from now on. The registration office asks for it.':
+    'Ein Papier, in dem steht, wem es ab jetzt gehört. Die Zulassungsstelle fragt danach.',
+  'Write the paper': 'Papier erstellen',
+  'The paper is ready': 'Das Papier ist fertig',
+  'Print it twice. Both of you sign both, and each keeps one.':
+    'Drucken Sie es zweimal. Beide unterschreiben beide, und jeder behält eines.',
+  'New owner': 'Neuer Eigentümer',
+  'Day of the handover': 'Tag der Übergabe',
+  'For cars, boats, machines and homes. It stands in the papers.':
+    'Für Autos, Boote, Maschinen und Wohnungen. Sie steht in den Papieren.',
+  'What changes hands': 'Was den Besitzer wechselt',
+  '{seller} gives {thing} to {buyer}, who owns it from the day below.':
+    '{seller} übergibt {thing} an {buyer}. Ab dem Tag unten gehört es dieser Person.',
+  'It is paid': 'Es ist bezahlt',
+  'The price was paid with order {number}. Nobody else has a claim to it.':
+    'Der Preis wurde mit Bestellung {number} bezahlt. Niemand sonst hat Anspruch darauf.',
+  'What both agree on': 'Worin sich beide einig sind',
+  'The handover form of the same day says what it looked like. It belongs to this paper.':
+    'Das Übergabeformular vom selben Tag sagt, wie es aussah. Es gehört zu diesem Papier.',
+  'Meeting the seller': 'Treffen mit dem Verkäufer',
+  'What to check': 'Was zu prüfen ist',
+  'Agree with the seller on a day.':
+    'Einigen Sie sich mit dem Verkäufer auf einen Tag.',
+  'The seller gets it ready, with its papers.':
+    'Es wird mit seinen Papieren vorbereitet.',
+  'Bring your ID, and go through the list together before you sign.':
+    'Bringen Sie Ihren Ausweis mit, und gehen Sie die Liste gemeinsam durch, bevor Sie unterschreiben.',
+  'It is yours. Keep the papers in a safe place.':
+    'Es gehört Ihnen. Bewahren Sie die Papiere gut auf.',
+  'Handover status': 'Stand der Übergabe',
+  Warranties: 'Garantien',
+  'For two years, whoever sold you something answers for what breaks by itself.':
+    'Zwei Jahre lang haftet, wer Ihnen etwas verkauft hat, für alles, was von selbst kaputtgeht.',
+  'Nothing to look after yet': 'Noch nichts im Blick zu behalten',
+  'As soon as something you ordered is with you, you see here how long it is covered.':
+    'Sobald etwas bei Ihnen ist, sehen Sie hier, wie lange es abgesichert ist.',
+  'Search your things': 'Ihre Sachen durchsuchen',
+  'You have nothing with this name': 'Nichts mit diesem Namen gefunden',
+  'Ends soon': 'Endet bald',
+  'Have a good look at these now. What you report before the day still counts.':
+    'Sehen Sie sich diese jetzt gut an. Was Sie vor dem Tag melden, zählt noch.',
+  Covered: 'Abgesichert',
+  'When one breaks, its seller repairs it or sends another one.':
+    'Geht eines kaputt, wird es repariert oder ersetzt.',
+  Over: 'Vorbei',
+  'The seller doesn’t have to help any more. Many still do, so ask.':
+    'Der Verkäufer muss nicht mehr helfen. Viele tun es trotzdem, also fragen Sie.',
+  'From {seller}, arrived on {day}': 'Von {seller}, angekommen am {day}',
+  'Over since {day}': 'Vorbei seit {day}',
+  'Covered until {day}': 'Abgesichert bis {day}',
+  'Report {name}': '{name} melden',
+  'It broke': 'Es ist kaputt',
+  'Your warranty': 'Ihre Garantie',
+  'Nearly over': 'Fast vorbei',
+  'The two years are over. A workshop may still help':
+    'Die zwei Jahre sind vorbei. Eine Werkstatt kann vielleicht noch helfen',
+  'Look it over now, and tell us when something is wrong':
+    'Sehen Sie es jetzt durch, und sagen Sie uns, wenn etwas nicht stimmt',
+  'When it breaks, the seller repairs it or sends a new one':
+    'Geht es kaputt, wird es repariert oder ersetzt',
+  'There is no warranty on this order':
+    'Für diese Bestellung gibt es keine Garantie',
+  'Open an order to see this': 'Öffnen Sie eine Bestellung, um das zu sehen',
+  'Warranty status': 'Stand der Garantie',
+  'Buyer protection': 'Käuferschutz',
+  'We hold your payment until you have what you ordered.':
+    'Wir halten Ihre Zahlung, bis Sie haben, was Sie bestellt haben.',
+  'Where your money is': 'Wo Ihr Geld ist',
+  'What we can’t help with': 'Wobei wir nicht helfen können',
+  'Your money with us right now': 'Ihr Geld, das gerade bei uns liegt',
+  'You have time': 'Sie haben Zeit',
+  'What we need': 'Was wir brauchen',
+  'All your money back, or another one if the seller still has one.':
+    'Ihr ganzes Geld zurück oder Ersatz, falls es noch einen gibt.',
+  'From the day after it was promised, for 30 days.':
+    'Ab dem Tag nach dem versprochenen Termin, 30 Tage lang.',
+  'Nothing. We ask the carrier where it is.':
+    'Nichts. Wir fragen den Paketdienst, wo es ist.',
+  'All your money back when you send it back, or a part of it when you keep it.':
+    'Ihr ganzes Geld, wenn Sie es zurückschicken, oder einen Teil, wenn Sie es behalten.',
+  'Within 30 days from the day it arrived.':
+    'Innerhalb von 30 Tagen, seit es angekommen ist.',
+  'A photo of what is different.': 'Ein Foto von dem, was anders ist.',
+  'It came broken': 'Es kam kaputt an',
+  'A repair, another one or your money. You choose.':
+    'Eine Reparatur, Ersatz oder Ihr Geld. Sie entscheiden.',
+  'Within 30 days. After that, the warranty helps for two years.':
+    'Innerhalb von 30 Tagen. Danach hilft zwei Jahre lang die Garantie.',
+  'Photos of the damage and of the box it came in.':
+    'Fotos vom Schaden und vom Karton.',
+  'I don’t like it': 'Es gefällt mir nicht',
+  'Your money back, without what the parcel cost.':
+    'Ihr Geld zurück, ohne die Kosten für das Paket.',
+  'Within 30 days, unused and in its box.':
+    'Innerhalb von 30 Tagen, unbenutzt und im Karton.',
+  'Nothing. You don’t have to say why.':
+    'Nichts. Sie müssen keinen Grund nennen.',
+  'You pay us, not the seller': 'Sie bezahlen uns, nicht den Verkäufer',
+  'Your money waits with us. The seller sees that it is there, and can’t touch it.':
+    'Ihr Geld wartet bei uns. Der Verkäufer sieht, dass es da ist, kommt aber nicht heran.',
+  'The seller sends it': 'Es wird verschickt',
+  'You can follow the parcel. If it never comes, you get everything back.':
+    'Sie können das Paket verfolgen. Kommt es nie an, bekommen Sie alles zurück.',
+  'You look at it for 3 days': 'Sie sehen es sich 3 Tage lang an',
+  'Unpack it, try it, compare it with the listing. Tell us when something is wrong.':
+    'Auspacken, ausprobieren, mit der Anzeige vergleichen. Sagen Sie uns, wenn etwas nicht stimmt.',
+  'The seller gets the money': 'Der Verkäufer bekommt das Geld',
+  'After the 3 days, or earlier when you say that all is well.':
+    'Nach den 3 Tagen, oder früher, wenn Sie sagen, dass alles gut ist.',
+  'What you paid outside of this site, such as in cash or by bank transfer':
+    'Was Sie außerhalb dieser Seite bezahlt haben, etwa bar oder per Überweisung',
+  'What you used, washed or changed before you sent it back':
+    'Was Sie vor dem Zurückschicken benutzt, gewaschen oder verändert haben',
+  'Things made only for you, unless they are broken':
+    'Dinge, die nur für Sie gemacht wurden, außer sie sind kaputt',
+  'Tickets and downloads, once you used them':
+    'Tickets und Downloads, sobald Sie sie benutzt haben',
+  'Every order is protected': 'Jede Bestellung ist geschützt',
+  'It comes, or you get your money back':
+    'Es kommt, oder Sie bekommen Ihr Geld zurück',
+  'Tell us when it isn’t there a day after it was promised.':
+    'Sagen Sie uns, wenn es einen Tag nach dem versprochenen Termin nicht da ist.',
+  'It is what the seller said': 'Es ist so, wie beschrieben',
+  'When it isn’t, you send it back, and we pay for the parcel.':
+    'Wenn nicht, schicken Sie es zurück, und wir bezahlen das Paket.',
+  'Somebody decides': 'Jemand entscheidet',
+  'When you and the seller don’t agree, we look at both sides within five days.':
+    'Wenn Sie sich nicht einig werden, sehen wir uns innerhalb von fünf Tagen beide Seiten an.',
+  'How it works': 'So funktioniert es',
+  'Protection badge': 'Käuferschutz-Zeichen',
+  'What is on its way, and what needs you.':
+    'Was unterwegs ist und was auf Sie wartet.',
+  'From your first order on, you see here where it is.':
+    'Ab Ihrer ersten Bestellung sehen Sie hier, wo sie ist.',
+  'Look around': 'Umsehen',
+  'Waiting for you': 'Wartet auf Sie',
+  'Nothing. The others are busy with it.':
+    'Nichts. Die anderen kümmern sich darum.',
+  'Nothing waits for you': 'Nichts wartet auf Sie',
+  'Bought last': 'Zuletzt gekauft',
+  'Coming to you': 'Unterwegs zu Ihnen',
+  'Day not known yet': 'Tag noch nicht bekannt',
+  'With {carrier}': 'Mit {carrier}',
+  'Answer the seller': 'Dem Verkäufer antworten',
+  'It is late': 'Es ist verspätet',
+  'Pay for it': 'Bezahlen',
+  'Last days to send it back': 'Letzte Tage zum Zurückschicken',
+  'Pick it up': 'Abholen',
+  'Until {day}': 'Bis {day}',
+  'See all {count}': 'Alle {count} ansehen',
+  'How many at most': 'Höchstens wie viele',
+  'Your returns': 'Ihre Rücksendungen',
+  'Send something back, or see how far it is.':
+    'Etwas zurückschicken oder sehen, wie weit es ist.',
+  'What went wrong, and what the seller says.':
+    'Was schiefging und was der Verkäufer sagt.',
+  'Money on its way back to you.': 'Geld auf dem Weg zurück zu Ihnen.',
+  'Year by year, to print or to save.':
+    'Jahr für Jahr, zum Drucken oder Speichern.',
+  'What is still covered when it breaks.':
+    'Was noch abgesichert ist, wenn es kaputtgeht.',
+  'What you spent': 'Was Sie ausgegeben haben',
+  'Spending summary': 'Ausgaben im Überblick',
+  'What you get': 'Was Sie bekommen',
+  'What you spent lately': 'Was Sie zuletzt ausgegeben haben',
+  'Your claims': 'Ihre Beschwerden',
+  'days left': 'Tage übrig',
+  'months left': 'Monate übrig',
 };

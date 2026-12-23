@@ -1,0 +1,48 @@
+product-unit-switch {
+  display: block;
+  margin-block-end: calc(var(--space) * 3);
+}
+
+small {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+th,
+td {
+  white-space: nowrap;
+}
+
+/* The size stays in sight while the rest moves below it. */
+tr > th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--color-background);
+}
+
+tbody th span {
+  margin-inline-end: calc(var(--space) * 2);
+}
+
+.this > *,
+.this > th:first-child {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    var(--color-background)
+  );
+}
+
+.mine > *,
+.mine > th:first-child {
+  background: color-mix(
+    in srgb,
+    var(--color-success) 14%,
+    var(--color-background)
+  );
+}
+
+p {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--color-text-muted);
+}

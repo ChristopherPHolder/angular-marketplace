@@ -1,0 +1,79 @@
+<core-page-layout
+  page="orders/handover/handover-checklist"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Handover checklist"
+      intro="Go through it together, before the keys change hands."
+    />
+    @if (!orderId()) {
+      <orders-handover-order-choice />
+    } @else if (order.hasValue()) {
+      @let shown = order.value();
+      @if (shown.status === 'delivered') {
+        <orders-handover-done [order]="shown" [record]="record()" />
+      } @else {
+        @if (!isReady()) {
+          <ds-alert tone="info">{{
+            'The seller still gets it ready. Fill the list in on the day you meet.'
+              | text
+          }}</ds-alert>
+        }
+        <div class="list">
+          <orders-handover-points
+            [results]="record().results"
+            (resultsChange)="change({ results: $event })"
+          />
+          <orders-handover-readings
+            [readings]="record().readings"
+            (readingsChange)="change({ readings: $event })"
+          />
+          <orders-handover-damage
+            [damage]="record().damage"
+            (damageChange)="change({ damage: $event })"
+          />
+          @if (isReady()) {
+            <orders-handover-signing
+              [order]="shown"
+              [record]="record()"
+              [busy]="signing.isBusy()"
+              [problem]="signing.problem()"
+              (recordChange)="change($event)"
+              (agreed)="agree(shown)"
+            />
+          }
+        </div>
+      }
+    } @else if (order.error()) {
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  @if (order.hasValue() && order.value().status !== 'delivered') {
+    <ng-template coreSlot="side">
+      <entity-order-highlight [order]="order.value()" />
+      <ds-progress
+        [label]="'Looked at' | text"
+        [value]="progress().checked"
+        [max]="progress().count"
+        [valueText]="
+          '{done} of {count}'
+            | text: { done: progress().checked, count: progress().count }
+        "
+      />
+      @if (progress().wrong.length) {
+        <p>{{ 'Not the way it should be:' | text }}</p>
+        <ul>
+          @for (one of progress().wrong; track one) {
+            <li>{{ one | text }}</li>
+          }
+        </ul>
+        <p>
+          {{ 'You don’t have to take it. Talk about the price first.' | text }}
+        </p>
+      }
+    </ng-template>
+  }
+</core-page-layout>

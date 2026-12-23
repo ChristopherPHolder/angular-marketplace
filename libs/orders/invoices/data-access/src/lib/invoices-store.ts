@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   InvoiceLoader,
   InvoiceRepository,
@@ -27,11 +27,11 @@ export class InvoicesStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Invoice> | undefined> {
-    return this.invoicesLoader.list(() => {
-      this.version();
+    const found = this.invoicesLoader.list(() => {
       const asked = request();
       return asked && { side: 'buying', ...asked };
     });
+    return reloadOn(found, this.version);
   }
 
   one(id: () => string | undefined): ResourceRef<Invoice | undefined> {

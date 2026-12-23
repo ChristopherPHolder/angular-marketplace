@@ -1,0 +1,76 @@
+<core-page-layout page="orders/delivery/delivery-preferences">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Delivery preferences"
+      intro="They go on the label of everything you order from now on."
+    />
+    @if (kept.hasValue()) {
+      <form (submit)="keep($event)">
+        <ds-radio
+          appearance="card"
+          [label]="'Who takes it when you are out?' | text"
+          [value]="preferences().leaveWith"
+          (valueChange)="leaveWith($event)"
+        >
+          @for (way of ways; track way.value) {
+            <ds-radio-option
+              [value]="way.value"
+              [description]="way.description | text"
+              >{{ way.label | text }}</ds-radio-option
+            >
+          }
+        </ds-radio>
+        @if (asks(); as question) {
+          <ds-form-field
+            [label]="question | text"
+            [error]="
+              wasTried() && isIncomplete()
+                ? ('Say where the driver should put it' | text)
+                : undefined
+            "
+          >
+            <input
+              dsInput
+              maxlength="80"
+              [value]="preferences().where"
+              (valueChange)="change({ where: $event })"
+            />
+          </ds-form-field>
+        }
+        <ds-form-field
+          [label]="'Anything else for the driver?' | text"
+          [help]="'Such as the code for the gate' | text"
+        >
+          <input
+            dsInput
+            maxlength="120"
+            [value]="preferences().note"
+            (valueChange)="change({ note: $event })"
+          />
+        </ds-form-field>
+        <orders-home-times
+          [atHome]="preferences().atHome"
+          (atHomeChange)="change({ atHome: $event })"
+        />
+        @if (keeping.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <div class="buttons">
+          <button dsButton type="submit" [loading]="keeping.isBusy()">
+            {{ 'Save' | text }}
+          </button>
+          <span role="status">{{ wasKept() ? ('Saved' | text) : '' }}</span>
+        </div>
+      </form>
+    } @else if (kept.error()) {
+      <core-load-failure [error]="kept.error()" (retry)="kept.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  @if (kept.hasValue()) {
+    <ng-template coreSlot="side">
+      <orders-driver-label [preferences]="preferences()" />
+    </ng-template>
+  }
+</core-page-layout>

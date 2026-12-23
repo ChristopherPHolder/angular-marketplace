@@ -1,6 +1,9 @@
 import {
   Component,
+  DOCUMENT,
+  DestroyRef,
   afterRenderEffect,
+  inject,
   input,
   numberAttribute,
   output,
@@ -38,13 +41,21 @@ export class Toast {
 
   protected readonly hovered = signal(false);
   protected readonly focused = signal(false);
+  /** Somebody looks at another tab. */
+  private readonly away = signal(false);
 
   private timeShown = 0;
 
   constructor() {
+    const document = inject(DOCUMENT);
+    const look = () => this.away.set(document.hidden);
+    document.addEventListener('visibilitychange', look);
+    inject(DestroyRef).onDestroy(() =>
+      document.removeEventListener('visibilitychange', look),
+    );
     afterRenderEffect((onCleanup) => {
       const duration = this.duration();
-      if (!duration || this.hovered() || this.focused()) return;
+      if (!duration || this.hovered() || this.focused() || this.away()) return;
       const since = Date.now();
       const timer = setTimeout(
         () => this.dismissed.emit(),

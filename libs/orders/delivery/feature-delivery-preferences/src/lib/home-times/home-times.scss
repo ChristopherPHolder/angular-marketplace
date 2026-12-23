@@ -1,0 +1,43 @@
+table {
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  border-spacing: calc(var(--space) * 1);
+  table-layout: fixed;
+}
+caption {
+  margin-block-end: calc(var(--space) * 3);
+  font: 600 1.25rem / 1.3 var(--font-heading);
+  text-align: start;
+}
+th {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+thead th {
+  text-align: center;
+}
+td {
+  padding: 0;
+}
+button {
+  inline-size: 100%;
+  min-block-size: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-on-primary);
+  font: inherit;
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

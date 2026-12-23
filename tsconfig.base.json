@@ -357,6 +357,30 @@
       "@marketplace/company-site/parts/util": [
         "./libs/company-site/parts/util/src/index.ts"
       ],
+      "@marketplace/company-site/press/data-access": [
+        "./libs/company-site/press/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/press/feature-shell": [
+        "./libs/company-site/press/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/press/testing": [
+        "./libs/company-site/press/testing/src/index.ts"
+      ],
+      "@marketplace/company-site/press/widget-latest-press-releases": [
+        "./libs/company-site/press/widget-latest-press-releases/src/index.ts"
+      ],
+      "@marketplace/company-site/press/widget-press-contact": [
+        "./libs/company-site/press/widget-press-contact/src/index.ts"
+      ],
+      "@marketplace/company-site/press/widget-press-pictures": [
+        "./libs/company-site/press/widget-press-pictures/src/index.ts"
+      ],
+      "@marketplace/company-site/press/widget-press-release-text": [
+        "./libs/company-site/press/widget-press-release-text/src/index.ts"
+      ],
+      "@marketplace/company-site/press/widget-press-releases": [
+        "./libs/company-site/press/widget-press-releases/src/index.ts"
+      ],
       "@marketplace/content/articles/util": [
         "./libs/content/articles/util/src/index.ts"
       ],
@@ -1485,6 +1509,34 @@
         "./libs/entities/item/testing/src/index.ts"
       ],
       "@marketplace/entities/item/ui": ["./libs/entities/item/ui/src/index.ts"],
+      "@marketplace/entities/job-application/contract": [
+        "./libs/entities/job-application/contract/src/index.ts"
+      ],
+      "@marketplace/entities/job-application/data-access": [
+        "./libs/entities/job-application/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/job-application/model": [
+        "./libs/entities/job-application/model/src/index.ts"
+      ],
+      "@marketplace/entities/job-application/testing": [
+        "./libs/entities/job-application/testing/src/index.ts"
+      ],
+      "@marketplace/entities/job-application/ui": [
+        "./libs/entities/job-application/ui/src/index.ts"
+      ],
+      "@marketplace/entities/job/contract": [
+        "./libs/entities/job/contract/src/index.ts"
+      ],
+      "@marketplace/entities/job/data-access": [
+        "./libs/entities/job/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/job/model": [
+        "./libs/entities/job/model/src/index.ts"
+      ],
+      "@marketplace/entities/job/testing": [
+        "./libs/entities/job/testing/src/index.ts"
+      ],
+      "@marketplace/entities/job/ui": ["./libs/entities/job/ui/src/index.ts"],
       "@marketplace/entities/listing/contract": [
         "./libs/entities/listing/contract/src/index.ts"
       ],
@@ -2913,6 +2965,37 @@
       "@marketplace/product/scales/widget-wear-meter": [
         "./libs/product/scales/widget-wear-meter/src/index.ts"
       ],
+      "@marketplace/product/sizes/data-access": [
+        "./libs/product/sizes/data-access/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-find-my-size": [
+        "./libs/product/sizes/feature-find-my-size/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-my-sizes": [
+        "./libs/product/sizes/feature-my-sizes/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-shell": [
+        "./libs/product/sizes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/sizes/ui": ["./libs/product/sizes/ui/src/index.ts"],
+      "@marketplace/product/sizes/util": [
+        "./libs/product/sizes/util/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-compare-with-mine": [
+        "./libs/product/sizes/widget-compare-with-mine/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-how-it-fits": [
+        "./libs/product/sizes/widget-how-it-fits/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-converter": [
+        "./libs/product/sizes/widget-size-converter/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-finder": [
+        "./libs/product/sizes/widget-size-finder/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-table": [
+        "./libs/product/sizes/widget-size-table/src/index.ts"
+      ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"
       ],
@@ -3720,6 +3803,10 @@
       "@marketplace/sources/demo/item": [
         "./libs/sources/demo/item/src/index.ts"
       ],
+      "@marketplace/sources/demo/job-application": [
+        "./libs/sources/demo/job-application/src/index.ts"
+      ],
+      "@marketplace/sources/demo/job": ["./libs/sources/demo/job/src/index.ts"],
       "@marketplace/sources/demo/listing": [
         "./libs/sources/demo/listing/src/index.ts"
       ],

@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/orders/warranties/feature-warranties",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/ui": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/progress": "0.0.1",
+    "@marketplace/design-system/search-field": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/orders/warranties/data-access": "0.0.1",
+    "@marketplace/orders/warranties/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

@@ -4,6 +4,7 @@ import {
   MarketConfiguration,
   NavigationItem,
   PageConfiguration,
+  placementsIn,
 } from '@marketplace/core/configuration/util';
 import { toWords } from '@marketplace/core/layout/util';
 import { SectionName } from '@marketplace/studio/markets/data-access';
@@ -171,11 +172,7 @@ function page(
 }
 
 const widgetsOn = (page?: PageConfiguration): readonly string[] => [
-  ...new Set(
-    Object.values(page?.slots ?? {})
-      .flat()
-      .flatMap(({ widgets }) => widgets.map(({ widget }) => widget)),
-  ),
+  ...new Set(placementsIn(page?.slots ?? {}).map(({ widget }) => widget)),
 ];
 
 /** The kinds of listing something goes with matter as much as its questions. */

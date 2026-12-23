@@ -1,0 +1,144 @@
+<core-page-layout
+  page="selling/editor/edit-a-listing"
+  [context]="{ listingId: id() }"
+>
+  <ng-template coreSlot="main">
+    @if (listing(); as listing) {
+      @let values = desk.values();
+      <core-page-heading [heading]="listing.title || 'Without a name'">
+        <div class="top">
+          @if (status(); as status) {
+            <ds-badge>{{ status.label | text }}</ds-badge>
+          }
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            [attr.aria-pressed]="isLooking()"
+            (click)="isLooking.set(!isLooking())"
+          >
+            {{ 'How buyers see it' | text }}
+          </button>
+          @if (listing.status === 'live') {
+            <a
+              dsButton
+              variant="secondary"
+              [coreMarketLink]="'listing/details/' + listing.id"
+              >{{ 'Open its page' | text }}</a
+            >
+          }
+        </div>
+      </core-page-heading>
+      @if (listing.status === 'rejected') {
+        <ds-alert tone="warning">{{
+          'This one came back from us. Look at the hints, change it and hand it in again.'
+            | text
+        }}</ds-alert>
+      }
+      @if (listing.bids > 0) {
+        <ds-alert>{{
+          'People bid on this already. They hear about it when you change what it is.'
+            | text
+        }}</ds-alert>
+      }
+      @if (isLooking() && preview(); as preview) {
+        @defer {
+          <selling-device-preview [label]="'How buyers see it' | text"
+            ><selling-listing-look [listing]="preview"
+          /></selling-device-preview>
+        } @placeholder {
+          <ds-loading-state like="card" [label]="'Loading' | text" />
+        }
+      } @else {
+        <div class="desk">
+          <aside>
+            <h2>{{ 'What would help it' | text }}</h2>
+            <selling-readiness-list
+              [readiness]="readiness()"
+              [most]="5"
+              (chosen)="show($event)"
+            />
+            @if (canHandIn()) {
+              <button
+                dsButton
+                type="button"
+                [disabled]="!readiness().canPublish"
+                [loading]="work.isBusy()"
+                (click)="handIn()"
+              >
+                {{ 'Put it up for sale' | text }}
+              </button>
+            }
+          </aside>
+          <div class="parts">
+            <section id="part-photos" tabindex="-1">
+              <h2>{{ 'Photos' | text }}</h2>
+              <selling-photo-board
+                [photos]="values.pictures"
+                (photosChange)="change({ pictures: $event })"
+                [uploads]="uploads.all()"
+                (added)="uploads.add($event)"
+                (uploadRemoved)="uploads.remove($event)"
+                (retried)="uploads.retry($event)"
+              />
+            </section>
+            <section id="part-words" tabindex="-1">
+              <h2>{{ 'Name and story' | text }}</h2>
+              <selling-words-form
+                [values]="values"
+                (changed)="change($event)"
+              />
+            </section>
+            <section id="part-kind" tabindex="-1">
+              <h2>{{ 'What it is' | text }}</h2>
+              <selling-kind-form
+                [type]="values.type"
+                [categoryId]="values.categoryId"
+                [categories]="categories()"
+                (chosen)="change($event)"
+              />
+            </section>
+            <section id="part-details" tabindex="-1">
+              <h2>{{ 'Details' | text }}</h2>
+              <selling-details-form
+                [values]="values"
+                (changed)="change($event)"
+              />
+            </section>
+            <section id="part-price" tabindex="-1">
+              <h2>{{ 'Price and shipping' | text }}</h2>
+              <selling-sale-form [values]="values" (changed)="change($event)" />
+            </section>
+            <section id="part-place" tabindex="-1">
+              <h2>{{ 'Where it is' | text }}</h2>
+              <selling-place-form
+                [found]="towns.hasValue() ? towns.value() : undefined"
+                [isDown]="!!towns.error()"
+                (searched)="town.set($event)"
+                [location]="values.location"
+                (changed)="change({ location: $event })"
+              />
+            </section>
+          </div>
+        </div>
+      }
+      <selling-save-bar
+        [changes]="desk.changes().length"
+        [canUndo]="desk.canUndo()"
+        [canRedo]="desk.canRedo()"
+        [busy]="work.isBusy()"
+        [problem]="work.problem()"
+        (undone)="desk.undo()"
+        (redone)="desk.redo()"
+        (saved)="save()"
+      />
+    } @else if (found.error()) {
+      <core-error-message
+        message="We couldn’t find this listing"
+        (retry)="found.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

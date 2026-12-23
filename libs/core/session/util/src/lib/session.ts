@@ -8,6 +8,8 @@ export interface SessionUser {
   readonly organization?: string;
   /** What they may do in this market, such as `listing.publish`. Decided by the backend. */
   readonly permissions: readonly string[];
+  /** Groups the backend counts them to, such as `regulars`, for what a page shows them. */
+  readonly audiences?: readonly string[];
 }
 
 /** Who is using the app. `core/session/data-access` keeps it up to date. */

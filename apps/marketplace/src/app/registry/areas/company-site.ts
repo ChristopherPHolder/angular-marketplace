@@ -19,4 +19,12 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'press',
+    canMatch: [moduleGuard('company-site/press')],
+    loadChildren: () =>
+      import('@marketplace/company-site/press/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

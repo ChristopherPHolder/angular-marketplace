@@ -1,4 +1,4 @@
-import { Directive, OnInit, inject, input } from '@angular/core';
+import { Directive, OnInit, inject, input, output } from '@angular/core';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 
 /**
@@ -12,8 +12,10 @@ export class ReportFailure implements OnInit {
   /** What was being drawn. */
   readonly coreReportFailure = input.required<string>();
   readonly error = input.required<unknown>();
+  readonly reported = output<void>();
 
   ngOnInit(): void {
     this.errors.report(this.error(), this.coreReportFailure());
+    this.reported.emit();
   }
 }

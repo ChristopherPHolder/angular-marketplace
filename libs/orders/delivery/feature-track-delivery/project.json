@@ -1,0 +1,31 @@
+{
+  "name": "orders-delivery-feature-track-delivery",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/orders/delivery/feature-track-delivery/src",
+  "prefix": "orders",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:orders"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/orders/delivery/feature-track-delivery/ng-package.json",
+        "tsConfig": "libs/orders/delivery/feature-track-delivery/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/orders/delivery/feature-track-delivery/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

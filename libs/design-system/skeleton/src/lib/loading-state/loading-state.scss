@@ -1,5 +1,33 @@
 :host {
+  position: relative;
   display: block;
+  // Most answers come so fast that this would only flash.
+  animation: appear 1ms 200ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.unseen {
+  visibility: hidden;
+}
+
+.instead {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 4);
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+ds-spinner.instead {
+  inline-size: fit-content;
+}
+
+ds-progress.instead {
+  inset-block-start: 0;
 }
 
 .stack,

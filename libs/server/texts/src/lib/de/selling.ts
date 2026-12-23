@@ -201,4 +201,240 @@ export const selling: Words = {
     'Die Bewertung, die ein Verkäufer erreichen soll',
   'Search in your reviews': 'In deinen Bewertungen suchen',
   'Write an answer': 'Antwort schreiben',
+  'A chair, a hand, a bottle: then its size is clear.':
+    'Ein Stuhl, eine Hand, eine Flasche: Dann ist die Größe klar.',
+  'A longer name is found more often: brand, model, size':
+    'Ein längerer Name wird öfter gefunden: Marke, Modell, Größe',
+  'A scratch they saw before is no reason to send it back.':
+    'Ein Kratzer, den man vorher gesehen hat, ist kein Grund zum Zurückschicken.',
+  'Add a photo': 'Fügen Sie ein Foto hinzu',
+  'Add photos: from the front, from behind, close up, and what isn’t perfect':
+    'Fotos hinzufügen: von vorn, von hinten, aus der Nähe und was nicht perfekt ist',
+  'Address of a photo': 'Adresse eines Fotos',
+  'All of it, from the front': 'Das Ganze von vorn',
+  'Answer {count} more questions people ask first':
+    'Beantworten Sie noch {count} Fragen, die alle zuerst stellen',
+  'Any shape': 'Beliebige Form',
+  'Arrow keys go from cell to cell. Enter or typing writes in one.':
+    'Mit den Pfeiltasten geht es von Zelle zu Zelle. Mit der Eingabetaste oder durch Tippen schreiben Sie hinein.',
+  'Arrow keys to move, Enter to change a cell, Escape to leave it.':
+    'Pfeiltasten zum Bewegen, Eingabetaste zum Ändern, Escape zum Verlassen.',
+  'Brand, size, model: close enough to read it.':
+    'Marke, Größe, Modell: so nah, dass man es lesen kann.',
+  'Bring a table': 'Tabelle mitbringen',
+  'Buyers see the town, never your street. That comes after they paid.':
+    'Käufer sehen den Ort, nie Ihre Straße. Die kommt erst nach dem Bezahlen.',
+  'Came back from us': 'Von uns zurückgekommen',
+  'Check my answers': 'Meine Antworten prüfen',
+  'Column for {field}': 'Spalte für {field}',
+  'Copy them in your spreadsheet, together with the row that names the columns.':
+    'Kopieren Sie sie in Ihrer Tabelle, zusammen mit der Zeile, die die Spalten benennt.',
+  'Create a listing': 'Angebot erstellen',
+  'Cut it': 'Zuschneiden',
+  'Cut or describe': 'Zuschneiden oder beschreiben',
+  'Daylight from the side, nothing else in the picture. This one is on every card.':
+    'Tageslicht von der Seite, sonst nichts im Bild. Dieses Foto ist auf jeder Karte.',
+  'Days, at least': 'Tage, mindestens',
+  'Days, at most': 'Tage, höchstens',
+  Drafts: 'Entwürfe',
+  'Edit a listing': 'Angebot bearbeiten',
+  'Everything is saved': 'Alles ist gespeichert',
+  'Everywhere else': 'Überall sonst',
+  'First say what it is. The questions depend on it.':
+    'Sagen Sie zuerst, was es ist. Davon hängen die Fragen ab.',
+  'From behind and from the side': 'Von hinten und von der Seite',
+  'Go on with {title}': 'Weiter mit {title}',
+  'Go on': 'Weitermachen',
+  'How buyers see it': 'So sehen es Käufer',
+  'How good this listing is': 'Wie gut dieses Angebot ist',
+  'How good your listing is': 'Wie gut Ihr Angebot ist',
+  'How many of {name}': 'Wie viele von {name}',
+  'How many you have, you say below for each version.':
+    'Wie viele Sie haben, sagen Sie unten für jede Ausführung.',
+  'How old is it, what was it used for, what isn’t perfect? Honest words save you returns.':
+    'Wie alt ist es, wofür wurde es benutzt, was ist nicht perfekt? Ehrliche Worte ersparen Ihnen Rücksendungen.',
+  'Import listings': 'Angebote importieren',
+  'In a list': 'In einer Liste',
+  'In my country': 'In meinem Land',
+  'It comes back to you.': 'Es kommt zu Ihnen zurück.',
+  'It comes in more than one': 'Es gibt es in mehr als',
+  'It starts at your price and goes to whoever bids the most.':
+    'Es beginnt bei Ihrem Preis und geht an das höchste Gebot.',
+  'Keep as a draft': 'Als Entwurf behalten',
+  'Keep it like this': 'So lassen',
+  'Keep them as drafts': 'Als Entwürfe behalten',
+  'Leave out rows with a problem': 'Zeilen mit einem Problem weglassen',
+  'Look at them': 'Ansehen',
+  'Name and story': 'Name und Geschichte',
+  Needed: 'Nötig',
+  'Neighbouring countries': 'Nachbarländer',
+  'New choice': 'Neue Auswahl',
+  'Next to something everybody knows': 'Neben etwas, das alle kennen',
+  'Next: {step}': 'Als Nächstes: {step}',
+  'No drafts': 'Keine Entwürfe',
+  'No price. People write to you first.':
+    'Kein Preis. Man schreibt Ihnen zuerst.',
+  'Not in my table': 'Nicht in meiner Tabelle',
+  'Nothing left to improve.': 'Es gibt nichts mehr zu verbessern.',
+  'Nothing more to ask about this one.': 'Dazu gibt es keine weiteren Fragen.',
+  'On the card': 'Auf der Karte',
+  'On to the price': 'Weiter zum Preis',
+  'One photo of real life. It helps people to imagine having it.':
+    'Ein Foto aus dem echten Leben. So kann man sich vorstellen, es zu haben.',
+  'Only rows with a problem': 'Nur Zeilen mit einem Problem',
+  'Open its page': 'Seite öffnen',
+  'Own price in {currency}': 'Eigener Preis in {currency}',
+  'Own price there': 'Eigener Preis dort',
+  'People bid on this already. They hear about it when you change what it is.':
+    'Es wurde schon geboten. Alle Bietenden erfahren es, wenn Sie ändern, was es ist.',
+  'People filter by these questions. You answered {done} of {count}':
+    'Nach diesen Fragen wird gefiltert. Sie haben {done} von {count} beantwortet',
+  'People say what they would pay. You have 2 days to answer.':
+    'Interessierte sagen, was sie zahlen würden. Sie haben 2 Tage für eine Antwort.',
+  'People turn things around in a shop. Do it for them.':
+    'Im Laden dreht man Dinge um. Tun Sie das für Ihre Käufer.',
+  'Photo {number}': 'Foto {number}',
+  Photo: 'Foto',
+  'Press Space to lift a photo, move it with the arrow keys, and press Space again.':
+    'Mit der Leertaste nehmen Sie ein Foto auf, mit den Pfeiltasten bewegen Sie es, mit der Leertaste legen Sie es ab.',
+  'Price and shipping': 'Preis und Versand',
+  'Put it first': 'An den Anfang',
+  'Put it up for sale': 'Zum Verkauf anbieten',
+  'Put them all up for sale': 'Alle zum Verkauf anbieten',
+  'Read it': 'Einlesen',
+  'Read out to people who can’t see it, and found by search engines.':
+    'Wird Menschen vorgelesen, die es nicht sehen, und von Suchmaschinen gefunden.',
+  'Remove this choice': 'Diese Auswahl entfernen',
+  'Repair many at once': 'Viele auf einmal reparieren',
+  'Save it as CSV. Up to {count} rows at once.':
+    'Speichern Sie sie als CSV. Bis zu {count} Zeilen auf einmal.',
+  'Save them as a table': 'Als Tabelle speichern',
+  'Say what each photo shows, for people who can’t see it':
+    'Sagen Sie, was jedes Foto zeigt, für Menschen, die es nicht sehen',
+  'Say what it is': 'Sagen Sie, was es ist',
+  'Say what it shows': 'Sagen Sie, was es zeigt',
+  'Say where it is': 'Sagen Sie, wo es ist',
+  'See when it goes live, and how many people look at it.':
+    'Sehen Sie, wann es online ist und wie viele es ansehen.',
+  'Sell something else': 'Noch etwas verkaufen',
+  'Set a price': 'Legen Sie einen Preis fest',
+  'Shipping in {currency}': 'Versand in {currency}',
+  'Sizes, colours and versions': 'Größen, Farben und Ausführungen',
+  'Some cost more, or have a photo of their own':
+    'Einige kosten mehr oder haben ein eigenes Foto',
+  'Square photo': 'Quadratisches Foto',
+  'Start something and keep it here until you have the photos.':
+    'Fangen Sie etwas an und lassen Sie es hier, bis Sie die Fotos haben.',
+  'Started on {day}': 'Begonnen am {day}',
+  Tall: 'Hoch',
+  'Tell its story in {count} words or more':
+    'Erzählen Sie die Geschichte in {count} oder mehr Wörtern',
+  'That didn’t work. Everything is still here, so try it again.':
+    'Das hat nicht geklappt. Alles ist noch da, versuchen Sie es also noch einmal.',
+  'That wasn’t saved. Your changes are still here, so try it again.':
+    'Das wurde nicht gespeichert. Ihre Änderungen sind noch da, versuchen Sie es also noch einmal.',
+  'The closer the category, the sooner the right people see it.':
+    'Je genauer die Kategorie, desto eher sehen es die Richtigen.',
+  'The first one who pays gets it.': 'Wer zuerst bezahlt, bekommt es.',
+  'The label or the number': 'Das Etikett oder die Nummer',
+  'The next photo': 'Das nächste Foto',
+  'The rest of Europe': 'Das übrige Europa',
+  'There is no table in it. It needs a first row with names, and rows below.':
+    'Darin ist keine Tabelle. Sie braucht eine erste Zeile mit Namen und Zeilen darunter.',
+  'This browser can’t cut this photo':
+    'Dieser Browser kann dieses Foto nicht zuschneiden',
+  'This can’t be empty': 'Das darf nicht leer sein',
+  'This can’t be less than 0': 'Das darf nicht unter 0 sein',
+  'This isn’t a number': 'Das ist keine Zahl',
+  'This isn’t one of the answers': 'Das ist keine der Antworten',
+  'This one came back from us. Look at the hints, change it and hand it in again.':
+    'Das kam von uns zurück. Sehen Sie sich die Hinweise an, ändern Sie es und reichen Sie es noch einmal ein.',
+  'We can’t look up towns right now. Try it again later.':
+    'Wir können gerade keine Orte nachschlagen. Versuchen Sie es später noch einmal.',
+  'We couldn’t cut this photo. Take another one, or keep it as it is.':
+    'Wir konnten dieses Foto nicht zuschneiden. Nehmen Sie ein anderes oder lassen Sie es so.',
+  'We couldn’t find this listing': 'Wir konnten dieses Angebot nicht finden',
+  'We couldn’t load your drafts': 'Wir konnten Ihre Entwürfe nicht laden',
+  'We don’t know this town': 'Wir kennen diesen Ort nicht',
+  'We leave out: {columns}': 'Das lassen wir weg: {columns}',
+  'We look at every new listing, mostly within a day. You hear from us when it is live.':
+    'Wir sehen uns jedes neue Angebot an, meist innerhalb eines Tages. Sie hören von uns, sobald es online ist.',
+  'We need': 'Wir brauchen',
+  'What isn’t perfect': 'Was nicht perfekt ist',
+  'What somebody would type to find it: brand, model, size, colour.':
+    'Was jemand tippen würde, um es zu finden: Marke, Modell, Größe, Farbe.',
+  'What would help it': 'Was ihm helfen würde',
+  'What you started and didn’t finish yet.':
+    'Was Sie begonnen und noch nicht beendet haben.',
+  'What you started and nobody sees yet.':
+    'Was Sie begonnen haben und noch niemand sieht.',
+  'Where it is used': 'Wo es benutzt wird',
+  'Where you send it': 'Wohin Sie es schicken',
+  Wide: 'Breit',
+  'With {count} photos, people see enough to decide':
+    'Mit {count} Fotos sieht man genug, um sich zu entscheiden',
+  'Without a name': 'Ohne Namen',
+  'Without a region, people have to pick it up.':
+    'Ohne Region muss es abgeholt werden.',
+  'Write the day like 2026-12-31': 'Schreiben Sie den Tag wie 2026-12-31',
+  'Write yes or no': 'Schreiben Sie ja oder nein',
+  'Yes, delete it': 'Ja, löschen',
+  'You are in the middle of “{title}”. It is only in this browser.':
+    'Sie sind mitten in „{title}“. Es ist nur in diesem Browser.',
+  'You have a table of what you sell? Bring it, and don’t type it again.':
+    'Sie haben eine Tabelle mit allem, was Sie verkaufen? Bringen Sie sie mit, statt alles neu zu tippen.',
+  'You have all the photos people look for.':
+    'Sie haben alle Fotos, nach denen gesucht wird.',
+  'Your column': 'Ihre Spalte',
+  'Your photos appear here': 'Hier erscheinen Ihre Fotos',
+  '{count} didn’t work. They are still here, so you can try them again.':
+    '{count} haben nicht geklappt. Sie sind noch da, Sie können es also noch einmal versuchen.',
+  '{good} of {all} rows are fine': '{good} von {all} Zeilen sind in Ordnung',
+  '{name}, {place} of {count}': '{name}, {place} von {count}',
+  '{title} is with us now. We tell you when it is live.':
+    '{title} ist jetzt bei uns. Wir sagen Ihnen, wenn es online ist.',
+  '{title} is with us': '{title} ist bei uns',
+  'Name and details': 'Name und Einzelheiten',
+  'Price and place': 'Preis und Ort',
+  'Where it is': 'Wo es ist',
+  'Put in instead': 'Stattdessen einsetzen',
+  Row: 'Zeile',
+  'Your rows': 'Ihre Zeilen',
+  'Which column is what': 'Welche Spalte ist was',
+  'Your table': 'Ihre Tabelle',
+  'Repair and add': 'Reparieren und hinzufügen',
+  'Adding them': 'Werden hinzugefügt',
+  'Paste the cells': 'Zellen einfügen',
+  'A file from your spreadsheet': 'Eine Datei aus Ihrer Tabelle',
+  'What do you sell?': 'Was verkaufen Sie?',
+  'Where should people find it?': 'Wo soll man es finden?',
+  'Choose a category': 'Kategorie auswählen',
+  'How do you want to sell it?': 'Wie möchten Sie es verkaufen?',
+  'For each': 'Pro',
+  'How many do you have?': 'Wie viele haben Sie?',
+  'People choose the': 'Man wählt',
+  'What there is': 'Was es gibt',
+  'Press Enter after each one, such as S, M and L.':
+    'Drücken Sie nach jedem die Eingabetaste, etwa S, M und L.',
+  'Photos so far': 'Fotos bisher',
+  Undo: 'Rückgängig',
+  Redo: 'Wiederholen',
+  'Address of a video': 'Adresse eines Videos',
+  'A film shows what photos can’t: how it sounds and moves.':
+    'Ein Film zeigt, was Fotos nicht können: wie es klingt und sich bewegt.',
+  '{count} letters left': 'Noch {count} Zeichen',
+  'Photos, the first one is on every card':
+    'Fotos, das erste ist auf jeder Karte',
+  'photo without words': 'Foto ohne Worte',
+  'Edit the photo': 'Foto bearbeiten',
+  '{score} of 100': '{score} von 100',
+  Or: 'Oder',
+  'What does it show?': 'Was ist darauf zu sehen?',
+  '{count} of {all}': '{count} von {all}',
+  changes: 'Änderungen',
+  'drafts are ready': 'Entwürfe sind fertig',
+  'listings added': 'Angebote hinzugefügt',
+  'pieces in all': 'Stück insgesamt',
+  rows: 'Zeilen',
+  'rows are fine': 'Zeilen sind in Ordnung',
 };

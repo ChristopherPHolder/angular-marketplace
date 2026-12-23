@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/selling/editor/widget-photo-tips",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/page-state/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/meter": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

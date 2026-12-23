@@ -2,6 +2,7 @@ import {
   LayoutKind,
   OptionsDeclaration,
   PageStart,
+  SharedOnPage,
 } from '@marketplace/core/layout/util';
 import { WidgetSettings } from '@marketplace/core/widgets/util';
 
@@ -54,6 +55,8 @@ export interface WidgetBlock {
   /** The first one is what it looks like when nobody chooses. */
   readonly designs: readonly string[];
   readonly isForStaff: boolean;
+  /** Missing for a widget that keeps to itself. */
+  readonly onPage?: SharedOnPage;
 }
 
 /** A moment, and what can happen then. */

@@ -2,6 +2,7 @@ import { Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import {
+  Condition,
   ConfigurationLayer,
   MarketStore,
   mergeConfiguration,
@@ -107,6 +108,29 @@ describe(pageLayout, () => {
     await openPage();
 
     expect(widgets.getPreloaded()).not.toContain('a/b/history');
+  });
+
+  it('does not load what is not for the person who looks', async () => {
+    const page = (when: Condition): ConfigurationLayer => ({
+      pages: {
+        'listing-details': {
+          template: 'tabs',
+          slots: {
+            main: [
+              {
+                arrange: 'swiper',
+                widgets: [{ widget: 'a/b/history', when }, { widget: 'a/b/c' }],
+              },
+            ],
+          },
+        },
+      },
+    });
+    const { openPage, widgets } = setUpPage(page({ signedIn: true }));
+
+    await openPage();
+
+    expect(widgets.getPreloaded()).toEqual(['a/b/c']);
   });
 
   function setUpPage(market: ConfigurationLayer, startWith?: PageStart) {

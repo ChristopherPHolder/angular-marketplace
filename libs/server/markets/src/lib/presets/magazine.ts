@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const magazine: Preset = {
   name: 'magazine',
@@ -14,6 +15,7 @@ export const magazine: Preset = {
   configuration: {
     frame: 'magazine',
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'magazine',
         slots: {
@@ -98,7 +100,7 @@ export const magazine: Preset = {
       'changing-page': 'picture-grows-into-the-next-page',
       searching: 'full-screen',
       scrolling: 'normal',
-      waiting: 'blurred-preview',
+      waiting: 'skeleton',
       confirming: 'ask-first',
       'showing-feedback': 'banner',
     },

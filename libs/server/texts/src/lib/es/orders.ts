@@ -337,4 +337,349 @@ export const orders: Words = {
   'Tax rate': 'Tipo de impuesto',
   Currency: 'Moneda',
   'Paid on': 'Pagado el',
+  'Order {number}, with {carrier}': 'Pedido {number}, con {carrier}',
+  'Where it was': 'Dónde ha estado',
+  'The neighbours, also those across the street':
+    'Los vecinos, también los de enfrente',
+  'Behind the bins, in the shed, under the stairs':
+    'Detrás de los cubos, en el cobertizo, debajo de la escalera',
+  'Somebody you live with already took it': 'Alguien de tu casa ya lo recogió',
+  'The mailbox, for a card from the driver':
+    'El buzón, por si hay una tarjeta del repartidor',
+  'It says delivered, but it isn’t there?':
+    '¿Dice que está entregado, pero no está?',
+  'Look here first. It turns up nearly every time.':
+    'Mira primero aquí. Casi siempre aparece.',
+  'Report that it is missing': 'Avisar de que falta',
+  '{count} parcels': '{count} paquetes',
+  'What the driver reads': 'Lo que lee el repartidor',
+  'Change it': 'Cambiar',
+  'More deliveries': 'Más entregas',
+  'Track a delivery': 'Seguir una entrega',
+  'It hasn’t left yet': 'Todavía no ha salido',
+  'Nothing is on its way': 'No hay nada en camino',
+  'It should be with you on {day}. You can follow it as soon as the seller packed it.':
+    'Debería llegarte el {day}. Podrás seguirlo en cuanto el vendedor lo prepare.',
+  'The carrier hasn’t told us anything yet.':
+    'El transportista todavía no nos ha dicho nada.',
+  'Pick it up nearby': 'Recógelo cerca',
+  'Harlow Station': 'Estación de Harlow',
+  'Lockers, open day and night': 'Taquillas, abiertas día y noche',
+  'Tidewater Books': 'Librería Tidewater',
+  'Monday to Saturday, nine to seven': 'De lunes a sábado, de nueve a siete',
+  'Eastmere Market Hall': 'Mercado de Eastmere',
+  'Every day until nine': 'Todos los días hasta las nueve',
+  'Lower Quay Kiosk': 'Quiosco del muelle bajo',
+  'Every day, seven to eleven': 'Todos los días, de siete a once',
+  'Nobody there? Give it to {where}.': '¿No hay nadie? Déjaselo a {where}.',
+  'Nobody there? Give it to any neighbour.':
+    '¿No hay nadie? Déjaselo a cualquier vecino.',
+  'Nobody there? Put it here: {where}': '¿No hay nadie? Déjalo aquí: {where}',
+  'Nobody there? Take it to the nearest pickup point.':
+    '¿No hay nadie? Llévalo al punto de recogida más cercano.',
+  'Nobody there? Come again the next day.':
+    '¿No hay nadie? Vuelve al día siguiente.',
+  'The seller packs it': 'El vendedor lo prepara',
+  'As soon as the carrier has it, you can follow it here.':
+    'En cuanto lo tenga el transportista, podrás seguirlo aquí.',
+  'It should be here on {day}': 'Debería llegar el {day}',
+  'It travels to a depot near you now.':
+    'Ahora viaja a un almacén cerca de ti.',
+  'It comes later than planned': 'Llega más tarde de lo previsto',
+  'You don’t have to do anything. We watch it for you.':
+    'No tienes que hacer nada. Lo vigilamos por ti.',
+  'It comes today': 'Llega hoy',
+  'It is in the van. Drivers come until eight in the evening.':
+    'Está en la furgoneta. Los repartidores vienen hasta las ocho de la tarde.',
+  'It is there': 'Ya está ahí',
+  'Not with you? Look at the help below.':
+    '¿No lo tienes? Mira la ayuda de abajo.',
+  'It went back to the seller': 'Volvió al vendedor',
+  'Nobody could take it. Ask the seller to send it again.':
+    'Nadie pudo recogerlo. Pide al vendedor que lo envíe otra vez.',
+  'The carrier can’t find it': 'El transportista no lo encuentra',
+  'Tell us, and you get your money back or another one.':
+    'Avísanos y te devolvemos el dinero o te enviamos otro.',
+  'It isn’t sent any more': 'Ya no se envía',
+  'The order was cancelled before the parcel left.':
+    'El pedido se canceló antes de que saliera el paquete.',
+  'It should have been here on {day}': 'Debería haber llegado el {day}',
+  'Nobody told us why. If it isn’t here tomorrow, report it.':
+    'Nadie nos ha dicho por qué. Si mañana no está, avísanos.',
+  'It is on its way': 'Está en camino',
+  'Delivery preferences': 'Preferencias de entrega',
+  'The seller packs it now.': 'El vendedor lo está preparando.',
+  'It is on its way to a depot near you.':
+    'Va de camino a un almacén cerca de ti.',
+  'It takes a little longer. We watch it for you.':
+    'Tarda un poco más. Lo vigilamos por ti.',
+  'It is in the van. It comes before eight tonight.':
+    'Está en la furgoneta. Llega hoy antes de las ocho.',
+  'It is with you, or with a neighbour.': 'Está contigo o con un vecino.',
+  'Nobody was there, so it went back. Write to the seller.':
+    'No había nadie, así que volvió. Escribe al vendedor.',
+  'We can’t find it. Your money is on its way back.':
+    'No lo encontramos. Tu dinero va de vuelta.',
+  'Follow it': 'Seguirlo',
+  Expected: 'Previsto',
+  'We couldn’t load the deliveries': 'No hemos podido cargar las entregas',
+  'Your next parcel': 'Tu próximo paquete',
+  'They go on the label of everything you order from now on.':
+    'Aparecen en la etiqueta de todo lo que pidas a partir de ahora.',
+  'Say where the driver should put it': 'Di dónde debe dejarlo el repartidor',
+  'A neighbour': 'Un vecino',
+  'You find a card with their name.': 'Encontrarás una tarjeta con su nombre.',
+  'Which neighbour? Leave it empty for any.':
+    '¿Qué vecino? Déjalo vacío si te da igual.',
+  'A safe place': 'Un lugar seguro',
+  'It counts as delivered once it lies there.':
+    'Cuenta como entregado en cuanto está allí.',
+  'Where is it?': '¿Dónde está?',
+  'A pickup point': 'Un punto de recogida',
+  'It waits there for seven days.': 'Espera allí siete días.',
+  Nobody: 'Nadie',
+  'The driver tries again on the next day, twice.':
+    'El repartidor lo intenta los dos días siguientes.',
+  'When is somebody at home?': '¿Cuándo hay alguien en casa?',
+  'Leave it with': 'Dejarlo con',
+  'The shop around the corner': 'La tienda de la esquina',
+  'Ring the bell': 'Llama al timbre',
+  'Best day': 'Mejor día',
+  Weekdays: 'Entre semana',
+  Saturday: 'Sábado',
+  'Any day': 'Cualquier día',
+  'Not before': 'No antes de',
+  'Anything else for the driver?': '¿Algo más para el repartidor?',
+  'Nothing is on its way to you': 'No hay nada en camino hacia ti',
+  'Such as the code for the gate': 'Por ejemplo, el código de la verja',
+  'Who takes it when you are out?': '¿Quién lo recoge si no estás?',
+  'Handover checklist': 'Lista de entrega',
+  'Go through it together, before the keys change hands.':
+    'Repasadla juntos antes de entregar las llaves.',
+  'The seller still gets it ready. Fill the list in on the day you meet.':
+    'El vendedor todavía lo prepara. Rellena la lista el día que os veáis.',
+  'Looked at': 'Revisado',
+  '{done} of {count}': '{done} de {count}',
+  'Not the way it should be:': 'No está como debería:',
+  'You don’t have to take it. Talk about the price first.':
+    'No tienes que llevártelo. Habla primero del precio.',
+  'You have nothing to pick up': 'No tienes nada que recoger',
+  'This list is for what you fetch yourself, such as a car or a cupboard.':
+    'Esta lista es para lo que recoges tú, como un coche o un armario.',
+  'The thing itself': 'El objeto',
+  'It is what the listing said': 'Es lo que decía el anuncio',
+  'Hold the listing next to it, photo by photo.':
+    'Compáralo con el anuncio, foto por foto.',
+  'It works as it should': 'Funciona como debe',
+  'Switch it on, start it, open and close everything.':
+    'Enciéndelo, arráncalo, abre y cierra todo.',
+  'The number on it is the one in the papers':
+    'El número coincide con el de los papeles',
+  'A serial number, or the one on the frame.':
+    'Un número de serie o el del bastidor.',
+  Papers: 'Papeles',
+  'The papers that say who owns it': 'Los papeles que dicen de quién es',
+  'Proof of repairs and services': 'Justificantes de reparaciones y revisiones',
+  Instructions: 'Instrucciones',
+  'What belongs to it': 'Lo que va con ello',
+  'All keys and remote controls': 'Todas las llaves y los mandos',
+  'Everything the listing promised with it': 'Todo lo que prometía el anuncio',
+  Fine: 'Bien',
+  'Not fine': 'No está bien',
+  'Has none': 'No tiene',
+  Mileage: 'Kilometraje',
+  'Operating hours': 'Horas de uso',
+  'Electricity meter': 'Contador de la luz',
+  'Gas meter': 'Contador del gas',
+  'Water meter': 'Contador del agua',
+  'Serial number': 'Número de serie',
+  'What do you read?': '¿Qué lees?',
+  'It says': 'Pone',
+  'Write it down': 'Anotarlo',
+  'Marks and damage': 'Marcas y daños',
+  'What do you see, and where?': '¿Qué ves y dónde?',
+  'Such as: scratch on the left door, as long as a hand':
+    'Por ejemplo: arañazo en la puerta izquierda, largo como una mano',
+  'Add a photo of it': 'Añade una foto',
+  'Add it to the list': 'Añadirlo a la lista',
+  'Look at every point first': 'Mira primero todos los puntos',
+  'Write down what isn’t the way it should be':
+    'Anota lo que no está como debería',
+  'The seller still has to sign': 'Falta la firma del vendedor',
+  'You still have to sign': 'Falta tu firma',
+  'Sign, both of you': 'Firmad los dos',
+  'When both signed, the thing is yours and the seller gets the money.':
+    'Cuando firméis los dos, es tuyo y el vendedor recibe el dinero.',
+  'Gives it away': 'Lo entrega',
+  'Takes it home': 'Se lo lleva',
+  'Or write the name': 'O escribe el nombre',
+  'We agree': 'Estamos de acuerdo',
+  'It is yours now': 'Ya es tuyo',
+  'Print the form for both of you, or save it as a PDF.':
+    'Imprime el formulario para los dos o guárdalo en PDF.',
+  'Print the form': 'Imprimir el formulario',
+  'Handover {number}': 'Entrega {number}',
+  'Write the transfer of ownership': 'Escribir el cambio de dueño',
+  'Insure it from today': 'Asegurarlo desde hoy',
+  'Transfer of ownership': 'Cambio de dueño',
+  'A paper that says whose it is from now on. The registration office asks for it.':
+    'Un papel que dice de quién es desde ahora. Te lo pedirán en el registro.',
+  'Write the paper': 'Crear el papel',
+  'The paper is ready': 'El papel está listo',
+  'Print it twice. Both of you sign both, and each keeps one.':
+    'Imprímelo dos veces. Firmad los dos papeles y quedaos uno cada uno.',
+  'New owner': 'Nuevo dueño',
+  'Day of the handover': 'Día de la entrega',
+  'For cars, boats, machines and homes. It stands in the papers.':
+    'Para coches, barcos, máquinas y viviendas. Está en los papeles.',
+  'What changes hands': 'Qué cambia de manos',
+  '{seller} gives {thing} to {buyer}, who owns it from the day below.':
+    '{seller} entrega {thing} a {buyer}, que es su dueño desde el día indicado.',
+  'It is paid': 'Está pagado',
+  'The price was paid with order {number}. Nobody else has a claim to it.':
+    'El precio se pagó con el pedido {number}. Nadie más tiene derecho sobre ello.',
+  'What both agree on': 'En qué están de acuerdo',
+  'The handover form of the same day says what it looked like. It belongs to this paper.':
+    'El formulario de entrega del mismo día dice cómo estaba. Forma parte de este papel.',
+  'Meeting the seller': 'Encuentro con el vendedor',
+  'What to check': 'Qué revisar',
+  'Agree with the seller on a day.': 'Acuerda un día con el vendedor.',
+  'The seller gets it ready, with its papers.':
+    'El vendedor lo prepara con sus papeles.',
+  'Bring your ID, and go through the list together before you sign.':
+    'Lleva tu documento de identidad y repasad la lista juntos antes de firmar.',
+  'It is yours. Keep the papers in a safe place.':
+    'Es tuyo. Guarda los papeles en un lugar seguro.',
+  'Handover status': 'Estado de la entrega',
+  Warranties: 'Garantías',
+  'For two years, whoever sold you something answers for what breaks by itself.':
+    'Durante dos años, quien te vendió algo responde de lo que se rompe solo.',
+  'Nothing to look after yet': 'Todavía no hay nada que vigilar',
+  'As soon as something you ordered is with you, you see here how long it is covered.':
+    'En cuanto recibas algo, verás aquí hasta cuándo está cubierto.',
+  'Search your things': 'Busca en tus cosas',
+  'You have nothing with this name': 'No tienes nada con ese nombre',
+  'Ends soon': 'Termina pronto',
+  'Have a good look at these now. What you report before the day still counts.':
+    'Míralos bien ahora. Lo que avises antes de ese día todavía cuenta.',
+  Covered: 'Cubierto',
+  'When one breaks, its seller repairs it or sends another one.':
+    'Si se rompe, el vendedor lo repara o envía otro.',
+  Over: 'Terminado',
+  'The seller doesn’t have to help any more. Many still do, so ask.':
+    'El vendedor ya no tiene que ayudar. Muchos lo hacen igual, así que pregunta.',
+  'From {seller}, arrived on {day}': 'De {seller}, llegó el {day}',
+  'Over since {day}': 'Terminó el {day}',
+  'Covered until {day}': 'Cubierto hasta el {day}',
+  'Report {name}': 'Avisar de {name}',
+  'It broke': 'Se rompió',
+  'Your warranty': 'Tu garantía',
+  'Nearly over': 'Casi terminada',
+  'The two years are over. A workshop may still help':
+    'Los dos años han pasado. Un taller aún puede ayudarte',
+  'Look it over now, and tell us when something is wrong':
+    'Revísalo ahora y avísanos si algo va mal',
+  'When it breaks, the seller repairs it or sends a new one':
+    'Si se rompe, el vendedor lo repara o envía uno nuevo',
+  'There is no warranty on this order': 'Este pedido no tiene garantía',
+  'Open an order to see this': 'Abre un pedido para ver esto',
+  'Warranty status': 'Estado de la garantía',
+  'Buyer protection': 'Protección del comprador',
+  'We hold your payment until you have what you ordered.':
+    'Guardamos tu pago hasta que tengas lo que pediste.',
+  'Where your money is': 'Dónde está tu dinero',
+  'What we can’t help with': 'En qué no podemos ayudar',
+  'Your money with us right now': 'Tu dinero que tenemos ahora',
+  'You have time': 'Tienes tiempo',
+  'What we need': 'Qué necesitamos',
+  'All your money back, or another one if the seller still has one.':
+    'Todo tu dinero, u otro si el vendedor aún tiene.',
+  'From the day after it was promised, for 30 days.':
+    'Desde el día después del prometido, durante 30 días.',
+  'Nothing. We ask the carrier where it is.':
+    'Nada. Preguntamos al transportista dónde está.',
+  'All your money back when you send it back, or a part of it when you keep it.':
+    'Todo tu dinero si lo devuelves, o una parte si te lo quedas.',
+  'Within 30 days from the day it arrived.': 'En los 30 días desde que llegó.',
+  'A photo of what is different.': 'Una foto de lo que es distinto.',
+  'It came broken': 'Llegó roto',
+  'A repair, another one or your money. You choose.':
+    'Una reparación, otro o tu dinero. Tú eliges.',
+  'Within 30 days. After that, the warranty helps for two years.':
+    'En 30 días. Después, la garantía te ayuda durante dos años.',
+  'Photos of the damage and of the box it came in.':
+    'Fotos del daño y de la caja en la que vino.',
+  'I don’t like it': 'No me gusta',
+  'Your money back, without what the parcel cost.':
+    'Tu dinero, sin lo que costó el envío.',
+  'Within 30 days, unused and in its box.':
+    'En 30 días, sin usar y en su caja.',
+  'Nothing. You don’t have to say why.': 'Nada. No tienes que decir por qué.',
+  'You pay us, not the seller': 'Nos pagas a nosotros, no al vendedor',
+  'Your money waits with us. The seller sees that it is there, and can’t touch it.':
+    'Tu dinero espera con nosotros. El vendedor ve que está, pero no puede tocarlo.',
+  'The seller sends it': 'El vendedor lo envía',
+  'You can follow the parcel. If it never comes, you get everything back.':
+    'Puedes seguir el paquete. Si nunca llega, te lo devolvemos todo.',
+  'You look at it for 3 days': 'Lo miras durante 3 días',
+  'Unpack it, try it, compare it with the listing. Tell us when something is wrong.':
+    'Ábrelo, pruébalo, compáralo con el anuncio. Avísanos si algo va mal.',
+  'The seller gets the money': 'El vendedor recibe el dinero',
+  'After the 3 days, or earlier when you say that all is well.':
+    'Después de los 3 días, o antes si dices que todo está bien.',
+  'What you paid outside of this site, such as in cash or by bank transfer':
+    'Lo que pagaste fuera de este sitio, como en efectivo o por transferencia',
+  'What you used, washed or changed before you sent it back':
+    'Lo que usaste, lavaste o cambiaste antes de devolverlo',
+  'Things made only for you, unless they are broken':
+    'Cosas hechas solo para ti, salvo que estén rotas',
+  'Tickets and downloads, once you used them':
+    'Entradas y descargas, una vez usadas',
+  'Every order is protected': 'Cada pedido está protegido',
+  'It comes, or you get your money back': 'Llega, o te devolvemos el dinero',
+  'Tell us when it isn’t there a day after it was promised.':
+    'Avísanos si no está un día después de lo prometido.',
+  'It is what the seller said': 'Es lo que dijo el vendedor',
+  'When it isn’t, you send it back, and we pay for the parcel.':
+    'Si no lo es, lo devuelves y pagamos el envío.',
+  'Somebody decides': 'Alguien decide',
+  'When you and the seller don’t agree, we look at both sides within five days.':
+    'Si no os ponéis de acuerdo, miramos las dos partes en cinco días.',
+  'How it works': 'Cómo funciona',
+  'Protection badge': 'Distintivo de protección',
+  'What is on its way, and what needs you.':
+    'Qué está en camino y qué te necesita.',
+  'From your first order on, you see here where it is.':
+    'Desde tu primer pedido verás aquí dónde está.',
+  'Look around': 'Echar un vistazo',
+  'Waiting for you': 'Te está esperando',
+  'Nothing. The others are busy with it.': 'Nada. Los demás se están ocupando.',
+  'Nothing waits for you': 'Nada te espera',
+  'Bought last': 'Lo último que compraste',
+  'Coming to you': 'En camino hacia ti',
+  'Day not known yet': 'Día aún sin confirmar',
+  'With {carrier}': 'Con {carrier}',
+  'Answer the seller': 'Responder al vendedor',
+  'It is late': 'Llega tarde',
+  'Pay for it': 'Pagarlo',
+  'Last days to send it back': 'Últimos días para devolverlo',
+  'Pick it up': 'Recogerlo',
+  'Until {day}': 'Hasta el {day}',
+  'See all {count}': 'Ver los {count}',
+  'How many at most': 'Cuántos como máximo',
+  'Your returns': 'Tus devoluciones',
+  'Send something back, or see how far it is.':
+    'Devuelve algo o mira por dónde va.',
+  'What went wrong, and what the seller says.':
+    'Qué salió mal y qué dice el vendedor.',
+  'Money on its way back to you.': 'Dinero que vuelve a ti.',
+  'Year by year, to print or to save.': 'Año por año, para imprimir o guardar.',
+  'What is still covered when it breaks.': 'Lo que sigue cubierto si se rompe.',
+  'What you spent': 'Lo que gastaste',
+  'Spending summary': 'Resumen de gastos',
+  'What you get': 'Lo que recibes',
+  'What you spent lately': 'Lo que gastaste últimamente',
+  'Your claims': 'Tus reclamaciones',
+  'days left': 'días restantes',
+  'months left': 'meses restantes',
 };

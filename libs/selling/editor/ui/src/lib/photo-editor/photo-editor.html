@@ -1,0 +1,49 @@
+@let photo = picture();
+<form (submit)="save($event, words.value())">
+  @if (isCropping()) {
+    <ds-segmented-control [label]="'Shape' | text" [(value)]="shape">
+      @for (one of shapes; track one.value) {
+        <ds-segmented-option [value]="one.value">{{
+          one.label | text
+        }}</ds-segmented-option>
+      }
+    </ds-segmented-control>
+    <ds-image-cropper
+      [src]="photo.src"
+      [alt]="photo.alt"
+      [ratio]="ratio()"
+      [moveLabel]="'Move the frame' | text"
+      [resizeLabel]="'Change the size of the frame' | text"
+    />
+  } @else {
+    <img [src]="photo.src" [alt]="photo.alt" />
+    <button
+      dsButton
+      variant="secondary"
+      size="small"
+      type="button"
+      (click)="isCropping.set(true)"
+    >
+      {{ 'Cut it' | text }}
+    </button>
+  }
+  <ds-form-field
+    [label]="'What does it show?' | text"
+    [help]="
+      'Read out to people who can’t see it, and found by search engines.' | text
+    "
+  >
+    <input dsInput #words [value]="photo.alt" />
+  </ds-form-field>
+  @if (cutting.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+  <div class="buttons">
+    <button dsButton type="submit" [loading]="cutting.isBusy()">
+      {{ 'Keep it like this' | text }}
+    </button>
+    <button dsButton variant="ghost" type="button" (click)="closed.emit()">
+      {{ 'Cancel' | text }}
+    </button>
+  </div>
+</form>

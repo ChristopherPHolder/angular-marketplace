@@ -1,14 +1,21 @@
 import {
+  Condition,
   MarketConfiguration,
   OF_THE_LISTING,
   Slots,
+  placementsIn,
+  sectionsIn,
 } from '@marketplace/core/configuration/util';
+import { missingOnPage } from '@marketplace/core/layout/util';
 import {
   findContrastProblems,
   readTheme,
 } from '@marketplace/core/theming/util';
 import { blocks } from '../../app/registry/studio/blocks';
 import { readPlan } from './plan';
+
+const builtWidget = (widget: string) =>
+  blocks.widgets.find(({ name }) => name === widget);
 
 /** Everything a configuration names that isn't in the plan, one line each. */
 export function problemsOf(configuration: MarketConfiguration) {
@@ -17,17 +24,26 @@ export function problemsOf(configuration: MarketConfiguration) {
   const check = (what: string, name: string, known: readonly string[]) => {
     if (!known.includes(name)) problems.push(`${what} "${name}" doesn't exist`);
   };
+  const checkCondition = ({ listingTypes = [] }: Condition = {}) => {
+    for (const type of listingTypes)
+      check('Kind of listing', type, Object.keys(configuration.catalog));
+  };
   const checkSlots = (slots: Slots) => {
-    for (const { arrange, widgets } of Object.values(slots).flat()) {
+    for (const { arrange, when } of sectionsIn(slots)) {
+      checkCondition(when);
       if (arrange === OF_THE_LISTING) continue;
       check('Arrangement', arrange, plan.layouts('arrangement'));
-      for (const { widget, design } of widgets) {
-        check('Widget', widget, plan.widgets);
-        // Nobody knows yet what one looks like that isn't built.
-        const built = blocks.widgets.find(({ name }) => name === widget);
-        if (built && design)
-          check(`Design of ${widget}`, design, built.designs);
-      }
+    }
+    for (const { widget, design, when } of placementsIn(slots)) {
+      checkCondition(when);
+      check('Widget', widget, plan.widgets);
+      // Nobody knows yet what one looks like that isn't built.
+      const built = builtWidget(widget);
+      if (built && design) check(`Design of ${widget}`, design, built.designs);
+    }
+    const missing = missingOnPage(slots, (name) => builtWidget(name)?.onPage);
+    for (const { widget, key, isNeeded } of missing) {
+      if (isNeeded) problems.push(`Nothing shares ${key} with ${widget}`);
     }
   };
 

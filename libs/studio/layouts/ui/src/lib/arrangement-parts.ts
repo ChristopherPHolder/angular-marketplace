@@ -1,10 +1,15 @@
-import { OptionsDeclaration } from '@marketplace/core/layout/util';
+import {
+  OptionsDeclaration,
+  SharedOnPage,
+} from '@marketplace/core/layout/util';
 import { WidgetSettings } from '@marketplace/core/widgets/util';
 import { WidgetToChoose } from '@marketplace/studio/widget-library/ui';
 
 export interface WidgetToPlace extends WidgetToChoose {
   /** The first one is what it looks like when nobody chooses. */
   readonly designs: readonly string[];
+  /** What it shares with other widgets on its page. */
+  readonly onPage?: SharedOnPage;
 }
 
 /** What there is to arrange a page with. `arrangementParts()` gives it. */

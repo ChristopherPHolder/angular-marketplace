@@ -12,6 +12,14 @@
         [settings]="settings()"
         (changed)="change($event)"
       />
+      @if (partners(); as names) {
+        <p class="partners">
+          {{
+            'It follows what people choose in {widgets}, once that is on the page.'
+              | text: { widgets: names }
+          }}
+        </p>
+      }
       <ds-form-field [label]="'Stands in' | text">
         <select
           dsSelect

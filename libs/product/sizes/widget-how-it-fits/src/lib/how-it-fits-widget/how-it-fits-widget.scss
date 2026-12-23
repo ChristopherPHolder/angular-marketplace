@@ -1,0 +1,32 @@
+.advice {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.25rem / 1.4 var(--font-heading);
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  gap: var(--space);
+  align-content: start;
+  padding: calc(var(--space) * 3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.first {
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}

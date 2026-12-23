@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const tradeCounter: Preset = {
   name: 'trade counter',
@@ -15,6 +16,7 @@ export const tradeCounter: Preset = {
     frame: 'dashboard',
     theme: { motion: '0s' },
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'search-first',
         slots: {
@@ -93,7 +95,7 @@ export const tradeCounter: Preset = {
       scrolling: 'normal',
       waiting: 'spinner',
       confirming: 'undo-afterwards',
-      'showing-feedback': 'inline',
+      'showing-feedback': 'banner',
     },
   },
 };

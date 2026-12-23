@@ -5,10 +5,11 @@
     }
     @for (section of slot.sections; track section.plan.name) {
       <core-section
-        [name]="section.plan.name"
         [section]="section.plan"
         [context]="context()"
         [coreOnly]="section.only"
+        [class.core-first-on-phone]="section.plan.onPhone === 'first'"
+        [class.core-last-on-phone]="section.plan.onPhone === 'last'"
       />
     }
     @for (last of slot.last; track last) {

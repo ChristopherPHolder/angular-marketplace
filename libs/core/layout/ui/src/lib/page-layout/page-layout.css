@@ -14,6 +14,28 @@ core-page-layout :not(summary, h2) + core-section {
 }
 
 /*
+ * What comes first or last on a phone. The keyboard and a screen reader follow
+ * where the browser can do that.
+ */
+@media (width < 48rem) {
+  core-page-layout
+    :has(> core-section:is(.core-first-on-phone, .core-last-on-phone)) {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual;
+  }
+
+  core-page-layout core-section.core-first-on-phone {
+    order: -1;
+    margin-block: 0 calc(var(--space, 4px) * 8);
+  }
+
+  core-page-layout core-section.core-last-on-phone {
+    order: 1;
+  }
+}
+
+/*
  * What a market wants on one kind of screen only. On the other one this
  * disappears: whatever says so itself, whatever an arrangement put around such
  * widgets alone, and what a template put around such sections alone. Anything

@@ -1,4 +1,8 @@
-import { PageConfiguration, Slots } from '@marketplace/core/configuration/util';
+import {
+  PageConfiguration,
+  Slots,
+  sectionsIn,
+} from '@marketplace/core/configuration/util';
 import { planPage } from '@marketplace/core/layout/util';
 import {
   LayoutBlock,
@@ -43,6 +47,4 @@ export function nameOfTemplate(
 }
 
 export const countWidgets = (slots: Slots) =>
-  Object.values(slots)
-    .flat()
-    .reduce((sum, { widgets }) => sum + widgets.length, 0);
+  sectionsIn(slots).reduce((sum, { widgets }) => sum + widgets.length, 0);

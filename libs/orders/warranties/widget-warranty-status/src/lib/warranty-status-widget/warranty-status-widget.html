@@ -1,0 +1,30 @@
+@if (!orderId) {
+  <ds-empty-state [heading]="'Open an order to see this' | text" [level]="3" />
+} @else if (order.hasValue()) {
+  @if (!standing()) {
+    <ds-empty-state
+      [heading]="'There is no warranty on this order' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (standing(); as at) {
+      <p class="value">{{ at.value | amount: 'months left' }}</p>
+      <ds-scale
+        [label]="options.title | text"
+        [levels]="names()"
+        [current]="at.level"
+      />
+      <p class="text">{{ at.text | text }}</p>
+    }
+  }
+} @else if (order.error()) {
+  <core-error-message
+    message="We couldn’t load this order"
+    (retry)="order.reload()"
+  />
+} @else {
+  <ds-loading-state like="bar" [label]="'Loading' | text" />
+}

@@ -1,9 +1,10 @@
-import { attribute } from '@marketplace/server/kinds';
+import { watch } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   SHOPPING,
@@ -45,6 +46,7 @@ export const meridianVale: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
@@ -56,68 +58,7 @@ export const meridianVale: MarketDefinition = {
       'purchase/escrow',
     ],
     catalog: {
-      watch: {
-        label: 'Watches',
-        attributes: [
-          attribute('style', 'Style', 'single-choice', {
-            options: ['Dress', 'Diver', 'Chronograph', 'Pilot', 'Field'],
-            filter: 'list',
-            required: true,
-          }),
-          attribute('maker', 'Maker', 'person-or-company', {
-            settings: { who: 'brand' },
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('reference', 'Reference', 'text', {
-            settings: { format: 'code' },
-          }),
-          attribute('year', 'Year', 'number', {
-            settings: { format: 'year' },
-            filter: 'range',
-            onCard: true,
-          }),
-          attribute('diameter', 'Diameter', 'measurement', {
-            unit: 'mm',
-            filter: 'range',
-            group: 'Case',
-          }),
-          attribute('case', 'Case', 'single-choice', {
-            options: ['Steel', 'Yellow gold', 'Rose gold', 'Titanium'],
-            filter: 'list',
-            group: 'Case',
-          }),
-          attribute('dial', 'Dial', 'colour', { group: 'Case' }),
-          attribute('water', 'Water resistant to', 'measurement', {
-            unit: 'm',
-            group: 'Case',
-          }),
-          attribute('movement', 'Movement', 'single-choice', {
-            options: ['Hand-wound', 'Automatic'],
-            filter: 'list',
-            group: 'Movement',
-          }),
-          attribute('reserve', 'Power reserve', 'measurement', {
-            unit: 'h',
-            group: 'Movement',
-          }),
-          attribute('box', 'Box', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'Provenance',
-          }),
-          attribute('papers', 'Papers', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'Provenance',
-          }),
-          attribute('last-service', 'Last service', 'date', {
-            group: 'Provenance',
-          }),
-          attribute('certificate', 'Checked by', 'certificate', {
-            group: 'Provenance',
-            options: ['Opened and checked'],
-          }),
-        ],
-      },
+      watch,
     },
     navigation: [
       { label: 'The house', path: '', icon: 'home' },

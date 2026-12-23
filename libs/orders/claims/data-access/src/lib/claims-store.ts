@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import {
   ClaimLoader,
@@ -37,11 +37,13 @@ export class ClaimsStore {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Claim> | undefined> {
-    return this.claimsLoader.list(() => {
-      this.version();
-      this.notifications.about('claim.resolved')();
+    const found = this.claimsLoader.list(() => {
       const asked = request();
       return asked && { side: 'buying', ...asked };
+    });
+    return reloadOn(found, () => {
+      this.version();
+      this.notifications.about('claim.resolved')();
     });
   }
 

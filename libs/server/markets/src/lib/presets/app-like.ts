@@ -8,6 +8,7 @@ import {
   section,
   widget,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const appLike: Preset = {
   name: 'app-like',
@@ -15,6 +16,7 @@ export const appLike: Preset = {
   configuration: {
     frame: 'bottom-tabs',
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'endless-feed',
         options: { width: 'wide' },

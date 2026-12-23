@@ -38,7 +38,9 @@ describe(readLayer, () => {
           raft: { label: 'Raft' },
         },
       }),
-    ).toEqual({ catalog: { boat: { ...boat, slots }, canoe: boat } });
+    ).toEqual({
+      catalog: { boat: { ...boat, slots }, canoe: { ...boat, slots: {} } },
+    });
   });
 
   it('is as careful with what people own', () => {

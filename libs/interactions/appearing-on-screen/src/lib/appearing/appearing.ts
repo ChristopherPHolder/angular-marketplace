@@ -64,9 +64,15 @@ export class Appearing {
       this.interactions.choice(appearingOnScreen);
     if (choice !== 'one-after-another') return this.movement.enter(choice);
     const duration = this.movement.duration();
-    Array.from(this.element.children).forEach((child, index) => {
+    Array.from(severalIn(this.element).children).forEach((child, index) => {
       const plan = planEntrance(choice, duration, { index });
       if (plan) child.animate?.(plan.keyframes, plan.timing);
     });
   }
+}
+
+/** The first element inside with more than one, past those that only wrap it. */
+function severalIn(element: Element): Element {
+  const [only, another] = element.children;
+  return only && !another ? severalIn(only) : element;
 }

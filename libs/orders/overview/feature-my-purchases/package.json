@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/orders/overview/feature-my-purchases",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/entities/order/ui": "0.0.1",
+    "@marketplace/entities/shipment/model": "0.0.1",
+    "@marketplace/orders/overview/data-access": "0.0.1",
+    "@marketplace/orders/overview/ui": "0.0.1",
+    "@marketplace/orders/overview/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

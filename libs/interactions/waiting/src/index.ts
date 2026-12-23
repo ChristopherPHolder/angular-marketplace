@@ -1,2 +1,2 @@
 export * from './lib/waiting';
-export * from './lib/waiting/waiting';
+export * from './lib/provide-waiting';

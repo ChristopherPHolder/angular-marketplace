@@ -1,0 +1,46 @@
+@if (orders.hasValue()) {
+  @if (!orders.value().items.length) {
+    <ds-empty-state
+      [heading]="'You haven’t ordered anything yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-line-chart
+      [label]="'Total' | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="{
+        style: 'currency',
+        currency: currency(),
+        maximumFractionDigits: 0,
+      }"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="
+            figure.value
+              | number
+                : {
+                    style: 'currency',
+                    currency: currency(),
+                    maximumFractionDigits: 0,
+                  }
+          "
+          [changeNote]="figure.label"
+        />
+      }
+    </ds-stat-group>
+  }
+} @else if (orders.error()) {
+  <core-error-message
+    message="We couldn’t load the orders"
+    (retry)="orders.reload()"
+  />
+} @else {
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
+}

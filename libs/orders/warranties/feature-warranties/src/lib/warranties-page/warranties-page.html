@@ -1,0 +1,58 @@
+<core-page-layout page="orders/warranties/warranties">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Warranties"
+      intro="For two years, whoever sold you something answers for what breaks by itself."
+    />
+    @if (orders.hasValue()) {
+      @if (isEmpty()) {
+        <ds-empty-state
+          icon="shield"
+          [level]="2"
+          [heading]="'Nothing to look after yet' | text"
+        >
+          <p>
+            {{
+              'As soon as something you ordered is with you, you see here how long it is covered.'
+                | text
+            }}
+          </p>
+          <a dsButton variant="secondary" coreMarketLink="orders/history">{{
+            'All your orders' | text
+          }}</a>
+        </ds-empty-state>
+      } @else {
+        @if (isLong()) {
+          <ds-search-field
+            [label]="'Search your things' | text"
+            [clearLabel]="'Clear' | text"
+            [(value)]="search"
+          />
+        }
+        @for (group of groups(); track group.state) {
+          <section>
+            <h2>{{ group.name | text }}</h2>
+            <p>{{ group.hint | text }}</p>
+            @for (
+              warranty of group.warranties;
+              track warranty.orderId + warranty.line.listingId
+            ) {
+              <orders-warranty-card [warranty]="warranty" />
+            }
+          </section>
+        } @empty {
+          <p role="status">
+            {{ 'You have nothing with this name' | text }}
+          </p>
+        }
+      }
+    } @else if (orders.error()) {
+      <core-error-message
+        message="We couldn’t load the orders"
+        (retry)="orders.reload()"
+      />
+    } @else {
+      <ds-loading-state like="list" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

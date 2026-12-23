@@ -1,0 +1,77 @@
+<p role="status">
+  @if (problems().length) {
+    {{
+      '{good} of {all} rows are fine'
+        | text: { good: good(), all: rows().length }
+    }}
+  } @else {
+    {{ rows().length | amount: 'rows are fine' }}
+  }
+</p>
+@if (repeated().length) {
+  <section>
+    <h3>{{ 'Repair many at once' | text }}</h3>
+    <ul>
+      @for (one of repeated(); track one.key) {
+        <li>
+          <p>
+            <strong>{{ one.field.label | text }}</strong>
+            @if (one.from) {
+              “{{ one.from }}”
+            }
+            <span
+              >{{ one.text | text }} · {{ one.count | amount: 'rows' }}</span
+            >
+          </p>
+          <div class="answer">
+            @if (one.field.options) {
+              <select
+                dsSelect
+                [attr.aria-label]="'Put in instead' | text"
+                [options]="optionsOf(one.field)"
+                [value]="answers()[one.key] ?? ''"
+                (valueChange)="answer(one.key, $event)"
+              ></select>
+            } @else {
+              <input
+                dsInput
+                [attr.aria-label]="'Put in instead' | text"
+                [value]="answers()[one.key] ?? ''"
+                (valueChange)="answer(one.key, $event)"
+              />
+            }
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              [disabled]="!answers()[one.key]"
+              (click)="repair(one)"
+            >
+              {{ 'Repair' | text }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+    <div class="answer">
+      <ds-switch [(checked)]="onlyWrong">{{
+        'Only rows with a problem' | text
+      }}</ds-switch>
+      <button dsButton variant="ghost" type="button" (click)="leaveOutWrong()">
+        {{ 'Leave out rows with a problem' | text }}
+      </button>
+    </div>
+  </section>
+}
+<ds-data-grid
+  [label]="'Your rows' | text"
+  [emptyText]="'Nothing here yet' | text"
+  [help]="
+    'Arrow keys to move, Enter to change a cell, Escape to leave it.' | text
+  "
+  [columns]="columns()"
+  [rows]="cells()"
+  [rowId]="rowId"
+  [problemOf]="problemOf()"
+  (changed)="write($event)"
+/>

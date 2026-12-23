@@ -9,6 +9,8 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
+  resource,
 } from '@angular/core';
 import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { Tracker } from '@marketplace/core/tracking/util';
@@ -26,8 +28,9 @@ interface Placed {
 }
 
 /**
- * Draws one widget by name, at once, so it has to be loaded before. Draws
- * nothing when the widget is missing, switched off or breaks. A widget for one
+ * Draws one widget by name, at once, so it has to be loaded before. When it is
+ * missing, switched off or breaks, its `fallback` takes its place, if it has
+ * one. A widget for one
  * kind of screen is always there, and hidden with CSS on the other one. One with
  * nothing to show puts `hidden` on itself, and the page closes the gap.
  */
@@ -46,6 +49,7 @@ interface Placed {
         <ng-container
           [coreReportFailure]="'widget ' + widget.name"
           [error]="$error"
+          (reported)="giveUp(widget.name)"
         />
       }
     }
@@ -96,11 +100,25 @@ export class WidgetHost {
   readonly placement = input.required<WidgetPlacement>();
   readonly context = input<PageContext>({});
 
+  /** Those that broke here. Another placement starts all over. */
+  private readonly broken = linkedSignal<WidgetPlacement, readonly string[]>({
+    source: this.placement,
+    computation: () => [],
+  });
+  /** The widget and what stands in for it, without those that broke. */
+  private readonly candidates = computed(() =>
+    withFallbacks(this.placement()).filter(
+      ({ widget }) => !this.broken().includes(widget),
+    ),
+  );
+
   private readonly placed = computed<Placed | undefined>(
     () => {
-      const placement = this.placement();
-      const component = this.registry.find(placement.widget);
-      return component && { component, placement, context: this.context() };
+      for (const placement of this.candidates()) {
+        const component = this.registry.find(placement.widget);
+        if (component) return { component, placement, context: this.context() };
+      }
+      return undefined;
     },
     { equal: isSameWidget },
   );
@@ -110,7 +128,8 @@ export class WidgetHost {
     const placed = this.placed();
     if (!placed) return [];
     const { component, placement, context } = placed;
-    const { widget: name, design, label } = placement;
+    const { widget: name, design } = placement;
+    const label = placement.label ?? this.placement().label;
     const options = { ...(label && SPOKEN_FOR), ...placement.options };
     const injector = Injector.create({
       parent: this.injector,
@@ -119,7 +138,20 @@ export class WidgetHost {
     return [{ name, component, injector }];
   });
 
+  protected giveUp(name: string): void {
+    this.broken.update((broken) => [...broken, name]);
+  }
+
   constructor() {
+    // The page loads what it needs. That a widget breaks shows only here.
+    resource({
+      params: () => {
+        const isNeeded = this.broken().length > 0 && !this.placed();
+        const names = this.candidates().map(({ widget }) => widget);
+        return isNeeded && names.length ? names : undefined;
+      },
+      loader: ({ params }) => this.registry.preload(params),
+    });
     afterRenderEffect((onCleanup) => {
       const placed = this.placed();
       if (!placed || typeof IntersectionObserver === 'undefined') return;
@@ -137,6 +169,11 @@ export class WidgetHost {
     });
   }
 }
+
+const withFallbacks = (placement: WidgetPlacement): WidgetPlacement[] => [
+  placement,
+  ...(placement.fallback ? withFallbacks(placement.fallback) : []),
+];
 
 /**
  * A widget with a label has a tab or a title around it, which must not lead to

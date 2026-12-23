@@ -1,0 +1,29 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+.photo {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: start;
+  gap: calc(var(--space) * 3);
+}
+core-media-image {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.words {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 2);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.missing {
+  color: var(--color-text-muted);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1);
+}

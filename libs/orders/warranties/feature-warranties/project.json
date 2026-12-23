@@ -1,0 +1,31 @@
+{
+  "name": "orders-warranties-feature-warranties",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/orders/warranties/feature-warranties/src",
+  "prefix": "orders",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:orders", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/orders/warranties/feature-warranties/ng-package.json",
+        "tsConfig": "libs/orders/warranties/feature-warranties/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/orders/warranties/feature-warranties/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

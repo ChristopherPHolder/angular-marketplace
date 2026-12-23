@@ -1,9 +1,13 @@
+export * from './lib/conditions';
 export * from './lib/layout-definition';
 export * from './lib/layout-registry';
 export * from './lib/listing-type-loader';
+export * from './lib/page-clock';
 export * from './lib/page-plan';
 export * from './lib/page-starts';
+export * from './lib/missing-on-page';
 export * from './lib/only';
+export * from './lib/section-loader';
 export * from './lib/options/distance';
 
 // Widgets declare their options in the same way, so this lives further down.

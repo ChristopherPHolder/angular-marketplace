@@ -31,4 +31,14 @@ export const SHOE: Examples = {
     ['Original box', 'Second insoles'],
     ['Original box'],
   ],
+  'fits-like': ['Smaller', 'True to size', 'Larger', undefined],
+  'worn-by': [
+    [
+      'Sold it after a month | 26 | 42 | A size more than my others, and right',
+      'Runs three times a week | 27 | 43 | With thick socks, too',
+    ],
+    ['Wore it twice | 24.5 | 39 | As always'],
+    undefined,
+    undefined,
+  ],
 };

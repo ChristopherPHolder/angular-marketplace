@@ -1,0 +1,34 @@
+<article>
+  @if (listing().pictures.length) {
+    <core-media-gallery
+      [label]="listing().title"
+      [pictures]="listing().pictures"
+    />
+  } @else {
+    <p class="empty">{{ 'Your photos appear here' | text }}</p>
+  }
+  <div class="facts">
+    <h3>{{ listing().title || ('Without a name' | text) }}</h3>
+    @if (listing().saleMode === 'contact') {
+      <p class="price">{{ 'On request' | text }}</p>
+    } @else {
+      <p class="price">{{ listing().price | money }}</p>
+    }
+    <p class="muted">
+      {{ listing().location.city }} · {{ listing().sellerName }}
+    </p>
+    @for (paragraph of paragraphs(); track $index) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+  @if (type(); as type) {
+    <core-specifications [type]="type" [values]="listing().attributes" />
+  }
+</article>
+<section>
+  <h4>{{ 'In a list' | text }}</h4>
+  <div class="list">
+    <entity-listing-card [listing]="listing()" />
+    <entity-listing-row [listing]="listing()" />
+  </div>
+</section>

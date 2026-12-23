@@ -193,6 +193,26 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/compatibility/widget-code-lookup').then(
       (m) => m.codeLookupSettings,
     ),
+  'product/sizes/size-table': () =>
+    import('@marketplace/product/sizes/widget-size-table').then(
+      (m) => m.sizeTableSettings,
+    ),
+  'product/sizes/size-converter': () =>
+    import('@marketplace/product/sizes/widget-size-converter').then(
+      (m) => m.sizeConverterSettings,
+    ),
+  'product/sizes/size-finder': () =>
+    import('@marketplace/product/sizes/widget-size-finder').then(
+      (m) => m.sizeFinderSettings,
+    ),
+  'product/sizes/how-it-fits': () =>
+    import('@marketplace/product/sizes/widget-how-it-fits').then(
+      (m) => m.howItFitsSettings,
+    ),
+  'product/sizes/compare-with-mine': () =>
+    import('@marketplace/product/sizes/widget-compare-with-mine').then(
+      (m) => m.compareWithMineSettings,
+    ),
   'content/media/media-picker': () =>
     import('@marketplace/content/media/widget-media-picker').then(
       (m) => m.mediaPickerSettings,
@@ -232,6 +252,26 @@ export const widgetSettings: Readonly<
   'company-site/about/who-decides-what': () =>
     import('@marketplace/company-site/about/widget-who-decides-what').then(
       (m) => m.whoDecidesWhatSettings,
+    ),
+  'company-site/press/latest-press-releases': () =>
+    import('@marketplace/company-site/press/widget-latest-press-releases').then(
+      (m) => m.latestPressReleasesSettings,
+    ),
+  'company-site/press/press-releases': () =>
+    import('@marketplace/company-site/press/widget-press-releases').then(
+      (m) => m.pressReleasesSettings,
+    ),
+  'company-site/press/press-release-text': () =>
+    import('@marketplace/company-site/press/widget-press-release-text').then(
+      (m) => m.pressReleaseTextSettings,
+    ),
+  'company-site/press/press-pictures': () =>
+    import('@marketplace/company-site/press/widget-press-pictures').then(
+      (m) => m.pressPicturesSettings,
+    ),
+  'company-site/press/press-contact': () =>
+    import('@marketplace/company-site/press/widget-press-contact').then(
+      (m) => m.pressContactSettings,
     ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(

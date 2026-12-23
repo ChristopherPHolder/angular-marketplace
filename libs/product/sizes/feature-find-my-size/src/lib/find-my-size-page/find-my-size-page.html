@@ -1,0 +1,104 @@
+<core-page-layout page="product/sizes/find-my-size">
+  <ng-template coreSlot="main">
+    <h1>{{ 'Find my size' | text }}</h1>
+    @if (kinds().length > 1) {
+      <div class="kinds" role="group" [attr.aria-label]="'What for?' | text">
+        @for (one of kinds(); track one.type) {
+          <button
+            dsButton
+            type="button"
+            [variant]="one.type === kind()?.type ? 'primary' : 'secondary'"
+            [attr.aria-pressed]="one.type === kind()?.type"
+            (click)="asked.change({ kind: one.type, step: '1' })"
+          >
+            {{ one.label | text }}
+          </button>
+        }
+      </div>
+    }
+    @if (kind()) {
+      @if (step() < measures().length) {
+        <section class="step">
+          <p role="status">
+            {{
+              'Measure {number} of {count}'
+                | text: { number: step() + 1, count: measures().length }
+            }}
+          </p>
+          <product-unit-switch
+            [unit]="my.unit()"
+            (unitChange)="my.useUnit($event)"
+          />
+          <product-measure-fields
+            [of]="measure()"
+            [mine]="my.measures()"
+            [unit]="my.unit()"
+            (measured)="my.measure($event)"
+          />
+          <div class="actions">
+            @if (step() > 0) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                (click)="go(step() - 1)"
+              >
+                {{ 'Back' | text }}
+              </button>
+            }
+            <button dsButton type="button" (click)="go(step() + 1)">
+              {{
+                (my.measures()[measure()[0].name] ? 'Next' : 'Skip this one')
+                  | text
+              }}
+            </button>
+          </div>
+        </section>
+      } @else {
+        <section class="step">
+          @if (answer(); as answer) {
+            <ds-alert [tone]="answer.tone">
+              <strong>{{ answer.text }}</strong>
+              @if (answer.note) {
+                <p>{{ answer.note }}</p>
+              }
+              @if (answer.others.length) {
+                <dl>
+                  @for (other of answer.others; track other.label) {
+                    <div>
+                      <dt>{{ other.label | text }}</dt>
+                      <dd>{{ other.text }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
+            </ds-alert>
+          } @else {
+            <p>{{ 'We need one measure at least' | text }}</p>
+          }
+          <div class="actions">
+            <button dsButton type="button" variant="secondary" (click)="go(0)">
+              {{ 'Measure again' | text }}
+            </button>
+            @if (asked.values().for; as listing) {
+              <a dsButton [coreMarketLink]="'listing/details/' + listing">{{
+                'Back to the listing' | text
+              }}</a>
+            } @else {
+              <a dsButton coreMarketLink="product/sizes">{{
+                'See all my sizes' | text
+              }}</a>
+            }
+          </div>
+        </section>
+      }
+    } @else if (!kinds().length) {
+      <ds-empty-state
+        [heading]="'Nothing here comes in sizes' | text"
+        [level]="2"
+      />
+    } @else {
+      <p>{{ 'Pick what you want a size for' | text }}</p>
+    }
+  </ng-template>
+</core-page-layout>

@@ -5,27 +5,55 @@ import {
   input,
   viewChildren,
 } from '@angular/core';
-import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import {
   LayoutItem,
   LayoutRegistry,
+  Only,
   SectionPlan,
   labelOf,
+  onlyOf,
+  widgetsOf,
 } from '@marketplace/core/layout/util';
 import { Texts } from '@marketplace/core/localization/util';
 import { WidgetHost } from '@marketplace/core/widgets/ui';
-import { PageContext, WidgetRegistry } from '@marketplace/core/widgets/util';
+import { PageContext } from '@marketplace/core/widgets/util';
+import { Appearing } from '@marketplace/interactions/appearing-on-screen';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
 
-/** Some widgets, in the arrangement the market chose for them. */
+type Part = Omit<LayoutItem, 'content'>;
+
+/**
+ * Some widgets, and then other sections, in the arrangement the market chose for
+ * them. For the arrangement a section inside is one thing more, such as a tab.
+ */
 @Component({
   selector: 'core-section',
-  imports: [LayoutOutlet, LayoutPart, WidgetHost],
+  imports: [LayoutOutlet, LayoutPart, Only, WidgetHost],
+  hostDirectives: [{ directive: Appearing, inputs: ['interactionAppearing'] }],
   template: `
-    @for (placement of placements(); track placement) {
-      <ng-template [coreLayoutPart]="placement">
-        <core-widget-host [placement]="placement" [context]="context()" />
+    @for (widget of section().widgets; track widget.placement) {
+      <ng-template
+        [coreLayoutPart]="{
+          id: widget.id,
+          label: labelOf(widget.placement),
+          only: widget.placement.only,
+        }"
+      >
+        <core-widget-host
+          [placement]="widget.placement"
+          [context]="context()"
+        />
+      </ng-template>
+    }
+    @for (inside of insides(); track inside.section.name) {
+      <ng-template [coreLayoutPart]="inside.part">
+        <core-section
+          [section]="inside.section"
+          [context]="context()"
+          [coreOnly]="inside.part.only"
+          interactionAppearing="nothing"
+        />
       </ng-template>
     }
     <core-layout-outlet
@@ -39,19 +67,22 @@ import { LayoutPart } from '../layout-outlet/layout-part';
 })
 export class Section {
   private readonly layouts = inject(LayoutRegistry);
-  private readonly widgets = inject(WidgetRegistry);
   private readonly texts = inject(Texts);
 
-  /** Unique on the page, for arrangements that need ids in the document. */
-  readonly name = input.required<string>();
+  /** With only what can be drawn. */
   readonly section = input.required<SectionPlan>();
   readonly context = input.required<PageContext>();
 
-  private readonly parts =
-    viewChildren<LayoutPart<WidgetPlacement>>(LayoutPart);
+  private readonly parts = viewChildren<LayoutPart<Part>>(LayoutPart);
 
-  protected readonly placements = computed(() =>
-    this.section().widgets.filter(({ widget }) => this.widgets.find(widget)),
+  protected readonly labelOf = labelOf;
+  protected readonly insides = computed(() =>
+    this.section().sections.map((section) => {
+      const widgets = widgetsOf(section);
+      const label = section.label ?? labelOf(widgets[0]);
+      const part: Part = { id: section.name, label, only: onlyOf(widgets) };
+      return { section, part };
+    }),
   );
   protected readonly arrangement = computed(() =>
     this.layouts.find('arrangement', this.section().arrangement),
@@ -60,18 +91,16 @@ export class Section {
     items: this.items(),
     options: this.section().options,
   }));
-  private readonly items = computed<readonly LayoutItem[]>(() => {
-    const { widgets } = this.section();
-    return this.parts().map(({ template, coreLayoutPart }) => {
-      const placement = coreLayoutPart();
+  private readonly items = computed<readonly LayoutItem[]>(() =>
+    this.parts().map(({ template, coreLayoutPart }) => {
+      const part = coreLayoutPart();
       return {
-        id: `${this.name()}-${widgets.indexOf(placement)}`,
-        label: this.texts.text(labelOf(placement)),
+        ...part,
+        label: this.texts.text(part.label),
         content: template,
-        only: placement.only,
       };
-    });
-  });
+    }),
+  );
   protected readonly contents = computed(() =>
     this.parts().map(({ template }) => template),
   );

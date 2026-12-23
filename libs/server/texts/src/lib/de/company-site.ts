@@ -126,6 +126,9 @@ export const companySite: Words = {
   'Nobody can apply for this job any more':
     'Auf diese Stelle kann sich niemand mehr bewerben',
   'Nobody could apply in time': 'Niemand könnte sich rechtzeitig bewerben',
+  'Nothing found. Try another word, or ask us.':
+    'Nichts gefunden. Versuch ein anderes Wort oder frag uns.',
+  'Nothing has been published yet.': 'Es wurde noch nichts veröffentlicht.',
   'of buyers would buy here again': 'der Käufer würden hier wieder kaufen',
   'of us work on it': 'von uns arbeiten daran',
   'Offer made': 'Angebot gemacht',

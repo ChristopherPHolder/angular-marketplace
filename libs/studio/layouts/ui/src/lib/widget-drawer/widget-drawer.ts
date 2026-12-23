@@ -1,14 +1,16 @@
 import {
   Component,
   computed,
+  inject,
   input,
   model,
   output,
   resource,
 } from '@angular/core';
 import { Slots, WidgetPlacement } from '@marketplace/core/configuration/util';
-import { labelOf, toWords } from '@marketplace/core/layout/util';
+import { labelOf, missingOnPage, toWords } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
 import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { FormField } from '@marketplace/design-system/form-field';
@@ -43,6 +45,8 @@ import {
   styleUrl: './widget-drawer.scss',
 })
 export class WidgetDrawer {
+  private readonly texts = inject(Texts);
+
   /** What it is about. It is closed without one. */
   readonly spot = model<Spot>();
   readonly slots = input.required<Slots>();
@@ -80,6 +84,20 @@ export class WidgetDrawer {
     const placement = this.placement();
     if (!placement) return 'Choose a widget';
     return this.block()?.label ?? labelOf(placement);
+  });
+  /** Those it could work together with, as long as none of them is there. */
+  protected readonly partners = computed(() => {
+    const widget = this.placement()?.widget;
+    const all = this.parts().widgets();
+    const onPageOf = (name: string) =>
+      all.find((one) => one.name === name)?.onPage;
+    const keys = missingOnPage(this.slots(), onPageOf)
+      .filter((one) => one.widget === widget)
+      .map(({ key }) => key);
+    return all
+      .filter(({ onPage }) => onPage?.shares?.some((key) => keys.includes(key)))
+      .map(({ label }) => this.texts.text(label))
+      .join(', ');
   });
   protected readonly toWords = toWords;
 
