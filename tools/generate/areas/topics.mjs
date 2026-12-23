@@ -179,6 +179,7 @@ export const TOPICS = {
 /** The page an action opens, inside its domain. `undefined` is the first one. */
 export const OPENS = {
   'offer.start': 'make-an-offer',
+  'quote.start': 'ask-for-a-quote',
   'checkout.start': 'checkout',
   'message.start': undefined,
   'report.start': 'report-a-listing',
