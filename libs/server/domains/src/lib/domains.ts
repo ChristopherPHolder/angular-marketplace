@@ -1119,7 +1119,7 @@ export const domains: readonly Domain[] = [
     manage: 'company-site.careers.manage',
     isAlwaysOn: false,
     uses: ['company-site/home'],
-    pages: ['open-jobs', 'job', 'apply', 'life-at-the-company'],
+    pages: ['open-jobs', 'job', 'life-at-the-company'],
   },
   {
     module: 'automation/workflows',

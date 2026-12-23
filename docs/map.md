@@ -44,12 +44,12 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`orders`](#orders)                                         | Buying              |      11 |      20 |      12 |        77 |        104 |
 | [`selling`](#selling)                                       | Selling             |      13 |      27 |      17 |        93 |        146 |
 | [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        67 |         60 |
-| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        64 |         93 |
+| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        64 |         94 |
 | [`account`](#account)                                       | For everyone        |       7 |      18 |       6 |        47 |         88 |
 | [`blocks`](#blocks)                                         | For everyone        |      10 |       0 |      38 |        58 |         64 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        57 |         73 |
 | [`content`](#content)                                       | Running the company |       3 |      10 |       1 |        25 |         46 |
-| [`company-site`](#company-site)                             | For everyone        |       4 |      11 |      15 |        31 |         40 |
+| [`company-site`](#company-site)                             | For everyone        |       4 |      10 |      20 |        33 |         26 |
 | [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        18 |         29 |
 | [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        35 |         57 |
 | [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        89 |        207 |
@@ -64,19 +64,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                     |         |         |         |        93 |        279 |
 | Toolkit                                                     |                     |         |         |         |        13 |            |
 | Server                                                      |                     |         |         |         |        29 |            |
-| **Total**                                                   |                     | **302** | **261** | **270** | **1,735** |  **2,423** |
+| **Total**                                                   |                     | **302** | **260** | **275** | **1,737** |  **2,410** |
 
-These libraries import each other 21,245 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 21,294 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       236 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       270 | A self-contained piece that a layout can place on any page                       |
+| `feature`     |       232 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       275 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       320 | Presentational components                                                        |
 | `data-access` |       222 | State and API calls                                                              |
 | `testing`     |       205 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       136 | A domain's routes                                                                |
-| `util`        |       146 | Types and plain functions                                                        |
+| `util`        |       147 | Types and plain functions                                                        |
 | `server`      |       142 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        58 | What the app needs from a source, as an interface                                |
 
@@ -575,8 +575,8 @@ flowchart LR
   company-site_press --- company-site_press_pages["press room<br/>press release<br/>press pictures"]:::pages
   company-site_press_pages --- company-site_press_widgets["latest press releases<br/>press releases<br/>press release text<br/>press pictures<br/>press contact"]:::widgets
   company-site --- company-site_careers["<b>careers</b>"]
-  company-site_careers --- company-site_careers_pages["open jobs<br/>job<br/>apply<br/>life at the company"]:::pages
-  company-site_careers_pages --- company-site_careers_widgets["jobs near you"]:::widgets
+  company-site_careers --- company-site_careers_pages["open jobs<br/>job<br/>life at the company"]:::pages
+  company-site_careers_pages --- company-site_careers_widgets["open jobs<br/>job description<br/>how we hire<br/>what you get<br/>a week here<br/>jobs like this"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
