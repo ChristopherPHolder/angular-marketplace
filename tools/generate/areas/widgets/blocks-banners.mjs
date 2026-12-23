@@ -8,7 +8,6 @@ import {
   written,
 } from '../families/block.mjs';
 import { text } from '../options.mjs';
-import { codeParts } from './own/code-image.mjs';
 
 const FIRST = 'promotionMother.list(1)[0].name';
 
@@ -191,7 +190,6 @@ const appDownload = block((at, { heading }) => {
       ),
       text('code', 'Address in the code to scan', 'https://example.com/app'),
     ],
-    parts: codeParts('AppDownloadCode'),
     proof: "'Take the market with you'",
     tests: [
       `  it('leaves out a store the app isn’t in', async () => {
@@ -211,11 +209,7 @@ const appDownload = block((at, { heading }) => {
       'scan a code': {
         doc: 'A code to point a phone at. A phone gets only the buttons.',
         template: `<div class="block">
-  @if (squares(); as rows) {
-    <svg role="img" aria="Code that leads to the app" [attr.viewBox]="'-2 -2 ' + (rows.length + 4) + ' ' + (rows.length + 4)">
-      <path [attr.d]="path()" />
-    </svg>
-  }
+  <ds-scan-code class="code" [text]="options().code" [label]="'Code that leads to the app' | text" />
   <div class="words">
     ${heading()}
     ${stores}
@@ -223,20 +217,11 @@ const appDownload = block((at, { heading }) => {
   </div>
 </div>`,
         styles: `.block { display: grid; gap: s(6); align-items: center; padding: s(6); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-family: var(--font-body); }
-/* A camera needs dark squares on light, whatever the theme. */
-svg { inline-size: min(100%, 13rem); padding: s(2); border: s(1) solid var(--color-primary); border-radius: calc(var(--radius) * 2); background: white; fill: black; shape-rendering: crispedges; }
 .words { display: grid; justify-items: start; gap: s(4); }
 ${STORES}
 .how { display: flex; align-items: center; gap: s(2); margin: 0; color: var(--color-text-muted); }
-@narrow { .block { text-align: center; } .words { justify-items: center; } .stores { justify-content: center; } svg, .how { display: none; } }
+@narrow { .block { text-align: center; } .words { justify-items: center; } .stores { justify-content: center; } .code, .how { display: none; } }
 @wide { .block { grid-template-columns: 13rem 1fr; gap: s(10); padding: s(8) s(10); } }`,
-        members: `  protected readonly squares = computed(() => drawCode(this.options().code));
-  /** Every dark square, as one line to draw. */
-  protected readonly path = computed(() =>
-    (this.squares() ?? [])
-      .flatMap((row, y) => row.map((isDark, x) => (isDark ? \`M\${x} \${y}h1v1h-1z\` : '')))
-      .join(''),
-  );`,
       },
     },
   };
