@@ -12,6 +12,7 @@ export * from './lib/company-stores';
 export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
 export type { MadeUpForm } from './lib/form-about';
 export * from './lib/developers';
+export * from './lib/fleet-staff';
 export { guideAbout } from './lib/guide-about';
 export type { MadeUpGuide } from './lib/guide-about';
 export { APPLICATION_LETTERS, JOB_OFFERS, JOB_QUESTIONS } from './lib/job-words';

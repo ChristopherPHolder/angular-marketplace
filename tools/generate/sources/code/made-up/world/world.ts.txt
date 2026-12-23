@@ -15,6 +15,7 @@ import {
   isCompanyKind,
   makeCompany,
 } from './company';
+import { WORLD_COURSES, WORLD_VEHICLES } from './fleet-staff';
 import { describe } from './descriptions';
 import { MADE_UP_FORMS, formAbout } from './form-about';
 import { examplesOf } from './examples/examples-of';
@@ -183,6 +184,8 @@ export type WorldKind =
   | 'app'
   | 'api-key'
   | 'webhook'
+  | 'vehicle'
+  | 'course'
   | CompanyKind
   | MarketingKind
   | VenueKind;
@@ -314,6 +317,8 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     app: named(WORLD_APPS),
     'api-key': named(WORLD_KEYS),
     webhook: named(WORLD_WEBHOOKS),
+    vehicle: named(WORLD_VEHICLES),
+    course: named(WORLD_COURSES),
   };
   let company: CompanyWorld | undefined;
   const behindTheShop = () => (company ??= makeCompany(world, market.market));
