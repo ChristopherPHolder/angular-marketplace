@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 4);
+  font: 600 1.375rem / 1.3 var(--font-heading);
+  text-wrap: balance;
+}
+.current {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+.names,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+}
+.names a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+p {
+  margin: 0 0 calc(var(--space) * 3);
+}
+.current p {
+  margin: 0;
+}
+.next {
+  margin: calc(var(--space) * 4) 0 0;
+  color: var(--color-text-muted);
+}
