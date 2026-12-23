@@ -4,7 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { pascal } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
-import { allDomains, allEntities, hasApiAround, many, nameMany } from './stores.mjs';
+import {
+  allDomains,
+  allEntities,
+  hasApiAround,
+  many,
+  nameMany,
+} from './stores.mjs';
 import { symbolsOf } from './symbols.mjs';
 
 const libs = fileURLToPath(new URL('../../../libs', import.meta.url));
@@ -32,8 +38,8 @@ function canAskStore({ path, storeName }) {
     readFileSync(readme, 'utf8').includes('origin:generated')
   )
     return true;
-  return !globSync(`${libs}/${path}/data-access/src/**/*.spec.ts`).some((file) =>
-    readFileSync(file, 'utf8').includes(`${path}/testing'`),
+  return !globSync(`${libs}/${path}/data-access/src/**/*.spec.ts`).some(
+    (file) => readFileSync(file, 'utf8').includes(`${path}/testing'`),
   );
 }
 

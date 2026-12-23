@@ -231,7 +231,9 @@ export const collection = family((at, say) => {
     skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
-    proof: say.proof ?? `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
+    proof:
+      say.proof ??
+      `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
     tests: [
       ...(say.moreTests ?? []),
       ...(say.tests ?? [
