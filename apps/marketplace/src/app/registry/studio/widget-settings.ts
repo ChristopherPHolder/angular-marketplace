@@ -189,6 +189,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/compatibility/widget-code-lookup').then(
       (m) => m.codeLookupSettings,
     ),
+  'content/media/media-picker': () =>
+    import('@marketplace/content/media/widget-media-picker').then(
+      (m) => m.mediaPickerSettings,
+    ),
   'company-site/home/opening': () =>
     import('@marketplace/company-site/home/widget-opening').then(
       (m) => m.openingSettings,

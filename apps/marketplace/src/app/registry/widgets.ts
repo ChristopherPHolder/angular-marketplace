@@ -219,6 +219,9 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/product').then((m) => m.loads),
   ),
+  ...widgetsOf('content', { media: ['media-picker'] }, () =>
+    import('./widgets/content').then((m) => m.loads),
+  ),
   ...widgetsOf(
     'company-site',
     {

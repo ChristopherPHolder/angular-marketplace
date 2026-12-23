@@ -1505,7 +1505,7 @@ export const domains: readonly Domain[] = [
     view: 'content.articles.view',
     manage: 'content.articles.manage',
     isAlwaysOn: false,
-    uses: ['content/media'],
+    uses: [],
     pages: ['articles', 'article-editor', 'compare-versions'],
   },
   {

@@ -344,6 +344,37 @@
       "@marketplace/company-site/parts/util": [
         "./libs/company-site/parts/util/src/index.ts"
       ],
+      "@marketplace/content/articles/util": [
+        "./libs/content/articles/util/src/index.ts"
+      ],
+      "@marketplace/content/media/data-access": [
+        "./libs/content/media/data-access/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-media-details": [
+        "./libs/content/media/feature-media-details/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-media": [
+        "./libs/content/media/feature-media/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-picture-editor": [
+        "./libs/content/media/feature-picture-editor/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-shell": [
+        "./libs/content/media/feature-shell/src/index.ts"
+      ],
+      "@marketplace/content/media/feature-video-trimmer": [
+        "./libs/content/media/feature-video-trimmer/src/index.ts"
+      ],
+      "@marketplace/content/media/testing": [
+        "./libs/content/media/testing/src/index.ts"
+      ],
+      "@marketplace/content/media/ui": ["./libs/content/media/ui/src/index.ts"],
+      "@marketplace/content/media/util": [
+        "./libs/content/media/util/src/index.ts"
+      ],
+      "@marketplace/content/media/widget-media-picker": [
+        "./libs/content/media/widget-media-picker/src/index.ts"
+      ],
       "@marketplace/core/actions/data-access": [
         "./libs/core/actions/data-access/src/index.ts"
       ],
