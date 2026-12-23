@@ -4,6 +4,8 @@
  * so a page or a widget only says what they are and how they stand.
  */
 
+import { viewOf } from './about.mjs';
+
 /** Designs that are nothing but an arrangement, with the view of an entity that fits it. */
 const USUAL = {
   grid: { like: 'grid', view: 'card' },
@@ -73,8 +75,10 @@ export function arranged(
         : '';
     return `<entity-listing-collection${about}${card}${link ? ` link="${link}"` : ''} [listings]="${items}" />`;
   }
-  const small = usual.isSmall || name === 'listing' ? ' small' : '';
-  const shown = view ?? (name === 'listing' ? 'minimal-card' : usual.view);
+  const wanted = view ?? (name === 'listing' ? 'minimal-card' : usual.view);
+  const shown = name === 'listing' ? wanted : viewOf(name, wanted);
+  const small =
+    (usual.isSmall && shown === wanted) || name === 'listing' ? ' small' : '';
   const one = `<entity-${name}-${shown}${below ? '' : ` *coreEach="let ${variable} of ${items}"`} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />`;
   return `<core-arrangement${about}${small}>
   ${
