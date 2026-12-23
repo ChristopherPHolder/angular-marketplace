@@ -97,6 +97,8 @@ export function compare(
         [everyValue(before[section]), everyValue(after[section])],
         (name) => name,
       );
+    case 'loyalty':
+      return namedValues([pointRules(before), pointRules(after)], toWords);
   }
 }
 
@@ -193,6 +195,21 @@ function menu([before, after]: Both<
 const asked = ({ consent = {} }: MarketConfiguration): Named => ({
   ...consent,
   purposes: consent.purposes?.map(toWords).join(', '),
+});
+
+/** By name, so a new reward is one line and not a different list. */
+const pointRules = ({ loyalty = {} }: MarketConfiguration): Named => ({
+  'points per unit': loyalty.pointsPerUnit,
+  'valid months': loyalty.validMonths,
+  ...Object.fromEntries(
+    (loyalty.levels ?? []).map(({ name, from, perks }) => [
+      name,
+      [from, ...perks].join(', '),
+    ]),
+  ),
+  ...Object.fromEntries(
+    (loyalty.rewards ?? []).map(({ name, points }) => [name, points]),
+  ),
 });
 
 const byTopic = ({ notifications }: MarketConfiguration): Named =>

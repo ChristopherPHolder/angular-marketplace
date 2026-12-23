@@ -27,6 +27,34 @@ describe(MarketSettingsPage, () => {
       .toEqual({ consent: { purposes: ['suggestions'], version: 2 } });
   });
 
+  it('changes what people get for their points', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideMarketsFakes({
+          configuration: { modules: ['account/loyalty'] },
+        }),
+        provideRouter([]),
+      ],
+    });
+    TestBed.createComponent(MarketSettingsPage);
+    const months = await screen.findByRole('spinbutton', {
+      name: /Points are lost after/,
+    });
+
+    await userEvent.clear(months);
+    await userEvent.type(months, '6');
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Keep these rules' }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save the draft' }),
+    );
+
+    await expect
+      .poll(() => TestBed.inject(StudioBackendFake).saved)
+      .toMatchObject({ loyalty: { validMonths: 6, pointsPerUnit: 1 } });
+  });
+
   it('saves a new name, language and currency', async () => {
     TestBed.configureTestingModule({
       providers: [provideMarketsFakes(), provideRouter([])],

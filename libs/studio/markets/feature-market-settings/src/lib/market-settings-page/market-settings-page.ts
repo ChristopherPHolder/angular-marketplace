@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { loyaltyProgramOf } from '@marketplace/core/configuration/util';
 import { RouterLink } from '@angular/router';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -13,6 +14,7 @@ import {
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 import { DraftEditor } from '@marketplace/studio/markets/ui';
+import { PointRules } from '../point-rules/point-rules';
 import { VisitorQuestions } from '../visitor-questions/visitor-questions';
 
 /** What a market is called, which language and money it uses, and what it asks its visitors. */
@@ -27,6 +29,7 @@ import { VisitorQuestions } from '../visitor-questions/visitor-questions';
     RouterLink,
     Select,
     Slot,
+    PointRules,
     TextPipe,
     VisitorQuestions,
   ],
@@ -40,11 +43,20 @@ export class MarketSettingsPage {
     'language',
     'currency',
     'consent',
+    'loyalty',
   );
   protected readonly draft = inject(StudioDraft);
   protected readonly languages = inject(BuildingBlocks).languages;
   protected readonly currencies = CURRENCIES;
   protected readonly market = this.draft.configuration;
+  /** Only where people collect points, and for somebody who may change it. */
+  protected readonly program = computed(() => {
+    const market = this.market();
+    return market?.modules.includes('account/loyalty') &&
+      this.editing.canManage()
+      ? loyaltyProgramOf(market)
+      : undefined;
+  });
 
   /** A market always has a name. */
   constructor() {
