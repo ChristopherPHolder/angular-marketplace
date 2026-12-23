@@ -107,7 +107,9 @@ export function firstProducts({
         country: listing.city.country,
         coordinates: listing.city.coordinates,
       }),
-      stock: chance.between(0, 40),
+      // Whoever asks less for many has many.
+      stock:
+        chance.between(0, 40) * (listing.attributes['price-steps'] ? 12 : 1),
       review_score: optional(
         chance.happens(0.6) ? chance.between(34, 50) / 10 : undefined,
         (it) => it,

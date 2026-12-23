@@ -443,7 +443,14 @@ const KNOWN: readonly { readonly words: RegExp; readonly goods: Goods }[] = [
     'hour',
   ),
   thing(
-    /machine|industrial|wholesale|energy|solar|medical/,
+    /solar/,
+    ['Solar panel', 'Solarmodul', 'Panel solar'],
+    'screen',
+    240,
+    1_400,
+  ),
+  thing(
+    /machine|industrial|wholesale|energy|medical/,
     ['Machine', 'Maschine', 'Máquina'],
     'gear',
     250,

@@ -73,7 +73,8 @@ export function makeListings(
         status === 'sold'
           ? 0
           : price.amount < 200 && per === 'once'
-            ? chance.between(1, 12)
+            ? // Whoever asks less for many has many.
+              chance.between(1, 12) * (attributes['price-steps'] ? 40 : 1)
             : 1,
       rating: chance.happens(0.5) ? chance.between(32, 50) / 10 : undefined,
       reviews: Math.round(chance.mostlyLow(0, 60)),

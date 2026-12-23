@@ -480,10 +480,7 @@ export function makeListings(
       if (!attribute.required && !attribute.onCard && from.happens(0.08))
         continue;
       const value = written
-        ? exampleValue(written, which, {
-            currency: market.currency,
-            today: now,
-          })
+        ? exampleValue(written, which, about)
         : attributeValue(chance, attribute, about);
       if (value !== undefined) attributes[attribute.name] = value;
     }
