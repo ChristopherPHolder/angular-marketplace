@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/selling/inventory/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/processes/util": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
