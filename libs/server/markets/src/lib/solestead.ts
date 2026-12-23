@@ -15,8 +15,8 @@ import {
   HOW_IT_WORKS,
   LANDING,
   greeting,
-  labelled,
   section,
+  sections,
 } from './page-parts';
 import { cleanShop } from './presets';
 
@@ -90,10 +90,35 @@ export const solestead: MarketDefinition = {
       },
     ],
     pages: {
-      [LANDING]: greeting({
-        title: 'Sneakers, checked by hand',
-        text: 'Pairs from collectors and small shops. We look at each one before it goes to you.',
-      }),
+      [LANDING]: {
+        slots: {
+          ...greeting({
+            title: 'Sneakers, checked by hand',
+            text: 'Pairs from collectors and small shops. We look at each one before it goes to you.',
+          }).slots,
+          main: [
+            // Who comes back wants to know where their pair is.
+            {
+              ...section('columns', [
+                'orders/history/latest-order',
+                'discovery/saved/favourites-strip',
+              ]),
+              when: { signedIn: true },
+            },
+            section('stack', ['discovery/categories/category-grid']),
+            section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', ['discovery/collections/collection-grid']),
+          ],
+          extra: [
+            section('stack', ['discovery/landing/trust-strip']),
+            // With an account, news is among the preferences.
+            {
+              ...section('stack', ['discovery/landing/newsletter-signup']),
+              when: { signedIn: false },
+            },
+          ],
+        },
+      },
       [DETAILS]: {
         template: 'two-columns',
         slots: {
@@ -106,10 +131,21 @@ export const solestead: MarketDefinition = {
             ]),
           ],
           main: [
-            section('accordion', [
-              labelled('About this pair', 'listing/details/description'),
-              labelled('Details', 'listing/details/specifications'),
-              labelled('Reviews', 'listing/reviews/review-list'),
+            sections('accordion', [
+              {
+                ...section('stack', [
+                  'listing/details/description',
+                  'listing/details/specifications',
+                ]),
+                label: 'About this pair',
+              },
+              {
+                ...section('stack', [
+                  'listing/reviews/rating-summary',
+                  'listing/reviews/review-list',
+                ]),
+                label: 'Reviews',
+              },
             ]),
           ],
         },
