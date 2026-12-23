@@ -3321,6 +3321,7 @@
       "@marketplace/orders/returns/widget-return-eligibility": [
         "./libs/orders/returns/widget-return-eligibility/src/index.ts"
       ],
+      "@marketplace/orders/server": ["./libs/orders/server/src/index.ts"],
       "@marketplace/orders/warranties/data-access": [
         "./libs/orders/warranties/data-access/src/index.ts"
       ],
@@ -4034,6 +4035,27 @@
       "@marketplace/selling/inventory/widget-stock-alerts": [
         "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
+      "@marketplace/selling/offers-received/data-access": [
+        "./libs/selling/offers-received/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/feature-answer-an-offer": [
+        "./libs/selling/offers-received/feature-answer-an-offer/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/feature-offers-received": [
+        "./libs/selling/offers-received/feature-offers-received/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/feature-shell": [
+        "./libs/selling/offers-received/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/testing": [
+        "./libs/selling/offers-received/testing/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/util": [
+        "./libs/selling/offers-received/util/src/index.ts"
+      ],
+      "@marketplace/selling/offers-received/widget-new-offers": [
+        "./libs/selling/offers-received/widget-new-offers/src/index.ts"
+      ],
       "@marketplace/selling/onboarding/data-access": [
         "./libs/selling/onboarding/data-access/src/index.ts"
       ],
@@ -4054,6 +4076,30 @@
       ],
       "@marketplace/selling/onboarding/widget-setup-checklist": [
         "./libs/selling/onboarding/widget-setup-checklist/src/index.ts"
+      ],
+      "@marketplace/selling/overview/data-access": [
+        "./libs/selling/overview/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/overview/feature-seller-home": [
+        "./libs/selling/overview/feature-seller-home/src/index.ts"
+      ],
+      "@marketplace/selling/overview/feature-shell": [
+        "./libs/selling/overview/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/overview/testing": [
+        "./libs/selling/overview/testing/src/index.ts"
+      ],
+      "@marketplace/selling/overview/ui": [
+        "./libs/selling/overview/ui/src/index.ts"
+      ],
+      "@marketplace/selling/overview/util": [
+        "./libs/selling/overview/util/src/index.ts"
+      ],
+      "@marketplace/selling/overview/widget-sales-today": [
+        "./libs/selling/overview/widget-sales-today/src/index.ts"
+      ],
+      "@marketplace/selling/overview/widget-to-do-list": [
+        "./libs/selling/overview/widget-to-do-list/src/index.ts"
       ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
       "@marketplace/selling/promotions/data-access": [
@@ -4080,6 +4126,30 @@
       "@marketplace/selling/registration": [
         "./libs/selling/registration/src/index.ts"
       ],
+      "@marketplace/selling/repricing/data-access": [
+        "./libs/selling/repricing/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/feature-price-suggestions": [
+        "./libs/selling/repricing/feature-price-suggestions/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/feature-pricing-rules": [
+        "./libs/selling/repricing/feature-pricing-rules/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/feature-shell": [
+        "./libs/selling/repricing/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/testing": [
+        "./libs/selling/repricing/testing/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/ui": [
+        "./libs/selling/repricing/ui/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/util": [
+        "./libs/selling/repricing/util/src/index.ts"
+      ],
+      "@marketplace/selling/repricing/widget-price-suggestion": [
+        "./libs/selling/repricing/widget-price-suggestion/src/index.ts"
+      ],
       "@marketplace/selling/reputation/data-access": [
         "./libs/selling/reputation/data-access/src/index.ts"
       ],
@@ -4101,13 +4171,73 @@
       "@marketplace/selling/reputation/widget-reputation-score": [
         "./libs/selling/reputation/widget-reputation-score/src/index.ts"
       ],
+      "@marketplace/selling/returns-received/data-access": [
+        "./libs/selling/returns-received/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/feature-return-decision": [
+        "./libs/selling/returns-received/feature-return-decision/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/feature-returns-to-handle": [
+        "./libs/selling/returns-received/feature-returns-to-handle/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/feature-shell": [
+        "./libs/selling/returns-received/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/testing": [
+        "./libs/selling/returns-received/testing/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/util": [
+        "./libs/selling/returns-received/util/src/index.ts"
+      ],
+      "@marketplace/selling/returns-received/widget-open-returns": [
+        "./libs/selling/returns-received/widget-open-returns/src/index.ts"
+      ],
       "@marketplace/selling/sales/data-access": [
         "./libs/selling/sales/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/sales/feature-sale": [
+        "./libs/selling/sales/feature-sale/src/index.ts"
+      ],
+      "@marketplace/selling/sales/feature-sales": [
+        "./libs/selling/sales/feature-sales/src/index.ts"
+      ],
+      "@marketplace/selling/sales/feature-shell": [
+        "./libs/selling/sales/feature-shell/src/index.ts"
       ],
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/selling/sales/util": [
+        "./libs/selling/sales/util/src/index.ts"
+      ],
+      "@marketplace/selling/sales/widget-open-sales": [
+        "./libs/selling/sales/widget-open-sales/src/index.ts"
+      ],
+      "@marketplace/selling/sales/widget-sales-chart": [
+        "./libs/selling/sales/widget-sales-chart/src/index.ts"
+      ],
       "@marketplace/selling/server": ["./libs/selling/server/src/index.ts"],
+      "@marketplace/selling/shipping/data-access": [
+        "./libs/selling/shipping/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/feature-shell": [
+        "./libs/selling/shipping/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/feature-shipping-labels": [
+        "./libs/selling/shipping/feature-shipping-labels/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/feature-shipping-profiles": [
+        "./libs/selling/shipping/feature-shipping-profiles/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/testing": [
+        "./libs/selling/shipping/testing/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/util": [
+        "./libs/selling/shipping/util/src/index.ts"
+      ],
+      "@marketplace/selling/shipping/widget-labels-to-print": [
+        "./libs/selling/shipping/widget-labels-to-print/src/index.ts"
+      ],
       "@marketplace/selling/shopfront/data-access": [
         "./libs/selling/shopfront/data-access/src/index.ts"
       ],

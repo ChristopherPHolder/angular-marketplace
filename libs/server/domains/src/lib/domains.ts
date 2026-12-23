@@ -526,7 +526,12 @@ export const domains: readonly Domain[] = [
     view: 'selling.overview.view',
     manage: 'selling.overview.manage',
     isAlwaysOn: false,
-    uses: ['selling/sales', 'selling/inventory'],
+    uses: [
+      'selling/sales',
+      'selling/inventory',
+      'selling/offers-received',
+      'selling/returns-received',
+    ],
     pages: ['seller-home'],
   },
   {
@@ -571,7 +576,7 @@ export const domains: readonly Domain[] = [
     view: 'selling.repricing.view',
     manage: 'selling.repricing.manage',
     isAlwaysOn: false,
-    uses: ['selling/inventory'],
+    uses: ['selling/sales'],
     pages: ['pricing-rules', 'price-suggestions'],
   },
   {

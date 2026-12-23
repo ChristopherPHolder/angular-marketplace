@@ -4,6 +4,15 @@ import { moduleGuard } from '@marketplace/core/modules/data-access';
 
 export const domains: Routes = [
   {
+    path: 'overview',
+    canMatch: [moduleGuard('selling/overview')],
+    data: { domainPermission: 'selling.overview.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/overview/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'onboarding',
     canMatch: [moduleGuard('selling/onboarding')],
     loadChildren: () =>
@@ -24,6 +33,22 @@ export const domains: Routes = [
     data: { domainPermission: 'selling.inventory.view' },
     loadChildren: () =>
       import('@marketplace/selling/inventory/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'sales',
+    canMatch: [moduleGuard('selling/sales')],
+    data: { domainPermission: 'selling.sales.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/sales/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'repricing',
+    canMatch: [moduleGuard('selling/repricing')],
+    data: { domainPermission: 'selling.repricing.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/repricing/feature-shell').then(
         (m) => m.routes,
       ),
   },
@@ -51,6 +76,33 @@ export const domains: Routes = [
     data: { domainPermission: 'selling.reputation.view' },
     loadChildren: () =>
       import('@marketplace/selling/reputation/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'shipping',
+    canMatch: [moduleGuard('selling/shipping')],
+    data: { domainPermission: 'selling.shipping.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/shipping/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'returns-received',
+    canMatch: [moduleGuard('selling/returns-received')],
+    data: { domainPermission: 'selling.returns-received.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/returns-received/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'offers-received',
+    canMatch: [moduleGuard('selling/offers-received')],
+    data: { domainPermission: 'selling.offers-received.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/offers-received/feature-shell').then(
         (m) => m.routes,
       ),
   },
