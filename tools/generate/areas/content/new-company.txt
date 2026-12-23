@@ -1,0 +1,940 @@
+# rentals/home | rental | cancelled,returned | Everything that is rented out, from the request to the return.
+my rentals | What you have out, what is booked next, and what is back.
+rental record | What was taken, until when, and what it costs.
+start a rental | +rental | Start the rental | The rental is started. | Say who takes what, and until when.
+rental desk | What goes out today, what comes back, and who is late.
+  * Before you hand over: Check the deposit and the papers of the renter. Both are on the record.
+extend a rental | ask | Ask for more time | We check whether it is free and tell you today. | Keep it a little longer, if nobody else has booked it.
+  Extension: Rental number!; New last day!~date; Why you need it longer~long
+# rentals/fleet-of-assets | asset | available,workshop,retired | The things that can be rented, and how busy they are.
+rentable assets | Every machine, car and room that can be rented.
+rentable asset | Its state, where it stands, and when it is free.
+add a rentable asset | +asset | Add it | It can be booked now. | Describe something you want to rent out.
+utilisation | Which assets earn their place, and which only stand around.
+  * Reading it: An asset out half of the days usually pays for itself. Look twice at those below a quarter.
+set maintenance buffers | settings | Save the buffers | The buffers are saved. | Time kept free between two rentals, to check and clean.
+  Buffers: Hours free after a return~number 0-72; Full service after how many rentals~number 1-200; Block weekends for service~yes
+# rentals/rate-plans | rate-card | active,retired | What a day, a week and a month cost.
+rental rates | Every rate, and which assets it applies to.
+rental rate | The prices in it, its discounts, and since when it counts.
+create a rental rate | +rate-card | Create the rate | The rate is ready to use. | Set the price for a day, and what longer costs less.
+rate performance | Which rates bring bookings, and which scare people away.
+  * Compare fairly: Look at the same season a year ago. Summer and winter rarely behave alike.
+add seasonal prices | ask | Add the season | The season is noted. It counts for new bookings. | Charge differently in the weeks when everybody wants the same thing.
+  Season: Name of the season!; First day!~date; Last day!~date; Change in percent!~number -50-200
+# rentals/availability-calendar | booking | confirmed,declined,cancelled,missed | What is free, what is taken, and when.
+reservations ahead | The coming reservations, soonest first.
+reservation | Who booked, for which days, and what they pay.
+reserve an asset | +booking | Reserve | It is reserved for you. | Hold something for the days you need it.
+occupancy | How full the coming weeks are.
+  * Gaps of one day: A single free day between two bookings seldom sells. Offer it to the renter before.
+block dates | ask | Block these days | The days are blocked. | Keep an asset off the calendar, for repairs or your own use.
+  Block: Which asset?!; From!~date; Until!~date; Reason!~choice Repair/Own use/Inspection/Other
+# rentals/handovers | rental | returned,cancelled | The moment something changes hands.
+handovers today | Who picks up today, and what has to be ready.
+handover record | Condition, pictures, fuel and meter at the handover.
+record a handover | ask | Save the handover | The handover is on record. | Note the condition while the renter stands next to you.
+  Handover: Rental number!; Meter reading~number 0-1000000; Fuel or charge~choice Full/Three quarters/Half/Low
+  Condition: Visible damage~long; Renter has checked it with you!~yes
+handover punctuality | Whether people pick up and bring back on time.
+  * Peak hour: Most waiting happens early in the morning. Spread pickups over the first three hours.
+report missing parts | ask | Report it | Noted. We hold it against the rental. | A key, a cable or a whole attachment did not come back.
+  Missing: Rental number for the part!; What is missing?!; Can the asset still be rented?~choice Yes/No/Only partly
+# rentals/damage | claim | decided,withdrawn,waiting-for-buyer | Damage found, what it costs, and who pays.
+damage reports | Every report of damage, open ones first.
+damage report | What happened, the pictures, and where the claim stands.
+report damage | +claim | Send the report | The report is filed. | Describe what broke, with pictures if you have them.
+damage cost | What damage costs, by asset and by month.
+  * Same spot again: When one part breaks often, the fault may be in the design. Ask the maker.
+charge for damage | ask | Send the charge | The renter gets the charge with the pictures. | Bill the renter for what insurance does not cover.
+  Charge: Damage report number!; Amount to charge!~number 1-100000; Explanation for the renter!~long
+# rentals/deposits | payment | refunded,paid | Money held until the asset is back and well.
+deposits held | All deposits you hold right now.
+deposit | How much, how it was paid, and when it goes back.
+take a deposit | ask | Take the deposit | The deposit is held. | Secure a rental before the keys leave the desk.
+  Deposit: Rental number!; Sum to hold!~number 10-50000; How it is paid!~choice Card/Bank transfer/Cash
+deposit overview | How much is held, and how long it usually stays.
+  * Return quickly: Renters remember a slow refund longer than a good car. Release on the day of the check-in.
+release a deposit | ask | Release it | The money is on its way back. | Give back all of it, or keep a part and say why.
+  Release: Deposit reference!; Amount you keep~number 0-50000; Reason for keeping it~long
+# rentals/late-returns | rental | returned,cancelled | Rentals that should be back and are not.
+late rentals | What is overdue, longest first.
+late case | How late it is, what was said so far, and the fee.
+send a late reminder | ask | Send the reminder | The reminder is out. | A friendly word usually brings things back the same day.
+  Reminder: Rental with the late return!; How to reach the renter!~choice E-mail/Text message/Phone; Your message~long
+lateness trends | When and where returns run late.
+  * Look at the day: Returns due on a Sunday evening run late more often. Move them to Monday morning.
+waive a late fee | ask | Waive the fee | The fee is dropped. | Let it go when there was a good reason.
+  Waiver: Late rental number!; Why no fee?!~choice Our mistake/Illness/Traffic or weather/Loyal customer
+# rentals/renter-checks | certificate | valid,rejected,expired | Making sure the renter may drive or operate it.
+renter checks | Licences and papers waiting to be looked at.
+renter check | What was sent in, and whether it is enough.
+submit renter documents | ask | Submit them | Thank you. We check them within one working day. | Send your licence and address once, and rent without delay.
+  Renter: Name on the licence!; Licence number!; Valid until!~date; Link to a scan!~link
+approval rates | How many renters pass, and why others do not.
+  * Most refusals: An expired licence is the usual cause. Remind regular renters a month ahead.
+set renter requirements | settings | Save the rules | The rules are saved. | Decide what somebody must show before they rent.
+  Requirements: Youngest age~number 16-99; Years holding the licence~number 0-20; Ask for proof of address~yes
+# rentals/delivery-runs | route | driving,finished,cancelled | Bringing rentals to people and fetching them again.
+rental deliveries | The runs planned for delivery and pickup.
+rental delivery | The stops, the times, and what is on board.
+schedule a delivery run | +route | Schedule the run | The run is planned. | Put deliveries and pickups on one trip.
+delivery load | How full the drivers and vans are this week.
+  * Pair the trips: A van that delivers can fetch a return on the way back. Plan both at once.
+assign a driver | ask | Assign | The driver has the run. | Give a run to somebody who is free and may drive the van.
+  Assignment: Run name!; Driver!; Vehicle plate
+# rentals/long-term | contract | signed,ended,cancelled | Rentals that last months, with a contract.
+rental agreements | Agreements running now and those about to end.
+rental agreement | Term, monthly rate, and what is included.
+draft a long rental | +contract | Save the draft | The draft is saved. | Write down the terms before anybody signs.
+agreement value | What the agreements bring each month, and when they end.
+  * Renewals: Talk to the renter two months before the end. Later, they have usually decided.
+swap an asset | ask | Request the swap | We arrange the exchange and tell you the day. | Replace the asset in a running agreement with another one.
+  Swap: Agreement number!; Asset to return!; Replacement wanted!; Preferred day~date
+# rentals/asset-returns | rental | returned | Checking assets back in and getting them ready.
+assets to check in | What is due back and not yet looked at.
+check-in record | What came back, in which state, and what is owed.
+check in an asset | ask | Check it in | It is back in. | Look over the asset and close the rental.
+  Check-in: Rental being closed!; Meter at return~number 0-1000000; State!~choice Fine/Needs cleaning/Damaged
+turnaround time | How long from return until it can go out again.
+  * The slow step: Cleaning is usually where assets wait. Book it at the time of the return.
+schedule cleaning | ask | Book the cleaning | The cleaning is on the list. | Get an asset ready for the next renter.
+  Cleaning: Asset to clean!; Needed by!~date; How thorough?~choice Quick wipe/Full clean/Deep clean
+
+# helpdesk/home | case | open,waiting,solved,closed | Every question customers ask, until it is answered.
+ticket queue | Tickets that wait for an answer, most urgent first.
+ticket file | The whole story of one request, and what was promised.
+log a ticket | +case | Log the ticket | The ticket is in the queue. | Write down a request that came by phone or in person.
+desk today | How the desk stands this morning.
+  * First things first: Answer what is close to breaking its promise, then what is oldest.
+change tickets in bulk | ask | Apply to all | The tickets are changed. | Move many tickets at once after an outage or a campaign.
+  Which: Ticket numbers!~long
+  Change: New state!~choice Open/Waiting/Solved; Note for the history
+# helpdesk/queues | role | | Who takes which kind of question.
+support queues | The queues, and how much waits in each.
+support queue | Who works on it, and what lands there.
+create a queue | ask | Create the queue | The queue is ready. | Give a topic its own line and its own people.
+  Queue: Queue name!; Topic!~choice Account/Order/Payment/Listing/Other; Longest wait in hours~number 1-168
+queue balance | Where work piles up and where hands are free.
+  * Move people, not tickets: Lending an agent for an afternoon is faster than passing tickets on.
+route by skill | settings | Save the routing | The routing is saved. | Send each ticket to somebody who knows the subject.
+  Routing: Match the language of the customer~yes; Tickets per agent at once~number 1-50; If nobody fits~choice Wait/Give to anyone/Tell the lead
+# helpdesk/agents | user | active,blocked | The people who answer.
+support agents | Everybody who works tickets, and whether they are on.
+support agent | Their queues, skills and open tickets.
+invite an agent | ask | Send the invitation | The invitation is sent. | Bring a new colleague to the desk.
+  Agent: Full name!; Work address!~email; First queue~choice Orders/Payments/Accounts/General
+agent workload | Who carries how much right now.
+  * Not a race: Count the hard tickets too. Ten quick answers can weigh less than one complaint.
+set agent skills | settings | Save the skills | The skills are saved. | Say what each person can handle, so routing finds them.
+  Skills: Agent name; Languages spoken; Handles refunds~yes; Level~choice Learning/Confident/Expert
+# helpdesk/sla | policy | published,retired | How quickly customers hear from us.
+service promises | The promises we make, by urgency.
+service promise | Response and solving times, and for whom they count.
+define a service promise | +policy | Save the promise | The promise is in force. | Say how soon a ticket is answered and solved.
+promise attainment | How often we kept our word.
+  * Near misses: A promise kept with minutes to spare is a warning. Watch those as well.
+set business hours | settings | Save the hours | The hours are saved. | The clock of a promise runs only while the desk is open.
+  Hours: Opens at~time; Closes at~time; Open on Saturdays~yes; Holidays we follow~choice National/Regional/None
+# helpdesk/macros | message-template | active,paused,archived | Answers written once and used often.
+saved replies | Ready answers, grouped by subject.
+saved reply | The text, when to use it, and how often it was.
+write a saved reply | +message-template | Save the reply | The reply is saved. | Turn an answer you keep typing into one click.
+reply usage | Which replies help, and which nobody picks.
+  * Still true: Read the ten most used once a quarter. Prices and rules change under them.
+organise reply folders | settings | Save the folders | The folders are saved. | Keep replies where agents will look for them.
+  Folders: Folder for new replies; Show unused replies last~yes; Sort by~choice Name/Use/Date changed
+# helpdesk/knowledge | article | published,archived,draft | Help texts customers can read themselves.
+knowledge articles | Every help text, with its state.
+knowledge article | The text, its topic, and whether it helped.
+draft an article | +article | Save the draft | The draft is saved. | Write down an answer so nobody has to ask again.
+deflection | How many questions an article answered before a ticket was opened.
+  * Read the searches: What people search for and do not find is your next article.
+flag an outdated article | ask | Flag it | Thank you. An editor will look. | Tell the editors that a text is no longer right.
+  Flag: Title of the article!; What is wrong?!~long
+# helpdesk/calls | conversation | archived,open | Phone calls, what was said, and who calls back.
+call log | Calls in and out, newest first.
+call record | Who called, about what, and what was agreed.
+log a call | ask | Save the call | The call is logged. | Note a call while it is fresh in your mind.
+  Call: Caller!; Phone number~phone; Direction!~choice Incoming/Outgoing; What was said!~long
+call volume | When the phone rings most.
+  * Staff the peak: Mondays before noon are busy almost everywhere. Keep meetings away from them.
+schedule a callback | ask | Plan the callback | The callback is planned. | Promise a time, and keep it.
+  Callback: Who to call!; Number to dial!~phone; Day of the call!~date; Time~time
+# helpdesk/live-chat | conversation | archived,blocked,open | Questions answered while the customer waits.
+chat sessions | Chats going on and just finished.
+chat transcript | Everything written in one chat.
+configure chat hours | settings | Save the hours | The chat hours are saved. | Show the chat only when somebody is there to answer.
+  Hours: Chat opens at~time; Chat closes at~time; Offer a message form outside~yes; Chats per agent~number 1-10
+chat load | How many chats run at once, hour by hour.
+  * Waiting feels long: After a minute people leave. Add a helper before the peak starts.
+write a greeting | settings | Save the greeting | The greeting is saved. | The first words a visitor reads in the chat.
+  Greeting: Welcome text; Text while nobody is free; Ask for the order number first~yes
+# helpdesk/satisfaction | form | open,closed,archived | What customers thought of the help.
+survey answers | Surveys and the answers they gathered.
+survey answer | What one customer scored and wrote.
+design a satisfaction survey | +form | Save the survey | The survey is saved. | Ask a few short questions after a ticket is solved.
+satisfaction trend | Whether people are happier than last month.
+  * Read the words: A score says that something is wrong. The comment says what.
+follow up a bad score | ask | Record the follow-up | Noted on the ticket. | Call or write when somebody left unhappy.
+  Follow-up: Ticket number!; What you did!~choice Called/Wrote/Offered a voucher/Nothing possible; Notes~long
+# helpdesk/escalations | case | open,waiting,solved,closed | Tickets that need more than the desk can give.
+escalations | Tickets passed up, with their owners.
+escalation | Why it was raised, who owns it, and the next step.
+escalate a ticket | ask | Escalate | It is passed on. The owner is told. | Hand a ticket to somebody with more say.
+  Escalation: Ticket to escalate!; Reason!~choice Legal/Money/Repeated contact/Angry customer/Technical; What you tried~long
+escalation causes | Why tickets climb, and how often.
+  * Fix the source: The same cause three weeks in a row belongs to the team that makes it.
+assign an owner | ask | Assign | The escalation has an owner. | Every raised ticket needs one name.
+  Owner: Escalated ticket number!; Person responsible!; Update the customer by~date
+# helpdesk/problem-records | incident | working,resolved | One fault behind many tickets.
+known problems | Faults under watch, and their workarounds.
+known problem | Symptoms, cause, workaround and linked tickets.
+record a known problem | +incident | Record the problem | The problem is on record. | Write it down once, so every agent answers the same.
+problem impact | How many customers each fault touches.
+  * Workaround first: Customers rarely need the cause. They need a way to carry on today.
+link tickets to a problem | ask | Link them | The tickets are linked. | Tie tickets to their fault, and answer them together.
+  Link: Problem title!; Numbers of the tickets!~long
+# helpdesk/desk-settings | business-rule | testing,live,off | Forms and rules that shape how tickets arrive.
+ticket forms | The forms and rules in use.
+ticket form | What a form asks and which rules follow it.
+build a ticket form | ask | Build the form | The form is ready to publish. | Ask the right questions before the ticket is opened.
+  Form: Form title!; For which topic?!~choice Account/Order/Payment/Listing/Other; Questions, one per line!~long
+field completion | Which questions people answer, and which they skip.
+  * Short wins: Each extra field loses some people. Keep what an agent truly uses.
+add a ticket rule | +business-rule | Add the rule | The rule runs from now on. | Set urgency or queue by itself when a ticket matches.
+
+# projects/home | project | running,paused,done,cancelled | Every project, its state and its people.
+projects | What is running, what waits, and what is done.
+project page | Goal, team, dates and where it stands.
+start a project | +project | Start the project | The project is set up. | Name it, give it a goal and an owner.
+project portfolio | All projects at a glance, and where trouble is.
+  * Too many at once: A team with five projects finishes none quickly. Pause before you add.
+archive projects | ask | Archive them | The projects are put away. | Clear finished work out of the daily view.
+  Archive: Project names!~long; Keep their tasks readable~yes
+# projects/boards | task | doing,waiting,done,cancelled | Tasks in columns, so everybody sees what is next.
+work boards | Every board and its open tasks.
+work board | One task with its steps and who has it.
+create a board | ask | Create the board | The board is ready. | A place for one team to line up its work.
+  Board: Board name!; Team!; Columns~choice Simple three/With review/Custom
+flow overview | How tasks move, and where they stick.
+  * Waiting is work too: A full waiting column means somebody owes an answer. Chase it.
+set work limits | settings | Save the limits | The limits are saved. | Cap how much is started, so more gets finished.
+  Limits: Tasks in progress per person~number 1-20; Tasks in review~number 1-50; Warn when exceeded~yes
+# projects/milestones | goal | at-risk,reached,dropped | The dates a project must hit.
+milestones | Upcoming milestones, soonest first.
+milestone | What has to be true by then, and how far along it is.
+plan a milestone | +goal | Plan it | The milestone is on the plan. | Name a date and what will be finished by it.
+roadmap | The milestones of all projects on one line.
+  * Leave air: Two releases in the same week share the same testers. Spread them.
+move a milestone | ask | Move the date | The new date is set and the team is told. | Change a date openly, and say why.
+  Move: Milestone name!; New date!~date; What caused the change?!~choice Scope/People/Supplier/Priority
+# projects/resources | user | active,blocked | Who is free, who is booked, and on what.
+team capacity | The team, and how booked everybody is.
+person's allocation | Which projects take how much of their week.
+book a person | ask | Book them | The booking is made. | Reserve somebody's time for a project.
+  Booking: Person!; Project!; First week!~date; Hours a week!~number 1-40
+utilisation | How much of the available time is planned.
+  * Not to the brim: Plan four days of five. The fifth goes on questions and surprises.
+request a skill | ask | Send the request | The resource leads have your request. | Ask for somebody who can do what your team cannot.
+  Need: Skill needed!; For which project?!; From when~date; For how many weeks~number 1-52
+# projects/time-on-projects | time-entry | approved,rejected | Hours spent, checked and added up.
+project hours | Entries by person and project.
+hour record | What was done, when, and for how long.
+log project hours | +time-entry | Log the hours | The hours are recorded. | Note your time while you still remember it.
+hours by project | Where the time went this month.
+  * Small chunks: Hours entered daily are closer to the truth than those written on Friday.
+approve project hours | ask | Approve | The hours are approved. | Check a week of entries before it is billed.
+  Approval: Person whose week it is!; Week starting!~date; Remarks~long
+# projects/risks | case | open,waiting,closed | What might go wrong, and what we do about it.
+risk register | Risks by project, the worst first.
+risk | What could happen, how likely, and who watches it.
+raise a risk | +case | Raise it | The risk is on the register. | Say what worries you before it happens.
+risk heatmap | Likelihood against damage, across projects.
+  * Old risks: A risk unchanged for months is either gone or ignored. Decide which.
+plan a mitigation | ask | Save the plan | The mitigation is planned. | Set out what you will do to lower a risk.
+  Mitigation: Risk number!; Action!~long; Who does it!; By when~date
+# projects/change-requests | form | open,closed,archived | Asking to change what was agreed.
+project changes | Requests and their decisions.
+project change | What should change, why, and what it costs.
+request a change | ask | Send the request | Your request goes to the project lead. | Propose a change to scope, date or budget.
+  Change: Affected project!; What should change?!~long; Why now?!~long
+  Effect: Extra days~number 0-365; Extra cost~number 0-10000000
+change impact | What approved changes have added up to.
+  * Small ones count: Ten tiny changes move a date as surely as one large one.
+decide on a change | ask | Record the decision | The decision is recorded. | Accept, decline or send back.
+  Decision: Request title!; Outcome!~choice Accept/Decline/Needs more detail; Reasoning~long
+# projects/project-budgets | budget | active,closed,archived | What a project may spend, and what it has.
+project budgets | Every budget with what is left.
+project budget | Planned, spent and still to come.
+set a project budget | +budget | Set the budget | The budget is set. | Give a project an amount and a warning line.
+burn rate | How fast the money goes, against the time passed.
+  * Early warning: Half spent at a third of the time needs a talk this week, not next month.
+reforecast a project | ask | Send the forecast | The new forecast is noted. | Say what you now expect to spend in all.
+  Forecast: Budget title!; Expected total!~number 0-100000000; What changed?!~long
+# projects/meetings | document | final,archived,review | Meetings, their notes and what was decided.
+meetings | Notes of past meetings and agendas of coming ones.
+meeting record | Who came, what was said, what was decided.
+plan a meeting | ask | Plan the meeting | The meeting is planned. | Set an agenda before you invite anybody.
+  Meeting: Meeting title!; Day!~date; Starts at~time; Agenda!~long
+meeting load | How many hours go into meetings.
+  * Without an agenda: If nobody can name the question, send a note instead.
+record decisions | ask | Save the decisions | They are on record. | Write down what was settled and who acts.
+  Decisions: Meeting it was!; What was decided!~long; Who follows up
+# projects/templates | project | | Proven starting points for new work.
+project templates | Projects ready to be copied.
+project template | The phases and tasks it brings along.
+make a project template | ask | Make the template | The template is saved. | Turn a project that went well into a pattern.
+  Template: Source project!; Template name!; Include task owners~yes
+template results | Whether projects from templates finish better.
+  * Prune it: Delete the steps every team skips. A short template gets followed.
+start from a template | ask | Start | The project is created from the template. | Get a whole plan in one step.
+  Start: Template to use!; New project name!; Start date!~date
+# projects/vendors-on-projects | supplier | approved,paused,blocked | Outside firms working on projects.
+project vendors | Vendors engaged, and on which work.
+project vendor | Contacts, record and current work.
+engage a vendor | ask | Send the engagement | The vendor is asked. | Bring in a firm for a piece of a project.
+  Engagement: Vendor name!; Work to be done!~long; Budget agreed~number 0-10000000; Wanted by~date
+vendor spend | What goes to outside firms, by project.
+  * One basket: A single vendor on every project is a risk of its own.
+accept a deliverable | ask | Accept it | The acceptance is recorded. | Confirm that what you ordered has arrived and works.
+  Acceptance: Deliverable!; Delivering vendor!; Verdict!~choice Accepted/Accepted with notes/Sent back
+# projects/lessons | article | published,draft,archived | What teams learned, kept for the next one.
+lessons learned | Lessons from finished and running projects.
+lesson | What happened and what to do next time.
+record a lesson | +article | Save the lesson | The lesson is saved. | Write it while the memory is fresh.
+recurring themes | What keeps coming up across projects.
+  * Act on it: A lesson noted three times is a process to change, not to note again.
+propose an improvement | ask | Propose it | Your idea is with the process owners. | Turn a lesson into a change to how we work.
+  Proposal: Idea in one line!; What it would fix!~long; Who should own it
+
+# planning/home | plan | offered,retired | The rounds in which demand, stock and money are agreed.
+planning cycles | Past and running cycles.
+planning cycle | Its steps, deadlines and what is still open.
+open a planning cycle | +plan | Open the cycle | The cycle is open. | Set the period and the dates for every step.
+planning overview | Where this cycle stands.
+  * Lock on time: A plan changed every week is no plan. Agree a cut-off and keep it.
+lock a cycle | ask | Lock it | The cycle is locked. | Freeze the figures so buying can start.
+  Lock: Cycle name!; Note to the teams~long; I have checked the open points!~yes
+# planning/demand | metric | | What we expect to sell.
+demand forecasts | Forecasts by item and period.
+item forecast | The expected sales, and what happened before.
+override a forecast | ask | Override | Your figure replaces the calculated one. | Correct a forecast when you know something the numbers do not.
+  Override: Item number!; Week of the override!~date; Expected units!~number 0-1000000; Why?!~long
+forecast accuracy | How close we were.
+  * Bias matters: Always too high costs stock. Always too low costs sales. Watch the direction.
+add an event effect | ask | Add the effect | The event is part of the forecast. | Holidays, campaigns and fairs move demand.
+  Event: Event name!; Starts!~date; Ends!~date; Lift in percent!~number -90-500
+# planning/supply | purchase-order | approved,ordered,cancelled | Getting goods in before they are needed.
+supply plans | Orders planned and on the way.
+supply plan | Lines, supplier and arrival date.
+propose purchases | ask | Make a proposal | The proposal is ready to review. | Let the forecast suggest what to buy.
+  Proposal: Weeks to cover!~number 1-52; Supplier to include; Respect minimum order~yes
+inbound coverage | Whether what is coming meets what is expected.
+  * Late is normal: Plan with the real delivery time, not the promised one.
+expedite supply | ask | Ask to expedite | The supplier is asked to hurry. | Push an order that will arrive too late.
+  Urgency: Purchase order number!; Needed at the latest!~date; Pay extra for speed~yes
+# planning/inventory-targets | goal | at-risk,reached,dropped | How much stock each item should have.
+stock targets | Targets by item and place.
+stock target | The level wanted, and the level there is.
+set a stock target | +goal | Set the target | The target is set. | Say how much should lie on the shelf.
+target adherence | Where stock sits above or below target.
+  * Both ways cost: Too much ties up money, too little loses sales. Red in either direction.
+apply targets in bulk | ask | Apply | The targets are applied. | Set the same rule for a whole group of items.
+  Rule: Category name!; Days of cover!~number 1-365; Overwrite existing targets~yes
+# planning/open-to-buy | budget | active,closed,archived | How much money is still free for buying.
+buying budgets | Budgets by category and season.
+buying budget | Planned, committed and still open.
+allocate buying budget | +budget | Allocate | The money is set aside. | Give a category its share for the season.
+open to buy | What can still be ordered this month.
+  * Hold some back: Keep a tenth for the surprise that always sells.
+move budget between categories | ask | Move it | The budget is moved. | Shift money to where demand has gone.
+  Transfer: From category!; To category!; Sum to move!~number 1-10000000; Reason~long
+# planning/markdowns | price-list | active,expired | Lowering prices so old stock sells.
+markdown plans | Planned and running price cuts.
+markdown plan | Which items, by how much, and when.
+plan a markdown | +price-list | Save the plan | The markdown is planned. | Choose the goods and the depth of the cut.
+sell-through | How much of what we bought has sold.
+  * Early and small: A small cut in time often beats a deep one at the end.
+approve a markdown | ask | Approve it | The new prices go live on the date. | Check the margin before prices change.
+  Approval: Markdown plan name!; Goes live!~date; Remarks for the shops~long
+# planning/new-products | item | review,approved,retired | Bringing new goods in with no history to lean on.
+product introductions | New items and how far they are.
+product introduction | Launch date, first order and comparable items.
+forecast a new product | ask | Save the estimate | The estimate is saved. | Guess well, using something similar.
+  Estimate: New item name!; Similar item!; First month units!~number 0-1000000; Confidence~choice Low/Medium/High
+launch accuracy | How first guesses compared with sales.
+  * Watch week two: The first week is curiosity. The second tells you what to reorder.
+pick a comparable item | ask | Pick it | The comparison is set. | Choose the older item whose history fits best.
+  Comparison: Item being launched!; Older item!; What they share~choice Price level/Audience/Season/All of these
+# planning/capacity | store | open,on-a-break,closed | Room and hands in warehouses and shops.
+capacity plans | Every site and how full it will be.
+capacity plan | Space, hours and limits of one site.
+plan warehouse capacity | ask | Save the plan | The plan is saved. | Say what a site can take in the coming months.
+  Site: Warehouse name!; Month!~date; Pallet places~number 0-100000; Staff hours a week~number 0-10000
+space outlook | When each site runs out of room.
+  * Before the season: Racks fill in autumn. Book overflow while it is still cheap.
+reserve overflow space | ask | Reserve it | We ask for the space and confirm. | Rent extra room for a peak.
+  Overflow: Near which site?!; From date!~date; To date!~date; Pallets needed!~number 1-10000
+# planning/scenarios | experiment | running,paused,finished | Trying a decision on paper first.
+what-if scenarios | Scenarios built so far.
+what-if scenario | Its assumptions and what comes out.
+build a scenario | ask | Build it | The scenario is calculated. | Change an assumption and see what follows.
+  Scenario: Scenario name!; What changes?!~choice Demand/Price/Lead time/Capacity; By how many percent!~number -100-500
+scenario comparison | Scenarios side by side.
+  * One thing at a time: Change two assumptions and you cannot tell which made the difference.
+adopt a scenario | ask | Adopt it | The plan now follows this scenario. | Make the chosen version the real plan.
+  Adoption: Name of the scenario!; Why this one?!~long
+# planning/supplier-collaboration | supplier | approved,paused | Telling suppliers what is coming, and hearing what they can do.
+shared forecasts | Suppliers and what we have shared.
+shared forecast | What they see, and what they promised.
+share a forecast | ask | Share it | The supplier can see it now. | Give a supplier a look ahead.
+  Share: Supplier to share with!; Months ahead!~number 1-24; Include prices~yes; Cover note~long
+commitment coverage | How much of the need suppliers have promised.
+  * Say when unsure: An honest range helps a supplier more than a precise wrong figure.
+record a supplier commitment | ask | Record it | The commitment is on record. | Note what a supplier agreed to deliver.
+  Commitment: Committing supplier!; Item promised!; Units promised!~number 1-10000000; By which date!~date
+# planning/lead-times | metric | | How long goods take to arrive.
+lead times | Measured lead times by supplier.
+lead time record | Promised against actual.
+adjust a lead time | ask | Adjust | Planning uses the new time. | Set what planners should count on.
+  Lead time: Supplier concerned!; Item group; Days from order to door!~number 1-400
+lead time trends | Whether deliveries get slower.
+  * Creeping delays: Two days more each quarter goes unnoticed until the shelf is empty.
+flag a disruption | ask | Flag it | The planners are warned. | A strike, a storm or a closed port.
+  Disruption: What happened?!; Who is affected!~long; Expected extra days~number 0-365
+# planning/allocation-planning | stock-item | available,checking,blocked | Deciding which shop gets how much.
+store allocations | What each shop holds.
+store allocation | Quantity, place and what is on order.
+plan a store allocation | ask | Plan it | The allocation is planned. | Split a delivery between shops.
+  Split: Item to allocate!; Units available!~number 1-1000000; Share by~choice Past sales/Equal parts/Shop size
+allocation balance | Where stock is piling up and where it is short.
+  * Move before you buy: Another shop may have what this one lacks.
+transfer between stores | ask | Order the transfer | The transfer is ordered. | Send goods from a shop with too much.
+  Transfer: Item moving!; Sending shop!; Receiving shop!; How many units!~number 1-100000
+
+# facilities/home | task | doing,waiting,done,cancelled | Repairs and jobs around the buildings.
+work orders | Jobs that are open, urgent ones first.
+work order | What is wrong, where, and who is on it.
+raise a work order | +task | Raise it | The work order is raised. | Something broke. Say what and where.
+facilities today | What the crew has on its plate today.
+  * Safety jumps the queue: Anything that can hurt somebody goes to the top, whatever its age.
+assign work orders | ask | Assign them | The crew is told. | Hand several jobs to somebody at once.
+  Assignment: Work order numbers!~long; Technician!; Done by~date
+# facilities/equipment | asset | available,workshop,retired | What the buildings run on.
+equipment | Machines and installations, with their places.
+equipment record | Maker, age, location and service history.
+register equipment | +asset | Register it | The equipment is registered. | Put a new machine on the books.
+equipment age | What is old and due for replacing.
+  * Plan the big ones: Lifts and boilers take months to replace. Start before they fail.
+transfer equipment | ask | Record the move | The new place is recorded. | Move a machine to another room or site.
+  Move: Equipment tag!; New location!; Day of the move~date
+# facilities/preventive | plan | offered,retired | Service before things break.
+maintenance schedules | What is serviced how often.
+maintenance schedule | Tasks, interval and next due date.
+create a maintenance schedule | +plan | Create it | The schedule is running. | Set what is checked and how often.
+schedule compliance | How many services happened on time.
+  * Small neglect: A skipped filter change shows up later as a broken compressor.
+skip a service | ask | Skip it | The service is skipped, with your reason. | Leave one visit out, and say why.
+  Skip: Schedule name!; Planned day!~date; Reason!~choice Not in use/Replaced soon/Contractor unavailable
+# facilities/contractors | supplier | approved,paused,blocked | Outside tradespeople we call.
+contractors | Who we can call, and for what.
+contractor profile | Trades, contacts and past work.
+approve a contractor | ask | Approve | The contractor may be booked. | Check insurance and papers before the first job.
+  Check: Contractor name!; Insurance valid until!~date; Trade!~choice Electrical/Plumbing/Heating/Cleaning/Building
+contractor performance | Who comes on time and fixes it first.
+  * Ask the team: The people who let them in know the most.
+book a contractor | ask | Book the visit | The request is sent. | Ask a firm to come for a job.
+  Visit: Firm!; Job description!~long; Preferred date~date; Urgent~yes
+# facilities/spaces | asset | available,workshop,retired | Rooms people can book and use.
+rooms and spaces | All rooms, with size and state.
+space | Seats, equipment and when it is free.
+book a room | ask | Book it | The room is yours. | Find a free room for your meeting.
+  Room: Room name!; Day!~date; From!~time; Until!~time; People~number 1-500
+space usage | Which rooms are used and which stand empty.
+  * Booked but empty: Release rooms nobody enters within a quarter of an hour.
+report a space problem | ask | Report it | The facilities team has it. | A lamp, a chair or the heating.
+  Problem: Which room?!; What is wrong?!~long
+# facilities/energy | metric | | Power, heat and water, read and compared.
+meter readings | Meters and their latest figures.
+meter | Consumption over time.
+record a reading | ask | Save the reading | The reading is saved. | Type in what the meter shows today.
+  Reading: Meter number!; Value shown!~number 0-100000000; Read on!~date
+energy use | How much each site uses.
+  * Nights tell the truth: What runs at three in the morning is usually waste.
+set a saving goal | ask | Set the goal | The goal is set. | Decide how much to use less.
+  Goal: Site!; Cut in percent!~number 1-90; Reach it by!~date
+# facilities/safety-walks | task | doing,done,cancelled | Walking through and writing down hazards.
+safety inspections | Rounds planned and finished.
+safety inspection | What was checked and what was found.
+run a safety inspection | ask | Finish the round | The inspection is saved. | Tick through the checks on your way round.
+  Round: Building!; Fire exits are clear~yes; Extinguishers are in date~yes; Findings~long
+findings overview | Open findings by building.
+  * Photo helps: A picture shows the next person exactly where to look.
+close a finding | ask | Close it | The finding is closed. | Confirm that a hazard has been removed.
+  Closure: Finding number!; What was done!~long; Checked on site!~yes
+# facilities/keys-and-badges | asset | available,retired | Who can open which door.
+access badges | Badges and keys, with their holders.
+access badge | Holder, doors and history.
+issue a badge | ask | Issue it | The badge is active. | Give somebody access to the doors they need.
+  Badge: Holder name!; Badge number!; Access level!~choice Office/Warehouse/Everywhere; Valid until~date
+badge holdings | How many badges are out, and who has several.
+  * Leavers: Collect badges on the last day. Old ones are the weak door.
+report a lost badge | ask | Block it | The badge is blocked. | Say so at once, and it stops opening doors.
+  Lost: Number on the badge!; Last seen~date; Where you may have lost it
+# facilities/visitors-log | user | active,blocked | Guests who come and go.
+visitor passes | People expected and on site.
+visitor pass | Host, times and purpose.
+register a visitor | ask | Register them | A pass is ready at reception. | Announce a guest before they arrive.
+  Visitor: Guest name!; Company of the guest; Day of visit!~date; Host!
+visitor traffic | How many guests come, and when.
+  * Fire drill: The list of who is inside matters most when the alarm sounds.
+sign a visitor out | ask | Sign out | The visit is closed. | Note that a guest has left.
+  Departure: Visitor name!; Pass returned!~yes; Left at~time
+# facilities/cleaning | task | doing,done,cancelled | Keeping rooms clean, round by round.
+cleaning rounds | Rounds for today and this week.
+cleaning round | Rooms, steps and who does it.
+plan a cleaning round | +task | Plan it | The round is planned. | List the rooms and when they are done.
+round completion | How many rounds were finished.
+  * After events: Add a round when rooms were full. The usual one is not enough.
+report a spill | ask | Call for help | Somebody is on the way. | Something on the floor that somebody could slip on.
+  Spill: Where is it?!; What is it?!~choice Water/Oil/Chemical/Food/Other; Is the area closed off~yes
+# facilities/spare-supplies | requisition | approved,rejected,ordered,cancelled | Bulbs, soap and spare parts.
+facility supplies | Requests for supplies and their state.
+supply item | What was asked for, how many, and why.
+request supplies | +requisition | Send the request | Your request is with the approver. | Ask for what the cupboard lacks.
+supply consumption | What gets used up, and how fast.
+  * Two weeks: Keep a fortnight of the common things. More only gathers dust.
+reorder supplies | ask | Reorder | The order is prepared. | Top up what runs low.
+  Reorder: Article!; Quantity!~number 1-10000; Deliver to!
+# facilities/building-incidents | incident | working,resolved | Leaks, fires, break-ins and the like.
+building incidents | What happened, newest first.
+building incident | Timeline, damage and actions taken.
+report an incident | +incident | Report it | The incident is logged. | Say what happened while the details are clear.
+incident trends | Where trouble repeats.
+  * Near misses: Report the close calls. They are the free warnings.
+record a follow-up | ask | Save the follow-up | Added to the incident. | Note what was done afterwards.
+  Follow-up: Incident title!; Action taken!~long; Insurer informed~yes
+
+# quality/home | task | doing,done,cancelled | Problems found in goods and how they are handled.
+quality findings | Findings that need somebody.
+quality finding | What was seen, where, and what happens next.
+record a finding | +task | Record it | The finding is recorded. | Write down a flaw the moment you see it.
+quality overview | Open findings and how old they are.
+  * Old ones smell: A finding open for a month has usually found no owner.
+assign findings | ask | Assign | The owners are told. | Give each finding to a person.
+  Hand-over: Finding numbers!~long; Owner!; Answer expected by~date
+# quality/inspection-plans | plan | offered,retired | What to check, and how closely.
+inspection plans | Plans by product group.
+inspection plan | Checks, limits and sample size.
+write an inspection plan | +plan | Save the plan | The plan is saved. | List the checks an inspector runs.
+inspection coverage | Which goods have a plan and which slip through.
+  * Start with risk: Children's things and electrics first. Plain cloth can wait.
+sample size rules | settings | Save the rules | The sampling rules are saved. | How many pieces to check from a delivery.
+  Sampling: Small lots, pieces~number 1-500; Large lots, percent~number 1-100; Double after a rejection~yes
+# quality/incoming | shipment | delivered,returned | Checking goods as they arrive.
+incoming inspections | Deliveries waiting to be checked.
+incoming inspection | What came and what the checks showed.
+inspect a delivery | ask | Save the result | The result is recorded. | Check a sample before goods go on the shelf.
+  Delivery: Delivery number!; Pieces checked!~number 1-10000; Pieces faulty!~number 0-10000; Verdict!~choice Accept/Accept with notes/Reject
+acceptance rate | How much passes on first check.
+  * By supplier: One weak supplier can hide in a good average.
+reject a batch | ask | Reject it | The supplier will be told. | Send back goods that fail.
+  Rejection: Rejected delivery!; Fault found!~long; Want replacement~yes
+# quality/nonconformities | incident | working,resolved | Goods that do not meet the standard.
+nonconformities | Cases of goods out of specification.
+nonconformity | The fault, the stock affected and the decision.
+report a nonconformity | +incident | Report it | It is logged and held. | Say what does not match, and set the goods aside.
+defect pareto | The few faults that make most of the trouble.
+  * Fix the top three: They usually account for most returns.
+decide what to do with stock | ask | Record the decision | The stock is marked. | Rework, return, sell as second or scrap.
+  Disposition: Nonconformity title!; Decision!~choice Rework/Return to supplier/Sell as second/Scrap; Pieces concerned~number 1-100000
+# quality/corrective-actions | task | doing,waiting,done,cancelled | Fixing the cause so it does not return.
+corrective actions | Actions underway and overdue.
+corrective action | Root cause, steps and proof.
+open a corrective action | +task | Open it | The action is open. | Name the cause and what will change.
+action effectiveness | Whether fixed faults stayed fixed.
+  * Wait before praise: Check again after three deliveries, not after one.
+verify an action | ask | Verify | The verification is recorded. | Look for proof that the change works.
+  Proof: Action title!; Did the fault return?!~choice No/Once/Often; Evidence~long
+# quality/audits-supplier | report | published,archived | Visiting suppliers to see how they work.
+supplier audits | Audits planned and done.
+supplier audit | Scope, score and findings.
+plan a supplier audit | ask | Plan the audit | The audit is planned. | Choose who to visit and what to look at.
+  Audit: Supplier to audit!; Visit date!~date; Focus!~choice Quality system/Working conditions/Environment/Traceability
+audit results | Scores across suppliers.
+  * Announce most: A surprise visit has its place, but improvement starts with a shared agenda.
+record audit findings | ask | Save the findings | The findings are on file. | Write up what you saw at the site.
+  Findings: Audited supplier!; Score out of 100!~number 0-100; What must improve~long
+# quality/lab-tests | certificate | valid,expired,rejected | Tests done by laboratories.
+test reports | Reports, valid and expiring.
+test report | What was tested, against what, with which result.
+request a lab test | ask | Request the test | The lab has your request. | Send a sample for testing.
+  Sample: Article to test!; Test for!~choice Chemicals/Electrical safety/Fire/Strength; Needed by~date
+test pass rate | How often samples pass.
+  * Expiry: A passed test from years ago says little about today's batch.
+upload a test result | ask | Upload | The result is added. | File the report the laboratory sent.
+  Result: Tested article!; Laboratory!; Passed~yes; Link to the report!~link
+# quality/standards | policy | published,retired | The rules products must meet.
+product standards | Standards we follow, by product group.
+product standard | What it asks and where it applies.
+adopt a standard | +policy | Adopt it | The standard is in force. | Add a rule that products must meet from now on.
+standard coverage | Which products are covered by which rules.
+  * Law changes: Note the date a new rule starts, and count back for old stock.
+assess a gap | ask | Save the assessment | The gap is noted. | Compare what we do with what the standard asks.
+  Gap: Standard name!; What is missing?!~long; Effort~choice Small/Medium/Large
+# quality/complaint-analysis | case | open,solved,closed | What customers say is wrong with products.
+quality complaints | Complaints about goods.
+quality complaint | What the customer saw and what came of it.
+link a complaint to a product | ask | Link it | The complaint is linked. | Tie a complaint to the item it is about.
+  Link: Complaint number!; Article number!; Batch if known
+complaint rate | Complaints per hundred sold.
+  * A sudden rise: Check the newest batch first.
+start an investigation | ask | Start it | The investigation is opened. | Dig into a pattern before more goods go out.
+  Investigation: Product in question!; Why look closer?!~long; Stop sales meanwhile~yes
+# quality/batch-tracing | stock-movement | done,cancelled | Where each batch came from and went.
+batches | Movements of batches in and out.
+batch record | Quantity, places and dates.
+register a batch | ask | Register it | The batch is registered. | Give incoming goods a number you can follow.
+  Batch: Batch number!; Item it holds!; Quantity received!~number 1-1000000; Best before~date
+batch spread | Which shops and buyers a batch reached.
+  * Practice: Trace one batch a month, before you have to do it in a hurry.
+quarantine a batch | ask | Quarantine | The batch is blocked everywhere. | Stop every piece of a batch from being sold.
+  Quarantine: Batch to block!; Reason for blocking!~long; Tell the shops now~yes
+# quality/authentication-lab | item | review,approved,retired | Checking that goods are genuine.
+items to authenticate | Things waiting for an expert.
+authentication result | What was examined and what was concluded.
+record an authentication | ask | Record the result | The verdict is recorded. | Say whether the piece is real, and how you know.
+  Verdict: Item reference!; Result!~choice Genuine/Not genuine/Cannot tell; What you checked!~long
+authenticity rate | How much of what arrives is genuine.
+  * Two pairs of eyes: Let a second expert see anything costly.
+issue an authenticity card | ask | Issue it | The card is ready to print. | A card that goes with a genuine piece.
+  Card: Genuine item!; Name of the expert!; Date of examination!~date
+# quality/photo-standards | media-asset | ready,rejected,archived | Pictures that show goods truthfully.
+photo reviews | Pictures to check.
+photo review | The picture and what is wrong or right.
+set photo guidelines | settings | Save the guidelines | The guidelines are saved. | What a good product picture looks like here.
+  Guidelines: Smallest width in pixels~number 300-8000; Plain background required~yes; Pictures per listing~number 1-20
+photo compliance | How many pictures meet the rules.
+  * Show the flaw: A scratch in the picture saves a return later.
+ask for new photos | ask | Send the request | The seller is asked. | Ask a seller to take better pictures.
+  Request: Listing or picture name!; What to improve!~choice Sharper/Better light/More sides/Show the damage
+
+# sustainability/home | goal | at-risk,reached,dropped | Work that shrinks the footprint, and whether it does.
+sustainability initiatives | Initiatives and their goals.
+initiative | Aim, owner and progress so far.
+start an initiative | +goal | Start it | The initiative is on the list. | Name what you want to reduce, and by when.
+footprint overview | The footprint this year against the goal.
+  * Measure first: Without a starting figure nobody can show a cut.
+report progress | ask | Report | Your update is saved. | Say how far an initiative has come.
+  Progress: Initiative name!; Percent done!~number 0-100; What helped or hindered~long
+# sustainability/emissions | metric | | Greenhouse gases, source by source.
+emission records | Figures by source.
+emission record | How one figure was worked out.
+add activity data | ask | Add it | The data is counted in. | Fuel, power or distance that leads to emissions.
+  Activity: Source!~choice Electricity/Gas/Diesel/Flights/Freight; Amount used!~number 0-100000000; Month of use!~date
+emissions by source | Where the largest share comes from.
+  * Estimates: Mark what is guessed. Replace it with a measurement when you can.
+upload a utility bill | ask | Upload | The bill is filed for counting. | A bill is the best proof of what was used.
+  Bill: Link to the bill!~link; Supplier of the utility; Period ending!~date
+# sustainability/product-footprint | certificate | valid,expired | What each product costs the climate.
+product footprints | Declared footprints.
+product footprint | Value, method and proof.
+declare a footprint | ask | Declare it | The footprint is recorded. | State the footprint of an item and how it was found.
+  Declaration: Product number!; Kilograms of CO2!~number 0-1000000; Method!~choice Measured/Supplier data/Industry average
+footprint coverage | How many products have a figure.
+  * Big sellers first: A hundred items often make up most of the total.
+compare materials | ask | Compare | Here is what we found. | See what a change of material would mean.
+  Materials: Current material!; Alternative material!; Weight in grams~number 1-1000000
+# sustainability/green-claims | certificate | valid,rejected,expired,revoked | Saying only what we can prove.
+environmental claims | Claims made, and their proof.
+environmental claim | The wording, the evidence and until when it holds.
+substantiate a claim | ask | Send the evidence | The claim is up for review. | Attach proof before a green word goes on a listing.
+  Claim: Exact wording!; Evidence link!~link; Valid until!~date
+claim compliance | Which claims lack proof or are running out.
+  * Vague words: Eco and green mean nothing alone. Say what and how much.
+withdraw a claim | ask | Withdraw | The claim is taken off. | Remove a claim that no longer holds.
+  Withdrawal: Claim wording!; Why it no longer holds!~long
+# sustainability/packaging-footprint | report | published,archived | What we wrap goods in, and how much.
+packaging materials | Packaging returns and their figures.
+packaging material | Weights and recycled share.
+record packaging weights | ask | Save the weights | The weights are saved. | Note what each material weighs.
+  Weights: Material!~choice Cardboard/Plastic/Glass/Metal/Wood; Kilograms used!~number 0-10000000; Quarter ending!~date
+recycled content | How much of our packaging had a former life.
+  * Less first: The lightest parcel beats the greenest one.
+file a packaging return | ask | File it | The return is filed. | The yearly statement to the authorities.
+  Return: Country of sale!; Year reported!~number 2000-2100; Total tonnes!~number 0-1000000; Figures are checked!~yes
+# sustainability/circular | order | paid,shipped,cancelled,returned | Taking used goods back and selling them again.
+trade-in offers | Trade-ins and the orders that came of them.
+trade-in offer | What is offered and on what terms.
+make a trade-in offer | ask | Send the offer | The offer is sent. | Put a price on something a customer wants to give back.
+  Trade-in: Customer name!; What they bring back!; Credit offered!~number 1-100000; Valid until~date
+circular revenue | Money made from goods on their second life.
+  * Grade honestly: A buyer forgives wear that was described.
+accept a traded item | ask | Accept it | The item is taken in. | Check what arrived and give the credit.
+  Intake: Offer reference!; Condition on arrival!~choice Like new/Good/Worn/Broken; Notes on the item~long
+# sustainability/supplier-footprint | form | open,closed,archived | Asking suppliers for their figures.
+supplier disclosures | Questionnaires sent and answered.
+supplier disclosure | What was asked and what came back.
+request a disclosure | ask | Send the questionnaire | The supplier has been asked. | Ask for emissions and policies.
+  Request: Supplier asked!; Year covered!~number 2000-2100; Answer by!~date
+disclosure rate | How many suppliers answered.
+  * Make it short: Ten questions answered beat fifty ignored.
+score a disclosure | ask | Save the score | The score is recorded. | Judge how complete and believable an answer is.
+  Score: Supplier scored!; Points out of ten!~number 0-10; Gaps noticed~long
+# sustainability/offsets | payment | paid,cancelled | Paying for reductions elsewhere, after our own.
+offset purchases | Offsets bought.
+offset purchase | Project, amount and certificate.
+buy offsets | ask | Order offsets | The order is placed. | Buy certificates for what we could not avoid.
+  Purchase: Tonnes of CO2!~number 1-1000000; Kind of project!~choice Forest/Renewables/Soil/Removal; Highest price per tonne~number 1-1000
+offset balance | Bought, retired and still held.
+  * Cut first: An offset does not undo a habit. Reduce, then balance the rest.
+retire offsets | ask | Retire them | They are retired and cannot be used again. | Count certificates against a year, once and for good.
+  Retirement: Certificate serial!; Tonnes retired!~number 1-1000000; Against which year!~number 2000-2100
+# sustainability/low-impact-delivery | business-rule | live,off | Delivery choices that are easier on the air.
+green delivery options | Options and the rules behind them.
+green delivery option | Who sees it and on what conditions.
+add a green option | +business-rule | Add it | The option is offered from now on. | Offer a slower or cleaner way to deliver.
+green option uptake | How often buyers choose it.
+  * Default wins: People keep what is preselected. Choose it with care.
+reward slower delivery | settings | Save the reward | The reward is saved. | Thank buyers who can wait.
+  Reward: Days of patience~number 1-14; Voucher value~number 0-50; Show the savings at checkout~yes
+# sustainability/repairability | document | final,archived,review | Helping things last longer.
+repair information | Repair guides and parts lists.
+repair sheet | How it comes apart and which parts fit.
+publish repair information | ask | Publish | The information goes out for review. | Share how to fix a product.
+  Guide: Product name!; Link to the manual!~link; Skill needed~choice Anyone/Handy/Professional
+repairability scores | How easy our products are to fix.
+  * Glue is the enemy: Screws can be opened. Glued cases are rarely repaired.
+add spare part links | ask | Add them | The links are added. | Show where to get the part that breaks.
+  Parts: Repairable product!; Part name!; Shop address!~link
+# sustainability/waste | metric | | What is thrown away and where it goes.
+waste records | Waste figures by site.
+waste record | Weight and fate over time.
+log waste | ask | Log it | The weight is logged. | Weigh it before it leaves.
+  Load: Site of origin!; Waste type!~choice Paper/Plastic/Food/Electronics/Mixed; Weight in kilograms!~number 0-1000000
+diversion rate | The share kept out of landfill.
+  * Sort at source: Mixed bins are seldom sorted later.
+book a waste collection | ask | Book it | The collector is asked. | Have containers emptied or bulky waste fetched.
+  Collection: Pickup address!; Pickup day!~date; Containers~number 1-100
+# sustainability/disclosures | report | published,archived | The yearly account to authorities and the public.
+sustainability disclosures | Disclosures and their state.
+disclosure | Sections, figures and sign-off.
+draft a disclosure | ask | Create the draft | The draft is started. | Set up a report for a year and a standard.
+  Report: Title of the disclosure!; Reporting year!~number 2000-2100; Framework!~choice European rules/Global standard/Voluntary
+disclosure readiness | Which data points are still missing.
+  * Proof for each: An auditor asks where a figure came from. Keep the answer with it.
+assign a data point | ask | Assign it | The person is asked for it. | Make somebody responsible for one figure.
+  Data point: Figure wanted!; Person who provides it!; Due on!~date
+
+# treasury/home | bank-transaction | matched,ignored | Accounts, what moves through them, and what is left.
+bank accounts | Movements on our accounts.
+bank account | One movement with its parties and purpose.
+open a bank account | ask | Request the account | The request is with finance. | Ask for a new account at one of our banks.
+  Account: Purpose of the account!; Currency!~choice Euro/Dollar/Pound/Franc; Who may sign!
+cash position | What we hold today.
+  * Morning check: Look before the first payment run, not after.
+move money | ask | Prepare the transfer | The transfer is prepared for release. | Shift funds between our own accounts.
+  Transfer: From account!; To account!; Sum!~number 1-100000000; Value date~date
+# treasury/cash-forecast | plan | offered,retired | What will come in and go out.
+cash forecasts | Forecasts by period.
+cash forecast | Expected balance, week by week.
+adjust a forecast | ask | Adjust | The forecast is updated. | Correct a week when you know better.
+  Adjustment: Forecast name!; Week concerned!~date; Change in amount!~number -10000000-10000000; Why~long
+runway | How long the money lasts.
+  * Worst case too: Plan for your largest customer paying a month late.
+add an expected payment | ask | Add it | It is part of the forecast. | Note money you know will move.
+  Expected: Payer or payee!; Due date!~date; Amount expected!~number 0-100000000; Direction!~choice Coming in/Going out
+# treasury/payment-approvals | payment | authorized,paid,cancelled | A second look before money leaves.
+payments to release | Payments waiting for approval.
+payment release | Amount, recipient and approvals so far.
+create a payment batch | ask | Create the batch | The batch is waiting for approval. | Gather due payments and send them for release.
+  Batch: Batch title!; Pay items due by!~date; Highest single amount~number 1-10000000
+release overview | What is waiting, and for whom.
+  * Four eyes: The one who enters a payment never releases it.
+reject a payment | ask | Reject | The payment is stopped. | Hold back a payment that looks wrong.
+  Rejection: Payment reference!; Why stop it?!~choice Wrong amount/Wrong account/Not due/Suspicious
+# treasury/credit-risk | company | active,paused,ended | How far we trust customers to pay later.
+credit files | Companies we give credit to.
+credit file | Limit, exposure and payment habits.
+assess credit | ask | Save the assessment | The assessment is filed. | Look at a customer before giving them credit.
+  Assessment: Customer company!; Requested limit!~number 0-10000000; Rating!~choice Strong/Fair/Weak; Sources used~long
+exposure by customer | Who owes us the most.
+  * Concentration: One customer above a fifth of the total deserves a talk.
+change a credit limit | ask | Change it | The new limit applies. | Raise or lower what a customer may owe.
+  Limit: Company concerned!; New limit!~number 0-10000000; Reason for the change!~long
+# treasury/collections-agency | invoice | paid,cancelled | Debts handed to a collector.
+collection cases | Invoices in collection.
+collection case | What is owed and what has been recovered.
+hand over a debt | ask | Hand it over | The agency has the case. | Give up chasing alone and ask a collector.
+  Debt: Invoice number!; Agency!; Last reminder sent~date; Note for the collector~long
+recovery figures | How much comes back.
+  * Age kills: A debt older than a year is rarely paid in full.
+record a repayment plan | ask | Record the plan | The plan is on file. | Note agreed instalments.
+  Plan: Debtor name!; Monthly instalment!~number 1-1000000; First payment on!~date; Number of instalments!~number 1-120
+# treasury/chargebacks | claim | decided,withdrawn | Card payments taken back.
+chargebacks | Disputes from banks and card networks.
+chargeback file | The dispute, the deadline and the evidence.
+answer a chargeback | ask | Send the answer | The answer goes to the bank. | Contest or accept, before the deadline.
+  Answer: Chargeback number!; Position!~choice Contest/Accept; Our account of it!~long
+chargeback ratio | Disputes per hundred payments.
+  * Stay low: Card networks fine shops whose ratio climbs.
+add evidence | ask | Attach it | The evidence is added. | A delivery note, a message or a signature helps.
+  Evidence: Dispute number!; Kind!~choice Proof of delivery/Messages/Signature/Refund record; Link to the file!~link
+# treasury/payment-providers | partner | active,paused,ended | Companies that move our customers' money.
+payment providers | Providers in use.
+payment provider | Methods, fees and contacts.
+add a payment provider | ask | Add it | The provider is being set up. | Bring a new way to pay.
+  Provider: Provider name!; Method offered!~choice Card/Bank transfer/Wallet/Instalments; Fee in percent~number 0-20; Contact address~email
+provider costs | What each provider takes.
+  * Read the small fees: Chargeback and currency charges often exceed the headline rate.
+change payment routing | settings | Save the routing | The routing is saved. | Say which provider handles which payments.
+  Routing: Primary provider; Fallback provider; Switch when one fails~yes
+# treasury/loans | contract | signed,ended | Money borrowed and on what terms.
+credit facilities | Loans and credit lines.
+credit facility | Limit, drawn amount, rate and end date.
+record a facility | +contract | Record it | The facility is on record. | Enter a new loan or credit line.
+debt overview | What we owe and when it falls due.
+  * Covenants: Check the bank's conditions every quarter, not at year end.
+draw on a facility | ask | Request the drawing | The request is sent to the bank. | Take money from an agreed credit line.
+  Drawing: Facility name!; Amount to draw!~number 1-100000000; Needed on!~date
+# treasury/guarantees | document | final,expired,archived | Promises a bank makes on our behalf.
+bank guarantees | Guarantees issued and their end dates.
+bank guarantee | Beneficiary, amount and term.
+request a guarantee | ask | Ask the bank | The request is sent. | Ask a bank to stand behind an obligation.
+  Guarantee: Beneficiary!; Amount guaranteed!~number 100-100000000; Expires on!~date; What it secures!~long
+guarantee exposure | How much is guaranteed in all.
+  * Get them back: An expired guarantee still costs fees until it is returned.
+release a guarantee | ask | Ask for release | The bank is asked to release it. | The obligation is met, so close it.
+  Release: Guarantee number!; Obligation fulfilled!~yes; Beneficiary's confirmation link~link
+# treasury/currency-conversion | bank-transaction | matched,ignored | Changing one currency into another.
+conversions | Currency movements.
+conversion record | Amounts, rate and day.
+convert currency | ask | Request the conversion | The conversion is ordered. | Change money at the rate of the day.
+  Conversion: Sell amount!~number 1-100000000; From currency!~choice Euro/Dollar/Pound/Franc; Into!~choice Euro/Dollar/Pound/Franc
+conversion cost | What changing money costs us.
+  * Spread: The fee is often hidden in the rate. Compare with the middle rate.
+set auto conversion | settings | Save the rule | The rule is saved. | Convert foreign income by itself.
+  Rule: Convert above this balance~number 0-10000000; Run every~choice Day/Week/Month; Keep foreign accounts for payments~yes
+# treasury/fraud-payments | abuse-report | investigating,action-taken,dismissed | Payments that look wrong.
+flagged payments | Reports of suspect payments.
+flagged payment | Why it was flagged and what was done.
+review a payment | ask | Record the review | The review is recorded. | Decide whether a flagged payment is honest.
+  Review: Suspect payment reference!; Outcome!~choice Genuine/Fraud/Ask the buyer; Signs you saw~long
+fraud losses | What fraud has cost.
+  * False alarms: Every honest buyer blocked is a sale lost. Count those too.
+write a payment rule | ask | Submit the rule | The rule is up for review. | Flag or block payments that match a pattern.
+  Rule: Name of the rule!; Flag amounts above~number 1-1000000; Action!~choice Flag/Hold/Block
+# treasury/period-close | task | doing,waiting,done | Closing the books at the end of a month.
+close checklists | Close tasks and their state.
+close task | What must be done, by whom, by when.
+add a close task | +task | Add it | The task is on the list. | Put a step on the month-end list.
+close progress | How far the close has come.
+  * Same order: A fixed sequence stops people waiting for each other.
+sign off a period | ask | Sign off | The period is closed. | Confirm that the month is complete.
+  Sign-off: Period ending on!~date; All accounts are reconciled!~yes; Remarks~long
+
+# field-service/home | booking | confirmed,completed,cancelled,missed | Visits to customers, from request to done.
+service visits | Visits coming up and past.
+service visit | When, where, what for and how it went.
+request a visit | +booking | Request it | We confirm a time shortly. | Say what needs doing and when suits you.
+visits overview | Today's and this week's visits.
+  * Confirm the day before: A short message saves many empty trips.
+reschedule visits | ask | Move the visits | The new times are sent out. | Move visits when somebody is ill or a van breaks down.
+  Change: Visit numbers!~long; New day!~date; Tell the customers~yes
+# field-service/dispatch | route | driving,finished,cancelled | Who goes where, in which order.
+dispatch board | Routes of the day.
+dispatch slot | Stops, times and technician.
+assign a visit | ask | Assign it | The technician has the visit. | Put a visit onto somebody's route.
+  Visit: Visit reference!; Technician chosen!; Arrival time~time
+dispatch load | How full each technician's day is.
+  * Travel counts: Group by district before you fill the hours.
+swap technicians | ask | Swap | The routes are exchanged. | Exchange two people's work for a day.
+  Swap: First technician!; Second technician!; Day affected!~date
+# field-service/technicians | user | active,invited,blocked | The people who do the work on site.
+technicians | Technicians and where they work.
+technician profile | Skills, certificates and visits.
+add a technician | ask | Add them | An invitation is on its way. | Set up a new colleague with their trades.
+  Technician: Name of the technician!; Contact e-mail!~email; Main trade!~choice Electrical/Plumbing/Appliances/Network
+skill coverage | Which skills are thin on the ground.
+  * Cover holidays: One person with a rare skill is a gap waiting to happen.
+record a certification | ask | Record it | The certificate is on file. | Note a licence somebody earned.
+  Certificate: Holder!; Certificate title!; Expires~date; Scan link~link
+# field-service/service-catalog | plan | offered,retired | What we offer to do, and for how much.
+service packages | Packages customers can book.
+service package | What is included and how long it takes.
+create a service package | +plan | Create it | The package is saved. | Bundle work, parts and time into one offer.
+package sales | Which packages sell.
+  * Fixed price: Customers book faster when they know the total.
+set visit durations | settings | Save the times | The durations are saved. | How long each kind of job needs.
+  Minutes: Installation~number 15-600; Repair~number 15-480; Inspection~number 10-240
+# field-service/site-surveys | form | open,closed,archived | Looking at a place before the work.
+site surveys | Surveys and their answers.
+site survey | What was measured and noted.
+fill in a site survey | ask | Save the survey | The survey is saved. | Note what the installer will need to know.
+  Place: Site address!; Floor~number -3-80; Lift available~yes
+  Findings: Power supply!~choice Adequate/Needs upgrade/Unknown; Obstacles~long
+survey outcomes | How many surveys lead to jobs.
+  * Measure twice: A wrong wall length costs a second visit.
+attach site photos | ask | Attach them | The photos are with the survey. | Pictures tell the installer what words cannot.
+  Photos: Survey reference!; Link to the pictures!~link; What they show
+# field-service/installation-jobs | task | doing,waiting,done,cancelled | Setting things up at the customer.
+installations | Installation jobs and their state.
+installation job | Steps, parts and sign-off.
+plan an installation | +task | Plan it | The installation is planned. | List the work and the date.
+first-time fix rate | Jobs finished in one visit.
+  * Right parts: Most second visits are for something left in the warehouse.
+sign off an installation | ask | Sign off | The job is signed off. | The customer confirms that it works.
+  Sign-off: Job number!; Name of the customer!; Works as agreed!~yes; Remarks~long
+# field-service/parts-on-van | stock-item | available,checking,blocked | What each van carries.
+van stock | Parts in the vans.
+van stock record | Quantity, reserved and reorder level.
+restock a van | ask | Restock | The parts are being picked. | Fill a van before its next round.
+  Restock: Van plate!; Parts needed!~long; Ready by~date
+parts usage | Which parts go fastest.
+  * Fewer kinds: A van full of rare parts has no room for common ones.
+transfer parts | ask | Transfer | The transfer is recorded. | Pass parts from one van to another.
+  Transfer: From van!; To van!; Part!; How many!~number 1-1000
+# field-service/service-contracts | contract | signed,ended,cancelled | Ongoing care for a yearly fee.
+service contracts | Contracts running and ending.
+service contract | Cover, term and visits used.
+sell a service contract | +contract | Save the contract | The contract is saved. | Offer regular care for a customer's installation.
+contract renewals | Which contracts end soon.
+  * Early offer: Write two months ahead, with the visits they actually used.
+log an entitlement visit | ask | Log it | The visit is counted. | Count a visit the contract covers.
+  Entitlement: Contract number!; Visit date!~date; Work done~long
+# field-service/quotes-on-site | quote | offered,accepted,declined,expired | Prices given at the customer's door.
+on-site quotes | Quotes made during visits.
+on-site quote | Items, total and whether it was accepted.
+quote on site | +quote | Make the quote | The quote is ready to show. | Price extra work while you stand in front of it.
+upsell value | What extra work adds.
+  * No pressure: Explain what can wait. Customers come back to those who do.
+collect a signature | ask | Confirm | The acceptance is recorded. | The customer agrees to the price on the spot.
+  Signature: Quote title!; Signed by!; Agrees to the price!~yes
+# field-service/visit-payments | invoice | paid,cancelled,open | Getting paid for visits.
+visit invoices | Invoices for visits.
+visit invoice | Lines, tax and whether paid.
+take payment on site | ask | Take the payment | The payment is recorded. | Settle the bill before you leave.
+  Payment: Invoice to settle!; Amount received!~number 1-1000000; Method used!~choice Card/Cash/Bank transfer
+collection rate | How much is paid on the day.
+  * Say the price early: Surprises are what go unpaid.
+apply a call-out fee | ask | Apply it | The fee is added. | Charge for a trip that found nothing to fix or nobody home.
+  Fee: Visit number!; Fee amount!~number 1-1000; Why it applies!~choice Nobody home/No fault found/Outside hours
+# field-service/customer-ratings | review | published,hidden,rejected | What customers thought of the visit.
+visit ratings | Ratings of visits.
+visit rating | Score, words and our answer.
+rate a visit | ask | Send your rating | Thank you for telling us. | Say how the technician did.
+  Rating: Visit you mean!; Stars!~number 1-5; What went well or badly~long
+rating trends | Whether visits are getting better.
+  * Praise travels: Pass good words to the technician by name.
+answer a rating | ask | Post the answer | Your answer is sent for publishing. | Reply calmly, and offer a way to put it right.
+  Reply: Rating title!; Your reply!~long
+# field-service/remote-help | conversation | open,archived | Fixing things without driving there.
+remote sessions | Sessions held and planned.
+remote session | What was said and whether it helped.
+start a remote session | ask | Start it | The customer gets a link. | Look through their camera and talk them through it.
+  Session: Customer to help!; Problem described!~long; Visit reference
+remote fix rate | How often no visit was needed.
+  * Try first: Restarting a router costs a minute. A trip costs an hour.
+send setup instructions | ask | Send them | The instructions are on their way. | Step by step, for the customer to follow.
+  Instructions: Recipient!~email; Product to set up!; Extra hints~long
