@@ -13,6 +13,10 @@ import { draftParts, entitySteps } from './drafts.mjs';
 import { createVerb, many } from './stores.mjs';
 import { pascal } from '../names.mjs';
 
+/** The market the fakes of a domain stand for: those of the studio know it as sneakers. */
+const marketOf = ({ planned }) =>
+  planned.testedWith === 'markets' ? 'sneakers' : 'wheels';
+
 const TYPES = { text: 'text', long: 'long-text', yes: 'yes-no' };
 // A form whose description says nothing about its button saves.
 const said = (value = 'Save') => value.replaceAll("'", '’');
@@ -395,13 +399,13 @@ function specPart(at) {
     name,
     `describe(${name}, () => {
   ${tests.join('\n\n  ')}
-${isSaved ? `\n  const PATH = 'markets/wheels/settings/${page.configName}';` : ''}
+${isSaved ? `\n  const PATH = 'markets/${marketOf(domain)}/settings/${page.configName}';` : ''}
 ${isChange ? `\n  const ONE = ${entity.propertyName}Mother.build({ id: 'demo:4' });` : ''}
 
   function openPage(${isSaved ? 'prepare: (api: ApiClientFake) => void = (api) => api.onGet(PATH, {})' : ''}) {
     TestBed.configureTestingModule({
       providers: [
-        provide${domain.typeName}Fakes(${seed}),
+        provide${pascal(domain.planned.testedWith ?? domain.name)}Fakes(${seed}),
         ${usesFake || needsApi(domain) ? 'provideApiClientFake(),' : ''}
         provideRouter([]),
         ${isChange ? '{ provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: ONE.id })) } },' : ''}
