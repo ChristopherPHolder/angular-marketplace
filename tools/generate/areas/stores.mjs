@@ -2,6 +2,7 @@
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf, sideOf } from './domain.mjs';
+import { symbolsOf } from './symbols.mjs';
 import { MORE_STORES, SPECIAL_STORES } from './special-stores.mjs';
 import {
   OPENS,
@@ -101,7 +102,13 @@ function storeParts(domain) {
     fields.push('private readonly api = inject(ApiClient);');
     fields.push('private readonly market = inject(MarketStore);');
   }
-  for (const used of uses) {
+  // Some domains are written by hand and have no store to build on.
+  const stores = uses.filter((used) =>
+    symbolsOf(`${domain.areaName}/${used}/data-access`).names.has(
+      `${pascal(used)}Store`,
+    ),
+  );
+  for (const used of stores) {
     fields.push(
       `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
     );
@@ -202,7 +209,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     methods.push(`/** Lists that are open load again${uses.length ? ', also where this one leaves traces' : ''}. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    ${uses
+    ${stores
       .filter((used) => canRefresh(domain, used))
       .map((used) => `this.${camel(used)}.refresh();`)
       .join('\n    ')}
