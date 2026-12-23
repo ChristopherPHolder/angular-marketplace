@@ -80,22 +80,14 @@ jobs:
             run: node tools/ci/shard.mjs lint 1/2 --parallel=4 --outputStyle=static
           - name: Lint, part 2 of 2
             run: node tools/ci/shard.mjs lint 2/2 --parallel=4 --outputStyle=static
-          - name: Test, part 1 of 8
-            run: node tools/ci/shard.mjs test 1/8 --parallel=4 --outputStyle=static
-          - name: Test, part 2 of 8
-            run: node tools/ci/shard.mjs test 2/8 --parallel=4 --outputStyle=static
-          - name: Test, part 3 of 8
-            run: node tools/ci/shard.mjs test 3/8 --parallel=4 --outputStyle=static
-          - name: Test, part 4 of 8
-            run: node tools/ci/shard.mjs test 4/8 --parallel=4 --outputStyle=static
-          - name: Test, part 5 of 8
-            run: node tools/ci/shard.mjs test 5/8 --parallel=4 --outputStyle=static
-          - name: Test, part 6 of 8
-            run: node tools/ci/shard.mjs test 6/8 --parallel=4 --outputStyle=static
-          - name: Test, part 7 of 8
-            run: node tools/ci/shard.mjs test 7/8 --parallel=4 --outputStyle=static
-          - name: Test, part 8 of 8
-            run: node tools/ci/shard.mjs test 8/8 --parallel=4 --outputStyle=static
+          - name: Test, part 1 of 4
+            run: node tools/ci/shard.mjs test 1/4 --parallel=4 --outputStyle=static
+          - name: Test, part 2 of 4
+            run: node tools/ci/shard.mjs test 2/4 --parallel=4 --outputStyle=static
+          - name: Test, part 3 of 4
+            run: node tools/ci/shard.mjs test 3/4 --parallel=4 --outputStyle=static
+          - name: Test, part 4 of 4
+            run: node tools/ci/shard.mjs test 4/4 --parallel=4 --outputStyle=static
           - name: Build, from source
             run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
