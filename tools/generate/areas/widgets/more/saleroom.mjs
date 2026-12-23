@@ -1,0 +1,82 @@
+/** What runs a sale room: the next sale, the lots and the people who bid. */
+import { countdown, meter, tally, worklist } from '../../families/company-work.mjs';
+import { spotlight } from '../../families/telling.mjs';
+
+export default {
+  'today/next-sale': spotlight({
+    entity: 'auction-sale',
+    doc: 'The sale that comes next, with room for its name.',
+    title: 'Next sale',
+    sort: 'startsAt',
+    filters: "status: 'planned'",
+    with: "status: 'planned'",
+    words: '{{ one().about }}',
+    linkLabel: 'See the sale',
+    empty: 'No sale is planned',
+  }),
+  'sales/sale-countdown': countdown({
+    entity: 'auction-sale',
+    doc: 'How long until the hammer falls for the first time.',
+    title: 'The sale starts in',
+    when: ['startsAt'],
+    linkLabel: 'See the sale',
+    empty: 'No sale is planned',
+  }),
+  'consignments/consignments-to-answer': worklist({
+    entity: 'consignment',
+    doc: 'What people offered for a sale and still wait to hear about.',
+    title: 'Consignments to answer',
+    empty: 'Nobody waits for an answer',
+    status: ['offered'],
+    by: ['receivedAt'],
+    as: 'list',
+  }),
+  'lots/lots-without-pictures': worklist({
+    entity: 'lot',
+    doc: 'Lots that nobody can see yet, and so nobody bids on.',
+    title: 'Lots without pictures',
+    empty: 'Every lot has its picture',
+    // No source looks for what is missing, so this is done here.
+    where: '({ picture }) => !picture',
+    by: ['number'],
+    as: 'rows',
+  }),
+  'catalogs/catalog-preview': worklist({
+    entity: 'lot',
+    doc: 'A first look at what comes under the hammer.',
+    title: 'From the catalog',
+    empty: 'The catalog is still being written',
+    by: ['number'],
+    as: 'carousel',
+    count: 8,
+  }),
+  'bidders/bidders-to-approve': worklist({
+    entity: 'bidder',
+    doc: 'People who registered to bid and still wait to be let in.',
+    title: 'Bidders to approve',
+    empty: 'Nobody waits to be let in',
+    status: ['registered'],
+    by: ['registeredAt'],
+    as: 'table',
+  }),
+  'live/live-sale': spotlight({
+    entity: 'lot',
+    doc: 'A lot that is open for bids right now, large.',
+    title: 'Under the hammer',
+    sort: 'number',
+    filters: "status: 'open'",
+    with: "status: 'open'",
+    linkLabel: 'See the lot',
+    empty: 'No sale is running right now',
+  }),
+  'settlement/sale-total': tally({
+    entity: 'lot',
+    doc: 'What the lots of the sales brought, by what became of them.',
+    title: 'Sale total',
+    by: ['status'],
+    sum: ['highest'],
+    part: 'Lots',
+    value: 'Total',
+    empty: 'Nothing has been sold yet',
+  }),
+};
