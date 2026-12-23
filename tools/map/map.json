@@ -4537,10 +4537,7 @@
     }
   ],
   "entities": [
-    {
-      "name": "user",
-      "uses": []
-    },
+    { "name": "user", "uses": [], "views": ["tile"] },
     {
       "name": "address",
       "uses": []
@@ -4613,10 +4610,7 @@
       "uses": ["user"],
       "views": ["row"]
     },
-    {
-      "name": "booking",
-      "uses": ["user", "listing"]
-    },
+    { "name": "booking", "uses": ["user", "listing"], "views": ["tile"] },
     {
       "name": "offer",
       "uses": ["listing", "user", "price"],
@@ -4630,11 +4624,12 @@
     {
       "name": "order",
       "uses": ["listing", "user", "address", "price"],
-      "views": ["tile"]
+      "views": ["tile", "row"]
     },
     {
       "name": "shipment",
-      "uses": ["order", "address"]
+      "uses": ["order", "address"],
+      "views": ["row", "tile"]
     },
     {
       "name": "payment",
@@ -4672,10 +4667,7 @@
       "name": "abuse-report",
       "uses": ["user", "listing"]
     },
-    {
-      "name": "case",
-      "uses": ["user", "conversation"]
-    },
+    { "name": "case", "uses": ["user", "conversation"], "views": ["tile"] },
     {
       "name": "source-connection",
       "uses": ["market"]
@@ -4689,16 +4681,8 @@
       "uses": ["user"],
       "views": ["row"]
     },
-    {
-      "name": "document",
-      "uses": ["media-asset"],
-      "views": ["row"]
-    },
-    {
-      "name": "company",
-      "uses": ["address"],
-      "views": ["row"]
-    },
+    { "name": "document", "uses": ["media-asset"], "views": ["row", "tile"] },
+    { "name": "company", "uses": ["address"], "views": ["row", "tile"] },
     {
       "name": "budget",
       "uses": ["company", "price"],
@@ -4709,16 +4693,8 @@
       "uses": ["category", "media-asset"],
       "views": ["row", "tile"]
     },
-    {
-      "name": "segment",
-      "uses": [],
-      "views": ["row"]
-    },
-    {
-      "name": "supplier",
-      "uses": ["address"],
-      "views": ["row"]
-    },
+    { "name": "segment", "uses": [], "views": ["row", "tile"] },
+    { "name": "supplier", "uses": ["address"], "views": ["row", "tile"] },
     {
       "name": "supplier-price",
       "uses": ["supplier", "item", "price"],
@@ -4727,48 +4703,24 @@
     {
       "name": "purchase-order",
       "uses": ["supplier", "price"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
-    {
-      "name": "storage-place",
-      "uses": [],
-      "views": ["row"]
-    },
+    { "name": "storage-place", "uses": [], "views": ["row", "tile"] },
     {
       "name": "stock-item",
       "uses": ["item", "storage-place"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "stock-movement",
       "uses": ["stock-item", "user"],
       "views": ["row"]
     },
-    {
-      "name": "vehicle",
-      "uses": [],
-      "views": ["row"]
-    },
-    {
-      "name": "route",
-      "uses": ["vehicle", "user"],
-      "views": ["row"]
-    },
-    {
-      "name": "delivery-area",
-      "uses": [],
-      "views": ["row"]
-    },
-    {
-      "name": "store",
-      "uses": ["address"],
-      "views": ["row"]
-    },
-    {
-      "name": "till",
-      "uses": ["store", "user"],
-      "views": ["row"]
-    },
+    { "name": "vehicle", "uses": [], "views": ["row", "tile"] },
+    { "name": "route", "uses": ["vehicle", "user"], "views": ["row", "tile"] },
+    { "name": "delivery-area", "uses": [], "views": ["row", "tile"] },
+    { "name": "store", "uses": ["address"], "views": ["row", "tile"] },
+    { "name": "till", "uses": ["store", "user"], "views": ["row", "tile"] },
     {
       "name": "shift",
       "uses": ["user", "store"],
