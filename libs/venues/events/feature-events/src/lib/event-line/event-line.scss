@@ -1,0 +1,55 @@
+:host {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 3);
+}
+
+time,
+span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+time {
+  grid-column: 1 / -1;
+}
+
+.what {
+  display: grid;
+  min-inline-size: 0;
+}
+
+a {
+  font-weight: 600;
+}
+
+.clash {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  color: var(--color-warning);
+}
+
+.sales {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space);
+}
+
+@container (width >= 44rem) {
+  :host {
+    grid-template-columns: 11rem minmax(0, 1fr) 14rem 11rem;
+  }
+
+  time,
+  .sales {
+    grid-column: auto;
+  }
+
+  entity-venue-event-label {
+    justify-self: end;
+  }
+}
