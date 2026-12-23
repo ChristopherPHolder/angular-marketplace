@@ -30,64 +30,15 @@ my paperwork | What we still need from you, and when it is done.
 # services/rentals | booking | cancelled | Borrowing for money.
 rental handover | What it looks like when it changes hands, so nobody argues later.
 # account/access | user | | Getting in.
-sign in | ask | Sign in | Welcome back. | Good to see you again.
-  Account: E-mail!~email; Password!~password; Keep me signed in~yes
-register | +user | Create my account | Welcome. We sent you an e-mail to confirm your address. | One account for buying and selling.
-reset password | ask | Send the link | If we know that address, the link is on its way. | We send you a link to choose a new one.
-  Account: E-mail!~email
-sign in with a code | ask | Sign in | Welcome back. | No password. We send you six digits.
-  Code: E-mail!~email; The six digits!
-confirm identity | ask | Confirm | Thank you. Go on where you were. | Just to be safe, before you change something important.
-  You: Password!~password; I trust this device~yes
-choose a company | settings | Continue | You now act for this company. | You belong to more than one. For which do you buy today?
-  Company: Company!~choice Harbour Supply/Fennel & Finch/Just me; Ask me each time~yes
 # account/profile | user | | What others see about somebody.
-profile | =user | Save my profile | Saved. | What other people see about you.
 # account/addresses | address | | Where things go.
-addresses | Where we send things, and where the invoice goes.
 # account/security | user | | Keeping an account safe.
-password | settings | Change the password | Changed. You stay signed in here, and nowhere else. | Long beats clever: four words you can remember.
-  Change: The old one!~password; The new one!~password; Sign out everywhere else~yes
-two-step sign-in | settings | Save | Two steps from now on. | A password can be stolen. A password and your phone can't.
-  Second step: How!~choice An app/A text message/A security key; Phone~phone; Ask on this device too~yes
-sessions | rows Device; Place; Last seen~date; This one~yes | Where you are signed in. End the ones you don't know.
-  Laptop, Firefox | Ghent | 2026-03-09 | yes
-  Phone, app | Ghent | 2026-03-08 | no
-  Tablet, Safari | Lyon | 2026-02-11 | no
 # account/privacy | user | | Who knows what.
-data and consent | settings | Save my choice | Saved. It counts from now on. | You decide what we may do with what we know.
-  May we: Remember what you looked at~yes; Show ads that fit~yes; Count visits~yes; Send news by e-mail~yes
-download my data | ask | Prepare the file | We send you a link within a day. | Everything we know about you, in one file.
-  What: What should be in it!~choices Orders/Messages/Listings/Activity; As!~choice A file for people/A file for programs
-delete account | ask | Delete my account | It is gone in thirty days. Until then you can come back. | This can't be undone after thirty days. Open orders have to be finished first.
-  Sure: Why are you leaving?~choice I don't use it/Too many e-mails/I use another account/Another reason; I know that my orders and messages go too!~yes; Password!~password
 # account/preferences | notification | | How the market behaves for somebody.
-notification settings | settings | Save | Saved. | We only write when it helps you.
-  Orders: Where my parcel is~yes; Messages from sellers~yes; Offers and bids~yes
-  Other: New from sellers I follow~yes; Tips and news~yes; Nothing between~choice 22:00 and 7:00/20:00 and 9:00/Always write
-reading and display | settings | Save | Saved, on this device. | Make it easier to see, read and use.
-  See: Larger text~yes; More contrast~yes; Underline all links~yes
-  Move: Less movement~yes
 # account/loyalty | promotion | | Points for coming back.
-membership | What you have, and what comes next.
-  * How you earn: One point for each euro, two on your birthday. Points last for two years.
-rewards kind=reward | What you can get for your points.
 # account/verification | user | | Showing that somebody is real.
-identity check | ask | Send it for a check | Thank you. It takes about two hours. | We compare a photo with your identity card, then delete both.
-  You: Full name as on the card!; Date of birth!~date; Kind of document!~choice Identity card/Passport/Residence permit
-  Document: Link to the photo of the card!~link; Link to a photo of you!~link
-business check | ask | Send it for a check | Thank you. We answer within two days. | Buyers see a badge once we have checked your company.
-  Company: Legal name!; Registration number!; Register~choice Trade register/Crafts register/None
-  Proof: Link to the extract!~link; Issued on~date
 # account/organizations | user | blocked,active | Buying for a company.
-company account | settings | Save | Saved for everyone in your company. | What counts for everyone who buys for your company.
-  Company: Name!; Tax number!; Invoices go to!~email
-  Rules: Orders above this need an approval~number 0-1000000; A cost centre is needed~yes
-company members role=member | Who may buy for your company.
-approvals @order status=placed | Orders that wait for your yes.
 # account/referrals | user | | Bringing friends.
-invite friends | ask | Send the invitation | On its way. You both get ten euros once they buy something. | Ten euros for you, ten for them.
-  Friend: Their e-mail!~email; A few words~long
 # communication/messages | conversation | archived,open,blocked | Buyers and sellers talking.
 conversations | Everything you wrote about, with the newest on top.
 conversation | Keep it here, and we can help if something goes wrong.

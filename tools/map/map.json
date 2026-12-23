@@ -1168,26 +1168,45 @@
           "name": "privacy",
           "pages": ["data and consent", "download my data", "delete account"],
           "widgets": ["consent banner"],
-          "uses": [],
-          "entities": ["user"],
+          "uses": ["access"],
+          "entities": [],
           "access": "anyone",
-          "alwaysOn": true
+          "alwaysOn": true,
+          "core": ["consent", "session"],
+          "util": true,
+          "parts": ["purpose choices"],
+          "shows": ["access"],
+          "needs": [
+            "documents",
+            "reporting",
+            "authentication",
+            "localization",
+            "consent"
+          ]
         },
         {
           "name": "preferences",
           "pages": ["notification settings", "reading and display"],
           "widgets": [],
           "uses": [],
-          "entities": ["notification"],
+          "entities": [],
           "access": "anyone",
-          "alwaysOn": true
+          "alwaysOn": true,
+          "core": ["notifications", "theming"],
+          "needs": ["localization", "storage", "notifications", "theming"],
+          "signedInPages": ["notification settings"],
+          "asks": false
         },
         {
           "name": "loyalty",
           "pages": ["membership", "rewards"],
           "widgets": ["points balance", "reward offer"],
           "uses": [],
-          "entities": ["promotion", "order"]
+          "entities": [],
+          "core": ["session", "configuration"],
+          "util": true,
+          "parts": ["level progress", "reward card"],
+          "needs": ["localization", "configuration"]
         },
         {
           "name": "verification",
@@ -1216,7 +1235,11 @@
         }
       ],
       "access": "signed-in",
-      "group": "everyone"
+      "group": "everyone",
+      "server": {
+        "entities": ["order", "booking", "bid", "claim"],
+        "core": ["configuration"]
+      }
     },
     {
       "name": "communication",
@@ -4932,7 +4955,7 @@
       "group": "market",
       "purpose": "Turns theme values into CSS variables",
       "libraries": ["data-access", "util"],
-      "uses": ["configuration"]
+      "uses": ["configuration", "storage"]
     },
     {
       "name": "localization",
@@ -5228,7 +5251,7 @@
       "purpose": "Takes messages from anywhere and delivers them where they belong",
       "libraries": ["contract", "ui", "data-access", "util", "testing"],
       "interactions": ["showing-feedback"],
-      "uses": ["realtime", "session", "configuration", "interactions"]
+      "uses": ["realtime", "session", "configuration", "interactions", "api"]
     },
     {
       "name": "realtime",
@@ -5331,6 +5354,7 @@
     "color-picker",
     "combobox",
     "command-menu",
+    "copy-button",
     "countdown",
     "data-grid",
     "date-picker",
@@ -5373,8 +5397,8 @@
     "resizable-panel",
     "rule-builder",
     "scale",
-    "scheduler",
     "scan-code",
+    "scheduler",
     "scroll-area",
     "search-field",
     "segmented-control",
