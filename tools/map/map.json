@@ -357,6 +357,7 @@
     {
       "name": "purchase",
       "purpose": "Commit and pay",
+      "server": { "entities": ["seller", "address"] },
       "core": [],
       "domains": [
         {
@@ -457,11 +458,15 @@
         },
         {
           "name": "contracts",
-          "pages": ["sales contract", "sign a contract"],
+          "pages": ["sales contract"],
           "widgets": ["contract status"],
           "uses": [],
-          "entities": ["order", "offer"],
-          "access": "signed-in"
+          "entities": ["order"],
+          "access": "signed-in",
+          "util": true,
+          "core": ["documents"],
+          "needs": ["api", "configuration", "documents", "localization"],
+          "parts": ["contract state", "contract addition", "contract signature"]
         },
         {
           "name": "taxes",

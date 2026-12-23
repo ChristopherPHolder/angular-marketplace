@@ -292,4 +292,74 @@ export const purchase: Words = {
   'The seller has your offer for {what}':
     'El vendedor ya tiene tu oferta por {what}',
   Promotions: 'Promociones',
+  'What should be in it as well?': '¿Qué más debe incluir?',
+  'In one or two sentences, such as “With both keys”. Afterwards both of you sign again.':
+    'En una o dos frases, como «Con las dos llaves». Después firmáis los dos otra vez.',
+  'Write it down': 'Escríbelo',
+  'Put it in the contract': 'Añadirlo al contrato',
+  'Never mind': 'Déjalo',
+  'Where you are right now': 'Donde estás ahora mismo',
+  'Your signature': 'Tu firma',
+  'Sign here, if you like': 'Firma aquí, si quieres',
+  'Or let us write a name for you': 'O escribimos un nombre por ti',
+  'Say who signs': 'Di quién firma',
+  'Signed on {day}': 'Firmado el {day}',
+  'Not signed yet': 'Aún sin firmar',
+  'Read it in peace. It counts once both of you have signed.':
+    'Léelo con calma. Vale cuando hayáis firmado los dos.',
+  'You have signed. Now {name} has to.':
+    'Ya has firmado. Ahora le toca a {name}.',
+  'Both of you have signed. It stays here, and nobody can change it.':
+    'Habéis firmado los dos. Se queda aquí y nadie puede cambiarlo.',
+  'The order was called off, so there is nothing to sign.':
+    'El pedido se canceló, así que no hay nada que firmar.',
+  'What is sold': 'Qué se vende',
+  '{seller} sells to {buyer}:': '{seller} vende a {buyer}:',
+  '{quantity} × {name}, {price} each':
+    '{quantity} × {name}, a {price} cada uno',
+  'The buyer pays {total}.': 'El comprador paga {total}.',
+  '{delivery} of it is for the delivery.':
+    'De ellos, {delivery} son por el envío.',
+  'The money is due {days} days after both have signed.':
+    'El pago vence {days} días después de que firmen los dos.',
+  'The money is due when both have signed.':
+    'El pago vence cuando firmen los dos.',
+  'How it gets to the buyer': 'Cómo llega al comprador',
+  'The seller sends it well packed. If it breaks on the way, that is up to the seller.':
+    'El vendedor lo envía bien embalado. Si se rompe por el camino, responde el vendedor.',
+  'The seller has it brought to the buyer. Until it is unloaded, the seller answers for it.':
+    'El vendedor hace que lo lleven al comprador. Hasta que se descargue, responde el vendedor.',
+  'The buyer picks it up, and looks at it before taking it along. From then on the buyer answers for it.':
+    'El comprador lo recoge y lo revisa antes de llevárselo. Desde entonces responde el comprador.',
+  'The buyer gets it by e-mail, as soon as it is paid.':
+    'El comprador lo recibe por correo electrónico en cuanto esté pagado.',
+  'Both expect that on {day}.': 'Los dos cuentan con que sea el {day}.',
+  'Whose it is': 'De quién es',
+  '{seller} may sell it: it belongs to nobody else, and no bank has a claim to it.':
+    '{seller} puede venderlo: no es de nadie más y ningún banco tiene derechos sobre ello.',
+  'It belongs to the buyer once all of it is paid.':
+    'Es del comprador cuando esté pagado del todo.',
+  'If something is wrong with it': 'Si algo no está bien',
+  'It is as the seller described it, above all in what is listed on this page.':
+    'Es como lo describió el vendedor, sobre todo en lo que figura en esta página.',
+  'It is as the seller described it.': 'Es como lo describió el vendedor.',
+  'The seller answers for faults that were there before, for {months} months.':
+    'El vendedor responde durante {months} meses de los defectos que ya existían.',
+  'It is sold as seen. The seller only answers for faults they knew about and didn’t mention.':
+    'Se vende tal como está. El vendedor solo responde de los defectos que conocía y no mencionó.',
+  'If the buyer changes their mind': 'Si el comprador cambia de idea',
+  'The buyer may send it back within {days} days, and gets the money back.':
+    'El comprador puede devolverlo en {days} días y recupera el dinero.',
+  'What they agreed on as well': 'Qué más han acordado',
+  'Read and sign it': 'Leerlo y firmarlo',
+  'We couldn’t load your contract': 'No hemos podido cargar tu contrato',
+  'Sales contract {number}': 'Contrato de compraventa {number}',
+  'Sign it': 'Fírmalo',
+  'You agree to everything on the page above.':
+    'Aceptas todo lo que pone arriba.',
+  'This order was called off': 'Este pedido se canceló',
+  'Nothing can be added to this contract any more':
+    'Ya no se puede añadir nada a este contrato',
+  Between: 'Entre',
+  And: 'Y',
 };

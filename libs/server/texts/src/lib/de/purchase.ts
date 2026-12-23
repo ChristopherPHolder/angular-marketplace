@@ -295,4 +295,74 @@ export const purchase: Words = {
   'The seller has your offer for {what}':
     'Ihr Preisvorschlag für {what} liegt beim Anbieter',
   Promotions: 'Aktionen',
+  'What should be in it as well?': 'Was soll noch hinein?',
+  'In one or two sentences, such as “With both keys”. Afterwards both of you sign again.':
+    'In ein oder zwei Sätzen, etwa „Mit beiden Schlüsseln“. Danach unterschreiben Sie beide noch einmal.',
+  'Write it down': 'Schreiben Sie es auf',
+  'Put it in the contract': 'In den Vertrag aufnehmen',
+  'Never mind': 'Doch nicht',
+  'Where you are right now': 'Wo Sie gerade sind',
+  'Your signature': 'Ihre Unterschrift',
+  'Sign here, if you like': 'Hier unterschreiben, wenn Sie möchten',
+  'Or let us write a name for you': 'Oder wir schreiben einen Namen für Sie',
+  'Say who signs': 'Sagen Sie, wer unterschreibt',
+  'Signed on {day}': 'Unterschrieben am {day}',
+  'Not signed yet': 'Noch nicht unterschrieben',
+  'Read it in peace. It counts once both of you have signed.':
+    'Lesen Sie ihn in Ruhe. Er gilt, sobald Sie beide unterschrieben haben.',
+  'You have signed. Now {name} has to.':
+    'Sie haben unterschrieben. Jetzt ist {name} an der Reihe.',
+  'Both of you have signed. It stays here, and nobody can change it.':
+    'Sie haben beide unterschrieben. Er bleibt hier, und niemand kann ihn ändern.',
+  'The order was called off, so there is nothing to sign.':
+    'Die Bestellung wurde storniert, also gibt es nichts zu unterschreiben.',
+  'What is sold': 'Was verkauft wird',
+  '{seller} sells to {buyer}:': '{seller} verkauft an {buyer}:',
+  '{quantity} × {name}, {price} each': '{quantity} × {name}, je {price}',
+  'The buyer pays {total}.': 'Der Käufer zahlt {total}.',
+  '{delivery} of it is for the delivery.':
+    'Davon sind {delivery} für die Lieferung.',
+  'The money is due {days} days after both have signed.':
+    'Das Geld ist {days} Tage nach beiden Unterschriften fällig.',
+  'The money is due when both have signed.':
+    'Das Geld ist fällig, sobald beide unterschrieben haben.',
+  'How it gets to the buyer': 'Wie es zum Käufer kommt',
+  'The seller sends it well packed. If it breaks on the way, that is up to the seller.':
+    'Der Verkäufer verschickt es gut verpackt. Geht es unterwegs kaputt, trägt das der Verkäufer.',
+  'The seller has it brought to the buyer. Until it is unloaded, the seller answers for it.':
+    'Der Verkäufer lässt es zum Käufer bringen. Bis es abgeladen ist, haftet der Verkäufer dafür.',
+  'The buyer picks it up, and looks at it before taking it along. From then on the buyer answers for it.':
+    'Der Käufer holt es ab und sieht es sich an, bevor er es mitnimmt. Ab dann haftet der Käufer dafür.',
+  'The buyer gets it by e-mail, as soon as it is paid.':
+    'Der Käufer bekommt es per E-Mail, sobald es bezahlt ist.',
+  'Both expect that on {day}.': 'Beide rechnen damit am {day}.',
+  'Whose it is': 'Wem es gehört',
+  '{seller} may sell it: it belongs to nobody else, and no bank has a claim to it.':
+    '{seller} darf es verkaufen: Es gehört niemand anderem, und keine Bank hat einen Anspruch darauf.',
+  'It belongs to the buyer once all of it is paid.':
+    'Es gehört dem Käufer, sobald alles bezahlt ist.',
+  'If something is wrong with it': 'Wenn etwas nicht stimmt',
+  'It is as the seller described it, above all in what is listed on this page.':
+    'Es ist so, wie der Verkäufer es beschrieben hat, vor allem in dem, was auf dieser Seite steht.',
+  'It is as the seller described it.':
+    'Es ist so, wie der Verkäufer es beschrieben hat.',
+  'The seller answers for faults that were there before, for {months} months.':
+    'Der Verkäufer haftet {months} Monate lang für Mängel, die schon vorher da waren.',
+  'It is sold as seen. The seller only answers for faults they knew about and didn’t mention.':
+    'Es wird gekauft wie gesehen. Der Verkäufer haftet nur für Mängel, die er kannte und verschwiegen hat.',
+  'If the buyer changes their mind': 'Wenn der Käufer es sich anders überlegt',
+  'The buyer may send it back within {days} days, and gets the money back.':
+    'Der Käufer darf es innerhalb von {days} Tagen zurückschicken und bekommt das Geld zurück.',
+  'What they agreed on as well': 'Was sie außerdem vereinbart haben',
+  'Read and sign it': 'Lesen und unterschreiben',
+  'We couldn’t load your contract': 'Wir konnten Ihren Vertrag nicht laden',
+  'Sales contract {number}': 'Kaufvertrag {number}',
+  'Sign it': 'Unterschreiben',
+  'You agree to everything on the page above.':
+    'Sie stimmen allem zu, was oben steht.',
+  'This order was called off': 'Diese Bestellung wurde storniert',
+  'Nothing can be added to this contract any more':
+    'Zu diesem Vertrag kann nichts mehr hinzukommen',
+  Between: 'Zwischen',
+  And: 'Und',
 };
