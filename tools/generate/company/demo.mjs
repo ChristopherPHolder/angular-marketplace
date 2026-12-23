@@ -4,6 +4,8 @@
  * What several of them mention, such as an item and where it lies, is made once in
  * `demo.world.company`, so the goods of an order exist and the numbers add up.
  */
+import { COMPANY_STOCK_DEMO } from './stock-demo.mjs';
+
 export const COMPANY_DEMO_ENTITIES = {
   task: {
     make: `const { company, orders, people, listings, venues } = demo.world;
@@ -307,4 +309,6 @@ export const COMPANY_DEMO_ENTITIES = {
     expect(items.filter(({ size }) => !size).map(({ name }) => name)).toEqual([]);
   });`,
   },
+
+  ...COMPANY_STOCK_DEMO,
 };
