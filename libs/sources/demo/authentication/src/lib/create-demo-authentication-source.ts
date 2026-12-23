@@ -46,21 +46,33 @@ export function createDemoAuthenticationSource(
     },
     now,
   );
-  const find = (id: string) => {
-    const known = demoPerson(id) ?? accounts.byId(id);
-    if (known) return known;
+  const find = (id: string): DemoPerson | undefined => {
+    const own = accounts.byId(id);
+    if (own) return own;
     const other = world.people.find((one) => one.id === id);
-    return other && buyer(other);
+    const known = demoPerson(id) ?? (other && buyer(other));
+    // Everybody who tries the demo is one of the same few people.
+    return known && { ...known, isShared: true };
   };
+  const companies = new DemoCompanies({
+    sellers: world.sellers,
+    permissions: demoPerson('demo:2')?.permissions ?? [],
+    byId: find,
+    byEmail: (email) => accounts.find(email),
+    now,
+  });
 
   return {
     accounts,
-    companies: new DemoCompanies(world.sellers),
-    find: async (personId) => find(personId),
+    companies,
+    async find(personId) {
+      const person = find(personId);
+      return person && companies.atWork(person);
+    },
     async signIn({ email, password }) {
       const person = accounts.find(email.trim().toLowerCase());
       return person && (await accounts.isPassword(person.id, password))
-        ? person
+        ? companies.atWork(person)
         : undefined;
     },
     confirm: async (personId, password) =>
