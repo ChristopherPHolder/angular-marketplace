@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/services/insurance/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/actions/util": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/entities/quote/model": "0.0.1",
+    "@marketplace/services/insurance/util": "0.0.1",
+    "@marketplace/services/overview/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
