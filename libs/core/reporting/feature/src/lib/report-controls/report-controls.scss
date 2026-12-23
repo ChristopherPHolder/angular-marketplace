@@ -1,6 +1,7 @@
 :host {
   display: flex;
-  flex: 1 1 24rem;
+  /* All in one line, or below the heading. */
+  flex: 1 1 44rem;
   flex-wrap: wrap;
   align-items: end;
   gap: calc(var(--space) * 3);
