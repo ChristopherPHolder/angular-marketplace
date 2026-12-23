@@ -4,20 +4,17 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [today/feature-shell](today/feature-shell/README.md): Keep the rules, and be able to prove it (today). The routes.
 - [today/feature-compliance-today](today/feature-compliance-today/README.md): Keep the rules, and be able to prove it (today). The "compliance today" page.
-- [today/widget-open-duties](today/widget-open-duties/README.md): Keep the rules, and be able to prove it (today). The "open duties" widget.
 - [today/data-access](today/data-access/README.md): Keep the rules, and be able to prove it (today). Loads, keeps and changes it.
 - [today/testing](today/testing/README.md): Keep the rules, and be able to prove it (today). Fakes and sample data for tests.
 - [recalls/feature-shell](recalls/feature-shell/README.md): Keep the rules, and be able to prove it (recalls). The routes.
 - [recalls/feature-recalls](recalls/feature-recalls/README.md): Keep the rules, and be able to prove it (recalls). The "recalls" page.
 - [recalls/feature-recall](recalls/feature-recall/README.md): Keep the rules, and be able to prove it (recalls). The "recall" page.
 - [recalls/feature-start-a-recall](recalls/feature-start-a-recall/README.md): Keep the rules, and be able to prove it (recalls). The "start a recall" page.
-- [recalls/widget-recall-notice](recalls/widget-recall-notice/README.md): Keep the rules, and be able to prove it (recalls). The "recall notice" widget.
 - [recalls/data-access](recalls/data-access/README.md): Keep the rules, and be able to prove it (recalls). Loads, keeps and changes it.
 - [recalls/testing](recalls/testing/README.md): Keep the rules, and be able to prove it (recalls). Fakes and sample data for tests.
 - [privacy-requests/feature-shell](privacy-requests/feature-shell/README.md): Keep the rules, and be able to prove it (privacy requests). The routes.
 - [privacy-requests/feature-privacy-requests](privacy-requests/feature-privacy-requests/README.md): Keep the rules, and be able to prove it (privacy requests). The "privacy requests" page.
 - [privacy-requests/feature-privacy-request](privacy-requests/feature-privacy-request/README.md): Keep the rules, and be able to prove it (privacy requests). The "privacy request" page.
-- [privacy-requests/widget-privacy-requests-due](privacy-requests/widget-privacy-requests-due/README.md): Keep the rules, and be able to prove it (privacy requests). The "privacy requests due" widget.
 - [privacy-requests/data-access](privacy-requests/data-access/README.md): Keep the rules, and be able to prove it (privacy requests). Loads, keeps and changes it.
 - [privacy-requests/testing](privacy-requests/testing/README.md): Keep the rules, and be able to prove it (privacy requests). Fakes and sample data for tests.
 - [records/feature-shell](records/feature-shell/README.md): Keep the rules, and be able to prove it (records). The routes.
@@ -29,7 +26,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [retention/feature-shell](retention/feature-shell/README.md): Keep the rules, and be able to prove it (retention). The routes.
 - [retention/feature-retention-rules](retention/feature-retention-rules/README.md): Keep the rules, and be able to prove it (retention). The "retention rules" page.
 - [retention/feature-edit-a-retention-rule](retention/feature-edit-a-retention-rule/README.md): Keep the rules, and be able to prove it (retention). The "edit a retention rule" page.
-- [retention/widget-records-to-delete](retention/widget-records-to-delete/README.md): Keep the rules, and be able to prove it (retention). The "records to delete" widget.
 - [retention/data-access](retention/data-access/README.md): Keep the rules, and be able to prove it (retention). Loads, keeps and changes it.
 - [retention/testing](retention/testing/README.md): Keep the rules, and be able to prove it (retention). Fakes and sample data for tests.
 - [product-safety/feature-shell](product-safety/feature-shell/README.md): Keep the rules, and be able to prove it (product safety). The routes.
@@ -41,7 +37,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [name-checks/feature-shell](name-checks/feature-shell/README.md): Keep the rules, and be able to prove it (name checks). The routes.
 - [name-checks/feature-name-checks](name-checks/feature-name-checks/README.md): Keep the rules, and be able to prove it (name checks). The "name checks" page.
 - [name-checks/feature-name-check](name-checks/feature-name-check/README.md): Keep the rules, and be able to prove it (name checks). The "name check" page.
-- [name-checks/widget-hits-to-check](name-checks/widget-hits-to-check/README.md): Keep the rules, and be able to prove it (name checks). The "hits to check" widget.
 - [name-checks/data-access](name-checks/data-access/README.md): Keep the rules, and be able to prove it (name checks). Loads, keeps and changes it.
 - [name-checks/testing](name-checks/testing/README.md): Keep the rules, and be able to prove it (name checks). Fakes and sample data for tests.
 - [data-incidents/feature-shell](data-incidents/feature-shell/README.md): Keep the rules, and be able to prove it (data incidents). The routes.
