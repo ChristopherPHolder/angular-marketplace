@@ -192,6 +192,11 @@ export const OPENS = {
   'identity.confirm': 'confirm-identity',
   'company.switch': 'choose-a-company',
   'repricing.start': 'price-suggestions',
+  'requisition.start': 'ask-to-buy-something',
+  'trade-in.start': 'trade-in-an-item',
+  'consignment.start': 'take-in-a-consignment',
+  'absentee-bid.start': 'leave-a-bid',
+  'task.start': 'hand-out-a-task',
 };
 
 /** What the button that leads to a status says. */
