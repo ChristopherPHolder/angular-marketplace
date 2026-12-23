@@ -1,11 +1,12 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createSignInServer } from '@marketplace/server/testing';
+import { sessionRoutes } from './session-routes';
 
 const COMPANIES = '/api/session/companies';
 
 describe('companyRoutes', () => {
   it('says for whom somebody can act, and for whom they do', async () => {
-    const ben = await (await createTestServer()).signedIn('ben');
+    const ben = await (await createSignInServer(sessionRoutes)).signedIn('ben');
 
     expect((await ben.get(COMPANIES)).json()).toMatchObject([
       { name: 'Kicks & Co', isCurrent: true },
@@ -14,7 +15,7 @@ describe('companyRoutes', () => {
   });
 
   it('gives only the rights somebody has there, in a new session', async () => {
-    const ben = await (await createTestServer()).signedIn('ben');
+    const ben = await (await createSignInServer(sessionRoutes)).signedIn('ben');
     const before = ben.cookies['session'];
 
     const there = await act(ben, 'demo:other');
@@ -29,7 +30,7 @@ describe('companyRoutes', () => {
   });
 
   it('refuses a company somebody has nothing to do with', async () => {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const ada = await server.signedIn('ada');
 
     expect((await act(ada, 'demo:kicks')).statusCode).toBe(404);
@@ -40,7 +41,7 @@ describe('companyRoutes', () => {
 
   const act = (
     client: Awaited<
-      ReturnType<Awaited<ReturnType<typeof createTestServer>>['signedIn']>
+      ReturnType<Awaited<ReturnType<typeof createSignInServer>>['signedIn']>
     >,
     id: string | null,
   ) => client.put(`${COMPANIES}/current`, { id });

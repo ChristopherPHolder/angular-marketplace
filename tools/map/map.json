@@ -6178,9 +6178,85 @@
       "entities": ["article", "guide", "order", "payment"]
     },
     {
+      "name": "publishing",
+      "purpose": "What visitors get of a market, and what the studio changes: markets, drafts and versions",
+      "uses": [
+        "http",
+        "session",
+        "domains",
+        "markets",
+        "versions",
+        "open-market",
+        "texts"
+      ],
+      "core": []
+    },
+    {
+      "name": "search",
+      "purpose": "Feeds the index of each market, and answers searches and suggestions",
+      "uses": ["http", "open-market", "entities"],
+      "core": ["search"]
+    },
+    {
+      "name": "live",
+      "purpose": "Tells people what happens while they are here, or writes to them",
+      "uses": ["session", "open-market", "entities"],
+      "core": ["configuration", "notifications"]
+    },
+    {
+      "name": "requests",
+      "purpose": "What people ask for with a form, such as a test drive",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": []
+    },
+    {
+      "name": "settings",
+      "purpose": "What people set on the pages of each part, and the lists they keep there",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": []
+    },
+    {
+      "name": "reports",
+      "purpose": "Numbers for the people who sell and for those who run a market",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": ["configuration", "reporting"],
+      "entities": ["case", "claim"]
+    },
+    {
+      "name": "media",
+      "purpose": "Uploads pictures, checks them and hands them out",
+      "uses": ["http", "session"],
+      "core": ["media"]
+    },
+    {
+      "name": "maps",
+      "purpose": "Finds places and shapes on the map of a market",
+      "uses": ["http", "open-market"],
+      "core": ["maps"]
+    },
+    {
+      "name": "tracking",
+      "purpose": "Counts what the pages report",
+      "uses": ["http"],
+      "core": ["tracking"]
+    },
+    {
+      "name": "sign-in",
+      "purpose": "Signs people in and out, with second steps, devices and companies",
+      "uses": ["http", "session", "open-market"],
+      "core": ["authentication", "session"]
+    },
+    {
       "name": "testing",
       "purpose": "Small servers for a few routes, people to sign in as, and a browser to ask with",
-      "uses": ["http", "session", "plugins", "sources", "open-market"],
+      "uses": [
+        "http",
+        "session",
+        "plugins",
+        "sources",
+        "markets",
+        "open-market"
+      ],
       "core": ["api", "authentication", "configuration", "sources"]
     }
   ],

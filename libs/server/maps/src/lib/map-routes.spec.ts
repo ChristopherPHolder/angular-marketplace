@@ -1,6 +1,16 @@
 // @vitest-environment node
 import { MapSource } from '@marketplace/core/maps/contract';
-import { createTestServer } from '../testing/create-test-server';
+import {
+  MarketServerOptions,
+  createMarketServer,
+} from '@marketplace/server/testing';
+import { mapRoutes } from './map-routes';
+
+const createTestServer = (options: MarketServerOptions) =>
+  createMarketServer((app) => app.register(mapRoutes), {
+    prefix: '/maps',
+    ...options,
+  });
 
 const HARBOUR = {
   id: 'harbour',

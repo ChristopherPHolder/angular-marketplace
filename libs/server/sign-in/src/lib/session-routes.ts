@@ -1,3 +1,4 @@
+import '@marketplace/server/open-market';
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Credentials } from '@marketplace/core/authentication/util';

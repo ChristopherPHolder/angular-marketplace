@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/server/sign-in",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@marketplace/core/authentication/contract": "0.0.1",
+    "@marketplace/core/authentication/util": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/server/http": "0.0.1",
+    "@marketplace/server/open-market": "0.0.1",
+    "@marketplace/server/session": "0.0.1",
+    "fastify": "^5.12.10"
+  },
+  "sideEffects": false,
+  "private": true
+}

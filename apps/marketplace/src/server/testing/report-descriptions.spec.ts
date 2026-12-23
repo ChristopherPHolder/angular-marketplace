@@ -1,8 +1,11 @@
 import { Route, Routes } from '@angular/router';
 import { ReportDescription } from '@marketplace/core/reporting/util';
 import { areas } from '../../app/registry/areas';
-import { FOR_SELLERS, MARKET_NUMBERS } from './report-access';
-import { SPLITS } from './report-parts';
+import {
+  FOR_SELLERS,
+  MARKET_NUMBERS,
+  SPLITS,
+} from '@marketplace/server/reports';
 
 /** The pages and the server are written apart, so they have to agree. */
 describe('the reports of all areas', () => {

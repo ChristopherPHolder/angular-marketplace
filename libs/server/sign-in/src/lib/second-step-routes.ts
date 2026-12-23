@@ -1,3 +1,4 @@
+import '@marketplace/server/open-market';
 import { FastifyPluginAsync } from 'fastify';
 import { HttpError, nothing } from '@marketplace/server/http';
 import { accountIn } from './front-door';

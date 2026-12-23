@@ -1,6 +1,16 @@
 // @vitest-environment node
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { createTestServer } from '../testing/create-test-server';
+import {
+  MarketServerOptions,
+  createMarketServer,
+} from '@marketplace/server/testing';
+import { reportRoutes } from './reports-routes';
+
+const createTestServer = (options: MarketServerOptions = {}) =>
+  createMarketServer((app) => app.register(reportRoutes), {
+    prefix: '/reports',
+    ...options,
+  });
 
 const WEEK = 'from=2026-03-02&to=2026-03-08';
 

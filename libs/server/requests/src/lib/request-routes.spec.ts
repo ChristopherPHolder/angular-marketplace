@@ -1,5 +1,15 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createMarketServer } from '@marketplace/server/testing';
+import { requestRoutes } from './request-routes';
+import { RequestStore } from './request-store';
+
+const createTestServer = () =>
+  createMarketServer((app) =>
+    app.register(requestRoutes, {
+      prefix: '/requests',
+      store: new RequestStore(),
+    }),
+  );
 
 const REQUESTS = '/api/markets/sneakers/requests';
 const testDrive = {
@@ -48,7 +58,6 @@ describe('requestRoutes', () => {
 
   it('takes requests from visitors, who have to sign in to read any', async () => {
     const visitor = (await createTestServer()).visitor();
-    await visitor.get('/api/session');
 
     expect((await visitor.post(REQUESTS, testDrive)).statusCode).toBe(201);
     expect((await visitor.get(REQUESTS)).statusCode).toBe(401);

@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createSignInServer } from '@marketplace/server/testing';
+import { sessionRoutes } from './session-routes';
 import { readDevice } from '@marketplace/server/session';
 
 const DEVICES = '/api/session/devices';
@@ -41,7 +42,7 @@ describe('deviceRoutes', () => {
   });
 
   it('keeps people apart who share an account', async () => {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const [one, other] = [
       await server.signedIn('fay'),
       await server.signedIn('fay'),
@@ -65,7 +66,7 @@ describe('deviceRoutes', () => {
   });
 
   async function createTwo() {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const here = await server.signedIn('ada');
     const there = await server.signedIn('ada');
     return { server, here, there };

@@ -1,3 +1,4 @@
+import '@marketplace/server/open-market';
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { NewAccount } from '@marketplace/core/authentication/util';
 import { HttpError, nothing } from '@marketplace/server/http';

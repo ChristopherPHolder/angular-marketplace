@@ -1,5 +1,11 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createMarketServer } from '@marketplace/server/testing';
+import { settingsRoutes } from './settings-routes';
+
+const createTestServer = () =>
+  createMarketServer((app) =>
+    app.register(settingsRoutes, { prefix: '/settings' }),
+  );
 
 const PAGE = '/api/markets/sneakers/settings/selling/editor/drafts';
 

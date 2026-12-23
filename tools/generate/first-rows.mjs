@@ -7,7 +7,7 @@ import { slug } from './names.mjs';
 import { DOMAINS } from './areas/content.mjs';
 import { exampleRows } from './areas/page-rows.mjs';
 
-const FILE = 'apps/marketplace/src/server/settings/first-rows.ts';
+const FILE = 'libs/server/settings/src/lib/first-rows.ts';
 
 export async function writeFirstRows(root) {
   const rows = map.areas

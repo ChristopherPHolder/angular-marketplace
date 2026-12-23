@@ -97,7 +97,7 @@ describe('what staff may see and change', () => {
   });
 
   const server = () =>
-    createMarketServer(entityRoutes, {
+    createMarketServer((app) => app.register(entityRoutes), {
       items: {
         article: [article],
         'message-template': [],

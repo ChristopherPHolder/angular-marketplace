@@ -2,7 +2,7 @@
 import { AddressInfo } from 'node:net';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { createTestServer } from '../testing/create-test-server';
+import { createTestServer } from './create-test-server';
 
 describe('liveRoutes', () => {
   it('tells a seller about an offer the moment it is made', async () => {

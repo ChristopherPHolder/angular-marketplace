@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createSignInServer } from '@marketplace/server/testing';
+import { sessionRoutes } from './session-routes';
 import { codeAt, periodOf } from './time-codes';
 
 const SECOND_STEP = '/api/session/second-step';
@@ -77,7 +78,7 @@ describe('secondStepRoutes', () => {
   });
 
   it('has no recovery codes for somebody without a second step', async () => {
-    const ada = await (await createTestServer()).signedIn('ada');
+    const ada = await (await createSignInServer(sessionRoutes)).signedIn('ada');
     await ada.post('/api/session/confirmation', { password: 'demo' });
 
     const answer = await ada.post(`${SECOND_STEP}/recovery-codes`);
@@ -94,7 +95,7 @@ describe('secondStepRoutes', () => {
   });
 
   it('changes nothing before "is it still you?"', async () => {
-    const ada = await (await createTestServer()).signedIn('ada');
+    const ada = await (await createSignInServer(sessionRoutes)).signedIn('ada');
 
     expect((await ada.post(`${SECOND_STEP}/key`)).statusCode).toBe(403);
     expect((await ada.delete(SECOND_STEP)).statusCode).toBe(403);
@@ -114,7 +115,7 @@ describe('secondStepRoutes', () => {
   });
 
   async function createProtected(name: 'ada' | 'fay' = 'ada') {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const ada = await server.signedIn(name);
     await ada.post('/api/session/confirmation', { password: 'demo' });
     const { key } = (await ada.post(`${SECOND_STEP}/key`)).json();

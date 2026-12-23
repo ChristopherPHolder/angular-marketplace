@@ -1,5 +1,10 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { expandModules } from '@marketplace/server/domains';
+import { marketInAddress } from '@marketplace/server/open-market';
+import { createMarketServer } from '@marketplace/server/testing';
+import { configurationRoutes } from './configuration-routes';
+import { marketListRoutes } from './market-list-routes';
+import { versionRoutes } from './version-routes';
 
 const DRAFT = '/api/markets/sneakers/draft';
 const VERSIONS = '/api/markets/sneakers/versions';
@@ -297,7 +302,20 @@ describe('versionRoutes', () => {
 });
 
 async function openStudio() {
-  const server = await createTestServer();
+  const server = await createMarketServer(
+    async (app, { markets, start }) => {
+      await app.register(marketListRoutes, { markets, start });
+      await app.register(
+        async (market) => {
+          market.addHook('onRequest', marketInAddress(markets));
+          await market.register(configurationRoutes);
+          await market.register(versionRoutes);
+        },
+        { prefix: '/markets/:market' },
+      );
+    },
+    { prefix: '', expandModules },
+  );
   return {
     server,
     visitor: server.visitor(),

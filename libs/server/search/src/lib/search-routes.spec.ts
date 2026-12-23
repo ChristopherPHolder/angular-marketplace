@@ -2,7 +2,22 @@
 import { SearchRequest, SearchSource } from '@marketplace/core/search/contract';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { createTestServer } from '../testing/create-test-server';
+import {
+  MarketServerOptions,
+  createMarketServer,
+} from '@marketplace/server/testing';
+import { entityRoutes } from '@marketplace/server/entities';
+import { SearchIndexes } from './search-indexes';
+import { searchRoutes } from './search-routes';
+
+const createTestServer = (options: MarketServerOptions) =>
+  createMarketServer(async (app) => {
+    const indexes = new SearchIndexes();
+    await app.register(searchRoutes, { indexes });
+    await app.register(entityRoutes, {
+      onChange: (change) => indexes.hear(change),
+    });
+  }, options);
 
 const SNEAKERS = '/api/markets/sneakers';
 const items = {

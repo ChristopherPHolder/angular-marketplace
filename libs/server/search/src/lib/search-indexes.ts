@@ -1,5 +1,5 @@
 import { SearchSource } from '@marketplace/core/search/contract';
-import { publicListings } from '@marketplace/server/entities';
+import { EntityChange, publicListings } from '@marketplace/server/entities';
 import { HttpError } from '@marketplace/server/http';
 import { Item, OpenMarket } from '@marketplace/server/open-market';
 
@@ -49,7 +49,11 @@ export class SearchIndexes {
   }
 
   /** The next search finds what somebody just changed. */
-  forget(market: OpenMarket): void {
+  hear({ kind, market }: Pick<EntityChange, 'kind' | 'market'>): void {
+    if (kind === 'listing') this.forget(market);
+  }
+
+  private forget(market: OpenMarket): void {
     this.fed.delete(market);
   }
 

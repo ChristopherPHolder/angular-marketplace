@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
-import { CODE } from '@marketplace/server/testing';
+import { CODE, createSignInServer } from '@marketplace/server/testing';
+import { sessionRoutes } from './session-routes';
 
 const RUNE = {
   name: 'Rune',
@@ -103,7 +103,7 @@ describe('accountRoutes', () => {
   });
 
   async function visit() {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const client = server.visitor();
     await client.get('/api/session');
     return { server, client };

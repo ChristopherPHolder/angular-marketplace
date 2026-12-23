@@ -1,9 +1,10 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createSignInServer } from '@marketplace/server/testing';
+import { sessionRoutes } from './session-routes';
 
 describe('sessionRoutes', () => {
   it('knows somebody from signing in until signing out', async () => {
-    const client = (await createTestServer()).visitor();
+    const client = (await createSignInServer(sessionRoutes)).visitor();
     expect((await client.get('/api/session')).json()).toBeNull();
 
     const signedIn = await client.signIn('ada@example.com');
@@ -18,7 +19,7 @@ describe('sessionRoutes', () => {
   });
 
   it('keeps what the provider gave us to itself', async () => {
-    const client = (await createTestServer()).visitor();
+    const client = (await createSignInServer(sessionRoutes)).visitor();
 
     const { body } = await client.signIn('ada@example.com');
 
@@ -26,7 +27,7 @@ describe('sessionRoutes', () => {
   });
 
   it('gives a session that scripts and other sites get nothing out of', async () => {
-    const client = (await createTestServer()).visitor();
+    const client = (await createSignInServer(sessionRoutes)).visitor();
 
     const { cookies } = await client.signIn('ada@example.com');
 
@@ -36,7 +37,7 @@ describe('sessionRoutes', () => {
   });
 
   it('starts a new session, even for somebody who has one', async () => {
-    const client = (await createTestServer()).visitor();
+    const client = (await createSignInServer(sessionRoutes)).visitor();
     await client.signIn('ada@example.com');
     const before = client.cookies['session'];
 
@@ -49,7 +50,7 @@ describe('sessionRoutes', () => {
   });
 
   it('takes the first write of a visit with the token it just gave', async () => {
-    const { app } = await createTestServer();
+    const { app } = await createSignInServer(sessionRoutes);
     const payload = { email: 'ada@example.com', password: 'demo' };
 
     const without = await app.inject({
@@ -74,7 +75,7 @@ describe('sessionRoutes', () => {
   });
 
   it('refuses a write from another site', async () => {
-    const { app } = await createTestServer();
+    const { app } = await createSignInServer(sessionRoutes);
 
     const answer = await app.inject({
       method: 'POST',
@@ -89,7 +90,7 @@ describe('sessionRoutes', () => {
   });
 
   it('stops somebody who keeps guessing', async () => {
-    const client = (await createTestServer()).visitor();
+    const client = (await createSignInServer(sessionRoutes)).visitor();
     for (let tries = 0; tries < 5; tries++) {
       const answer = await client.signIn('ada@example.com', 'guess');
       expect(answer.statusCode).toBe(401);
@@ -100,7 +101,7 @@ describe('sessionRoutes', () => {
   });
 
   it('asks for the password again before something sensitive', async () => {
-    const server = await createTestServer();
+    const server = await createSignInServer(sessionRoutes);
     const ada = await server.signedIn('ada');
     const url = '/api/session/confirmation';
 

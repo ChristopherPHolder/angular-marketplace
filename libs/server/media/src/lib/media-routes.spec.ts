@@ -1,5 +1,17 @@
 // @vitest-environment node
-import { createTestServer } from '../testing/create-test-server';
+import { createMarketServer } from '@marketplace/server/testing';
+import { fileRoutes, uploadRoutes } from './media-routes';
+import { MediaStore } from './media-store';
+
+const createTestServer = () =>
+  createMarketServer(
+    async (app) => {
+      const store = new MediaStore();
+      await app.register(fileRoutes, { prefix: '/files', store });
+      await app.register(uploadRoutes, { prefix: '/uploads', store });
+    },
+    { prefix: '/media' },
+  );
 
 const SHOE = { name: 'shoe.png', type: 'image/png', size: 100 };
 
@@ -31,7 +43,6 @@ describe('media', () => {
     const server = await createTestServer();
     const ada = await server.signedIn('ada');
     const visitor = server.visitor();
-    await visitor.get('/api/session');
 
     const refused = await visitor.post('/api/media/uploads', SHOE);
     const script = await ada.post('/api/media/uploads', {
