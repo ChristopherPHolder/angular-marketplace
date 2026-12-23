@@ -7,6 +7,9 @@ import {
 import { placesOfPart, rowEnds } from '../places/places';
 import { HallPaint, paintPlaces } from './hall-paint';
 
+/** In meters, when somebody looks from so far away that a letter has to grow. */
+const LETTER_WIDTH = 0.35;
+
 /** Rows, a table or an area to stand in, drawn in meters inside of an `<svg>`. */
 @Component({
   // SVG has no elements of our own, so it sits on a group.
@@ -40,12 +43,21 @@ export class HallPartDrawing {
       turn: `translate(${x} ${y}) rotate(${part.angle ?? 0})`,
     };
   });
-  /** Rows have their name behind them, everything else has it in the middle. */
+  /**
+   * Rows have their name behind them, and so has a table that is too small for
+   * its name. Everything else has it in the middle.
+   */
   protected readonly title = computed(() => {
     const part = this.part();
     const { x, y, width, height } = boundsOfPart(part);
-    return part.kind === 'rows'
-      ? { x: x + width / 2, y: y + height + 0.3 }
-      : { x: x + width / 2, y: y + height / 2 };
+    const table = this.table();
+    const isBelow = table
+      ? part.name.length * LETTER_WIDTH > table.length
+      : part.kind === 'rows';
+    return {
+      place: isBelow ? 'below' : table ? 'on-table' : 'inside',
+      x: x + width / 2,
+      y: isBelow ? y + height + 0.3 : y + height / 2,
+    };
   });
 }

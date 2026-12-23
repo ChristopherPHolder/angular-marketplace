@@ -69,11 +69,11 @@ text {
   font-size: max(0.75px, 12px / var(--canvas-zoom, 20));
   font-weight: 600;
 
-  &.rows {
+  &.below {
     dominant-baseline: hanging;
   }
 
-  &.table {
+  &.on-table {
     fill: var(--color-text);
     font-size: max(0.4px, 10px / var(--canvas-zoom, 20));
     stroke: none;
