@@ -1,0 +1,31 @@
+{
+  "name": "operations-moderation-widget-queue-size",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/operations/moderation/widget-queue-size/src",
+  "prefix": "operations",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:operations"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/operations/moderation/widget-queue-size/ng-package.json",
+        "tsConfig": "libs/operations/moderation/widget-queue-size/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/operations/moderation/widget-queue-size/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
