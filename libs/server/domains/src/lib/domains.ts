@@ -1883,7 +1883,7 @@ export const domains: readonly Domain[] = [
     view: 'venues.holds.view',
     manage: 'venues.holds.manage',
     isAlwaysOn: false,
-    uses: ['venues/events'],
+    uses: ['venues/halls', 'venues/events'],
     pages: ['held-places', 'hold-places'],
   },
   {

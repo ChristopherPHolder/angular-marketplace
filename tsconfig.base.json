@@ -4505,6 +4505,45 @@
       "@marketplace/venues/halls/util": [
         "./libs/venues/halls/util/src/index.ts"
       ],
+      "@marketplace/venues/holds/data-access": [
+        "./libs/venues/holds/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/holds/feature-held-places": [
+        "./libs/venues/holds/feature-held-places/src/index.ts"
+      ],
+      "@marketplace/venues/holds/feature-hold-places": [
+        "./libs/venues/holds/feature-hold-places/src/index.ts"
+      ],
+      "@marketplace/venues/holds/feature-shell": [
+        "./libs/venues/holds/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/holds/testing": [
+        "./libs/venues/holds/testing/src/index.ts"
+      ],
+      "@marketplace/venues/holds/util": [
+        "./libs/venues/holds/util/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/data-access": [
+        "./libs/venues/price-plans/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/feature-price-plan-editor": [
+        "./libs/venues/price-plans/feature-price-plan-editor/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/feature-price-plans": [
+        "./libs/venues/price-plans/feature-price-plans/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/feature-shell": [
+        "./libs/venues/price-plans/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/testing": [
+        "./libs/venues/price-plans/testing/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/util": [
+        "./libs/venues/price-plans/util/src/index.ts"
+      ],
+      "@marketplace/venues/price-plans/widget-places-left": [
+        "./libs/venues/price-plans/widget-places-left/src/index.ts"
+      ],
       "@marketplace/venues/server": ["./libs/venues/server/src/index.ts"]
     },
     "isolatedModules": true,
