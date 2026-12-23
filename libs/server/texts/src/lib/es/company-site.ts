@@ -15,6 +15,8 @@ export const companySite: Words = {
   'A fair': 'Una feria',
   'A few pictures, a price, and it is online':
     'Unas fotos, un precio y ya está en línea',
+  'A few sentences are enough. You don’t need a formal letter.':
+    'Bastan unas frases. No hace falta una carta formal.',
   'A few words': 'Unas palabras',
   'A few years': 'Unos años',
   'A job board': 'Un portal de empleo',
@@ -68,12 +70,15 @@ export const companySite: Words = {
   'and {percent} of every sale plus {amount}':
     'y {percent} de cada venta más {amount}',
   'Answers messages': 'Responde mensajes',
+  'Any address that works without signing in.':
+    'Cualquier dirección que funcione sin iniciar sesión.',
   Applicant: 'Solicitud',
   Applicants: 'Solicitudes',
   Applied: 'Solicitud enviada',
   Apply: 'Solicitar',
   'Apply by email': 'Enviar solicitud por correo',
   'Apply for this job': 'Solicitar este puesto',
+  Applying: 'Solicitud',
   Apprenticeship: 'Formación',
   'As many as you like': 'Tantas como quiera',
   'Ask about': 'Temas',
@@ -147,6 +152,8 @@ export const companySite: Words = {
     'Cada puesto dice quién decide. Pregúntele.',
   'Everybody here spends two days a year in customer service.':
     'Todos aquí pasan dos días al año en atención al cliente.',
+  'Everybody is asked for a name, an address and a few sentences already.':
+    'Ya se piden el nombre, una dirección y unas frases.',
   'Everybody who applied has been read.': 'Todas las solicitudes están leídas.',
   'Everything on {company}, for you and the people you live with.':
     'Todo en {company}, para usted y las personas con las que vive.',
@@ -233,6 +240,8 @@ export const companySite: Words = {
   'Just starting': 'Para empezar',
   Leadership: 'Dirección',
   'Learns something new': 'Aprende algo nuevo',
+  'Leave it empty to look until you have found somebody.':
+    'Déjelo vacío para buscar hasta encontrar a alguien.',
   'Life at the company': 'La vida en la empresa',
   'Lioba works in customer service and brings to the board what goes wrong every day.':
     'Lioba trabaja en atención al cliente y lleva al consejo lo que falla cada día.',
@@ -315,6 +324,8 @@ export const companySite: Words = {
   'One person who knows you': 'Una persona que le conoce',
   'Only people who decide about this job read it. We delete it six months later, or right away when you ask us to.':
     'Solo lo lee quien decide sobre este puesto. Lo borramos a los seis meses, o enseguida si nos lo pide.',
+  'Only what somebody really needs. A long list keeps good people away.':
+    'Solo lo que de verdad hace falta. Una lista larga aleja a buenas personas.',
   'Open jobs': 'Puestos abiertos',
   'Open jobs, and what a week looks like':
     'Puestos abiertos y cómo es una semana',
@@ -414,6 +425,8 @@ export const companySite: Words = {
   'Somebody who picks up': 'Alguien que contesta',
   'Somebody who works here': 'Alguien que trabaja aquí',
   'Somebody with more experience': 'Alguien con más experiencia',
+  'Somebody wrote each of these for you. Everybody gets an answer.':
+    'Alguien ha escrito cada una para ustedes. Todas reciben respuesta.',
   'Something I bought': 'Algo que he comprado',
   'Something I sell': 'Algo que vendo',
   'Something is missing that we need': 'Falta algo que necesitamos',
@@ -440,6 +453,7 @@ export const companySite: Words = {
     'La primera versión se hizo en once tardes. Podía mostrar cuarenta cosas y las olvidaba cada noche.',
   'The highest pay is below the lowest':
     'El sueldo máximo es menor que el mínimo',
+  'The job': 'El puesto',
   'The job is taken': 'El puesto ya está cubierto',
   'The last day to apply': 'Último día para solicitarlo',
   'The last lorry before the weekend':
@@ -458,6 +472,8 @@ export const companySite: Words = {
     'El camino más corto a la persona adecuada',
   'The week in one hour, with cake': 'La semana en una hora, con tarta',
   'Their CV or work': 'Su currículum o sus trabajos',
+  'Then we keep this for two years instead of six months.':
+    'Entonces lo guardamos dos años en vez de seis meses.',
   'Then you pay nothing for it. We only take a part of what somebody bought.':
     'Entonces no paga nada por ello. Solo cobramos una parte de lo que se ha comprado.',
   'There are no pictures yet. Write to us, and we send some.':
@@ -554,8 +570,12 @@ export const companySite: Words = {
     'Qué se hace todo el día en {company} y qué se recibe a cambio.',
   'What people at {company} do all day, and what they get.':
     'Qué se hace todo el día en {company} y qué se recibe.',
+  'What people do': 'Qué se hace',
   'What people find first, never for money':
     'Qué se encuentra primero, nunca por dinero',
+  'What people get': 'Qué se recibe',
+  'What people would search for, not what it says on the door.':
+    'Lo que la gente buscaría, no lo que pone en la puerta.',
   'What should we know before we call?': '¿Qué debemos saber antes de llamar?',
   'What somebody sees first is what they pay in the end.':
     'Lo que alguien ve al principio es lo que paga al final.',
@@ -576,6 +596,9 @@ export const companySite: Words = {
   'What you bring': 'Qué aporta',
   'What you do': 'Qué hace',
   'What you get, and what it is worth': 'Qué recibe y cuánto vale',
+  'What you look for people for. Only open jobs can be found and applied for.':
+    'Para qué buscan personas. Solo los puestos abiertos se pueden encontrar y solicitar.',
+  'What you need': 'Qué necesita',
   'What {company} believes in, and where every part of a price goes.':
     'En qué cree {company} y adónde va cada parte de un precio.',
   'What {company} does, how large it is and where to find out more.':
@@ -608,6 +631,8 @@ export const companySite: Words = {
     'Quién dirige {company} y quién decide qué.',
   'Who leads {company}, who watches over them, and who decides what.':
     'Quién dirige {company}, quién lo supervisa y quién decide qué.',
+  'Who stands where. In every column, whoever has waited longest comes first.':
+    'Quién está en qué punto. En cada columna va primero quien más espera.',
   'Who we are': 'Quiénes somos',
   'Whoever applies for a job shows up here right away.':
     'Quien solicite un puesto aparecerá aquí enseguida.',
