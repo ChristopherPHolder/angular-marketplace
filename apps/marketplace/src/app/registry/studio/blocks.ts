@@ -796,6 +796,14 @@ export const blocks: Blocks = {
       uses: ['venues/halls', 'venues/events'],
       isAlwaysOn: false,
     },
+    {
+      name: 'venues/box-office',
+      label: 'Box office',
+      area: 'venues',
+      about: 'Selling where people stand in front of you.',
+      uses: ['venues/halls', 'venues/events'],
+      isAlwaysOn: false,
+    },
   ],
   pages: [
     {
@@ -2289,6 +2297,23 @@ export const blocks: Blocks = {
       label: 'Hold places',
       module: 'venues/holds',
       path: 'venues/holds/hold-places',
+      about: 'venue-events',
+      kind: 'checkout',
+      isForStaff: false,
+    },
+    {
+      name: 'venues/box-office/box-office',
+      label: 'Box office',
+      module: 'venues/box-office',
+      path: 'venues/box-office',
+      kind: 'landing',
+      isForStaff: false,
+    },
+    {
+      name: 'venues/box-office/sell-at-the-door',
+      label: 'Sell at the door',
+      module: 'venues/box-office',
+      path: 'venues/box-office/sell-at-the-door',
       about: 'venue-events',
       kind: 'checkout',
       isForStaff: false,

@@ -143,7 +143,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `bid`               | purchase                                                                                                       |
 | `order`             | purchase, orders, selling, insights, account, studio, analytics, operations                                    |
 | `shipment`          | orders, selling                                                                                                |
-| `payment`           | purchase, orders, venues, operations                                                                           |
+| `payment`           | purchase, orders, operations                                                                                   |
 | `payout`            |                                                                                                                |
 | `invoice`           | orders                                                                                                         |
 | `claim`             | orders, selling, analytics, operations                                                                         |
@@ -180,13 +180,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,737 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,738 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
 | `core/api/data-access`                  |            810 |
-| `core/session/data-access`              |            721 |
-| `entities/listing/ui`                   |            449 |
+| `core/session/data-access`              |            722 |
+| `entities/listing/ui`                   |            446 |
 | `core/reporting/ui`                     |             83 |
 | `entities/order/data-access`            |            154 |
 | `purchase/bag/data-access`              |              7 |

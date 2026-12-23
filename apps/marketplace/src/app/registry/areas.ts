@@ -150,7 +150,7 @@ export const areas: readonly Area[] = [
   },
   {
     path: 'venues',
-    domains: ['events', 'halls', 'price-plans', 'holds'],
+    domains: ['events', 'halls', 'price-plans', 'holds', 'box-office'],
     load: () => import('./areas/venues').then((m) => m.domains),
   },
   {

@@ -33,4 +33,13 @@ export const domains: Routes = [
     loadChildren: () =>
       import('@marketplace/venues/holds/feature-shell').then((m) => m.routes),
   },
+  {
+    path: 'box-office',
+    canMatch: [moduleGuard('venues/box-office')],
+    data: { domainPermission: 'venues.box-office.view' },
+    loadChildren: () =>
+      import('@marketplace/venues/box-office/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

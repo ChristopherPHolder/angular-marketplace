@@ -1181,7 +1181,7 @@ export const domains: readonly Domain[] = [
     view: 'venues.box-office.view',
     manage: 'venues.box-office.manage',
     isAlwaysOn: false,
-    uses: ['venues/events'],
+    uses: ['venues/halls', 'venues/events'],
     pages: ['box-office', 'sell-at-the-door'],
   },
   {

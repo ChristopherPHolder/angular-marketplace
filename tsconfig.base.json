@@ -4635,6 +4635,21 @@
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
       ],
+      "@marketplace/venues/box-office/data-access": [
+        "./libs/venues/box-office/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-box-office": [
+        "./libs/venues/box-office/feature-box-office/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-sell-at-the-door": [
+        "./libs/venues/box-office/feature-sell-at-the-door/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-shell": [
+        "./libs/venues/box-office/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/util": [
+        "./libs/venues/box-office/util/src/index.ts"
+      ],
       "@marketplace/venues/events/data-access": [
         "./libs/venues/events/data-access/src/index.ts"
       ],
