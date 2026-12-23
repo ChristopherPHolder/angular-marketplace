@@ -1,5 +1,16 @@
 <ds-skeleton-group [label]="label()">
-  <div [class]="isGrid() ? 'grid' : 'stack'">
+  @switch (look()) {
+    @case ('spinner') {
+      <ds-spinner class="instead" />
+    }
+    @case ('progress-bar') {
+      <ds-progress class="instead" aria-hidden="true" [label]="label()" />
+    }
+  }
+  <div
+    [class]="isGrid() ? 'grid' : 'stack'"
+    [class.unseen]="look() !== 'skeleton'"
+  >
     @for (place of places(); track place) {
       <div [class]="['place', like()]">
         @switch (like()) {

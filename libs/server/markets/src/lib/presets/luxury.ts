@@ -77,7 +77,7 @@ export const luxury: Preset = {
       searching: 'full-screen',
       scrolling: 'hide-header-on-the-way-down',
       'viewing-images': 'magnifier',
-      waiting: 'blurred-preview',
+      waiting: 'progress-bar',
       confirming: 'ask-first',
       'showing-feedback': 'dialog',
     },

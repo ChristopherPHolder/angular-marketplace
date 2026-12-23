@@ -2,7 +2,7 @@ import { defineInteraction } from '@marketplace/core/interactions/util';
 
 export const waiting = defineInteraction({
   name: 'waiting',
-  choices: ['skeleton', 'spinner', 'progress-bar', 'blurred-preview'],
+  choices: ['skeleton', 'spinner', 'progress-bar'],
   standard: 'skeleton',
 });
 

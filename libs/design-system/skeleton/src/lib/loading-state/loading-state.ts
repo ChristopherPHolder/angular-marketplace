@@ -1,6 +1,9 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { Progress } from '@marketplace/design-system/progress';
+import { Spinner } from '@marketplace/design-system/spinner';
 import { Skeleton } from '../skeleton/skeleton';
 import { SkeletonGroup } from '../skeleton-group/skeleton-group';
+import { WAITING_LOOK } from './waiting-look';
 
 /** What is coming. */
 export type LoadingLook =
@@ -25,16 +28,19 @@ const USUAL: Partial<Record<LoadingLook, number>> = {
 const SEVERAL_ACROSS: readonly LoadingLook[] = ['card', 'tile'];
 
 /**
- * Keeps the place free for something that is still loading, in about its size:
+ * Keeps the place free for something that is still loading, in about its size,
+ * also when an app shows something else than a skeleton in it:
  * `<ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />`.
  */
 @Component({
   selector: 'ds-loading-state',
-  imports: [Skeleton, SkeletonGroup],
+  imports: [Progress, Skeleton, SkeletonGroup, Spinner],
   templateUrl: './loading-state.html',
   styleUrl: './loading-state.scss',
 })
 export class LoadingState {
+  protected readonly look = inject(WAITING_LOOK);
+
   readonly like = input<LoadingLook>('text');
   /** What is loading, for screen readers. */
   readonly label = input.required<string>();

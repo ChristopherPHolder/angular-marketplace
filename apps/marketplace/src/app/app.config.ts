@@ -38,6 +38,7 @@ import { provideTheming } from '@marketplace/core/theming/data-access';
 import { provideTracking } from '@marketplace/core/tracking/data-access';
 import { provideWidgets } from '@marketplace/core/widgets/data-access';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
+import { provideWaiting } from '@marketplace/interactions/waiting';
 import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
 import { ApiTextSource, LANGUAGES } from './backend/api-text-source';
@@ -89,6 +90,7 @@ export const appConfig: ApplicationConfig = {
     provideTheming(),
     provideLocalization(() => inject(ApiTextSource), LANGUAGES),
     provideInteractions(),
+    provideWaiting(),
     providePreview(),
 
     // Everything a market can name in its configuration.
