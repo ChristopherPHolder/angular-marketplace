@@ -243,6 +243,15 @@
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
+      "@marketplace/core/activity/data-access": [
+        "./libs/core/activity/data-access/src/index.ts"
+      ],
+      "@marketplace/core/activity/feature": [
+        "./libs/core/activity/feature/src/index.ts"
+      ],
+      "@marketplace/core/activity/testing": [
+        "./libs/core/activity/testing/src/index.ts"
+      ],
       "@marketplace/core/activity/ui": ["./libs/core/activity/ui/src/index.ts"],
       "@marketplace/core/activity/util": [
         "./libs/core/activity/util/src/index.ts"
@@ -727,6 +736,9 @@
       ],
       "@marketplace/design-system/select": [
         "./libs/design-system/select/src/index.ts"
+      ],
+      "@marketplace/design-system/shortcuts": [
+        "./libs/design-system/shortcuts/src/index.ts"
       ],
       "@marketplace/design-system/signature-pad": [
         "./libs/design-system/signature-pad/src/index.ts"
@@ -2350,6 +2362,21 @@
       ],
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/data-access": [
+        "./libs/operations/moderation/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/testing": [
+        "./libs/operations/moderation/testing/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/ui": [
+        "./libs/operations/moderation/ui/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/util": [
+        "./libs/operations/moderation/util/src/index.ts"
+      ],
+      "@marketplace/operations/server": [
+        "./libs/operations/server/src/index.ts"
       ],
       "@marketplace/orders/cancellations/data-access": [
         "./libs/orders/cancellations/data-access/src/index.ts"

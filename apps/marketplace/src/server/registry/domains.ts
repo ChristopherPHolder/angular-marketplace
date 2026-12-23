@@ -2224,7 +2224,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.moderation.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['review-queue', 'listing-review'],
+    pages: ['review-queue', 'house-rules'],
   },
   {
     module: 'operations/reported',
