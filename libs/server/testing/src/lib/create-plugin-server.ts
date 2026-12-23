@@ -24,6 +24,8 @@ export interface PluginServerOptions {
   /** What the market has, by kind: `{ order: [sneakers] }`. */
   readonly items?: Readonly<Record<string, readonly { readonly id: string }[]>>;
   readonly configuration?: ConfigurationLayer;
+  /** Who keeps a kind of thing and can do more with it: `{ ticket: desk }`. */
+  readonly services?: Readonly<Record<string, unknown>>;
 }
 
 /**
@@ -32,7 +34,7 @@ export interface PluginServerOptions {
  */
 export async function createPluginServer(
   plugin: AreaPlugin,
-  { items = {}, configuration = {} }: PluginServerOptions = {},
+  { items = {}, configuration = {}, services = {} }: PluginServerOptions = {},
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
@@ -42,7 +44,7 @@ export async function createPluginServer(
       { market: 'sneakers', name: 'Sneakers' },
       configuration,
     ),
-    data: itemsOf(items),
+    data: itemsOf(items, services),
     audit: {
       add: ({ user }, did, toWhat) =>
         audited.push({ who: user?.name, did, toWhat }),
@@ -82,6 +84,7 @@ export async function createPluginServer(
 
 function itemsOf(
   items: NonNullable<PluginServerOptions['items']>,
+  services: NonNullable<PluginServerOptions['services']>,
 ): AreaMarket['data'] {
   const made = new Map<string, MarketItem[]>();
   const all = (kind: string) => [
@@ -107,5 +110,6 @@ function itemsOf(
       made.set(kind, [...before, item]);
       return item;
     },
+    service: <Contract>(kind: string) => services[kind] as Contract | undefined,
   };
 }
