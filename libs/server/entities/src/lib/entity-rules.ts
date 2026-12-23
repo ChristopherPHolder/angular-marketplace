@@ -1,3 +1,5 @@
+import { COMPANY_STOCK_ENTITY_RULES } from './entity-rules-company-stock';
+
 /**
  * Who may see and change what. The systems behind us decide more, such as
  * whether an order can still be cancelled; this keeps people out of each
@@ -86,6 +88,7 @@ const FORMS = [
 ];
 
 export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
+  ...COMPANY_STOCK_ENTITY_RULES,
   user: {
     plural: 'users',
     read: 'anyone',
