@@ -19,7 +19,7 @@ export const venues: Words = {
   'Aisles after seat': 'Pasillos tras el asiento',
   'All at the full price, before fees and taxes.':
     'Todo al precio completo, antes de tasas e impuestos.',
-  'All of them': 'Todos',
+  'All of them': 'Todas',
   'All places': 'Todos los sitios',
   'Announce it': 'Anunciarlo',
   'Announce it, so that people can look forward to it.':
