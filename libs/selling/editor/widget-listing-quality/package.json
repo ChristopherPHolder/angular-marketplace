@@ -1,0 +1,17 @@
+{
+  "name": "@marketplace/selling/editor/widget-listing-quality",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/selling/editor/data-access": "0.0.1",
+    "@marketplace/selling/editor/ui": "0.0.1",
+    "@marketplace/selling/editor/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
