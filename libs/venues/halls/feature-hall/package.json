@@ -19,7 +19,6 @@
     "@marketplace/design-system/empty-state": "0.0.1",
     "@marketplace/design-system/hall-plan": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/segmented-control": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/venue-event/ui": "0.0.1",
     "@marketplace/entities/venue/model": "0.0.1",

@@ -1,36 +1,11 @@
-<div class="how">
-  <ds-segmented-control
-    size="small"
-    [label]="'What one press chooses' | text"
-    [value]="grain()"
-    (valueChange)="grow($event)"
-  >
-    @for (one of grains; track one.value) {
-      <ds-segmented-option [value]="one.value" [label]="one.label | text" />
-    }
-  </ds-segmented-control>
-  <ds-switch
-    [label]="'Draw a frame around them' | text"
-    [(checked)]="isFraming"
-  />
-</div>
-<ds-hall-plan
+<venues-place-chooser
   choosesTaken
+  label="Seats to mark"
   [plan]="draft.plan()"
-  [floor]="draft.floor()"
-  [label]="'Seats to mark' | text"
-  [labels]="hallTexts.labels()"
-  [help]="hallTexts.help()"
-  [landmarkNames]="hallTexts.landmarks()"
   [textOf]="textOf()"
-  [grain]="grain()"
-  [framing]="isFraming()"
-  [(selected)]="chosen"
-/>
-<div class="marks">
-  <span role="status">{{
-    '{count} chosen' | text: { count: chosen().length }
-  }}</span>
+  [(floor)]="draft.floor"
+  [(chosen)]="chosen"
+>
   @for (one of marks; track one.mark) {
     <button
       dsButton
@@ -53,5 +28,5 @@
   >
     {{ 'Nothing special' | text }}
   </button>
-</div>
+</venues-place-chooser>
 <ds-hall-legend [entries]="legend()" />

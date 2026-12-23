@@ -1,5 +1,5 @@
 import { Service, computed, signal } from '@angular/core';
-import { EditHistory } from '@marketplace/core/editor/util';
+import { EditedValue } from '@marketplace/core/editor/util';
 import {
   EMPTY_HALL,
   HallPlan,
@@ -32,25 +32,21 @@ const NOTHING: ReadonlySet<string> = new Set();
  */
 @Service({ autoProvided: false })
 export class PlanDraft {
-  private readonly history = new EditHistory<HallPlan>();
-  private readonly current = signal(EMPTY_HALL);
-  private readonly saved = signal(EMPTY_HALL);
+  private readonly edited = new EditedValue<HallPlan>(EMPTY_HALL);
   private readonly inUse = signal<readonly string[]>([]);
   private readonly marked = signal(NOTHING);
-  /** The history isn't a signal, so this says when to look at it again. */
-  private readonly step = signal(0);
 
-  readonly plan = this.current.asReadonly();
+  readonly plan = this.edited.value;
   /** Which of the floors somebody works on. Everything new goes there. */
   readonly floor = signal<string | undefined>(undefined);
 
   /** The ids of what is chosen. What was removed isn't chosen any more. */
   readonly chosen = computed((): ReadonlySet<string> => {
-    const known = new Set(thingsOf(this.current()).map(({ id }) => id));
+    const known = new Set(thingsOf(this.plan()).map(({ id }) => id));
     return new Set([...this.marked()].filter((id) => known.has(id)));
   });
   readonly chosenThings = computed(() =>
-    thingsOf(this.current()).filter(({ id }) => this.chosen().has(id)),
+    thingsOf(this.plan()).filter(({ id }) => this.chosen().has(id)),
   );
   /** The one thing that is chosen, if it is only one. */
   readonly only = computed((): PlanThing | undefined => {
@@ -58,23 +54,15 @@ export class PlanDraft {
     return things.length === 1 ? things[0] : undefined;
   });
 
-  readonly isChanged = computed(() => this.current() !== this.saved());
-  readonly canUndo = computed(() => {
-    this.step();
-    return this.history.canUndo;
-  });
-  readonly canRedo = computed(() => {
-    this.step();
-    return this.history.canRedo;
-  });
-  readonly problems = computed(() => hallProblems(this.current()));
+  readonly isChanged = this.edited.isChanged;
+  readonly canUndo = this.edited.canUndo;
+  readonly canRedo = this.edited.canRedo;
+  readonly problems = computed(() => hallProblems(this.plan()));
   /** The plan as it was before these changes, which still has every sold place. */
-  readonly savedPlan = this.saved.asReadonly();
-  readonly numbers = computed(() => numbersOf(this.current()));
+  readonly savedPlan = this.edited.saved;
+  readonly numbers = computed(() => numbersOf(this.plan()));
   /** Sold or held places this plan doesn't have any more. */
-  readonly missing = computed(() =>
-    missingPlaces(this.current(), this.inUse()),
-  );
+  readonly missing = computed(() => missingPlaces(this.plan(), this.inUse()));
   readonly canSave = computed(
     () =>
       this.isChanged() &&
@@ -83,33 +71,27 @@ export class PlanDraft {
   );
 
   start(plan: HallPlan, inUse: readonly string[] = []): void {
-    this.current.set(plan);
-    this.saved.set(plan);
+    this.edited.start(plan);
     this.inUse.set(inUse);
     this.floor.set(plan.floors?.[0]);
   }
 
   /** What is there now is what the backend knows. */
   markSaved(): void {
-    this.saved.set(this.current());
+    this.edited.markSaved();
   }
 
   /** @param typedAt joins letters typed quickly into one step to undo */
   edit(change: (plan: HallPlan) => HallPlan, typedAt?: number): void {
-    const before = this.current();
-    const after = change(before);
-    if (after === before) return;
-    this.history.remember(before, typedAt);
-    this.current.set(after);
-    this.step.update((step) => step + 1);
+    this.edited.edit(change, typedAt);
   }
 
   undo(): void {
-    this.show(this.history.undo(this.current()));
+    this.edited.undo();
   }
 
   redo(): void {
-    this.show(this.history.redo(this.current()));
+    this.edited.redo();
   }
 
   choose(ids: Iterable<string>): void {
@@ -129,7 +111,7 @@ export class PlanDraft {
   }
 
   add(kind: NewThing, at: HallPoint): void {
-    const added = addThing(this.current(), kind, at, this.floor());
+    const added = addThing(this.plan(), kind, at, this.floor());
     this.edit(() => added.plan);
     this.choose([added.id]);
   }
@@ -155,11 +137,11 @@ export class PlanDraft {
   }
 
   duplicate(): void {
-    this.take(duplicateThings(this.current(), this.chosen()));
+    this.take(duplicateThings(this.plan(), this.chosen()));
   }
 
   mirror(): void {
-    this.take(mirrorThings(this.current(), this.chosen()));
+    this.take(mirrorThings(this.plan(), this.chosen()));
   }
 
   align(edge: Edge): void {
@@ -186,11 +168,5 @@ export class PlanDraft {
   }): void {
     this.edit(() => plan);
     this.choose(ids);
-  }
-
-  private show(plan: HallPlan | undefined): void {
-    if (!plan) return;
-    this.current.set(plan);
-    this.step.update((step) => step + 1);
   }
 }

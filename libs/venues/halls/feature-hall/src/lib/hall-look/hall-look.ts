@@ -13,12 +13,9 @@ import {
   LegendEntry,
   SeatViewPicture,
 } from '@marketplace/design-system/hall-plan';
-import {
-  SegmentedControl,
-  SegmentedOption,
-} from '@marketplace/design-system/segmented-control';
 import { HallPlan, placesOf, sightOf } from '@marketplace/toolkit/hall-plan';
 import {
+  FloorChoice,
   HallNumbers,
   HallTexts,
   MARK_NAMES,
@@ -32,13 +29,12 @@ const FAR_TO_THE_SIDE = 60;
 @Component({
   selector: 'venues-hall-look',
   imports: [
+    FloorChoice,
     HallLegend,
     HallNumbers,
     HallPlanView,
     NumberPipe,
     SeatViewPicture,
-    SegmentedControl,
-    SegmentedOption,
     TextPipe,
   ],
   templateUrl: './hall-look.html',

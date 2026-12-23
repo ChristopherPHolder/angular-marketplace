@@ -1,14 +1,4 @@
-@if ((plan().floors?.length ?? 0) > 1) {
-  <ds-segmented-control
-    [label]="'Floor' | text"
-    [value]="floor() ?? ''"
-    (valueChange)="floor.set($event)"
-  >
-    @for (floor of plan().floors; track floor) {
-      <ds-segmented-option [value]="floor">{{ floor }}</ds-segmented-option>
-    }
-  </ds-segmented-control>
-}
+<venues-floor-choice [plan]="plan()" [(floor)]="floor" />
 <div class="look">
   <ds-hall-plan
     [plan]="plan()"

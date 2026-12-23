@@ -27,24 +27,5 @@
     <ds-icon [name]="isMarking() ? 'check' : 'edit'" [size]="16" />
     {{ (isMarking() ? 'Done marking' : 'Mark seats') | text }}
   </button>
-  <button
-    dsButton
-    type="button"
-    variant="ghost"
-    size="small"
-    [disabled]="!draft.canUndo()"
-    (click)="draft.undo()"
-  >
-    {{ 'Undo' | text }}
-  </button>
-  <button
-    dsButton
-    type="button"
-    variant="ghost"
-    size="small"
-    [disabled]="!draft.canRedo()"
-    (click)="draft.redo()"
-  >
-    {{ 'Redo' | text }}
-  </button>
+  <venues-undo-buttons [draft]="draft" />
 </div>
