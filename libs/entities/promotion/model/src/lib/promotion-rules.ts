@@ -76,7 +76,7 @@ export function canUsePromotion(
 
 /** What it takes off. Never more than there is to pay. */
 export function savingsWith(
-  { percentage, amount }: Promotion,
+  { percentage, amount }: Pick<Promotion, 'percentage' | 'amount'>,
   total: Money,
 ): Money {
   const saved = percentage
