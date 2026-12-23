@@ -312,7 +312,13 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/studio').then((m) => m.loads),
   ),
-  ...widgetsOf('operations', { moderation: ['queue-size'] }, () =>
-    import('./widgets/operations').then((m) => m.loads),
+  ...widgetsOf(
+    'operations',
+    {
+      moderation: ['queue-size'],
+      disputes: ['open-disputes'],
+      fraud: ['risk-score'],
+    },
+    () => import('./widgets/operations').then((m) => m.loads),
   ),
 ];

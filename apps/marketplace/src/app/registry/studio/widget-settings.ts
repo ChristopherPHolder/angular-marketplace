@@ -377,4 +377,12 @@ export const widgetSettings: Readonly<
     import('@marketplace/operations/moderation/widget-queue-size').then(
       (m) => m.queueSizeSettings,
     ),
+  'operations/disputes/open-disputes': () =>
+    import('@marketplace/operations/disputes/widget-open-disputes').then(
+      (m) => m.openDisputesSettings,
+    ),
+  'operations/fraud/risk-score': () =>
+    import('@marketplace/operations/fraud/widget-risk-score').then(
+      (m) => m.riskScoreSettings,
+    ),
 };

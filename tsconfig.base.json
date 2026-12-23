@@ -2881,6 +2881,54 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/operations/disputes/data-access": [
+        "./libs/operations/disputes/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-dispute-rules": [
+        "./libs/operations/disputes/feature-dispute-rules/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-dispute": [
+        "./libs/operations/disputes/feature-dispute/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-disputes": [
+        "./libs/operations/disputes/feature-disputes/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/feature-shell": [
+        "./libs/operations/disputes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/testing": [
+        "./libs/operations/disputes/testing/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/util": [
+        "./libs/operations/disputes/util/src/index.ts"
+      ],
+      "@marketplace/operations/disputes/widget-open-disputes": [
+        "./libs/operations/disputes/widget-open-disputes/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/data-access": [
+        "./libs/operations/fraud/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-alerts": [
+        "./libs/operations/fraud/feature-fraud-alerts/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-case": [
+        "./libs/operations/fraud/feature-fraud-case/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-fraud-rules": [
+        "./libs/operations/fraud/feature-fraud-rules/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/feature-shell": [
+        "./libs/operations/fraud/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/testing": [
+        "./libs/operations/fraud/testing/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/util": [
+        "./libs/operations/fraud/util/src/index.ts"
+      ],
+      "@marketplace/operations/fraud/widget-risk-score": [
+        "./libs/operations/fraud/widget-risk-score/src/index.ts"
+      ],
       "@marketplace/operations/moderation/data-access": [
         "./libs/operations/moderation/data-access/src/index.ts"
       ],
@@ -2904,6 +2952,21 @@
       ],
       "@marketplace/operations/moderation/widget-queue-size": [
         "./libs/operations/moderation/widget-queue-size/src/index.ts"
+      ],
+      "@marketplace/operations/reported/data-access": [
+        "./libs/operations/reported/data-access/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-report": [
+        "./libs/operations/reported/feature-report/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-reports": [
+        "./libs/operations/reported/feature-reports/src/index.ts"
+      ],
+      "@marketplace/operations/reported/feature-shell": [
+        "./libs/operations/reported/feature-shell/src/index.ts"
+      ],
+      "@marketplace/operations/reported/testing": [
+        "./libs/operations/reported/testing/src/index.ts"
       ],
       "@marketplace/operations/reported/util": [
         "./libs/operations/reported/util/src/index.ts"

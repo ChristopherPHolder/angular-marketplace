@@ -125,7 +125,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | Entity              | Used by                                                                                                        |
 | ------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `user`              | search, selling, insights, account, automation, operations                                                     |
-| `address`           | search, listing, purchase, account                                                                             |
+| `address`           | search, listing, purchase, account, operations                                                                 |
 | `price`             | discovery, search, listing, purchase, selling, insights, studio                                                |
 | `metric`            | insights, analytics                                                                                            |
 | `media-asset`       | search, listing, content, company-site                                                                         |
@@ -142,7 +142,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `offer`             | purchase, selling                                                                                              |
 | `bid`               | purchase                                                                                                       |
 | `order`             | purchase, orders, selling, insights, studio, analytics, operations                                             |
-| `shipment`          | orders, selling                                                                                                |
+| `shipment`          | orders, selling, operations                                                                                    |
 | `payment`           | purchase, orders, operations                                                                                   |
 | `payout`            |                                                                                                                |
 | `invoice`           | orders                                                                                                         |
@@ -180,15 +180,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,743 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,747 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            815 |
-| `core/session/data-access`              |            727 |
-| `entities/listing/ui`                   |            441 |
+| `core/api/data-access`                  |            822 |
+| `core/session/data-access`              |            779 |
+| `entities/listing/ui`                   |            443 |
 | `core/reporting/ui`                     |             89 |
-| `entities/order/data-access`            |            147 |
+| `entities/order/data-access`            |            155 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/data-access`           |              7 |
 | `listing/reviews/widget-rating-summary` |              0 |

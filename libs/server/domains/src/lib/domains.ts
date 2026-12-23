@@ -1402,7 +1402,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.disputes.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['disputes', 'dispute'],
+    pages: ['disputes', 'dispute', 'dispute-rules'],
   },
   {
     module: 'operations/fraud',
@@ -1411,7 +1411,7 @@ export const domains: readonly Domain[] = [
     manage: 'operations.fraud.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['fraud-alerts', 'fraud-case'],
+    pages: ['fraud-alerts', 'fraud-case', 'fraud-rules'],
   },
   {
     module: 'content/approvals',
