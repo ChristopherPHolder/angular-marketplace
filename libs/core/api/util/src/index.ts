@@ -4,3 +4,4 @@ export * from './lib/data-source';
 export * from './lib/reload-on';
 export * from './lib/shared-loads';
 export * from './lib/shown-ones';
+export * from './lib/whole-list';
