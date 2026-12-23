@@ -24,6 +24,10 @@ dl {
   margin: 0;
 }
 
+ds-alert {
+  margin-block-end: calc(var(--space) * 4);
+}
+
 dt {
   color: var(--color-text-muted);
   font-size: 0.8125rem;
@@ -36,6 +40,7 @@ dd {
 
 .work {
   display: grid;
+  margin-block-start: calc(var(--space) * 4);
   gap: calc(var(--space) * 6);
 }
 
