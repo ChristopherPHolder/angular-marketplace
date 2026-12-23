@@ -56,7 +56,6 @@ export const account: Words = {
   Continue: 'Continuar',
   Conversations: 'Conversaciones',
   'Copy it by hand': 'Cópialo a mano',
-  'Copy them': 'Copiarlos',
   'Create an account': 'Crear una cuenta',
   'Create my account': 'Crear mi cuenta',
   'Darker grey, and lines you can’t miss':
