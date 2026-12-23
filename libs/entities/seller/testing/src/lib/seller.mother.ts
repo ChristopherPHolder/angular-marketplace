@@ -80,6 +80,18 @@ function create(n: number): Seller {
       n % 4 === 3
         ? undefined
         : Array.from({ length: 3 }, (_, index) => `demo:${n + index + 1}`),
+    legalName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Harbour Supply Ltd', 'Orrin Trading'], n),
+    registrationNumber:
+      n % 4 === 3 ? undefined : pick(['HR 20418', 'FN 77120'], n),
+    contactEmail:
+      n % 4 === 3
+        ? undefined
+        : pick(['hello@harbour.invalid', 'shop@orrin.invalid'], n),
+    contactPhone:
+      n % 4 === 3 ? undefined : pick(['+43 1 5550143', '+49 30 5550172'], n),
     addressId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
     addressName:
       n % 4 === 3

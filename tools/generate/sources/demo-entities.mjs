@@ -273,6 +273,7 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
         featuredIds: demo.world.listings.filter((listing) => listing.sellerId === id && listing.status === 'live').slice(0, index % 3 ? 0 : 3).map((listing) => listing.id),
         addressId,
         city: city.name,
+        ...(kind === 'professional' && status !== 'pending' ? businessOf(name, index) : {}),
         rating: status === 'pending' ? 0 : chance.between(36, 50) / 10,
         reviews: Math.round(chance.mostlyLow(2, 800)),
         sales: Math.round(chance.mostlyLow(5, 4_000)),
@@ -286,7 +287,13 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       'Small, careful and quick to answer.',
       'We only sell what we would keep ourselves.',
       'Come by on Saturdays, the coffee is on us.',
-    ];`,
+    ];
+    const businessOf = (name: string, index: number) => ({
+      legalName: \`\${name} Ltd\`,
+      registrationNumber: \`HR \${20_400 + index * 7}\`,
+      contactEmail: \`hello@\${name.toLowerCase().replaceAll(/[^a-z]+/g, '-')}.invalid\`,
+      contactPhone: \`+43 1 555\${String(100 + index).padStart(4, '0')}\`,
+    });`,
     from: ['draw', 'drawLogo'],
     begin: { answersWithin: '24' },
     draft: { name: 'Pellworth Pier', userId: 'demo:70', kind: 'private', specialties: [], city: 'Port Alder' },

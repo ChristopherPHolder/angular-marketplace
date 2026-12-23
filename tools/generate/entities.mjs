@@ -488,6 +488,23 @@ const DESCRIPTIONS = {
         entity: 'listing',
         count: 3,
       }),
+      // Whoever sells to earn money has to say whom buyers can turn to.
+      text('legalName', 'Registered name', {
+        ...optional,
+        examples: ['Harbour Supply Ltd', 'Orrin Trading'],
+      }),
+      text('registrationNumber', 'Registration number', {
+        ...optional,
+        examples: ['HR 20418', 'FN 77120'],
+      }),
+      text('contactEmail', 'Email for buyers', {
+        ...optional,
+        examples: ['hello@harbour.invalid', 'shop@orrin.invalid'],
+      }),
+      text('contactPhone', 'Phone for buyers', {
+        ...optional,
+        examples: ['+43 1 5550143', '+49 30 5550172'],
+      }),
       reference('addressId', 'Address', 'address', { ...optional }),
       text('city', 'City', { examples: CITIES }),
       rating('rating', 'Rating', { ...system, range: [3.4, 5] }),
