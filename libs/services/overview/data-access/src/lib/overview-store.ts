@@ -1,5 +1,5 @@
 import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { ApiClient, Page } from '@marketplace/core/api/util';
+import { ApiClient, Page, reloadOn } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Session } from '@marketplace/core/session/util';
 import { BookingLoader } from '@marketplace/entities/booking/data-access';
@@ -29,13 +29,13 @@ export class OverviewStore {
 
   /** Only their own, also for people who may see everybody's. */
   offers(): ResourceRef<Page<Quote> | undefined> {
-    return this.quotes.list(() => {
-      this.version();
+    const found = this.quotes.list(() => {
       const customerId = this.session.user()?.id;
       return customerId
         ? { filters: { customerId }, sort: '-createdAt', pageSize: ALL }
         : undefined;
     });
+    return reloadOn(found, this.version);
   }
 
   offer(id: () => string | undefined): ResourceRef<Quote | undefined> {
@@ -51,8 +51,7 @@ export class OverviewStore {
   sameFor(
     offer: () => Quote | undefined,
   ): ResourceRef<Page<Quote> | undefined> {
-    return this.quotes.list(() => {
-      this.version();
+    const found = this.quotes.list(() => {
       const one = offer();
       return one?.listingId
         ? {
@@ -65,6 +64,7 @@ export class OverviewStore {
           }
         : undefined;
     });
+    return reloadOn(found, this.version);
   }
 
   /** Days somebody comes by or is expected. */
