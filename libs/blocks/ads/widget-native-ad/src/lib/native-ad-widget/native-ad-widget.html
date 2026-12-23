@@ -1,0 +1,29 @@
+@if (ad(); as shown) {
+  @let campaign = shown.campaign;
+  @let first = shown.listings[0];
+  <aside
+    [attr.aria-label]="
+      'Ad from {name}' | text: { name: campaign.advertiserName }
+    "
+  >
+    <div class="picture">
+      @if (first.pictures[0]; as picture) {
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '35vw', desktop: '14rem' }"
+        />
+      }
+    </div>
+    <div class="words">
+      <blocks-ads-ad-label [campaign]="campaign" />
+      <h3>
+        <a [coreMarketLink]="'listing/details/' + first.id">{{
+          campaign.name
+        }}</a>
+      </h3>
+      <p>{{ first | listingTitle }}</p>
+      <p class="price">{{ first.price | money }}</p>
+    </div>
+  </aside>
+}

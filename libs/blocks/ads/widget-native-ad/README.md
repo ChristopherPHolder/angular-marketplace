@@ -1,0 +1,3 @@
+# blocks-ads-widget-native-ad
+
+Fill any page with ready-made sections (ads). The "native ad" widget.
