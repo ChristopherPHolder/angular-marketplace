@@ -561,7 +561,8 @@ p { max-inline-size: 68ch; margin: 0; line-height: 1.6; white-space: pre-line; }
 function specPart(at) {
   const { domain, page, entity, name, steps, actions, dates } = at;
   const { typeName: Type, propertyName, contextKey } = entity;
-  const isSold = actions.some(({ name }) => name === 'bag.add');
+  const isSold =
+    entity.name === 'listing' && actions.some(({ name }) => name === 'bag.add');
   const seed = many(entity);
   const manyName = pascal(entity.plural);
   const title = `${propertyName}Title(ONE)`;
