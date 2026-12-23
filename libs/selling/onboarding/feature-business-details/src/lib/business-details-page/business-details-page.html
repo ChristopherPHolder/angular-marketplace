@@ -1,0 +1,122 @@
+<core-page-layout page="selling/onboarding/business-details">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Business details"
+      intro="Buyers find this on your profile, so that they know whom they buy from."
+    >
+      <a dsButton variant="secondary" coreMarketLink="selling/onboarding">{{
+        'Back to the steps' | text
+      }}</a>
+    </core-page-heading>
+    @if (shop(); as shop) {
+      @if (shop.kind === 'private') {
+        <p>
+          {{
+            'You sell as a private person, so nobody needs this from you. Whoever sells to earn money has to say which business it is.'
+              | text
+          }}
+        </p>
+        <button
+          dsButton
+          type="button"
+          [loading]="work.isBusy()"
+          (click)="becomeBusiness(shop.id)"
+        >
+          {{ 'I sell as a business' | text }}
+        </button>
+      } @else {
+        <form (submit)="$event.preventDefault(); save(shop.id)">
+          <ds-form-field
+            [label]="'Registered name' | text"
+            [help]="'As it stands in the register, or your own name.' | text"
+          >
+            <input
+              dsInput
+              type="text"
+              autocomplete="organization"
+              maxlength="120"
+              [value]="answers().legalName ?? ''"
+              (valueChange)="set({ legalName: $event })"
+            />
+          </ds-form-field>
+          <ds-form-field
+            [label]="'Registration number' | text"
+            [help]="'Leave it empty if you don’t have one.' | text"
+          >
+            <input
+              dsInput
+              type="text"
+              autocomplete="off"
+              maxlength="40"
+              [value]="answers().registrationNumber ?? ''"
+              (valueChange)="set({ registrationNumber: $event })"
+            />
+          </ds-form-field>
+          <ds-form-field
+            [label]="'Email for buyers' | text"
+            [error]="
+              isWrongEmail()
+                ? ('This doesn’t look like an email address' | text)
+                : ''
+            "
+          >
+            <input
+              dsInput
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              [value]="answers().contactEmail ?? ''"
+              (valueChange)="set({ contactEmail: $event })"
+            />
+          </ds-form-field>
+          <ds-form-field [label]="'Phone for buyers' | text">
+            <input
+              dsInput
+              type="tel"
+              autocomplete="tel"
+              maxlength="30"
+              [value]="answers().contactPhone ?? ''"
+              (valueChange)="set({ contactPhone: $event })"
+            />
+          </ds-form-field>
+          @if (isCheckedAgain()) {
+            <ds-alert tone="warning">{{
+              'We check another name or number again. Until then your profile doesn’t say that we did.'
+                | text
+            }}</ds-alert>
+          }
+          <div class="save">
+            <button
+              dsButton
+              type="submit"
+              [disabled]="!isReady()"
+              [loading]="work.isBusy()"
+            >
+              {{ 'Save' | text }}
+            </button>
+            <span role="status">{{ isSaved() ? ('Saved' | text) : '' }}</span>
+          </div>
+        </form>
+      }
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    } @else if (own.error()) {
+      <core-error-message
+        message="We couldn’t load your shop"
+        (retry)="own.reload()"
+      />
+    } @else if (own.hasValue()) {
+      <core-list-empty
+        icon="home"
+        heading="You don’t have a shop yet"
+        hint="It opens as soon as you start selling."
+      />
+      <a dsButton coreMarketLink="selling/onboarding">{{
+        'Start selling' | text
+      }}</a>
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

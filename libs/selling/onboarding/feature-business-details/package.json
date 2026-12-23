@@ -1,0 +1,24 @@
+{
+  "name": "@marketplace/selling/onboarding/feature-business-details",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/core/tables/ui": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/selling/onboarding/data-access": "0.0.1",
+    "@marketplace/selling/onboarding/util": "0.0.1",
+    "@marketplace/toolkit/validation": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
