@@ -126,7 +126,12 @@ const depConstraints = [
   },
   {
     sourceTag: 'type:shell',
-    onlyDependOnLibsWithTags: tags('type', ['feature', 'data-access', 'util']),
+    onlyDependOnLibsWithTags: tags('type', [
+      'feature',
+      'data-access',
+      'util',
+      'testing',
+    ]),
   },
   ...['feature', 'widget'].map((type) => ({
     sourceTag: `type:${type}`,
