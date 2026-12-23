@@ -182,6 +182,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'contents-list',
       ],
       'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      places: ['store-locator', 'branch-card'],
       notices: [
         'not-found',
         'maintenance',

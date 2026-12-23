@@ -3345,6 +3345,20 @@ export const blocks: Blocks = {
       isForStaff: false,
     },
     {
+      name: 'blocks/places/store-locator',
+      label: 'Store locator',
+      module: 'blocks/places',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'blocks/places/branch-card',
+      label: 'Branch card',
+      module: 'blocks/places',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'blocks/notices/not-found',
       label: 'Not found',
       module: 'blocks/notices',

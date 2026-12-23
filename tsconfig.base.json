@@ -248,6 +248,19 @@
         "./libs/blocks/notices/widget-not-found/src/index.ts"
       ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
+      "@marketplace/blocks/places/data-access": [
+        "./libs/blocks/places/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/places/testing": [
+        "./libs/blocks/places/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/places/ui": ["./libs/blocks/places/ui/src/index.ts"],
+      "@marketplace/blocks/places/widget-branch-card": [
+        "./libs/blocks/places/widget-branch-card/src/index.ts"
+      ],
+      "@marketplace/blocks/places/widget-store-locator": [
+        "./libs/blocks/places/widget-store-locator/src/index.ts"
+      ],
       "@marketplace/blocks/showcases/data-access": [
         "./libs/blocks/showcases/data-access/src/index.ts"
       ],
