@@ -1,0 +1,20 @@
+.answer {
+  margin: calc(var(--space) * 6) 0 calc(var(--space) * 4);
+  font: 600 1.5rem / 1.25 var(--font-heading);
+  text-wrap: balance;
+}
+
+ds-stat-group {
+  margin-block-end: calc(var(--space) * 5);
+}
+
+.chart {
+  block-size: 220px;
+}
+
+.note {
+  margin: calc(var(--space) * 3) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
