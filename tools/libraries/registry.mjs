@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
 import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
 import { studioBlocks } from './blocks.mjs';
+import { sharedBy } from './page-state.mjs';
 import { importPathOf } from './config-files.mjs';
 import { textOf } from './files.mjs';
 
@@ -245,7 +246,7 @@ export const connections: Readonly<Record<string, () => unknown>> = {${connectio
     `${HEADER}import { Blocks } from '@marketplace/studio/markets/data-access';
 
 /** Everything a market can be made of. */
-export const blocks: Blocks = ${JSON.stringify(studioBlocks(libraries.exportsOf, libraries.standardOf))};
+export const blocks: Blocks = ${JSON.stringify(studioBlocks(libraries))};
 `;
   const settings = domains.flatMap(({ domain, path }) =>
     domain.widgets.flatMap((widget) => {
@@ -324,6 +325,7 @@ function createReader(root) {
       }
       return known.get(path);
     },
+    sharedBy: (path) => sharedBy(join(root, 'libs', path)),
     /** What an interaction does when a market doesn't choose. */
     standardOf(name) {
       const file = join(root, 'libs/interactions', name, `src/lib/${name}.ts`);

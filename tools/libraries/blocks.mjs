@@ -16,8 +16,9 @@ const STAFF = ['studio', 'analytics', 'operations', 'platform'];
 /**
  * @param exportsOf (path) → the names somebody can import, none while a library is empty
  * @param standardOf (interaction) → what happens when a market doesn't choose
+ * @param sharedBy (path) → what a widget shares with others on its page
  */
-export function studioBlocks(exportsOf, standardOf) {
+export function studioBlocks({ exportsOf, standardOf, sharedBy }) {
   const domains = map.areas.flatMap((area) =>
     area.domains
       .filter(
@@ -56,13 +57,19 @@ export function studioBlocks(exportsOf, standardOf) {
               `${pascal(widget)}Widget`,
             ),
           )
-          .map((widget) => ({
-            name: `${area.name}/${domain.name}/${slug(widget)}`,
-            label: sentence(widget),
-            module: `${area.name}/${domain.name}`,
-            designs: designsOf(area, domain, widget).map(slug),
-            isForStaff: STAFF.includes(area.name),
-          })),
+          .map((widget) => {
+            const onPage = sharedBy(
+              `${area.name}/${domain.name}/widget-${slug(widget)}`,
+            );
+            return {
+              name: `${area.name}/${domain.name}/${slug(widget)}`,
+              label: sentence(widget),
+              module: `${area.name}/${domain.name}`,
+              designs: designsOf(area, domain, widget).map(slug),
+              isForStaff: STAFF.includes(area.name),
+              ...(onPage && { onPage }),
+            };
+          }),
       ),
     ),
     interactions: map.interactions.map(({ name, options }) => ({
