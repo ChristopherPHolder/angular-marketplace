@@ -1,8 +1,8 @@
 import { Service, computed, inject, resource } from '@angular/core';
+import { PageBlock } from '@marketplace/core/areas/util';
 import { NavigationItem } from '@marketplace/core/configuration/util';
 import {
   BuildingBlocks,
-  PageBlock,
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 

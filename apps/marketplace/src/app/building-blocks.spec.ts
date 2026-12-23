@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PageStart, SLOT_NAMES } from '@marketplace/core/layout/util';
-import { AppBuildingBlocks } from './app-building-blocks';
+import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
+import { appConfig } from './app.config';
 
-describe(AppBuildingBlocks, () => {
+describe('what the studio builds with', () => {
   // Every page and every widget of every area has a file of its own to load.
   vi.setConfig({ testTimeout: 30_000 });
 
@@ -78,7 +80,9 @@ describe(AppBuildingBlocks, () => {
 
   function blocks() {
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ providers: [AppBuildingBlocks] });
-    return TestBed.inject(AppBuildingBlocks);
+    TestBed.configureTestingModule({
+      providers: [...appConfig.providers, provideApiClientFake()],
+    });
+    return TestBed.inject(BuildingBlocks);
   }
 });

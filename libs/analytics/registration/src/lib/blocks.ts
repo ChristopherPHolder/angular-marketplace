@@ -1,0 +1,75 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { AreaBlocks } from '@marketplace/core/areas/util';
+
+export const blocks: AreaBlocks = {
+  modules: [],
+  pages: [
+    {
+      name: 'analytics/health/market-health',
+      label: 'Market health',
+      module: 'analytics/health',
+      path: 'analytics/health',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/sales/market-sales',
+      label: 'Market sales',
+      module: 'analytics/sales',
+      path: 'analytics/sales',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/acquisition/acquisition',
+      label: 'Acquisition',
+      module: 'analytics/acquisition',
+      path: 'analytics/acquisition',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/acquisition/acquisition-channel',
+      label: 'Acquisition channel',
+      module: 'analytics/acquisition',
+      path: 'analytics/acquisition/acquisition-channel',
+      about: 'metrics',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/supply/supply-and-demand',
+      label: 'Supply and demand',
+      module: 'analytics/supply',
+      path: 'analytics/supply',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/seller-performance/seller-performance',
+      label: 'Seller performance',
+      module: 'analytics/seller-performance',
+      path: 'analytics/seller-performance',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/widget-performance/widget-performance',
+      label: 'Widget performance',
+      module: 'analytics/widget-performance',
+      path: 'analytics/widget-performance',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'analytics/service-quality/quality-of-service',
+      label: 'Quality of service',
+      module: 'analytics/service-quality',
+      path: 'analytics/service-quality',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+  ],
+  widgets: [],
+  widgetSettings: {},
+};

@@ -3951,6 +3951,7 @@
           ],
           "uses": [],
           "needs": [
+            "areas",
             "configuration",
             "api",
             "layout",
@@ -3998,7 +3999,13 @@
             "widget drawer"
           ],
           "uses": ["markets", "widget-library"],
-          "needs": ["configuration", "layout", "widgets", "localization"],
+          "needs": [
+            "areas",
+            "configuration",
+            "layout",
+            "widgets",
+            "localization"
+          ],
           "shows": ["markets", "widget-library"],
           "entities": ["market"]
         },
@@ -4009,7 +4016,14 @@
           "parts": ["placement form", "widget choice"],
           "uses": ["markets"],
           "core": ["widgets"],
-          "needs": ["configuration", "forms", "layout", "modules", "widgets"],
+          "needs": [
+            "areas",
+            "configuration",
+            "forms",
+            "layout",
+            "modules",
+            "widgets"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },
@@ -4049,7 +4063,7 @@
           "pages": ["menus", "menu editor"],
           "widgets": [],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": ["areas", "configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market", "category"],
           "testedWith": "markets"
@@ -4175,7 +4189,7 @@
           "widgets": ["module status"],
           "parts": ["module row"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": ["areas", "configuration", "layout", "localization"],
           "shows": ["markets"],
           "entities": ["market"],
           "testedWith": "markets"
@@ -5171,7 +5185,7 @@
       "group": "page",
       "purpose": "What a part of the business tells the app about itself",
       "libraries": ["util"],
-      "uses": ["actions", "widgets"]
+      "uses": ["actions", "layout", "widgets"]
     },
     {
       "name": "actions",

@@ -43,7 +43,7 @@ import {
 import { fields } from '@marketplace/fields/registration';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { provideWaiting } from '@marketplace/interactions/waiting';
-import { layouts } from '@marketplace/layouts/registration';
+import { layouts, loadLayoutOptions } from '@marketplace/layouts/registration';
 import {
   ApiTextSource,
   LANGUAGES,
@@ -52,10 +52,9 @@ import {
   sendMarket,
 } from '@marketplace/shell/backend';
 import { providePreview } from '@marketplace/shell/preview';
-import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
+import { provideBuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
 import { areas } from './registry/areas';
-import { AppBuildingBlocks } from './staff/app-building-blocks';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -102,7 +101,15 @@ export const appConfig: ApplicationConfig = {
     provideWidgets(areas.flatMap((area) => area.widgets)),
     provideFields(fields),
     provideActions(areas.flatMap((area) => area.actions)),
-    // The studio lists them. Its stores live as long as the app, so this does too.
-    { provide: BuildingBlocks, useClass: AppBuildingBlocks },
+    provideBuildingBlocks({
+      areas,
+      loadShared: () =>
+        import('./registry/shared-blocks').then((m) => m.sharedBlocks),
+      loadLayoutOptions,
+      languages: LANGUAGES.map(({ code, name }) => ({
+        value: code,
+        label: name,
+      })),
+    }),
   ],
 };

@@ -151,7 +151,7 @@ A `ui` library that needs a service that does real work asks for an abstract cla
 
 The app loads each domain's shell with `import()`, and the shell loads each page the same way. Widgets, layouts and fields are loaded when a market's configuration names them. A static import of any of these puts it in the main bundle for everyone.
 
-Each area says what it has in `libs/<area>/registration`: its pages, widgets and actions by name, and where to load each of them. `layouts` and `fields` do the same. `npm run libraries` writes them, and the app only lists the areas. So a new widget changes the registration of its own area.
+Each area says what it has in `libs/<area>/registration`: its pages, widgets and actions by name, and where to load each of them. `layouts` and `fields` do the same. It also has the words the studio shows for them, loaded only there. `npm run libraries` writes them, and the app only lists the areas. So a new widget changes the registration of its own area.
 
 ## Enforcement
 

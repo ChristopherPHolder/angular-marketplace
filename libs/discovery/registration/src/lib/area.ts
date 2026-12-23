@@ -56,4 +56,5 @@ export const discoveryArea: AreaRegistration = {
         ),
     },
   ],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

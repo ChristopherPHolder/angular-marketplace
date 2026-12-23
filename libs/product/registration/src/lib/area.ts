@@ -50,4 +50,5 @@ export const productArea: AreaRegistration = {
     () => import('./widgets').then((m) => m.loads),
   ),
   actions: [],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

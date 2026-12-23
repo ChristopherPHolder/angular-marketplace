@@ -16,4 +16,5 @@ export const analyticsArea: AreaRegistration = {
   load: () => import('./routes').then((m) => m.domains),
   widgets: [],
   actions: [],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

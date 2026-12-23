@@ -11,7 +11,7 @@ import {
   findContrastProblems,
   readTheme,
 } from '@marketplace/core/theming/util';
-import { blocks } from '../../app/registry/studio/blocks';
+import { blocks } from './built-blocks';
 import { readPlan } from './plan';
 
 const builtWidget = (widget: string) =>

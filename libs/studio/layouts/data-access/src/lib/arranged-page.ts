@@ -1,13 +1,11 @@
+import { PageBlock } from '@marketplace/core/areas/util';
 import {
   PageConfiguration,
   Slots,
   sectionsIn,
 } from '@marketplace/core/configuration/util';
 import { planPage } from '@marketplace/core/layout/util';
-import {
-  LayoutBlock,
-  PageBlock,
-} from '@marketplace/studio/markets/data-access';
+import { LayoutBlock } from '@marketplace/studio/markets/data-access';
 
 /** A page of a market, and how the draft arranges it. */
 export interface ArrangedPage {

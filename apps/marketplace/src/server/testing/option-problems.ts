@@ -5,7 +5,7 @@ import {
 } from '@marketplace/core/configuration/util';
 import { OptionsDeclaration } from '@marketplace/core/layout/util';
 import { loadLayoutOptions } from '@marketplace/layouts/registration';
-import { widgetSettings } from '../../app/registry/studio/widget-settings';
+import { widgetSettings } from './built-blocks';
 import { kindOf } from './configuration-problems';
 
 /** Options no layout knows, or that it would replace by its standard, one line each. */

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { ActionDefinition } from '@marketplace/core/actions/util';
 import { WidgetDefinition } from '@marketplace/core/widgets/util';
+import { AreaBlocks } from './area-blocks';
 
 /**
  * What a part of the business, such as `listing`, brings along. All of it is in
@@ -19,4 +20,6 @@ export interface AreaRegistration {
   readonly load: () => Promise<Routes>;
   readonly widgets: readonly WidgetDefinition[];
   readonly actions: readonly ActionDefinition[];
+  /** Only the studio asks for it. */
+  readonly loadBlocks: () => Promise<AreaBlocks>;
 }

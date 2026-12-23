@@ -55,4 +55,5 @@ export const servicesArea: AreaRegistration = {
         ),
     },
   ],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

@@ -6,6 +6,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
+import { PageKind } from '@marketplace/core/areas/util';
 import {
   Options,
   PageConfiguration,
@@ -21,7 +22,6 @@ import {
   BuildingBlocks,
   LayoutBlock,
   MarketsStore,
-  PageKind,
   StudioDraft,
 } from '@marketplace/studio/markets/data-access';
 import {

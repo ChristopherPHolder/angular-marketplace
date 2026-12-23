@@ -21,4 +21,5 @@ export const contentArea: AreaRegistration = {
         ),
     },
   ],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

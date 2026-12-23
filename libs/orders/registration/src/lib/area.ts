@@ -45,4 +45,5 @@ export const ordersArea: AreaRegistration = {
         ),
     },
   ],
+  loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };
