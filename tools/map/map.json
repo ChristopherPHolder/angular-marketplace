@@ -4318,22 +4318,37 @@
           "uses": ["moderation"],
           "entities": ["abuse-report", "listing", "user"],
           "util": true,
+          "shows": ["moderation"],
           "needs": [
             "activity",
             "localization",
             "notifications",
             "permissions",
             "processes",
+            "session",
             "tables"
           ]
         },
         {
           "name": "disputes",
-          "pages": ["disputes", "dispute"],
+          "pages": ["disputes", "dispute", "dispute rules"],
           "widgets": ["open disputes"],
           "uses": [],
-          "entities": ["claim", "order"],
-          "core": ["processes"]
+          "entities": ["claim", "order", "payment", "shipment"],
+          "util": true,
+          "core": ["processes"],
+          "needs": [
+            "activity",
+            "configuration",
+            "forms",
+            "localization",
+            "media",
+            "navigation",
+            "notifications",
+            "permissions",
+            "processes",
+            "tables"
+          ]
         },
         {
           "name": "fraud",
@@ -4999,7 +5014,8 @@
         "next steps",
         "status way",
         "moments",
-        "decision form"
+        "decision form",
+        "taken by"
       ],
       "interactions": ["confirming"],
       "uses": ["configuration", "permissions", "api"]
@@ -5090,7 +5106,7 @@
       "group": "page",
       "purpose": "Form fields and validation, drawn from a schema",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["storage", "errors"]
+      "uses": ["storage", "errors", "localization", "notifications"]
     },
     {
       "name": "search",
@@ -5199,10 +5215,11 @@
         "list empty",
         "bulk actions",
         "list filters",
-        "range filter"
+        "range filter",
+        "record table"
       ],
       "interactions": ["applying-filters", "confirming"],
-      "uses": []
+      "uses": ["api", "errors", "localization"]
     },
     {
       "name": "editor",
