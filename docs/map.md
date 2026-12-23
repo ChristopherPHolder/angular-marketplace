@@ -58,22 +58,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        43 |         71 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        52 |         92 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      53 |      22 |       146 |        278 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      53 |      22 |       146 |        284 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        80 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        158 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
-| [Core](core.md)                                             |                      |      38 |         |         |       125 |        125 |
+| [Core](core.md)                                             |                      |      38 |         |         |       125 |        126 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        119 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        28 |            |
-| **Total**                                                   |                      | **412** | **471** | **422** | **2,416** |  **3,509** |
+| **Total**                                                   |                      | **412** | **471** | **422** | **2,416** |  **3,516** |
 
-These libraries import each other 31,506 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 31,510 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
