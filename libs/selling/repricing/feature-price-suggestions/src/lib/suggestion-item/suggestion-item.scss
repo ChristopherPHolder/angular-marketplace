@@ -17,8 +17,12 @@ p {
 h2 {
   font: 600 1.125rem / 1.4 var(--font-heading);
 }
+entity-listing-picture {
+  align-self: start;
+}
 .about {
   display: grid;
+  align-content: start;
   gap: calc(var(--space) * 2);
 }
 .about p {

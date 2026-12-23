@@ -23,9 +23,14 @@ import { MarketPrice } from '@marketplace/selling/repricing/util';
       }
     </div>
     <p aria-hidden="true">
-      <span>{{ money(market().low) | money }}</span>
-      <span>{{ 'Usual' | text }}</span>
-      <span>{{ money(market().high) | money }}</span>
+      {{
+        'Usual: {low} to {high}'
+          | text
+            : {
+                low: (money(market().low) | money),
+                high: (money(market().high) | money),
+              }
+      }}
     </p>`,
   styles: `
     :host {
@@ -69,8 +74,6 @@ import { MarketPrice } from '@marketplace/selling/repricing/util';
       background: var(--color-primary);
     }
     p {
-      display: flex;
-      justify-content: space-between;
       margin: 0;
       color: var(--color-text-muted);
       font-size: 0.8125rem;
