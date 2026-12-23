@@ -117,6 +117,29 @@ for (const [what, path] of [
   });
 }
 
+// What `when` hides isn't drawn and then covered: it never leaves the server.
+for (const [path, forBuyers, forVisitors] of [
+  [
+    '/solestead',
+    'orders-latest-order-widget',
+    'discovery-newsletter-signup-widget',
+  ],
+  ['/wohnhafen', 'discovery-favourites-strip-widget'],
+]) {
+  test(`${path} is drawn for who looks at it`, async () => {
+    const visitor = await get(path);
+    const buyer = await get(path, { cookie: await signInAs('buyer') });
+    const has = ({ html }, element) => html.includes(`<${element}`);
+
+    assert.ok(!has(visitor, forBuyers), 'a visitor gets what is for buyers');
+    assert.ok(has(buyer, forBuyers), 'a buyer misses what is for buyers');
+    assert.match(buyer.headers.get('cache-control'), /private|no-store/);
+    if (!forVisitors) return;
+    assert.ok(has(visitor, forVisitors));
+    assert.ok(!has(buyer, forVisitors));
+  });
+}
+
 const INSIGHTS = '/solestead/insights/summary';
 
 test('a visitor signs in before a page for sellers, and comes back', async () => {
