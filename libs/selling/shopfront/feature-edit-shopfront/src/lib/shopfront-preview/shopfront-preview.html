@@ -1,0 +1,35 @@
+<selling-device-preview [label]="'What buyers see' | text">
+  <div class="shop">
+    @if (shown().cover; as cover) {
+      <ds-image class="cover" [src]="cover.src" alt="" />
+    }
+    <div class="heading">
+      <ds-avatar
+        size="large"
+        shape="square"
+        [name]="shown().name"
+        [image]="shown().logo?.src ?? ''"
+      />
+      <div>
+        <p class="name">
+          {{ shown().name }}
+          @if (shown().status !== 'active') {
+            <entity-seller-label [seller]="shown()" />
+          }
+        </p>
+        <p class="muted">{{ shown().city }}</p>
+      </div>
+    </div>
+    <entity-seller-highlight [seller]="shown()" />
+    @if (shown().about; as about) {
+      <p>{{ about }}</p>
+    }
+    @if (featured().length) {
+      <entity-listing-collection
+        even
+        [label]="'In the window' | text"
+        [listings]="featured()"
+      />
+    }
+  </div>
+</selling-device-preview>

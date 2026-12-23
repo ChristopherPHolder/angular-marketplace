@@ -1,0 +1,171 @@
+<core-page-layout page="selling/shopfront/edit-shopfront">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Your shopfront">
+      @if (seller(); as shop) {
+        <a
+          dsButton
+          variant="secondary"
+          [coreMarketLink]="'listing/sellers/' + shop.id"
+          >{{ 'See it as buyers do' | text }}</a
+        >
+      }
+    </core-page-heading>
+    @if (seller(); as shop) {
+      @if (answers(); as now) {
+        <div class="columns">
+          <div class="form">
+            @if (shop.status === 'active' || shop.status === 'away') {
+              <ds-switch
+                [checked]="shop.status === 'away'"
+                [disabled]="!canManage() || work.isBusy()"
+                (checkedChange)="close(shop.id, $event)"
+                >{{ 'Closed for a while' | text }}</ds-switch
+              >
+              @if (shop.status === 'away') {
+                <ds-alert>{{
+                  'Your shop says that you are away. People still see your things, and can write to you.'
+                    | text
+                }}</ds-alert>
+              }
+            }
+            <core-page-section name="pictures" heading="Pictures">
+              <div class="pictures">
+                <selling-shop-picture
+                  label="Logo"
+                  hint="Square, such as your logo or you at work"
+                  [picture]="now.logo"
+                  (pictureChange)="set({ logo: $event })"
+                />
+                <selling-shop-picture
+                  label="Picture at the top"
+                  hint="Wide, such as your shop or your best things"
+                  ratio="3"
+                  [picture]="now.cover"
+                  (pictureChange)="set({ cover: $event })"
+                />
+              </div>
+            </core-page-section>
+            <core-page-section name="words" heading="About you">
+              <div class="words">
+                <ds-form-field [label]="'Name' | text">
+                  <input
+                    dsInput
+                    type="text"
+                    maxlength="60"
+                    [value]="now.name"
+                    (valueChange)="set({ name: $event })"
+                  />
+                </ds-form-field>
+                <ds-form-field [label]="'City' | text">
+                  <input
+                    dsInput
+                    type="text"
+                    maxlength="60"
+                    [value]="now.city"
+                    (valueChange)="set({ city: $event })"
+                  />
+                </ds-form-field>
+                <ds-form-field
+                  [label]="'Who you are' | text"
+                  [help]="
+                    'Since when, what you know well, and how you pack or hand over.'
+                      | text
+                  "
+                >
+                  <textarea
+                    dsTextarea
+                    rows="4"
+                    [maxLength]="1000"
+                    [value]="now.about ?? ''"
+                    (valueChange)="set({ about: $event })"
+                  ></textarea>
+                </ds-form-field>
+                <ds-tag-input
+                  [label]="'Known for' | text"
+                  [removeLabel]="'Remove' | text"
+                  [placeholder]="'Such as repairs' | text"
+                  [value]="now.specialties"
+                  (valueChange)="set({ specialties: $event })"
+                />
+              </div>
+            </core-page-section>
+            <core-page-section name="window" heading="In the window">
+              @if (listings.hasValue()) {
+                <selling-shop-window
+                  [listings]="listings.value().items"
+                  [featured]="inWindow()"
+                  [ids]="now.featuredIds"
+                  (idsChange)="set({ featuredIds: $event })"
+                  (searched)="text.set($event)"
+                />
+              } @else if (listings.error()) {
+                <core-error-message
+                  message="We couldn’t load your listings"
+                  (retry)="listings.reload()"
+                />
+              } @else {
+                <ds-loading-state
+                  like="row"
+                  [count]="4"
+                  [label]="'Loading' | text"
+                />
+              }
+            </core-page-section>
+          </div>
+          <div class="preview">
+            <selling-shopfront-preview
+              [seller]="shop"
+              [answers]="now"
+              [featured]="inWindow()"
+            />
+            @if (gaps().length) {
+              <div class="gaps">
+                <h2>{{ 'What buyers miss' | text }}</h2>
+                <ul>
+                  @for (gap of gaps(); track gap.part) {
+                    <li>{{ gap.label | text }}</li>
+                  }
+                </ul>
+              </div>
+            }
+            @if (work.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            }
+            @if (canManage()) {
+              <div class="save">
+                <button
+                  dsButton
+                  type="button"
+                  [disabled]="!hasChanged() || !now.name.trim()"
+                  [loading]="work.isBusy()"
+                  (click)="save(shop.id)"
+                >
+                  {{ 'Save' | text }}
+                </button>
+                <span role="status">{{
+                  isSaved() ? ('Saved' | text) : ''
+                }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    } @else if (own.error()) {
+      <core-error-message
+        message="We couldn’t load your shop"
+        (retry)="own.reload()"
+      />
+    } @else if (own.hasValue()) {
+      <core-list-empty
+        icon="home"
+        heading="You don’t have a shop yet"
+        hint="It opens as soon as you start selling."
+      />
+      <a dsButton coreMarketLink="selling/onboarding">{{
+        'Start selling' | text
+      }}</a>
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
