@@ -869,4 +869,106 @@ export const selling: Words = {
     'Apunta una vez cómo envías paquetes pequeños, muebles o cartas, y adónde.',
   'Usual: {low} to {high}': 'Habitual: de {low} a {high}',
   Sale: 'Venta',
+  'Buyers can make one on every listing that takes offers.':
+    'Los compradores pueden hacer una oferta en cada anuncio que las admite.',
+  'Say how much you want': 'Di cuánto quieres',
+  'That is more than your own price': 'Eso es más que tu propio precio',
+  'They offer that already. Accept it.': 'Ya te ofrecen eso. Acéptalo.',
+  'This offer': 'Esta oferta',
+  'What you would ask': 'Lo que pedirías',
+  'Change my plan': 'Cambiar mi plan',
+  'Change plan': 'Cambiar de plan',
+  'Changed. It starts with the next month.':
+    'Cambiado. Empieza el mes que viene.',
+  'Fee per sale': 'Comisión por venta',
+  'I agree to the new fees': 'Acepto las nuevas comisiones',
+  'Live listings': 'Anuncios activos',
+  'What each plan gives you.': 'Lo que te ofrece cada plan.',
+  'You can go back at any time.': 'Puedes volver en cualquier momento.',
+  'Your plan': 'Tu plan',
+  "A seller's day.": 'El día de un vendedor.',
+  'Becoming a seller.': 'Hacerse vendedor.',
+  Editor: 'Editor',
+  'Expiring listings': 'Anuncios que caducan',
+  'Getting things on their way.': 'Poner los envíos en camino.',
+  Inventory: 'Inventario',
+  'Listing quality': 'Calidad de los anuncios',
+  'New offers': 'Ofertas nuevas',
+  Onboarding: 'Primeros pasos',
+  'Open returns': 'Devoluciones abiertas',
+  'Open sales': 'Ventas abiertas',
+  'Photo tips': 'Consejos de fotografía',
+  'Plan usage': 'Uso del plan',
+  'Price suggestion': 'Precio sugerido',
+  'Prices that follow the market.': 'Precios que siguen al mercado.',
+  Repricing: 'Ajuste de precios',
+  'Reputation score': 'Puntuación de reputación',
+  'Returns received': 'Devoluciones recibidas',
+  'Sales chart': 'Gráfico de ventas',
+  'Selling more for less.': 'Vender más por menos.',
+  'Setup checklist': 'Lista de configuración',
+  Shopfront: 'Escaparate',
+  'Shopfront status': 'Estado del escaparate',
+  'Stock alerts': 'Alertas de existencias',
+  'To do list': 'Lista de tareas',
+  'What a seller has.': 'Lo que tiene un vendedor.',
+  'What a seller sold.': 'Lo que ha vendido un vendedor.',
+  'What a shop looks like.': 'Cómo se ve una tienda.',
+  'What buyers think of a seller.':
+    'Lo que opinan los compradores de un vendedor.',
+  'What buyers would pay.': 'Lo que pagarían los compradores.',
+  'What comes back to a seller.': 'Lo que se le devuelve a un vendedor.',
+  'What selling costs.': 'Lo que cuesta vender.',
+  'Who works in a shop.': 'Quién trabaja en una tienda.',
+  'Writing listings.': 'Redactar anuncios.',
+  'Another one is called like that already': 'Ya hay otra con ese nombre',
+  'Choose between 1 and 50 percent': 'Elige entre el 1 y el 50 por ciento',
+  'That wasn’t saved. Try it again in a moment.':
+    'No se ha guardado. Vuelve a intentarlo en un momento.',
+  'The highest price has to be between 100 and 300 percent':
+    'El precio máximo tiene que estar entre el 100 y el 300 por ciento',
+  'The lowest price has to be between 10 and 100 percent':
+    'El precio mínimo tiene que estar entre el 10 y el 100 por ciento',
+  'We couldn’t change the price. Try it again in a moment.':
+    'No hemos podido cambiar el precio. Vuelve a intentarlo en un momento.',
+  'Finish the sentence with your reason': 'Completa la frase con tu motivo',
+  'Hello {name}, I looked at it carefully. I can’t take it back, because …':
+    'Hola, {name}: lo he revisado con atención. No puedo aceptar la devolución porque …',
+  'Hello {name}, I’m sorry about that. Another one is on its way to you.':
+    'Hola, {name}: lo siento mucho. Ya va otro de camino.',
+  'Hello {name}, I’m sorry about that. Please keep it: you get {amount} back within three days.':
+    'Hola, {name}: lo siento mucho. Quédatelo: recibirás {amount} en un plazo de tres días.',
+  'Hello {name}, I’m sorry about that. You get all of your money back within three days.':
+    'Hola, {name}: lo siento mucho. Recibirás todo tu dinero en un plazo de tres días.',
+  'Say how much they get back': 'Indica cuánto se le devuelve',
+  'That is everything. Give all of the money back instead.':
+    'Eso es todo el importe. Mejor devuelve todo el dinero.',
+  'That wasn’t sent. Nothing happened yet, so try it again.':
+    'No se ha enviado. Aún no ha pasado nada, así que vuelve a intentarlo.',
+  'They wrote {days} days after it arrived, and had 30.':
+    'Escribió {days} días después de la entrega y tenía 30.',
+  'They wrote {days} days after it arrived. They have 30.':
+    'Escribió {days} días después de la entrega. Tiene 30.',
+  'When a buyer wants to send something back, you find it here.':
+    'Cuando un comprador quiera devolver algo, lo encontrarás aquí.',
+  'Write them a few words': 'Escríbele unas palabras',
+  'Don’t send anything before the money is here.':
+    'No envíes nada antes de que llegue el dinero.',
+  'It comes with your next payout.': 'Llegará con tu próximo pago.',
+  'When somebody buys something from you, it shows up here.':
+    'Cuando alguien te compre algo, aparecerá aquí.',
+  'Your buyer gets everything back that was paid.':
+    'Tu comprador recupera todo lo que pagó.',
+  'Your buyer has 3 days to look at it once it arrived. Then it is yours.':
+    'Tu comprador tiene 3 días para revisarlo una vez que llegue. Después es tuyo.',
+  'At least one parcel': 'Al menos un paquete',
+  'Choose at least one place it goes to': 'Elige al menos un destino de envío',
+  'It has to leave within 30 days': 'Tiene que salir en un plazo de 30 días',
+  'Put it on a scale first': 'Pésalo primero en una báscula',
+  'That needs a truck, not labels':
+    'Para eso hace falta un camión, no etiquetas',
+  'The first number of days has to be the smaller one':
+    'El primer número de días tiene que ser el menor',
+  'Too heavy for one parcel. Make two of it.':
+    'Pesa demasiado para un paquete. Haz dos.',
 };

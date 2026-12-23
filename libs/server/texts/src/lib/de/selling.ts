@@ -873,4 +873,109 @@ export const selling: Words = {
     'Schreiben Sie einmal auf, wie Sie kleine Pakete, Möbel oder Briefe verschicken und wohin.',
   'Usual: {low} to {high}': 'Üblich: {low} bis {high}',
   Sale: 'Verkauf',
+  'Buyers can make one on every listing that takes offers.':
+    'Käufer können bei jedem Angebot mit Preisvorschlag eines abgeben.',
+  'Say how much you want': 'Geben Sie an, wie viel Sie möchten',
+  'That is more than your own price': 'Das ist mehr als Ihr eigener Preis',
+  'They offer that already. Accept it.':
+    'Das wird Ihnen bereits geboten. Nehmen Sie an.',
+  'This offer': 'Dieses Gebot',
+  'What you would ask': 'Was Sie verlangen würden',
+  'Change my plan': 'Meinen Tarif ändern',
+  'Change plan': 'Tarif wechseln',
+  'Changed. It starts with the next month.':
+    'Geändert. Gilt ab dem nächsten Monat.',
+  'Fee per sale': 'Gebühr pro Verkauf',
+  'I agree to the new fees': 'Ich stimme den neuen Gebühren zu',
+  'Live listings': 'Aktive Angebote',
+  'What each plan gives you.': 'Was Ihnen jeder Tarif bietet.',
+  'You can go back at any time.': 'Sie können jederzeit zurückwechseln.',
+  'Your plan': 'Ihr Tarif',
+  "A seller's day.": 'Der Tag eines Verkäufers.',
+  'Becoming a seller.': 'Verkäufer werden.',
+  Editor: 'Editor',
+  'Expiring listings': 'Auslaufende Angebote',
+  'Getting things on their way.': 'Sachen auf den Weg bringen.',
+  Inventory: 'Bestand',
+  'Listing quality': 'Angebotsqualität',
+  'New offers': 'Neue Gebote',
+  Onboarding: 'Einstieg',
+  'Open returns': 'Offene Rückgaben',
+  'Open sales': 'Offene Verkäufe',
+  'Photo tips': 'Fototipps',
+  'Plan usage': 'Tarifnutzung',
+  'Price suggestion': 'Preisvorschlag',
+  'Prices that follow the market.': 'Preise, die dem Markt folgen.',
+  Repricing: 'Preisanpassung',
+  'Reputation score': 'Reputationswert',
+  'Returns received': 'Eingegangene Rückgaben',
+  'Sales chart': 'Verkaufsdiagramm',
+  'Selling more for less.': 'Mehr für weniger verkaufen.',
+  'Setup checklist': 'Einrichtungs-Checkliste',
+  Shopfront: 'Schaufenster',
+  'Shopfront status': 'Status des Schaufensters',
+  'Stock alerts': 'Bestandswarnungen',
+  'To do list': 'Aufgabenliste',
+  'What a seller has.': 'Was ein Verkäufer hat.',
+  'What a seller sold.': 'Was ein Verkäufer verkauft hat.',
+  'What a shop looks like.': 'Wie ein Shop aussieht.',
+  'What buyers think of a seller.': 'Was Käufer von einem Verkäufer halten.',
+  'What buyers would pay.': 'Was Käufer zahlen würden.',
+  'What comes back to a seller.': 'Was zu einem Verkäufer zurückkommt.',
+  'What selling costs.': 'Was Verkaufen kostet.',
+  'Who works in a shop.': 'Wer in einem Shop arbeitet.',
+  'Writing listings.': 'Angebote schreiben.',
+  'Another one is called like that already': 'Eine andere heißt schon so',
+  'Choose between 1 and 50 percent': 'Wählen Sie zwischen 1 und 50 Prozent',
+  'That wasn’t saved. Try it again in a moment.':
+    'Das wurde nicht gespeichert. Versuchen Sie es gleich noch einmal.',
+  'The highest price has to be between 100 and 300 percent':
+    'Der Höchstpreis muss zwischen 100 und 300 Prozent liegen',
+  'The lowest price has to be between 10 and 100 percent':
+    'Der Mindestpreis muss zwischen 10 und 100 Prozent liegen',
+  'We couldn’t change the price. Try it again in a moment.':
+    'Wir konnten den Preis nicht ändern. Versuchen Sie es gleich noch einmal.',
+  'Finish the sentence with your reason':
+    'Ergänzen Sie den Satz mit Ihrem Grund',
+  'Hello {name}, I looked at it carefully. I can’t take it back, because …':
+    'Hallo {name}, ich habe es mir genau angesehen. Ich kann es nicht zurücknehmen, weil …',
+  'Hello {name}, I’m sorry about that. Another one is on its way to you.':
+    'Hallo {name}, das tut mir leid. Ein neues ist schon zu Ihnen unterwegs.',
+  'Hello {name}, I’m sorry about that. Please keep it: you get {amount} back within three days.':
+    'Hallo {name}, das tut mir leid. Behalten Sie es bitte: Sie erhalten {amount} innerhalb von drei Tagen zurück.',
+  'Hello {name}, I’m sorry about that. You get all of your money back within three days.':
+    'Hallo {name}, das tut mir leid. Sie erhalten Ihr gesamtes Geld innerhalb von drei Tagen zurück.',
+  'Say how much they get back': 'Geben Sie an, wie viel zurückerstattet wird',
+  'That is everything. Give all of the money back instead.':
+    'Das ist der ganze Betrag. Erstatten Sie stattdessen alles zurück.',
+  'That wasn’t sent. Nothing happened yet, so try it again.':
+    'Das wurde nicht gesendet. Es ist noch nichts passiert, versuchen Sie es also noch einmal.',
+  'They wrote {days} days after it arrived, and had 30.':
+    'Die Nachricht kam {days} Tage nach der Zustellung, möglich waren 30.',
+  'They wrote {days} days after it arrived. They have 30.':
+    'Die Nachricht kam {days} Tage nach der Zustellung. Möglich sind 30.',
+  'When a buyer wants to send something back, you find it here.':
+    'Wenn ein Käufer etwas zurücksenden möchte, finden Sie es hier.',
+  'Write them a few words': 'Schreiben Sie ein paar Worte',
+  'Don’t send anything before the money is here.':
+    'Versenden Sie nichts, bevor das Geld da ist.',
+  'It comes with your next payout.': 'Es kommt mit Ihrer nächsten Auszahlung.',
+  'When somebody buys something from you, it shows up here.':
+    'Wenn jemand etwas bei Ihnen kauft, erscheint es hier.',
+  'Your buyer gets everything back that was paid.':
+    'Ihr Käufer bekommt alles zurück, was bezahlt wurde.',
+  'Your buyer has 3 days to look at it once it arrived. Then it is yours.':
+    'Ihr Käufer hat nach der Zustellung 3 Tage zum Prüfen. Danach gehört es Ihnen.',
+  'At least one parcel': 'Mindestens ein Paket',
+  'Choose at least one place it goes to':
+    'Wählen Sie mindestens ein Versandziel',
+  'It has to leave within 30 days':
+    'Es muss innerhalb von 30 Tagen verschickt werden',
+  'Put it on a scale first': 'Legen Sie es zuerst auf eine Waage',
+  'That needs a truck, not labels':
+    'Dafür braucht es einen Lkw, keine Versandetiketten',
+  'The first number of days has to be the smaller one':
+    'Die erste Tageszahl muss die kleinere sein',
+  'Too heavy for one parcel. Make two of it.':
+    'Zu schwer für ein Paket. Machen Sie zwei daraus.',
 };
