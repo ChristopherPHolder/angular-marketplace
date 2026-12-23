@@ -75,8 +75,6 @@
     "One account for buying and selling.": "access/feature-register",
     "One of your recovery codes": "access/ui",
     "Only looking around?": "access/feature-sign-in",
-    "Only somebody who is signed in has a profile": "profile/data-access",
-    "Only somebody who is signed in has addresses": "addresses/data-access",
     "Only you see it on your profile.": "profile/feature-profile",
     "Open it from here": "security/feature-two-step-sign-in",
     "Or type another one.": "addresses/widget-address-picker",
