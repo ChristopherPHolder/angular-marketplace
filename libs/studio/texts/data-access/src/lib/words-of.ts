@@ -2,6 +2,8 @@ import {
   MarketConfiguration,
   Options,
   Slots,
+  placementsIn,
+  sectionsIn,
 } from '@marketplace/core/configuration/util';
 
 /** Options of widgets that people read. The others are numbers, names and addresses. */
@@ -34,11 +36,13 @@ export function wordsOf({
   return [...new Set(found)].filter((text) => /\p{L}{2}/u.test(text));
 }
 
-const wordsIn = (slots: Slots = {}): readonly string[] =>
-  Object.values(slots)
-    .flat()
-    .flatMap(({ widgets }) => widgets)
-    .flatMap(({ label = '', options = {} }) => [label, ...readable(options)]);
+const wordsIn = (slots: Slots = {}): readonly string[] => [
+  ...sectionsIn(slots).map(({ label = '' }) => label),
+  ...placementsIn(slots).flatMap(({ label = '', options = {} }) => [
+    label,
+    ...readable(options),
+  ]),
+];
 
 const readable = (options: Options): readonly string[] =>
   READ_BY_PEOPLE.flatMap((name) => {
