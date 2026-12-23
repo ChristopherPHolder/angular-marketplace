@@ -95,6 +95,7 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
   );
   const local = new Map();
   const localSelectors = [];
+  const localPipes = [];
   const files = {};
   const fileOf = (part) => {
     const base = kebab(part.name);
@@ -112,8 +113,9 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
         selector: selectorOf(part, prefix),
       });
     } else {
-      for (const [name, { selector }] of declarationsIn(code)) {
+      for (const [name, { selector, pipe }] of declarationsIn(code)) {
         if (selector) localSelectors.push({ name, selector });
+        if (pipe) localPipes.push([pipe, name]);
       }
     }
   }
@@ -121,7 +123,15 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
     ...planned.imports,
     ...[...plan.keys()].filter((one) => /^(toolkit|design-system)\//.test(one)),
   ];
-  const context = { local, localSelectors, allowed, prefix, path, fileOf };
+  const context = {
+    local,
+    localSelectors,
+    localPipes,
+    allowed,
+    prefix,
+    path,
+    fileOf,
+  };
 
   for (const part of parts) {
     const file = fileOf(part);
@@ -214,7 +224,7 @@ function wrap(text, width) {
 }
 
 /** Everything in a template that somebody has to declare, and where it lives: two libraries may use a name. */
-function usedInTemplate(template, { localSelectors, allowed }) {
+function usedInTemplate(template, { localSelectors, localPipes, allowed }) {
   const tags = new Map();
   for (const [, tag, attributes] of template.matchAll(
     /<([a-z][\w-]*)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*\/?>/g,
@@ -255,7 +265,8 @@ function usedInTemplate(template, { localSelectors, allowed }) {
       .filter(
         (path) => path === PIPES || /^(?!core|design-system).*\/ui$/.test(path),
       )
-      .flatMap((path) => [...symbolsOf(path).pipes]),
+      .flatMap((path) => [...symbolsOf(path).pipes])
+      .concat(localPipes),
   );
   for (const [, name] of template.matchAll(/[^|]\|\s*(\w+)/g)) {
     if (pipes.has(name)) used.add(pipes.get(name));
