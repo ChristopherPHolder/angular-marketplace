@@ -192,6 +192,7 @@ export const OPENS = {
   'identity.confirm': 'confirm-identity',
   'company.switch': 'choose-a-company',
   'repricing.start': 'price-suggestions',
+  'sign.start': 'sign',
 };
 
 /** What the button that leads to a status says. */
