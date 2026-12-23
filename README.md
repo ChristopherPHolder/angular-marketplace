@@ -4,7 +4,7 @@ A demo of what a large enterprise Angular codebase feels like to work in: one ap
 
 What it sells, how it looks, how pages are arranged and which features exist come from the backend. The same build runs a sneaker shop, a site for flats, an art auction and a wholesaler. Everything in it is made up, and nothing is stored: the server forgets it when it stops.
 
-It has 1,819 libraries with 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and tagged as such. [The map](docs/map.md) shows all of it.
+It has 340 libraries with 1,819 parts and 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and says so in its README. [The map](docs/map.md) shows all of it.
 
 ## Commands
 

@@ -1,6 +1,6 @@
 # 21. Rebuild a library only when the types it uses change
 
-Status: proposed
+Status: accepted
 
 ## Context
 

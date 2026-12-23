@@ -4,7 +4,7 @@ How the code is written, for people and for agents. [Architecture](architecture.
 
 ## Start from the plan
 
-Every library is listed in [`tools/map/map.json`](../tools/map/map.json). One command creates the files around it, or refreshes them:
+Every part of every [library](architecture.md#libraries-and-their-parts) is listed in [`tools/map/map.json`](../tools/map/map.json). One command creates the files around it, or refreshes them:
 
 ```sh
 npm run libraries -- design-system/button   # create what starts with this path
@@ -14,14 +14,14 @@ npm run libraries -- --check                # change nothing, fail if something 
 
 It never touches `src` once that exists. It fails when code imports a library that the map doesn't allow. `toolkit` and `design-system` are free to use everywhere above them, so the map doesn't list those imports.
 
-A library tagged `origin:generated` has code written by the generator. Remove the tag before changing it by hand, or your changes are overwritten.
+A part with `origin:generated` in its `README.md` has code written by the generator. Remove that line before changing it by hand, or your changes are overwritten.
 
 ## Rules for the code
 
 - Follow the [Angular style guide](https://angular.dev/style-guide): signals, `input()` and `output()`, `inject()`, native control flow, `@Service()`, no `Component` or `Service` suffix, `protected` for what only the template uses, `readonly` wherever possible.
 - One file per class, in `src/lib/<name>/<name>.ts` with its `.html`, `.scss` and `.spec.ts`. A template of a few lines can stay inline. Export the public parts from `src/index.ts`.
 - Selectors start with the library's prefix: `ds-button`, `core-widget-host`, `listing-gallery`.
-- Between 50 and 600 lines per library, tests included. No filler: every line does something a real app needs.
+- Between 50 and 600 lines per part, tests included. No filler: every line does something a real app needs.
 - Never import another library through a relative path.
 - Made-up names and data only. Nothing from a real person, client or listing.
 
@@ -106,7 +106,8 @@ If two components only differ in names, texts or fields, they are one component 
 ## Checking your work
 
 ```sh
-npx nx run-many -t lint test build -p design-system-button,design-system-card
+npx nx run-many -t lint test build -p design-system,purchase-bag
+npx nx test design-system --include=button   # only one part
 npx prettier --write libs/design-system/button
 ```
 

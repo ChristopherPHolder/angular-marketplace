@@ -35,6 +35,14 @@ Arrows are imports. A layer may import itself and every layer below it, never on
 | `server`        | `libs/server/<name>`, `libs/<area>/server`         | What only the server may know or decide. The browser asks it over HTTP and never imports it           |
 | `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits                   |
 
+## Libraries and their parts
+
+**A domain is one library**, such as `libs/purchase/bag`. So is an entity and a mechanism of the core. `design-system`, `toolkit`, `fields`, `layouts` and `interactions` are one library each. That makes 340, and each is built, tested and linted in one go.
+
+**A library has parts**, one folder per type, page or widget. Each part has an entry point of its own and is imported by its own path: `@marketplace/purchase/bag/data-access`. So a widget still loads on its own, and a part's `src/index.ts` is all the others see of it. [Decision 28](decisions/0028-one-library-per-domain.md) has the reasons and the numbers.
+
+The rules below are about parts, wherever they are.
+
 ## The app and its shell
 
 `apps/marketplace` has the files that start it, its configuration, its routes, its styles and the tests that need everything. Nothing else: a page or a service goes into a library, even if only the app uses it.
@@ -157,13 +165,12 @@ Each area says what it has in `libs/<area>/registration`: its pages, widgets and
 
 Every library carries tags in its `project.json`, and ESLint checks each import against all of them:
 
-| Tag          | Example            | Checks                                                                                            |
-| ------------ | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `layer:`     | `layer:area`       | Only downward                                                                                     |
-| `scope:`     | `scope:listing`    | Areas don't import each other. `scope:server` are the server's own parts, which know no area      |
-| `type:`      | `type:feature`     | The table above                                                                                   |
-| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` and the server's own parts may use `authentication`          |
-| `origin:`    | `origin:generated` | Nothing. It says [the generator](../tools/generate/README.md) wrote the code and may overwrite it |
+| Tag          | Example           | Checks                                                                                       |
+| ------------ | ----------------- | -------------------------------------------------------------------------------------------- |
+| `layer:`     | `layer:area`      | Only downward                                                                                |
+| `scope:`     | `scope:listing`   | Areas don't import each other. `scope:server` are the server's own parts, which know no area |
+| `type:`      | `type:feature`    | The table above                                                                              |
+| `mechanism:` | `mechanism:media` | The part of the core. Only `account` and the server's own parts may use `authentication`     |
 
 The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs). `nx lint` also fails on:
 
@@ -177,7 +184,7 @@ That no code of the server ends up in what visitors download is also checked aft
 
 `npm run libraries -- --check` is stricter: the import also has to be [in the plan](map.md). It is how we know that the plan and the code still agree.
 
-A library's public API is its `src/index.ts`. Everything else is private to it.
+**ESLint only sees libraries.** What the parts of one library use of each other is checked by `npm run libraries`, with the same rules and the plan. CI runs both.
 
 ## Adding a library
 
@@ -202,8 +209,8 @@ We follow it in most things: folders by business domain and not by type, a shell
 
 | Nx says                                                                                                                                                                                          | What we do                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | **We differ.** The design system has a library per component, because this repo measures what incremental builds do with many small libraries                   |
+| "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | We follow it since we measured what it costs: [decision 28](decisions/0028-one-library-per-domain.md). The whole design system is one library                   |
 | The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | **We test it.** Every library can be built on its own, and the app can also be [built from source](builds.md#building-from-source), so that we can compare both |
 | "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)         |
 | "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                      |
-| "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it since pages can share a library. We still split [finer than most teams would](decisions/0013-size.md)                                              |
+| "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it: a domain is one library                                                                                                                           |
