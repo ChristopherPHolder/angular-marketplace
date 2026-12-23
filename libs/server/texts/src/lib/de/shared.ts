@@ -1391,7 +1391,7 @@ export const shared: Words = {
   Took: 'Dauer',
   'Trying again': 'Neuer Versuch',
   Waiting: 'Wartet',
-  Approved: 'Genehmigt',
+  Approved: 'Freigegeben',
   'Too late': 'Zu spät',
   'In stock': 'Auf Lager',
   'Storage place': 'Lagerplatz',

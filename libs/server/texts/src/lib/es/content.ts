@@ -9,7 +9,6 @@ export const content: Words = {
   'Add at the top': 'Añadir arriba',
   'Address of the video': 'Dirección del vídeo',
   'Answers open on a click': 'Las respuestas se abren al hacer clic',
-  Approved: 'Aprobado',
   'As wide as the text': 'Tan ancho como el texto',
   'Be careful': 'Con cuidado',
   'Being sent': 'Se está enviando',
