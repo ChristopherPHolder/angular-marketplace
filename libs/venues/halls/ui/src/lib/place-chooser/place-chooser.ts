@@ -64,10 +64,9 @@ const GRAINS: readonly {
           }}</ds-segmented-option>
         }
       </ds-segmented-control>
-      <ds-switch
-        [label]="'Draw a frame around them' | text"
-        [(checked)]="isFraming"
-      />
+      <ds-switch [(checked)]="isFraming">{{
+        'Draw a frame around them' | text
+      }}</ds-switch>
     </div>
     <ds-hall-plan
       [choosesTaken]="choosesTaken()"
