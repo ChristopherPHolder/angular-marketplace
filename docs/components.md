@@ -6,15 +6,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      1,927 | 469 pages, 4.1 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        519 | 90 of the 413 widgets have several designs to choose from, the others have one                   |
-| Shared parts of domains |         71 | What several pages and widgets of a domain show, where there is any                              |
+| Pages                   |      1,941 | 471 pages, 4.1 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs          |        520 | 90 of the 414 widgets have several designs to choose from, the others have one                   |
+| Shared parts of domains |         73 | What several pages and widgets of a domain show, where there is any                              |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        122 | 61 frames, page templates and arrangements, each with a loading state                            |
 | Entities                |        187 | 3 views each, and more where a page shows them                                                   |
 | Design system           |        267 | 89 components with 2 inner parts each                                                            |
 | Core                    |        115 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **3,464** |                                                                                                  |
+| **Total**               |  **3,481** |                                                                                                  |
 
 <!-- /map -->
 

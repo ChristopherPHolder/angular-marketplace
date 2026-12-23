@@ -1618,6 +1618,22 @@ export const blocks: Blocks = {
       isForStaff: true,
     },
     {
+      name: 'studio/catalog/things',
+      label: 'Things',
+      module: 'studio/catalog',
+      path: 'studio/catalog/things',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
+      name: 'studio/catalog/thing',
+      label: 'Thing',
+      module: 'studio/catalog',
+      path: 'studio/catalog/thing',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
       name: 'studio/navigation/menus',
       label: 'Menus',
       module: 'studio/navigation',
@@ -3180,6 +3196,13 @@ export const blocks: Blocks = {
     {
       name: 'studio/catalog/listing-page-preview',
       label: 'Listing page preview',
+      module: 'studio/catalog',
+      designs: [],
+      isForStaff: true,
+    },
+    {
+      name: 'studio/catalog/thing-preview',
+      label: 'Thing preview',
       module: 'studio/catalog',
       designs: [],
       isForStaff: true,

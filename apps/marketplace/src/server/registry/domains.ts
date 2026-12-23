@@ -1967,6 +1967,8 @@ export const domains: readonly Domain[] = [
       'listing-page',
       'attributes',
       'categories',
+      'things',
+      'thing',
     ],
   },
   {

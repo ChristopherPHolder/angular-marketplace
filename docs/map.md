@@ -58,7 +58,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        47 |         90 |
-| [`studio`](#studio)                                         | Running a market     |      21 |      49 |      18 |       138 |        239 |
+| [`studio`](#studio)                                         | Running a market     |      21 |      51 |      19 |       141 |        256 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
@@ -71,14 +71,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        89 |        267 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        10 |            |
-| **Total**                                                   |                      | **404** | **469** | **413** | **2,315** |  **3,464** |
+| **Total**                                                   |                      | **404** | **471** | **414** | **2,318** |  **3,481** |
 
-These libraries import each other 28,698 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,797 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       447 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       413 | A self-contained piece that a layout can place on any page                       |
+| `feature`     |       449 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       299 | Presentational components                                                        |
 | `data-access` |       318 | State and API calls                                                              |
 | `testing`     |       309 | Fakes and sample data for the tests of other libraries                           |
@@ -943,8 +943,8 @@ flowchart LR
   studio_widget-library --- studio_widget-library_pages["widgets<br/>widget options"]:::pages
   studio_widget-library_pages --- studio_widget-library_widgets["widget picker"]:::widgets
   studio --- studio_catalog["<b>catalog</b>"]
-  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories"]:::pages
-  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>catalog gaps"]:::widgets
+  studio_catalog --- studio_catalog_pages["listing types<br/>listing type<br/>listing page<br/>attributes<br/>categories<br/>things<br/>thing"]:::pages
+  studio_catalog_pages --- studio_catalog_widgets["kind preview<br/>listing page preview<br/>thing preview<br/>catalog gaps"]:::widgets
   studio --- studio_navigation["<b>navigation</b>"]
   studio_navigation --- studio_navigation_pages["menus<br/>menu editor"]:::pages
   studio --- studio_texts["<b>texts</b>"]

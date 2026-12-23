@@ -3460,6 +3460,12 @@
       "@marketplace/studio/catalog/feature-shell": [
         "./libs/studio/catalog/feature-shell/src/index.ts"
       ],
+      "@marketplace/studio/catalog/feature-thing": [
+        "./libs/studio/catalog/feature-thing/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/feature-things": [
+        "./libs/studio/catalog/feature-things/src/index.ts"
+      ],
       "@marketplace/studio/catalog/ui": [
         "./libs/studio/catalog/ui/src/index.ts"
       ],
@@ -3471,6 +3477,9 @@
       ],
       "@marketplace/studio/catalog/widget-listing-page-preview": [
         "./libs/studio/catalog/widget-listing-page-preview/src/index.ts"
+      ],
+      "@marketplace/studio/catalog/widget-thing-preview": [
+        "./libs/studio/catalog/widget-thing-preview/src/index.ts"
       ],
       "@marketplace/studio/interactions/data-access": [
         "./libs/studio/interactions/data-access/src/index.ts"
