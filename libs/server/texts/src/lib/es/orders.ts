@@ -449,4 +449,8 @@ export const orders: Words = {
   Saturday: 'Sábado',
   'Any day': 'Cualquier día',
   'Not before': 'No antes de',
+  'Anything else for the driver?': '¿Algo más para el repartidor?',
+  'Nothing is on its way to you': 'No hay nada en camino hacia ti',
+  'Such as the code for the gate': 'Por ejemplo, el código de la verja',
+  'Who takes it when you are out?': '¿Quién lo recoge si no estás?',
 };
