@@ -59,6 +59,9 @@ button {
     rotate var(--motion),
     scale var(--motion);
 }
+button[aria-expanded='true'] {
+  rotate: 45deg;
+}
 @media (hover: hover) {
   button:hover {
     scale: 1.1;

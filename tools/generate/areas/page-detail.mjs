@@ -177,8 +177,8 @@ function pagePart({
   relatedLink,
 }) {
   const { typeName: Type, variable, propertyName, contextKey } = entity;
-  // Staff change the listing itself, not one version of it.
-  const follows = isListing && !isStaff;
+  // Only these pages have widgets to choose a size or colour with.
+  const follows = isListing && !isStaff && domain.name === 'details';
   const story = HAS_WIDGETS.includes(entity.name) ? ' use="default"' : '';
   // Next to large pictures there is room for one column, which has both.
   const factsSlot = isListing ? 'summary' : 'side';
