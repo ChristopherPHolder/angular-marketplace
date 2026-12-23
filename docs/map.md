@@ -60,30 +60,30 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        50 |         92 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
+| [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        80 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      53 |         |         |       263 |        207 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       114 |            |
-| [Core](core.md)                                             |                      |      37 |         |         |       125 |        122 |
+| [Core](core.md)                                             |                      |      37 |         |         |       123 |        122 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **410** | **471** | **414** | **2,389** |  **3,530** |
+| **Total**                                                   |                      | **410** | **471** | **414** | **2,388** |  **3,530** |
 
-These libraries import each other 30,325 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,418 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       449 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       448 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       312 | Presentational components                                                        |
-| `data-access` |       323 | State and API calls                                                              |
+| `data-access` |       322 | State and API calls                                                              |
 | `testing`     |       316 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       139 | Types and plain functions                                                        |
+| `util`        |       140 | Types and plain functions                                                        |
 | `server`      |       140 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        58 | What the app needs from a source, as an interface                                |
 

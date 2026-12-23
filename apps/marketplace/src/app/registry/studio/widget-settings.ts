@@ -245,4 +245,8 @@ export const widgetSettings: Readonly<
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.moduleStatusSettings,
     ),
+  'operations/moderation/queue-size': () =>
+    import('@marketplace/operations/moderation/widget-queue-size').then(
+      (m) => m.queueSizeSettings,
+    ),
 };

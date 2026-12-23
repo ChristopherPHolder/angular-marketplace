@@ -385,12 +385,6 @@
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
       ],
-      "@marketplace/core/activity/data-access": [
-        "./libs/core/activity/data-access/src/index.ts"
-      ],
-      "@marketplace/core/activity/feature": [
-        "./libs/core/activity/feature/src/index.ts"
-      ],
       "@marketplace/core/activity/testing": [
         "./libs/core/activity/testing/src/index.ts"
       ],
@@ -2647,6 +2641,15 @@
       "@marketplace/operations/moderation/data-access": [
         "./libs/operations/moderation/data-access/src/index.ts"
       ],
+      "@marketplace/operations/moderation/feature-house-rules": [
+        "./libs/operations/moderation/feature-house-rules/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/feature-review-queue": [
+        "./libs/operations/moderation/feature-review-queue/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/feature-shell": [
+        "./libs/operations/moderation/feature-shell/src/index.ts"
+      ],
       "@marketplace/operations/moderation/testing": [
         "./libs/operations/moderation/testing/src/index.ts"
       ],
@@ -2655,6 +2658,12 @@
       ],
       "@marketplace/operations/moderation/util": [
         "./libs/operations/moderation/util/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/widget-queue-size": [
+        "./libs/operations/moderation/widget-queue-size/src/index.ts"
+      ],
+      "@marketplace/operations/reported/util": [
+        "./libs/operations/reported/util/src/index.ts"
       ],
       "@marketplace/operations/server": [
         "./libs/operations/server/src/index.ts"
