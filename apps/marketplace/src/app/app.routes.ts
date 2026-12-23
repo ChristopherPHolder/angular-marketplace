@@ -18,7 +18,7 @@ import { MarketFrame } from './market/market-frame/market-frame';
 import { frameLayoutWithTools } from './market/market-tools';
 import { NotFoundPage } from './not-found/not-found-page/not-found-page';
 import { areas } from './registry/areas';
-import { isStaffArea } from './staff/staff-areas';
+import { isForStaff } from './staff/staff-areas';
 import { StaffLook } from './staff/staff-look';
 
 /** A market's own address shows its landing page. */
@@ -49,7 +49,9 @@ export const appRoutes: Routes = [
     children: [
       {
         path: '',
-        canMatch: [(_route, [area]) => isStaffArea(area?.path)],
+        canMatch: [
+          (_route, [area, domain]) => isForStaff(area?.path, domain?.path),
+        ],
         loadChildren: () =>
           import('./staff/staff.routes').then((m) => m.staffRoutes),
       },
@@ -61,7 +63,11 @@ export const appRoutes: Routes = [
         children: [
           ...landing,
           { path: 'sign-in', redirectTo: 'account/access' },
-          ...areas.filter(({ path }) => !isStaffArea(path)).map(mountArea),
+          ...areas
+            .filter(({ path, domains }) =>
+              domains.some((domain) => !isForStaff(path, domain)),
+            )
+            .map(mountArea),
           { path: '**', component: NotFoundPage },
         ],
       },

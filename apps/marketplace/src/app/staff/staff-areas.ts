@@ -4,6 +4,8 @@ import type { MenuSection, WorkArea } from '@marketplace/core/navigation/ui';
 export interface StaffArea extends WorkArea {
   /** Which domains stand together in the menu. Whatever is missing comes last. */
   readonly sections?: Readonly<Record<string, readonly string[]>>;
+  /** Domains for everybody. They look like the rest of the market. */
+  readonly forVisitors?: readonly string[];
 }
 
 const MARKET = 'The market';
@@ -32,7 +34,13 @@ export const STAFF_AREAS: readonly StaffArea[] = [
       'The whole market': ['markets', 'modules', 'publishing'],
     },
   },
-  { path: 'content', label: 'Content', icon: 'edit', group: MARKET },
+  {
+    path: 'content',
+    label: 'Content',
+    icon: 'edit',
+    group: MARKET,
+    forVisitors: ['pages'],
+  },
   { path: 'analytics', label: 'Analytics', icon: 'chart', group: MARKET },
   { path: 'operations', label: 'Operations', icon: 'shield', group: MARKET },
   { path: 'automation', label: 'Automation', icon: 'refresh', group: MARKET },
@@ -54,6 +62,12 @@ export const STAFF_AREAS: readonly StaffArea[] = [
 
 export const isStaffArea = (path: string) =>
   STAFF_AREAS.some((area) => area.path === path);
+
+/** Not everything next to what staff works on is for staff. */
+export const isForStaff = (path: string, domain = '') =>
+  STAFF_AREAS.some(
+    (area) => area.path === path && !area.forVisitors?.includes(domain),
+  );
 
 /** The places of one area in their groups. A group without any goes. */
 export function sectionsOf(

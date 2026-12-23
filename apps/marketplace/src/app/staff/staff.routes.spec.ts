@@ -45,9 +45,22 @@ describe('staffRoutes', () => {
     expect(configuration().frame).toBe(homes.frame);
   });
 
+  it('shows visitors a page somebody built in the look of the market', async () => {
+    await open(undefined, 'content/pages/page/about-us');
+
+    expect(configuration()).toMatchObject({
+      frame: homes.frame,
+      language: homes.language,
+    });
+    expect(TestBed.inject(Router).url).toContain('content/pages');
+  });
+
   const configuration = () => TestBed.inject(MarketStore).configuration();
 
-  async function open(permissions: readonly string[] | undefined) {
+  async function open(
+    permissions: readonly string[] | undefined,
+    path = 'studio',
+  ) {
     TestBed.configureTestingModule({
       providers: [...appConfig.providers, provideApiClientFake()],
     });
@@ -64,7 +77,7 @@ describe('staffRoutes', () => {
       .onGet(`${at}/listings`, { items: [], total: 0 });
     await TestBed.inject(ApplicationInitStatus).donePromise;
     if (permissions) signIn({ id: 'demo:3', name: 'Ada', permissions });
-    await RouterTestingHarness.create(`/${homes.market}/studio`);
+    await RouterTestingHarness.create(`/${homes.market}/${path}`);
     return TestBed.inject(Router);
   }
 });
