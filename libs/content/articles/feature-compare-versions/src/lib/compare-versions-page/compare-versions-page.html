@@ -1,0 +1,88 @@
+<core-page-layout page="content/articles/compare-versions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Compare versions"
+      intro="See what changed, and go back when it was better before."
+    >
+      <a
+        dsButton
+        variant="ghost"
+        [coreMarketLink]="'content/articles/article-editor/' + id()"
+      >
+        <ds-icon name="arrow-left" /> {{ 'Back to the article' | text }}
+      </a>
+    </core-page-heading>
+    @if (article.error()) {
+      <core-load-failure [error]="article.error()" (retry)="article.reload()" />
+    } @else if (!article.hasValue() || history.isLoading()) {
+      <ds-skeleton shape="block" height="480px" />
+    } @else if (versions().length < 2) {
+      <ds-empty-state
+        icon="clock"
+        [heading]="'There is only one version so far' | text"
+      >
+        {{ 'Once somebody changes the article, both are here.' | text }}
+      </ds-empty-state>
+    } @else {
+      <div class="choice">
+        <ds-form-field [label]="'Older version' | text">
+          <select dsSelect [(value)]="older">
+            @for (version of versions(); track version.id) {
+              <option [value]="version.id">{{ nameOf(version) }}</option>
+            }
+          </select>
+        </ds-form-field>
+        <ds-form-field [label]="'Newer version' | text">
+          <select dsSelect [(value)]="newer">
+            @for (version of versions(); track version.id) {
+              <option [value]="version.id">{{ nameOf(version) }}</option>
+            }
+          </select>
+        </ds-form-field>
+        @if (store.canWrite() && older() !== 'now') {
+          <button
+            type="button"
+            dsButton
+            variant="secondary"
+            [disabled]="work.isBusy()"
+            (click)="bringBack()"
+          >
+            <ds-icon name="returns" /> {{ 'Go back to the older one' | text }}
+          </button>
+        }
+      </div>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (comparison(); as found) {
+        <div class="found">
+          <p role="status">
+            @if (found.count) {
+              {{
+                'Places that are different: {count}'
+                  | text: { count: found.count }
+              }}
+            } @else {
+              {{ 'Both say the same' | text }}
+            }
+          </p>
+          <ds-switch [(checked)]="onlyChanges">
+            {{ 'Only what changed' | text }}
+          </ds-switch>
+        </div>
+        <article>
+          <h2><content-changed-words [pieces]="found.title" /></h2>
+          <p class="summary">
+            <content-changed-words [pieces]="found.summary" />
+          </p>
+          @if (found.hasNewPicture) {
+            <p>{{ 'Another picture is at the top.' | text }}</p>
+          }
+          @for (change of blocks(); track $index) {
+            <content-compared-block [change]="change" />
+          }
+        </article>
+      }
+    }
+  </ng-template>
+</core-page-layout>
