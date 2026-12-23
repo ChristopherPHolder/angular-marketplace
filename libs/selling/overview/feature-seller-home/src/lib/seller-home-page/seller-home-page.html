@@ -1,0 +1,66 @@
+<core-page-layout page="selling/overview/seller-home">
+  <ng-template coreSlot="header">
+    <header>
+      <div>
+        <h1>{{ greeting | text: { name: firstName() } }}</h1>
+        @if (user()?.organization; as shop) {
+          <p>
+            {{ shop }}
+            @if (canSwitch()) {
+              <button
+                dsButton
+                variant="ghost"
+                size="small"
+                type="button"
+                (click)="switchCompany()"
+              >
+                {{ 'Switch company' | text }}
+              </button>
+            }
+          </p>
+        }
+      </div>
+      @if (canList()) {
+        <a dsButton coreMarketLink="selling/editor">{{
+          'Sell something' | text
+        }}</a>
+      }
+    </header>
+  </ng-template>
+  <ng-template coreSlot="main">
+    @if (isWanted()) {
+      <a class="wanted" coreMarketLink="search/wanted">
+        <ds-icon name="search" />
+        {{ 'Somebody is looking for something you may have' | text }}
+      </a>
+    }
+    <section>
+      <h2>{{ 'Waiting for you' | text }}</h2>
+      @if (tasks(); as waiting) {
+        @if (waiting.length) {
+          <selling-task-board [tasks]="waiting" />
+        } @else {
+          <p>{{ 'Nothing. Time for a new listing, or a coffee.' | text }}</p>
+        }
+      } @else {
+        <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+      }
+    </section>
+    <section>
+      <h2>{{ 'Today' | text }}</h2>
+      @if (orders.hasValue()) {
+        <selling-today-figures [orders]="orders.value()" />
+        <a dsLink coreMarketLink="selling/sales">{{
+          'All your sales' | text
+        }}</a>
+      } @else if (orders.error()) {
+        <core-error-message
+          message="We couldn’t load your sales"
+          (retry)="orders.reload()"
+        />
+      } @else {
+        <ds-loading-state like="text" [label]="'Loading' | text" />
+      }
+    </section>
+  </ng-template>
+</core-page-layout>
