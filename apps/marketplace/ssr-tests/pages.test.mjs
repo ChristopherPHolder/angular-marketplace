@@ -3,10 +3,13 @@
  * Angular draws pages only from a build. Run with `nx test-ssr marketplace`.
  */
 import assert from 'node:assert/strict';
+import { globSync } from 'node:fs';
 import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { startServer } from '../built-server.mjs';
 
 const { origin: ORIGIN, stop } = await startServer();
+const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 const PHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) Mobile/15E148';
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/150.0.0.0';
@@ -149,7 +152,10 @@ for (const address of [
   test(`${address} is only for staff`, async () => {
     const visitor = await get(address);
     assert.equal(visitor.status, 302);
-    assert.match(visitor.headers.get('location'), /\/account\/access\?returnTo=/);
+    assert.match(
+      visitor.headers.get('location'),
+      /\/account\/access\?returnTo=/,
+    );
 
     const buyer = await get(address, { cookie: await signInAs('buyer') });
     assert.equal(buyer.status, 403);
@@ -160,6 +166,46 @@ for (const address of [
     assert.match(staff.html, /<h1/);
     assert.match(staff.headers.get('cache-control'), /no-store/);
   });
+}
+
+test('the address of every domain shows something, or says that nothing is there', async () => {
+  const cookie = await signInAs('staff');
+  const market = await marketWithMost();
+  const waiting = globSync('libs/*/*/feature-shell/src/lib/routes.ts', {
+    cwd: ROOT,
+  }).map((file) => `/${market}/${file.split('/').slice(1, 3).join('/')}`);
+  assert.ok(waiting.length > 50, `only ${waiting.length} domains`);
+
+  const wrong = [];
+  const work = async () => {
+    for (let at = waiting.pop(); at; at = waiting.pop()) {
+      const { status, html } = await get(at, { cookie });
+      if (status >= 500 || (status === 200 && !wordsOf(html)))
+        wrong.push(`${at}: ${status}`);
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, work));
+
+  assert.deepEqual(wrong.sort(), []);
+});
+
+/** What somebody can read of the page itself. */
+const wordsOf = (html) =>
+  (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '')
+    .replace(/<style[\s\S]*?<\/style>/g, '')
+    .replace(/<[^>]*>/g, '')
+    .trim();
+
+/** The market that has the most domains switched on. */
+async function marketWithMost() {
+  const markets = await (await fetch(`${ORIGIN}/api/markets`)).json();
+  const sizes = await Promise.all(
+    markets.map(async ({ market }) => {
+      const at = `${ORIGIN}/api/markets/${market}/configuration`;
+      return [market, (await (await fetch(at)).json()).modules.length];
+    }),
+  );
+  return sizes.sort(([, a], [, b]) => b - a)[0][0];
 }
 
 test('a page skips what its configuration names and the app no longer has', async () => {
