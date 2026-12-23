@@ -1,0 +1,50 @@
+<ds-dialog
+  [(open)]="open"
+  [heading]="'The theme as a file' | text"
+  [closeLabel]="'Close' | text"
+>
+  @if (open()) {
+    <p>{{ 'Design tools read it, and other markets.' | text }}</p>
+    <button dsButton type="button" variant="secondary" (click)="save()">
+      {{ 'Save as a file' | text }}
+    </button>
+    @if (!locked()) {
+      <h3>{{ 'Bring one in' | text }}</h3>
+      <ds-form-field [label]="'Design tokens or CSS variables' | text">
+        <textarea
+          dsTextarea
+          rows="6"
+          spellcheck="false"
+          [value]="written()"
+          (input)="written.set($any($event.target).value)"
+        ></textarea>
+      </ds-form-field>
+      <ds-file-picker
+        accept=".json,.css,.txt"
+        [maxSize]="100000"
+        [removeLabel]="nameRemove"
+        [value]="[]"
+        (valueChange)="read($event[0])"
+        >{{ 'Or choose a file' | text }}</ds-file-picker
+      >
+      @if (written().trim()) {
+        <p role="status">
+          {{
+            (count()
+              ? 'It says {count} things a theme knows.'
+              : 'There is nothing in it a theme knows.'
+            ) | text: { count: count() }
+          }}
+          @if (found().rejected.length) {
+            {{
+              'Left out: {names}' | text: { names: found().rejected.join(', ') }
+            }}
+          }
+        </p>
+        <button dsButton type="button" [disabled]="!count()" (click)="use()">
+          {{ 'Use it' | text }}
+        </button>
+      }
+    }
+  }
+</ds-dialog>

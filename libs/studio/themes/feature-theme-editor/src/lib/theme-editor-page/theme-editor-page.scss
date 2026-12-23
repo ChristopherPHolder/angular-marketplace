@@ -1,0 +1,12 @@
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  margin: 0;
+}
+.part {
+  display: grid;
+  gap: calc(var(--space) * 6);
+  padding-block-start: calc(var(--space) * 5);
+}

@@ -1,0 +1,13 @@
+.choices {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  justify-items: start;
+  margin-block-end: calc(var(--space) * 5);
+}
+ds-form-field {
+  inline-size: 100%;
+}
+studio-theme-sample {
+  margin-block-end: calc(var(--space) * 3);
+  border-radius: var(--radius);
+}

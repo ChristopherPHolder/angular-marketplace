@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
+import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { ApiClientFake } from '@marketplace/core/api/testing';
 import { StudioBackendFake } from '@marketplace/studio/markets/testing';
@@ -58,6 +58,84 @@ describe(ThemeEditorPage, () => {
     await screen.findByText('Somebody changed this in the meantime', {
       exact: false,
     });
+    expect(screen.getByRole('radio', { name: 'Violet' })).toHaveProperty(
+      'checked',
+      true,
+    );
+  });
+
+  it('makes colors that can be read again', async () => {
+    openPage({ theme: { 'color-text': '#c9c9c9' } });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Make it readable' }),
+    );
+
+    expect(screen.getByText('Everybody can read this')).toBeTruthy();
+    expect(screen.queryByText('Hard to read')).toBeNull();
+  });
+
+  it('has colors of its own for the night', async () => {
+    openPage();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Add colors for the night' }),
+    );
+    expect(screen.getByRole('radio', { name: 'At night' })).toHaveProperty(
+      'checked',
+      true,
+    );
+    await userEvent.click(screen.getByRole('radio', { name: 'Violet' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save the draft' }),
+    );
+
+    const backend = TestBed.inject(StudioBackendFake);
+    await expect
+      .poll(() => backend.saved.theme)
+      .toMatchObject({
+        'color-primary': '#0f766e',
+        'night-color-primary': '#6a2fd6',
+      });
+  });
+
+  it('makes every color from one', async () => {
+    openPage();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'All colors from one' }),
+    );
+    const dialog = within(
+      screen.getByRole('dialog', { name: 'All colors from one' }),
+    );
+    await userEvent.click(dialog.getByRole('radio', { name: 'Dark' }));
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Use these colors' }),
+    );
+
+    expect(screen.getByText('Everybody can read this')).toBeTruthy();
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save the draft' }),
+    );
+    const backend = TestBed.inject(StudioBackendFake);
+    await expect
+      .poll(() => backend.saved.theme?.['color-background'])
+      .toMatch(/^#1/);
+  });
+
+  it('brings a theme in from elsewhere, and says what it can’t use', async () => {
+    openPage();
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'The theme as a file' }),
+    );
+    await userEvent.type(
+      screen.getByRole('textbox', { name: /Design tokens/ }),
+      '--color-primary: #6a2fd6; --brand: #ffffff;',
+    );
+    expect(screen.getByText(/Left out: brand/)).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Use it' }));
+
     expect(screen.getByRole('radio', { name: 'Violet' })).toHaveProperty(
       'checked',
       true,
