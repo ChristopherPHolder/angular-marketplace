@@ -37,14 +37,28 @@ export function drawDesigns(
     const inPlace = drawInPlace(drawnIn(only), make, { inputs, outputs });
     if (inPlace) return { ...inPlace, parts: [] };
   }
-  const parts = at.designs.map((design) =>
-    designPart(at, drawnIn(design), others.length ? design : 'view', {
+  const arranged = drawOnce(at.designs, drawnIn);
+  if (arranged) {
+    const { template } = drawInPlace({ template: arranged.template }, make, {
       inputs,
       outputs,
-      optionsName,
-    }),
+    });
+    return { ...arranged, template, parts: [] };
+  }
+  // What only arranges things needs no component for it.
+  const parts = at.designs.map((design) =>
+    drawnIn(design).isArrangement
+      ? {
+          design,
+          tag: drawInPlace(drawnIn(design), make, { inputs, outputs }).template,
+        }
+      : designPart(at, drawnIn(design), others.length ? design : 'view', {
+          inputs,
+          outputs,
+          optionsName,
+        }),
   );
-  const isSplit = at.designs.length > TOGETHER;
+  const isSplit = parts.filter(({ part }) => part).length > TOGETHER;
   const draw = ({ tag }) =>
     isSplit
       ? `@defer (on immediate; hydrate on viewport) {
@@ -61,7 +75,41 @@ export function drawDesigns(
     @default { ${draw(first)} }
   }`
       : first.tag,
-    parts: parts.map(({ part }) => part),
+    parts: parts.map(({ part }) => part).filter(Boolean),
+  };
+}
+
+const LIKE = / like="([\w-]+)"/;
+
+/** Designs that only differ in their arrangement are one tag that is told which. */
+function drawOnce(designs, drawnIn) {
+  const all = designs.map((design) => ({ design, ...drawnIn(design) }));
+  const [{ template }] = all;
+  if (!all.every(({ isArrangement }) => isArrangement)) return undefined;
+  // Being even only means something to a grid, so it can always say so.
+  const rest = (code) => code.replace(LIKE, '').replace(' even ', ' ');
+  const isEven = all.some(({ template }) => template.includes(' even '));
+  if (all.some((one) => rest(one.template) !== rest(template)))
+    return undefined;
+  const likes = all.map((one) => ({
+    design: slug(one.design),
+    like: LIKE.exec(one.template)?.[1] ?? 'grid',
+  }));
+  const [first, second, third] = likes;
+  return {
+    template: rest(template).replace(
+      /^<[\w-]+/,
+      (tag) => `${tag} [like]="like"${isEven ? ' even' : ''}`,
+    ),
+    before: third
+      ? `/** The arrangement of each design. */
+const LIKE: Readonly<Record<string, ArrangementName>> = { ${likes.map(({ design, like }) => `'${design}': '${like}'`).join(', ')} };`
+      : undefined,
+    members: `  protected readonly like = ${
+      third
+        ? 'LIKE[this.design]'
+        : `this.design === '${second.design}' ? '${second.like}' : '${first.like}'`
+    };`,
   };
 }
 

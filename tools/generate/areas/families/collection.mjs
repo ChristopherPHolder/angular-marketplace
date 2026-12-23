@@ -2,6 +2,7 @@
 import { detailPathFor, domainOf } from '../domain.mjs';
 import { entityOf } from '../about.mjs';
 import { cellFor, columnsOf, optionConstants } from '../fields-view.mjs';
+import { arranged, isArrangement } from '../arranged.mjs';
 import { arrange } from '../looks.mjs';
 import { number, quote, text } from '../options.mjs';
 import { namesOf, several } from './about.mjs';
@@ -156,20 +157,31 @@ export const collection = family((at, say) => {
         {
           ...(look === 'table'
             ? tableLook(at, entity, plural)
-            : arrange(look, {
-                items: plural,
-                ownCells: true,
-                // What has a small view fits twice on a phone.
-                pairs: ['listing', 'category'].includes(say.entity),
-                isCounted: true,
-                track: 'item.id',
-                type: entity.typeName,
-                label: 'options().title',
-                group: say.group,
-                cell: (kind) =>
-                  say.cell?.(design, kind) ??
-                  viewOf(at, entity, kind, { view: say.views?.[design] }),
-              })),
+            : isArrangement(look) && !say.designs?.[design] && !say.cell
+              ? {
+                  isArrangement: true,
+                  template: arranged(entity, look, {
+                    items: `${plural}()`,
+                    label: 'options().title',
+                    link: detailPathFor(domainOf(at.domain), entity),
+                    view: say.views?.[design],
+                    isEven: true,
+                  }),
+                }
+              : arrange(look, {
+                  items: plural,
+                  ownCells: true,
+                  // What has a small view fits twice on a phone.
+                  pairs: ['listing', 'category'].includes(say.entity),
+                  isCounted: true,
+                  track: 'item.id',
+                  type: entity.typeName,
+                  label: 'options().title',
+                  group: say.group,
+                  cell: (kind) =>
+                    say.cell?.(design, kind) ??
+                    viewOf(at, entity, kind, { view: say.views?.[design] }),
+                })),
           ...say.designs?.[design],
         },
       ];

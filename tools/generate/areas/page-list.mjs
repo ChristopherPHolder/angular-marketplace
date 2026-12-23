@@ -1,5 +1,5 @@
 /** Pages with many of the same: to browse as cards, to work through as a table, or to keep in order. */
-import { cardGrid } from './grids.mjs';
+import { arranged } from './arranged.mjs';
 import { pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import {
@@ -211,7 +211,7 @@ ${filters.length ? `<core-list-filters [fields]="fields" [filters]="address.filt
     }`
         : ''
     }
-    ${isBrowsing ? cardGrid(entity, 'found.items', { link }) : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`}
+    ${isBrowsing ? arranged(entity, 'grid', { items: 'found.items', label: `'${entity.labelMany}'`, link }) : `<${prefix}-table [items]="found.items"${selects ? ' [(chosen)]="chosen"' : ''} [sort]="address.sort()" (sortChange)="address.show({ sort: $event })" />`}
     <core-list-pages [count]="address.pageCount(found.total)" [page]="address.page()" (pageChange)="address.show({ page: $event })" />
   } @else {
     <core-list-empty icon="${entity.icon}" heading="No ${typographic(nameMany(entity))} yet" hint="${typographic(EMPTY_HINTS[entity.name] ?? `New ${nameMany(entity)} show up here by themselves.`)}" [isNarrowed]="address.isNarrowed()" (cleared)="address.clear()" />
@@ -549,7 +549,9 @@ function rememberedParts({ domain, page, entity }) {
   @if (shown(); as all) {
     @if (items.value()?.length) {
       <core-list-toolbar searchLabel="Search in what you saved" [total]="all.length" live [text]="words()" (textChange)="words.set($event)" />
-      ${cardGrid(entity, 'all', {
+      ${arranged(entity, 'grid', {
+        items: 'all',
+        label: `'${typographic(titleOf(page))}'`,
         link,
         below: `<button type="button" dsButton size="small" variant="ghost" (click)="store.${toggle}(${variable}.id)">
         <ds-icon name="heart" [filled]="true" [size]="16" />
@@ -569,8 +571,8 @@ function rememberedParts({ domain, page, entity }) {
   <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
 }`,
       ),
-      styles: `li { display: grid; align-content: space-between; justify-items: start; gap: calc(var(--space) * 2); }
-li > :first-child { inline-size: 100%; }`,
+      styles: `.one { display: grid; align-content: space-between; justify-items: start; gap: calc(var(--space) * 2); }
+.one > :first-child { inline-size: 100%; }`,
       members: `  protected readonly store = inject(${domain.storeName});
   protected readonly items = this.store.${list}();
   protected readonly words = signal('');

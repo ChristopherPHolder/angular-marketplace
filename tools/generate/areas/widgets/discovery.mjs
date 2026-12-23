@@ -294,7 +294,9 @@ export const DISCOVERY = {
     title: 'Coming up',
     empty: 'Nothing is planned at the moment',
     sort: 'startsAt',
-    filters: "kind: 'event', status: 'published'",
+    // Only what is still to come.
+    filters:
+      "kind: 'event', status: 'published', startsAt: `${toDay(new Date())}..`",
     with: "kind: 'event', status: 'published', startsAt: '2030-05-04T18:00:00Z'",
     count: 4,
     all: {

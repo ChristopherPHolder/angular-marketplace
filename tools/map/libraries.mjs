@@ -763,6 +763,8 @@ export function planLibraries() {
             core('widgets', 'util'),
             core('page-state', 'util'),
             core('actions', 'util'),
+            // Several things in one of the usual arrangements.
+            ...(domain.entities.length ? [core('layout', 'ui')] : []),
             core('errors', 'ui'),
             core('navigation', 'ui'),
             core('navigation', 'util'),

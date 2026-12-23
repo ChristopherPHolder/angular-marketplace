@@ -1,5 +1,5 @@
 /** Pages that need no id: a home, a report, a bag. Figures on top, then what matters, then where to go on. */
-import { cardGrid } from './grids.mjs';
+import { arranged } from './arranged.mjs';
 import { entityOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -85,7 +85,12 @@ ${
   @if (${call}.value().items.length) {
     ${
       isCards
-        ? cardGrid(entity, `${call}.value().items`, { link })
+        ? arranged(entity, 'grid', {
+            items: `${call}.value().items`,
+            label: "'The newest'",
+            link,
+            isEven: true,
+          })
         : `<ul>
       @for (${entity.variable} of ${call}.value().items; track ${entity.variable}.id) {
         <li><entity-${entity.name}-row [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>

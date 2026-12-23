@@ -220,29 +220,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       thisOne: false,
     },
   ],
-  'community/groups/groups': [
-    {
-      id: 'row-1',
-      group: 'Old boats, young hands',
-      about: 'Repairing wooden boats',
-      people: 412,
-      place: 'Harbour Street',
-    },
-    {
-      id: 'row-2',
-      group: 'First bikes',
-      about: 'Children learning to ride',
-      people: 1280,
-      place: 'Everywhere',
-    },
-    {
-      id: 'row-3',
-      group: 'Sunday bakers',
-      about: 'Bread, slowly',
-      people: 3900,
-      place: 'Everywhere',
-    },
-  ],
   'studio/themes/theme-gallery': [
     {
       id: 'row-1',
