@@ -601,7 +601,7 @@
       "name": "selling",
       "purpose": "Run a business on the marketplace",
       "core": [],
-      "parts": ["due", "device preview", "listing choice"],
+      "parts": ["due", "device preview", "listing choice", "stage tabs"],
       "partsAbout": ["listing"],
       "domains": [
         {
@@ -630,7 +630,37 @@
           ],
           "widgets": ["listing quality", "photo tips"],
           "uses": ["inventory"],
-          "entities": ["listing", "category", "media-asset"]
+          "entities": ["listing", "category"],
+          "util": true,
+          "parts": [
+            "kind form",
+            "words form",
+            "details form",
+            "photo board",
+            "price form",
+            "version matrix",
+            "region terms",
+            "sale form",
+            "place form",
+            "listing look",
+            "readiness list"
+          ],
+          "needs": [
+            "configuration",
+            "catalog",
+            "documents",
+            "editor",
+            "errors",
+            "localization",
+            "maps",
+            "media",
+            "modules",
+            "navigation",
+            "page-state",
+            "reporting",
+            "session",
+            "storage"
+          ]
         },
         {
           "name": "inventory",
@@ -646,7 +676,9 @@
           "pages": ["sales", "sale"],
           "widgets": ["open sales", "sales chart"],
           "uses": [],
-          "entities": ["order"]
+          "entities": ["order", "shipment", "claim"],
+          "util": true,
+          "needs": ["charts", "documents", "media", "modules", "reporting"]
         },
         {
           "name": "repricing",
