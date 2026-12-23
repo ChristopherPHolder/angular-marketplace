@@ -3257,7 +3257,9 @@
     {
       "name": "automation",
       "purpose": "Let routine work happen by itself",
-      "server": { "core": ["notifications"] },
+      "server": {
+        "core": ["notifications"]
+      },
       "core": [],
       "domains": [
         {
@@ -3644,7 +3646,7 @@
           "uses": [],
           "entities": ["venue", "venue-event", "ticket"],
           "util": true,
-          "needs": ["editor", "localization", "forms", "modules"],
+          "needs": ["editor", "localization", "forms", "modules", "errors"],
           "parts": ["hall details", "hall numbers", "number field"]
         },
         {
@@ -3652,7 +3654,10 @@
           "pages": ["price plans", "price plan editor"],
           "widgets": ["places left"],
           "uses": ["halls", "events"],
-          "entities": ["venue-event"]
+          "entities": ["venue-event", "venue"],
+          "util": true,
+          "shows": ["halls", "events"],
+          "needs": ["editor", "localization"]
         },
         {
           "name": "holds",
