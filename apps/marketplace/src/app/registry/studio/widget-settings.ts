@@ -65,6 +65,18 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/insurance/widget-insurance-offer').then(
       (m) => m.insuranceOfferSettings,
     ),
+  'account/profile/profile-completeness': () =>
+    import('@marketplace/account/profile/widget-profile-completeness').then(
+      (m) => m.profileCompletenessSettings,
+    ),
+  'account/addresses/address-picker': () =>
+    import('@marketplace/account/addresses/widget-address-picker').then(
+      (m) => m.addressPickerSettings,
+    ),
+  'account/security/security-check': () =>
+    import('@marketplace/account/security/widget-security-check').then(
+      (m) => m.securityCheckSettings,
+    ),
   'blocks/showcases/lookbook': () =>
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,

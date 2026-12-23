@@ -946,7 +946,7 @@ export const domains: readonly Domain[] = [
       'register',
       'reset-password',
       'sign-in-with-a-code',
-      'confirm-it-s-you',
+      'confirm-identity',
       'choose-a-company',
     ],
   },
@@ -974,7 +974,7 @@ export const domains: readonly Domain[] = [
     view: 'account.security.view',
     manage: 'account.security.manage',
     isAlwaysOn: true,
-    uses: [],
+    uses: ['account/access'],
     pages: ['password', 'two-step-sign-in', 'sessions'],
   },
   {

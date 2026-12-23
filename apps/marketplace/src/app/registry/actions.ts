@@ -52,6 +52,14 @@ export const actions: readonly ActionDefinition[] = [
       ),
   },
   {
+    name: 'sign-in.start',
+    module: 'account/access',
+    load: () =>
+      import('@marketplace/account/access/data-access').then(
+        (m) => m.signInStart,
+      ),
+  },
+  {
     name: 'review.write',
     module: 'listing/reviews',
     load: () =>
@@ -65,6 +73,22 @@ export const actions: readonly ActionDefinition[] = [
     load: () =>
       import('@marketplace/services/insurance/data-access').then(
         (m) => m.insuranceQuote,
+      ),
+  },
+  {
+    name: 'identity.confirm',
+    module: 'account/access',
+    load: () =>
+      import('@marketplace/account/access/data-access').then(
+        (m) => m.identityConfirm,
+      ),
+  },
+  {
+    name: 'company.switch',
+    module: 'account/access',
+    load: () =>
+      import('@marketplace/account/access/data-access').then(
+        (m) => m.companySwitch,
       ),
   },
 ];

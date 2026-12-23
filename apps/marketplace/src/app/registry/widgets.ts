@@ -141,8 +141,14 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/services').then((m) => m.loads),
   ),
-  ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
-    import('./widgets/account').then((m) => m.loads),
+  ...widgetsOf(
+    'account',
+    {
+      profile: ['profile-completeness'],
+      addresses: ['address-picker'],
+      security: ['security-check'],
+    },
+    () => import('./widgets/account').then((m) => m.loads),
   ),
   ...widgetsOf(
     'blocks',
