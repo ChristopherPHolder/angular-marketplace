@@ -1,0 +1,55 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    <div class="switches">
+      <product-unit-switch
+        [unit]="my.unit()"
+        (unitChange)="my.useUnit($event)"
+      />
+      @if (options.asksWish) {
+        <ds-segmented-control
+          size="small"
+          [label]="'How you like it' | text"
+          [(value)]="wish"
+        >
+          @for (one of wishes; track one.value) {
+            <ds-segmented-option [value]="one.value">{{
+              one.label | text
+            }}</ds-segmented-option>
+          }
+        </ds-segmented-control>
+      }
+    </div>
+    <product-measure-fields
+      [of]="measures()"
+      [mine]="my.measures()"
+      [unit]="my.unit()"
+      (measured)="my.measure($event)"
+    />
+    @if (answer(); as answer) {
+      <ds-alert [tone]="answer.tone">
+        <strong>{{ answer.text }}</strong>
+        @if (answer.sits.length > 1) {
+          <ul>
+            @for (one of answer.sits; track one.label) {
+              <li>{{ one.label | text }}: {{ one.how | text }}</li>
+            }
+          </ul>
+        }
+        @if (answer.next) {
+          <p>{{ answer.next }}</p>
+        }
+      </ds-alert>
+    }
+    @if (options.linksToPage) {
+      <a
+        dsLink
+        coreMarketLink="product/sizes/find-my-size"
+        [marketLinkParams]="{
+          kind: listing.listing()?.type,
+          for: listing.id(),
+        }"
+        >{{ 'Show me how to measure' | text }}</a
+      >
+    }
+  </ng-template>
+</product-frame>

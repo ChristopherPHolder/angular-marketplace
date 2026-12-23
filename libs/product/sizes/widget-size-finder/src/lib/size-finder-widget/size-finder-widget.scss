@@ -1,0 +1,29 @@
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  margin-block-end: calc(var(--space) * 4);
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+
+strong {
+  font-size: 1.125rem;
+}
+
+ul,
+ds-alert p {
+  margin: var(--space) 0 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: inline-block;
+  margin-block-start: calc(var(--space) * 4);
+}
