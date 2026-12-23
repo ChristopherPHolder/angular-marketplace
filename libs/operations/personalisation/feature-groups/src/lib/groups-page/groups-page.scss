@@ -1,0 +1,22 @@
+section {
+  margin-top: calc(var(--space, 4px) * 6);
+}
+li,
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--space, 4px) * 3);
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+label {
+  display: grid;
+  gap: var(--space, 4px);
+  width: min(100%, 20rem);
+}
+input {
+  font: inherit;
+}

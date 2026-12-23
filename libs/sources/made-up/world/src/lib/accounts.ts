@@ -137,6 +137,7 @@ const STAFF = [
   'analytics.widget-performance',
   'analytics.service-quality',
   'analytics.dashboards',
+  'operations.personalisation',
   'operations.moderation',
   'operations.reported',
   'operations.disputes',

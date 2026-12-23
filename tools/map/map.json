@@ -4322,6 +4322,21 @@
       "core": [],
       "domains": [
         {
+          "name": "personalisation",
+          "pages": ["groups", "group", "person settings"],
+          "widgets": [],
+          "uses": [],
+          "entities": [],
+          "util": true,
+          "parts": ["layer editor"],
+          "needs": [
+            "api",
+            "configuration",
+            "localization",
+            "permissions"
+          ]
+        },
+        {
           "name": "moderation",
           "pages": ["review queue", "house rules"],
           "widgets": ["queue size"],

@@ -1,7 +1,14 @@
 # operations
 
-One library with these parts. Import each by its own path, such as `@marketplace/operations/moderation/util`.
+One library with these parts. Import each by its own path, such as `@marketplace/operations/personalisation/util`.
 
+- [personalisation/util](personalisation/util/README.md): Keep the markets safe and running (personalisation). Types and plain functions.
+- [personalisation/feature-shell](personalisation/feature-shell/README.md): Keep the markets safe and running (personalisation). The routes.
+- [personalisation/feature-groups](personalisation/feature-groups/README.md): Keep the markets safe and running (personalisation). The "groups" page.
+- [personalisation/feature-group](personalisation/feature-group/README.md): Keep the markets safe and running (personalisation). The "group" page.
+- [personalisation/feature-person-settings](personalisation/feature-person-settings/README.md): Keep the markets safe and running (personalisation). The "person settings" page.
+- [personalisation/ui](personalisation/ui/README.md): Keep the markets safe and running (personalisation). How it looks.
+- [personalisation/data-access](personalisation/data-access/README.md): Keep the markets safe and running (personalisation). Loads, keeps and changes it.
 - [moderation/util](moderation/util/README.md): Keep the markets safe and running (moderation). Types and plain functions.
 - [moderation/feature-shell](moderation/feature-shell/README.md): Keep the markets safe and running (moderation). The routes.
 - [moderation/feature-review-queue](moderation/feature-review-queue/README.md): Keep the markets safe and running (moderation). The "review queue" page.

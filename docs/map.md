@@ -75,7 +75,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`venues`](#venues)                                         | Running the company  |      14 |      32 |       4 |         1 |        85 |        155 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      55 |      22 |        22 |       139 |        292 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |         1 |        39 |         40 |
-| [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |         1 |        84 |        138 |
+| [`operations`](#operations)                                 | Running a market     |      15 |      32 |       7 |         1 |        92 |        160 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |         1 |        35 |         46 |
 | [Entities](connections.md#entities)                         |                      |      85 |         |         |        85 |       423 |        254 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        17 |       146 |            |
@@ -87,20 +87,20 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |         |         |         |         1 |        13 |            |
 | Shell                                                       |                      |         |         |         |         1 |        10 |         11 |
 | Server                                                      |                      |         |         |         |         1 |        33 |            |
-| **Total**                                                   |                      | **628** | **875** | **563** |   **225** | **3,741** |  **5,506** |
+| **Total**                                                   |                      | **629** | **878** | **563** |   **225** | **3,749** |  **5,528** |
 
-The parts import each other 50,640 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 50,749 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
-| `feature`      |   846 | A page opened by a route, or a few that always change together                   |
+| `feature`      |   849 | A page opened by a route, or a few that always change together                   |
 | `widget`       |   563 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   360 | Presentational components                                                        |
-| `data-access`  |   532 | State and API calls                                                              |
-| `testing`      |   509 | Fakes and sample data for the tests of other parts                               |
-| `shell`        |   422 | A domain's routes, and how the app gives them an address                         |
+| `ui`           |   361 | Presentational components                                                        |
+| `data-access`  |   533 | State and API calls                                                              |
+| `testing`      |   510 | Fakes and sample data for the tests of other parts                               |
+| `shell`        |   423 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    42 | The names of what an area has, and where to load it                              |
-| `util`         |   199 | Types and plain functions                                                        |
+| `util`         |   200 | Types and plain functions                                                        |
 | `server`       |   178 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |    90 | What the app needs from a source, as an interface                                |
 
@@ -1753,6 +1753,8 @@ Keep the markets safe and running.
 ```mermaid
 flowchart LR
   operations(["<b>operations</b>"])
+  operations --- operations_personalisation["<b>personalisation</b>"]
+  operations_personalisation --- operations_personalisation_pages["groups<br/>group<br/>person settings"]:::pages
   operations --- operations_moderation["<b>moderation</b>"]
   operations_moderation --- operations_moderation_pages["review queue<br/>house rules"]:::pages
   operations_moderation_pages --- operations_moderation_widgets["queue size"]:::widgets
