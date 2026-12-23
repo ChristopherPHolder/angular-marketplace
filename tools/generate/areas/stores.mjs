@@ -552,7 +552,12 @@ export const allEntities = (domain) => [
 ];
 export const hasApiAround = (domain) =>
   [...allDomains(domain).values()].some(
-    (one) => one.asks || one.keeps || one.area.core.includes('reporting'),
+    (one) =>
+      one.asks ||
+      one.keeps ||
+      one.area.core.includes('reporting') ||
+      // Written by hand, with an address of its own.
+      one.path === 'automation/workflows',
   );
 
 function handlerParts(domain, action) {
