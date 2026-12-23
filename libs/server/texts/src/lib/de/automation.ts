@@ -273,7 +273,6 @@ export const automation: Words = {
   'Switch it on': 'Einschalten',
   'Look at the run': 'Den Durchlauf ansehen',
   'Tidy up': 'Aufräumen',
-  Settings: 'Einstellungen',
   Runs: 'Durchläufe',
   'Not saved': 'Nicht gespeichert',
   'Saved as a draft': 'Als Entwurf gespeichert',
