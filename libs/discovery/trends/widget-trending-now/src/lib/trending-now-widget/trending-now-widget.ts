@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -7,25 +8,26 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { TrendsStore } from '@marketplace/discovery/trends/data-access';
-import { TrendingNowCarousel } from '../trending-now-carousel/trending-now-carousel';
+import { CategoryCard, CategoryRow } from '@marketplace/entities/category/ui';
 import {
   TrendingNowOptions,
   readTrendingNowOptions,
 } from '../trending-now-options';
-import { TrendingNowRows } from '../trending-now-rows/trending-now-rows';
 
 /** Where the most is happening. */
 @Component({
   selector: 'discovery-trending-now-widget',
   imports: [
+    Arrangement,
+    CategoryCard,
+    CategoryRow,
+    Each,
     EmptyState,
     ErrorMessage,
     Link,
     LoadingState,
     MarketLink,
     TextPipe,
-    TrendingNowCarousel,
-    TrendingNowRows,
   ],
   templateUrl: './trending-now-widget.html',
   styles: `

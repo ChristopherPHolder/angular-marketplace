@@ -21,16 +21,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <core-card-grid>
-          @for (collection of found.items; track collection.id) {
-            <li>
-              <entity-collection-card
-                [collection]="collection"
-                [link]="'discovery/collections/collection/' + collection.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement [label]="'Collections' | text">
+          <entity-collection-card
+            *coreEach="let collection of found.items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

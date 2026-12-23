@@ -13,10 +13,13 @@
         <discovery-category-grid-circles [categories]="shown()" />
       }
       @default {
-        <discovery-category-grid-equal
-          [options]="options"
-          [categories]="shown()"
-        />
+        <core-arrangement even [label]="options.title | text" small>
+          <entity-category-tile
+            *coreEach="let category of shown()"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
       }
     }
     <a

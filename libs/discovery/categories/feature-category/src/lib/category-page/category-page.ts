@@ -2,7 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageLayout,
   RecordHeading,
   Slot,
@@ -26,12 +27,13 @@ import { CategoryPageStory } from '../category-page-story/category-page-story';
   selector: 'discovery-category-page',
   imports: [
     ActionsMenu,
-    CardGrid,
+    Arrangement,
     CategoryHighlight,
     CategoryLabel,
     CategoryPageStory,
     CategoryTile,
     CategoryTitlePipe,
+    Each,
     LoadFailure,
     LoadingState,
     PageLayout,

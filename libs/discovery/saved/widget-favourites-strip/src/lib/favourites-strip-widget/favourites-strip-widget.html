@@ -10,20 +10,12 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('carousel') {
-        <discovery-favourites-strip-carousel
-          [options]="options"
-          [listings]="shown()"
-        />
-      }
-      @default {
-        <discovery-favourites-strip-rows
-          [options]="options"
-          [listings]="shown()"
-        />
-      }
-    }
+    <entity-listing-collection
+      [like]="like"
+      [label]="options.title | text"
+      link="listing/details"
+      [listings]="shown()"
+    />
     <a dsLink look="standalone" coreMarketLink="discovery/saved/favourites">{{
       'All favourites' | text
     }}</a>

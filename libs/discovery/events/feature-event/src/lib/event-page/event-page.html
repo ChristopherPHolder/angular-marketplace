@@ -25,16 +25,13 @@
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'More guides' | text }}</h2>
-        <core-card-grid [row]="4">
-          @for (guide of others(); track guide.id) {
-            <li>
-              <entity-guide-tile
-                [guide]="guide"
-                [link]="'discovery/events/event/' + guide.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement even [label]="'More guides' | text" small>
+          <entity-guide-tile
+            *coreEach="let guide of others()"
+            [guide]="guide"
+            [link]="'discovery/events/event/' + guide.id"
+          />
+        </core-arrangement>
       }
     </ng-template>
   } @else if (guide.error()) {

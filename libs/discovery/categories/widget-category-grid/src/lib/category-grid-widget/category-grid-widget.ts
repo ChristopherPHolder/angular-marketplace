@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -7,8 +8,8 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
+import { CategoryTile } from '@marketplace/entities/category/ui';
 import { CategoryGridCircles } from '../category-grid-circles/category-grid-circles';
-import { CategoryGridEqual } from '../category-grid-equal/category-grid-equal';
 import {
   CategoryGridOptions,
   readCategoryGridOptions,
@@ -18,8 +19,10 @@ import {
 @Component({
   selector: 'discovery-category-grid-widget',
   imports: [
+    Arrangement,
     CategoryGridCircles,
-    CategoryGridEqual,
+    CategoryTile,
+    Each,
     EmptyState,
     ErrorMessage,
     Link,

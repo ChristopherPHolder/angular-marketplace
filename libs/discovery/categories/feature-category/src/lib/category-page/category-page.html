@@ -27,16 +27,13 @@
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ 'More categories' | text }}</h2>
-        <core-card-grid [row]="4">
-          @for (category of others(); track category.id) {
-            <li>
-              <entity-category-tile
-                [category]="category"
-                [link]="'discovery/categories/category/' + category.id"
-              />
-            </li>
-          }
-        </core-card-grid>
+        <core-arrangement even [label]="'More categories' | text" small>
+          <entity-category-tile
+            *coreEach="let category of others()"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
       }
     </ng-template>
   } @else if (category.error()) {

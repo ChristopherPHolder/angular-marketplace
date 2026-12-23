@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -36,7 +37,8 @@ const FILTERS: readonly ListFilter[] = [
 @Component({
   selector: 'discovery-guide-index-page',
   imports: [
-    CardGrid,
+    Arrangement,
+    Each,
     ErrorMessage,
     GuideCard,
     ListEmpty,

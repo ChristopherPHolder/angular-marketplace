@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -7,19 +8,23 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
-import { CollectionGridCovers } from '../collection-grid-covers/collection-grid-covers';
+import {
+  CollectionRow,
+  CollectionTile,
+} from '@marketplace/entities/collection/ui';
 import {
   CollectionGridOptions,
   readCollectionGridOptions,
 } from '../collection-grid-options';
-import { CollectionGridRows } from '../collection-grid-rows/collection-grid-rows';
 
 /** Collections at a glance, the ones most people follow first. */
 @Component({
   selector: 'discovery-collection-grid-widget',
   imports: [
-    CollectionGridCovers,
-    CollectionGridRows,
+    Arrangement,
+    CollectionRow,
+    CollectionTile,
+    Each,
     EmptyState,
     ErrorMessage,
     Link,

@@ -2,7 +2,8 @@ import { Component, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -20,7 +21,8 @@ const REQUEST: ListRequest = { filters: { kind: 'event' }, pageSize: 6 };
 @Component({
   selector: 'discovery-event-calendar-page',
   imports: [
-    CardGrid,
+    Arrangement,
+    Each,
     EmptyState,
     ErrorMessage,
     GuideCard,

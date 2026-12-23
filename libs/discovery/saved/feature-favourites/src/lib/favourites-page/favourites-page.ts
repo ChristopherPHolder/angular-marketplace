@@ -1,7 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -22,8 +23,9 @@ import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 @Component({
   selector: 'discovery-favourites-page',
   imports: [
+    Arrangement,
     Button,
-    CardGrid,
+    Each,
     EmptyState,
     ErrorMessage,
     Icon,
@@ -38,13 +40,13 @@ import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
   ],
   templateUrl: './favourites-page.html',
   styles: `
-    li {
+    .one {
       display: grid;
       align-content: space-between;
       justify-items: start;
       gap: calc(var(--space) * 2);
     }
-    li > :first-child {
+    .one > :first-child {
       inline-size: 100%;
     }
   `,
