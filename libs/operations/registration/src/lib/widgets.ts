@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'moderation/queue-size': () =>
@@ -14,14 +15,26 @@ export const loads: WidgetLoads = {
     import('@marketplace/operations/fraud/widget-risk-score').then(
       (m) => m.RiskScoreWidget,
     ),
-  'support-desk/open-cases': () =>
-    import('@marketplace/operations/support-desk/widget-open-cases').then(
-      (m) => m.OpenCasesWidget,
-    ),
-  'people/person-summary': () =>
-    import('@marketplace/operations/people/widget-person-summary').then(
-      (m) => m.PersonSummaryWidget,
-    ),
+  'support-desk/open-cases': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Open cases',
+    empty: 'No case is open',
+    as: 'grid',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'operations/support-desk/case',
+    whenEmpty: 'say',
+  }),
+  'people/person-summary': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'New people',
+    empty: 'Nobody new',
+    as: 'grid',
+    sort: '-joinedAt',
+    filters: [],
+    link: 'operations/people/person',
+    whenEmpty: 'say',
+  }),
   'support-access/support-access-banner': () =>
     import(
       '@marketplace/operations/support-access/widget-support-access-banner'
