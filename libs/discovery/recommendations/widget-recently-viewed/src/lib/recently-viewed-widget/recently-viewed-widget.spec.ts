@@ -33,6 +33,17 @@ describe(RecentlyViewedWidget, () => {
     expect(screen.queryByText(listingMother.list(3)[2].title)).toBeNull();
   });
 
+  it('shows as many as somebody chose', async () => {
+    mountRecentlyViewed();
+    const many = await screen.findByRole('combobox', { name: 'How many' });
+
+    await userEvent.selectOptions(many, '3');
+
+    await expect
+      .poll(() => screen.queryByText(listingMother.list(4)[3].title))
+      .toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountRecentlyViewed({ seed: { listings: [] } });
 
