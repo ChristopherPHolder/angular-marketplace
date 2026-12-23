@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What only `purchase` says, in German. */
 export const purchase: Words = {
+  Company: 'Firma',
+  'Sign in to buy here': 'Melden Sie sich an, um hier zu kaufen',
+  'A message with the gift': 'Eine Nachricht zum Geschenk',
   '12 months': '12 Monate',
   '3 months': '3 Monate',
   '6 months': '6 Monate',
