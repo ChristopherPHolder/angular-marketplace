@@ -51,14 +51,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        52 |         80 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        33 |         54 |
 | [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        87 |         87 |
-| [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |         1 |       160 |        267 |
-| [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        62 |        106 |
-| [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        105 |
-| [`stores`](#stores)                                         | Running the company  |       10 |       21 |        8 |         1 |        60 |        101 |
-| [`purchasing`](#purchasing)                                 | Running the company  |       10 |       22 |        9 |         1 |        62 |        106 |
-| [`product-data`](#product-data)                             | Running the company  |       10 |       21 |        7 |         1 |        59 |         94 |
-| [`customers`](#customers)                                   | Running the company  |       10 |       22 |        7 |         1 |        60 |         98 |
-| [`finance`](#finance)                                       | Running the company  |       10 |       21 |       10 |         1 |        62 |        100 |
+| [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       186 |        267 |
+| [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        62 |        108 |
+| [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        107 |
+| [`stores`](#stores)                                         | Running the company  |       10 |       21 |        8 |         1 |        60 |        102 |
+| [`purchasing`](#purchasing)                                 | Running the company  |       10 |       22 |        9 |         1 |        62 |        107 |
+| [`product-data`](#product-data)                             | Running the company  |       10 |       21 |        7 |         1 |        59 |         96 |
+| [`customers`](#customers)                                   | Running the company  |       10 |       22 |        7 |         1 |        60 |         99 |
+| [`finance`](#finance)                                       | Running the company  |       10 |       21 |       10 |         1 |        62 |        103 |
 | [`business`](#business)                                     | Buying               |        9 |       17 |        8 |         1 |        53 |         82 |
 | [`compliance`](#compliance)                                 | Running the company  |       10 |       24 |        8 |         1 |        63 |        107 |
 | [`staff`](#staff)                                           | Running the company  |       10 |       22 |        8 |         1 |        61 |        105 |
@@ -110,7 +110,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |         1 |       133 |        312 |
-| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |        323 |
+| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |        330 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
 | [Fields](components.md#fields)                              |                      |       34 |          |          |         1 |        35 |        238 |
@@ -120,17 +120,17 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        13 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        32 |            |
-| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **281** | **8,266** | **15,870** |
+| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,292** | **15,889** |
 
-The parts import each other 126,126 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 126,557 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2826 | A page opened by a route, or a few that always change together                   |
 | `widget`       |  1750 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   383 | Presentational components                                                        |
-| `data-access`  |   951 | State and API calls                                                              |
-| `testing`      |   928 | Fakes and sample data for the tests of other parts                               |
+| `data-access`  |   964 | State and API calls                                                              |
+| `testing`      |   941 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   818 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    75 | The names of what an area has, and where to load it                              |
 | `util`         |   222 | Types and plain functions                                                        |

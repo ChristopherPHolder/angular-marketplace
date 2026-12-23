@@ -169,7 +169,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `client`             | platform                                                                                                                                                                                                                                                                                                                                                                                      |
 | `market`             | studio, analytics, operations, platform, contract-pricing, commissions, seller-relations, cross-border, treasury                                                                                                                                                                                                                                                                              |
 | `category`           | discovery, search, selling, insights, blocks, studio, analytics, sourcing, seller-success, catalog-ops, commissions, seller-relations, personalization, merchandising, returns-center, cross-border, planning, quality                                                                                                                                                                        |
-| `seller`             | discovery, listing, selling, blocks, analytics, operations, seller-success, trust-safety, commissions, seller-relations                                                                                                                                                                                                                                                                       |
+| `seller`             | discovery, listing, selling, advertising, blocks, analytics, operations, seller-success, trust-safety, commissions, seller-relations                                                                                                                                                                                                                                                          |
 | `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations, procurement, contract-pricing, seller-success, catalog-ops, trust-safety, commissions, personalization, merchandising, cross-border, sustainability                                            |
 | `collection`         | discovery, blocks, business, merchandising                                                                                                                                                                                                                                                                                                                                                    |
 | `guide`              | discovery, communication, community, blocks                                                                                                                                                                                                                                                                                                                                                   |
@@ -272,14 +272,14 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 8,266 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
+How many of the 8,292 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          4,979 |
-| `core/session/data-access`              |          4,933 |
+| `core/api/data-access`                  |          5,005 |
+| `core/session/data-access`              |          4,959 |
 | `entities/listing/ui`                   |          1,874 |
-| `core/reporting/ui`                     |            133 |
+| `core/reporting/ui`                     |            163 |
 | `entities/order/data-access`            |            549 |
 | `purchase/bag/data-access`              |              8 |
 | `listing/reviews/data-access`           |              8 |
