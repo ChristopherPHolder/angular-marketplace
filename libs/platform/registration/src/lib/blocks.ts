@@ -95,6 +95,7 @@ export const blocks: AreaBlocks = {
       module: 'platform/clients',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'platform/packages/package-usage',
@@ -123,6 +124,7 @@ export const blocks: AreaBlocks = {
       module: 'platform/billing',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'platform/incidents/incident-notice',

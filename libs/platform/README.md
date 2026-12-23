@@ -6,7 +6,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [clients/feature-clients](clients/feature-clients/README.md): Run the white label itself: clients, packages and releases (clients). The "clients" page.
 - [clients/feature-client](clients/feature-client/README.md): Run the white label itself: clients, packages and releases (clients). The "client" page.
 - [clients/feature-set-up-a-client](clients/feature-set-up-a-client/README.md): Run the white label itself: clients, packages and releases (clients). The "set up a client" page.
-- [clients/widget-client-status](clients/widget-client-status/README.md): Run the white label itself: clients, packages and releases (clients). The "client status" widget.
 - [clients/data-access](clients/data-access/README.md): Run the white label itself: clients, packages and releases (clients). Loads, keeps and changes it.
 - [clients/testing](clients/testing/README.md): Run the white label itself: clients, packages and releases (clients). Fakes and sample data for tests.
 - [packages/feature-shell](packages/feature-shell/README.md): Run the white label itself: clients, packages and releases (packages). The routes.
@@ -28,7 +27,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [billing/feature-shell](billing/feature-shell/README.md): Run the white label itself: clients, packages and releases (billing). The routes.
 - [billing/feature-client-bills](billing/feature-client-bills/README.md): Run the white label itself: clients, packages and releases (billing). The "client bills" page.
 - [billing/feature-client-bill](billing/feature-client-bill/README.md): Run the white label itself: clients, packages and releases (billing). The "client bill" page.
-- [billing/widget-open-bills](billing/widget-open-bills/README.md): Run the white label itself: clients, packages and releases (billing). The "open bills" widget.
 - [billing/data-access](billing/data-access/README.md): Run the white label itself: clients, packages and releases (billing). Loads, keeps and changes it.
 - [billing/testing](billing/testing/README.md): Run the white label itself: clients, packages and releases (billing). Fakes and sample data for tests.
 - [incidents/feature-shell](incidents/feature-shell/README.md): Run the white label itself: clients, packages and releases (incidents). The routes.
