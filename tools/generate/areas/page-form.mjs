@@ -14,7 +14,8 @@ import { createVerb, many } from './stores.mjs';
 import { pascal } from '../names.mjs';
 
 const TYPES = { text: 'text', long: 'long-text', yes: 'yes-no' };
-const said = (value) => value.replaceAll("'", '’');
+// A form whose description says nothing about its button saves.
+const said = (value = 'Save') => value.replaceAll("'", '’');
 
 function schemaField(field) {
   return `{ name: '${field.name}', label: ${JSON.stringify(said(field.label))}, type: '${TYPES[field.type] ?? field.type}'${field.required ? ', required: true' : ''}${field.min === undefined ? '' : `, min: ${field.min}`}${field.max === undefined ? '' : `, max: ${field.max}`}${field.unit ? `, unit: '${field.unit}'` : ''}${

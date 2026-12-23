@@ -230,23 +230,29 @@ export const collection = family((at, say) => {
     skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
-    proof: say.proof ?? `${entity.propertyName}Mother.list(1)[0].${title}`,
+    proof: say.proof ?? `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
     tests: [
       ...(say.moreTests ?? []),
       ...(say.tests ?? [
         `  it('shows no more than the market wants', async () => {
     mount${at.name}({ options: { count: 2 } });
 
-    await screen.findAllByText(${entity.propertyName}Mother.list(1)[0].${title});
-    expect(screen.queryByText(${entity.propertyName}Mother.list(3)[2].${title})).toBeNull();
+    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
+    expect(screen.queryByText(${sampleTitle(`${entity.propertyName}Mother.list(3)[2]`, title)})).toBeNull();
   });`,
         `  it('leaves the heading to a tab around it', async () => {
     mount${at.name}({ label: 'In a tab' });
 
-    await screen.findAllByText(${entity.propertyName}Mother.list(1)[0].${title});
+    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
     expect(screen.queryByRole('heading', { name: ${quote(say.title)} })).toBeNull();
   });`,
       ]),
     ],
   };
 });
+
+/** The name of a sample in a test, also where it is made of several fields. */
+const sampleTitle = (item, title) =>
+  title.includes('{')
+    ? `\`${title.replace(/\{(\w+)\}/g, (_, field) => `\${${item}.${field}}`)}\``
+    : `${item}.${title}`;
