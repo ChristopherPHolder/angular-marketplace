@@ -1320,4 +1320,8 @@ export const shared: Words = {
   'More stories': 'Más historias',
   to: 'a',
   '{name}: any': '{name}: cualquiera',
+  Notes: 'Notas',
+  'Say what they can do about it.': 'Escribe qué pueden hacer.',
+  'What they will read': 'Lo que leerán',
+  'Why?': '¿Por qué?',
 };
