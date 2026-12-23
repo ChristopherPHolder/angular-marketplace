@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { onTestFinished } from 'vitest';
 import { createServer } from '../create-server';
 import { Client } from '@marketplace/server/testing';
 import { markets } from '@marketplace/server/markets';
@@ -12,6 +11,10 @@ interface Listing {
   readonly pictures: readonly { readonly src: string }[];
 }
 
+/** One for all of them: starting it takes longer than any of these tests, and they only read. */
+const app = createServer({ markets, sourcesFor: plannedSources() });
+afterAll(() => app.close());
+
 /**
  * Each market as visitors get it, with the sources it really uses. One system
  * can list what another one's sellers sell, so somebody has to know them all.
@@ -20,7 +23,6 @@ describe.each(markets.map(({ configuration: { market } }) => ({ market })))(
   'the first listings of $market',
   ({ market }) => {
     it('have a seller, a category and pictures', async () => {
-      const get = await openMarkets();
       const listings: Listing[] = [];
       for (const page of [1, 2, 3]) {
         const answer = await get(`listings?page=${page}`);
@@ -49,16 +51,11 @@ describe.each(markets.map(({ configuration: { market } }) => ({ market })))(
       }
     });
 
-    async function openMarkets() {
-      const app = createServer({ markets, sourcesFor: plannedSources() });
-      onTestFinished(() => app.close());
-      await app.ready();
+    async function get(path: string) {
       const client = new Client(app, { 'x-market': market });
-      return async (path: string) => {
-        const answer = await client.get(`/api/markets/${market}/${path}`);
-        expect(answer.statusCode, path).toBe(200);
-        return answer.json();
-      };
+      const answer = await client.get(`/api/markets/${market}/${path}`);
+      expect(answer.statusCode, path).toBe(200);
+      return answer.json();
     }
   },
 );
