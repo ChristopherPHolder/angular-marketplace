@@ -237,7 +237,7 @@ How many of the 3,739 parts depend on these, directly or through others. The app
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
 | `core/api/data-access`                  |          2,174 |
-| `core/session/data-access`              |          2,128 |
+| `core/session/data-access`              |          2,166 |
 | `entities/listing/ui`                   |            818 |
 | `core/reporting/ui`                     |            133 |
 | `entities/order/data-access`            |            274 |

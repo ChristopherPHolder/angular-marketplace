@@ -4965,7 +4965,7 @@
       "group": "market",
       "purpose": "Loads and validates the market: what it sells, looks like and allows",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["api"]
+      "uses": ["api", "session", "storage"]
     },
     {
       "name": "modules",
