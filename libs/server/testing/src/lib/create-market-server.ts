@@ -103,7 +103,7 @@ export async function createMarketServer(
     signedIn: async (name: Name) => {
       const client = visitor();
       const person: Person = people[name];
-      const { id } = sessions.open(person, 'sneakers');
+      const { token: id } = sessions.open(person, 'sneakers');
       client.cookies[SESSION_COOKIE] = id;
       return client;
     },

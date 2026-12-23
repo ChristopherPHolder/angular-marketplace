@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Body } from '@marketplace/server/http';
+import { Records } from '@marketplace/toolkit/storage';
 
 /** What somebody asked for with a form that isn't about an entity. */
 export interface SentRequest {
@@ -15,17 +16,22 @@ export interface SentRequest {
 
 export type NewRequest = Pick<SentRequest, 'kind' | 'about' | 'answers'>;
 
-interface Kept {
+export interface SavedRequest {
   readonly market: string;
   readonly personId: string | undefined;
   readonly request: SentRequest;
 }
 
-/** In memory, and only the last ones, so nobody can fill it up. */
+/** Only the last ones, so nobody can fill it up. */
 export class RequestStore {
-  private kept: readonly Kept[] = [];
+  private kept: readonly SavedRequest[] = [];
 
-  constructor(private readonly max = 5000) {}
+  constructor(
+    private readonly max = 5000,
+    private readonly saved?: Records<SavedRequest>,
+  ) {
+    this.kept = (saved?.entries() ?? []).map(([, one]) => one).reverse();
+  }
 
   /** Without a person nobody can read it back. */
   add(
@@ -41,7 +47,9 @@ export class RequestStore {
       status: 'sent',
       sentAt: new Date().toISOString(),
     };
+    this.saved?.set(request.id, { market, personId, request });
     const all = [{ market, personId, request }, ...this.kept];
+    for (const old of all.slice(this.max)) this.saved?.delete(old.request.id);
     this.kept = all.slice(0, this.max);
     return request;
   }

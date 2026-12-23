@@ -18,13 +18,21 @@ export interface DemoAuthenticationSource extends AuthenticationSource {
   readonly companies: DemoCompanies;
 }
 
-/** Lets anybody in who exists in the demo. Never use it with real people. */
+/** Who the admin of a market that isn't a demo acts as. */
+const ADMIN = 'demo:3';
+
+/**
+ * The accounts of the demo. While it is open it lets anybody in who exists in
+ * it: never with real people. Closed, only accounts with a password get in.
+ */
 export function createDemoAuthenticationSource(
   market: MarketConfiguration,
   connection: DemoConnection,
 ): DemoAuthenticationSource {
   const { world, now } = connection.market(market);
   const users = createDemoUserSource(market, connection);
+  const { storage, signIn: how } = connection;
+  const admin = !how.isOpen && how.admin ? adminFrom(how.admin) : undefined;
   const accounts = new DemoAccounts(
     {
       byEmail(email) {
@@ -45,6 +53,15 @@ export function createDemoAuthenticationSource(
         }),
     },
     now,
+    {
+      saved: {
+        people: storage.records(`accounts/${market.market}`),
+        passwords: storage.records(`passwords/${market.market}`),
+      },
+      isOpen: how.isOpen,
+      admin,
+      sendCode: how.sendCode,
+    },
   );
   const find = (id: string): DemoPerson | undefined => {
     const own = accounts.byId(id);
@@ -55,6 +72,7 @@ export function createDemoAuthenticationSource(
     return known && { ...known, isShared: true };
   };
   const companies = new DemoCompanies({
+    saved: storage.records(`teams/${market.market}`),
     sellers: world.sellers,
     permissions: demoPerson('demo:2')?.permissions ?? [],
     byId: find,
@@ -80,6 +98,17 @@ export function createDemoAuthenticationSource(
     // Nothing is open anywhere else, so there is nothing to end.
     signOut: async () => undefined,
   };
+}
+
+/** The staff account of the demo, with somebody's own address and password. */
+function adminFrom({ email, password }: { email: string; password: string }) {
+  const staff = demoPerson(ADMIN);
+  const person = staff && {
+    ...staff,
+    name: 'Administrator',
+    email: email.trim().toLowerCase(),
+  };
+  return person && { person, password };
 }
 
 /** Whoever has no part in the demo can still buy something. */

@@ -71,7 +71,7 @@ describe(knowVisitors, () => {
       name: 'Ada',
       permissions: ['selling.orders.view'],
     };
-    const { id } = sessions.open(ada, 'sneakers');
+    const { token: id } = sessions.open(ada, 'sneakers');
     return { app, clock, cookies: { session: id, 'XSRF-TOKEN': 'token' } };
   }
 });

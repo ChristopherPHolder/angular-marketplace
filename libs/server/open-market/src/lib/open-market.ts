@@ -5,6 +5,7 @@ import {
 import { SourceDefinition } from '@marketplace/server/sources';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { FastifyBaseLogger } from 'fastify';
+import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { AuditLog } from './audit-log';
 import { MarketData } from './market-data';
 import { History } from './history';
@@ -21,6 +22,8 @@ export interface OpenMarketOptions {
   /** With everything the chosen modules need. */
   readonly expandModules: ExpandModules;
   readonly log: FastifyBaseLogger;
+  /** Where history and published versions are kept. */
+  readonly storage?: Storage;
 }
 
 /** A market that is running on this server. */
@@ -38,14 +41,24 @@ export interface OpenMarket {
 
 export function openMarket(
   definition: MarketDefinition,
-  { sourcesFor, expandModules, log }: OpenMarketOptions,
-): OpenMarket {
-  const versions = new MarketVersions(
-    mergeConfiguration(
-      definition.preset.configuration,
-      definition.configuration,
-    ),
+  {
+    sourcesFor,
     expandModules,
+    log,
+    storage = memoryStorage(),
+  }: OpenMarketOptions,
+): OpenMarket {
+  const configuration = mergeConfiguration(
+    definition.preset.configuration,
+    definition.configuration,
+  );
+  const kept = <T>(what: string) =>
+    storage.records<T>(`${configuration.market}/${what}`);
+  const versions = new MarketVersions(
+    configuration,
+    expandModules,
+    undefined,
+    kept('versions'),
   );
   const { published } = versions;
   const sources = sourcesFor(published);
@@ -53,13 +66,16 @@ export function openMarket(
   const data = new MarketData(sources, routes, (error, where) =>
     log.warn(error, `${published.market}: ${where}`),
   );
-  const history = new History();
+  const history = new History(kept('history'));
   return {
     definition,
     data,
     versions,
     history,
-    audit: new AuditLog(history),
+    audit: new AuditLog(history, {
+      lines: kept('audit'),
+      looks: kept('account-looks'),
+    }),
     get configuration() {
       return versions.published;
     },

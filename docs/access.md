@@ -200,7 +200,7 @@ This list comes from [the map](map.md). A domain that doesn't say who can open i
 | Who is signed in, and what they may do, in the app | `core/session`, `core/permissions`                                                                                   |
 | Guards on routes and widgets                       | `core/permissions/data-access`, `core/widgets/ui`                                                                    |
 
-Sessions are kept in the server's memory, so they end when it restarts. That is fine for a demo and nothing else: a real one needs a store that all servers share. The people who can sign in are made up.
+Sessions are kept by the hash of their token, in memory or in the file in `DATA_FILE`, for one server only. The people who can sign in are made up, unless the demo is closed: see [adopting](adopting.md#sign-in).
 
 ## Sources
 

@@ -1,6 +1,8 @@
 import type { AccountSource } from '@marketplace/core/authentication/contract';
 import type { NewAccount } from '@marketplace/core/authentication/util';
+import { Records, memoryStorage } from '@marketplace/toolkit/storage';
 import type { DemoPerson } from './demo-people';
+import { hashPassword, isPasswordOf } from './password';
 
 const MINUTE = 60_000;
 const CODE_WORKS_FOR = 10 * MINUTE;
@@ -12,52 +14,94 @@ export interface DemoPeople {
   add(newcomer: Pick<NewAccount, 'name' | 'email'>): Promise<DemoPerson>;
 }
 
-/**
- * Accounts that people open while they try the demo, and the passwords they
- * chose. Gone when the server restarts.
- */
+export interface DemoAccountOptions {
+  readonly saved?: {
+    /** By address. */
+    readonly people: Records<DemoPerson>;
+    /** Hashes, by the id of a person. */
+    readonly passwords: Records<string>;
+  };
+  /** See `DemoSignIn`. */
+  readonly isOpen?: boolean;
+  readonly admin?: {
+    readonly person: DemoPerson;
+    /** Until they choose another one. */
+    readonly password: string;
+  };
+  readonly sendCode?: (email: string, code: string) => Promise<void>;
+}
+
+interface Waiting {
+  readonly name: string;
+  readonly email: string;
+  readonly hash: string;
+}
+
+/** Accounts that people open, and the passwords they chose. */
 export class DemoAccounts implements AccountSource {
-  private readonly opened = new Map<string, DemoPerson>();
-  private readonly waiting = new Map<string, NewAccount>();
+  private readonly saved: NonNullable<DemoAccountOptions['saved']>;
+  private readonly isOpen: boolean;
+  private readonly waiting = new Map<string, Waiting>();
   private readonly codes = new Map<string, { code: string; until: number }>();
-  /** By the id of a person. Hashed, because people type real ones everywhere. */
-  private readonly passwords = new Map<string, string>();
 
   constructor(
     private readonly people: DemoPeople,
     private readonly now: () => Date,
-  ) {}
+    private readonly options: DemoAccountOptions = {},
+  ) {
+    const storage = memoryStorage();
+    this.saved = options.saved ?? {
+      people: storage.records('people'),
+      passwords: storage.records('passwords'),
+    };
+    this.isOpen = options.isOpen ?? true;
+  }
 
   find(email: string): DemoPerson | undefined {
-    const opened = this.opened.get(email);
+    const opened = this.saved.people.get(email);
     if (opened) return opened;
+    const { admin } = this.options;
+    if (admin?.person.email === email) return admin.person;
+    if (!this.isOpen) return undefined;
     // Everybody who tries the demo is one of the same few people.
     const known = this.people.byEmail(email);
     return known && { ...known, isShared: true };
   }
 
   byId(personId: string): DemoPerson | undefined {
-    return [...this.opened.values()].find(({ id }) => id === personId);
+    const { admin } = this.options;
+    if (admin?.person.id === personId) return admin.person;
+    return this.saved.people
+      .entries()
+      .map(([, person]) => person)
+      .find(({ id }) => id === personId);
   }
 
-  /** Any password will do, until somebody chooses one. */
+  /** In an open demo any password will do, until somebody chooses one. */
   async isPassword(personId: string, password: string): Promise<boolean> {
-    const chosen = this.passwords.get(personId);
-    return chosen
-      ? chosen === (await hashOf(personId, password))
-      : password !== '';
+    const chosen = this.saved.passwords.get(personId);
+    if (chosen) return isPasswordOf(chosen, password);
+    const { admin } = this.options;
+    if (admin?.person.id === personId) return password === admin.password;
+    return this.isOpen && password !== '';
   }
 
-  async register(account: NewAccount): Promise<void> {
-    if (!this.find(account.email)) this.waiting.set(account.email, account);
+  async register({ name, email, password }: NewAccount): Promise<void> {
+    // Always, so that the time it takes says nothing about the address.
+    const hash = await hashPassword(password);
+    if (!this.find(email)) this.waiting.set(email, { name, email, hash });
   }
 
-  /** Nothing is sent, so it says the code. For an unknown address as well: it opens nothing. */
-  async sendCode(email: string): Promise<string> {
+  /** An open demo sends nothing and says the code. It opens nothing for an unknown address. */
+  async sendCode(email: string): Promise<string | undefined> {
     const [number] = crypto.getRandomValues(new Uint32Array(1));
     const code = String(number % 1_000_000).padStart(6, '0');
     this.codes.set(email, { code, until: this.time() + CODE_WORKS_FOR });
-    return code;
+    if (this.isOpen) return code;
+    if (this.find(email) || this.waiting.has(email)) {
+      await this.options.sendCode?.(email, code);
+    }
+    return undefined;
   }
 
   async redeemCode(
@@ -75,7 +119,7 @@ export class DemoAccounts implements AccountSource {
   /** Nobody can take the people of the demo away from everybody else. */
   async changePassword(personId: string, password: string): Promise<void> {
     if (!this.byId(personId)) return;
-    this.passwords.set(personId, await hashOf(personId, password));
+    this.saved.passwords.set(personId, await hashPassword(password));
   }
 
   private async open(email: string): Promise<DemoPerson | undefined> {
@@ -83,18 +127,12 @@ export class DemoAccounts implements AccountSource {
     if (!account) return undefined;
     this.waiting.delete(email);
     const person = await this.people.add({ name: account.name, email });
-    this.opened.set(email, person);
-    await this.changePassword(person.id, account.password);
+    this.saved.people.set(email, person);
+    this.saved.passwords.set(person.id, account.hash);
     return person;
   }
 
   private time(): number {
     return this.now().getTime();
   }
-}
-
-async function hashOf(personId: string, password: string): Promise<string> {
-  const bytes = new TextEncoder().encode(`${personId}:${password}`);
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  return new Uint8Array(hash).join(' ');
 }

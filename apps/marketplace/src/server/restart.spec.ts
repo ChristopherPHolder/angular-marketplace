@@ -1,0 +1,57 @@
+// @vitest-environment node
+import { onTestFinished } from 'vitest';
+import {
+  DEMO_PASSWORD,
+  DEMO_PEOPLE,
+} from '@marketplace/sources/demo/authentication';
+import { markets } from '@marketplace/server/markets';
+import { Storage } from '@marketplace/toolkit/storage';
+import { sqliteStorage } from '@marketplace/server/storage';
+import { Client } from '@marketplace/server/testing';
+import { createServer } from './create-server';
+import { plannedSources } from './markets/planned-sources';
+
+describe('a restart, with storage', () => {
+  it('keeps who is signed in and the markets they opened', async () => {
+    const storage = sqliteStorage(':memory:');
+    onTestFinished(() => storage.close());
+    const [, , staff] = DEMO_PEOPLE;
+
+    const first = await start(storage);
+    const client = new Client(first, { 'x-market': 'solestead' });
+    await client.signIn(staff.email, DEMO_PASSWORD);
+    const opened = await client.post('/api/markets', {
+      market: 'boats',
+      name: 'Boats',
+      description: 'Boats and what belongs to them.',
+      language: 'en',
+      currency: 'CHF',
+      preset: 'magazine',
+      like: 'solestead',
+    });
+    expect(opened.statusCode).toBe(201);
+    await first.close();
+
+    const again = await start(storage);
+    const same = new Client(again, { 'x-market': 'solestead' });
+    Object.assign(same.cookies, client.cookies);
+
+    expect((await same.get('/api/session')).json()).toMatchObject({
+      name: staff.name,
+    });
+    expect(
+      (await same.get('/api/markets/boats/configuration')).json(),
+    ).toMatchObject({ currency: 'CHF' });
+  });
+});
+
+async function start(storage: Storage) {
+  const app = createServer({
+    markets,
+    sourcesFor: plannedSources({ storage }),
+    storage,
+  });
+  onTestFinished(() => app.close());
+  await app.ready();
+  return app;
+}

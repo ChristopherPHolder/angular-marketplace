@@ -2,9 +2,13 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 
 /** For every answer: pages, files and data. */
 export async function setSecurityHeaders(
-  _request: FastifyRequest,
+  request: FastifyRequest,
   reply: FastifyReply,
 ): Promise<void> {
+  // Once somebody came over https, the browser shouldn't try without again.
+  if (request.protocol === 'https') {
+    reply.header('Strict-Transport-Security', 'max-age=31536000');
+  }
   reply.headers({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',

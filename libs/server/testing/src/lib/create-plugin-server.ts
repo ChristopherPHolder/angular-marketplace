@@ -113,7 +113,7 @@ export async function createPluginServer(
       },
       market.configuration.market,
     );
-    client.cookies[SESSION_COOKIE] = session.id;
+    client.cookies[SESSION_COOKIE] = session.token;
     // The server only compares it with what the page sends back.
     client.cookies['XSRF-TOKEN'] = 'token';
     return { client, session };

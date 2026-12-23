@@ -2,6 +2,7 @@ import type {
   SavedRole,
   TeamSource,
 } from '@marketplace/core/authentication/contract';
+import type { Records } from '@marketplace/toolkit/storage';
 import type {
   CompanyInvitation,
   CompanyMember,
@@ -16,6 +17,7 @@ export interface DemoTeamOptions {
   readonly permissions: readonly string[];
   readonly byEmail: (email: string) => Pick<DemoPerson, 'id'> | undefined;
   readonly now: () => Date;
+  readonly saved?: Records<DemoTeam>;
 }
 
 export interface DemoTeam extends CompanyTeam {
@@ -25,16 +27,26 @@ export interface DemoTeam extends CompanyTeam {
 
 type Newcomer = Omit<CompanyMember, 'id' | 'invitedAt'>;
 
-/** Who works for the companies of the demo. Gone when the server restarts. */
+/** Who works for the companies of the demo. */
 export class DemoTeams implements TeamSource {
   private readonly all = new Map<string, DemoTeam>();
   private last = 0;
 
-  constructor(private readonly options: DemoTeamOptions) {}
+  constructor(private readonly options: DemoTeamOptions) {
+    for (const [id, team] of options.saved?.entries() ?? []) {
+      this.all.set(id, team);
+      for (const one of [...team.members, ...team.roles]) {
+        const number = Number(one.id.replace('team:', '')) || 0;
+        this.last = Math.max(this.last, number);
+      }
+    }
+  }
 
+  /** One that was kept from before stays as it is. */
   add(id: string, name: string, members: readonly Newcomer[]): void {
+    if (this.options.saved?.get(id)) return;
     const invitedAt = this.today();
-    this.all.set(id, {
+    this.keep({
       id,
       name,
       roles: firstRoles(this.options.permissions),
@@ -44,6 +56,11 @@ export class DemoTeams implements TeamSource {
         invitedAt,
       })),
     });
+  }
+
+  private keep(team: DemoTeam): void {
+    this.all.set(team.id, team);
+    this.options.saved?.set(team.id, team);
   }
 
   /** The companies somebody works for, or was asked to. */
@@ -142,7 +159,7 @@ export class DemoTeams implements TeamSource {
     changes: (team: DemoTeam) => Partial<DemoTeam>,
   ): void {
     const team = this.all.get(companyId);
-    if (team) this.all.set(companyId, { ...team, ...changes(team) });
+    if (team) this.keep({ ...team, ...changes(team) });
   }
 
   private nextId(): string {
