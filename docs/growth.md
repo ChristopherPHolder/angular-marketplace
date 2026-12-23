@@ -25,7 +25,7 @@ The numbers are guesses until the log says otherwise.
 
 | #   | Batch                                                                                                                                                                           | Components | Hours (guess) |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------: | ------------: |
-| 0   | Prepare: split tests across CI jobs, load registrations per area, one way to count components                                                                                   |          0 |             1 |
+| 0   | Prepare: split tests across CI jobs (done), load registrations per area, one way to count components                                                                            |          0 |             1 |
 | 1   | Personal: settings that resolve market, then group of users, then one person. Saved layouts, dashboards, columns and searches, content picked for a person, prices per customer |        800 |             3 |
 | 2   | [Later](later.md): the areas that complete buying and selling (account, communication, earnings, advertising, community, product, blocks)                                       |        800 |             2 |
 | 3   | [Later](later.md): the areas that run the company and the platform                                                                                                              |      1,600 |             3 |
