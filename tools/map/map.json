@@ -621,7 +621,7 @@
           "pages": ["seller home"],
           "widgets": ["sales today", "to-do list"],
           "uses": ["sales", "inventory", "offers-received", "returns-received"],
-          "entities": ["order"],
+          "entities": ["order", "listing"],
           "util": true,
           "parts": ["task board", "today figures"],
           "needs": [
