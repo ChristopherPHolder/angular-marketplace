@@ -14,6 +14,7 @@ import {
   wholeList,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { ContentBlock } from '@marketplace/core/editor/util';
 import { Modules } from '@marketplace/core/modules/util';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { Session } from '@marketplace/core/session/util';
@@ -114,16 +115,22 @@ export class ArticleStore {
     );
   }
 
-  /** In the language of the market. Others come from the translation desk. */
-  start(title: string, kind: ArticleKind): Promise<Article> {
+  /**
+   * In the language of the market. Others come from the translation desk.
+   * @param body instead of what articles of this kind usually start with
+   */
+  start(
+    title: string,
+    kind: ArticleKind,
+    body?: readonly ContentBlock[],
+  ): Promise<Article> {
     const { language } = this.market.configuration();
-    return this.create(
-      startArticle(title, {
-        kind,
-        language: language.split('-')[0],
-        authorId: this.userId(),
-      }),
-    );
+    const draft = startArticle(title, {
+      kind,
+      language: language.split('-')[0],
+      authorId: this.userId(),
+    });
+    return this.create(body ? { ...draft, body } : draft);
   }
 
   copy(article: Article, title: string): Promise<Article> {

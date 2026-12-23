@@ -18,7 +18,10 @@ import { provideMediaChoiceFake } from '@marketplace/core/media/testing';
 import { Picture } from '@marketplace/core/media/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
-import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import {
+  provideWidgetChoiceFake,
+  provideWidgetRegistryFake,
+} from '@marketplace/core/widgets/testing';
 import { Article } from '@marketplace/entities/article/model';
 import {
   ArticleRepositoryFake,
@@ -92,6 +95,7 @@ export function provideArticleFakes(
     provideMediaChoiceFake(CHOSEN_PICTURE),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
+    provideWidgetChoiceFake(),
     {
       provide: LayoutRegistry,
       useValue: {
