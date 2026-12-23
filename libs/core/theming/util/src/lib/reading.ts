@@ -7,6 +7,8 @@ export interface Reading {
   readonly calm: boolean;
   /** Links are underlined everywhere, not only within a text. */
   readonly underlinedLinks: boolean;
+  /** How close things stand together. It follows the person, not the device. */
+  readonly density: 'comfortable' | 'compact';
 }
 
 export const TEXT_SIZES = [
@@ -21,6 +23,7 @@ export const USUAL_READING: Reading = {
   strongContrast: false,
   calm: false,
   underlinedLinks: false,
+  density: 'comfortable',
 };
 
 /** Makes sense of what a browser kept, also from an older version. */
@@ -35,6 +38,7 @@ export function readReading(kept: unknown): Reading {
     strongContrast: known.strongContrast === true,
     calm: known.calm === true,
     underlinedLinks: known.underlinedLinks === true,
+    density: known.density === 'compact' ? 'compact' : 'comfortable',
   };
 }
 
@@ -55,6 +59,7 @@ export function readingToCss(reading: Reading): string {
         ]
       : []),
     ...(reading.calm ? ['--motion:0s', 'scroll-behavior:auto'] : []),
+    ...(reading.density === 'compact' ? ['--space:3px'] : []),
   ];
   return [
     ...(root.length ? [`:root:root{${root.join(';')}}`] : []),
