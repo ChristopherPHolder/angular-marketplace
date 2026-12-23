@@ -257,6 +257,9 @@ export const orders: Words = {
   'Nothing came back of this payment': 'De este pago no se ha devuelto nada',
   'Order {number} from {seller}': 'Pedido {number} de {seller}',
   'Order {number} is cancelled': 'El pedido {number} está cancelado',
+  'Order {number} is waiting for you': 'El pedido {number} te está esperando',
+  'Order {number} is waiting for you to go on':
+    'El pedido {number} espera a que sigas',
   'Order {number} of {day}': 'Pedido {number} del {day}',
   'Please pay {amount} by {day}.': 'Paga {amount} antes del {day}.',
   'Print {count}': 'Imprimir {count}',

@@ -170,6 +170,31 @@ export async function tellPeople(
     await tell(await sellerBehind(data, item), told);
 }
 
+/** Who has to do something, by where a sale stands. Otherwise it is the seller. */
+const BUYERS_TURN: readonly unknown[] = ['placed', 'ready'];
+
+/** A sale stands still, and somebody has to do something about it. */
+export async function remindAboutSale(
+  hub: LiveHub,
+  market: OpenMarket,
+  order: Item,
+): Promise<void> {
+  const isBuyers = BUYERS_TURN.includes(order['status']);
+  const personId = isBuyers
+    ? order['buyerId']
+    : await sellerBehind(market.data, order);
+  if (typeof personId !== 'string') return;
+  const message: NewNotification = {
+    topic: 'order.placed',
+    text: isBuyers
+      ? 'Order {number} is waiting for you'
+      : 'Order {number} is waiting for you to go on',
+    values: { number: String(order['number']) },
+    tone: 'warning',
+  };
+  await tellPerson(hub, personId, message, market);
+}
+
 /** At once, or by email if they aren't here. */
 export async function tellPerson(
   hub: LiveHub,

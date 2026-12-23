@@ -1,10 +1,15 @@
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
-import { ChangeListeners, announceChanges } from '@marketplace/server/entities';
+import {
+  ChangeListeners,
+  LateSales,
+  announceChanges,
+} from '@marketplace/server/entities';
 import { HttpError, sendError, sendMissing } from '@marketplace/server/http';
 import {
   LiveHub,
   liveRoutes,
+  remindAboutSale,
   tellPeople,
   tellPerson,
 } from '@marketplace/server/live';
@@ -110,17 +115,26 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   const listeners = new ChangeListeners((error, what) =>
     app.log.error(error, what),
   );
+  const onChange = announceChanges({
+    tell: (change) => {
+      listeners.tell(change);
+      return tellPeople(hub, change);
+    },
+    log: app.log,
+  });
+  const lateSales = new LateSales({
+    markets: open,
+    onChange,
+    remind: (market, order) => remindAboutSale(hub, market, order),
+    report: (error, what) => app.log.error(error, what),
+  });
+  const stop = lateSales.start();
+  app.addHook('onClose', async () => stop());
   await app.register(marketRoutes, {
     prefix: '/markets/:market',
     markets: open,
     requests: new RequestStore(),
-    onChange: announceChanges({
-      tell: (change) => {
-        listeners.tell(change);
-        return tellPeople(hub, change);
-      },
-      log: app.log,
-    }),
+    onChange,
     listeners,
     tell: (personId, notification, market) =>
       tellPerson(hub, personId, notification, market),
