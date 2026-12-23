@@ -1,10 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { ContrastProblem, ThemeName } from '@marketplace/core/theming/util';
+import { ColorName, ContrastProblem } from '@marketplace/core/theming/util';
+import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 
 /** What people in the studio call each color. */
-export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
+export const COLOR_LABELS: Record<ColorName, string> = {
   'color-primary': 'Main color',
   'color-on-primary': 'Text on buttons',
   'color-background': 'Background',
@@ -21,7 +22,7 @@ export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
 /** Which colors can't be read on which. While there is one, nothing can be published. */
 @Component({
   selector: 'studio-contrast-list',
-  imports: [Icon, NumberPipe, TextPipe],
+  imports: [Button, Icon, NumberPipe, TextPipe],
   template: `<p [class.good]="!problems().length">
       <ds-icon [name]="problems().length ? 'warning' : 'success'" />
       {{
@@ -36,6 +37,9 @@ export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
         @for (line of lines(); track line.id) {
           <li>
             {{ '{color} on {on}' | text: line.names }}
+            @if (line.atNight) {
+              ({{ 'At night' | text }})
+            }
             <small>{{
               'Contrast {contrast}, and it takes {needed}'
                 | text
@@ -47,6 +51,17 @@ export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
           </li>
         }
       </ul>
+      @if (canFix()) {
+        <button
+          dsButton
+          type="button"
+          variant="secondary"
+          size="small"
+          (click)="fixed.emit()"
+        >
+          {{ 'Make it readable' | text }}
+        </button>
+      }
     }`,
   styles: `
     :host {
@@ -74,6 +89,10 @@ export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
       list-style: none;
     }
 
+    button {
+      margin-block-start: calc(var(--space) * 3);
+    }
+
     small {
       display: block;
       color: var(--color-text-muted);
@@ -83,11 +102,16 @@ export const COLOR_LABELS: Partial<Record<ThemeName, string>> = {
 export class ContrastList {
   readonly problems = input.required<readonly ContrastProblem[]>();
 
+  /** Offers to make the colors darker or lighter. */
+  readonly canFix = input(false);
+  readonly fixed = output<void>();
+
   protected readonly lines = computed(() =>
-    this.problems().map(({ color, on, contrast, needed }) => ({
-      id: `${color} ${on}`,
-      names: { color: COLOR_LABELS[color] ?? '', on: COLOR_LABELS[on] ?? '' },
-      contrast: Math.round(contrast * 10) / 10,
+    this.problems().map(({ color, on, contrast, needed, atNight }) => ({
+      id: `${color} ${on} ${atNight ?? ''}`,
+      atNight,
+      names: { color: COLOR_LABELS[color], on: COLOR_LABELS[on] },
+      contrast: Math.floor(contrast * 10) / 10,
       needed,
     })),
   );
