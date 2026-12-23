@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-identity-resolution](feature-identity-resolution/README.md): Show each person what fits them (profiles). The "identity resolution" page.
 - [feature-forget-a-visitor](feature-forget-a-visitor/README.md): Show each person what fits them (profiles). The "forget a visitor" page.
 - [widget-known-share](widget-known-share/README.md): Show each person what fits them (profiles). The "known share" widget.
-- [widget-duplicate-profiles](widget-duplicate-profiles/README.md): Show each person what fits them (profiles). The "duplicate profiles" widget.
-- [widget-recent-merges](widget-recent-merges/README.md): Show each person what fits them (profiles). The "recent merges" widget.
 - [data-access](data-access/README.md): Show each person what fits them (profiles). Loads, keeps and changes it.
 - [testing](testing/README.md): Show each person what fits them (profiles). Fakes and sample data for tests.
