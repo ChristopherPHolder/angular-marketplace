@@ -20,7 +20,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [replays/feature-shell](replays/feature-shell/README.md): Sell and entertain in live shows (replays). The routes.
 - [replays/feature-replays](replays/feature-replays/README.md): Sell and entertain in live shows (replays). The "replays" page.
 - [replays/feature-replay](replays/feature-replay/README.md): Sell and entertain in live shows (replays). The "replay" page.
-- [replays/widget-best-moments](replays/widget-best-moments/README.md): Sell and entertain in live shows (replays). The "best moments" widget.
 - [replays/data-access](replays/data-access/README.md): Sell and entertain in live shows (replays). Loads, keeps and changes it.
 - [replays/testing](replays/testing/README.md): Sell and entertain in live shows (replays). Fakes and sample data for tests.
 - [planning/feature-shell](planning/feature-shell/README.md): Sell and entertain in live shows (planning). The routes.
@@ -37,7 +36,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [audience/feature-shell](audience/feature-shell/README.md): Sell and entertain in live shows (audience). The routes.
 - [audience/feature-audience-questions](audience/feature-audience-questions/README.md): Sell and entertain in live shows (audience). The "audience questions" page.
 - [audience/feature-audience-vote](audience/feature-audience-vote/README.md): Sell and entertain in live shows (audience). The "audience vote" page.
-- [audience/widget-live-vote](audience/widget-live-vote/README.md): Sell and entertain in live shows (audience). The "live vote" widget.
 - [audience/data-access](audience/data-access/README.md): Sell and entertain in live shows (audience). Loads, keeps and changes it.
 - [audience/testing](audience/testing/README.md): Sell and entertain in live shows (audience). Fakes and sample data for tests.
 - [moderation/feature-shell](moderation/feature-shell/README.md): Sell and entertain in live shows (moderation). The routes.
@@ -46,7 +44,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [moderation/testing](moderation/testing/README.md): Sell and entertain in live shows (moderation). Fakes and sample data for tests.
 - [results/feature-shell](results/feature-shell/README.md): Sell and entertain in live shows (results). The routes.
 - [results/feature-show-results](results/feature-show-results/README.md): Sell and entertain in live shows (results). The "show results" page.
-- [results/widget-show-sales](results/widget-show-sales/README.md): Sell and entertain in live shows (results). The "show sales" widget.
 - [results/data-access](results/data-access/README.md): Sell and entertain in live shows (results). Loads, keeps and changes it.
 - [results/testing](results/testing/README.md): Sell and entertain in live shows (results). Fakes and sample data for tests.
 - [hosts/feature-shell](hosts/feature-shell/README.md): Sell and entertain in live shows (hosts). The routes.

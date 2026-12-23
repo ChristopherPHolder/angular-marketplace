@@ -254,6 +254,7 @@ export const blocks: AreaBlocks = {
       module: 'live/replays',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'live/audience/live-vote',
@@ -261,6 +262,7 @@ export const blocks: AreaBlocks = {
       module: 'live/audience',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'live/results/show-sales',
@@ -268,6 +270,7 @@ export const blocks: AreaBlocks = {
       module: 'live/results',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},
