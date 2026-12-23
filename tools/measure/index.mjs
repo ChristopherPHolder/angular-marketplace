@@ -42,7 +42,7 @@ const wanted = args.filter((arg) => !arg.startsWith('--'));
 const EDITS = {
   'the app': 'apps/marketplace/src/app/app.ts',
   'one domain':
-    'libs/listing/questions/ui/src/lib/questions-digest/questions-digest.ts',
+    'libs/purchase/contracts/ui/src/lib/contract-addition/contract-addition.ts',
   'an entity': 'libs/entities/listing/ui/src/lib/listing-card/listing-card.ts',
   'the toolkit': 'libs/toolkit/money/src/lib/money.ts',
 };
@@ -230,17 +230,13 @@ function run(command, options) {
 }
 
 function record(what, when, { seconds, output = '' }) {
-  const [, cached, tasks] = /for (\d+) out of (\d+) tasks/.exec(output) ?? [
-    undefined,
-    undefined,
-    /and (\d+) tasks? .* depend/.exec(output)?.[1],
-  ];
+  const [, cached, tasks] = /Cache:\s+(\d+)\/(\d+) hit/.exec(output) ?? [];
   const result = {
     what,
     when,
     seconds: Math.round(seconds * 10) / 10,
     ...(tasks ? { tasks: Number(tasks) } : {}),
-    ...(cached ? { cached: Number(cached) } : {}),
+    ...(tasks ? { cached: Number(cached) } : {}),
   };
   results.push(result);
   console.log(JSON.stringify(result));
