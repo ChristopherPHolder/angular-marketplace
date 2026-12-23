@@ -1,0 +1,65 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @if (loaded.error()) {
+    <core-error-message (retry)="loaded.reload()" />
+  } @else if (loaded.isLoading()) {
+    <ds-loading-state
+      like="tile"
+      [count]="6"
+      [label]="'Loading pictures' | text"
+    />
+  } @else if (!pictures().length) {
+    <p>
+      {{ 'There are no pictures yet. Write to us, and we send some.' | text }}
+    </p>
+  } @else {
+    <ul>
+      @for (one of pictures(); track one.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-label]="
+              'Show “{picture}” large' | text: { picture: one.picture.alt }
+            "
+            (click)="open($index)"
+          >
+            <core-media-image
+              ratio="4 / 3"
+              [picture]="one.picture"
+              [sizes]="{ phone: '100vw', desktop: '33vw' }"
+            />
+          </button>
+          <div>
+            <p>
+              <strong>{{ one.picture.alt }}</strong>
+              @if (one.credit) {
+                <span>{{ one.credit }}</span>
+              }
+            </p>
+            <a
+              dsButton
+              iconOnly
+              variant="ghost"
+              [href]="one.picture.src"
+              [download]="one.name"
+              [attr.aria-label]="
+                'Download “{picture}”, {size}'
+                  | text: { picture: one.picture.alt, size: one.size }
+              "
+            >
+              <ds-icon name="download" />
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+    <ds-lightbox
+      [pictures]="large()"
+      [label]="'Press pictures' | text"
+      [closeLabel]="'Close' | text"
+      [previousLabel]="'Previous' | text"
+      [nextLabel]="'Next' | text"
+      [(open)]="isOpen"
+      [(index)]="index"
+    />
+  }
+</company-site-part>

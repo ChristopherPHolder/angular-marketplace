@@ -3007,9 +3007,18 @@
         {
           "name": "press",
           "pages": ["press room", "press release", "press pictures"],
-          "widgets": ["latest press releases"],
+          "widgets": [
+            "latest press releases",
+            "press releases",
+            "press release text",
+            "press pictures",
+            "press contact"
+          ],
           "uses": ["home"],
-          "entities": ["article", "media-asset"]
+          "entities": ["article", "media-asset"],
+          "arranged": ["press room", "press release", "press pictures"],
+          "needs": ["editor"],
+          "core": ["seo"]
         },
         {
           "name": "careers",

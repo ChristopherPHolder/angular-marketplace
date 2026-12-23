@@ -1,0 +1,60 @@
+<a dsLink look="standalone" coreMarketLink="company-site/press">
+  <ds-icon name="arrow-left" [size]="18" />
+  {{ 'All press releases' | text }}
+</a>
+@if (release(); as shown) {
+  <article>
+    <div #text>
+      <header>
+        <p>
+          <time [attr.datetime]="shown.publishedAt">{{
+            shown.publishedAt | date: 'long'
+          }}</time>
+        </p>
+        <h1>{{ shown.title }}</h1>
+        <p class="summary">{{ shown.summary }}</p>
+      </header>
+      <core-content-blocks [blocks]="shown.body" />
+      <aside>
+        <h2>{{ options.aboutHeading | companyText }}</h2>
+        <p>{{ options.aboutText | companyText }}</p>
+      </aside>
+    </div>
+    <div class="material">
+      @if (shown.picture; as picture) {
+        <figure>
+          <core-media-image
+            priority
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '35vw' }"
+          />
+          @if (picture.alt !== shown.title) {
+            <figcaption>{{ picture.alt }}</figcaption>
+          }
+        </figure>
+        <a dsButton variant="secondary" [href]="picture.src" download>
+          <ds-icon name="download" [size]="20" />
+          {{ 'Download the picture' | text }}
+        </a>
+      }
+      <button type="button" dsButton variant="secondary" (click)="copy()">
+        <ds-icon [name]="copied() === 'yes' ? 'check' : 'copy'" [size]="20" />
+        {{ 'Copy the text' | text }}
+      </button>
+      <p role="status">
+        @switch (copied()) {
+          @case ('yes') {
+            {{ 'Copied. Use it as it is, or shorten it.' | text }}
+          }
+          @case ('no') {
+            {{ 'Your browser doesn’t allow it. Mark the text instead.' | text }}
+          }
+        }
+      </p>
+    </div>
+  </article>
+} @else if (loaded.error()) {
+  <core-load-failure [error]="loaded.error()" (retry)="loaded.reload()" />
+} @else {
+  <ds-loading-state like="text" [label]="'Loading' | text" />
+}
