@@ -59,4 +59,5 @@ export const RUNNING = [
   'content/*',
   'analytics/*',
   'operations/*',
+  'automation/*',
 ] as const;
