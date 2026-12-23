@@ -357,7 +357,9 @@
     {
       "name": "purchase",
       "purpose": "Commit and pay",
-      "server": { "entities": ["seller", "address"] },
+      "server": {
+        "entities": ["seller", "address"]
+      },
       "core": [],
       "domains": [
         {
@@ -2920,6 +2922,7 @@
       "domains": [
         {
           "name": "plan",
+          "later": true,
           "pages": ["marketing calendar", "marketing budget"],
           "widgets": ["running campaigns"],
           "uses": [],
@@ -2927,6 +2930,7 @@
         },
         {
           "name": "campaigns",
+          "later": true,
           "pages": ["campaigns", "campaign", "campaign planner"],
           "widgets": ["campaign result"],
           "uses": [],
@@ -2934,6 +2938,7 @@
         },
         {
           "name": "landing-pages",
+          "later": true,
           "pages": ["landing pages", "landing page", "landing page editor"],
           "widgets": [],
           "uses": ["campaigns"],
@@ -2941,6 +2946,7 @@
         },
         {
           "name": "newsletters",
+          "later": true,
           "pages": ["newsletters", "newsletter", "write a newsletter"],
           "widgets": ["newsletter result"],
           "uses": ["campaigns"],
@@ -2948,6 +2954,7 @@
         },
         {
           "name": "customer-journeys",
+          "later": true,
           "pages": ["customer journeys", "journey canvas", "journey result"],
           "widgets": [],
           "uses": ["campaigns"],
@@ -2955,6 +2962,7 @@
         },
         {
           "name": "coupons",
+          "later": true,
           "pages": ["coupon codes", "coupon", "create coupons"],
           "widgets": ["coupons used"],
           "uses": [],
@@ -2971,6 +2979,7 @@
         },
         {
           "name": "launches",
+          "later": true,
           "pages": ["product launches", "launch room", "plan a launch"],
           "widgets": ["launch countdown"],
           "uses": [],
@@ -3000,6 +3009,7 @@
         },
         {
           "name": "recommendations",
+          "later": true,
           "pages": ["recommendation rules", "recommendation editor"],
           "widgets": [],
           "uses": [],
@@ -3088,25 +3098,25 @@
         },
         {
           "name": "careers",
-          "pages": ["open jobs", "job", "apply", "life at the company"],
+          "pages": ["open jobs", "job", "life at the company"],
           "widgets": [
             "open jobs",
             "job description",
-            "application form",
             "how we hire",
             "what you get",
             "a week here",
             "jobs like this"
           ],
           "uses": ["home"],
-          "entities": ["job", "job-application"],
-          "arranged": ["open jobs", "job", "apply", "life at the company"],
+          "entities": ["job"],
+          "arranged": ["open jobs", "job", "life at the company"],
           "util": true,
-          "needs": ["forms", "seo"],
-          "core": ["seo", "navigation", "forms"]
+          "needs": ["seo"],
+          "core": ["seo", "navigation"]
         },
         {
           "name": "applications",
+          "later": true,
           "pages": ["applicants", "applicant", "hiring board"],
           "widgets": ["new applicants"],
           "uses": ["careers", "home"],
@@ -3139,6 +3149,7 @@
         },
         {
           "name": "pricing",
+          "later": true,
           "pages": ["pricing", "price calculator"],
           "widgets": ["plan advice"],
           "uses": ["home"],
@@ -3178,6 +3189,7 @@
         },
         {
           "name": "contact",
+          "later": true,
           "pages": ["contact", "talk to sales", "book a demo"],
           "widgets": [],
           "uses": ["home"],
