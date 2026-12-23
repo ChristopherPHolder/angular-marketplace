@@ -6,6 +6,7 @@ import {
   DatePipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
+import { Modules } from '@marketplace/core/modules/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
@@ -49,6 +50,7 @@ import {
 export class JobDescriptionWidget {
   private readonly widget = injectWidget<JobDescriptionOptions>();
   private readonly careers = inject(Careers);
+  private readonly modules = inject(Modules);
 
   protected readonly options = readJobDescriptionOptions(this.widget.options);
   protected readonly loaded = this.careers.job(
@@ -61,6 +63,10 @@ export class JobDescriptionWidget {
     const job = this.job();
     return !!job && isJobTaking(job);
   });
+  /** Somebody has to read what comes in through it. */
+  protected readonly hasForm = computed(() =>
+    this.modules.isOn('company-site/applications'),
+  );
   protected readonly kinds = JOB_KIND_OPTIONS;
   protected readonly levels = JOB_LEVEL_OPTIONS;
   protected readonly teams = JOB_TEAM_OPTIONS;

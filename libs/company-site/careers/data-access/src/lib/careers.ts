@@ -1,7 +1,13 @@
 import { ResourceRef, Service, Signal, computed, inject } from '@angular/core';
-import { describeJob } from '@marketplace/company-site/careers/util';
+import {
+  applicationOf,
+  describeJob,
+} from '@marketplace/company-site/careers/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { FormValues } from '@marketplace/core/forms/util';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { JobApplicationRepository } from '@marketplace/entities/job-application/data-access';
+import { JobApplication } from '@marketplace/entities/job-application/model';
 import { JobLoader } from '@marketplace/entities/job/data-access';
 import { Job, isJobTaking } from '@marketplace/entities/job/model';
 
@@ -15,10 +21,11 @@ export interface OpenJobs {
   reload(): void;
 }
 
-/** The jobs people can apply for. */
+/** The jobs people can apply for, and how they do it. */
 @Service()
 export class Careers {
   private readonly loader = inject(JobLoader);
+  private readonly applications = inject(JobApplicationRepository);
   private readonly market = inject(MarketStore);
 
   /**
@@ -60,5 +67,17 @@ export class Careers {
         structuredData: describeJob(found, this.market.configuration().name),
       };
     });
+  }
+
+  /** Search engines have nothing to look for in the form. */
+  describeForm(job: ResourceRef<Job | undefined>): void {
+    describePage(() => ({
+      title: job.hasValue() ? job.value().title : 'Apply',
+      isPrivate: true,
+    }));
+  }
+
+  apply(job: Job, answers: FormValues): Promise<JobApplication> {
+    return this.applications.create(applicationOf(job, answers));
   }
 }

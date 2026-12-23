@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { pageLayout } from '@marketplace/core/layout/data-access';
-import { JOB, LIFE_AT_THE_COMPANY, OPEN_JOBS } from './page-starts';
+import { APPLY, JOB, LIFE_AT_THE_COMPANY, OPEN_JOBS } from './page-starts';
 
 const loadComponent = async () =>
   (await import('@marketplace/company-site/parts/feature-page')).CompanyPage;
@@ -30,6 +30,14 @@ export const routes: Routes = [
         title: 'Job',
         data: { about: 'jobId' },
         resolve: { page: pageLayout('company-site/careers/job', JOB) },
+        loadComponent,
+      },
+      {
+        path: 'apply/:id',
+        canMatch: [moduleGuard('company-site/applications')],
+        title: 'Apply',
+        data: { about: 'jobId' },
+        resolve: { page: pageLayout('company-site/careers/apply', APPLY) },
         loadComponent,
       },
       {

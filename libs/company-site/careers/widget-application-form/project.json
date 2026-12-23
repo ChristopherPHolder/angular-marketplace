@@ -1,0 +1,31 @@
+{
+  "name": "company-site-careers-widget-application-form",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/company-site/careers/widget-application-form/src",
+  "prefix": "company-site",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:company-site"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/company-site/careers/widget-application-form/ng-package.json",
+        "tsConfig": "libs/company-site/careers/widget-application-form/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/company-site/careers/widget-application-form/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
