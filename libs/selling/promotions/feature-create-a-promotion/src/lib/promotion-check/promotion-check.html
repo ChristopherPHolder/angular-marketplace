@@ -1,0 +1,41 @@
+@if (isSteep()) {
+  <ds-alert tone="warning">{{
+    'Some of your things would cost less than half. Is that what you want?'
+      | text
+  }}</ds-alert>
+}
+@if (others().length) {
+  <ds-alert tone="info">
+    {{ 'At the same time you have:' | text }}
+    <ul>
+      @for (other of others(); track other.id) {
+        <li>
+          {{
+            '{promotion}, until {day}'
+              | text: { promotion: other.name, day: (other.endsAt | date) }
+          }}
+        </li>
+      }
+    </ul>
+  </ds-alert>
+}
+@if (prices().length) {
+  <dl>
+    @for (one of prices(); track one.listing.id) {
+      <div>
+        <dt>{{ one.listing.title }}</dt>
+        <dd>
+          @if (one.missing; as missing) {
+            {{ one.price | money }}
+            <small>{{
+              '{price} more to buy first' | text: { price: (missing | money) }
+            }}</small>
+          } @else {
+            <s>{{ one.listing.price | money }}</s>
+            <strong>{{ one.price | money }}</strong>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+}

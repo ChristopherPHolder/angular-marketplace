@@ -1,0 +1,144 @@
+<ds-form-field
+  [label]="'Name' | text"
+  [help]="'Buyers see it, such as “Spring clearance”.' | text"
+  [error]="says()['name']"
+>
+  <input
+    dsInput
+    type="text"
+    maxlength="60"
+    [value]="answers().name"
+    (valueChange)="set({ name: $event })"
+  />
+</ds-form-field>
+<fieldset>
+  <legend>{{ 'What you give' | text }}</legend>
+  <ds-segmented-control
+    [label]="'What you give' | text"
+    [value]="answers().kind"
+    (valueChange)="setKind($event)"
+  >
+    @for (one of kinds; track one.value) {
+      <ds-segmented-option [value]="one.value">{{
+        one.label | text
+      }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+  @switch (answers().kind) {
+    @case ('percentage') {
+      <ds-form-field
+        class="number"
+        [label]="'How many percent' | text"
+        [error]="says()['percentage']"
+      >
+        <ds-number-input
+          [min]="1"
+          [max]="100"
+          [step]="5"
+          [value]="answers().percentage"
+          (valueChange)="set({ percentage: $event })"
+          [decreaseLabel]="'Less' | text"
+          [increaseLabel]="'More' | text"
+        />
+      </ds-form-field>
+    }
+    @case ('amount') {
+      <ds-form-field
+        class="number"
+        [label]="'How much, in {currency}' | text: { currency: currency() }"
+        [error]="says()['amount']"
+      >
+        <ds-number-input
+          [min]="0"
+          [value]="answers().amount"
+          (valueChange)="set({ amount: $event })"
+          [decreaseLabel]="'Less' | text"
+          [increaseLabel]="'More' | text"
+        />
+      </ds-form-field>
+    }
+    @default {
+      <p>{{ 'Prices stay as they are. You pay for the delivery.' | text }}</p>
+    }
+  }
+</fieldset>
+<ds-form-field [label]="'When' | text" [error]="says()['days']">
+  <ds-date-range-picker
+    [fromLabel]="'First day' | text"
+    [toLabel]="'Last day' | text"
+    [openLabel]="'Open the calendar' | text"
+    [previousLabel]="'Previous month' | text"
+    [nextLabel]="'Next month' | text"
+    [language]="language()"
+    [earliest]="today()"
+    [value]="answers().days"
+    (valueChange)="set({ days: $event })"
+  />
+</ds-form-field>
+<fieldset>
+  <legend>{{ 'For whom' | text }}</legend>
+  <ds-switch
+    [checked]="answers().needsCode"
+    (checkedChange)="askForCode($event)"
+    >{{ 'Only for people with a code' | text }}</ds-switch
+  >
+  @if (answers().needsCode) {
+    <ds-form-field
+      class="number"
+      [label]="'Code' | text"
+      [error]="says()['code']"
+    >
+      <input
+        dsInput
+        type="text"
+        autocapitalize="characters"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="answers().code"
+        (valueChange)="setCode($event)"
+      />
+    </ds-form-field>
+  }
+  <div class="pair">
+    <ds-form-field
+      [label]="
+        'From how much on, in {currency}' | text: { currency: currency() }
+      "
+      [note]="'optional' | text"
+    >
+      <ds-number-input
+        [min]="0"
+        [step]="10"
+        [value]="answers().minimum"
+        (valueChange)="set({ minimum: $event })"
+        [decreaseLabel]="'Less' | text"
+        [increaseLabel]="'More' | text"
+      />
+    </ds-form-field>
+    <ds-form-field
+      [label]="'How often in all' | text"
+      [note]="'optional' | text"
+    >
+      <ds-number-input
+        [min]="0"
+        [step]="10"
+        [value]="answers().limit"
+        (valueChange)="set({ limit: $event })"
+        [decreaseLabel]="'Less' | text"
+        [increaseLabel]="'More' | text"
+      />
+    </ds-form-field>
+  </div>
+</fieldset>
+<ds-form-field
+  [label]="'What else people should know' | text"
+  [note]="'optional' | text"
+>
+  <textarea
+    dsTextarea
+    rows="2"
+    [maxLength]="300"
+    [value]="answers().terms"
+    (valueChange)="set({ terms: $event })"
+  ></textarea>
+</ds-form-field>
