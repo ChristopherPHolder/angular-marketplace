@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/entities/job/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/card": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/job/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

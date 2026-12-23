@@ -248,6 +248,19 @@
         "./libs/blocks/notices/widget-not-found/src/index.ts"
       ],
       "@marketplace/blocks/parts/ui": ["./libs/blocks/parts/ui/src/index.ts"],
+      "@marketplace/blocks/places/data-access": [
+        "./libs/blocks/places/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/places/testing": [
+        "./libs/blocks/places/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/places/ui": ["./libs/blocks/places/ui/src/index.ts"],
+      "@marketplace/blocks/places/widget-branch-card": [
+        "./libs/blocks/places/widget-branch-card/src/index.ts"
+      ],
+      "@marketplace/blocks/places/widget-store-locator": [
+        "./libs/blocks/places/widget-store-locator/src/index.ts"
+      ],
       "@marketplace/blocks/showcases/data-access": [
         "./libs/blocks/showcases/data-access/src/index.ts"
       ],
@@ -384,12 +397,6 @@
       "@marketplace/core/actions/ui": ["./libs/core/actions/ui/src/index.ts"],
       "@marketplace/core/actions/util": [
         "./libs/core/actions/util/src/index.ts"
-      ],
-      "@marketplace/core/activity/data-access": [
-        "./libs/core/activity/data-access/src/index.ts"
-      ],
-      "@marketplace/core/activity/feature": [
-        "./libs/core/activity/feature/src/index.ts"
       ],
       "@marketplace/core/activity/testing": [
         "./libs/core/activity/testing/src/index.ts"
@@ -2647,6 +2654,15 @@
       "@marketplace/operations/moderation/data-access": [
         "./libs/operations/moderation/data-access/src/index.ts"
       ],
+      "@marketplace/operations/moderation/feature-house-rules": [
+        "./libs/operations/moderation/feature-house-rules/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/feature-review-queue": [
+        "./libs/operations/moderation/feature-review-queue/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/feature-shell": [
+        "./libs/operations/moderation/feature-shell/src/index.ts"
+      ],
       "@marketplace/operations/moderation/testing": [
         "./libs/operations/moderation/testing/src/index.ts"
       ],
@@ -2655,6 +2671,12 @@
       ],
       "@marketplace/operations/moderation/util": [
         "./libs/operations/moderation/util/src/index.ts"
+      ],
+      "@marketplace/operations/moderation/widget-queue-size": [
+        "./libs/operations/moderation/widget-queue-size/src/index.ts"
+      ],
+      "@marketplace/operations/reported/util": [
+        "./libs/operations/reported/util/src/index.ts"
       ],
       "@marketplace/operations/server": [
         "./libs/operations/server/src/index.ts"
@@ -3372,6 +3394,48 @@
         "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
+      "@marketplace/selling/promotions/data-access": [
+        "./libs/selling/promotions/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-create-a-promotion": [
+        "./libs/selling/promotions/feature-create-a-promotion/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-promotions": [
+        "./libs/selling/promotions/feature-promotions/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/feature-shell": [
+        "./libs/selling/promotions/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/testing": [
+        "./libs/selling/promotions/testing/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/util": [
+        "./libs/selling/promotions/util/src/index.ts"
+      ],
+      "@marketplace/selling/promotions/widget-promotion-status": [
+        "./libs/selling/promotions/widget-promotion-status/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/data-access": [
+        "./libs/selling/reputation/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-reputation": [
+        "./libs/selling/reputation/feature-reputation/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-reviews-received": [
+        "./libs/selling/reputation/feature-reviews-received/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/feature-shell": [
+        "./libs/selling/reputation/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/testing": [
+        "./libs/selling/reputation/testing/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/util": [
+        "./libs/selling/reputation/util/src/index.ts"
+      ],
+      "@marketplace/selling/reputation/widget-reputation-score": [
+        "./libs/selling/reputation/widget-reputation-score/src/index.ts"
+      ],
       "@marketplace/selling/sales/data-access": [
         "./libs/selling/sales/data-access/src/index.ts"
       ],
@@ -3510,8 +3574,29 @@
         "./libs/services/rentals/util/src/index.ts"
       ],
       "@marketplace/services/server": ["./libs/services/server/src/index.ts"],
+      "@marketplace/services/transport/data-access": [
+        "./libs/services/transport/data-access/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-my-transport": [
+        "./libs/services/transport/feature-my-transport/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-shell": [
+        "./libs/services/transport/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/transport/feature-transport-quote": [
+        "./libs/services/transport/feature-transport-quote/src/index.ts"
+      ],
+      "@marketplace/services/transport/testing": [
+        "./libs/services/transport/testing/src/index.ts"
+      ],
+      "@marketplace/services/transport/ui": [
+        "./libs/services/transport/ui/src/index.ts"
+      ],
       "@marketplace/services/transport/util": [
         "./libs/services/transport/util/src/index.ts"
+      ],
+      "@marketplace/services/transport/widget-transport-estimate": [
+        "./libs/services/transport/widget-transport-estimate/src/index.ts"
       ],
       "@marketplace/services/valuation/util": [
         "./libs/services/valuation/util/src/index.ts"

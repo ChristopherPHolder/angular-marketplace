@@ -1,0 +1,11 @@
+selling-promotion-calendar {
+  margin-block-end: calc(var(--space) * 8);
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: calc(var(--space) * 5);
+  margin: 0 0 calc(var(--space) * 6);
+  padding: 0;
+  list-style: none;
+}

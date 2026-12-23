@@ -10,7 +10,7 @@ A first plan to get there added components by rule, such as a settings form and 
 
 ## Decision
 
-The app grows by **things people can do**. The first aim was about 8,000 components. With what waits left out, the plan has about 5,600.
+The app grows by **things people can do**. The first aim was about 8,000 components. With what waits left out, the plan has about 3,500, and none of them is a copy with another name.
 
 - **Content and promotion:** `content` with editors for pages, emails, forms and pictures, `marketing` and `company-site`.
 - **Tools around it:** `developers`, `automation`, and `venues` for events and tickets.

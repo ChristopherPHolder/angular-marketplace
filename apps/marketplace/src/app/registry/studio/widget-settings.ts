@@ -69,6 +69,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/inspections/widget-inspection-offer').then(
       (m) => m.inspectionOfferSettings,
     ),
+  'services/transport/transport-estimate': () =>
+    import('@marketplace/services/transport/widget-transport-estimate').then(
+      (m) => m.transportEstimateSettings,
+    ),
   'account/profile/profile-completeness': () =>
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.profileCompletenessSettings,
@@ -244,5 +248,9 @@ export const widgetSettings: Readonly<
   'studio/modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.moduleStatusSettings,
+    ),
+  'operations/moderation/queue-size': () =>
+    import('@marketplace/operations/moderation/widget-queue-size').then(
+      (m) => m.queueSizeSettings,
     ),
 };

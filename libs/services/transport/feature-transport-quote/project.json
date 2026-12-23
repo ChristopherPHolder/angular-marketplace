@@ -1,0 +1,31 @@
+{
+  "name": "services-transport-feature-transport-quote",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/services/transport/feature-transport-quote/src",
+  "prefix": "services",
+  "projectType": "library",
+  "tags": ["layer:area", "type:feature", "scope:services"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/services/transport/feature-transport-quote/ng-package.json",
+        "tsConfig": "libs/services/transport/feature-transport-quote/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/services/transport/feature-transport-quote/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

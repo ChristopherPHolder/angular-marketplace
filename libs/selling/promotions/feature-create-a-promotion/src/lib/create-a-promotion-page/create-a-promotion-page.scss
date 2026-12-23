@@ -1,0 +1,24 @@
+.columns,
+form,
+.preview {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 8);
+  min-inline-size: 0;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+@media (width >= 64rem) {
+  .columns {
+    grid-template-columns: 3fr 2fr;
+    gap: calc(var(--space) * 12);
+  }
+  .preview {
+    position: sticky;
+    inset-block-start: calc(var(--space) * 20);
+    align-self: start;
+  }
+}

@@ -26,6 +26,7 @@
  */
 import { COMPANY_ENTITIES } from './company/entities.mjs';
 import { EVENTS_ENTITIES } from './events/entities.mjs';
+import { MARKETING_ENTITIES } from './marketing/entities.mjs';
 import { BLOCKS, CONTENT_ENTITIES } from './content/entities.mjs';
 import { PLATFORM_ENTITIES } from './platform/entities.mjs';
 import {
@@ -1681,6 +1682,7 @@ const DESCRIPTIONS = {
 
   ...COMPANY_ENTITIES,
   ...EVENTS_ENTITIES,
+  ...MARKETING_ENTITIES,
   ...CONTENT_ENTITIES,
   ...PLATFORM_ENTITIES,
 };

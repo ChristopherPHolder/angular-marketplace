@@ -1,0 +1,113 @@
+<core-page-layout page="services/transport/transport-quote">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Have it moved"
+      intro="From where to where, what it costs, and when it is there."
+    />
+    <core-with-summary>
+      <div class="questions">
+        @if (item(); as item) {
+          <entity-listing-row
+            [listing]="item"
+            [link]="'listing/details/listing-details/' + item.id"
+          />
+        } @else if (listing.isLoading()) {
+          <ds-skeleton shape="block" height="5rem" />
+        }
+        <div class="places">
+          @if (!item()) {
+            <services-place-search
+              label="From where?"
+              [place]="from()"
+              [found]="foundFrom.value() ?? []"
+              [loading]="foundFrom.isLoading()"
+              (searched)="typedFrom.set($event)"
+              (placeChange)="setPlace('from', $event)"
+            />
+          }
+          <services-place-search
+            label="To where?"
+            [place]="to()"
+            [found]="foundTo.value() ?? []"
+            [loading]="foundTo.isLoading()"
+            (searched)="typedTo.set($event)"
+            (placeChange)="setPlace('to', $event)"
+          />
+        </div>
+        @if (choice(); as way) {
+          @defer {
+            <services-route-map
+              [from]="way.from"
+              [to]="way.to"
+              [ground]="ground()"
+              (areaChange)="area.set($event)"
+            />
+          } @placeholder {
+            <ds-skeleton shape="block" height="18rem" />
+          }
+        }
+        <services-load-questions [load]="load()" (changed)="setLoad($event)" />
+        @if (choice() && prices().length) {
+          <services-priced-choice
+            label="How soon?"
+            [options]="prices()"
+            [value]="values().service"
+            (valueChange)="change({ service: $event })"
+          />
+          @if (values().service === 'day') {
+            <ds-form-field
+              class="day"
+              [label]="'Day' | text"
+              [help]="'Nobody drives on Sundays.' | text"
+            >
+              <input
+                dsInput
+                type="date"
+                [min]="days.from"
+                [max]="days.to"
+                [value]="values().day"
+                (valueChange)="change({ day: $event })"
+              />
+            </ds-form-field>
+          }
+        }
+      </div>
+      <div slot="summary" class="summary" aria-live="polite">
+        @if (choice(); as choice) {
+          @if (price(); as price) {
+            <h2>{{ price.label | text }}</h2>
+            <strong>{{ price.price | amount: 'money' }}</strong>
+            @if (arrival(); as days) {
+              <p>
+                @if (days.from === days.to) {
+                  {{ 'It is there on' | text }} {{ days.from | date }}
+                } @else {
+                  {{ 'It is there between' | text }} {{ days.from | date }} –
+                  {{ days.to | date }}
+                }
+              </p>
+            }
+            <services-ask-for-offer
+              label="Ask for this transport"
+              [busy]="asking.isBusy()"
+              [problem]="asking.problem()"
+              (asked)="ask(choice)"
+            />
+          } @else {
+            <ds-alert tone="warning">{{
+              'This is too heavy for the road' | text
+            }}</ds-alert>
+          }
+        } @else {
+          <h2>{{ 'What it costs' | text }}</h2>
+          <p>
+            {{
+              'Say where it goes, and you see three prices from slow to fast.'
+                | text
+            }}
+          </p>
+        }
+      </div>
+    </core-with-summary>
+  </ng-template>
+</core-page-layout>

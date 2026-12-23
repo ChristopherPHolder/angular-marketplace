@@ -1,0 +1,73 @@
+<core-page-layout page="selling/promotions/promotions">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Promotions"
+      intro="Sell more for less, for a while and on days you choose."
+    >
+      @if (canManage()) {
+        <a dsButton coreMarketLink="selling/promotions/create-a-promotion">{{
+          'Create a promotion' | text
+        }}</a>
+      }
+    </core-page-heading>
+    @if (running.hasValue()) {
+      <core-page-section name="calendar" heading="The next weeks">
+        <selling-promotion-calendar
+          [promotions]="running.value().items"
+          [today]="today"
+        />
+      </core-page-section>
+    }
+    <core-page-section name="all" heading="All of them">
+      <core-list-toolbar
+        searchLabel="Search in your promotions"
+        [orders]="orders"
+        [text]="address.text()"
+        [sort]="address.sort()"
+        [total]="list.hasValue() ? list.value().total : undefined"
+        (textChange)="address.show({ text: $event })"
+        (sortChange)="address.show({ sort: $event })"
+      />
+      <core-list-filters
+        [fields]="fields"
+        [filters]="address.filters()"
+        (filtersChange)="address.show($event)"
+      />
+      @if (list.hasValue()) {
+        @let found = list.value();
+        @if (found.items.length) {
+          <ul>
+            @for (promotion of found.items; track promotion.id) {
+              <li>
+                <selling-own-promotion
+                  [promotion]="promotion"
+                  [canManage]="canManage()"
+                />
+              </li>
+            }
+          </ul>
+          <core-list-pages
+            [count]="address.pageCount(found.total)"
+            [page]="address.page()"
+            (pageChange)="address.show({ page: $event })"
+          />
+        } @else {
+          <core-list-empty
+            icon="gift"
+            heading="No promotions yet"
+            hint="Give a few percent off, or free delivery for a week, and see here how often it was used."
+            [isNarrowed]="address.isNarrowed()"
+            (cleared)="address.clear()"
+          />
+        }
+      } @else if (list.error()) {
+        <core-error-message
+          message="We couldn’t load your promotions"
+          (retry)="list.reload()"
+        />
+      } @else {
+        <ds-loading-state like="card" [count]="6" [label]="'Loading' | text" />
+      }
+    </core-page-section>
+  </ng-template>
+</core-page-layout>

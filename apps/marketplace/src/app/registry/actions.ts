@@ -76,6 +76,14 @@ export const actions: readonly ActionDefinition[] = [
       ),
   },
   {
+    name: 'transport.quote',
+    module: 'services/transport',
+    load: () =>
+      import('@marketplace/services/transport/data-access').then(
+        (m) => m.transportQuote,
+      ),
+  },
+  {
     name: 'identity.confirm',
     module: 'account/access',
     load: () =>

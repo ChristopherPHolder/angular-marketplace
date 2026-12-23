@@ -68,7 +68,8 @@ svg {
 
 .empty {
   display: grid;
-  place-items: center;
+  /* As wide as there is room, or what adapts to its width gets none. */
+  place-items: center stretch;
   block-size: 100%;
   color: var(--color-text-muted);
 }

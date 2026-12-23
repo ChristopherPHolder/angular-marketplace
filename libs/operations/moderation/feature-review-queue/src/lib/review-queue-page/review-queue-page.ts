@@ -170,7 +170,13 @@ export class ReviewQueuePage {
   });
 
   constructor() {
-    this.desk.follow(computed(() => this.open()?.id));
+    // Others only have to know about it while there is something to decide.
+    this.desk.follow(
+      computed(() => {
+        const { id, status } = this.open() ?? {};
+        return status === 'review' ? id : undefined;
+      }),
+    );
   }
 
   protected change(changes: { show?: string; sort?: string }): void {

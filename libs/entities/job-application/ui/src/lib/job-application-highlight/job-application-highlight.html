@@ -1,0 +1,11 @@
+<div class="highlight">
+  @if (score(); as average) {
+    <ds-rating [value]="average" [label]="'What we think' | text" />
+  }
+  @if (isLate()) {
+    <span class="line warn"
+      ><ds-icon name="clock" [size]="18" />
+      {{ 'Waits for an answer' | text }}</span
+    >
+  }
+</div>

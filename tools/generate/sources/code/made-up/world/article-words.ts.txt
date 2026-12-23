@@ -88,7 +88,7 @@ export const ARTICLE_WORDS: readonly ArticleWords[] = [
     summary: ['Fourteen people start work at the new location.', 'Vierzehn Menschen fangen am neuen Standort an.', 'Catorce personas empiezan en el nuevo local.'],
     parts: [
       [['At a glance', 'Auf einen Blick', 'De un vistazo'], ['The location has 640 square metres. A quarter of it is a workshop where things are repaired in front of customers.', 'Der Standort hat 640 Quadratmeter. Ein Viertel davon ist eine Werkstatt, in der vor den Augen der Kundschaft repariert wird.', 'El local tiene 640 metros cuadrados. Una cuarta parte es un taller donde se repara a la vista de todos.']],
-      [['About {name}', 'Über {name}', 'Sobre {name}'], ['{name} brings together people who offer {what} and people who look for them.', '{name} bringt Menschen zusammen, die {what} anbieten und suchen.', '{name} reúne a quienes ofrecen {what} y a quienes buscan.']],
+      [['The first Saturday', 'Der erste Samstag', 'El primer sábado'], ['Everybody can bring something that is broken. The team repairs it for free and explains how.', 'Alle können etwas Kaputtes mitbringen. Das Team repariert es kostenlos und erklärt, wie es geht.', 'Todo el mundo puede traer algo roto. El equipo lo repara gratis y explica cómo se hace.']],
     ],
   },
   {
@@ -213,5 +213,35 @@ export const ARTICLE_WORDS: readonly ArticleWords[] = [
     kind: 'social', motif: 'speaker', topic: NEW,
     title: ['Ask us anything', 'Frag uns alles', 'Pregúntanos lo que sea'],
     summary: ['Live on Wednesday at seven. No question about {what} is too small.', 'Live am Mittwoch um sieben. Keine Frage zu {what} ist zu klein.', 'En directo el miércoles a las siete. Ninguna pregunta sobre {what} es pequeña.'], parts: [],
+  },
+  {
+    kind: 'press-release', motif: 'coin', topic: COMPANY,
+    title: ['Every fee is on one page now', 'Alle Gebühren stehen jetzt auf einer Seite', 'Todas las comisiones están ahora en una página'],
+    summary: ['{name} shows buyers and sellers the same numbers, also what it earns.', '{name} zeigt Käufern und Verkäufern dieselben Zahlen, auch die eigenen Einnahmen.', '{name} muestra a compradores y vendedores las mismas cifras, también lo que gana.'],
+    parts: [
+      [['What changes', 'Was sich ändert', 'Qué cambia'], ['Until now a seller saw the fee after the sale. From today it stands next to the price field while somebody types.', 'Bisher sahen Verkäufer die Gebühr erst nach dem Verkauf. Ab heute steht sie neben dem Preisfeld, während man tippt.', 'Hasta ahora, quien vendía veía la comisión después de la venta. Desde hoy aparece junto al precio mientras se escribe.']],
+      [['Why now', 'Warum jetzt', 'Por qué ahora'], ['In a survey, four out of ten sellers guessed the fee wrong. Most of them guessed too high.', 'In einer Umfrage lagen vier von zehn Verkäufern bei der Gebühr daneben. Die meisten schätzten zu hoch.', 'En una encuesta, cuatro de cada diez vendedores se equivocaron con la comisión. La mayoría pensaba que era más alta.']],
+    ],
+  },
+  {
+    kind: 'press-release', motif: 'person', topic: COMPANY,
+    title: ['Sellers elect a council', 'Verkäufer wählen einen Beirat', 'Los vendedores eligen un consejo'],
+    summary: ['Twelve sellers can stop a change of the fees at {name}.', 'Zwölf Verkäufer können bei {name} eine Änderung der Gebühren stoppen.', 'Doce vendedores pueden frenar un cambio de comisiones en {name}.'],
+    parts: [[['How it works', 'So geht es', 'Cómo funciona'], ['The council meets four times a year. If eight of its twelve members say no, everything stays as it is for a year.', 'Der Beirat trifft sich viermal im Jahr. Sagen acht der zwölf Mitglieder nein, bleibt ein Jahr lang alles, wie es ist.', 'El consejo se reúne cuatro veces al año. Si ocho de sus doce miembros dicen que no, todo queda igual durante un año.']]],
+  },
+  {
+    kind: 'press-release', motif: 'box', topic: COMPANY,
+    title: ['Eleven boxes instead of four', 'Elf Kartons statt vier', 'Once cajas en vez de cuatro'],
+    summary: ['{name} ships 31 percent less air than a year ago.', '{name} verschickt 31 Prozent weniger Luft als vor einem Jahr.', '{name} envía un 31 por ciento menos de aire que hace un año.'],
+    parts: [[['In numbers', 'In Zahlen', 'En cifras'], ['A lorry now holds 940 parcels instead of 710. Damage in transit went down from 1.8 to 1.1 percent.', 'In einen Lkw passen jetzt 940 statt 710 Pakete. Schäden auf dem Weg sanken von 1,8 auf 1,1 Prozent.', 'En un camión caben ahora 940 paquetes en vez de 710. Los daños en el transporte bajaron del 1,8 al 1,1 por ciento.']]],
+  },
+  {
+    kind: 'press-release', motif: 'screen', topic: COMPANY,
+    title: ['What went wrong in March', 'Was im März schiefging', 'Qué falló en marzo'],
+    summary: ['For five hours nobody could pay. {name} explains why, and what it changed.', 'Fünf Stunden lang konnte niemand bezahlen. {name} erklärt, warum, und was sich geändert hat.', 'Durante cinco horas nadie pudo pagar. {name} explica por qué y qué ha cambiado.'],
+    parts: [
+      [['What happened', 'Was passiert ist', 'Qué pasó'], ['An expired certificate stopped every payment. The warning went to somebody who no longer works here.', 'Ein abgelaufenes Zertifikat stoppte alle Zahlungen. Die Warnung ging an jemanden, der nicht mehr hier arbeitet.', 'Un certificado caducado detuvo todos los pagos. El aviso llegó a alguien que ya no trabaja aquí.']],
+      [['What is different now', 'Was jetzt anders ist', 'Qué es distinto ahora'], ['Warnings go to a team, not to a person. Everybody who couldn’t pay that day got free delivery for their next order.', 'Warnungen gehen an ein Team, nicht an eine Person. Wer an dem Tag nicht bezahlen konnte, bekam die nächste Lieferung geschenkt.', 'Los avisos llegan a un equipo, no a una persona. Quien no pudo pagar ese día tuvo gratis el siguiente envío.']],
+    ],
   },
 ];

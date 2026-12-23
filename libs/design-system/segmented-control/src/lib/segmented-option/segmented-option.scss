@@ -10,7 +10,7 @@ label {
   justify-content: center;
   box-sizing: border-box;
   block-size: var(--segment-height);
-  padding-inline: calc(var(--space) * 3);
+  padding-inline: var(--segment-padding, calc(var(--space) * 3));
   border-radius: var(--radius);
   color: var(--color-text-muted);
   font-weight: 500;

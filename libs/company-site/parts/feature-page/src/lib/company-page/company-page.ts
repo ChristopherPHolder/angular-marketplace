@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CompanyTexts } from '@marketplace/company-site/parts/ui';
 import { PageLayout } from '@marketplace/core/layout/ui';
@@ -17,18 +17,30 @@ import { describePage } from '@marketplace/core/seo/data-access';
  *   loadComponent: …
  * }
  * ```
+ *
+ * A page about one thing has its `:id` in the address and says what it is:
+ * `data: { about: 'jobId' }`. The widget that loads it describes the page.
  */
 @Component({
   selector: 'company-site-page',
   imports: [PageLayout],
-  template: `<core-page-layout [page]="page()" />`,
+  template: `<core-page-layout [page]="page()" [context]="context()" />`,
 })
 export class CompanyPage {
   readonly page = input.required<string>();
   readonly description = input('');
+  readonly about = input<string>();
+  readonly id = input<string>();
+
+  protected readonly context = computed(() => {
+    const about = this.about();
+    const id = this.id();
+    return about && id ? { [about]: id } : {};
+  });
 
   constructor() {
-    const { title = '' } = inject(ActivatedRoute).snapshot;
+    const { title = '', data } = inject(ActivatedRoute).snapshot;
+    if (data['about']) return;
     const texts = inject(CompanyTexts);
     describePage(() => ({
       title,

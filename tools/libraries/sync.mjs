@@ -21,6 +21,7 @@ import { format, resolveConfig } from 'prettier';
 import { purposeOf } from '../map/purpose.mjs';
 import { planLibraries } from '../map/libraries.mjs';
 import { VERSION, configFiles, importPathOf } from './config-files.mjs';
+import { readAhead, remember, textOf } from './files.mjs';
 import { findImports } from './imports.mjs';
 import { REGISTRY_FOLDERS, registryFiles } from './registry.mjs';
 
@@ -30,6 +31,8 @@ const checkOnly = args.includes('--check');
 // The generator runs this too, with arguments of its own.
 const isMain = process.argv[1]?.endsWith('sync.mjs');
 const wanted = isMain ? args.filter((arg) => !arg.startsWith('--')) : [];
+
+await readAhead(join(root, 'libs'));
 
 const plan = planLibraries();
 const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -127,9 +130,7 @@ function isForTests(path) {
 /** Generated libraries say so in their tags. Taking the tag away makes the code yours. */
 function isGenerated(folder) {
   const file = join(folder, 'project.json');
-  return (
-    existsSync(file) && readFileSync(file, 'utf8').includes('origin:generated')
-  );
+  return textOf(file)?.includes('origin:generated') ?? false;
 }
 
 function versionOf(name) {
@@ -143,13 +144,14 @@ async function write(file, content) {
   const formatted = /\.(json|md|ts)$/.test(file)
     ? await format(content, { ...prettier, filepath: file })
     : content;
-  if (existsSync(file) && readFileSync(file, 'utf8') === formatted) return;
+  if (textOf(file) === formatted) return;
   if (checkOnly) {
     outOfStep.push(file.slice(root.length));
     return;
   }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, formatted);
+  remember(file, formatted);
 }
 
 /** Every library with an `index.ts`, so TypeScript and Nx can find it by name. */

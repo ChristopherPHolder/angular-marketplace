@@ -1,0 +1,28 @@
+{
+  "name": "@marketplace/blocks/places/widget-store-locator",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/blocks/parts/ui": "0.0.1",
+    "@marketplace/blocks/places/data-access": "0.0.1",
+    "@marketplace/blocks/places/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/maps/data-access": "0.0.1",
+    "@marketplace/core/maps/ui": "0.0.1",
+    "@marketplace/core/maps/util": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/store/model": "0.0.1",
+    "@marketplace/toolkit/geometry": "0.0.1",
+    "@marketplace/toolkit/units": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

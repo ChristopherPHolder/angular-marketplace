@@ -41,9 +41,9 @@ export function demoEntityFiles(name) {
     `${nameField}: ${optional ? `item.${id} ? demo.nameOf('${kind}', item.${id}) : undefined` : `demo.nameOf('${kind}', item.${id})`}`;
   const nested = fields
     .filter(({ kind, fields: inner = [] }) => kind === 'items' && inner.some((one) => one.kind === 'reference'))
-    .map(({ name: field, fields: inner }) => {
+    .map(({ name: field, fields: inner, optional }) => {
       const names = inner.filter((one) => one.kind === 'reference');
-      return `${field}: item.${field}.map((one) => ({ ...one, ${names.map((one) => nameOf(one).replaceAll('item.', 'one.')).join(', ')} }))`;
+      return `${field}: item.${field}${optional ? '?' : ''}.map((one) => ({ ...one, ${names.map((one) => nameOf(one).replaceAll('item.', 'one.')).join(', ')} }))`;
     });
   const added = [
     ...references.map(nameOf),

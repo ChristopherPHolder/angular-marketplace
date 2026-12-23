@@ -1,0 +1,28 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (waiting(); as waiting) {
+  <p class="count">{{ waiting.total }}</p>
+  @if (waiting.since; as since) {
+    <p [class.late]="waiting.isLate">
+      {{
+        (waiting.isLate
+          ? 'Too long: one has waited since {when}'
+          : 'The first has waited since {when}'
+        ) | text: { when: since | date }
+      }}
+    </p>
+  } @else {
+    <p>{{ 'Nothing waits. Well done.' | text }}</p>
+  }
+  <a dsLink look="standalone" coreMarketLink="operations/moderation">{{
+    'To the review queue' | text
+  }}</a>
+} @else if (queue.error()) {
+  <core-error-message
+    message="We couldn’t load the queue"
+    (retry)="queue.reload()"
+  />
+} @else {
+  <ds-loading-state like="text" [label]="'Loading' | text" />
+}

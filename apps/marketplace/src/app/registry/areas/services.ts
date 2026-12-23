@@ -35,4 +35,12 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'transport',
+    canMatch: [moduleGuard('services/transport')],
+    loadChildren: () =>
+      import('@marketplace/services/transport/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

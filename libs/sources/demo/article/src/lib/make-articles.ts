@@ -101,9 +101,9 @@ export function makeArticles(
         customerName,
         figures,
       } = own;
-      // Pages and guides are online from the start: people find them in the shop.
+      // Pages, guides and what the press got are online from the start: people find them in the shop.
       const status =
-        guideId || kind === 'page'
+        guideId || kind === 'page' || kind === 'press-release'
           ? 'published'
           : chance.weighted({
               published: 6,

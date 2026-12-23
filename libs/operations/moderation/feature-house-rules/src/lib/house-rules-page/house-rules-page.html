@@ -1,0 +1,56 @@
+<core-page-layout page="operations/moderation/house-rules">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="House rules"
+      intro="What to watch out for in listings. The rules only point things out. People decide."
+    >
+      <a dsLink coreMarketLink="operations/moderation">{{
+        'Review queue' | text
+      }}</a>
+    </core-page-heading>
+    @if (saved(); as saved) {
+      <div class="beside">
+        <section>
+          <core-schema-form
+            [schema]="schema"
+            [value]="values()"
+            [submitLabel]="'Save the rules' | text"
+            [busy]="saving.isBusy()"
+            (valueChange)="change($event)"
+            (submitted)="save($event)"
+          />
+          @if (saving.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        </section>
+        <div class="effects">
+          <section>
+            <h2>{{ 'Before you save' | text }}</h2>
+            @if (live.hasValue()) {
+              <operations-rules-effect
+                [listings]="live.value().items"
+                [saved]="saved"
+                [draft]="draft()"
+              />
+            } @else if (live.error()) {
+              <core-error-message
+                message="We couldn’t load the live listings"
+                (retry)="live.reload()"
+              />
+            } @else {
+              <ds-loading-state like="text" [label]="'Loading' | text" />
+            }
+          </section>
+          <section>
+            <h2>{{ 'Try it' | text }}</h2>
+            <operations-rules-trial [rules]="draft()" />
+          </section>
+        </div>
+      </div>
+    } @else if (rules.error()) {
+      <core-load-failure [error]="rules.error()" (retry)="rules.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

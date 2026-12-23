@@ -12,4 +12,22 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'promotions',
+    canMatch: [moduleGuard('selling/promotions')],
+    data: { domainPermission: 'selling.promotions.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/promotions/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'reputation',
+    canMatch: [moduleGuard('selling/reputation')],
+    data: { domainPermission: 'selling.reputation.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/reputation/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

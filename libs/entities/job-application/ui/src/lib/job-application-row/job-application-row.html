@@ -1,0 +1,40 @@
+<span class="mark icon"><ds-icon name="user" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      jobApplication() | jobApplicationTitle
+    }}</a>
+  } @else {
+    <span>{{ jobApplication() | jobApplicationTitle }}</span>
+  }
+  <span class="subtitle">{{ jobApplication().jobName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Came from' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="sourceOption().tone">{{
+        sourceOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let cityValue = jobApplication().city;
+  @if (cityValue !== undefined) {
+    <div>
+      <dt>{{ 'City' | text }}</dt>
+      <dd>{{ cityValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Applied' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="jobApplication().appliedAt">{{
+        jobApplication().appliedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-job-application-label [jobApplication]="jobApplication()" />
+</div>
+<ng-content select="[slot=actions]" />

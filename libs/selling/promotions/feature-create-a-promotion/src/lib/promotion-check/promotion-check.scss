@@ -1,0 +1,33 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+ul {
+  margin: calc(var(--space) * 1) 0 0;
+  padding-inline-start: calc(var(--space) * 5);
+}
+dl {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: calc(var(--space) * 1) calc(var(--space) * 4);
+  }
+}
+dt {
+  flex: 1 1 10rem;
+  overflow-wrap: anywhere;
+}
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+s,
+small {
+  margin-inline-end: calc(var(--space) * 2);
+  color: var(--color-text-muted);
+}

@@ -1,5 +1,6 @@
 :host {
   display: grid;
+  container-type: inline-size;
   gap: var(--space, 4px);
   padding: calc(var(--space, 4px) * 4);
   border: 1px solid var(--color-border);
@@ -28,7 +29,8 @@ h3,
 }
 
 .value {
-  font-size: 1.75em;
+  /* Millions fit on a phone too. */
+  font-size: clamp(1.25em, 15cqi, 1.75em);
   font-weight: 600;
 }
 

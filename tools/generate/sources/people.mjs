@@ -3,7 +3,7 @@ import { accessTo } from '../../map/libraries.mjs';
 
 const AREAS = {
   SELLING: ['selling', 'insights', 'earnings', 'advertising'],
-  STAFF: ['studio', 'analytics', 'operations', 'platform', 'venues', 'live', 'learning', 'staff', 'automation'],
+  STAFF: ['studio', 'analytics', 'operations', 'platform', 'venues', 'live', 'learning', 'staff', 'automation', 'company-site', 'marketing'],
 };
 
 export function peopleFile(map) {

@@ -1,0 +1,177 @@
+.locator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 4);
+  color: var(--color-text);
+  font: 400 1rem / 1.45 var(--font-body);
+}
+.ask {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+form {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding-inline: calc(var(--space) * 3) calc(var(--space) * 1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+form:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+form button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+p {
+  margin: 0;
+}
+p[role='status']:empty {
+  display: none;
+}
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.services button {
+  min-block-size: 2.25rem;
+  padding: 0 calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.services button[aria-pressed='true'] {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+core-map {
+  display: block;
+  block-size: 16rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.stores {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border);
+  list-style: none;
+}
+.stores li {
+  border-block-end: 1px solid var(--color-border);
+}
+.stores li > button {
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+  inline-size: 100%;
+  padding: calc(var(--space) * 3);
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.chosen {
+  background: var(--color-surface);
+}
+.stores .chosen > button {
+  border-color: var(--color-primary);
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+}
+.line span,
+.address {
+  color: var(--color-text-muted);
+}
+.address {
+  font-size: 0.9375rem;
+}
+.more {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+  padding: 0 calc(var(--space) * 3) calc(var(--space) * 4)
+    calc(var(--space) * 3 + 3px);
+  font-size: 0.9375rem;
+}
+.none {
+  padding: calc(var(--space) * 5) calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .stores li > button:hover {
+    background: var(--color-surface);
+  }
+  .services button:hover {
+    border-color: currentcolor;
+  }
+}
+@media (pointer: coarse) {
+  .services button,
+  form button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+@container (width >= 52rem) {
+  .locator {
+    grid-template: auto minmax(0, 1fr) / minmax(19rem, 26rem) minmax(0, 1fr);
+    gap: calc(var(--space) * 4) calc(var(--space) * 6);
+    block-size: 42rem;
+  }
+  core-map {
+    grid-area: 1 / 2 / 3 / 3;
+    block-size: 100%;
+  }
+  .stores {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

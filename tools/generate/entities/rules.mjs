@@ -4,6 +4,7 @@
  */
 import { COMPANY_RULES } from '../company/rules.mjs';
 import { EVENTS_RULES } from '../events/rules.mjs';
+import { MARKETING_RULES } from '../marketing/rules.mjs';
 import { CONTENT_RULES } from '../content/rules.mjs';
 import { PLATFORM_RULES } from '../platform/rules.mjs';
 
@@ -1109,6 +1110,7 @@ export function bestQuote(quotes: readonly Quote[], now = new Date()): Quote | u
 
   ...COMPANY_RULES,
   ...EVENTS_RULES,
+  ...MARKETING_RULES,
   ...CONTENT_RULES,
   ...PLATFORM_RULES,
 };

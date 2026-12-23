@@ -122,6 +122,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/calls-to-action/widget-download-card').then(
       (m) => m.DownloadCardWidget,
     ),
+  'places/store-locator': () =>
+    import('@marketplace/blocks/places/widget-store-locator').then(
+      (m) => m.StoreLocatorWidget,
+    ),
+  'places/branch-card': () =>
+    import('@marketplace/blocks/places/widget-branch-card').then(
+      (m) => m.BranchCardWidget,
+    ),
   'notices/not-found': () =>
     import('@marketplace/blocks/notices/widget-not-found').then(
       (m) => m.NotFoundWidget,

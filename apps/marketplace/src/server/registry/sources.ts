@@ -44,6 +44,8 @@ import { createDemoArticleSource } from '@marketplace/sources/demo/article';
 import { createDemoMessageTemplateSource } from '@marketplace/sources/demo/message-template';
 import { createDemoFormSource } from '@marketplace/sources/demo/form';
 import { createDemoFormAnswerSource } from '@marketplace/sources/demo/form-answer';
+import { createDemoJobSource } from '@marketplace/sources/demo/job';
+import { createDemoJobApplicationSource } from '@marketplace/sources/demo/job-application';
 import { createDemoAppSource } from '@marketplace/sources/demo/app';
 import { createDemoWorkflowSource } from '@marketplace/sources/demo/workflow';
 import { createDemoWorkflowRunSource } from '@marketplace/sources/demo/workflow-run';
@@ -193,6 +195,12 @@ export const sources: readonly PlannedSource[] = [
   },
   { source: 'demo', kind: 'form', create: createDemoFormSource },
   { source: 'demo', kind: 'form-answer', create: createDemoFormAnswerSource },
+  { source: 'demo', kind: 'job', create: createDemoJobSource },
+  {
+    source: 'demo',
+    kind: 'job-application',
+    create: createDemoJobApplicationSource,
+  },
   { source: 'demo', kind: 'app', create: createDemoAppSource },
   { source: 'demo', kind: 'workflow', create: createDemoWorkflowSource },
   { source: 'demo', kind: 'workflow-run', create: createDemoWorkflowRunSource },

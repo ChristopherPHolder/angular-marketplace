@@ -27,7 +27,7 @@ describe(ReviewQueuePage, () => {
     await userEvent.keyboard('j');
     await opened('Comet 3');
     await userEvent.keyboard('a');
-    await opened(/Orrin/);
+    await opened(/^Orrin ?replica$/);
     await userEvent.keyboard('a');
     await opened('Fennel field kit');
 
@@ -37,7 +37,7 @@ describe(ReviewQueuePage, () => {
     expect(screen.getByText('1 waiting', { exact: false })).toBeTruthy();
 
     await userEvent.keyboard('z');
-    await opened(/Orrin/);
+    await opened(/^Orrin ?replica$/);
   });
 
   it('sends one back with the reason a hint points to', async () => {
@@ -140,7 +140,10 @@ describe(ReviewQueuePage, () => {
     };
   }
 
-  /** Its title is the heading on the right. */
+  /**
+   * Its title is the heading on the right. The testing library drops spaces
+   * around marked words, browsers don't.
+   */
   const opened = (title: string | RegExp) =>
     within(screen.getByRole('region', { name: 'The open listing' })).findByRole(
       'heading',

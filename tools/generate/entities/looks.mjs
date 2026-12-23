@@ -13,6 +13,7 @@
  */
 import { COMPANY_LOOKS } from '../company/looks.mjs';
 import { EVENTS_LOOKS } from '../events/looks.mjs';
+import { MARKETING_LOOKS } from '../marketing/looks.mjs';
 import { CONTENT_LOOKS } from '../content/looks.mjs';
 import { PLATFORM_LOOKS } from '../platform/looks.mjs';
 
@@ -688,6 +689,7 @@ code { font-size: 1.125em; letter-spacing: 0.08em; }`,
 
   ...COMPANY_LOOKS,
   ...EVENTS_LOOKS,
+  ...MARKETING_LOOKS,
   ...CONTENT_LOOKS,
   ...PLATFORM_LOOKS,
 };

@@ -1,0 +1,70 @@
+<core-page-layout page="selling/promotions/create-a-promotion">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      [heading]="unseen() ? 'Change this promotion' : 'Create a promotion'"
+      intro="For everything you sell. You see what buyers will see, and what it does to your prices."
+    >
+      <a dsButton variant="secondary" coreMarketLink="selling/promotions">{{
+        'All promotions' | text
+      }}</a>
+    </core-page-heading>
+    @if (start.error()) {
+      <core-error-message
+        message="We couldn’t load this promotion"
+        (retry)="start.reload()"
+      />
+    } @else if (start.isLoading()) {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    } @else {
+      <div class="columns">
+        <form novalidate (submit)="$event.preventDefault(); send(false)">
+          <selling-promotion-form
+            [(answers)]="answers"
+            [problems]="problems()"
+            [currency]="currency()"
+            [today]="today"
+          />
+          @if (work.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          @if (canManage()) {
+            <div class="buttons">
+              <button dsButton type="submit" [loading]="work.isBusy()">
+                {{
+                  (startsLater() ? 'Plan the promotion' : 'Start now') | text
+                }}
+              </button>
+              <button
+                dsButton
+                variant="secondary"
+                type="button"
+                [disabled]="work.isBusy()"
+                (click)="send(true)"
+              >
+                {{ 'Save as a draft' | text }}
+              </button>
+            </div>
+          }
+        </form>
+        <div class="preview">
+          <core-page-section name="preview" heading="What buyers see">
+            @if (preview(); as promotion) {
+              <entity-promotion-card inert [promotion]="promotion" />
+            }
+          </core-page-section>
+          @if (preview(); as promotion) {
+            @if (listings.hasValue() && listings.value().items.length) {
+              <core-page-section name="check" heading="What it does">
+                <selling-promotion-check
+                  [promotion]="promotion"
+                  [listings]="listings.value().items"
+                  [others]="others()"
+                />
+              </core-page-section>
+            }
+          }
+        </div>
+      </div>
+    }
+  </ng-template>
+</core-page-layout>

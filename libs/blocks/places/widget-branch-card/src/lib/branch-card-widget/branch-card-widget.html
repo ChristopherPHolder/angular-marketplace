@@ -1,0 +1,61 @@
+@if (stores.hasValue()) {
+  @if (!stores.value().items.length) {
+    <ds-empty-state
+      [heading]="'This store isn’t here anymore' | text"
+      [level]="3"
+    />
+  } @else {
+    <article>
+      <div class="picture">
+        @if (stores.value().items[0].picture; as picture) {
+          <core-media-image
+            ratio="auto"
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '40vw' }"
+          />
+        }
+      </div>
+      <div class="words">
+        <h2>{{ stores.value().items[0].name }}</h2>
+        <blocks-places-open-now [store]="stores.value().items[0]" />
+        <address>
+          {{ stores.value().items[0].street }}<br />{{
+            stores.value().items[0].postalCode
+          }}
+          {{ stores.value().items[0].city }}<br />
+          <a
+            dsLink
+            [href]="'tel:' + stores.value().items[0].phone.replaceAll(' ', '')"
+            >{{ stores.value().items[0].phone }}</a
+          >
+        </address>
+        @if (stores.value().items[0].note) {
+          <p>{{ stores.value().items[0].note }}</p>
+        }
+        @if (stores.value().items[0].services.length) {
+          <ul>
+            @for (one of stores.value().items[0].services; track one) {
+              <li><ds-icon name="check" /> {{ one }}</li>
+            }
+          </ul>
+        }
+        @if (options.label && options.link) {
+          <a dsButton variant="secondary" [coreMarketLink]="options.link">{{
+            options.label | text
+          }}</a>
+        }
+      </div>
+      <div class="hours">
+        <h3>{{ 'Opening hours' | text }}</h3>
+        <blocks-places-opening-hours [store]="stores.value().items[0]" />
+      </div>
+    </article>
+  }
+} @else if (stores.error()) {
+  <core-error-message
+    message="We couldn’t load the stores"
+    (retry)="stores.reload()"
+  />
+} @else {
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
+}

@@ -34,6 +34,7 @@
 
 :host(.small) {
   --segment-height: calc(var(--space) * 6);
+  --segment-padding: calc(var(--space) * 1.5);
 
   font-size: 0.875em;
 }

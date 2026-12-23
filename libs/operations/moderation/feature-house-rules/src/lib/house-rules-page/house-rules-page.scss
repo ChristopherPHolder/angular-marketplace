@@ -1,0 +1,36 @@
+.beside {
+  display: grid;
+  gap: calc(var(--space) * 8);
+}
+
+section {
+  min-inline-size: 0;
+}
+
+.effects {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  align-content: start;
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+
+@media (width >= 64rem) {
+  .beside {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  /* What a change does stays in sight while somebody changes the last rule. */
+  .effects {
+    position: sticky;
+    inset-block-start: calc(var(--space) * 4);
+    align-self: start;
+  }
+}

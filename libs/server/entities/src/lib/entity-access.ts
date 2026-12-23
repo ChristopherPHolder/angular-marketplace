@@ -94,7 +94,10 @@ export class EntityAccess {
     if (this.partFields.some((name) => name in changes)) refuse();
     const { sellerFields, sellerStatuses = [], makerAnswers = {} } = this.rules;
     if (!sellerFields || (isMaker && isSeller)) return;
-    const isAllowed = Object.keys(changes).every((name) =>
+    const names = Object.keys(changes);
+    // Nothing at all means it is removed. What others say about a seller stays.
+    if (isSeller && !names.length) refuse();
+    const isAllowed = names.every((name) =>
       isSeller
         ? sellerFields.includes(name)
         : name === 'status' || !sellerFields.includes(name),

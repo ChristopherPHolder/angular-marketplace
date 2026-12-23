@@ -1,0 +1,79 @@
+<company-site-part [heading]="heading">
+  <ds-search-field
+    beside
+    [label]="'Search press releases' | text"
+    [placeholder]="'Search press releases' | text"
+    [clearLabel]="'Clear' | text"
+    [(value)]="search"
+  />
+  @if (loaded.error()) {
+    <core-error-message (retry)="loaded.reload()" />
+  } @else if (loaded.isLoading()) {
+    <ds-loading-state like="list" [label]="'Loading press releases' | text" />
+  } @else {
+    @if (newest(); as release) {
+      <article class="newest" [class.pictured]="release.picture">
+        @if (release.picture; as picture) {
+          <core-media-image
+            priority
+            ratio="4 / 3"
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '40vw' }"
+          />
+        }
+        <div>
+          <time [attr.datetime]="release.publishedAt">{{
+            release.publishedAt | date
+          }}</time>
+          <h3>
+            <a
+              [coreMarketLink]="
+                'company-site/press/press-release/' + release.id
+              "
+              >{{ release.title }}</a
+            >
+          </h3>
+          <p>{{ release.summary }}</p>
+        </div>
+      </article>
+    }
+    @for (year of years(); track year[0]) {
+      <section [attr.aria-label]="year[0]">
+        <h3 class="year">{{ year[0] }}</h3>
+        <ul>
+          @for (release of year[1]; track release.id) {
+            <li>
+              <time [attr.datetime]="release.publishedAt">{{
+                release.publishedAt | date
+              }}</time>
+              <div>
+                <a
+                  [coreMarketLink]="
+                    'company-site/press/press-release/' + release.id
+                  "
+                  >{{ release.title }}</a
+                >
+                <p>{{ release.summary }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    <p role="status" class="none">
+      @if (!found().length) {
+        {{
+          (search().trim()
+            ? 'Nothing found. Try another word, or ask us.'
+            : 'Nothing has been published yet.'
+          ) | text
+        }}
+      }
+    </p>
+    @if (hasMore()) {
+      <button type="button" dsButton variant="secondary" (click)="showMore()">
+        {{ 'Show older ones' | text }}
+      </button>
+    }
+  }
+</company-site-part>

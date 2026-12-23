@@ -1,0 +1,27 @@
+{
+  "name": "@marketplace/operations/moderation/feature-house-rules",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/notifications/util": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/design-system/textarea": "0.0.1",
+    "@marketplace/entities/listing/model": "0.0.1",
+    "@marketplace/operations/moderation/data-access": "0.0.1",
+    "@marketplace/operations/moderation/ui": "0.0.1",
+    "@marketplace/operations/moderation/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

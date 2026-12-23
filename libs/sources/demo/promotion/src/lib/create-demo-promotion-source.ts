@@ -9,6 +9,7 @@ import {
   Promotion,
   PromotionDraft,
   canPromotionBecome,
+  currentPromotion,
   promotionTitle,
   selectPromotions,
 } from '@marketplace/entities/promotion/model';
@@ -34,13 +35,38 @@ export function createDemoPromotionSource(
     (start, chance) => makePromotions(start, chance).map(settle),
   );
 
-  return demoSource<Promotion, PromotionDraft, PromotionRecord>({
+  const source = demoSource<Promotion, PromotionDraft, PromotionRecord>({
     label: 'promotion',
     table,
     select: selectPromotions,
     begin: (draft, id) => ({ status: 'draft', used: 0, ...draft, id }),
     settle,
-
+    problem: ({ startsAt, endsAt }) =>
+      Date.parse(endsAt) <= Date.parse(startsAt)
+        ? 'It ends before it starts'
+        : undefined,
     canBecome: canPromotionBecome,
   });
+
+  /** Some started or ended since somebody last asked. */
+  const catchUp = () =>
+    table.all().forEach((item) => {
+      const current = currentPromotion(item, demo.now());
+      if (current !== item) table.put(current);
+    });
+  return {
+    ...source,
+    list(request) {
+      catchUp();
+      return source.list(request);
+    },
+    find(ids) {
+      catchUp();
+      return source.find(ids);
+    },
+    change(id, changes) {
+      catchUp();
+      return source.change(id, changes);
+    },
+  };
 }

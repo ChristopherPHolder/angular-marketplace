@@ -1,0 +1,34 @@
+<p role="status">
+  {{
+    'Of the {total} newest live listings, {count} go against these rules.'
+      | text: { total: listings().length, count: effect().serious }
+  }}
+  @if (!groups().length) {
+    {{ 'Nothing changes for them.' | text }}
+  }
+</p>
+@for (group of groups(); track group.label) {
+  <h3>
+    {{ group.label | text }} <ds-badge>{{ group.count }}</ds-badge>
+  </h3>
+  <ul>
+    @for (one of group.shown; track one.listing.id) {
+      <li>
+        <a
+          dsLink
+          coreMarketLink="operations/moderation"
+          [marketLinkParams]="{ listing: one.listing.id }"
+          >{{ one.listing.title }}</a
+        >
+        @for (hint of one.hints; track hint.id) {
+          <span [class.serious]="hint.isSerious">{{
+            hint.label | text: hint.values
+          }}</span>
+        }
+      </li>
+    }
+  </ul>
+  @if (group.more) {
+    <p>{{ 'And {count} more' | text: { count: group.more } }}</p>
+  }
+}

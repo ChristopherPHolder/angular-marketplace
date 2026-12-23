@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+:host([hidden]) {
+  display: none;
+}
+company-site-part > a {
+  justify-self: start;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  position: relative;
+  display: grid;
+  gap: calc(var(--space) * 1);
+  padding-block: calc(var(--space) * 5);
+  border-block-start: 1px solid var(--color-border);
+}
+li:last-child {
+  border-block-end: 1px solid var(--color-border);
+}
+time {
+  color: var(--color-text-muted);
+  font: 400 0.9375rem / 1.5 var(--font-body);
+}
+li a {
+  color: inherit;
+  font: 600 clamp(1.125rem, 1rem + 0.8cqi, 1.625rem) / 1.25 var(--font-heading);
+  text-decoration: none;
+  text-wrap: balance;
+}
+li a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+li a:focus-visible {
+  outline: none;
+}
+li:has(a:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  li:hover a {
+    color: var(--color-primary);
+  }
+}
+@container (width >= 44rem) {
+  li {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: calc(var(--space) * 8);
+  }
+}

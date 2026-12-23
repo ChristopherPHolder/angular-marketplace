@@ -1,0 +1,64 @@
+<core-page-layout page="services/transport/my-transport">
+  <ng-template coreSlot="main">
+    @if (found.error() || file.error()) {
+      <core-load-failure
+        [error]="found.error() ?? file.error()"
+        message="We couldn’t load this transport"
+        (retry)="reload()"
+      />
+    } @else if (offer(); as offer) {
+      <core-page-heading
+        [heading]="offer.title"
+        [intro]="offer.listingName ?? ''"
+      />
+      @if (offer.status !== 'accepted') {
+        <p>{{ 'Nobody drives before you say yes to the offer.' | text }}</p>
+        <a
+          dsButton
+          [coreMarketLink]="'services/overview/service-offer/' + offer.id"
+          >{{ 'See the offer' | text }}</a
+        >
+      } @else if (steps().length) {
+        <div class="both">
+          <section>
+            <ds-timeline [label]="'What happens when' | text">
+              @for (step of steps(); track step.heading) {
+                <ds-timeline-item
+                  [heading]="step.heading | text"
+                  [time]="step.day | date"
+                  [dateTime]="step.day"
+                  [state]="step.state"
+                  >{{ step.text | text }}</ds-timeline-item
+                >
+              }
+            </ds-timeline>
+          </section>
+          @if (way(); as way) {
+            @defer {
+              <services-route-map
+                [from]="way.from"
+                [to]="way.to"
+                [ground]="ground()"
+                (areaChange)="area.set($event)"
+              />
+            } @placeholder {
+              <ds-skeleton shape="block" height="18rem" />
+            }
+          }
+        </div>
+        <p>{{ 'You pay' | text }} {{ offer.total | money }}</p>
+        <core-page-section heading="Before the driver comes" name="prepare">
+          <ul>
+            @for (one of preparations(); track one) {
+              <li>{{ one | text }}</li>
+            }
+          </ul>
+        </core-page-section>
+      } @else {
+        <ds-loading-state like="table" [label]="'Loading' | text" />
+      }
+    } @else {
+      <ds-loading-state like="table" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

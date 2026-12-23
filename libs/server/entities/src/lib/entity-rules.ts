@@ -153,7 +153,16 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     publicStatuses: ['active', 'away'],
     people: ['userId'],
     seller: 'id',
-    staffFields: ['status'],
+    // The rest is counted, or checked by somebody from the market.
+    staffFields: [
+      'status',
+      'rating',
+      'reviews',
+      'sales',
+      'answersWithin',
+      'verified',
+      'joinedAt',
+    ],
   },
   listing: {
     plural: 'listings',
@@ -254,6 +263,25 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     read: ['content.forms.view', 'content.surveys.view'],
     create: FORMS,
     staff: FORMS,
+  },
+  job: {
+    plural: 'jobs',
+    read: 'anyone',
+    create: ['company-site.applications.manage'],
+    staff: ['company-site.applications.manage'],
+    look: ['company-site.applications.view'],
+    publicStatuses: ['open'],
+    // Somebody follows a link they kept. The page says that it is taken.
+    unlistedStatuses: ['paused', 'filled', 'closed'],
+    privateFields: ['applicants'],
+  },
+  'job-application': {
+    plural: 'job-applications',
+    read: ['company-site.applications.view'],
+    // Nobody needs an account to apply.
+    create: 'anyone',
+    staff: ['company-site.applications.manage'],
+    staffFields: ['status', 'interviews', 'scores', 'reason'],
   },
   review: {
     plural: 'reviews',
@@ -376,6 +404,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     // One without a seller is from the market itself, and only staff changes it.
     seller: 'sellerId',
     hiddenWithSeller: true,
+    // Counted at the checkout. Setting it back would undo the limit.
+    staffFields: ['used'],
   },
   campaign: {
     plural: 'campaigns',

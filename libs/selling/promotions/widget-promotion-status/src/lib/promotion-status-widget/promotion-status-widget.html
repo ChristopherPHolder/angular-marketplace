@@ -1,0 +1,75 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (list.hasValue()) {
+  @if (current(); as promotion) {
+    <div class="current">
+      <div class="names">
+        <a coreMarketLink="selling/promotions">{{ promotion.name }}</a>
+        <selling-due [at]="promotion.endsAt" />
+      </div>
+      <entity-promotion-highlight [promotion]="promotion" />
+      @if (promotion.limit; as limit) {
+        <ds-meter
+          [label]="'Used' | text"
+          [value]="promotion.used"
+          [max]="limit"
+          [valueText]="
+            '{count} of {total}' | text: { count: promotion.used, total: limit }
+          "
+        />
+      } @else {
+        <p>{{ 'Used so far: {count}' | text: { count: promotion.used } }}</p>
+      }
+      <div class="buttons">
+        @if (canManage()) {
+          <button
+            dsButton
+            variant="secondary"
+            size="small"
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="pause(promotion)"
+          >
+            {{ 'Pause' | text }}
+          </button>
+        }
+        @if (more() > 0) {
+          <a coreMarketLink="selling/promotions">{{
+            'Running as well: {count}' | text: { count: more() }
+          }}</a>
+        }
+      </div>
+    </div>
+  } @else {
+    <p>{{ 'No promotion is running' | text }}</p>
+    @if (canManage()) {
+      <a
+        dsButton
+        variant="secondary"
+        size="small"
+        coreMarketLink="selling/promotions/create-a-promotion"
+        >{{ 'Create a promotion' | text }}</a
+      >
+    }
+  }
+  @if (next(); as promotion) {
+    <p class="next">
+      {{
+        'Next: {promotion}, from {day}'
+          | text
+            : { promotion: promotion.name, day: (promotion.startsAt | date) }
+      }}
+    </p>
+  }
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+} @else if (list.error()) {
+  <core-error-message
+    message="We couldn’t load your promotions"
+    (retry)="list.reload()"
+  />
+} @else {
+  <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
+}

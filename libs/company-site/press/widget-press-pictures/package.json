@@ -1,0 +1,21 @@
+{
+  "name": "@marketplace/company-site/press/widget-press-pictures",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/company-site/parts/ui": "0.0.1",
+    "@marketplace/company-site/press/data-access": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/media/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/lightbox": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/toolkit/files": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

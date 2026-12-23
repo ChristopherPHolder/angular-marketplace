@@ -653,7 +653,8 @@
           "widgets": ["promotion status"],
           "uses": ["inventory"],
           "entities": ["promotion", "listing"],
-          "util": true
+          "util": true,
+          "needs": ["processes", "permissions", "localization"]
         },
         {
           "name": "shopfront",
@@ -669,7 +670,8 @@
           "widgets": ["reputation score"],
           "uses": [],
           "entities": ["review", "seller"],
-          "util": true
+          "util": true,
+          "needs": ["charts", "localization", "permissions", "tables"]
         },
         {
           "name": "shipping",
@@ -1003,7 +1005,7 @@
           "uses": ["overview"],
           "entities": ["quote", "listing"],
           "signedInPages": ["my transport"],
-          "core": ["maps", "session"],
+          "core": ["maps", "navigation", "session"],
           "needs": ["api", "configuration", "forms", "localization", "maps"],
           "shows": ["overview"],
           "parts": ["place search", "load questions", "route map"]
@@ -1424,7 +1426,8 @@
           "name": "places",
           "pages": [],
           "uses": [],
-          "entities": ["listing", "store"],
+          "entities": ["store"],
+          "parts": ["day", "open now", "opening hours"],
           "widgets": ["store locator", "branch card"]
         },
         {
@@ -3004,9 +3007,18 @@
         {
           "name": "press",
           "pages": ["press room", "press release", "press pictures"],
-          "widgets": ["latest press releases"],
+          "widgets": [
+            "latest press releases",
+            "press releases",
+            "press release text",
+            "press pictures",
+            "press contact"
+          ],
           "uses": ["home"],
-          "entities": ["article", "media-asset"]
+          "entities": ["article", "media-asset"],
+          "arranged": ["press room", "press release", "press pictures"],
+          "needs": ["editor"],
+          "core": ["seo"]
         },
         {
           "name": "careers",
@@ -3020,7 +3032,7 @@
           "pages": ["applicants", "applicant", "hiring board"],
           "widgets": ["new applicants"],
           "uses": ["careers", "home"],
-          "entities": ["job", "user"],
+          "entities": ["job-application", "job", "user"],
           "access": "permission"
         },
         {
@@ -4044,6 +4056,7 @@
             "forms",
             "localization",
             "media",
+            "notifications",
             "permissions",
             "processes",
             "storage",
@@ -4063,7 +4076,16 @@
           "pages": ["reports", "report"],
           "widgets": [],
           "uses": ["moderation"],
-          "entities": ["abuse-report"]
+          "entities": ["abuse-report", "listing", "user"],
+          "util": true,
+          "needs": [
+            "activity",
+            "localization",
+            "notifications",
+            "permissions",
+            "processes",
+            "tables"
+          ]
         },
         {
           "name": "disputes",
@@ -4575,7 +4597,12 @@
     },
     {
       "name": "job",
-      "uses": ["address"],
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "job-application",
+      "uses": ["job", "user"],
       "views": ["row"]
     },
     {
@@ -6414,6 +6441,7 @@
         "entities/marketing-campaign",
         "entities/partner",
         "entities/job",
+        "entities/job-application",
         "entities/app",
         "entities/workflow",
         "entities/workflow-run",

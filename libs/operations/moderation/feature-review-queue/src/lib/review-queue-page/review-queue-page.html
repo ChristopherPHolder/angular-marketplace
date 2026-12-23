@@ -4,9 +4,11 @@
       heading="Review queue"
       intro="Listings wait here until somebody has looked at them."
     >
-      <a dsLink coreMarketLink="operations/moderation/house-rules">{{
-        'House rules' | text
-      }}</a>
+      @if (canDecide()) {
+        <a dsLink coreMarketLink="operations/moderation/house-rules">{{
+          'House rules' | text
+        }}</a>
+      }
     </core-page-heading>
     <div [dsShortcuts]="shortcuts()" [dsShortcutsOff]="keysOff()">
       @if (queue.hasValue()) {

@@ -1,0 +1,44 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (reviews.hasValue()) {
+  @if (reputation().average; as average) {
+    <a class="score" coreMarketLink="selling/reputation">
+      <strong>{{ average | number: { minimumFractionDigits: 1 } }}</strong>
+      <ds-rating
+        [value]="average"
+        [label]="'{rating} out of 5 stars' | text: { rating: average }"
+      />
+    </a>
+    @if (missing(); as count) {
+      <ds-meter
+        [label]="
+          'On the way to {goal}' | text: { goal: (options.goal | number) }
+        "
+        [value]="average"
+        [max]="options.goal"
+        [valueText]="
+          'Five-star reviews to go: {count}' | text: { count: count }
+        "
+      />
+    }
+    @if (options.showsWaiting && waiting()) {
+      <a
+        coreMarketLink="selling/reputation/reviews-received"
+        [marketLinkParams]="{ answer: '-', sort: 'rating' }"
+        >{{
+          'Waiting for your answer: {count}' | text: { count: waiting() ?? 0 }
+        }}</a
+      >
+    }
+  } @else {
+    <p>{{ 'Nobody has reviewed you yet' | text }}</p>
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load your reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
+}

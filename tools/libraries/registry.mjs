@@ -5,12 +5,12 @@
  * `sync.mjs` writes these files into `apps/marketplace`. Nothing in the app
  * lists a library by hand.
  */
-import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
 import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
 import { studioBlocks } from './blocks.mjs';
 import { importPathOf } from './config-files.mjs';
+import { textOf } from './files.mjs';
 
 export const REGISTRY_FOLDERS = [
   'apps/marketplace/src/app/registry',
@@ -327,16 +327,14 @@ function createReader(root) {
     /** What an interaction does when a market doesn't choose. */
     standardOf(name) {
       const file = join(root, 'libs/interactions', name, `src/lib/${name}.ts`);
-      if (!existsSync(file)) return undefined;
-      return /^ {2}standard: '([^']+)'/m.exec(readFileSync(file, 'utf8'))?.[1];
+      return /^ {2}standard: '([^']+)'/m.exec(textOf(file) ?? '')?.[1];
     },
   };
 }
 
 /** Follows `export * from './lib/…'`, so a file the index forgot doesn't count. */
 function exportsOf(file) {
-  if (!existsSync(file)) return new Set();
-  const code = readFileSync(file, 'utf8');
+  const code = textOf(file) ?? '';
   const declared = code.matchAll(
     /^export (?:abstract |async )?(?:class|const|function) (\w+)/gm,
   );

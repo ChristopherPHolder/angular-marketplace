@@ -1,0 +1,75 @@
+<entity-review-card [review]="review()">
+  <a
+    slot="actions"
+    [coreMarketLink]="'listing/details/listing-details/' + review().listingId"
+    >{{ review().listingName }}</a
+  >
+</entity-review-card>
+@if (canManage()) {
+  @if (isWriting()) {
+    <form (submit)="$event.preventDefault(); send()">
+      <ds-form-field
+        [label]="'Your answer to “{title}”' | text: { title: review().title }"
+        [help]="'Everybody can read it, below the review.' | text"
+      >
+        <textarea
+          dsTextarea
+          rows="3"
+          [maxLength]="1000"
+          [(value)]="answer"
+        ></textarea>
+      </ds-form-field>
+      @if (!answer()) {
+        <div class="buttons">
+          @for (idea of ideas(); track idea) {
+            <button
+              dsButton
+              variant="secondary"
+              size="small"
+              type="button"
+              (click)="answer.set(idea)"
+            >
+              {{ idea }}
+            </button>
+          }
+        </div>
+      }
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="buttons">
+        <button
+          dsButton
+          type="submit"
+          [disabled]="!answer().trim()"
+          [loading]="work.isBusy()"
+        >
+          {{ 'Publish the answer' | text }}
+        </button>
+        <button
+          dsButton
+          variant="ghost"
+          type="button"
+          (click)="isWriting.set(false)"
+        >
+          {{ 'Cancel' | text }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    <button
+      dsButton
+      [variant]="review().answer ? 'ghost' : 'secondary'"
+      type="button"
+      [attr.aria-label]="
+        (review().answer
+          ? 'Change the answer to “{title}”'
+          : 'Answer “{title}”'
+        ) | text: { title: review().title }
+      "
+      (click)="isWriting.set(true)"
+    >
+      {{ (review().answer ? 'Change the answer' : 'Write an answer') | text }}
+    </button>
+  }
+}

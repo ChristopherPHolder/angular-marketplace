@@ -31,8 +31,8 @@ export const CONTENT_DEMO_ENTITIES = {
     const known = new Set<string>();
     return [...guides, ...company].map(({ own, translated, guideId }, index): ArticleRecord => {
       const { kind, title, summary, picture, body, topic, customerName, figures } = own;
-      // Pages and guides are online from the start: people find them in the shop.
-      const status = guideId || kind === 'page' ? 'published' : chance.weighted({ published: 6, draft: 2, scheduled: 2, archived: 1 });
+      // Pages, guides and what the press got are online from the start: people find them in the shop.
+      const status = guideId || kind === 'page' || kind === 'press-release' ? 'published' : chance.weighted({ published: 6, draft: 2, scheduled: 2, archived: 1 });
       const isOut = status === 'published' || status === 'archived';
       const publishedAt = isOut ? -chance.mostlyLow(2, 300) : undefined;
       const words = { title, summary, picture, body };

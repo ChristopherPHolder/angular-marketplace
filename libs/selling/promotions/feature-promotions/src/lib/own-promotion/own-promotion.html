@@ -1,0 +1,65 @@
+<entity-promotion-card [promotion]="promotion()">
+  <div slot="actions">
+    @if (promotion().limit; as limit) {
+      <ds-meter
+        [label]="'Used' | text"
+        [value]="promotion().used"
+        [max]="limit"
+        [valueText]="
+          '{count} of {total}' | text: { count: promotion().used, total: limit }
+        "
+      />
+    } @else if (!isUnseen()) {
+      <p>{{ 'Used so far: {count}' | text: { count: promotion().used } }}</p>
+    }
+    <div class="buttons">
+      @if (canManage()) {
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="work.isBusy()"
+          (chosen)="move($event)"
+        />
+        @if (isUnseen()) {
+          <a
+            dsButton
+            variant="secondary"
+            [coreMarketLink]="create"
+            [marketLinkParams]="{ id: promotion().id }"
+            >{{ 'Change it' | text }}</a
+          >
+        }
+        @if (promotion().status === 'ended') {
+          <a
+            dsButton
+            variant="secondary"
+            [coreMarketLink]="create"
+            [marketLinkParams]="{ like: promotion().id }"
+            >{{ 'Do it again' | text }}</a
+          >
+        }
+        @if (promotion().status === 'draft') {
+          <button
+            dsButton
+            variant="ghost"
+            type="button"
+            [disabled]="work.isBusy()"
+            (click)="remove()"
+          >
+            {{ 'Delete' | text }}
+          </button>
+        }
+      }
+      @if (promotion().code; as code) {
+        @if (promotion().status === 'active') {
+          <button dsButton variant="ghost" type="button" (click)="copy(code)">
+            {{ 'Copy the code' | text }}
+          </button>
+        }
+      }
+    </div>
+    <span class="said" role="status">{{ copied() | text }}</span>
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+  </div>
+</entity-promotion-card>

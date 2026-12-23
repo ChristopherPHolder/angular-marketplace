@@ -1,0 +1,36 @@
+<dl>
+  @for (stretch of week(); track stretch.from) {
+    <div>
+      <dt>
+        {{ onWeekday(stretch.from) | placesDay: { weekday: 'short' } }}
+        @if (stretch.to !== stretch.from) {
+          – {{ onWeekday(stretch.to) | placesDay: { weekday: 'short' } }}
+        }
+      </dt>
+      @for (entry of stretch.hours; track entry.opens) {
+        <dd>
+          {{ onClock(entry.opens) | placesDay: { timeStyle: 'short' } }}&nbsp;–
+          {{ onClock(entry.closes) | placesDay: { timeStyle: 'short' } }}
+        </dd>
+      } @empty {
+        <dd class="closed">{{ 'Closed' | text }}</dd>
+      }
+    </div>
+  }
+</dl>
+@if (closures().length) {
+  <ul>
+    @for (closure of closures(); track closure.from) {
+      <li>
+        <b
+          >{{ closure.from | placesDay: { day: 'numeric', month: 'short' } }}
+          @if (closure.until) {
+            –
+            {{ closure.until | placesDay: { day: 'numeric', month: 'short' } }}
+          }
+        </b>
+        {{ 'closed' | text }}: {{ closure.reason }}
+      </li>
+    }
+  </ul>
+}

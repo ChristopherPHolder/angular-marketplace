@@ -116,7 +116,11 @@ export const widgets: readonly WidgetDefinition[] = [
   ),
   ...widgetsOf(
     'selling',
-    { inventory: ['stock-alerts', 'expiring-listings'] },
+    {
+      inventory: ['stock-alerts', 'expiring-listings'],
+      promotions: ['promotion-status'],
+      reputation: ['reputation-score'],
+    },
     () => import('./widgets/selling').then((m) => m.loads),
   ),
   ...widgetsOf(
@@ -144,6 +148,7 @@ export const widgets: readonly WidgetDefinition[] = [
       finance: ['monthly-cost', 'affordable-price'],
       insurance: ['insurance-offer'],
       inspections: ['inspection-offer'],
+      transport: ['transport-estimate'],
     },
     () => import('./widgets/services').then((m) => m.loads),
   ),
@@ -181,6 +186,7 @@ export const widgets: readonly WidgetDefinition[] = [
         'contents-list',
       ],
       'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      places: ['store-locator', 'branch-card'],
       notices: [
         'not-found',
         'maintenance',
@@ -256,5 +262,8 @@ export const widgets: readonly WidgetDefinition[] = [
       interactions: ['interaction-preview'],
     },
     () => import('./widgets/studio').then((m) => m.loads),
+  ),
+  ...widgetsOf('operations', { moderation: ['queue-size'] }, () =>
+    import('./widgets/operations').then((m) => m.loads),
   ),
 ];
