@@ -184,14 +184,15 @@ export class ArticlesPage {
   );
   protected readonly steps = computed<readonly BulkStep<Step>[]>(() =>
     [
-      ...(this.store.canPublish()
+      ...(this.chosen().some((article) => this.store.canPublish(article))
         ? [{ value: 'published' as const, label: 'Publish' }]
         : []),
       { value: 'archived' as const, label: 'Archive' },
     ].map((step) => ({
       ...step,
-      count: this.chosen().filter((article) => canTake(article, step.value))
-        .length,
+      count: this.chosen().filter((article) =>
+        this.isAllowed(article, step.value),
+      ).length,
     })),
   );
   /** Other pages lead here with `?new=yes`. */
@@ -230,7 +231,9 @@ export class ArticlesPage {
   }
 
   protected async move(step: Step): Promise<void> {
-    const articles = this.chosen().filter((article) => canTake(article, step));
+    const articles = this.chosen().filter((article) =>
+      this.isAllowed(article, step),
+    );
     await this.work.run(async () => {
       // One after the other: the list loads again after each of them.
       for (const article of articles) {
@@ -246,6 +249,11 @@ export class ArticlesPage {
     await this.work.run(async () => {
       for (const id of ids) await this.store.remove(id);
     });
+  }
+
+  private isAllowed(article: Article, step: Step): boolean {
+    const isTheirs = step !== 'published' || this.store.canPublish(article);
+    return isTheirs && canTake(article, step);
   }
 }
 

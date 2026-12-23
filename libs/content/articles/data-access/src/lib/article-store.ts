@@ -30,8 +30,12 @@ import {
   publishArticle,
 } from '@marketplace/entities/article/model';
 import {
+  APPROVALS,
+  ArticlePerson,
   PublishStep,
+  canWriteArticle,
   copyArticle,
+  publishRefusal,
   startArticle,
 } from '@marketplace/content/articles/util';
 
@@ -52,16 +56,26 @@ export class ArticleStore {
   /** One more after every change, so that whoever shows articles loads them again. */
   private readonly changes = signal(0);
 
-  readonly canWrite = computed(() =>
-    this.permissions.can('content.articles.manage'),
-  );
-  /** A market with approvals lets nobody put their own words online. */
-  readonly canPublish = computed(
-    () =>
-      this.canWrite() &&
-      (!this.modules.isOn('content/approvals') ||
-        this.permissions.can('content.approvals.manage')),
-  );
+  private readonly person = computed<ArticlePerson>(() => ({
+    id: this.session.user()?.id ?? '',
+    can: (permission) => this.permissions.can(permission),
+  }));
+
+  /** Of this kind, or of every kind. */
+  canWrite(kind?: ArticleKind): boolean {
+    return canWriteArticle(this.person(), kind);
+  }
+
+  /**
+   * A market with approvals lets nobody put their own words online. The server
+   * checks this again.
+   * @param isChanged somebody wrote something here that isn't saved yet
+   */
+  canPublish(article: Article, isChanged = false): boolean {
+    const asks = this.modules.isOn(APPROVALS);
+    const isOwn = isChanged && asks;
+    return !isOwn && !publishRefusal(article, this.person(), asks);
+  }
 
   list(
     request: () => ListRequest = () => ({}),
