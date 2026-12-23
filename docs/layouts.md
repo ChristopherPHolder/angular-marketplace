@@ -161,9 +161,9 @@ The same card can open a page in one market and a side panel in another. The car
 | Appearing on screen | nothing, fade, slide, scale, one after another                               |
 | Scrolling           | normal, snap, pinned sections, shrinking header, hide header on the way down |
 | Changing page       | nothing, fade, slide, picture grows into the next page                       |
-| Showing feedback    | toast, inline, banner, dialog                                                |
+| Showing feedback    | toast, banner, dialog                                                        |
 | Confirming          | ask first, undo afterwards, hold to confirm                                  |
-| Waiting             | skeleton, spinner, progress bar, blurred preview                             |
+| Waiting             | skeleton, spinner, progress bar                                              |
 | Sharing             | system menu, own menu, copy link                                             |
 | Searching           | as you type, on enter, full-screen                                           |
 | Picking a variant   | update in place, slide to the image, open a sheet                            |
