@@ -959,7 +959,7 @@
           "entities": ["listing", "quote"],
           "signedInPages": ["my policy"],
           "shows": ["overview"],
-          "core": ["session"],
+          "core": ["navigation", "session"],
           "needs": ["api", "configuration", "forms", "localization"],
           "parts": [
             "insurance questions",
