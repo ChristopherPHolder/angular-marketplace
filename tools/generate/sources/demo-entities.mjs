@@ -18,6 +18,7 @@ import { EVENTS_DEMO_ENTITIES } from '../events/demo.mjs';
 import { MARKETING_DEMO_ENTITIES } from '../marketing/demo.mjs';
 import { CONTENT_DEMO_ENTITIES } from '../content/demo.mjs';
 import { PLATFORM_DEMO_ENTITIES } from '../platform/demo.mjs';
+import { FLEET_STAFF_DEMO_ENTITIES } from '../fleet-staff/demo.mjs';
 export const DEMO_ENTITIES = {
   user: {
     make: `return demo.world.people.map(({ id, name, email, role, city }, index) => ({
@@ -1316,4 +1317,5 @@ const FEE = 0.06;`,
   ...MARKETING_DEMO_ENTITIES,
   ...CONTENT_DEMO_ENTITIES,
   ...PLATFORM_DEMO_ENTITIES,
+  ...FLEET_STAFF_DEMO_ENTITIES,
 };
