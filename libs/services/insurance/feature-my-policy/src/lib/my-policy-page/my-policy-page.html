@@ -1,0 +1,101 @@
+<core-page-layout page="services/insurance/my-policy">
+  <ng-template coreSlot="main">
+    @if (failure()) {
+      <core-load-failure
+        [error]="failure()"
+        message="We couldn’t load this insurance"
+        (retry)="reload()"
+      />
+    } @else if (offer(); as offer) {
+      <core-page-heading
+        [heading]="offer.title"
+        [intro]="offer.listingName ?? ''"
+      />
+      @if (offer.status !== 'accepted') {
+        <p>
+          {{ 'It starts once you say yes to the offer.' | text }}
+        </p>
+        <a
+          dsButton
+          [coreMarketLink]="'services/overview/service-offer/' + offer.id"
+          >{{ 'See the offer' | text }}</a
+        >
+      } @else if (policy(); as policy) {
+        <ds-stat-group divided>
+          <ds-stat
+            [label]="'A month' | text"
+            [value]="offer.monthly ?? offer.total | money"
+          />
+          <ds-stat
+            [label]="'Covered up to' | text"
+            [value]="policy.choice.worth | amount: 'money'"
+          />
+          <ds-stat
+            [label]="'You pay yourself each time' | text"
+            [value]="policy.choice.excess | amount: 'money'"
+          />
+          <ds-stat [label]="'Runs until' | text" [value]="renewsOn() | date"
+            ><small>{{ 'And then another year' | text }}</small></ds-stat
+          >
+        </ds-stat-group>
+        <core-page-section heading="Something happened?" name="damages">
+          @if (policy.damages.length) {
+            <ds-list>
+              @for (damage of policy.damages; track damage.id) {
+                <ds-list-item>
+                  <div class="damage">
+                    <strong>{{ damage.risk | text }}</strong>
+                    <time [attr.datetime]="damage.happenedOn">{{
+                      damage.happenedOn | date
+                    }}</time>
+                    <span class="paid">
+                      @if (damage.pays) {
+                        {{ 'We pay' | text }}
+                        <strong>{{ damage.pays | amount: 'money' }}</strong>
+                      } @else {
+                        {{ 'Nothing to pay for us' | text }}
+                      }
+                    </span>
+                  </div>
+                </ds-list-item>
+              }
+            </ds-list>
+          }
+          @if (sending.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          @if (isReporting()) {
+            <services-damage-form
+              [choice]="policy.choice"
+              [today]="today"
+              [busy]="sending.isBusy()"
+              (sent)="report($event)"
+            />
+          } @else {
+            <p>
+              {{
+                'Take pictures first, and throw nothing away before we answered.'
+                  | text
+              }}
+            </p>
+            <button
+              type="button"
+              dsButton
+              variant="secondary"
+              (click)="isReporting.set(true)"
+            >
+              {{ 'Report a damage' | text }}
+            </button>
+          }
+        </core-page-section>
+        <core-page-section heading="What it pays for" name="cover">
+          <services-cover-comparison [chosen]="policy.choice.cover" />
+        </core-page-section>
+      } @else {
+        <ds-loading-state like="table" [label]="'Loading' | text" />
+      }
+    } @else {
+      <ds-loading-state like="table" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
