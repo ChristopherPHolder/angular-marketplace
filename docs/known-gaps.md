@@ -31,6 +31,10 @@ The server forgets everything when it stops: orders, new shops and their teams, 
 - Pointing at a card and swiping it do nothing yet, although the studio offers both.
 - 24 of 1,886 components are nearly the same as another one. Most are small parts of input fields, such as "Only with a video". `npm run duplicates` lists them.
 
+## While developing
+
+- Undoing an edit in a library can leave the old version on the page with `nx serve`. Nx takes the library from its cache with its old file times, and the dev server misses that. Another edit, or saving the built file again, helps.
+
 ## Not tried
 
 - Printing tickets on paper
