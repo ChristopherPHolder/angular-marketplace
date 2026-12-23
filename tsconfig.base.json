@@ -2336,6 +2336,21 @@
       "@marketplace/listing/viewings/widget-viewing-slots": [
         "./libs/listing/viewings/widget-viewing-slots/src/index.ts"
       ],
+      "@marketplace/orders/cancellations/data-access": [
+        "./libs/orders/cancellations/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/cancellations/feature-cancel-an-order": [
+        "./libs/orders/cancellations/feature-cancel-an-order/src/index.ts"
+      ],
+      "@marketplace/orders/cancellations/feature-shell": [
+        "./libs/orders/cancellations/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/cancellations/testing": [
+        "./libs/orders/cancellations/testing/src/index.ts"
+      ],
+      "@marketplace/orders/cancellations/widget-cancel-button": [
+        "./libs/orders/cancellations/widget-cancel-button/src/index.ts"
+      ],
       "@marketplace/orders/claims/data-access": [
         "./libs/orders/claims/data-access/src/index.ts"
       ],
@@ -2387,6 +2402,45 @@
       ],
       "@marketplace/orders/history/widget-latest-order": [
         "./libs/orders/history/widget-latest-order/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/data-access": [
+        "./libs/orders/invoices/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/feature-invoice": [
+        "./libs/orders/invoices/feature-invoice/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/feature-invoices": [
+        "./libs/orders/invoices/feature-invoices/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/feature-shell": [
+        "./libs/orders/invoices/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/testing": [
+        "./libs/orders/invoices/testing/src/index.ts"
+      ],
+      "@marketplace/orders/invoices/util": [
+        "./libs/orders/invoices/util/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/data-access": [
+        "./libs/orders/refunds/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/feature-refund": [
+        "./libs/orders/refunds/feature-refund/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/feature-refunds": [
+        "./libs/orders/refunds/feature-refunds/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/feature-shell": [
+        "./libs/orders/refunds/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/testing": [
+        "./libs/orders/refunds/testing/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/util": [
+        "./libs/orders/refunds/util/src/index.ts"
+      ],
+      "@marketplace/orders/refunds/widget-refund-status": [
+        "./libs/orders/refunds/widget-refund-status/src/index.ts"
       ],
       "@marketplace/orders/returns/data-access": [
         "./libs/orders/returns/data-access/src/index.ts"
@@ -2942,6 +2996,19 @@
       ],
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/data-access": [
+        "./libs/selling/inventory/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/testing": [
+        "./libs/selling/inventory/testing/src/index.ts"
+      ],
+      "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
+      "@marketplace/selling/sales/data-access": [
+        "./libs/selling/sales/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/sales/testing": [
+        "./libs/selling/sales/testing/src/index.ts"
       ],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
       "@marketplace/server/markets": ["./libs/server/markets/src/index.ts"],

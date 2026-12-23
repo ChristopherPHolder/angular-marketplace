@@ -41,8 +41,8 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`search`](#search)                                         | Buying               |      11 |      13 |      28 |        73 |         96 |
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        78 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        78 |        117 |
-| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        74 |        103 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |        90 |        144 |
+| [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        103 |
+| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |        91 |        147 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
@@ -71,19 +71,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        88 |        264 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |         8 |            |
-| **Total**                                                   |                      | **404** | **469** | **414** | **2,302** |  **3,445** |
+| **Total**                                                   |                      | **404** | **469** | **414** | **2,305** |  **3,448** |
 
-These libraries import each other 27,719 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 27,810 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       446 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       295 | Presentational components                                                        |
+| `ui`          |       296 | Presentational components                                                        |
 | `data-access` |       316 | State and API calls                                                              |
 | `testing`     |       308 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       116 | Types and plain functions                                                        |
+| `util`        |       118 | Types and plain functions                                                        |
 | `server`      |       116 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 

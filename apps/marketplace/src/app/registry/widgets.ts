@@ -108,7 +108,9 @@ export const widgets: readonly WidgetDefinition[] = [
     {
       history: ['latest-order'],
       returns: ['return-eligibility'],
+      refunds: ['refund-status'],
       claims: ['claim-status'],
+      cancellations: ['cancel-button'],
     },
     () => import('./widgets/orders').then((m) => m.loads),
   ),
