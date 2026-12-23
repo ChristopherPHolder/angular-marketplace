@@ -1,0 +1,50 @@
+<h3>{{ payment() | paymentTitle }}</h3>
+<p class="muted">
+  {{ payment().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Reference' | text }}</dt>
+    <dd>{{ payment().reference }}</dd>
+    @if (payment().orderName !== undefined) {
+      <dt>{{ 'Order' | text }}</dt>
+      <dd>{{ payment().orderName }}</dd>
+    }
+    <dt>{{ 'Paid by' | text }}</dt>
+    <dd>{{ payment().payerName }}</dd>
+    <dt>{{ 'Shown as' | text }}</dt>
+    <dd>{{ payment().methodText }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Amount' | text }}</dt>
+    <dd>{{ payment().amount | money }}</dd>
+    @if (payment().refunded !== undefined) {
+      <dt>{{ 'Refunded' | text }}</dt>
+      <dd>{{ payment().refunded | money }}</dd>
+    }
+    <dt>{{ 'Risk' | text }}</dt>
+    <dd>{{ payment().risk | number }} %</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ words(PAYMENT_PURPOSE_OPTIONS, payment().purpose) | text }}</dd>
+    <dt>{{ 'Paid with' | text }}</dt>
+    <dd>{{ words(PAYMENT_METHOD_OPTIONS, payment().method) | text }}</dd>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>{{ payment().createdAt | date }}</dd>
+    @if (payment().settledAt !== undefined) {
+      <dt>{{ 'Settled' | text }}</dt>
+      <dd>{{ payment().settledAt | date }}</dd>
+    }
+  </dl>
+</details>

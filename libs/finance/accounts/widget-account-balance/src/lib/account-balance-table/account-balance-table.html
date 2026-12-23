@@ -1,0 +1,28 @@
+<ds-table-container [label]="options().title | text">
+  <table dsTable>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Account in the books' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Balance' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of ledgerAccounts(); track item.id) {
+        <tr>
+          <th scope="row">
+            <a
+              dsLink
+              [coreMarketLink]="'finance/accounts/ledger-account/' + item.id"
+              >{{ item | ledgerAccountTitle }}</a
+            >
+          </th>
+          <td><entity-ledger-account-label [ledgerAccount]="item" /></td>
+          <td>{{ item.balance | money }}</td>
+          <td>{{ item.kind | choice: kindOptions }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

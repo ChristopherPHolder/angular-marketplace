@@ -1,0 +1,50 @@
+<core-page-layout page="saleroom/today/saleroom-today">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Saleroom today"
+      intro="The next sale, and what is not ready for it yet."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (lot of list.value().items; track lot.id) {
+            <li><entity-lot-row [lot]="lot" /></li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="gavel"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'The evening before' | text }}</h2>
+      <p>
+        {{
+          'Check that every lot has a picture and every bidder is approved.'
+            | text
+        }}
+      </p>
+    </section>
+  </ng-template>
+</core-page-layout>

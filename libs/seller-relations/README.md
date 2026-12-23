@@ -1,0 +1,101 @@
+# seller-relations
+
+One library with these parts. Import each by its own path, such as `@marketplace/seller-relations/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Recruit sellers, bring them on and help them grow (home). The routes.
+- [home/feature-seller-portfolio](home/feature-seller-portfolio/README.md): Recruit sellers, bring them on and help them grow (home). The "seller portfolio" page.
+- [home/feature-seller-account-file](home/feature-seller-account-file/README.md): Recruit sellers, bring them on and help them grow (home). The "seller account file" page.
+- [home/feature-add-a-seller-lead](home/feature-add-a-seller-lead/README.md): Recruit sellers, bring them on and help them grow (home). The "add a seller lead" page.
+- [home/feature-seller-base](home/feature-seller-base/README.md): Recruit sellers, bring them on and help them grow (home). The "seller base" page.
+- [home/feature-assign-account-managers](home/feature-assign-account-managers/README.md): Recruit sellers, bring them on and help them grow (home). The "assign account managers" page.
+- [home/data-access](home/data-access/README.md): Recruit sellers, bring them on and help them grow (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Recruit sellers, bring them on and help them grow (home). Fakes and sample data for tests.
+- [recruitment/feature-shell](recruitment/feature-shell/README.md): Recruit sellers, bring them on and help them grow (recruitment). The routes.
+- [recruitment/feature-seller-prospects](recruitment/feature-seller-prospects/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "seller prospects" page.
+- [recruitment/feature-seller-prospect](recruitment/feature-seller-prospect/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "seller prospect" page.
+- [recruitment/feature-record-a-prospect](recruitment/feature-record-a-prospect/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "record a prospect" page.
+- [recruitment/feature-recruitment-funnel](recruitment/feature-recruitment-funnel/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "recruitment funnel" page.
+- [recruitment/feature-send-an-invitation-batch](recruitment/feature-send-an-invitation-batch/README.md): Recruit sellers, bring them on and help them grow (recruitment). The "send an invitation batch" page.
+- [recruitment/data-access](recruitment/data-access/README.md): Recruit sellers, bring them on and help them grow (recruitment). Loads, keeps and changes it.
+- [recruitment/testing](recruitment/testing/README.md): Recruit sellers, bring them on and help them grow (recruitment). Fakes and sample data for tests.
+- [onboarding-program/feature-shell](onboarding-program/feature-shell/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The routes.
+- [onboarding-program/feature-sellers-onboarding](onboarding-program/feature-sellers-onboarding/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The "sellers onboarding" page.
+- [onboarding-program/feature-onboarding-file](onboarding-program/feature-onboarding-file/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The "onboarding file" page.
+- [onboarding-program/feature-build-an-onboarding-checklist](onboarding-program/feature-build-an-onboarding-checklist/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The "build an onboarding checklist" page.
+- [onboarding-program/feature-onboarding-speed](onboarding-program/feature-onboarding-speed/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The "onboarding speed" page.
+- [onboarding-program/feature-unblock-a-seller](onboarding-program/feature-unblock-a-seller/README.md): Recruit sellers, bring them on and help them grow (onboarding program). The "unblock a seller" page.
+- [onboarding-program/data-access](onboarding-program/data-access/README.md): Recruit sellers, bring them on and help them grow (onboarding program). Loads, keeps and changes it.
+- [onboarding-program/testing](onboarding-program/testing/README.md): Recruit sellers, bring them on and help them grow (onboarding program). Fakes and sample data for tests.
+- [applications-review/feature-shell](applications-review/feature-shell/README.md): Recruit sellers, bring them on and help them grow (applications review). The routes.
+- [applications-review/feature-seller-applications](applications-review/feature-seller-applications/README.md): Recruit sellers, bring them on and help them grow (applications review). The "seller applications" page.
+- [applications-review/feature-seller-application](applications-review/feature-seller-application/README.md): Recruit sellers, bring them on and help them grow (applications review). The "seller application" page.
+- [applications-review/feature-decide-an-application](applications-review/feature-decide-an-application/README.md): Recruit sellers, bring them on and help them grow (applications review). The "decide an application" page.
+- [applications-review/feature-application-mix](applications-review/feature-application-mix/README.md): Recruit sellers, bring them on and help them grow (applications review). The "application mix" page.
+- [applications-review/feature-design-the-application](applications-review/feature-design-the-application/README.md): Recruit sellers, bring them on and help them grow (applications review). The "design the application" page.
+- [applications-review/data-access](applications-review/data-access/README.md): Recruit sellers, bring them on and help them grow (applications review). Loads, keeps and changes it.
+- [applications-review/testing](applications-review/testing/README.md): Recruit sellers, bring them on and help them grow (applications review). Fakes and sample data for tests.
+- [account-reviews/feature-shell](account-reviews/feature-shell/README.md): Recruit sellers, bring them on and help them grow (account reviews). The routes.
+- [account-reviews/feature-business-reviews](account-reviews/feature-business-reviews/README.md): Recruit sellers, bring them on and help them grow (account reviews). The "business reviews" page.
+- [account-reviews/feature-business-review](account-reviews/feature-business-review/README.md): Recruit sellers, bring them on and help them grow (account reviews). The "business review" page.
+- [account-reviews/feature-plan-a-business-review](account-reviews/feature-plan-a-business-review/README.md): Recruit sellers, bring them on and help them grow (account reviews). The "plan a business review" page.
+- [account-reviews/feature-review-coverage](account-reviews/feature-review-coverage/README.md): Recruit sellers, bring them on and help them grow (account reviews). The "review coverage" page.
+- [account-reviews/feature-agree-actions](account-reviews/feature-agree-actions/README.md): Recruit sellers, bring them on and help them grow (account reviews). The "agree actions" page.
+- [account-reviews/data-access](account-reviews/data-access/README.md): Recruit sellers, bring them on and help them grow (account reviews). Loads, keeps and changes it.
+- [account-reviews/testing](account-reviews/testing/README.md): Recruit sellers, bring them on and help them grow (account reviews). Fakes and sample data for tests.
+- [assortment-gaps/feature-shell](assortment-gaps/feature-shell/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The routes.
+- [assortment-gaps/feature-assortment-gaps](assortment-gaps/feature-assortment-gaps/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The "assortment gaps" page.
+- [assortment-gaps/feature-assortment-gap](assortment-gaps/feature-assortment-gap/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The "assortment gap" page.
+- [assortment-gaps/feature-request-sellers-for-a-gap](assortment-gaps/feature-request-sellers-for-a-gap/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The "request sellers for a gap" page.
+- [assortment-gaps/feature-demand-without-supply](assortment-gaps/feature-demand-without-supply/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The "demand without supply" page.
+- [assortment-gaps/feature-assign-a-gap](assortment-gaps/feature-assign-a-gap/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). The "assign a gap" page.
+- [assortment-gaps/data-access](assortment-gaps/data-access/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). Loads, keeps and changes it.
+- [assortment-gaps/testing](assortment-gaps/testing/README.md): Recruit sellers, bring them on and help them grow (assortment gaps). Fakes and sample data for tests.
+- [announcements-desk/feature-shell](announcements-desk/feature-shell/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The routes.
+- [announcements-desk/feature-seller-bulletins](announcements-desk/feature-seller-bulletins/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "seller bulletins" page.
+- [announcements-desk/feature-seller-bulletin](announcements-desk/feature-seller-bulletin/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "seller bulletin" page.
+- [announcements-desk/feature-write-a-seller-bulletin](announcements-desk/feature-write-a-seller-bulletin/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "write a seller bulletin" page.
+- [announcements-desk/feature-bulletin-reach](announcements-desk/feature-bulletin-reach/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "bulletin reach" page.
+- [announcements-desk/feature-target-sellers](announcements-desk/feature-target-sellers/README.md): Recruit sellers, bring them on and help them grow (announcements desk). The "target sellers" page.
+- [announcements-desk/data-access](announcements-desk/data-access/README.md): Recruit sellers, bring them on and help them grow (announcements desk). Loads, keeps and changes it.
+- [announcements-desk/testing](announcements-desk/testing/README.md): Recruit sellers, bring them on and help them grow (announcements desk). Fakes and sample data for tests.
+- [seller-tiers/feature-shell](seller-tiers/feature-shell/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The routes.
+- [seller-tiers/feature-seller-levels](seller-tiers/feature-seller-levels/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The "seller levels" page.
+- [seller-tiers/feature-seller-level](seller-tiers/feature-seller-level/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The "seller level" page.
+- [seller-tiers/feature-define-a-seller-level](seller-tiers/feature-define-a-seller-level/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The "define a seller level" page.
+- [seller-tiers/feature-level-distribution](seller-tiers/feature-level-distribution/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The "level distribution" page.
+- [seller-tiers/feature-grant-a-level-exception](seller-tiers/feature-grant-a-level-exception/README.md): Recruit sellers, bring them on and help them grow (seller tiers). The "grant a level exception" page.
+- [seller-tiers/data-access](seller-tiers/data-access/README.md): Recruit sellers, bring them on and help them grow (seller tiers). Loads, keeps and changes it.
+- [seller-tiers/testing](seller-tiers/testing/README.md): Recruit sellers, bring them on and help them grow (seller tiers). Fakes and sample data for tests.
+- [interventions/feature-shell](interventions/feature-shell/README.md): Recruit sellers, bring them on and help them grow (interventions). The routes.
+- [interventions/feature-seller-warnings](interventions/feature-seller-warnings/README.md): Recruit sellers, bring them on and help them grow (interventions). The "seller warnings" page.
+- [interventions/feature-seller-warning](interventions/feature-seller-warning/README.md): Recruit sellers, bring them on and help them grow (interventions). The "seller warning" page.
+- [interventions/feature-warn-a-seller](interventions/feature-warn-a-seller/README.md): Recruit sellers, bring them on and help them grow (interventions). The "warn a seller" page.
+- [interventions/feature-intervention-results](interventions/feature-intervention-results/README.md): Recruit sellers, bring them on and help them grow (interventions). The "intervention results" page.
+- [interventions/feature-lift-a-suspension](interventions/feature-lift-a-suspension/README.md): Recruit sellers, bring them on and help them grow (interventions). The "lift a suspension" page.
+- [interventions/data-access](interventions/data-access/README.md): Recruit sellers, bring them on and help them grow (interventions). Loads, keeps and changes it.
+- [interventions/testing](interventions/testing/README.md): Recruit sellers, bring them on and help them grow (interventions). Fakes and sample data for tests.
+- [seller-surveys/feature-shell](seller-surveys/feature-shell/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The routes.
+- [seller-surveys/feature-seller-surveys](seller-surveys/feature-seller-surveys/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The "seller surveys" page.
+- [seller-surveys/feature-seller-survey](seller-surveys/feature-seller-survey/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The "seller survey" page.
+- [seller-surveys/feature-ask-sellers](seller-surveys/feature-ask-sellers/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The "ask sellers" page.
+- [seller-surveys/feature-seller-sentiment](seller-surveys/feature-seller-sentiment/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The "seller sentiment" page.
+- [seller-surveys/feature-answer-seller-ideas](seller-surveys/feature-answer-seller-ideas/README.md): Recruit sellers, bring them on and help them grow (seller surveys). The "answer seller ideas" page.
+- [seller-surveys/data-access](seller-surveys/data-access/README.md): Recruit sellers, bring them on and help them grow (seller surveys). Loads, keeps and changes it.
+- [seller-surveys/testing](seller-surveys/testing/README.md): Recruit sellers, bring them on and help them grow (seller surveys). Fakes and sample data for tests.
+- [managed-services/feature-shell](managed-services/feature-shell/README.md): Recruit sellers, bring them on and help them grow (managed services). The routes.
+- [managed-services/feature-service-providers-for-sellers](managed-services/feature-service-providers-for-sellers/README.md): Recruit sellers, bring them on and help them grow (managed services). The "service providers for sellers" page.
+- [managed-services/feature-seller-service-provider](managed-services/feature-seller-service-provider/README.md): Recruit sellers, bring them on and help them grow (managed services). The "seller service provider" page.
+- [managed-services/feature-list-a-service-provider](managed-services/feature-list-a-service-provider/README.md): Recruit sellers, bring them on and help them grow (managed services). The "list a service provider" page.
+- [managed-services/feature-service-uptake](managed-services/feature-service-uptake/README.md): Recruit sellers, bring them on and help them grow (managed services). The "service uptake" page.
+- [managed-services/feature-match-a-seller-to-help](managed-services/feature-match-a-seller-to-help/README.md): Recruit sellers, bring them on and help them grow (managed services). The "match a seller to help" page.
+- [managed-services/data-access](managed-services/data-access/README.md): Recruit sellers, bring them on and help them grow (managed services). Loads, keeps and changes it.
+- [managed-services/testing](managed-services/testing/README.md): Recruit sellers, bring them on and help them grow (managed services). Fakes and sample data for tests.
+- [expansion/feature-shell](expansion/feature-shell/README.md): Recruit sellers, bring them on and help them grow (expansion). The routes.
+- [expansion/feature-cross-market-invitations](expansion/feature-cross-market-invitations/README.md): Recruit sellers, bring them on and help them grow (expansion). The "cross market invitations" page.
+- [expansion/feature-expansion-case](expansion/feature-expansion-case/README.md): Recruit sellers, bring them on and help them grow (expansion). The "expansion case" page.
+- [expansion/feature-invite-a-seller-to-a-market](expansion/feature-invite-a-seller-to-a-market/README.md): Recruit sellers, bring them on and help them grow (expansion). The "invite a seller to a market" page.
+- [expansion/feature-expansion-results](expansion/feature-expansion-results/README.md): Recruit sellers, bring them on and help them grow (expansion). The "expansion results" page.
+- [expansion/feature-copy-listings-to-a-market](expansion/feature-copy-listings-to-a-market/README.md): Recruit sellers, bring them on and help them grow (expansion). The "copy listings to a market" page.
+- [expansion/data-access](expansion/data-access/README.md): Recruit sellers, bring them on and help them grow (expansion). Loads, keeps and changes it.
+- [expansion/testing](expansion/testing/README.md): Recruit sellers, bring them on and help them grow (expansion). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

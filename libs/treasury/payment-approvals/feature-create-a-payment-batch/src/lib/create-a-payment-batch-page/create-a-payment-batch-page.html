@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/payment-approvals/create-a-payment-batch">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a payment batch"
+      intro="Gather due payments and send them for release."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The batch is waiting for approval."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/payment-approvals">{{
+          'Payments to release' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the batch"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

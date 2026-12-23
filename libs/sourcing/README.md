@@ -1,0 +1,101 @@
+# sourcing
+
+One library with these parts. Import each by its own path, such as `@marketplace/sourcing/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Find suppliers and make them compete (home). The routes.
+- [home/feature-sourcing-events](home/feature-sourcing-events/README.md): Find suppliers and make them compete (home). The "sourcing events" page.
+- [home/feature-sourcing-event](home/feature-sourcing-event/README.md): Find suppliers and make them compete (home). The "sourcing event" page.
+- [home/feature-start-a-sourcing-event](home/feature-start-a-sourcing-event/README.md): Find suppliers and make them compete (home). The "start a sourcing event" page.
+- [home/feature-sourcing-overview](home/feature-sourcing-overview/README.md): Find suppliers and make them compete (home). The "sourcing overview" page.
+- [home/feature-clone-a-sourcing-event](home/feature-clone-a-sourcing-event/README.md): Find suppliers and make them compete (home). The "clone a sourcing event" page.
+- [home/data-access](home/data-access/README.md): Find suppliers and make them compete (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Find suppliers and make them compete (home). Fakes and sample data for tests.
+- [requests-for-information/feature-shell](requests-for-information/feature-shell/README.md): Find suppliers and make them compete (requests for information). The routes.
+- [requests-for-information/feature-information-requests](requests-for-information/feature-information-requests/README.md): Find suppliers and make them compete (requests for information). The "information requests" page.
+- [requests-for-information/feature-information-request](requests-for-information/feature-information-request/README.md): Find suppliers and make them compete (requests for information). The "information request" page.
+- [requests-for-information/feature-write-an-information-request](requests-for-information/feature-write-an-information-request/README.md): Find suppliers and make them compete (requests for information). The "write an information request" page.
+- [requests-for-information/feature-response-rate](requests-for-information/feature-response-rate/README.md): Find suppliers and make them compete (requests for information). The "response rate" page.
+- [requests-for-information/feature-score-the-answers](requests-for-information/feature-score-the-answers/README.md): Find suppliers and make them compete (requests for information). The "score the answers" page.
+- [requests-for-information/data-access](requests-for-information/data-access/README.md): Find suppliers and make them compete (requests for information). Loads, keeps and changes it.
+- [requests-for-information/testing](requests-for-information/testing/README.md): Find suppliers and make them compete (requests for information). Fakes and sample data for tests.
+- [requests-for-proposal/feature-shell](requests-for-proposal/feature-shell/README.md): Find suppliers and make them compete (requests for proposal). The routes.
+- [requests-for-proposal/feature-proposal-requests](requests-for-proposal/feature-proposal-requests/README.md): Find suppliers and make them compete (requests for proposal). The "proposal requests" page.
+- [requests-for-proposal/feature-proposal-request](requests-for-proposal/feature-proposal-request/README.md): Find suppliers and make them compete (requests for proposal). The "proposal request" page.
+- [requests-for-proposal/feature-write-a-proposal-request](requests-for-proposal/feature-write-a-proposal-request/README.md): Find suppliers and make them compete (requests for proposal). The "write a proposal request" page.
+- [requests-for-proposal/feature-proposal-comparison](requests-for-proposal/feature-proposal-comparison/README.md): Find suppliers and make them compete (requests for proposal). The "proposal comparison" page.
+- [requests-for-proposal/feature-evaluate-a-proposal](requests-for-proposal/feature-evaluate-a-proposal/README.md): Find suppliers and make them compete (requests for proposal). The "evaluate a proposal" page.
+- [requests-for-proposal/data-access](requests-for-proposal/data-access/README.md): Find suppliers and make them compete (requests for proposal). Loads, keeps and changes it.
+- [requests-for-proposal/testing](requests-for-proposal/testing/README.md): Find suppliers and make them compete (requests for proposal). Fakes and sample data for tests.
+- [reverse-auctions/feature-shell](reverse-auctions/feature-shell/README.md): Find suppliers and make them compete (reverse auctions). The routes.
+- [reverse-auctions/feature-reverse-auctions](reverse-auctions/feature-reverse-auctions/README.md): Find suppliers and make them compete (reverse auctions). The "reverse auctions" page.
+- [reverse-auctions/feature-reverse-auction](reverse-auctions/feature-reverse-auction/README.md): Find suppliers and make them compete (reverse auctions). The "reverse auction" page.
+- [reverse-auctions/feature-set-up-a-reverse-auction](reverse-auctions/feature-set-up-a-reverse-auction/README.md): Find suppliers and make them compete (reverse auctions). The "set up a reverse auction" page.
+- [reverse-auctions/feature-auction-savings](reverse-auctions/feature-auction-savings/README.md): Find suppliers and make them compete (reverse auctions). The "auction savings" page.
+- [reverse-auctions/feature-invite-bidders-to-compete](reverse-auctions/feature-invite-bidders-to-compete/README.md): Find suppliers and make them compete (reverse auctions). The "invite bidders to compete" page.
+- [reverse-auctions/data-access](reverse-auctions/data-access/README.md): Find suppliers and make them compete (reverse auctions). Loads, keeps and changes it.
+- [reverse-auctions/testing](reverse-auctions/testing/README.md): Find suppliers and make them compete (reverse auctions). Fakes and sample data for tests.
+- [supplier-discovery/feature-shell](supplier-discovery/feature-shell/README.md): Find suppliers and make them compete (supplier discovery). The routes.
+- [supplier-discovery/feature-supplier-search-results](supplier-discovery/feature-supplier-search-results/README.md): Find suppliers and make them compete (supplier discovery). The "supplier search results" page.
+- [supplier-discovery/feature-supplier-candidate](supplier-discovery/feature-supplier-candidate/README.md): Find suppliers and make them compete (supplier discovery). The "supplier candidate" page.
+- [supplier-discovery/feature-describe-what-you-need](supplier-discovery/feature-describe-what-you-need/README.md): Find suppliers and make them compete (supplier discovery). The "describe what you need" page.
+- [supplier-discovery/feature-market-coverage](supplier-discovery/feature-market-coverage/README.md): Find suppliers and make them compete (supplier discovery). The "market coverage" page.
+- [supplier-discovery/feature-invite-a-candidate](supplier-discovery/feature-invite-a-candidate/README.md): Find suppliers and make them compete (supplier discovery). The "invite a candidate" page.
+- [supplier-discovery/data-access](supplier-discovery/data-access/README.md): Find suppliers and make them compete (supplier discovery). Loads, keeps and changes it.
+- [supplier-discovery/testing](supplier-discovery/testing/README.md): Find suppliers and make them compete (supplier discovery). Fakes and sample data for tests.
+- [qualification/feature-shell](qualification/feature-shell/README.md): Find suppliers and make them compete (qualification). The routes.
+- [qualification/feature-qualification-queue](qualification/feature-qualification-queue/README.md): Find suppliers and make them compete (qualification). The "qualification queue" page.
+- [qualification/feature-qualification-file](qualification/feature-qualification-file/README.md): Find suppliers and make them compete (qualification). The "qualification file" page.
+- [qualification/feature-send-a-qualification-questionnaire](qualification/feature-send-a-qualification-questionnaire/README.md): Find suppliers and make them compete (qualification). The "send a qualification questionnaire" page.
+- [qualification/feature-qualification-status](qualification/feature-qualification-status/README.md): Find suppliers and make them compete (qualification). The "qualification status" page.
+- [qualification/feature-approve-a-supplier-for-spend](qualification/feature-approve-a-supplier-for-spend/README.md): Find suppliers and make them compete (qualification). The "approve a supplier for spend" page.
+- [qualification/data-access](qualification/data-access/README.md): Find suppliers and make them compete (qualification). Loads, keeps and changes it.
+- [qualification/testing](qualification/testing/README.md): Find suppliers and make them compete (qualification). Fakes and sample data for tests.
+- [scorecards/feature-shell](scorecards/feature-shell/README.md): Find suppliers and make them compete (scorecards). The routes.
+- [scorecards/feature-supplier-scorecards](scorecards/feature-supplier-scorecards/README.md): Find suppliers and make them compete (scorecards). The "supplier scorecards" page.
+- [scorecards/feature-supplier-scorecard](scorecards/feature-supplier-scorecard/README.md): Find suppliers and make them compete (scorecards). The "supplier scorecard" page.
+- [scorecards/feature-rate-a-supplier](scorecards/feature-rate-a-supplier/README.md): Find suppliers and make them compete (scorecards). The "rate a supplier" page.
+- [scorecards/feature-scorecard-trends](scorecards/feature-scorecard-trends/README.md): Find suppliers and make them compete (scorecards). The "scorecard trends" page.
+- [scorecards/feature-plan-an-improvement](scorecards/feature-plan-an-improvement/README.md): Find suppliers and make them compete (scorecards). The "plan an improvement" page.
+- [scorecards/data-access](scorecards/data-access/README.md): Find suppliers and make them compete (scorecards). Loads, keeps and changes it.
+- [scorecards/testing](scorecards/testing/README.md): Find suppliers and make them compete (scorecards). Fakes and sample data for tests.
+- [awards/feature-shell](awards/feature-shell/README.md): Find suppliers and make them compete (awards). The routes.
+- [awards/feature-award-decisions](awards/feature-award-decisions/README.md): Find suppliers and make them compete (awards). The "award decisions" page.
+- [awards/feature-award-decision](awards/feature-award-decision/README.md): Find suppliers and make them compete (awards). The "award decision" page.
+- [awards/feature-propose-an-award](awards/feature-propose-an-award/README.md): Find suppliers and make them compete (awards). The "propose an award" page.
+- [awards/feature-award-savings](awards/feature-award-savings/README.md): Find suppliers and make them compete (awards). The "award savings" page.
+- [awards/feature-split-an-award](awards/feature-split-an-award/README.md): Find suppliers and make them compete (awards). The "split an award" page.
+- [awards/data-access](awards/data-access/README.md): Find suppliers and make them compete (awards). Loads, keeps and changes it.
+- [awards/testing](awards/testing/README.md): Find suppliers and make them compete (awards). Fakes and sample data for tests.
+- [category-plans/feature-shell](category-plans/feature-shell/README.md): Find suppliers and make them compete (category plans). The routes.
+- [category-plans/feature-category-plans](category-plans/feature-category-plans/README.md): Find suppliers and make them compete (category plans). The "category plans" page.
+- [category-plans/feature-category-plan](category-plans/feature-category-plan/README.md): Find suppliers and make them compete (category plans). The "category plan" page.
+- [category-plans/feature-draft-a-category-plan](category-plans/feature-draft-a-category-plan/README.md): Find suppliers and make them compete (category plans). The "draft a category plan" page.
+- [category-plans/feature-spend-by-category](category-plans/feature-spend-by-category/README.md): Find suppliers and make them compete (category plans). The "spend by category" page.
+- [category-plans/feature-review-a-category-plan](category-plans/feature-review-a-category-plan/README.md): Find suppliers and make them compete (category plans). The "review a category plan" page.
+- [category-plans/data-access](category-plans/data-access/README.md): Find suppliers and make them compete (category plans). Loads, keeps and changes it.
+- [category-plans/testing](category-plans/testing/README.md): Find suppliers and make them compete (category plans). Fakes and sample data for tests.
+- [supplier-portal/feature-shell](supplier-portal/feature-shell/README.md): Find suppliers and make them compete (supplier portal). The routes.
+- [supplier-portal/feature-orders-from-buyers](supplier-portal/feature-orders-from-buyers/README.md): Find suppliers and make them compete (supplier portal). The "orders from buyers" page.
+- [supplier-portal/feature-buyer-order](supplier-portal/feature-buyer-order/README.md): Find suppliers and make them compete (supplier portal). The "buyer order" page.
+- [supplier-portal/feature-confirm-a-buyer-order](supplier-portal/feature-confirm-a-buyer-order/README.md): Find suppliers and make them compete (supplier portal). The "confirm a buyer order" page.
+- [supplier-portal/feature-supplier-overview](supplier-portal/feature-supplier-overview/README.md): Find suppliers and make them compete (supplier portal). The "supplier overview" page.
+- [supplier-portal/feature-announce-a-shipment](supplier-portal/feature-announce-a-shipment/README.md): Find suppliers and make them compete (supplier portal). The "announce a shipment" page.
+- [supplier-portal/data-access](supplier-portal/data-access/README.md): Find suppliers and make them compete (supplier portal). Loads, keeps and changes it.
+- [supplier-portal/testing](supplier-portal/testing/README.md): Find suppliers and make them compete (supplier portal). Fakes and sample data for tests.
+- [supplier-changes/feature-shell](supplier-changes/feature-shell/README.md): Find suppliers and make them compete (supplier changes). The routes.
+- [supplier-changes/feature-change-requests](supplier-changes/feature-change-requests/README.md): Find suppliers and make them compete (supplier changes). The "change requests" page.
+- [supplier-changes/feature-change-request](supplier-changes/feature-change-request/README.md): Find suppliers and make them compete (supplier changes). The "change request" page.
+- [supplier-changes/feature-request-a-data-change](supplier-changes/feature-request-a-data-change/README.md): Find suppliers and make them compete (supplier changes). The "request a data change" page.
+- [supplier-changes/feature-change-volume](supplier-changes/feature-change-volume/README.md): Find suppliers and make them compete (supplier changes). The "change volume" page.
+- [supplier-changes/feature-verify-a-bank-change](supplier-changes/feature-verify-a-bank-change/README.md): Find suppliers and make them compete (supplier changes). The "verify a bank change" page.
+- [supplier-changes/data-access](supplier-changes/data-access/README.md): Find suppliers and make them compete (supplier changes). Loads, keeps and changes it.
+- [supplier-changes/testing](supplier-changes/testing/README.md): Find suppliers and make them compete (supplier changes). Fakes and sample data for tests.
+- [spend-analysis/feature-shell](spend-analysis/feature-shell/README.md): Find suppliers and make them compete (spend analysis). The routes.
+- [spend-analysis/feature-spend-records](spend-analysis/feature-spend-records/README.md): Find suppliers and make them compete (spend analysis). The "spend records" page.
+- [spend-analysis/feature-spend-breakdown](spend-analysis/feature-spend-breakdown/README.md): Find suppliers and make them compete (spend analysis). The "spend breakdown" page.
+- [spend-analysis/feature-upload-spend-data](spend-analysis/feature-upload-spend-data/README.md): Find suppliers and make them compete (spend analysis). The "upload spend data" page.
+- [spend-analysis/feature-spend-cube](spend-analysis/feature-spend-cube/README.md): Find suppliers and make them compete (spend analysis). The "spend cube" page.
+- [spend-analysis/feature-classify-spend](spend-analysis/feature-classify-spend/README.md): Find suppliers and make them compete (spend analysis). The "classify spend" page.
+- [spend-analysis/data-access](spend-analysis/data-access/README.md): Find suppliers and make them compete (spend analysis). Loads, keeps and changes it.
+- [spend-analysis/testing](spend-analysis/testing/README.md): Find suppliers and make them compete (spend analysis). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

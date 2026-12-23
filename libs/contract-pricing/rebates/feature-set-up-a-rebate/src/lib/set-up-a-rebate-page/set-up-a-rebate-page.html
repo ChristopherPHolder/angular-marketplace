@@ -1,0 +1,22 @@
+<core-page-layout page="contract-pricing/rebates/set-up-a-rebate">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set up a rebate"
+      intro="Reward a yearly volume with money back."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The program is ready. Sales count from the start date."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/rebates">{{
+          'Rebate programs' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Set it up" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

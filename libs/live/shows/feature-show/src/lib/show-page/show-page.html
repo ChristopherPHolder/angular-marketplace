@@ -1,0 +1,57 @@
+<core-page-layout page="live/shows/show" [context]="{ liveShowId: id() }">
+  @if (liveShow.hasValue()) {
+    @let shown = liveShow.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | liveShowTitle"
+        back="live/shows"
+        backLabel="Shows"
+        [cover]="shown.cover"
+      >
+        <entity-live-show-label state [liveShow]="shown" />
+        <entity-live-show-highlight summary [liveShow]="shown" />
+
+        <core-actions-menu [params]="{ liveShowId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <live-show-page-story [liveShow]="shown" />
+
+      <entity-live-show-inspector
+        [liveShow]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <live-show-page-facts [liveShow]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More live shows' | text }}</h2>
+        <core-arrangement even [label]="'More live shows' | text" small>
+          <entity-live-show-tile
+            *coreEach="let liveShow of others()"
+            [liveShow]="liveShow"
+            [link]="'live/shows/show/' + liveShow.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (liveShow.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="liveShow.error()"
+        (retry)="liveShow.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

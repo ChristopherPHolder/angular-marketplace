@@ -1,0 +1,101 @@
+# organization
+
+One library with these parts. Import each by its own path, such as `@marketplace/organization/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Run a buying company and its people (home). The routes.
+- [home/feature-company-accounts](home/feature-company-accounts/README.md): Run a buying company and its people (home). The "company accounts" page.
+- [home/feature-company-account](home/feature-company-account/README.md): Run a buying company and its people (home). The "company account" page.
+- [home/feature-register-a-subsidiary](home/feature-register-a-subsidiary/README.md): Run a buying company and its people (home). The "register a subsidiary" page.
+- [home/feature-organization-overview](home/feature-organization-overview/README.md): Run a buying company and its people (home). The "organization overview" page.
+- [home/feature-merge-two-accounts](home/feature-merge-two-accounts/README.md): Run a buying company and its people (home). The "merge two accounts" page.
+- [home/data-access](home/data-access/README.md): Run a buying company and its people (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Run a buying company and its people (home). Fakes and sample data for tests.
+- [units/feature-shell](units/feature-shell/README.md): Run a buying company and its people (units). The routes.
+- [units/feature-business-units](units/feature-business-units/README.md): Run a buying company and its people (units). The "business units" page.
+- [units/feature-business-unit](units/feature-business-unit/README.md): Run a buying company and its people (units). The "business unit" page.
+- [units/feature-add-a-business-unit](units/feature-add-a-business-unit/README.md): Run a buying company and its people (units). The "add a business unit" page.
+- [units/feature-organization-chart](units/feature-organization-chart/README.md): Run a buying company and its people (units). The "organization chart" page.
+- [units/feature-move-a-unit](units/feature-move-a-unit/README.md): Run a buying company and its people (units). The "move a unit" page.
+- [units/data-access](units/data-access/README.md): Run a buying company and its people (units). Loads, keeps and changes it.
+- [units/testing](units/testing/README.md): Run a buying company and its people (units). Fakes and sample data for tests.
+- [members/feature-shell](members/feature-shell/README.md): Run a buying company and its people (members). The routes.
+- [members/feature-company-members](members/feature-company-members/README.md): Run a buying company and its people (members). The "company members" page.
+- [members/feature-company-member](members/feature-company-member/README.md): Run a buying company and its people (members). The "company member" page.
+- [members/feature-invite-a-member](members/feature-invite-a-member/README.md): Run a buying company and its people (members). The "invite a member" page.
+- [members/feature-member-activity](members/feature-member-activity/README.md): Run a buying company and its people (members). The "member activity" page.
+- [members/feature-change-member-access](members/feature-change-member-access/README.md): Run a buying company and its people (members). The "change member access" page.
+- [members/data-access](members/data-access/README.md): Run a buying company and its people (members). Loads, keeps and changes it.
+- [members/testing](members/testing/README.md): Run a buying company and its people (members). Fakes and sample data for tests.
+- [roles/feature-shell](roles/feature-shell/README.md): Run a buying company and its people (roles). The routes.
+- [roles/feature-company-roles](roles/feature-company-roles/README.md): Run a buying company and its people (roles). The "company roles" page.
+- [roles/feature-company-role](roles/feature-company-role/README.md): Run a buying company and its people (roles). The "company role" page.
+- [roles/feature-create-a-company-role](roles/feature-create-a-company-role/README.md): Run a buying company and its people (roles). The "create a company role" page.
+- [roles/feature-permission-coverage](roles/feature-permission-coverage/README.md): Run a buying company and its people (roles). The "permission coverage" page.
+- [roles/feature-assign-a-role-in-bulk](roles/feature-assign-a-role-in-bulk/README.md): Run a buying company and its people (roles). The "assign a role in bulk" page.
+- [roles/data-access](roles/data-access/README.md): Run a buying company and its people (roles). Loads, keeps and changes it.
+- [roles/testing](roles/testing/README.md): Run a buying company and its people (roles). Fakes and sample data for tests.
+- [approval-rules/feature-shell](approval-rules/feature-shell/README.md): Run a buying company and its people (approval rules). The routes.
+- [approval-rules/feature-approval-rules](approval-rules/feature-approval-rules/README.md): Run a buying company and its people (approval rules). The "approval rules" page.
+- [approval-rules/feature-approval-rule](approval-rules/feature-approval-rule/README.md): Run a buying company and its people (approval rules). The "approval rule" page.
+- [approval-rules/feature-write-an-approval-rule](approval-rules/feature-write-an-approval-rule/README.md): Run a buying company and its people (approval rules). The "write an approval rule" page.
+- [approval-rules/feature-approval-paths](approval-rules/feature-approval-paths/README.md): Run a buying company and its people (approval rules). The "approval paths" page.
+- [approval-rules/feature-test-an-approval-rule](approval-rules/feature-test-an-approval-rule/README.md): Run a buying company and its people (approval rules). The "test an approval rule" page.
+- [approval-rules/data-access](approval-rules/data-access/README.md): Run a buying company and its people (approval rules). Loads, keeps and changes it.
+- [approval-rules/testing](approval-rules/testing/README.md): Run a buying company and its people (approval rules). Fakes and sample data for tests.
+- [spending-limits/feature-shell](spending-limits/feature-shell/README.md): Run a buying company and its people (spending limits). The routes.
+- [spending-limits/feature-spending-limits](spending-limits/feature-spending-limits/README.md): Run a buying company and its people (spending limits). The "spending limits" page.
+- [spending-limits/feature-spending-limit](spending-limits/feature-spending-limit/README.md): Run a buying company and its people (spending limits). The "spending limit" page.
+- [spending-limits/feature-set-a-spending-limit](spending-limits/feature-set-a-spending-limit/README.md): Run a buying company and its people (spending limits). The "set a spending limit" page.
+- [spending-limits/feature-limit-usage](spending-limits/feature-limit-usage/README.md): Run a buying company and its people (spending limits). The "limit usage" page.
+- [spending-limits/feature-request-a-higher-limit](spending-limits/feature-request-a-higher-limit/README.md): Run a buying company and its people (spending limits). The "request a higher limit" page.
+- [spending-limits/data-access](spending-limits/data-access/README.md): Run a buying company and its people (spending limits). Loads, keeps and changes it.
+- [spending-limits/testing](spending-limits/testing/README.md): Run a buying company and its people (spending limits). Fakes and sample data for tests.
+- [delegations/feature-shell](delegations/feature-shell/README.md): Run a buying company and its people (delegations). The routes.
+- [delegations/feature-delegations](delegations/feature-delegations/README.md): Run a buying company and its people (delegations). The "delegations" page.
+- [delegations/feature-delegation](delegations/feature-delegation/README.md): Run a buying company and its people (delegations). The "delegation" page.
+- [delegations/feature-hand-over-approvals](delegations/feature-hand-over-approvals/README.md): Run a buying company and its people (delegations). The "hand over approvals" page.
+- [delegations/feature-delegation-calendar](delegations/feature-delegation-calendar/README.md): Run a buying company and its people (delegations). The "delegation calendar" page.
+- [delegations/feature-end-a-delegation](delegations/feature-end-a-delegation/README.md): Run a buying company and its people (delegations). The "end a delegation" page.
+- [delegations/data-access](delegations/data-access/README.md): Run a buying company and its people (delegations). Loads, keeps and changes it.
+- [delegations/testing](delegations/testing/README.md): Run a buying company and its people (delegations). Fakes and sample data for tests.
+- [payment-terms/feature-shell](payment-terms/feature-shell/README.md): Run a buying company and its people (payment terms). The routes.
+- [payment-terms/feature-payment-terms](payment-terms/feature-payment-terms/README.md): Run a buying company and its people (payment terms). The "payment terms" page.
+- [payment-terms/feature-payment-term](payment-terms/feature-payment-term/README.md): Run a buying company and its people (payment terms). The "payment term" page.
+- [payment-terms/feature-request-payment-terms](payment-terms/feature-request-payment-terms/README.md): Run a buying company and its people (payment terms). The "request payment terms" page.
+- [payment-terms/feature-credit-overview](payment-terms/feature-credit-overview/README.md): Run a buying company and its people (payment terms). The "credit overview" page.
+- [payment-terms/feature-submit-credit-documents](payment-terms/feature-submit-credit-documents/README.md): Run a buying company and its people (payment terms). The "submit credit documents" page.
+- [payment-terms/data-access](payment-terms/data-access/README.md): Run a buying company and its people (payment terms). Loads, keeps and changes it.
+- [payment-terms/testing](payment-terms/testing/README.md): Run a buying company and its people (payment terms). Fakes and sample data for tests.
+- [tax-exemptions/feature-shell](tax-exemptions/feature-shell/README.md): Run a buying company and its people (tax exemptions). The routes.
+- [tax-exemptions/feature-exemption-certificates](tax-exemptions/feature-exemption-certificates/README.md): Run a buying company and its people (tax exemptions). The "exemption certificates" page.
+- [tax-exemptions/feature-exemption-certificate](tax-exemptions/feature-exemption-certificate/README.md): Run a buying company and its people (tax exemptions). The "exemption certificate" page.
+- [tax-exemptions/feature-upload-a-certificate](tax-exemptions/feature-upload-a-certificate/README.md): Run a buying company and its people (tax exemptions). The "upload a certificate" page.
+- [tax-exemptions/feature-exemption-coverage](tax-exemptions/feature-exemption-coverage/README.md): Run a buying company and its people (tax exemptions). The "exemption coverage" page.
+- [tax-exemptions/feature-renew-a-certificate](tax-exemptions/feature-renew-a-certificate/README.md): Run a buying company and its people (tax exemptions). The "renew a certificate" page.
+- [tax-exemptions/data-access](tax-exemptions/data-access/README.md): Run a buying company and its people (tax exemptions). Loads, keeps and changes it.
+- [tax-exemptions/testing](tax-exemptions/testing/README.md): Run a buying company and its people (tax exemptions). Fakes and sample data for tests.
+- [account-contacts/feature-shell](account-contacts/feature-shell/README.md): Run a buying company and its people (account contacts). The routes.
+- [account-contacts/feature-account-contacts](account-contacts/feature-account-contacts/README.md): Run a buying company and its people (account contacts). The "account contacts" page.
+- [account-contacts/feature-account-contact](account-contacts/feature-account-contact/README.md): Run a buying company and its people (account contacts). The "account contact" page.
+- [account-contacts/feature-add-a-contact](account-contacts/feature-add-a-contact/README.md): Run a buying company and its people (account contacts). The "add a contact" page.
+- [account-contacts/feature-relationship-overview](account-contacts/feature-relationship-overview/README.md): Run a buying company and its people (account contacts). The "relationship overview" page.
+- [account-contacts/feature-message-an-account-team](account-contacts/feature-message-an-account-team/README.md): Run a buying company and its people (account contacts). The "message an account team" page.
+- [account-contacts/data-access](account-contacts/data-access/README.md): Run a buying company and its people (account contacts). Loads, keeps and changes it.
+- [account-contacts/testing](account-contacts/testing/README.md): Run a buying company and its people (account contacts). Fakes and sample data for tests.
+- [standing-instructions/feature-shell](standing-instructions/feature-shell/README.md): Run a buying company and its people (standing instructions). The routes.
+- [standing-instructions/feature-standing-instructions](standing-instructions/feature-standing-instructions/README.md): Run a buying company and its people (standing instructions). The "standing instructions" page.
+- [standing-instructions/feature-standing-instruction](standing-instructions/feature-standing-instruction/README.md): Run a buying company and its people (standing instructions). The "standing instruction" page.
+- [standing-instructions/feature-add-an-instruction](standing-instructions/feature-add-an-instruction/README.md): Run a buying company and its people (standing instructions). The "add an instruction" page.
+- [standing-instructions/feature-instruction-coverage](standing-instructions/feature-instruction-coverage/README.md): Run a buying company and its people (standing instructions). The "instruction coverage" page.
+- [standing-instructions/feature-change-packing-rules](standing-instructions/feature-change-packing-rules/README.md): Run a buying company and its people (standing instructions). The "change packing rules" page.
+- [standing-instructions/data-access](standing-instructions/data-access/README.md): Run a buying company and its people (standing instructions). Loads, keeps and changes it.
+- [standing-instructions/testing](standing-instructions/testing/README.md): Run a buying company and its people (standing instructions). Fakes and sample data for tests.
+- [account-documents/feature-shell](account-documents/feature-shell/README.md): Run a buying company and its people (account documents). The routes.
+- [account-documents/feature-company-documents](account-documents/feature-company-documents/README.md): Run a buying company and its people (account documents). The "company documents" page.
+- [account-documents/feature-company-document](account-documents/feature-company-document/README.md): Run a buying company and its people (account documents). The "company document" page.
+- [account-documents/feature-file-a-company-document](account-documents/feature-file-a-company-document/README.md): Run a buying company and its people (account documents). The "file a company document" page.
+- [account-documents/feature-document-completeness](account-documents/feature-document-completeness/README.md): Run a buying company and its people (account documents). The "document completeness" page.
+- [account-documents/feature-request-a-document](account-documents/feature-request-a-document/README.md): Run a buying company and its people (account documents). The "request a document" page.
+- [account-documents/data-access](account-documents/data-access/README.md): Run a buying company and its people (account documents). Loads, keeps and changes it.
+- [account-documents/testing](account-documents/testing/README.md): Run a buying company and its people (account documents). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

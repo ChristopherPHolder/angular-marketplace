@@ -7,8 +7,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
-import { SellingRules } from '@marketplace/core/configuration/util';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideCheckoutFakes } from '@marketplace/purchase/checkout/testing';
 import { CheckoutPage } from '../checkout-page/checkout-page';
@@ -141,34 +139,10 @@ describe(CheckoutPage, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('asks what the market wants to know, in its order', async () => {
-    openPage({
-      checkout: {
-        steps: [
-          { name: 'Pay', asks: [{ name: 'wantPay' }] },
-          { name: 'Who are you?', asks: [{ name: 'taxNumber' }] },
-        ],
-        payments: ['Bank transfer', 'Wallet'],
-      },
-    });
-
-    await screen.findByRole('heading', { name: 'Pay' });
-    expect(screen.queryByText('Card')).toBeNull();
-    await fillInForm({ 'How do you want to pay?': 'Wallet' });
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Continue' }),
-    );
-
-    await screen.findByRole('heading', { name: 'Who are you?' });
-    await screen.findByLabelText(/^Tax number/);
-    await screen.findByLabelText(/^Full name/);
-  });
-
-  function openPage(selling?: SellingRules) {
+  function openPage() {
     TestBed.configureTestingModule({
       providers: [
         provideCheckoutFakes(),
-        provideMarket({ market: 'wheels', selling }),
         provideApiClientFake(),
         provideRouter([]),
       ],

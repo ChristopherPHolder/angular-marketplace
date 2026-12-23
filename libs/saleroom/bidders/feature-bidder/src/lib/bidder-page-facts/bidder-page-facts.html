@@ -1,0 +1,36 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = bidder();
+<dl>
+  <div>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>
+      <span>{{ shown.userName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Auction' | text }}</dt>
+    <dd>
+      <span>{{ shown.saleName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ shown.way | choice: wayOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ shown.bids | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Lots won' | text }}</dt>
+    <dd>{{ shown.won | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Registered' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.registeredAt">{{
+        shown.registeredAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

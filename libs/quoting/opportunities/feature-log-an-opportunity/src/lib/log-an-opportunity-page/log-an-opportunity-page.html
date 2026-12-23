@@ -1,0 +1,22 @@
+<core-page-layout page="quoting/opportunities/log-an-opportunity">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Log an opportunity"
+      intro="Write down a lead before it gets lost."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Logged. It appears in your forecast."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/opportunities">{{
+          'Sales opportunities' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Log it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

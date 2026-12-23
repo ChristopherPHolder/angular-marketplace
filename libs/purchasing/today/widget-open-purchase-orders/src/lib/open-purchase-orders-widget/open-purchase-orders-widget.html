@@ -1,0 +1,32 @@
+@if (purchaseOrders.hasValue()) {
+  @if (!purchaseOrders.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is on order' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('detailed-rows') {
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-purchase-order-row
+            *coreEach="let purchaseOrder of purchaseOrders.value().items"
+            [purchaseOrder]="purchaseOrder"
+          />
+        </core-arrangement>
+      }
+      @default {
+        <purchasing-open-purchase-orders-table
+          [options]="options"
+          [purchaseOrders]="purchaseOrders.value().items"
+        />
+      }
+    }
+  }
+} @else if (purchaseOrders.error()) {
+  <core-error-message
+    message="We couldn’t load the purchase orders"
+    (retry)="purchaseOrders.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

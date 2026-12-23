@@ -37,7 +37,7 @@ describe(OwnershipTimelineWidget, () => {
     mountOwnershipTimeline({ design: 'table' });
 
     expect(await screen.findAllByRole('columnheader')).toHaveLength(3);
-    expect(screen.getAllByRole('row')).toHaveLength(4);
+    await expect.poll(() => screen.getAllByRole('row').length).toBe(4);
   });
 
   it('disappears when there is nothing to show', async () => {

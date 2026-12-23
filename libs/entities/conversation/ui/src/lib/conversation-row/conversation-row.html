@@ -1,0 +1,37 @@
+<span class="mark icon"><ds-icon name="message" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      conversation() | conversationTitle
+    }}</a>
+  } @else {
+    <span>{{ conversation() | conversationTitle }}</span>
+  }
+  <span class="subtitle">{{ conversation().withName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Unread' | text }}</dt>
+    <dd>{{ conversation().unread | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Last message' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="conversation().lastMessageAt">{{
+        conversation().lastMessageAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-conversation-label [conversation]="conversation()" />
+</div>
+<ng-content select="[slot=actions]" />

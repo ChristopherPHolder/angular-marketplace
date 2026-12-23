@@ -1,0 +1,25 @@
+@if (tasks.hasValue()) {
+  @if (!tasks.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing waits for approval' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-task-card
+        *coreEach="let task of tasks.value().items"
+        [task]="task"
+      />
+    </core-arrangement>
+  }
+} @else if (tasks.error()) {
+  <core-error-message
+    message="We couldn’t load the tasks"
+    (retry)="tasks.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

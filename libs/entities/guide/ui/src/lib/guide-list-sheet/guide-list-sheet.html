@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Guides' | text
+      }}
+      ·
+      {{
+        guides().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Guide' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Reading time' | text }}</th>
+        <th scope="col">{{ 'Starts' | text }}</th>
+        <th scope="col">{{ 'Views' | text }}</th>
+        <th scope="col">{{ 'Published' | text }}</th>
+        <th scope="col">{{ 'Title' | text }}</th>
+        <th scope="col">{{ 'Topic' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of guides(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | guideTitle }}</th>
+          <td>{{ words(GUIDE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.minutes | number }}</td>
+          <td>
+            @if (one.startsAt !== undefined) {
+              {{ one.startsAt | date }}
+            }
+          </td>
+          <td>{{ one.views | number }}</td>
+          <td>
+            @if (one.publishedAt !== undefined) {
+              {{ one.publishedAt | date }}
+            }
+          </td>
+          <td>{{ one.title }}</td>
+          <td>{{ one.topic }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().minutes | number }}</td>
+        <td></td>
+        <td>{{ sums().views | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,44 @@
+<h3>{{ collection() | collectionTitle }}</h3>
+<p class="muted">
+  {{ collection().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ collection().name }}</dd>
+    @if (collection().description !== undefined) {
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ collection().description }}</dd>
+    }
+    <dt>{{ 'Picked by' | text }}</dt>
+    <dd>{{ collection().curator }}</dd>
+    <dt>{{ 'Listings' | text }}</dt>
+    <dd>
+      @for (word of collection().listingIds; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Followers' | text }}</dt>
+    <dd>{{ collection().followers | number }}</dd>
+    <dt>{{ 'On the home page' | text }}</dt>
+    <dd>{{ (collection().featured ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(COLLECTION_KIND_OPTIONS, collection().kind) | text }}</dd>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ collection().updatedAt | date }}</dd>
+  </dl>
+</details>

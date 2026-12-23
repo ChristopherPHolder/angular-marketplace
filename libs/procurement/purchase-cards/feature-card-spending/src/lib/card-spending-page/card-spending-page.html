@@ -1,0 +1,57 @@
+<core-page-layout page="procurement/purchase-cards/card-spending">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Card spending"
+      intro="Where card money goes, month by month."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (payment of list.value().items; track payment.id) {
+            <li>
+              <entity-payment-row
+                [payment]="payment"
+                [link]="
+                  'procurement/purchase-cards/purchase-card/' + payment.id
+                "
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="credit-card"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Receipts' | text }}</h2>
+      <p>
+        {{
+          'Add them within two weeks, while you still have the paper.' | text
+        }}
+      </p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

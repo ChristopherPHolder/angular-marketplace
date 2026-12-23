@@ -1,0 +1,27 @@
+@if (suppliers.hasValue()) {
+  @if (!suppliers.value().items.length) {
+    <ds-empty-state
+      [heading]="'No supplier is approved yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="truck" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ suppliers.value().items[0] | supplierTitle }}</h2>
+
+        <a dsButton size="large" [coreMarketLink]="'purchasing/suppliers'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (suppliers.error()) {
+  <core-error-message
+    message="We couldn’t load the suppliers"
+    (retry)="suppliers.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

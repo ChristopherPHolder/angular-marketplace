@@ -1,0 +1,29 @@
+<core-page-layout
+  page="warehouse/packing/pack-an-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pack an order"
+      intro="Check every line before you close the box."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Packed. The label is ready to print."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="warehouse/packing">{{
+          'Orders to pack' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Close the parcel"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

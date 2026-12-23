@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="package" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{
+          stockItem() | stockItemTitle
+        }}</a>
+      } @else {
+        <span>{{ stockItem() | stockItemTitle }}</span>
+      }
+      <span class="subtitle">{{ stockItem().placeName }}</span>
+    </div>
+    <entity-stock-item-label [stockItem]="stockItem()" />
+  </div>
+  <entity-stock-item-highlight [stockItem]="stockItem()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Updated' | text }}
+      <time [attr.datetime]="stockItem().updatedAt">{{
+        stockItem().updatedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

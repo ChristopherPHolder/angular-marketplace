@@ -1,0 +1,57 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Tills' | text
+      }}
+      ·
+      {{
+        tills().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Till' | text }}</th>
+        <th scope="col">{{ 'Change at the start' | text }}</th>
+        <th scope="col">{{ 'Opened' | text }}</th>
+        <th scope="col">{{ 'Should be in it' | text }}</th>
+        <th scope="col">{{ 'Counted' | text }}</th>
+        <th scope="col">{{ 'Sales today' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of tills(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | tillTitle }}</th>
+          <td>{{ one.float | money }}</td>
+          <td>
+            @if (one.openedAt !== undefined) {
+              {{ one.openedAt | date }}
+            }
+          </td>
+          <td>{{ one.expected | money }}</td>
+          <td>
+            @if (one.counted !== undefined) {
+              {{ one.counted | money }}
+            }
+          </td>
+          <td>{{ one.sales | number }}</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().float, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().expected, currency: currency() } | money }}</td>
+        <td>{{ { amount: sums().counted, currency: currency() } | money }}</td>
+        <td>{{ sums().sales | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,71 @@
+<core-page-layout
+  page="facilities/building-incidents/building-incident"
+  [context]="{ incidentId: id() }"
+>
+  @if (incident.hasValue()) {
+    @let shown = incident.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | incidentTitle"
+        back="facilities/building-incidents"
+        backLabel="Building incidents"
+      >
+        <entity-incident-label state [incident]="shown" />
+        <entity-incident-highlight summary [incident]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ incidentId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <facilities-building-incident-page-story [incident]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-incident-inspector
+        [incident]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <facilities-building-incident-page-facts [incident]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More incidents' | text }}</h2>
+        <core-arrangement even [label]="'More incidents' | text" small>
+          <entity-incident-tile
+            *coreEach="let incident of others()"
+            [incident]="incident"
+            [link]="
+              'facilities/building-incidents/building-incident/' + incident.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (incident.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="incident.error()"
+        (retry)="incident.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

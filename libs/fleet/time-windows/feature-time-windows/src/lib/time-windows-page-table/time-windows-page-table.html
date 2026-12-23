@@ -1,0 +1,52 @@
+<ds-table-container [label]="'Time windows' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="day">{{ 'Day' | text }}</th>
+        <th dsSortHeader="from">{{ 'From' | text }}</th>
+        <th dsSortHeader="until">{{ 'Until' | text }}</th>
+        <th dsSortHeader="deliveries" data-numeric>
+          {{ 'Deliveries' | text }}
+        </th>
+        <th dsSortHeader="open">{{ 'Open' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.day }}</th>
+          <td [attr.data-label]="'From' | text">{{ row.from }}</td>
+          <td [attr.data-label]="'Until' | text">{{ row.until }}</td>
+          <td [attr.data-label]="'Deliveries' | text" data-numeric>
+            {{ row.deliveries | number }}
+          </td>
+          <td [attr.data-label]="'Open' | text">
+            <ds-switch
+              [checked]="row.open"
+              [disabled]="!canEdit()"
+              [label]="row.day + ': ' + ('Open' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.day }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

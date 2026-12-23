@@ -1,0 +1,25 @@
+<core-page-layout
+  page="seller-success/growth-advisor/dismiss-suggestions"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Dismiss suggestions"
+      intro="Hide advice that does not fit your shop."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We will not suggest these again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-success/growth-advisor">{{
+          'Growth opportunities' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Dismiss" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

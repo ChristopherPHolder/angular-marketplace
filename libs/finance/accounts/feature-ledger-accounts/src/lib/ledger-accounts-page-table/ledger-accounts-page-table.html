@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Ledger accounts' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Account in the books' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="balance" data-numeric>{{ 'Balance' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="entries" data-numeric>{{ 'Entries' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (ledgerAccount of items(); track ledgerAccount.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(ledgerAccount.id)"
+              [label]="ledgerAccount | ledgerAccountTitle"
+              (checkedChange)="choose(ledgerAccount.id)"
+            />
+          </td>
+          <th scope="row">
+            <finance-ledger-accounts-page-item
+              [ledgerAccount]="ledgerAccount"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-ledger-account-label [ledgerAccount]="ledgerAccount" />
+          </td>
+          <td [attr.data-label]="'Balance' | text" data-numeric>
+            {{ ledgerAccount.balance | money }}
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ ledgerAccount.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Entries' | text" data-numeric>
+            {{ ledgerAccount.entries | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

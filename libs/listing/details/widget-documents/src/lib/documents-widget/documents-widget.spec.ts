@@ -38,7 +38,7 @@ describe(DocumentsWidget, () => {
     mountDocuments({ design: 'table' });
 
     expect(await screen.findAllByRole('columnheader')).toHaveLength(3);
-    expect(screen.getAllByRole('row')).toHaveLength(5);
+    await expect.poll(() => screen.getAllByRole('row').length).toBe(5);
   });
 
   it('disappears when there is nothing to show', async () => {

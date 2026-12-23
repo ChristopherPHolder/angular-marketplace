@@ -1,0 +1,30 @@
+<core-page-layout page="earnings/payouts/payout-account">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Payout account"
+      intro="Where your money goes."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'Saved. We send one cent to check it.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the account"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

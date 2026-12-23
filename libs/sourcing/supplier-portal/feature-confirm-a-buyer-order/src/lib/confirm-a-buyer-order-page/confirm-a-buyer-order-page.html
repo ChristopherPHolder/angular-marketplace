@@ -1,0 +1,22 @@
+<core-page-layout page="sourcing/supplier-portal/confirm-a-buyer-order">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Confirm a buyer order"
+      intro="Accept the order, or say what you can change."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Confirmed. The buyer is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/supplier-portal">{{
+          'Orders from buyers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Confirm it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

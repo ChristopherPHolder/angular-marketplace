@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Suspect reviews' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Review' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="writtenAt">{{ 'Written' | text }}</th>
+        <th dsSortHeader="rating" data-numeric>{{ 'Rating' | text }}</th>
+        <th dsSortHeader="helpful" data-numeric>
+          {{ 'Found helpful' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (review of items(); track review.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(review.id)"
+              [label]="review | reviewTitle"
+              (checkedChange)="choose(review.id)"
+            />
+          </td>
+          <th scope="row">
+            <trust-safety-suspect-reviews-page-item [review]="review" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-review-label [review]="review" />
+          </td>
+          <td [attr.data-label]="'Written' | text">
+            <time [attr.datetime]="review.writtenAt">{{
+              review.writtenAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Rating' | text" data-numeric>
+            {{ review.rating | number }} / 5
+          </td>
+          <td [attr.data-label]="'Found helpful' | text" data-numeric>
+            {{ review.helpful | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

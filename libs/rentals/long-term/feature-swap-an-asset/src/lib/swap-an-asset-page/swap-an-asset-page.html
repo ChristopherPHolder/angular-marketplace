@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/long-term/swap-an-asset">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Swap an asset"
+      intro="Replace the asset in a running agreement with another one."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We arrange the exchange and tell you the day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/long-term">{{
+          'Rental agreements' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Request the swap"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

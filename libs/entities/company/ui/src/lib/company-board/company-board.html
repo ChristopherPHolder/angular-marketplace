@@ -1,0 +1,37 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | companyTitle
+                }}</a>
+              } @else {
+                <span>{{ one | companyTitle }}</span>
+              }
+            </strong>
+
+            <span class="muted"
+              >{{ 'Industry' | text }}:
+              {{ words(COMPANY_INDUSTRY_OPTIONS, one.industry) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'With us since' | text }}: {{ one.since | date }}</span
+            >
+            <span class="muted">{{ 'Name' | text }}: {{ one.name }}</span>
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No companies here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

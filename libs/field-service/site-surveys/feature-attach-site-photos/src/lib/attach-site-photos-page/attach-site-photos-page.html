@@ -1,0 +1,22 @@
+<core-page-layout page="field-service/site-surveys/attach-site-photos">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Attach site photos"
+      intro="Pictures tell the installer what words cannot."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The photos are with the survey."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/site-surveys">{{
+          'Site surveys' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Attach them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

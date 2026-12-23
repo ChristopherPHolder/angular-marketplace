@@ -1,0 +1,101 @@
+# field-service
+
+One library with these parts. Import each by its own path, such as `@marketplace/field-service/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Send someone to install, fix or set up (home). The routes.
+- [home/feature-service-visits](home/feature-service-visits/README.md): Send someone to install, fix or set up (home). The "service visits" page.
+- [home/feature-service-visit](home/feature-service-visit/README.md): Send someone to install, fix or set up (home). The "service visit" page.
+- [home/feature-request-a-visit](home/feature-request-a-visit/README.md): Send someone to install, fix or set up (home). The "request a visit" page.
+- [home/feature-visits-overview](home/feature-visits-overview/README.md): Send someone to install, fix or set up (home). The "visits overview" page.
+- [home/feature-reschedule-visits](home/feature-reschedule-visits/README.md): Send someone to install, fix or set up (home). The "reschedule visits" page.
+- [home/data-access](home/data-access/README.md): Send someone to install, fix or set up (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Send someone to install, fix or set up (home). Fakes and sample data for tests.
+- [dispatch/feature-shell](dispatch/feature-shell/README.md): Send someone to install, fix or set up (dispatch). The routes.
+- [dispatch/feature-dispatch-board](dispatch/feature-dispatch-board/README.md): Send someone to install, fix or set up (dispatch). The "dispatch board" page.
+- [dispatch/feature-dispatch-slot](dispatch/feature-dispatch-slot/README.md): Send someone to install, fix or set up (dispatch). The "dispatch slot" page.
+- [dispatch/feature-assign-a-visit](dispatch/feature-assign-a-visit/README.md): Send someone to install, fix or set up (dispatch). The "assign a visit" page.
+- [dispatch/feature-dispatch-load](dispatch/feature-dispatch-load/README.md): Send someone to install, fix or set up (dispatch). The "dispatch load" page.
+- [dispatch/feature-swap-technicians](dispatch/feature-swap-technicians/README.md): Send someone to install, fix or set up (dispatch). The "swap technicians" page.
+- [dispatch/data-access](dispatch/data-access/README.md): Send someone to install, fix or set up (dispatch). Loads, keeps and changes it.
+- [dispatch/testing](dispatch/testing/README.md): Send someone to install, fix or set up (dispatch). Fakes and sample data for tests.
+- [technicians/feature-shell](technicians/feature-shell/README.md): Send someone to install, fix or set up (technicians). The routes.
+- [technicians/feature-technicians](technicians/feature-technicians/README.md): Send someone to install, fix or set up (technicians). The "technicians" page.
+- [technicians/feature-technician-profile](technicians/feature-technician-profile/README.md): Send someone to install, fix or set up (technicians). The "technician profile" page.
+- [technicians/feature-add-a-technician](technicians/feature-add-a-technician/README.md): Send someone to install, fix or set up (technicians). The "add a technician" page.
+- [technicians/feature-skill-coverage](technicians/feature-skill-coverage/README.md): Send someone to install, fix or set up (technicians). The "skill coverage" page.
+- [technicians/feature-record-a-certification](technicians/feature-record-a-certification/README.md): Send someone to install, fix or set up (technicians). The "record a certification" page.
+- [technicians/data-access](technicians/data-access/README.md): Send someone to install, fix or set up (technicians). Loads, keeps and changes it.
+- [technicians/testing](technicians/testing/README.md): Send someone to install, fix or set up (technicians). Fakes and sample data for tests.
+- [service-catalog/feature-shell](service-catalog/feature-shell/README.md): Send someone to install, fix or set up (service catalog). The routes.
+- [service-catalog/feature-service-packages](service-catalog/feature-service-packages/README.md): Send someone to install, fix or set up (service catalog). The "service packages" page.
+- [service-catalog/feature-service-package](service-catalog/feature-service-package/README.md): Send someone to install, fix or set up (service catalog). The "service package" page.
+- [service-catalog/feature-create-a-service-package](service-catalog/feature-create-a-service-package/README.md): Send someone to install, fix or set up (service catalog). The "create a service package" page.
+- [service-catalog/feature-package-sales](service-catalog/feature-package-sales/README.md): Send someone to install, fix or set up (service catalog). The "package sales" page.
+- [service-catalog/feature-set-visit-durations](service-catalog/feature-set-visit-durations/README.md): Send someone to install, fix or set up (service catalog). The "set visit durations" page.
+- [service-catalog/data-access](service-catalog/data-access/README.md): Send someone to install, fix or set up (service catalog). Loads, keeps and changes it.
+- [service-catalog/testing](service-catalog/testing/README.md): Send someone to install, fix or set up (service catalog). Fakes and sample data for tests.
+- [site-surveys/feature-shell](site-surveys/feature-shell/README.md): Send someone to install, fix or set up (site surveys). The routes.
+- [site-surveys/feature-site-surveys](site-surveys/feature-site-surveys/README.md): Send someone to install, fix or set up (site surveys). The "site surveys" page.
+- [site-surveys/feature-site-survey](site-surveys/feature-site-survey/README.md): Send someone to install, fix or set up (site surveys). The "site survey" page.
+- [site-surveys/feature-fill-in-a-site-survey](site-surveys/feature-fill-in-a-site-survey/README.md): Send someone to install, fix or set up (site surveys). The "fill in a site survey" page.
+- [site-surveys/feature-survey-outcomes](site-surveys/feature-survey-outcomes/README.md): Send someone to install, fix or set up (site surveys). The "survey outcomes" page.
+- [site-surveys/feature-attach-site-photos](site-surveys/feature-attach-site-photos/README.md): Send someone to install, fix or set up (site surveys). The "attach site photos" page.
+- [site-surveys/data-access](site-surveys/data-access/README.md): Send someone to install, fix or set up (site surveys). Loads, keeps and changes it.
+- [site-surveys/testing](site-surveys/testing/README.md): Send someone to install, fix or set up (site surveys). Fakes and sample data for tests.
+- [installation-jobs/feature-shell](installation-jobs/feature-shell/README.md): Send someone to install, fix or set up (installation jobs). The routes.
+- [installation-jobs/feature-installations](installation-jobs/feature-installations/README.md): Send someone to install, fix or set up (installation jobs). The "installations" page.
+- [installation-jobs/feature-installation-job](installation-jobs/feature-installation-job/README.md): Send someone to install, fix or set up (installation jobs). The "installation job" page.
+- [installation-jobs/feature-plan-an-installation](installation-jobs/feature-plan-an-installation/README.md): Send someone to install, fix or set up (installation jobs). The "plan an installation" page.
+- [installation-jobs/feature-first-time-fix-rate](installation-jobs/feature-first-time-fix-rate/README.md): Send someone to install, fix or set up (installation jobs). The "first time fix rate" page.
+- [installation-jobs/feature-sign-off-an-installation](installation-jobs/feature-sign-off-an-installation/README.md): Send someone to install, fix or set up (installation jobs). The "sign off an installation" page.
+- [installation-jobs/data-access](installation-jobs/data-access/README.md): Send someone to install, fix or set up (installation jobs). Loads, keeps and changes it.
+- [installation-jobs/testing](installation-jobs/testing/README.md): Send someone to install, fix or set up (installation jobs). Fakes and sample data for tests.
+- [parts-on-van/feature-shell](parts-on-van/feature-shell/README.md): Send someone to install, fix or set up (parts on van). The routes.
+- [parts-on-van/feature-van-stock](parts-on-van/feature-van-stock/README.md): Send someone to install, fix or set up (parts on van). The "van stock" page.
+- [parts-on-van/feature-van-stock-record](parts-on-van/feature-van-stock-record/README.md): Send someone to install, fix or set up (parts on van). The "van stock record" page.
+- [parts-on-van/feature-restock-a-van](parts-on-van/feature-restock-a-van/README.md): Send someone to install, fix or set up (parts on van). The "restock a van" page.
+- [parts-on-van/feature-parts-usage](parts-on-van/feature-parts-usage/README.md): Send someone to install, fix or set up (parts on van). The "parts usage" page.
+- [parts-on-van/feature-transfer-parts](parts-on-van/feature-transfer-parts/README.md): Send someone to install, fix or set up (parts on van). The "transfer parts" page.
+- [parts-on-van/data-access](parts-on-van/data-access/README.md): Send someone to install, fix or set up (parts on van). Loads, keeps and changes it.
+- [parts-on-van/testing](parts-on-van/testing/README.md): Send someone to install, fix or set up (parts on van). Fakes and sample data for tests.
+- [service-contracts/feature-shell](service-contracts/feature-shell/README.md): Send someone to install, fix or set up (service contracts). The routes.
+- [service-contracts/feature-service-contracts](service-contracts/feature-service-contracts/README.md): Send someone to install, fix or set up (service contracts). The "service contracts" page.
+- [service-contracts/feature-service-contract](service-contracts/feature-service-contract/README.md): Send someone to install, fix or set up (service contracts). The "service contract" page.
+- [service-contracts/feature-sell-a-service-contract](service-contracts/feature-sell-a-service-contract/README.md): Send someone to install, fix or set up (service contracts). The "sell a service contract" page.
+- [service-contracts/feature-contract-renewals](service-contracts/feature-contract-renewals/README.md): Send someone to install, fix or set up (service contracts). The "contract renewals" page.
+- [service-contracts/feature-log-an-entitlement-visit](service-contracts/feature-log-an-entitlement-visit/README.md): Send someone to install, fix or set up (service contracts). The "log an entitlement visit" page.
+- [service-contracts/data-access](service-contracts/data-access/README.md): Send someone to install, fix or set up (service contracts). Loads, keeps and changes it.
+- [service-contracts/testing](service-contracts/testing/README.md): Send someone to install, fix or set up (service contracts). Fakes and sample data for tests.
+- [quotes-on-site/feature-shell](quotes-on-site/feature-shell/README.md): Send someone to install, fix or set up (quotes on site). The routes.
+- [quotes-on-site/feature-on-site-quotes](quotes-on-site/feature-on-site-quotes/README.md): Send someone to install, fix or set up (quotes on site). The "on site quotes" page.
+- [quotes-on-site/feature-on-site-quote](quotes-on-site/feature-on-site-quote/README.md): Send someone to install, fix or set up (quotes on site). The "on site quote" page.
+- [quotes-on-site/feature-quote-on-site](quotes-on-site/feature-quote-on-site/README.md): Send someone to install, fix or set up (quotes on site). The "quote on site" page.
+- [quotes-on-site/feature-upsell-value](quotes-on-site/feature-upsell-value/README.md): Send someone to install, fix or set up (quotes on site). The "upsell value" page.
+- [quotes-on-site/feature-collect-a-signature](quotes-on-site/feature-collect-a-signature/README.md): Send someone to install, fix or set up (quotes on site). The "collect a signature" page.
+- [quotes-on-site/data-access](quotes-on-site/data-access/README.md): Send someone to install, fix or set up (quotes on site). Loads, keeps and changes it.
+- [quotes-on-site/testing](quotes-on-site/testing/README.md): Send someone to install, fix or set up (quotes on site). Fakes and sample data for tests.
+- [visit-payments/feature-shell](visit-payments/feature-shell/README.md): Send someone to install, fix or set up (visit payments). The routes.
+- [visit-payments/feature-visit-invoices](visit-payments/feature-visit-invoices/README.md): Send someone to install, fix or set up (visit payments). The "visit invoices" page.
+- [visit-payments/feature-visit-invoice](visit-payments/feature-visit-invoice/README.md): Send someone to install, fix or set up (visit payments). The "visit invoice" page.
+- [visit-payments/feature-take-payment-on-site](visit-payments/feature-take-payment-on-site/README.md): Send someone to install, fix or set up (visit payments). The "take payment on site" page.
+- [visit-payments/feature-collection-rate](visit-payments/feature-collection-rate/README.md): Send someone to install, fix or set up (visit payments). The "collection rate" page.
+- [visit-payments/feature-apply-a-call-out-fee](visit-payments/feature-apply-a-call-out-fee/README.md): Send someone to install, fix or set up (visit payments). The "apply a call out fee" page.
+- [visit-payments/data-access](visit-payments/data-access/README.md): Send someone to install, fix or set up (visit payments). Loads, keeps and changes it.
+- [visit-payments/testing](visit-payments/testing/README.md): Send someone to install, fix or set up (visit payments). Fakes and sample data for tests.
+- [customer-ratings/feature-shell](customer-ratings/feature-shell/README.md): Send someone to install, fix or set up (customer ratings). The routes.
+- [customer-ratings/feature-visit-ratings](customer-ratings/feature-visit-ratings/README.md): Send someone to install, fix or set up (customer ratings). The "visit ratings" page.
+- [customer-ratings/feature-visit-rating](customer-ratings/feature-visit-rating/README.md): Send someone to install, fix or set up (customer ratings). The "visit rating" page.
+- [customer-ratings/feature-rate-a-visit](customer-ratings/feature-rate-a-visit/README.md): Send someone to install, fix or set up (customer ratings). The "rate a visit" page.
+- [customer-ratings/feature-rating-trends](customer-ratings/feature-rating-trends/README.md): Send someone to install, fix or set up (customer ratings). The "rating trends" page.
+- [customer-ratings/feature-answer-a-rating](customer-ratings/feature-answer-a-rating/README.md): Send someone to install, fix or set up (customer ratings). The "answer a rating" page.
+- [customer-ratings/data-access](customer-ratings/data-access/README.md): Send someone to install, fix or set up (customer ratings). Loads, keeps and changes it.
+- [customer-ratings/testing](customer-ratings/testing/README.md): Send someone to install, fix or set up (customer ratings). Fakes and sample data for tests.
+- [remote-help/feature-shell](remote-help/feature-shell/README.md): Send someone to install, fix or set up (remote help). The routes.
+- [remote-help/feature-remote-sessions](remote-help/feature-remote-sessions/README.md): Send someone to install, fix or set up (remote help). The "remote sessions" page.
+- [remote-help/feature-remote-session](remote-help/feature-remote-session/README.md): Send someone to install, fix or set up (remote help). The "remote session" page.
+- [remote-help/feature-start-a-remote-session](remote-help/feature-start-a-remote-session/README.md): Send someone to install, fix or set up (remote help). The "start a remote session" page.
+- [remote-help/feature-remote-fix-rate](remote-help/feature-remote-fix-rate/README.md): Send someone to install, fix or set up (remote help). The "remote fix rate" page.
+- [remote-help/feature-send-setup-instructions](remote-help/feature-send-setup-instructions/README.md): Send someone to install, fix or set up (remote help). The "send setup instructions" page.
+- [remote-help/data-access](remote-help/data-access/README.md): Send someone to install, fix or set up (remote help). Loads, keeps and changes it.
+- [remote-help/testing](remote-help/testing/README.md): Send someone to install, fix or set up (remote help). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

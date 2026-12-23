@@ -1,0 +1,22 @@
+<core-page-layout page="procurement/savings/log-a-saving">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Log a saving"
+      intro="Write down a saving while the numbers are fresh."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Logged. Finance can now check it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/savings">{{
+          'Savings projects' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Log it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

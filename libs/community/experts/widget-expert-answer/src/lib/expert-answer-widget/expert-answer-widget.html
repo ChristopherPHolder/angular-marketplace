@@ -1,0 +1,33 @@
+@if (questions.hasValue()) {
+  @if (!questions.value().items.length) {
+    <ds-empty-state
+      [heading]="'No question has been answered yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="help" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ questions.value().items[0] | questionTitle }}</h2>
+        <p>{{ questions.value().items[0].answer ?? '' }}</p>
+        <p class="small">
+          {{ questions.value().items[0].answeredByName ?? '' }}
+        </p>
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'community/experts/ask-an-expert'"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (questions.error()) {
+  <core-error-message
+    message="We couldn’t load the questions"
+    (retry)="questions.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

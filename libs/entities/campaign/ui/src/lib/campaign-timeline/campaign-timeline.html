@@ -1,0 +1,50 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startsAt">{{ one.startsAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | campaignTitle
+                }}</a>
+              } @else {
+                <span>{{ one | campaignTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Goal' | text }}:
+              {{ words(CAMPAIGN_GOAL_OPTIONS, one.goal) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Shown' | text }}:
+              {{
+                words(CAMPAIGN_PLACEMENT_OPTIONS, one.placement) | text
+              }}</span
+            >
+            @if (one.budget !== undefined) {
+              <span class="muted"
+                >{{ 'Budget' | text }}: {{ one.budget | money }}</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No campaigns with a date' | text }}</p>
+}

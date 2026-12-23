@@ -90,10 +90,22 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/applications/widget-new-applicants').then(
       (m) => m.NewApplicantsWidget,
     ),
+  'responsibility/climate-progress': () =>
+    import(
+      '@marketplace/company-site/responsibility/widget-climate-progress'
+    ).then((m) => m.ClimateProgressWidget),
+  'product-tour/feature-finder': () =>
+    import('@marketplace/company-site/product-tour/widget-feature-finder').then(
+      (m) => m.FeatureFinderWidget,
+    ),
   'pricing/plans': () =>
     import('@marketplace/company-site/pricing/widget-plans').then(
       (m) => m.PlansWidget,
     ),
+  'customers-stories/story-of-the-week': () =>
+    import(
+      '@marketplace/company-site/customers-stories/widget-story-of-the-week'
+    ).then((m) => m.StoryOfTheWeekWidget),
   'contact/ways-to-reach-us': () =>
     import('@marketplace/company-site/contact/widget-ways-to-reach-us').then(
       (m) => m.WaysToReachUsWidget,

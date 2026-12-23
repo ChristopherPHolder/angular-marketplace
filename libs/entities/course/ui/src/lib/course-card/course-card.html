@@ -1,0 +1,33 @@
+<ds-card>
+  <ds-image
+    slot="media"
+    ratio="4 / 3"
+    [src]="course().cover?.src"
+    [alt]="course().cover?.alt ?? ''"
+  />
+  <div slot="header" class="head">
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ course() | courseTitle }}</a>
+      } @else {
+        <span>{{ course() | courseTitle }}</span>
+      }
+      <span class="subtitle">{{ course().userName }}</span>
+    </div>
+    <entity-course-label [course]="course()" />
+  </div>
+  <entity-course-highlight [course]="course()" />
+  <p class="text">{{ course().summary }}</p>
+  <div slot="footer" class="foot">
+    @let publishedAtValue = course().publishedAt;
+    @if (publishedAtValue !== undefined) {
+      <span class="moment"
+        >{{ 'Published' | text }}
+        <time [attr.datetime]="publishedAtValue">{{
+          publishedAtValue | date
+        }}</time></span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

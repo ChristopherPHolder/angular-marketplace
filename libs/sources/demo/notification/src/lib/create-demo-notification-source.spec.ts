@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { NotificationDraft } from '@marketplace/entities/notification/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoNotificationSource } from './create-demo-notification-source';
 

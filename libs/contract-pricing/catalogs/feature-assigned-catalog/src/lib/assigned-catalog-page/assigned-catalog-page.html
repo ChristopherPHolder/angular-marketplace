@@ -1,0 +1,59 @@
+<core-page-layout
+  page="contract-pricing/catalogs/assigned-catalog"
+  [context]="{ catalogId: id() }"
+>
+  @if (catalog.hasValue()) {
+    @let shown = catalog.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | catalogTitle"
+        back="contract-pricing/catalogs"
+        backLabel="Assigned catalogs"
+      >
+        <entity-catalog-label state [catalog]="shown" />
+        <entity-catalog-highlight summary [catalog]="shown" />
+
+        <core-actions-menu [params]="{ catalogId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <contract-pricing-assigned-catalog-page-story [catalog]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-catalog-inspector
+        [catalog]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <contract-pricing-assigned-catalog-page-facts [catalog]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More catalogs' | text }}</h2>
+        <core-arrangement even [label]="'More catalogs' | text">
+          <entity-catalog-card
+            *coreEach="let catalog of others()"
+            [catalog]="catalog"
+            [link]="'contract-pricing/catalogs/assigned-catalog/' + catalog.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (catalog.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="catalog.error()" (retry)="catalog.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

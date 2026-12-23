@@ -1,0 +1,30 @@
+<core-page-layout page="identity/separation-of-duties/define-a-conflict">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Define a conflict"
+      intro="Who orders should not also approve."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rule is saved and checked against everyone."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'identity/separation-of-duties/conflict-rule/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

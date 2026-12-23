@@ -1,0 +1,40 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Rounds' | text
+      }}
+      ·
+      {{
+        routes().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Round' | text }}</th>
+        <th scope="col">{{ 'Distance' | text }}</th>
+        <th scope="col">{{ 'Leaves' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of routes(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | routeTitle }}</th>
+          <td>{{ one.distance | number }}</td>
+          <td>{{ one.startsAt | date }}</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().distance | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,22 @@
+<core-page-layout page="integrations/environments/clone-an-environment">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Clone an environment"
+      intro="Try changes on a copy first."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The copy is being built."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/environments">{{
+          'Integration environments' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Clone it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

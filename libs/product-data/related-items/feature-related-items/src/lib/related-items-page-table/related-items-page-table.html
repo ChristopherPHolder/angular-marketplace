@@ -1,0 +1,46 @@
+<ds-table-container [label]="'Related items' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="item">{{ 'Item' | text }}</th>
+        <th dsSortHeader="goes">{{ 'Goes with' | text }}</th>
+        <th dsSortHeader="relation">{{ 'Relation' | text }}</th>
+        <th dsSortHeader="shown">{{ 'Shown' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.item }}</th>
+          <td [attr.data-label]="'Goes with' | text">{{ row.goes }}</td>
+          <td [attr.data-label]="'Relation' | text">{{ row.relation }}</td>
+          <td [attr.data-label]="'Shown' | text">
+            <ds-switch
+              [checked]="row.shown"
+              [disabled]="!canEdit()"
+              [label]="row.item + ': ' + ('Shown' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.item }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

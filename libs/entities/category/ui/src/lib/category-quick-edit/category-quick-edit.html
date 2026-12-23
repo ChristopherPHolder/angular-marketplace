@@ -1,0 +1,45 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'In the address' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['path']"
+      (input)="set('path', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Description' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['description']"
+      (input)="set('description', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'On the home page' | text }}</span>
+    <input
+      type="checkbox"
+      [checked]="draft()['featured']"
+      (change)="set('featured', $any($event.target).checked)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

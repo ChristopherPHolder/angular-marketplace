@@ -1,0 +1,25 @@
+<core-page-layout
+  page="field-service/technicians/add-a-technician"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a technician"
+      intro="Set up a new colleague with their trades."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="An invitation is on its way."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/technicians">{{
+          'Technicians' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

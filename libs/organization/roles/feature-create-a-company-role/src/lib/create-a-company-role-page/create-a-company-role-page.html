@@ -1,0 +1,24 @@
+<core-page-layout page="organization/roles/create-a-company-role">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a company role"
+      intro="Combine rights into one name that fits your company."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The role is ready to assign."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'organization/roles/company-role/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -14,7 +14,10 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LISTING_SALE_MODE_OPTIONS } from '@marketplace/entities/listing/model';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  ListingWays,
+} from '@marketplace/entities/listing/ui';
 import { HistoryStore } from '@marketplace/listing/history/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -38,6 +41,7 @@ const FILTERS: readonly ListFilter[] = [
     ListPages,
     ListToolbar,
     ListingCollection,
+    ListingWays,
     LoadingState,
     PageHeading,
     PageLayout,

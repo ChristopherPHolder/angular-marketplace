@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Cash forecasts' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Plan' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Paid' | text }}</th>
+        <th dsSortHeader="trialDays" data-numeric>
+          {{ 'Free to try' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (plan of items(); track plan.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(plan.id)"
+              [label]="plan | planTitle"
+              (checkedChange)="choose(plan.id)"
+            />
+          </td>
+          <th scope="row">
+            <treasury-cash-forecasts-page-item [plan]="plan" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-plan-label [plan]="plan" />
+          </td>
+          <td [attr.data-label]="'Price' | text" data-numeric>
+            {{ plan.price | money }}
+          </td>
+          <td [attr.data-label]="'Paid' | text">
+            {{ plan.period | choice: periodOptions }}
+          </td>
+          <td [attr.data-label]="'Free to try' | text" data-numeric>
+            {{
+              plan.trialDays
+                | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

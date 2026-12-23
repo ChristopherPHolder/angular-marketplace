@@ -1,0 +1,23 @@
+<core-page-layout page="finance/month-end/close-the-month">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Close the month"
+      intro="Once closed, nothing in it can be changed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The month is closed. Nothing can be changed in it now."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Close the month"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

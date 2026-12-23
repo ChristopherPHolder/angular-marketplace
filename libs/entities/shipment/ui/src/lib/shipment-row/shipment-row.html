@@ -1,0 +1,34 @@
+<span class="mark icon"><ds-icon name="truck" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ shipment() | shipmentTitle }}</a>
+  } @else {
+    <span>{{ shipment() | shipmentTitle }}</span>
+  }
+  <span class="subtitle">{{ shipment().carrier }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Carrier' | text }}</dt>
+    <dd>{{ shipment().carrier }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ shipment().orderName }}</dd>
+  </div>
+  @let expectedAtValue = shipment().expectedAt;
+  @if (expectedAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Arrives' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="expectedAtValue">{{
+          expectedAtValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-shipment-label [shipment]="shipment()" />
+</div>
+<ng-content select="[slot=actions]" />

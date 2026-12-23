@@ -1,0 +1,61 @@
+<h3>{{ sourceConnection() | sourceConnectionTitle }}</h3>
+<p class="muted">
+  {{ sourceConnection().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ sourceConnection().name }}</dd>
+    <dt>{{ 'Source' | text }}</dt>
+    <dd>{{ sourceConnection().source }}</dd>
+    <dt>{{ 'Market' | text }}</dt>
+    <dd>{{ sourceConnection().marketName }}</dd>
+    <dt>{{ 'Answers for' | text }}</dt>
+    <dd>
+      @for (word of sourceConnection().provides; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ sourceConnection().address }}</dd>
+    @if (sourceConnection().keyHint !== undefined) {
+      <dt>{{ 'Key' | text }}</dt>
+      <dd>{{ sourceConnection().keyHint }}</dd>
+    }
+    @if (sourceConnection().lastError !== undefined) {
+      <dt>{{ 'Last problem' | text }}</dt>
+      <dd>{{ sourceConnection().lastError }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Things' | text }}</dt>
+    <dd>{{ sourceConnection().items | number }}</dd>
+    <dt>{{ 'Answers' | text }}</dt>
+    <dd>{{ sourceConnection().successRate | number }} %</dd>
+    <dt>{{ 'Takes' | text }}</dt>
+    <dd>{{ sourceConnection().milliseconds | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Asked' | text }}</dt>
+    <dd>
+      {{
+        words(SOURCE_CONNECTION_SCHEDULE_OPTIONS, sourceConnection().schedule)
+          | text
+      }}
+    </dd>
+    @if (sourceConnection().lastRunAt !== undefined) {
+      <dt>{{ 'Last asked' | text }}</dt>
+      <dd>{{ sourceConnection().lastRunAt | date }}</dd>
+    }
+  </dl>
+</details>

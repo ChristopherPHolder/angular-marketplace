@@ -1,0 +1,22 @@
+<core-page-layout page="projects/time-on-projects/approve-project-hours">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approve project hours"
+      intro="Check a week of entries before it is billed."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The hours are approved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="projects/time-on-projects">{{
+          'Project hours' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Approve" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

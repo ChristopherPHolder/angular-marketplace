@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.validFrom">{{
+            one.validFrom | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | businessRuleTitle
+                }}</a>
+              } @else {
+                <span>{{ one | businessRuleTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Area' | text }}:
+              {{ words(BUSINESS_RULE_AREA_OPTIONS, one.area) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Order' | text }}: {{ one.priority | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Applied' | text }}: {{ one.matches | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No rules with a date' | text }}</p>
+}

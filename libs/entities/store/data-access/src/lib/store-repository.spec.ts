@@ -11,7 +11,7 @@ import { StoreLoader } from './store-loader';
 import { StoreRepository } from './store-repository';
 
 // Not the mother: that one is built on this library.
-const store: Store = {
+const shop: Store = {
   id: 'demo:1',
   status: 'planned',
   name: 'Eastmere store',
@@ -31,7 +31,7 @@ const store: Store = {
 };
 const createMany = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
-    ...store,
+    ...shop,
     id: `demo:${index + 1}`,
   }));
 
@@ -66,7 +66,7 @@ describe(StoreRepository, () => {
 
   it('leaves out what came in broken', async () => {
     const { repository, api } = createStoreRepository();
-    const items = [{ id: 'demo:7' }, store];
+    const items = [{ id: 'demo:7' }, shop];
     api.onGet('markets/orbit/stores', {
       items,
       total: 2,
@@ -74,7 +74,7 @@ describe(StoreRepository, () => {
       pageSize: 24,
     });
 
-    expect((await repository.list()).items).toEqual([store]);
+    expect((await repository.list()).items).toEqual([shop]);
   });
 
   it('finds many in the order asked for, a few at a time', async () => {
@@ -107,7 +107,7 @@ describe(StoreRepository, () => {
   it('sends changes to where it came from', async () => {
     const { repository, api } = createStoreRepository();
     api.onPut('markets/orbit/stores/demo%3A1', ({ body }) => ({
-      ...store,
+      ...shop,
       ...(body as object),
     }));
 
@@ -127,8 +127,8 @@ describe(StoreRepository, () => {
 describe(StoreLoader, () => {
   it('follows the id, and waits while there is none', async () => {
     const { api } = createStoreRepository();
-    api.onGet('markets/orbit/stores/demo%3A1', store);
-    api.onGet('markets/orbit/stores/demo%3A2', { ...store, id: 'demo:2' });
+    api.onGet('markets/orbit/stores/demo%3A1', shop);
+    api.onGet('markets/orbit/stores/demo%3A2', { ...shop, id: 'demo:2' });
     const id = signal<string | undefined>(undefined);
     const one = TestBed.runInInjectionContext(() =>
       TestBed.inject(StoreLoader).one(id),

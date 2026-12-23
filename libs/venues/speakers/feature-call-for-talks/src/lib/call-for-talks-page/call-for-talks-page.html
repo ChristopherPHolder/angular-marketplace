@@ -1,0 +1,17 @@
+<core-page-layout page="venues/speakers/call-for-talks">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Call for talks"
+      intro="What people propose, and what others think of it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success heading="Save" (again)="flow.startAgain()">
+        <a dsButton coreMarketLink="venues/speakers">{{ 'Speakers' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

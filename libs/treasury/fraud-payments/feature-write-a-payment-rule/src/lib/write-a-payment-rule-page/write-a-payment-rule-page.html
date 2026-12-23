@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/fraud-payments/write-a-payment-rule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Write a payment rule"
+      intro="Flag or block payments that match a pattern."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rule is up for review."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/fraud-payments">{{
+          'Flagged payments' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Submit the rule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

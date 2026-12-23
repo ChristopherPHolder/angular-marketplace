@@ -1,0 +1,41 @@
+# rewards
+
+One library with these parts. Import each by its own path, such as `@marketplace/rewards/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Reward people for coming back (home). The routes.
+- [home/data-access](home/data-access/README.md): Reward people for coming back (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Reward people for coming back (home). Fakes and sample data for tests.
+- [earning-rules/feature-shell](earning-rules/feature-shell/README.md): Reward people for coming back (earning rules). The routes.
+- [earning-rules/data-access](earning-rules/data-access/README.md): Reward people for coming back (earning rules). Loads, keeps and changes it.
+- [earning-rules/testing](earning-rules/testing/README.md): Reward people for coming back (earning rules). Fakes and sample data for tests.
+- [catalog-of-rewards/feature-shell](catalog-of-rewards/feature-shell/README.md): Reward people for coming back (catalog of rewards). The routes.
+- [catalog-of-rewards/data-access](catalog-of-rewards/data-access/README.md): Reward people for coming back (catalog of rewards). Loads, keeps and changes it.
+- [catalog-of-rewards/testing](catalog-of-rewards/testing/README.md): Reward people for coming back (catalog of rewards). Fakes and sample data for tests.
+- [redemptions/feature-shell](redemptions/feature-shell/README.md): Reward people for coming back (redemptions). The routes.
+- [redemptions/data-access](redemptions/data-access/README.md): Reward people for coming back (redemptions). Loads, keeps and changes it.
+- [redemptions/testing](redemptions/testing/README.md): Reward people for coming back (redemptions). Fakes and sample data for tests.
+- [tiers-program/feature-shell](tiers-program/feature-shell/README.md): Reward people for coming back (tiers program). The routes.
+- [tiers-program/data-access](tiers-program/data-access/README.md): Reward people for coming back (tiers program). Loads, keeps and changes it.
+- [tiers-program/testing](tiers-program/testing/README.md): Reward people for coming back (tiers program). Fakes and sample data for tests.
+- [challenges/feature-shell](challenges/feature-shell/README.md): Reward people for coming back (challenges). The routes.
+- [challenges/data-access](challenges/data-access/README.md): Reward people for coming back (challenges). Loads, keeps and changes it.
+- [challenges/testing](challenges/testing/README.md): Reward people for coming back (challenges). Fakes and sample data for tests.
+- [referral-program/feature-shell](referral-program/feature-shell/README.md): Reward people for coming back (referral program). The routes.
+- [referral-program/data-access](referral-program/data-access/README.md): Reward people for coming back (referral program). Loads, keeps and changes it.
+- [referral-program/testing](referral-program/testing/README.md): Reward people for coming back (referral program). Fakes and sample data for tests.
+- [partner-rewards/feature-shell](partner-rewards/feature-shell/README.md): Reward people for coming back (partner rewards). The routes.
+- [partner-rewards/data-access](partner-rewards/data-access/README.md): Reward people for coming back (partner rewards). Loads, keeps and changes it.
+- [partner-rewards/testing](partner-rewards/testing/README.md): Reward people for coming back (partner rewards). Fakes and sample data for tests.
+- [store-credit/feature-shell](store-credit/feature-shell/README.md): Reward people for coming back (store credit). The routes.
+- [store-credit/data-access](store-credit/data-access/README.md): Reward people for coming back (store credit). Loads, keeps and changes it.
+- [store-credit/testing](store-credit/testing/README.md): Reward people for coming back (store credit). Fakes and sample data for tests.
+- [gift-programs/feature-shell](gift-programs/feature-shell/README.md): Reward people for coming back (gift programs). The routes.
+- [gift-programs/data-access](gift-programs/data-access/README.md): Reward people for coming back (gift programs). Loads, keeps and changes it.
+- [gift-programs/testing](gift-programs/testing/README.md): Reward people for coming back (gift programs). Fakes and sample data for tests.
+- [birthdays/feature-shell](birthdays/feature-shell/README.md): Reward people for coming back (birthdays). The routes.
+- [birthdays/data-access](birthdays/data-access/README.md): Reward people for coming back (birthdays). Loads, keeps and changes it.
+- [birthdays/testing](birthdays/testing/README.md): Reward people for coming back (birthdays). Fakes and sample data for tests.
+- [program-terms/feature-shell](program-terms/feature-shell/README.md): Reward people for coming back (program terms). The routes.
+- [program-terms/data-access](program-terms/data-access/README.md): Reward people for coming back (program terms). Loads, keeps and changes it.
+- [program-terms/testing](program-terms/testing/README.md): Reward people for coming back (program terms). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -1,0 +1,48 @@
+<ds-table-container [label]="'Background jobs' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="job">{{ 'Job' | text }}</th>
+        <th dsSortHeader="lastRun">{{ 'Last run' | text }}</th>
+        <th dsSortHeader="took">{{ 'Took' | text }}</th>
+        <th dsSortHeader="wentWell">{{ 'Went well' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.job }}</th>
+          <td [attr.data-label]="'Last run' | text">
+            <time [attr.datetime]="row.lastRun">{{ row.lastRun | date }}</time>
+          </td>
+          <td [attr.data-label]="'Took' | text">{{ row.took }}</td>
+          <td [attr.data-label]="'Went well' | text">
+            <ds-switch
+              [checked]="row.wentWell"
+              [disabled]="!canEdit()"
+              [label]="row.job + ': ' + ('Went well' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.job }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

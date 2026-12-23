@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = course();
+<dl>
+  <div>
+    <dt>{{ 'Level' | text }}</dt>
+    <dd>{{ shown.level | choice: levelOptions }}</dd>
+  </div>
+  @if (shown.rating) {
+    <div>
+      <dt>{{ 'Rating' | text }}</dt>
+      <dd>{{ shown.rating | number }} / 5</dd>
+    </div>
+  }
+  @if (shown.learners) {
+    <div>
+      <dt>{{ 'Learners' | text }}</dt>
+      <dd>{{ shown.learners | number }}</dd>
+    </div>
+  }
+  @if (shown.publishedAt) {
+    <div>
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.publishedAt">{{
+          shown.publishedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,28 @@
+<core-page-layout page="identity/home/provision-an-account">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Provision an account"
+      intro="For colleagues and partners who don’t sign up themselves."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The account exists and an invitation is on its way."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'identity/home/account-detail/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the account"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

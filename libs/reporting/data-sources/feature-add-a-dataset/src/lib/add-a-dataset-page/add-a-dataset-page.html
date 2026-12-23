@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/data-sources/add-a-dataset">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a dataset"
+      intro="Bring more data into reports."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The dataset is queued for its first load."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/data-sources">{{
+          'Report datasets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Add it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

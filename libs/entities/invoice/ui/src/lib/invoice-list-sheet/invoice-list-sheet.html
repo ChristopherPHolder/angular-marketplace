@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Invoices' | text
+      }}
+      ·
+      {{
+        invoices().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Invoice' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Before tax' | text }}</th>
+        <th scope="col">{{ 'Due' | text }}</th>
+        <th scope="col">{{ 'Tax' | text }}</th>
+        <th scope="col">{{ 'Total' | text }}</th>
+        <th scope="col">{{ 'Tax rate' | text }}</th>
+        <th scope="col">{{ 'Issued' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of invoices(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | invoiceTitle }}</th>
+          <td>{{ words(INVOICE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.net | money }}</td>
+          <td>{{ one.dueAt | date }}</td>
+          <td>{{ one.tax | money }}</td>
+          <td>{{ one.total | money }}</td>
+          <td>{{ one.taxRate | number }} %</td>
+          <td>{{ one.issuedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().net, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().tax, currency: currency() } | money }}</td>
+        <td>{{ { amount: sums().total, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

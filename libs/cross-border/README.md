@@ -1,0 +1,41 @@
+# cross-border
+
+One library with these parts. Import each by its own path, such as `@marketplace/cross-border/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Sell into other countries without surprises (home). The routes.
+- [home/data-access](home/data-access/README.md): Sell into other countries without surprises (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Sell into other countries without surprises (home). Fakes and sample data for tests.
+- [duties/feature-shell](duties/feature-shell/README.md): Sell into other countries without surprises (duties). The routes.
+- [duties/data-access](duties/data-access/README.md): Sell into other countries without surprises (duties). Loads, keeps and changes it.
+- [duties/testing](duties/testing/README.md): Sell into other countries without surprises (duties). Fakes and sample data for tests.
+- [commodity-codes/feature-shell](commodity-codes/feature-shell/README.md): Sell into other countries without surprises (commodity codes). The routes.
+- [commodity-codes/data-access](commodity-codes/data-access/README.md): Sell into other countries without surprises (commodity codes). Loads, keeps and changes it.
+- [commodity-codes/testing](commodity-codes/testing/README.md): Sell into other countries without surprises (commodity codes). Fakes and sample data for tests.
+- [restrictions/feature-shell](restrictions/feature-shell/README.md): Sell into other countries without surprises (restrictions). The routes.
+- [restrictions/data-access](restrictions/data-access/README.md): Sell into other countries without surprises (restrictions). Loads, keeps and changes it.
+- [restrictions/testing](restrictions/testing/README.md): Sell into other countries without surprises (restrictions). Fakes and sample data for tests.
+- [import-taxes/feature-shell](import-taxes/feature-shell/README.md): Sell into other countries without surprises (import taxes). The routes.
+- [import-taxes/data-access](import-taxes/data-access/README.md): Sell into other countries without surprises (import taxes). Loads, keeps and changes it.
+- [import-taxes/testing](import-taxes/testing/README.md): Sell into other countries without surprises (import taxes). Fakes and sample data for tests.
+- [translations/feature-shell](translations/feature-shell/README.md): Sell into other countries without surprises (translations). The routes.
+- [translations/data-access](translations/data-access/README.md): Sell into other countries without surprises (translations). Loads, keeps and changes it.
+- [translations/testing](translations/testing/README.md): Sell into other countries without surprises (translations). Fakes and sample data for tests.
+- [local-payments/feature-shell](local-payments/feature-shell/README.md): Sell into other countries without surprises (local payments). The routes.
+- [local-payments/data-access](local-payments/data-access/README.md): Sell into other countries without surprises (local payments). Loads, keeps and changes it.
+- [local-payments/testing](local-payments/testing/README.md): Sell into other countries without surprises (local payments). Fakes and sample data for tests.
+- [brokers/feature-shell](brokers/feature-shell/README.md): Sell into other countries without surprises (brokers). The routes.
+- [brokers/data-access](brokers/data-access/README.md): Sell into other countries without surprises (brokers). Loads, keeps and changes it.
+- [brokers/testing](brokers/testing/README.md): Sell into other countries without surprises (brokers). Fakes and sample data for tests.
+- [trade-agreements/feature-shell](trade-agreements/feature-shell/README.md): Sell into other countries without surprises (trade agreements). The routes.
+- [trade-agreements/data-access](trade-agreements/data-access/README.md): Sell into other countries without surprises (trade agreements). Loads, keeps and changes it.
+- [trade-agreements/testing](trade-agreements/testing/README.md): Sell into other countries without surprises (trade agreements). Fakes and sample data for tests.
+- [sizing-localization/feature-shell](sizing-localization/feature-shell/README.md): Sell into other countries without surprises (sizing localization). The routes.
+- [sizing-localization/data-access](sizing-localization/data-access/README.md): Sell into other countries without surprises (sizing localization). Loads, keeps and changes it.
+- [sizing-localization/testing](sizing-localization/testing/README.md): Sell into other countries without surprises (sizing localization). Fakes and sample data for tests.
+- [local-rules/feature-shell](local-rules/feature-shell/README.md): Sell into other countries without surprises (local rules). The routes.
+- [local-rules/data-access](local-rules/data-access/README.md): Sell into other countries without surprises (local rules). Loads, keeps and changes it.
+- [local-rules/testing](local-rules/testing/README.md): Sell into other countries without surprises (local rules). Fakes and sample data for tests.
+- [exchange-risk/feature-shell](exchange-risk/feature-shell/README.md): Sell into other countries without surprises (exchange risk). The routes.
+- [exchange-risk/data-access](exchange-risk/data-access/README.md): Sell into other countries without surprises (exchange risk). Loads, keeps and changes it.
+- [exchange-risk/testing](exchange-risk/testing/README.md): Sell into other countries without surprises (exchange risk). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -1,0 +1,50 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = quote();
+<dl>
+  <div>
+    <dt>{{ 'From' | text }}</dt>
+    <dd>{{ shown.provider }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>
+      <span>{{ shown.customerName }}</span>
+    </dd>
+  </div>
+  @if (shown.listingId) {
+    <div>
+      <dt>{{ 'About' | text }}</dt>
+      <dd>
+        <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+          shown.listingName
+        }}</a>
+      </dd>
+    </div>
+  }
+  @if (shown.interest !== undefined) {
+    <div>
+      <dt>{{ 'Interest' | text }}</dt>
+      <dd>
+        {{
+          shown.interest / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.months !== undefined) {
+    <div>
+      <dt>{{ 'Runs for' | text }}</dt>
+      <dd>
+        {{
+          shown.months
+            | number: { style: 'unit', unit: 'month', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+</dl>

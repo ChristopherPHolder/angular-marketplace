@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Bidders' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Bidder' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="limit" data-numeric>{{ 'Up to' | text }}</th>
+        <th scope="col">{{ 'Bids' | text }}</th>
+        <th dsSortHeader="registeredAt">{{ 'Registered' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (bidder of items(); track bidder.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(bidder.id)"
+              [label]="bidder | bidderTitle"
+              (checkedChange)="choose(bidder.id)"
+            />
+          </td>
+          <th scope="row"><saleroom-bidders-page-item [bidder]="bidder" /></th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-bidder-label [bidder]="bidder" />
+          </td>
+          <td [attr.data-label]="'Up to' | text" data-numeric>
+            @if (bidder.limit !== undefined) {
+              {{ bidder.limit | money }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Bids' | text">
+            {{ bidder.way | choice: wayOptions }}
+          </td>
+          <td [attr.data-label]="'Registered' | text">
+            <time [attr.datetime]="bidder.registeredAt">{{
+              bidder.registeredAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

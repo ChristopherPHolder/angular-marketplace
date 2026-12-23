@@ -12,11 +12,6 @@ const campaign: Campaign = {
   placement: 'search-results',
   listingIds: ['demo:1'],
   audience: 'Everyone nearby',
-  budget: { amount: 50, currency: 'EUR' },
-  spent: { amount: 0, currency: 'EUR' },
-  impressions: 100,
-  clicks: 2,
-  sales: 0,
   startsAt: '2026-03-09T12:00:00Z',
 };
 

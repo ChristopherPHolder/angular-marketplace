@@ -1,0 +1,72 @@
+<core-page-layout
+  page="sourcing/reverse-auctions/reverse-auction"
+  [context]="{ auctionSaleId: id() }"
+>
+  @if (auctionSale.hasValue()) {
+    @let shown = auctionSale.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | auctionSaleTitle"
+        back="sourcing/reverse-auctions"
+        backLabel="Reverse auctions"
+        [cover]="shown.cover"
+      >
+        <entity-auction-sale-label state [auctionSale]="shown" />
+        <entity-auction-sale-highlight summary [auctionSale]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ auctionSaleId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <sourcing-reverse-auction-page-story [auctionSale]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-auction-sale-inspector
+        [auctionSale]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <sourcing-reverse-auction-page-facts [auctionSale]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More auctions' | text }}</h2>
+        <core-arrangement even [label]="'More auctions' | text">
+          <entity-auction-sale-card
+            *coreEach="let auctionSale of others()"
+            [auctionSale]="auctionSale"
+            [link]="
+              'sourcing/reverse-auctions/reverse-auction/' + auctionSale.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (auctionSale.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="auctionSale.error()"
+        (retry)="auctionSale.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,49 @@
+<ds-table-container [label]="'Unsold lots' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Lot' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="estimate" data-numeric>{{ 'Estimate' | text }}</th>
+        <th dsSortHeader="closesAt">{{ 'Closes' | text }}</th>
+        <th dsSortHeader="number" data-numeric>{{ 'Lot number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (lot of items(); track lot.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(lot.id)"
+              [label]="lot | lotTitle"
+              (checkedChange)="choose(lot.id)"
+            />
+          </td>
+          <th scope="row"><saleroom-unsold-lots-page-item [lot]="lot" /></th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-lot-label [lot]="lot" />
+          </td>
+          <td [attr.data-label]="'Estimate' | text" data-numeric>
+            {{ lot.estimate | money }}
+          </td>
+          <td [attr.data-label]="'Closes' | text">
+            <time [attr.datetime]="lot.closesAt">{{
+              lot.closesAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Lot number' | text" data-numeric>
+            {{ lot.number | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

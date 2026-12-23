@@ -1,0 +1,56 @@
+<core-page-layout page="rentals/damage/damage-cost">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Damage cost"
+      intro="What damage costs, by asset and by month."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (claim of list.value().items; track claim.id) {
+            <li>
+              <entity-claim-row
+                [claim]="claim"
+                [link]="'rentals/damage/damage-report/' + claim.id"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="shield"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Same spot again' | text }}</h2>
+      <p>
+        {{
+          'When one part breaks often, the fault may be in the design. Ask the maker.'
+            | text
+        }}
+      </p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

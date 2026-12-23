@@ -1,0 +1,22 @@
+<core-page-layout page="personalization/home/pause-placements">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pause placements"
+      intro="For sales days, faults or second thoughts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Everybody sees the standard page again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/home">{{
+          'Personalized placements' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Pause them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,52 @@
+<h3>{{ venue() | venueTitle }}</h3>
+<p class="muted">
+  {{ venue().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ venue().name }}</dd>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ venue().city }}</dd>
+    @if (venue().addressName !== undefined) {
+      <dt>{{ 'Address' | text }}</dt>
+      <dd>{{ venue().addressName }}</dd>
+    }
+    @if (venue().description !== undefined) {
+      <dt>{{ 'About this hall' | text }}</dt>
+      <dd>{{ venue().description }}</dd>
+    }
+    <dt>{{ 'Rooms' | text }}</dt>
+    <dd>
+      @for (word of venue().rooms; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'For everybody' | text }}</dt>
+    <dd>
+      @for (word of venue().access; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'People' | text }}</dt>
+    <dd>{{ venue().capacity | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(VENUE_KIND_OPTIONS, venue().kind) | text }}</dd>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ venue().updatedAt | date }}</dd>
+  </dl>
+</details>

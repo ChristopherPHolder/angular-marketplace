@@ -1,0 +1,52 @@
+<div class="figures">
+  @let sentFigure = sent();
+  <section>
+    <h3>{{ 'Sent' | text }}</h3>
+    @if (sentFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let openedFigure = opened();
+  <section>
+    <h3>{{ 'Opened' | text }}</h3>
+    @if (openedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }} %</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let clickedFigure = clicked();
+  <section>
+    <h3>{{ 'Clicked' | text }}</h3>
+    @if (clickedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }} %</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

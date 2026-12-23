@@ -1,0 +1,57 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'There are no free times at the moment' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ol>
+      @for (one of days(); track one.day) {
+        <li>
+          <time [attr.datetime]="one.day">{{ one.day | date }}</time>
+          @for (time of one.times; track time) {
+            <button
+              type="button"
+              dsButton
+              size="small"
+              [variant]="isPicked(one.day, time) ? 'primary' : 'secondary'"
+              [attr.aria-pressed]="isPicked(one.day, time)"
+              (click)="moment.set({ day: one.day, time })"
+            >
+              {{ time }}
+            </button>
+          } @empty {
+            <small>{{ 'Nothing free' | text }}</small>
+          }
+        </li>
+      }
+    </ol>
+    @if (moment(); as chosen) {
+      <p class="chosen" role="status">
+        <strong>{{ chosen.day | date: 'full' }}, {{ chosen.time }}</strong>
+        <a
+          dsButton
+          coreMarketLink="listing/viewings/book-a-viewing"
+          [marketLinkParams]="{
+            listingId: listingId ?? '',
+            day: chosen.day,
+            time: chosen.time,
+          }"
+          >{{ 'Book this time' | text }}</a
+        >
+      </p>
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

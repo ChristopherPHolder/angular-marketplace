@@ -1,0 +1,40 @@
+<h3>{{ vehicle() | vehicleTitle }}</h3>
+<p class="muted">
+  {{ vehicle().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ vehicle().name }}</dd>
+    <dt>{{ 'Plate' | text }}</dt>
+    <dd>{{ vehicle().plate }}</dd>
+    @if (vehicle().note !== undefined) {
+      <dt>{{ 'Note' | text }}</dt>
+      <dd>{{ vehicle().note }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Carries' | text }}</dt>
+    <dd>{{ vehicle().payload | number }}</dd>
+    <dt>{{ 'Driven' | text }}</dt>
+    <dd>{{ vehicle().kilometres | number }}</dd>
+    <dt>{{ 'Electric' | text }}</dt>
+    <dd>{{ (vehicle().electric ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(VEHICLE_KIND_OPTIONS, vehicle().kind) | text }}</dd>
+    <dt>{{ 'Inspection due' | text }}</dt>
+    <dd>{{ vehicle().inspectionDueAt | date }}</dd>
+  </dl>
+</details>

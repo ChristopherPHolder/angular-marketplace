@@ -1,0 +1,53 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Consignments' | text
+      }}
+      ·
+      {{
+        consignments().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Consignment' | text }}</th>
+        <th scope="col">{{ 'Estimate' | text }}</th>
+        <th scope="col">{{ 'Received' | text }}</th>
+        <th scope="col">{{ 'Not below' | text }}</th>
+        <th scope="col">{{ 'Our share' | text }}</th>
+        <th scope="col">{{ 'Pieces' | text }}</th>
+        <th scope="col">{{ 'What it is' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of consignments(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | consignmentTitle }}</th>
+          <td>{{ one.estimate | money }}</td>
+          <td>{{ one.receivedAt | date }}</td>
+          <td>
+            @if (one.reserve !== undefined) {
+              {{ one.reserve | money }}
+            }
+          </td>
+          <td>{{ one.commission | number }} %</td>
+          <td>{{ one.pieces | number }}</td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().estimate, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().reserve, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().pieces | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

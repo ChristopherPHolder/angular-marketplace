@@ -1,0 +1,42 @@
+<div class="bar">
+  <button type="button" (click)="all()">{{ 'Choose all' | text }}</button>
+  <button type="button" [disabled]="!chosen().size" (click)="none()">
+    {{ 'Choose none' | text }}
+  </button>
+  <strong aria-live="polite"
+    >{{ chosen().size | number }} {{ 'chosen' | text }}</strong
+  >
+  @if (editable()) {
+    @for (step of steps(); track step.value) {
+      <button type="button" (click)="move(step.value)">
+        {{ step.label | text }}
+      </button>
+    }
+  }
+  <button type="button" [disabled]="!chosen().size" (click)="exportChosen()">
+    {{ 'Take out as CSV' | text }}
+  </button>
+</div>
+<ul>
+  @for (one of supplierPrices(); track one.id) {
+    <li>
+      <label
+        ><input
+          type="checkbox"
+          [checked]="chosen().has(one.id)"
+          (change)="tick(one.id)"
+        />
+        {{ one | supplierPriceTitle }}</label
+      >
+      <entity-supplier-price-label [supplierPrice]="one" />
+    </li>
+  }
+</ul>
+@if (csv(); as text) {
+  <textarea
+    readonly
+    rows="6"
+    [value]="text"
+    [attr.aria-label]="'The table as text' | text"
+  ></textarea>
+}

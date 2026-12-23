@@ -1,0 +1,46 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.dueAt">{{ one.dueAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | trainingTitle
+                }}</a>
+              } @else {
+                <span>{{ one | trainingTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Topic' | text }}:
+              {{ words(TRAINING_TOPIC_OPTIONS, one.topic) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Takes' | text }}: {{ one.hours | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Required' | text }}:
+              {{ (one.required ? 'Yes' : 'No') | text }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No trainings with a date' | text }}</p>
+}

@@ -1,0 +1,28 @@
+<core-page-layout page="rentals/home/start-a-rental">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a rental"
+      intro="Say who takes what, and until when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The rental is started."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'rentals/home/rental-record/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the rental"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

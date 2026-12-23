@@ -1,0 +1,26 @@
+<core-page-layout page="planning/supply/expedite-supply">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Expedite supply"
+      intro="Push an order that will arrive too late."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The supplier is asked to hurry."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/supply">{{
+          'Supply plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask to expedite"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

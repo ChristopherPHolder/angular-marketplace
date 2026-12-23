@@ -1,0 +1,29 @@
+<core-page-layout
+  page="wholesale/stock-orders/upload-dealer-stock"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Upload dealer stock"
+      intro="Send your stock file, and we work out what you need."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The counts are in. Suggestions follow within the hour."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/stock-orders">{{
+          'Replenishment orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Upload the counts"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

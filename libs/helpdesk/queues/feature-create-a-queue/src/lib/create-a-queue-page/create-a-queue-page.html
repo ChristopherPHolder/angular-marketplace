@@ -1,0 +1,29 @@
+<core-page-layout
+  page="helpdesk/queues/create-a-queue"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a queue"
+      intro="Give a topic its own line and its own people."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The queue is ready."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/queues">{{
+          'Support queues' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the queue"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

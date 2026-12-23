@@ -1,15 +1,10 @@
 /** What a market can choose about this widget. */
 export interface WaitingForYouOptions {
   readonly title: string;
-  /** How many at most. The rest is on the page. */
-  readonly most: number;
-  readonly whenEmpty: 'hide' | 'say';
 }
 
 export const WAITING_FOR_YOU_DEFAULTS: WaitingForYouOptions = {
-  title: 'Waiting for you',
-  most: 4,
-  whenEmpty: 'hide',
+  title: 'Your orders right now',
 };
 
 /** Fills the gaps. */

@@ -1,0 +1,57 @@
+<ds-table-container [label]="'Cross-market invitations' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Market' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="publishedAt">{{ 'Last published' | text }}</th>
+        <th dsSortHeader="listings" data-numeric>{{ 'Listings' | text }}</th>
+        <th scope="col">{{ 'Country' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tradingPlace of items(); track tradingPlace.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(tradingPlace.id)"
+              [label]="tradingPlace | marketTitle"
+              (checkedChange)="choose(tradingPlace.id)"
+            />
+          </td>
+          <th scope="row">
+            <seller-relations-cross-market-invitations-page-item
+              [tradingPlace]="tradingPlace"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-market-label [market]="tradingPlace" />
+          </td>
+          <td [attr.data-label]="'Last published' | text">
+            @if (tradingPlace.publishedAt !== undefined) {
+              <time [attr.datetime]="tradingPlace.publishedAt">{{
+                tradingPlace.publishedAt | date
+              }}</time>
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Listings' | text" data-numeric>
+            {{ tradingPlace.listings | number }}
+          </td>
+          <td [attr.data-label]="'Country' | text">
+            {{ tradingPlace.country }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

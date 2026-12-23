@@ -1,0 +1,55 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Topic' | text }}</span>
+    <select (change)="set('topic', $any($event.target).value)">
+      @for (option of REPORT_TOPIC_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['topic']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Made' | text }}</span>
+    <select (change)="set('schedule', $any($event.target).value)">
+      @for (option of REPORT_SCHEDULE_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['schedule']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'What it shows' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['summary']"
+      (input)="set('summary', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

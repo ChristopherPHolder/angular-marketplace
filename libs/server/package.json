@@ -5,7 +5,7 @@
     "@fastify/cookie": "^11.1.6",
     "@marketplace/account": "0.0.1",
     "@marketplace/automation": "0.0.1",
-    "@marketplace/content": "0.0.1",
+    "@marketplace/content/articles": "0.0.1",
     "@marketplace/core/api": "0.0.1",
     "@marketplace/core/authentication": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",

@@ -1,0 +1,23 @@
+@if (promotions.hasValue()) {
+  @if (!promotions.value().items.length) {
+    <ds-empty-state [heading]="'No coupon runs right now' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-promotion-card
+        *coreEach="let promotion of promotions.value().items"
+        [promotion]="promotion"
+        [link]="'marketing/coupons/coupon/' + promotion.id"
+      />
+    </core-arrangement>
+  }
+} @else if (promotions.error()) {
+  <core-error-message
+    message="We couldn’t load the promotions"
+    (retry)="promotions.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

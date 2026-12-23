@@ -1,0 +1,42 @@
+<core-page-layout page="contract-pricing/rebates/rebate-accruals">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Rebate accruals"
+      intro="What has been set aside and not yet paid."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Payouts' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (payouts.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (payouts.value().items.length) {
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-payout-card
+            *coreEach="let payout of payouts.value().items"
+            [payout]="payout"
+          />
+        </core-arrangement>
+      } @else {
+        <ds-empty-state
+          icon="wallet"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (payouts.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="payouts.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Set aside monthly' | text }}</h2>
+      <p>{{ 'Booking it as you go avoids a surprise at year end.' | text }}</p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

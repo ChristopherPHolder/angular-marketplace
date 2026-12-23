@@ -1,0 +1,24 @@
+<core-page-layout
+  page="contract-pricing/promotion-budgets/move-promotion-money"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Move promotion money"
+      intro="Shift money from a quiet campaign to a busy one."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Moved. Both budgets show the new amounts."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/promotion-budgets">{{
+          'Promotion budgets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Move it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

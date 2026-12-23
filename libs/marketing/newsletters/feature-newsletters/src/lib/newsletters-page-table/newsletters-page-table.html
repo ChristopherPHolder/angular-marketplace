@@ -1,0 +1,58 @@
+<ds-table-container [label]="'Newsletters' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Message' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'What it is for' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Changed' | text }}</th>
+        <th dsSortHeader="opened" data-numeric>{{ 'Opened' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (messageTemplate of items(); track messageTemplate.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(messageTemplate.id)"
+              [label]="messageTemplate | messageTemplateTitle"
+              (checkedChange)="choose(messageTemplate.id)"
+            />
+          </td>
+          <th scope="row">
+            <marketing-newsletters-page-item
+              [messageTemplate]="messageTemplate"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-message-template-label
+              [messageTemplate]="messageTemplate"
+            />
+          </td>
+          <td [attr.data-label]="'What it is for' | text">
+            {{ messageTemplate.purpose | choice: purposeOptions }}
+          </td>
+          <td [attr.data-label]="'Changed' | text">
+            <time [attr.datetime]="messageTemplate.updatedAt">{{
+              messageTemplate.updatedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Opened' | text" data-numeric>
+            {{
+              messageTemplate.opened / 100
+                | number: { style: 'percent', maximumFractionDigits: 1 }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,39 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ booking() | bookingTitle }}</a>
+  } @else {
+    <span>{{ booking() | bookingTitle }}</span>
+  }
+  <span class="subtitle">{{ booking().guestName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="booking().startsAt">{{
+        booking().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'People' | text }}</dt>
+    <dd>{{ booking().people | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  @let totalValue = booking().total;
+  @if (totalValue !== undefined) {
+    <strong>{{ totalValue | money }}</strong>
+  }
+  <entity-booking-label [booking]="booking()" />
+</div>
+<ng-content select="[slot=actions]" />

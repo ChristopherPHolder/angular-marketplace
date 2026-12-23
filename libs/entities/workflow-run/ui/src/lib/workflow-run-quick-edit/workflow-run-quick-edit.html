@@ -1,0 +1,45 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Started by' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['startedBy']"
+      (input)="set('startedBy', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'About what' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['aboutKind']"
+      (input)="set('aboutKind', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'About which one' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['aboutId']"
+      (input)="set('aboutId', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Only a test' | text }}</span>
+    <input
+      type="checkbox"
+      [checked]="draft()['isTest']"
+      (change)="set('isTest', $any($event.target).checked)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

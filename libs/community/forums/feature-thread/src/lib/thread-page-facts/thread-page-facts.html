@@ -1,0 +1,34 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = conversation();
+<dl>
+  <div>
+    <dt>{{ 'Started by' | text }}</dt>
+    <dd>
+      <span>{{ shown.startedByName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'With' | text }}</dt>
+    <dd>
+      <span>{{ shown.withName }}</span>
+    </dd>
+  </div>
+  @if (shown.listingId) {
+    <div>
+      <dt>{{ 'Listing' | text }}</dt>
+      <dd>
+        <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+          shown.listingName
+        }}</a>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Last message' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.lastMessageAt">{{
+        shown.lastMessageAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

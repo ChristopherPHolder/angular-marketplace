@@ -1,0 +1,24 @@
+<core-page-layout page="staff/absences/ask-for-time-off">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask for time off"
+      intro="Pick the days, and who stands in for you."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your lead answers soon."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'staff/absences/absence/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Ask for it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

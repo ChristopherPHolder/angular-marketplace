@@ -1,0 +1,41 @@
+<ds-table-container [label]="'Report permissions' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Role' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Needs a second look' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (role of items(); track role.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(role.id)"
+              [label]="role | roleTitle"
+              (checkedChange)="choose(role.id)"
+            />
+          </td>
+          <th scope="row">
+            <reporting-report-permissions-page-item [role]="role" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-role-label [role]="role" />
+          </td>
+          <td [attr.data-label]="'Needs a second look' | text">
+            {{ (role.sensitive ? 'Yes' : 'No') | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

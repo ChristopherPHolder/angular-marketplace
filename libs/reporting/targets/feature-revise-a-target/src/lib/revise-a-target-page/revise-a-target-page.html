@@ -1,0 +1,22 @@
+<core-page-layout page="reporting/targets/revise-a-target">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Revise a target"
+      intro="Change it openly, not quietly."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new value is recorded next to the old one."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/targets">{{
+          'Targets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Revise" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

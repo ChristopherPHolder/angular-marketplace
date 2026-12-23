@@ -1,0 +1,24 @@
+<ds-table-container [label]="'Groups' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="group">{{ 'Group' | text }}</th>
+        <th dsSortHeader="about">{{ 'About' | text }}</th>
+        <th dsSortHeader="people" data-numeric>{{ 'People' | text }}</th>
+        <th dsSortHeader="place">{{ 'Place' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.group }}</th>
+          <td [attr.data-label]="'About' | text">{{ row.about }}</td>
+          <td [attr.data-label]="'People' | text" data-numeric>
+            {{ row.people | number }}
+          </td>
+          <td [attr.data-label]="'Place' | text">{{ row.place }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

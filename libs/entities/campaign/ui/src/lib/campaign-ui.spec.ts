@@ -28,7 +28,6 @@ function mount(view: Type<unknown>, link?: string) {
   const campaign = campaignMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'draft' },
 
-    budget: { amount: 120, currency: 'EUR' },
     startsAt: '2026-03-09T12:00:00Z',
   });
   TestBed.configureTestingModule({

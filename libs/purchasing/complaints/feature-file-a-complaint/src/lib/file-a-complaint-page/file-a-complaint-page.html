@@ -1,0 +1,28 @@
+<core-page-layout page="purchasing/complaints/file-a-complaint">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="File a complaint"
+      intro="Say what happened and what you expect."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Sent. We remind you if nobody answers."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'purchasing/complaints/complaint/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the complaint"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

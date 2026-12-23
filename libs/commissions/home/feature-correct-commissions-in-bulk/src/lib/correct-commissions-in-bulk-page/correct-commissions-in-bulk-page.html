@@ -1,0 +1,26 @@
+<core-page-layout page="commissions/home/correct-commissions-in-bulk">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Correct commissions in bulk"
+      intro="When a rate was wrong, repair every sale it touched."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The corrections are queued. You get a summary when they are booked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="commissions/home">{{
+          'Commission lines' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Correct them"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -142,6 +142,18 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/calls-to-action/widget-download-card').then(
       (m) => m.DownloadCardWidget,
     ),
+  'questionnaires/survey': () =>
+    import('@marketplace/blocks/questionnaires/widget-survey').then(
+      (m) => m.SurveyWidget,
+    ),
+  'questionnaires/poll': () =>
+    import('@marketplace/blocks/questionnaires/widget-poll').then(
+      (m) => m.PollWidget,
+    ),
+  'questionnaires/enquiry': () =>
+    import('@marketplace/blocks/questionnaires/widget-enquiry').then(
+      (m) => m.EnquiryWidget,
+    ),
   'places/store-locator': () =>
     import('@marketplace/blocks/places/widget-store-locator').then(
       (m) => m.StoreLocatorWidget,
@@ -149,6 +161,42 @@ export const loads: WidgetLoads = {
   'places/branch-card': () =>
     import('@marketplace/blocks/places/widget-branch-card').then(
       (m) => m.BranchCardWidget,
+    ),
+  'feeds/activity-feed': () =>
+    import('@marketplace/blocks/feeds/widget-activity-feed').then(
+      (m) => m.ActivityFeedWidget,
+    ),
+  'feeds/social-feed': () =>
+    import('@marketplace/blocks/feeds/widget-social-feed').then(
+      (m) => m.SocialFeedWidget,
+    ),
+  'feeds/live-stream': () =>
+    import('@marketplace/blocks/feeds/widget-live-stream').then(
+      (m) => m.LiveStreamWidget,
+    ),
+  'numbers/figure-row': () =>
+    import('@marketplace/blocks/numbers/widget-figure-row').then(
+      (m) => m.FigureRowWidget,
+    ),
+  'numbers/chart-block': () =>
+    import('@marketplace/blocks/numbers/widget-chart-block').then(
+      (m) => m.ChartBlockWidget,
+    ),
+  'shopfronts/shop-header': () =>
+    import('@marketplace/blocks/shopfronts/widget-shop-header').then(
+      (m) => m.ShopHeaderWidget,
+    ),
+  'shopfronts/about-the-shop': () =>
+    import('@marketplace/blocks/shopfronts/widget-about-the-shop').then(
+      (m) => m.AboutTheShopWidget,
+    ),
+  'shopfronts/shop-policies': () =>
+    import('@marketplace/blocks/shopfronts/widget-shop-policies').then(
+      (m) => m.ShopPoliciesWidget,
+    ),
+  'shopfronts/shop-hours': () =>
+    import('@marketplace/blocks/shopfronts/widget-shop-hours').then(
+      (m) => m.ShopHoursWidget,
     ),
   'notices/not-found': () =>
     import('@marketplace/blocks/notices/widget-not-found').then(

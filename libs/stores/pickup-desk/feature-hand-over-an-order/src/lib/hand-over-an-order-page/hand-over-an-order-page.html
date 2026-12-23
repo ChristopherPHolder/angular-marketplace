@@ -1,0 +1,29 @@
+<core-page-layout
+  page="stores/pickup-desk/hand-over-an-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hand over an order"
+      intro="Ask for the order number or the code from the message."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Handed over. Enjoy the rest of your day."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="stores/pickup-desk">{{
+          'Orders to pick up' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Hand it over"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

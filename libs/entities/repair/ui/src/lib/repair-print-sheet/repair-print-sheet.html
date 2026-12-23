@@ -1,0 +1,54 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Repair' | text }} · {{ repair().id }}</p>
+    <h2>{{ repair() | repairTitle }}</h2>
+    <entity-repair-label [repair]="repair()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'What is wrong' | text }}</th>
+        <td>{{ repair().fault }}</td>
+      </tr>
+      @if (repair().estimate !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Estimate' | text }}</th>
+          <td>{{ repair().estimate | money }}</td>
+        </tr>
+      }
+      @if (repair().cost !== undefined) {
+        <tr>
+          <th scope="row">{{ 'To pay' | text }}</th>
+          <td>{{ repair().cost | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Under warranty' | text }}</th>
+        <td>{{ (repair().warranty ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Worked' | text }}</th>
+        <td>{{ repair().minutesWorked | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Received' | text }}</th>
+        <td>{{ repair().receivedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Promised for' | text }}</th>
+        <td>{{ repair().promisedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (repair().diagnosis !== undefined) {
+    <section>
+      <h3>{{ 'What we found' | text }}</h3>
+      <p>{{ repair().diagnosis }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

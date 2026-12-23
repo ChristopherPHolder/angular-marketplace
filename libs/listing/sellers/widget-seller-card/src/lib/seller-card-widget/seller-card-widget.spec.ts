@@ -6,6 +6,7 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import {
@@ -95,6 +96,7 @@ describe(SellerCardWidget, () => {
         provideWidget({ context: { listingId: 'demo:2' }, ...placed }),
         provideSellersFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
         provideActionsFake(),
       ],
     });

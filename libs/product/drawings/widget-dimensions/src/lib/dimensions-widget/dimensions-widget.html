@@ -1,0 +1,47 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!things().length) {
+    <ds-empty-state
+      [heading]="'The seller hasn’t measured it' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <div class="floor" aria-hidden="true">
+      <span
+        class="known"
+        [style.inline-size.px]="known.width * scale()"
+        [style.block-size.px]="known.height * scale()"
+      ></span>
+      @for (thing of things(); track thing.name) {
+        <span
+          class="thing"
+          [style.inline-size.px]="thing.width * scale()"
+          [style.block-size.px]="thing.height * scale()"
+        ></span>
+      }
+    </div>
+    <ul>
+      @for (thing of things(); track thing.name) {
+        <li>
+          <strong>{{ thing.name }}</strong>
+          {{
+            '{width} × {height} cm'
+              | text: { width: thing.width, height: thing.height }
+          }}
+        </li>
+      }
+      <li class="muted">{{ 'A grown-up' | text }}: 175 cm</li>
+    </ul>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="picture" [label]="'Loading' | text" />
+}

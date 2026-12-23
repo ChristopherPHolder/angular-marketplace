@@ -42,10 +42,13 @@ function create(n: number): User {
     id: `demo:${n + 1}`,
     status: pick(['active', 'invited', 'blocked', 'closed'] as const, n),
     name: numbered(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
-    email: pick(
-      ['ada@mail.invalid', 'milo@mail.invalid', 'noor@mail.invalid'],
-      n,
-    ),
+    email:
+      n % 4 === 3
+        ? undefined
+        : pick(
+            ['ada@mail.invalid', 'milo@mail.invalid', 'noor@mail.invalid'],
+            n,
+          ),
     phone: n % 4 === 3 ? undefined : pick(['+00 555 0101', '+00 555 0144'], n),
     picture: n % 4 === 3 ? undefined : drawing(n),
     role: pick(['member', 'seller', 'staff'] as const, n),
@@ -78,7 +81,7 @@ function create(n: number): User {
             n,
           ),
     verified: n % 3 === 0,
-    purchases: between(0, 40, n),
+    purchases: n % 4 === 3 ? undefined : between(0, 40, n),
     joinedAt: daysFromStart(between(-1500, 0, n)),
     lastSeenAt: n % 4 === 3 ? undefined : daysFromStart(between(-30, 0, n)),
   };

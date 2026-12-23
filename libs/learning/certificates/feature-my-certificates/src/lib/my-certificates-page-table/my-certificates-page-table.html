@@ -1,0 +1,47 @@
+<ds-table-container [label]="'My certificates' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Progress in a course' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="startedAt">{{ 'Started' | text }}</th>
+        <th dsSortHeader="score" data-numeric>{{ 'Quiz result' | text }}</th>
+        <th dsSortHeader="lessonsDone" data-numeric>
+          {{ 'Lessons done' | text }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (courseProgress of items(); track courseProgress.id) {
+        <tr>
+          <th scope="row">
+            <learning-my-certificates-page-item
+              [courseProgress]="courseProgress"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-course-progress-label [courseProgress]="courseProgress" />
+          </td>
+          <td [attr.data-label]="'Started' | text">
+            <time [attr.datetime]="courseProgress.startedAt">{{
+              courseProgress.startedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Quiz result' | text" data-numeric>
+            @if (courseProgress.score !== undefined) {
+              {{
+                courseProgress.score / 100
+                  | number: { style: 'percent', maximumFractionDigits: 1 }
+              }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Lessons done' | text" data-numeric>
+            {{ courseProgress.lessonsDone | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

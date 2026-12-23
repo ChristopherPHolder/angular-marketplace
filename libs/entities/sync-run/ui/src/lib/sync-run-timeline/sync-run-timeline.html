@@ -1,0 +1,51 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startedAt">{{
+            one.startedAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | syncRunTitle
+                }}</a>
+              } @else {
+                <span>{{ one | syncRunTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Direction' | text }}:
+              {{
+                words(SYNC_RUN_DIRECTION_OPTIONS, one.direction) | text
+              }}</span
+            >
+            <span class="muted"
+              >{{ 'Read' | text }}: {{ one.read | number }}</span
+            >
+            @if (one.finishedAt !== undefined) {
+              <span class="muted"
+                >{{ 'Finished' | text }}: {{ one.finishedAt | date }}</span
+              >
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No sync runs with a date' | text }}</p>
+}

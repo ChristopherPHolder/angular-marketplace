@@ -1,0 +1,44 @@
+<span class="mark icon"><ds-icon name="globe" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      deliveryArea() | deliveryAreaTitle
+    }}</a>
+  } @else {
+    <span>{{ deliveryArea() | deliveryAreaTitle }}</span>
+  }
+  <span class="subtitle">{{ deliveryArea().name }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Arrives after' | text }}</dt>
+    <dd>
+      {{
+        deliveryArea().leadDays
+          | number: { style: 'unit', unit: 'day', unitDisplay: 'short' }
+      }}
+    </dd>
+  </div>
+  @let freeFromValue = deliveryArea().freeFrom;
+  @if (freeFromValue !== undefined) {
+    <div>
+      <dt>{{ 'Free from' | text }}</dt>
+      <dd>{{ freeFromValue | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Same day possible' | text }}</dt>
+    <dd>
+      <ds-icon
+        [name]="deliveryArea().sameDay ? 'check' : 'minus'"
+        [size]="18"
+        [label]="(deliveryArea().sameDay ? 'Yes' : 'No') | text"
+      />
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ deliveryArea().fee | money }}</strong>
+  <entity-delivery-area-label [deliveryArea]="deliveryArea()" />
+</div>
+<ng-content select="[slot=actions]" />

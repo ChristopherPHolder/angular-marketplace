@@ -1,0 +1,7 @@
+<span class="mark icon"><ds-icon name="file" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{ contract() | contractTitle }}</a>
+} @else {
+  <span>{{ contract() | contractTitle }}</span>
+}
+<span class="main">{{ contract().value | money }}</span>

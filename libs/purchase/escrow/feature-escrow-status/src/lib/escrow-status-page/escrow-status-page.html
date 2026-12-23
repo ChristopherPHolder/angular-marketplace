@@ -21,11 +21,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <purchase-escrow-status-page-table
-          [items]="found.items"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-payment-ways [payments]="found.items">
+          <purchase-escrow-status-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-payment-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

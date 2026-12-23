@@ -1,0 +1,22 @@
+<core-page-layout page="quality/lab-tests/upload-a-test-result">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Upload a test result"
+      intro="File the report the laboratory sent."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The result is added."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/lab-tests">{{
+          'Test reports' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Upload" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

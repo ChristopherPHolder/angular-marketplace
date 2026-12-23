@@ -1,0 +1,38 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Reports' | text
+      }}
+      ·
+      {{
+        abuseReports().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Report' | text }}</th>
+        <th scope="col">{{ 'Reported' | text }}</th>
+        <th scope="col">{{ 'Reason' | text }}</th>
+        <th scope="col">{{ 'Reported' | text }}</th>
+        <th scope="col">{{ 'Priority' | text }}</th>
+        <th scope="col">{{ 'What is reported' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of abuseReports(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | abuseReportTitle }}</th>
+          <td>{{ words(ABUSE_REPORT_SUBJECT_OPTIONS, one.subject) | text }}</td>
+          <td>{{ words(ABUSE_REPORT_REASON_OPTIONS, one.reason) | text }}</td>
+          <td>{{ one.reportedAt | date }}</td>
+          <td>
+            {{ words(ABUSE_REPORT_PRIORITY_OPTIONS, one.priority) | text }}
+          </td>
+          <td>{{ one.subjectText }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

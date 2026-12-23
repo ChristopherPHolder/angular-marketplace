@@ -11,7 +11,10 @@ import {
   ListToolbar,
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  ListingWays,
+} from '@marketplace/entities/listing/ui';
 import { WantedStore } from '@marketplace/search/wanted/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -31,6 +34,7 @@ const ORDERS: readonly ListOrder[] = [
     ListPages,
     ListToolbar,
     ListingCollection,
+    ListingWays,
     LoadingState,
     PageHeading,
     PageLayout,

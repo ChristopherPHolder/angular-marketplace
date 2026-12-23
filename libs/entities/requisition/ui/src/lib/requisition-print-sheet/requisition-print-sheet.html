@@ -1,0 +1,54 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Requisition' | text }} · {{ requisition().id }}</p>
+    <h2>{{ requisition() | requisitionTitle }}</h2>
+    <entity-requisition-label [requisition]="requisition()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'What is needed' | text }}</th>
+        <td>{{ requisition().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'How many' | text }}</th>
+        <td>{{ requisition().quantity | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price of one' | text }}</th>
+        <td>{{ requisition().unitPrice | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Total' | text }}</th>
+        <td>{{ requisition().total | money }}</td>
+      </tr>
+      @if (requisition().neededBy !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Needed by' | text }}</th>
+          <td>{{ requisition().neededBy | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Asked on' | text }}</th>
+        <td>{{ requisition().createdAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (requisition().reason !== undefined) {
+    <section>
+      <h3>{{ 'Why' | text }}</h3>
+      <p>{{ requisition().reason }}</p>
+    </section>
+  }
+  @if (requisition().answer !== undefined) {
+    <section>
+      <h3>{{ 'Why not' | text }}</h3>
+      <p>{{ requisition().answer }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

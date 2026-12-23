@@ -1,0 +1,29 @@
+<core-page-layout
+  page="wholesale/home/release-held-orders"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Release held orders"
+      intro="Orders stopped for credit or missing data move on once somebody takes responsibility."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="They are released and go to the warehouse."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/home">{{
+          'Wholesale orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Release the orders"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

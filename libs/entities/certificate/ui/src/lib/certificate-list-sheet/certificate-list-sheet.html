@@ -1,0 +1,44 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Certificates' | text
+      }}
+      ·
+      {{
+        certificates().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Certificate' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Issued' | text }}</th>
+        <th scope="col">{{ 'Expires' | text }}</th>
+        <th scope="col">{{ 'Title' | text }}</th>
+        <th scope="col">{{ 'Issued to' | text }}</th>
+        <th scope="col">{{ 'Issued by' | text }}</th>
+        <th scope="col">{{ 'File' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of certificates(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | certificateTitle }}</th>
+          <td>{{ words(CERTIFICATE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.issuedAt | date }}</td>
+          <td>{{ one.expiresAt | date }}</td>
+          <td>{{ one.title }}</td>
+          <td>{{ one.holder }}</td>
+          <td>{{ one.issuer }}</td>
+          <td>
+            @if (one.fileName !== undefined) {
+              {{ one.fileName }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

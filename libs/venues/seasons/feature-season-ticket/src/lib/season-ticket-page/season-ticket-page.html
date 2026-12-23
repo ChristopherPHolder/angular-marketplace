@@ -1,0 +1,59 @@
+<core-page-layout
+  page="venues/seasons/season-ticket"
+  [context]="{ seasonId: id() }"
+>
+  @if (season.hasValue()) {
+    @let shown = season.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | seasonTitle"
+        back="venues/seasons"
+        backLabel="Season tickets"
+      >
+        <entity-season-label state [season]="shown" />
+        <entity-season-highlight summary [season]="shown" />
+
+        <core-actions-menu [params]="{ seasonId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <venues-season-ticket-page-story [season]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-season-inspector
+        [season]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <venues-season-ticket-page-facts [season]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More season tickets' | text }}</h2>
+        <core-arrangement even [label]="'More season tickets' | text">
+          <entity-season-card
+            *coreEach="let season of others()"
+            [season]="season"
+            [link]="'venues/seasons/season-ticket/' + season.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (season.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="season.error()" (retry)="season.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

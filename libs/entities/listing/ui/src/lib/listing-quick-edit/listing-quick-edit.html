@@ -1,0 +1,87 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Type' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['type']"
+      (input)="set('type', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Description' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['description']"
+      (input)="set('description', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Price' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['price']"
+      (input)="set('price', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Before' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['previousPrice']"
+      (input)="set('previousPrice', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Priced per' | text }}</span>
+    <select (change)="set('per', $any($event.target).value)">
+      @for (option of LISTING_PER_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['per']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Sold by' | text }}</span>
+    <select (change)="set('saleMode', $any($event.target).value)">
+      @for (option of LISTING_SALE_MODE_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['saleMode']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Video' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['videoAddress']"
+      (input)="set('videoAddress', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

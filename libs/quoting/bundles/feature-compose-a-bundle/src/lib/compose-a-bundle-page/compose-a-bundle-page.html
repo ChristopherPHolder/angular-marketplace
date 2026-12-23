@@ -1,0 +1,26 @@
+<core-page-layout page="quoting/bundles/compose-a-bundle">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Compose a bundle"
+      intro="Group things that belong together."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The bundle can be quoted now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quoting/bundles">{{
+          'Quote bundles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the bundle"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

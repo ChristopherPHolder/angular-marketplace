@@ -1,0 +1,66 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Address' | text }} · {{ address().id }}</p>
+    <h2>{{ address() | addressTitle }}</h2>
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name of this address' | text }}</th>
+        <td>{{ address().label }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Recipient' | text }}</th>
+        <td>{{ address().recipient }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Street and number' | text }}</th>
+        <td>{{ address().street }}</td>
+      </tr>
+      @if (address().extra !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Floor, door or company' | text }}</th>
+          <td>{{ address().extra }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Postal code' | text }}</th>
+        <td>{{ address().postalCode }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'City' | text }}</th>
+        <td>{{ address().city }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Country' | text }}</th>
+        <td>{{ address().country }}</td>
+      </tr>
+      @if (address().phone !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Phone' | text }}</th>
+          <td>{{ address().phone }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Used for' | text }}</th>
+        <td>{{ words(ADDRESS_USE_OPTIONS, address().use) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Preferred' | text }}</th>
+        <td>{{ (address().preferred ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      @if (address().instructions !== undefined) {
+        <tr>
+          <th scope="row">{{ 'For the driver' | text }}</th>
+          <td>{{ address().instructions }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

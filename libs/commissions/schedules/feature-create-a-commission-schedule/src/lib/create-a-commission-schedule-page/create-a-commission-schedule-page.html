@@ -1,0 +1,26 @@
+<core-page-layout page="commissions/schedules/create-a-commission-schedule">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a commission schedule"
+      intro="Name the table and set its terms."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The schedule is saved. Simulate it before it applies."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'commissions/schedules/commission-schedule/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

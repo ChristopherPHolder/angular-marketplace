@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Items' | text
+      }}
+      ·
+      {{
+        items().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Item' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Updated' | text }}</th>
+        <th scope="col">{{ 'Weight' | text }}</th>
+        <th scope="col">{{ 'Complete' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Item number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of items(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | itemTitle }}</th>
+          <td>{{ words(ITEM_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.price | money }}</td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>
+            @if (one.weight !== undefined) {
+              {{ one.weight | number }}
+            }
+          </td>
+          <td>{{ one.completeness | number }} %</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.number }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().price, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().weight | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

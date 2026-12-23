@@ -1,0 +1,134 @@
+<fieldset>
+  <legend>{{ 'Choose up to four quotes' | text }}</legend>
+  @for (one of quotes(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | quoteTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Quote' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | quoteTitle
+                }}</a>
+              } @else {
+                <span>{{ one | quoteTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('kind')) {
+          <tr>
+            <th scope="row">{{ 'Kind' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(QUOTE_KIND_OPTIONS, one.kind) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('total')) {
+          <tr>
+            <th scope="row">{{ 'Total' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().total">
+                {{ one.total | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('validUntil')) {
+          <tr>
+            <th scope="row">{{ 'Valid until' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.validUntil | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('monthly')) {
+          <tr>
+            <th scope="row">{{ 'Per month' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().monthly">
+                @if (one.monthly !== undefined) {
+                  {{ one.monthly | money }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('interest')) {
+          <tr>
+            <th scope="row">{{ 'Interest' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().interest">
+                @if (one.interest !== undefined) {
+                  {{ one.interest | number }} %
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('months')) {
+          <tr>
+            <th scope="row">{{ 'Runs for' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().months">
+                @if (one.months !== undefined) {
+                  {{ one.months | number }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('createdAt')) {
+          <tr>
+            <th scope="row">{{ 'Made' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.createdAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('title')) {
+          <tr>
+            <th scope="row">{{ 'Title' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.title }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('provider')) {
+          <tr>
+            <th scope="row">{{ 'From' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.provider }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

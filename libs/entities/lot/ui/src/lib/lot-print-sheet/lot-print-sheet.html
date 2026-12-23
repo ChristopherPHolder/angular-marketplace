@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Lot' | text }} · {{ lot().id }}</p>
+    <h2>{{ lot() | lotTitle }}</h2>
+    <entity-lot-label [lot]="lot()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Lot number' | text }}</th>
+        <td>{{ lot().number | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ lot().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Estimate' | text }}</th>
+        <td>{{ lot().estimate | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Starts at' | text }}</th>
+        <td>{{ lot().startingPrice | money }}</td>
+      </tr>
+      @if (lot().reserve !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Not below' | text }}</th>
+          <td>{{ lot().reserve | money }}</td>
+        </tr>
+      }
+      @if (lot().highest !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Highest bid' | text }}</th>
+          <td>{{ lot().highest | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Bids' | text }}</th>
+        <td>{{ lot().bids | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Closes' | text }}</th>
+        <td>{{ lot().closesAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'Description' | text }}</h3>
+    <p>{{ lot().description }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

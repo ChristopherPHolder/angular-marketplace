@@ -1,0 +1,47 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'There is no agreed price for this' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable stacked>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'From pieces' | text }}</th>
+            <th scope="col">{{ 'Price each' | text }}</th>
+            <th scope="col">{{ 'Agreed until' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              <td [attr.data-label]="'From pieces' | text">
+                {{ row.from | number }}
+              </td>
+              <td [attr.data-label]="'Price each' | text">
+                {{ row.price | amount: 'money' }}
+              </td>
+              <td [attr.data-label]="'Agreed until' | text">
+                <time [attr.datetime]="row.until">{{ row.until | date }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

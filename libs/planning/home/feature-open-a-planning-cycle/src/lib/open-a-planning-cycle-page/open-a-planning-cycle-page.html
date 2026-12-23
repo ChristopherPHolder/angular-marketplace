@@ -1,0 +1,28 @@
+<core-page-layout page="planning/home/open-a-planning-cycle">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a planning cycle"
+      intro="Set the period and the dates for every step."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The cycle is open."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'planning/home/planning-cycle/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Open the cycle"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

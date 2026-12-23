@@ -1,0 +1,45 @@
+@if (requisitions.hasValue()) {
+  @if (!requisitions.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing waits for your approval' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Requisition' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Price of one' | text }}</th>
+            <th scope="col">{{ 'Asked on' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of requisitions.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | requisitionTitle }}</th>
+              <td><entity-requisition-label [requisition]="item" /></td>
+              <td>{{ item.unitPrice | money }}</td>
+              <td>
+                <time [attr.datetime]="item.createdAt">{{
+                  item.createdAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (requisitions.error()) {
+  <core-error-message
+    message="We couldn’t load the requisitions"
+    (retry)="requisitions.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

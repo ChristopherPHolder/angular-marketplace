@@ -1,0 +1,28 @@
+<core-page-layout
+  page="contract-pricing/customer-prices/import-customer-prices"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Import customer prices"
+      intro="Load many prices from a spreadsheet."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We are checking the rows."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/customer-prices">{{
+          'Customer prices' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the import"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

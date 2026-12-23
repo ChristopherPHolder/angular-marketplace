@@ -1,0 +1,9 @@
+<span class="mark icon"><ds-icon name="credit-card" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{
+    bankTransaction() | bankTransactionTitle
+  }}</a>
+} @else {
+  <span>{{ bankTransaction() | bankTransactionTitle }}</span>
+}
+<span class="main">{{ bankTransaction().amount | money }}</span>

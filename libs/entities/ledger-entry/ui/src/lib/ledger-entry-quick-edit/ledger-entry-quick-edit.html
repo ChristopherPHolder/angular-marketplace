@@ -1,0 +1,66 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'What it is' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['text']"
+      (input)="set('text', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Amount' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['amount']"
+      (input)="set('amount', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Side' | text }}</span>
+    <select (change)="set('side', $any($event.target).value)">
+      @for (option of LEDGER_ENTRY_SIDE_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['side']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Tax' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['taxRate']"
+      (input)="set('taxRate', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Receipt' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['receipt']"
+      (input)="set('receipt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Booked on' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['bookedOn']"
+      (input)="set('bookedOn', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

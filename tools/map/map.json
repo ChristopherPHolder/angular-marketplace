@@ -1582,8 +1582,7 @@
           "uses": [],
           "entities": [],
           "asks": true,
-          "widgets": ["survey", "poll", "enquiry"],
-          "asks": true
+          "widgets": ["survey", "poll", "enquiry"]
         },
         {
           "name": "places",
@@ -1776,7 +1775,6 @@
           "widgets": ["needs quiz", "match score"],
           "uses": [],
           "entities": ["listing"],
-          "asks": true,
           "needs": ["charts"]
         },
         {
@@ -1792,7 +1790,6 @@
           ],
           "uses": [],
           "entities": ["listing"],
-          "asks": true,
           "signedInPages": ["my builds"]
         },
         {
@@ -1801,8 +1798,7 @@
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "bookings",
@@ -1836,8 +1832,7 @@
           "pages": ["drawing viewer"],
           "widgets": ["marked drawing", "dimensions", "floor plan"],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "seating",
@@ -1845,8 +1840,7 @@
           "pages": ["choose your places"],
           "widgets": ["seat map", "view from the seat", "price zones"],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "previews",
@@ -1859,8 +1853,7 @@
             "before and after"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "samples",
@@ -1873,8 +1866,7 @@
             "example gallery"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "places",
@@ -1887,8 +1879,7 @@
             "where it comes from"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "measurements",
@@ -1910,8 +1901,7 @@
             "licence check"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "people",
@@ -1919,8 +1909,7 @@
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "seasons",
@@ -1941,8 +1930,7 @@
             "warning"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "asks": true
+          "entities": ["listing"]
         },
         {
           "name": "progress",
@@ -1951,7 +1939,6 @@
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
           "entities": ["listing"],
-          "asks": true,
           "needs": ["charts"]
         },
         {
@@ -1961,7 +1948,6 @@
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
           "entities": ["listing"],
-          "asks": true,
           "signedInPages": ["my collection"]
         }
       ]
@@ -3117,7 +3103,8 @@
         }
       ],
       "access": "permission",
-      "group": "company"
+      "group": "company",
+      "split": true
     },
     {
       "name": "marketing",

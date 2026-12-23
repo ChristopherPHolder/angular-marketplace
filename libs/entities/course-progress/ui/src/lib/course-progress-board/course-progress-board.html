@@ -1,0 +1,35 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | courseProgressTitle
+                }}</a>
+              } @else {
+                <span>{{ one | courseProgressTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.lessonsDone | number }}</span>
+            <span class="muted"
+              >{{ 'Started' | text }}: {{ one.startedAt | date }}</span
+            >
+            <span class="muted"
+              >{{ 'Lessons' | text }}: {{ one.lessons | number }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No progress in courses here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

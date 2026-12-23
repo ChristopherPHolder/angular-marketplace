@@ -25,6 +25,7 @@ import {
   METRIC_GROUP_OPTIONS,
   METRIC_UNIT_OPTIONS,
 } from '@marketplace/entities/metric/model';
+import { MetricWays } from '@marketplace/entities/metric/ui';
 import { SearchTermsStore } from '@marketplace/insights/search-terms/data-access';
 import { SearchTermsPageTable } from '../search-terms-page-table/search-terms-page-table';
 
@@ -50,6 +51,7 @@ const FILTERS: readonly ListFilter[] = [
     ListPages,
     ListToolbar,
     LoadingState,
+    MetricWays,
     PageHeading,
     PageLayout,
     SearchTermsPageTable,

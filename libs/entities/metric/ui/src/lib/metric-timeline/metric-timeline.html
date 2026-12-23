@@ -1,0 +1,48 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.measuredAt">{{
+            one.measuredAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | metricTitle
+                }}</a>
+              } @else {
+                <span>{{ one | metricTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Topic' | text }}:
+              {{ words(METRIC_GROUP_OPTIONS, one.group) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Counted in' | text }}:
+              {{ words(METRIC_UNIT_OPTIONS, one.unit) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Now' | text }}: {{ one.value | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No numbers with a date' | text }}</p>
+}

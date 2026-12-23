@@ -1,0 +1,26 @@
+<core-page-layout page="trust-safety/product-recalls/publish-a-recall-warning">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Publish a recall warning"
+      intro="Describe the risk plainly and what owners should do."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The warning is saved. Notify buyers when the matches look right."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'trust-safety/product-recalls/recall-match/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Publish it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

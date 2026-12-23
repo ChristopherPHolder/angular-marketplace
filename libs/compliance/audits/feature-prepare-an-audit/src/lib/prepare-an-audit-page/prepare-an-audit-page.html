@@ -1,0 +1,24 @@
+<core-page-layout page="compliance/audits/prepare-an-audit">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Prepare an audit"
+      intro="Name what is checked, who prepares it, and by when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is on the list."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'compliance/audits/audit/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Set it up" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

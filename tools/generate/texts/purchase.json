@@ -1,5 +1,6 @@
 {
   "visitors": {
+    "({percent}% off)": "bag/widget-buy-box",
     "12 months": "payments/widget-installment-picker",
     "3 months": "payments/widget-installment-picker",
     "6 months": "payments/widget-installment-picker",

@@ -1,0 +1,48 @@
+<ds-table-container [label]="'Possible duplicates' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="item">{{ 'Item' | text }}</th>
+        <th dsSortHeader="looksLike">{{ 'Looks like' | text }}</th>
+        <th dsSortHeader="sameBarcode">{{ 'Same barcode' | text }}</th>
+        <th dsSortHeader="match" data-numeric>{{ 'Match' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.item }}</th>
+          <td [attr.data-label]="'Looks like' | text">{{ row.looksLike }}</td>
+          <td [attr.data-label]="'Same barcode' | text">
+            <ds-switch
+              [checked]="row.sameBarcode"
+              [disabled]="!canEdit()"
+              [label]="row.item + ': ' + ('Same barcode' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td [attr.data-label]="'Match' | text" data-numeric>
+            {{ row.match | number }}
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.item }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,118 @@
+<fieldset>
+  <legend>{{ 'Choose up to four supplier prices' | text }}</legend>
+  @for (one of supplierPrices(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | supplierPriceTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Supplier price' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | supplierPriceTitle
+                }}</a>
+              } @else {
+                <span>{{ one | supplierPriceTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('price')) {
+          <tr>
+            <th scope="row">{{ 'Price of one' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().price">
+                {{ one.price | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('validUntil')) {
+          <tr>
+            <th scope="row">{{ 'Valid until' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.validUntil !== undefined) {
+                  {{ one.validUntil | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('minimumQuantity')) {
+          <tr>
+            <th scope="row">{{ 'From this many' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().minimumQuantity">
+                {{ one.minimumQuantity | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('deliveryDays')) {
+          <tr>
+            <th scope="row">{{ 'Delivers within' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().deliveryDays">
+                {{ one.deliveryDays | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('preferred')) {
+          <tr>
+            <th scope="row">{{ 'Buy here first' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ (one.preferred ? 'Yes' : 'No') | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('updatedAt')) {
+          <tr>
+            <th scope="row">{{ 'Updated' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.updatedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('supplierCode')) {
+          <tr>
+            <th scope="row">{{ 'Their item number' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.supplierCode !== undefined) {
+                  {{ one.supplierCode }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

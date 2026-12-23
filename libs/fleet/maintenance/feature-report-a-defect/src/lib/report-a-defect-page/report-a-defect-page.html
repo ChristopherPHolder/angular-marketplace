@@ -1,0 +1,22 @@
+<core-page-layout page="fleet/maintenance/report-a-defect">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a defect"
+      intro="Say it early, even if it seems small."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Reported. The workshop will look at it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="fleet/maintenance">{{
+          'Maintenance plan' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Report it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/home/open-a-bank-account">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a bank account"
+      intro="Ask for a new account at one of our banks."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The request is with finance."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/home">{{
+          'Bank accounts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Request the account"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

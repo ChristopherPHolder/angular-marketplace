@@ -1,0 +1,41 @@
+# shipping-desk
+
+One library with these parts. Import each by its own path, such as `@marketplace/shipping-desk/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Choose carriers, price postage and follow parcels (home). The routes.
+- [home/data-access](home/data-access/README.md): Choose carriers, price postage and follow parcels (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Choose carriers, price postage and follow parcels (home). Fakes and sample data for tests.
+- [carriers/feature-shell](carriers/feature-shell/README.md): Choose carriers, price postage and follow parcels (carriers). The routes.
+- [carriers/data-access](carriers/data-access/README.md): Choose carriers, price postage and follow parcels (carriers). Loads, keeps and changes it.
+- [carriers/testing](carriers/testing/README.md): Choose carriers, price postage and follow parcels (carriers). Fakes and sample data for tests.
+- [rate-cards/feature-shell](rate-cards/feature-shell/README.md): Choose carriers, price postage and follow parcels (rate cards). The routes.
+- [rate-cards/data-access](rate-cards/data-access/README.md): Choose carriers, price postage and follow parcels (rate cards). Loads, keeps and changes it.
+- [rate-cards/testing](rate-cards/testing/README.md): Choose carriers, price postage and follow parcels (rate cards). Fakes and sample data for tests.
+- [checkout-options/feature-shell](checkout-options/feature-shell/README.md): Choose carriers, price postage and follow parcels (checkout options). The routes.
+- [checkout-options/data-access](checkout-options/data-access/README.md): Choose carriers, price postage and follow parcels (checkout options). Loads, keeps and changes it.
+- [checkout-options/testing](checkout-options/testing/README.md): Choose carriers, price postage and follow parcels (checkout options). Fakes and sample data for tests.
+- [zones/feature-shell](zones/feature-shell/README.md): Choose carriers, price postage and follow parcels (zones). The routes.
+- [zones/data-access](zones/data-access/README.md): Choose carriers, price postage and follow parcels (zones). Loads, keeps and changes it.
+- [zones/testing](zones/testing/README.md): Choose carriers, price postage and follow parcels (zones). Fakes and sample data for tests.
+- [packaging/feature-shell](packaging/feature-shell/README.md): Choose carriers, price postage and follow parcels (packaging). The routes.
+- [packaging/data-access](packaging/data-access/README.md): Choose carriers, price postage and follow parcels (packaging). Loads, keeps and changes it.
+- [packaging/testing](packaging/testing/README.md): Choose carriers, price postage and follow parcels (packaging). Fakes and sample data for tests.
+- [tracking/feature-shell](tracking/feature-shell/README.md): Choose carriers, price postage and follow parcels (tracking). The routes.
+- [tracking/data-access](tracking/data-access/README.md): Choose carriers, price postage and follow parcels (tracking). Loads, keeps and changes it.
+- [tracking/testing](tracking/testing/README.md): Choose carriers, price postage and follow parcels (tracking). Fakes and sample data for tests.
+- [carrier-claims/feature-shell](carrier-claims/feature-shell/README.md): Choose carriers, price postage and follow parcels (carrier claims). The routes.
+- [carrier-claims/data-access](carrier-claims/data-access/README.md): Choose carriers, price postage and follow parcels (carrier claims). Loads, keeps and changes it.
+- [carrier-claims/testing](carrier-claims/testing/README.md): Choose carriers, price postage and follow parcels (carrier claims). Fakes and sample data for tests.
+- [freight/feature-shell](freight/feature-shell/README.md): Choose carriers, price postage and follow parcels (freight). The routes.
+- [freight/data-access](freight/data-access/README.md): Choose carriers, price postage and follow parcels (freight). Loads, keeps and changes it.
+- [freight/testing](freight/testing/README.md): Choose carriers, price postage and follow parcels (freight). Fakes and sample data for tests.
+- [freight-audit/feature-shell](freight-audit/feature-shell/README.md): Choose carriers, price postage and follow parcels (freight audit). The routes.
+- [freight-audit/data-access](freight-audit/data-access/README.md): Choose carriers, price postage and follow parcels (freight audit). Loads, keeps and changes it.
+- [freight-audit/testing](freight-audit/testing/README.md): Choose carriers, price postage and follow parcels (freight audit). Fakes and sample data for tests.
+- [pickups/feature-shell](pickups/feature-shell/README.md): Choose carriers, price postage and follow parcels (pickups). The routes.
+- [pickups/data-access](pickups/data-access/README.md): Choose carriers, price postage and follow parcels (pickups). Loads, keeps and changes it.
+- [pickups/testing](pickups/testing/README.md): Choose carriers, price postage and follow parcels (pickups). Fakes and sample data for tests.
+- [customs-papers/feature-shell](customs-papers/feature-shell/README.md): Choose carriers, price postage and follow parcels (customs papers). The routes.
+- [customs-papers/data-access](customs-papers/data-access/README.md): Choose carriers, price postage and follow parcels (customs papers). Loads, keeps and changes it.
+- [customs-papers/testing](customs-papers/testing/README.md): Choose carriers, price postage and follow parcels (customs papers). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

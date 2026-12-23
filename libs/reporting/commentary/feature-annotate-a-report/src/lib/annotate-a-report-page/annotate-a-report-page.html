@@ -1,0 +1,26 @@
+<core-page-layout page="reporting/commentary/annotate-a-report">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Annotate a report"
+      intro="Explain a spike before someone asks."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your note is attached."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/commentary">{{
+          'Report notes' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the note"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,37 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Leaves' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['startsAt']"
+      (input)="set('startsAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Distance' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['distance']"
+      (input)="set('distance', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

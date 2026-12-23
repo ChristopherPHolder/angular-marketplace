@@ -1,0 +1,44 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Rental' | text }} · {{ rental().id }}</p>
+    <h2>{{ rental() | rentalTitle }}</h2>
+    <entity-rental-label [rental]="rental()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'From' | text }}</th>
+        <td>{{ rental().from | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Until' | text }}</th>
+        <td>{{ rental().until | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        <td>{{ rental().price | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Deposit' | text }}</th>
+        <td>{{ rental().deposit | money }}</td>
+      </tr>
+      @if (rental().returnedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Returned' | text }}</th>
+          <td>{{ rental().returnedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (rental().damage !== undefined) {
+    <section>
+      <h3>{{ 'Damage' | text }}</h3>
+      <p>{{ rental().damage }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

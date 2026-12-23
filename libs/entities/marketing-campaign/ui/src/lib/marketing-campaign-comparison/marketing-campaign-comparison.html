@@ -1,0 +1,146 @@
+<fieldset>
+  <legend>{{ 'Choose up to four marketing campaigns' | text }}</legend>
+  @for (one of marketingCampaigns(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | marketingCampaignTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Marketing campaign' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | marketingCampaignTitle
+                }}</a>
+              } @else {
+                <span>{{ one | marketingCampaignTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('channel')) {
+          <tr>
+            <th scope="row">{{ 'Sent by' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                {{
+                  words(MARKETING_CAMPAIGN_CHANNEL_OPTIONS, one.channel) | text
+                }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('budget')) {
+          <tr>
+            <th scope="row">{{ 'Budget' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().budget">
+                {{ one.budget | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('startsAt')) {
+          <tr>
+            <th scope="row">{{ 'Starts' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.startsAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('spent')) {
+          <tr>
+            <th scope="row">{{ 'Spent' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().spent">
+                {{ one.spent | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('sent')) {
+          <tr>
+            <th scope="row">{{ 'Sent' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().sent">
+                {{ one.sent | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('opened')) {
+          <tr>
+            <th scope="row">{{ 'Opened' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().opened">
+                {{ one.opened | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('clicked')) {
+          <tr>
+            <th scope="row">{{ 'Clicked' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().clicked">
+                {{ one.clicked | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('endsAt')) {
+          <tr>
+            <th scope="row">{{ 'Ends' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.endsAt !== undefined) {
+                  {{ one.endsAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('name')) {
+          <tr>
+            <th scope="row">{{ 'Name' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.name }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('subject')) {
+          <tr>
+            <th scope="row">{{ 'Subject' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.subject }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

@@ -17,11 +17,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <listing-all-reviews-page-table
-          [items]="found.items"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-review-ways [reviews]="found.items">
+          <listing-all-reviews-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-review-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

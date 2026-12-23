@@ -1,0 +1,22 @@
+<core-page-layout page="trust-safety/review-integrity/remove-a-review">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Remove a review"
+      intro="Take down only what breaks the rules, not what hurts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The review is hidden and its author is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/review-integrity">{{
+          'Suspect reviews' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Remove it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

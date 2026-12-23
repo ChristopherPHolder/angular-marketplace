@@ -49,10 +49,34 @@ export const domains: Routes = [
       import('@marketplace/studio/texts/feature-shell').then((m) => m.routes),
   },
   {
+    path: 'broadcasts',
+    data: { domainPermission: 'studio.broadcasts.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/broadcasts/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'notification-rules',
     data: { domainPermission: 'studio.notification-rules.view' },
     loadChildren: () =>
       import('@marketplace/studio/notification-rules/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'audience-rules',
+    data: { domainPermission: 'studio.audience-rules.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/audience-rules/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'experiments',
+    data: { domainPermission: 'studio.experiments.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/experiments/feature-shell').then(
         (m) => m.routes,
       ),
   },
@@ -65,6 +89,14 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'search-tuning',
+    data: { domainPermission: 'studio.search-tuning.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/search-tuning/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
     path: 'publishing',
     data: { domainPermission: 'studio.publishing.view' },
     loadChildren: () =>
@@ -73,10 +105,36 @@ export const domains: Routes = [
       ),
   },
   {
+    path: 'sources',
+    data: { domainPermission: 'studio.sources.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/sources/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'imports',
+    data: { domainPermission: 'studio.imports.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/imports/feature-shell').then((m) => m.routes),
+  },
+  {
     path: 'modules',
     data: { domainPermission: 'studio.modules.view' },
     loadChildren: () =>
       import('@marketplace/studio/modules/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'legal',
+    data: { domainPermission: 'studio.legal.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/legal/feature-shell').then((m) => m.routes),
+  },
+  {
+    path: 'web-addresses',
+    data: { domainPermission: 'studio.web-addresses.view' },
+    loadChildren: () =>
+      import('@marketplace/studio/web-addresses/feature-shell').then(
+        (m) => m.routes,
+      ),
   },
   {
     path: 'presets',

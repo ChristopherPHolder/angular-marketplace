@@ -1,0 +1,26 @@
+<core-page-layout page="recurring/home/change-a-subscription-in-bulk">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change a subscription in bulk"
+      intro="Change many subscriptions at once."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The changes are being applied."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/home">{{
+          'Subscriptions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply the change"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

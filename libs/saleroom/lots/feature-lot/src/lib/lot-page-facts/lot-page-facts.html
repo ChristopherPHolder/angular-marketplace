@@ -1,0 +1,50 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = lot();
+<dl>
+  <div>
+    <dt>{{ 'Lot number' | text }}</dt>
+    <dd>{{ shown.number | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Auction' | text }}</dt>
+    <dd>
+      <span>{{ shown.saleName }}</span>
+    </dd>
+  </div>
+  @if (shown.listingId) {
+    <div>
+      <dt>{{ 'Listing' | text }}</dt>
+      <dd>
+        <a dsLink [coreMarketLink]="'listing/details/' + shown.listingId">{{
+          shown.listingName
+        }}</a>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Estimate' | text }}</dt>
+    <dd>{{ shown.estimate | money }}</dd>
+  </div>
+  @if (shown.reserve) {
+    <div>
+      <dt>{{ 'Not below' | text }}</dt>
+      <dd>{{ shown.reserve | money }}</dd>
+    </div>
+  }
+  @if (shown.highest) {
+    <div>
+      <dt>{{ 'Highest bid' | text }}</dt>
+      <dd>{{ shown.highest | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ shown.bids | number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Closes' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.closesAt">{{ shown.closesAt | date }}</time>
+    </dd>
+  </div>
+</dl>

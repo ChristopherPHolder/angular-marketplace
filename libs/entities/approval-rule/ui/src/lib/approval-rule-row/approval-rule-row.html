@@ -1,0 +1,30 @@
+<span class="mark icon"><ds-icon name="shield" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      approvalRule() | approvalRuleTitle
+    }}</a>
+  } @else {
+    <span>{{ approvalRule() | approvalRuleTitle }}</span>
+  }
+  <span class="subtitle">{{ approvalRule().approverName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="subjectOption().tone">{{
+        subjectOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Signatures needed' | text }}</dt>
+    <dd>{{ approvalRule().steps | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ approvalRule().threshold | money }}</strong>
+  <entity-approval-rule-label [approvalRule]="approvalRule()" />
+</div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,26 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = supportCase();
+<dl>
+  <div>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ shown.topic | choice: topicOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>{{ shown.priority | choice: priorityOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>
+      <span>{{ shown.openedByName }}</span>
+    </dd>
+  </div>
+  @if (shown.conversationId) {
+    <div>
+      <dt>{{ 'Conversation' | text }}</dt>
+      <dd>
+        <span>{{ shown.conversationName }}</span>
+      </dd>
+    </div>
+  }
+</dl>

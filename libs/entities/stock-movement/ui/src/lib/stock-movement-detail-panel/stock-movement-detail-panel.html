@@ -1,0 +1,46 @@
+<h3>{{ stockMovement() | stockMovementTitle }}</h3>
+<p class="muted">
+  {{ stockMovement().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Stock' | text }}</dt>
+    <dd>{{ stockMovement().stockItemName }}</dd>
+    <dt>{{ 'Who did it' | text }}</dt>
+    <dd>{{ stockMovement().byName }}</dd>
+    @if (stockMovement().fromPlaceName !== undefined) {
+      <dt>{{ 'From' | text }}</dt>
+      <dd>{{ stockMovement().fromPlaceName }}</dd>
+    }
+    @if (stockMovement().toPlaceName !== undefined) {
+      <dt>{{ 'To' | text }}</dt>
+      <dd>{{ stockMovement().toPlaceName }}</dd>
+    }
+    @if (stockMovement().reason !== undefined) {
+      <dt>{{ 'Why' | text }}</dt>
+      <dd>{{ stockMovement().reason }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'How many' | text }}</dt>
+    <dd>{{ stockMovement().quantity | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      {{ words(STOCK_MOVEMENT_KIND_OPTIONS, stockMovement().kind) | text }}
+    </dd>
+    <dt>{{ 'When' | text }}</dt>
+    <dd>{{ stockMovement().movedAt | date }}</dd>
+  </dl>
+</details>

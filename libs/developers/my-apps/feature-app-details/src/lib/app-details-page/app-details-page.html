@@ -1,0 +1,66 @@
+<core-page-layout
+  page="developers/my-apps/app-details"
+  [context]="{ appId: id() }"
+>
+  @if (app.hasValue()) {
+    @let shown = app.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | appTitle"
+        back="developers/my-apps"
+        backLabel="My apps"
+        [mark]="shown.logo"
+      >
+        @if (shown.status !== 'live') {
+          <entity-app-label state [app]="shown" />
+        }
+        <entity-app-highlight summary [app]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ appId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <developers-app-details-page-story [app]="shown" />
+
+      <entity-app-inspector
+        [app]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <developers-app-details-page-facts [app]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More apps' | text }}</h2>
+        <core-arrangement even [label]="'More apps' | text" small>
+          <entity-app-tile
+            *coreEach="let app of others()"
+            [app]="app"
+            [link]="'developers/my-apps/app-details/' + app.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (app.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="app.error()" (retry)="app.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

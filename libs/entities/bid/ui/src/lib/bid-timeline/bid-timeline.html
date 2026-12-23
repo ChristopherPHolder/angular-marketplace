@@ -1,0 +1,47 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.placedAt">{{ one.placedAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | bidTitle
+                }}</a>
+              } @else {
+                <span>{{ one | bidTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Bid' | text }}: {{ one.amount | money }}</span
+            >
+            @if (one.maximum !== undefined) {
+              <span class="muted"
+                >{{ 'Goes up to' | text }}: {{ one.maximum | money }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'Placed automatically' | text }}:
+              {{ (one.automatic ? 'Yes' : 'No') | text }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No bids with a date' | text }}</p>
+}

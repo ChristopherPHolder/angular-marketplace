@@ -7,43 +7,34 @@ import {
   OverviewSeed,
   provideOverviewFakes,
 } from '@marketplace/orders/overview/testing';
-import { WaitingForYouWidget } from './waiting-for-you-widget';
+import { WaitingForYouWidget } from '../waiting-for-you-widget/waiting-for-you-widget';
 
 describe(WaitingForYouWidget, () => {
-  it('names a few, and leads to the rest', async () => {
-    mountWaitingForYou({ options: { most: 1 } });
+  it('counts what there is', async () => {
+    mountWaitingForYou();
+    const first = await screen.findByRole('link', { name: /Ready for pickup/ });
 
-    expect(await screen.findAllByRole('listitem')).toHaveLength(1);
-    const all = screen.getByRole('link', { name: 'See all 3' });
+    await expect.poll(() => first.textContent).toContain('2');
     await expect
-      .poll(() => all.getAttribute('href'))
-      .toBe('/wheels/orders/overview');
+      .poll(() => first.getAttribute('href'))
+      .toBe('/wheels/orders/history');
   });
 
-  it('disappears when everybody else is busy', async () => {
-    mountWaitingForYou({ seed: { orders: [], claims: [] } });
+  it('has a line for each, with its number', async () => {
+    mountWaitingForYou();
 
-    const words = await screen.findByText('Nothing waits for you');
-
+    expect(await screen.findAllByRole('listitem')).toHaveLength(3);
     await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountWaitingForYou({
-      seed: { orders: [], claims: [] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('Nothing waits for you');
-
-    expect(words.closest('[hidden]')).toBeNull();
+      .poll(
+        () =>
+          screen.getByRole('link', { name: /Waiting for your payment/ })
+            .textContent,
+      )
+      .toContain('1');
   });
 
   function mountWaitingForYou({
     seed = {
-      claims: [],
       orders: [
         ...orderMother.list(2, { status: 'ready' }),
         orderMother.build({ id: 'demo:9', status: 'placed' }),

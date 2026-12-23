@@ -1,0 +1,53 @@
+<h3>{{ abuseReport() | abuseReportTitle }}</h3>
+<p class="muted">
+  {{ abuseReport().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'What is reported' | text }}</dt>
+    <dd>{{ abuseReport().subjectText }}</dd>
+    @if (abuseReport().listingName !== undefined) {
+      <dt>{{ 'Listing' | text }}</dt>
+      <dd>{{ abuseReport().listingName }}</dd>
+    }
+    @if (abuseReport().reportedUserName !== undefined) {
+      <dt>{{ 'Person' | text }}</dt>
+      <dd>{{ abuseReport().reportedUserName }}</dd>
+    }
+    <dt>{{ 'What happened' | text }}</dt>
+    <dd>{{ abuseReport().description }}</dd>
+    <dt>{{ 'Reported by' | text }}</dt>
+    <dd>{{ abuseReport().reportedByName }}</dd>
+    @if (abuseReport().handledByName !== undefined) {
+      <dt>{{ 'Handled by' | text }}</dt>
+      <dd>{{ abuseReport().handledByName }}</dd>
+    }
+    @if (abuseReport().decision !== undefined) {
+      <dt>{{ 'Decision' | text }}</dt>
+      <dd>{{ abuseReport().decision }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Reported' | text }}</dt>
+    <dd>
+      {{ words(ABUSE_REPORT_SUBJECT_OPTIONS, abuseReport().subject) | text }}
+    </dd>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>
+      {{ words(ABUSE_REPORT_REASON_OPTIONS, abuseReport().reason) | text }}
+    </dd>
+    <dt>{{ 'Priority' | text }}</dt>
+    <dd>
+      {{ words(ABUSE_REPORT_PRIORITY_OPTIONS, abuseReport().priority) | text }}
+    </dd>
+    <dt>{{ 'Reported' | text }}</dt>
+    <dd>{{ abuseReport().reportedAt | date }}</dd>
+  </dl>
+</details>

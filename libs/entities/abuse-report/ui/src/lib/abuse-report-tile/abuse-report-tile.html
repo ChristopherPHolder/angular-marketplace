@@ -1,0 +1,13 @@
+<span class="mark icon"><ds-icon name="flag" [size]="24" /></span>
+@if (link(); as path) {
+  <a dsCardLink [coreMarketLink]="path">{{
+    abuseReport() | abuseReportTitle
+  }}</a>
+} @else {
+  <span>{{ abuseReport() | abuseReportTitle }}</span>
+}
+<span class="main"
+  ><ds-badge size="small" [tone]="reasonOption().tone">{{
+    reasonOption().label | text
+  }}</ds-badge></span
+>

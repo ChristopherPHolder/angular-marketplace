@@ -1,0 +1,24 @@
+<core-page-layout
+  page="reporting/metric-definitions/propose-a-change-to-a-figure"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Propose a change to a figure"
+      intro="A changed definition changes history, so explain it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The owner has your proposal."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="reporting/metric-definitions">{{
+          'Defined figures' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Propose it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,22 @@
+@if (orders.hasValue()) {
+  @if (!orders.value().items.length) {
+    <ds-empty-state [heading]="'Everything is picked' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-order-row
+        *coreEach="let order of orders.value().items"
+        [order]="order"
+      />
+    </core-arrangement>
+  }
+} @else if (orders.error()) {
+  <core-error-message
+    message="We couldn’t load the orders"
+    (retry)="orders.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

@@ -22,6 +22,15 @@
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <discovery-collection-page-story [collection]="shown" />
+
+      <entity-collection-inspector
+        [collection]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
     </ng-template>
     <ng-template coreSlot="side" use="default">
       <discovery-collection-page-facts [collection]="shown" />

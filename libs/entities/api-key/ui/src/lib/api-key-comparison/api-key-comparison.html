@@ -1,0 +1,124 @@
+<fieldset>
+  <legend>{{ 'Choose up to four aPI keys' | text }}</legend>
+  @for (one of apiKeys(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | apiKeyTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'API key' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | apiKeyTitle
+                }}</a>
+              } @else {
+                <span>{{ one | apiKeyTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('mode')) {
+          <tr>
+            <th scope="row">{{ 'For' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(API_KEY_MODE_OPTIONS, one.mode) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('requestsPerMinute')) {
+          <tr>
+            <th scope="row">{{ 'Most requests in a minute' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().requestsPerMinute">
+                {{ one.requestsPerMinute | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('expiresAt')) {
+          <tr>
+            <th scope="row">{{ 'Valid until' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.expiresAt !== undefined) {
+                  {{ one.expiresAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('requests')) {
+          <tr>
+            <th scope="row">{{ 'Requests this month' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().requests">
+                {{ one.requests | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('createdAt')) {
+          <tr>
+            <th scope="row">{{ 'Made' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.createdAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('lastUsedAt')) {
+          <tr>
+            <th scope="row">{{ 'Last used' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.lastUsedAt !== undefined) {
+                  {{ one.lastUsedAt | date }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('name')) {
+          <tr>
+            <th scope="row">{{ 'Name' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.name }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('hint')) {
+          <tr>
+            <th scope="row">{{ 'Looks like' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.hint }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

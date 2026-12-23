@@ -1,0 +1,19 @@
+<core-page-layout page="rentals/asset-returns/check-in-an-asset">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Check in an asset"
+      intro="Look over the asset and close the rental."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success heading="It is back in." (again)="flow.startAgain()">
+        <a dsButton coreMarketLink="rentals/asset-returns">{{
+          'Assets to check in' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Check it in" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

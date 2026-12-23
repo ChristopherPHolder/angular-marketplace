@@ -1,0 +1,25 @@
+<core-page-layout
+  page="procurement/purchase-lists/share-a-purchase-list"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Share a purchase list"
+      intro="Let others order from your list without copying it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Shared. They find it among their lists."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/purchase-lists">{{
+          'Shared purchase lists' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Share it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,10 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{
+      days() | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+    }}</strong>
+    <span class="muted"
+      >{{ absence().from | date }} – {{ absence().until | date }}</span
+    >
+  </span>
+</div>

@@ -1,0 +1,22 @@
+@if (routes.hasValue()) {
+  @if (!routes.value().items.length) {
+    <ds-empty-state [heading]="'Nobody is on the road' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-route-row
+        *coreEach="let route of routes.value().items"
+        [route]="route"
+      />
+    </core-arrangement>
+  }
+} @else if (routes.error()) {
+  <core-error-message
+    message="We couldn’t load the rounds"
+    (retry)="routes.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

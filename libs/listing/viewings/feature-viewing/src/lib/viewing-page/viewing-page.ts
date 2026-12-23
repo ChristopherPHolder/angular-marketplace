@@ -10,11 +10,13 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  Booking,
   BookingStatus,
   bookingTitle,
 } from '@marketplace/entities/booking/model';
 import {
   BookingHighlight,
+  BookingInspector,
   BookingLabel,
   BookingTitlePipe,
 } from '@marketplace/entities/booking/ui';
@@ -30,6 +32,7 @@ import { ViewingPageStory } from '../viewing-page-story/viewing-page-story';
     ActionsMenu,
     Alert,
     BookingHighlight,
+    BookingInspector,
     BookingLabel,
     BookingTitlePipe,
     ListingCollection,
@@ -60,6 +63,8 @@ import { ViewingPageStory } from '../viewing-page-story/viewing-page-story';
 })
 export class ViewingPage {
   private readonly store = inject(ViewingsStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly booking = this.store.one(this.id);
@@ -98,6 +103,13 @@ export class ViewingPage {
     if (!booking) return;
     await this.moving.run(async () =>
       this.booking.set(await this.store.move(booking, status)),
+    );
+  }
+  protected async save(changes: Partial<Booking>): Promise<void> {
+    const booking = this.booking.value();
+    if (!booking) return;
+    await this.saving.run(async () =>
+      this.booking.set(await this.store.change(booking.id, changes)),
     );
   }
 }

@@ -35,12 +35,18 @@
         @if (work.problem(); as problem) {
           <ds-alert tone="danger">{{ problem | text }}</ds-alert>
         }
-        <insights-insight-alerts-page-table
-          [items]="found.items"
-          [(chosen)]="chosen"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-notification-ways
+          [notifications]="found.items"
+          [editable]="canManage()"
+          (moved)="moveThese($event.ids, $event.status)"
+        >
+          <insights-insight-alerts-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-notification-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

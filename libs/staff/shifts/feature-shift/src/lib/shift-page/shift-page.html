@@ -1,0 +1,63 @@
+<core-page-layout page="staff/shifts/shift" [context]="{ shiftId: id() }">
+  @if (shift.hasValue()) {
+    @let shown = shift.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | shiftTitle"
+        back="staff/shifts"
+        backLabel="Shift plan"
+      >
+        <entity-shift-label state [shift]="shown" />
+        <entity-shift-highlight summary [shift]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ shiftId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <staff-shift-page-story [shift]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-shift-inspector
+        [shift]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <staff-shift-page-facts [shift]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More shifts' | text }}</h2>
+        <core-arrangement even [label]="'More shifts' | text">
+          <entity-shift-card
+            *coreEach="let shift of others()"
+            [shift]="shift"
+            [link]="'staff/shifts/shift/' + shift.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (shift.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="shift.error()" (retry)="shift.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -25,6 +25,17 @@ export const routes: Routes = [
             )
           ).NotificationRulesPage,
       },
+      {
+        path: 'rule-editor',
+        title: 'Rule editor',
+        resolve: { page: pageLayout('studio/notification-rules/rule-editor') },
+        loadComponent: async () =>
+          (
+            await import(
+              '@marketplace/studio/notification-rules/feature-rule-editor'
+            )
+          ).RuleEditorPage,
+      },
     ],
   },
 ];

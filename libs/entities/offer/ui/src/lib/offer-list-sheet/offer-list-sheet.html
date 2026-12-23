@@ -1,0 +1,54 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Offers' | text
+      }}
+      ·
+      {{
+        offers().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Offer' | text }}</th>
+        <th scope="col">{{ 'Offer' | text }}</th>
+        <th scope="col">{{ 'Valid until' | text }}</th>
+        <th scope="col">{{ 'Asking price' | text }}</th>
+        <th scope="col">{{ 'Counter-offer' | text }}</th>
+        <th scope="col">{{ 'Made' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of offers(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | offerTitle }}</th>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.expiresAt | date }}</td>
+          <td>{{ one.askingPrice | money }}</td>
+          <td>
+            @if (one.counterAmount !== undefined) {
+              {{ one.counterAmount | money }}
+            }
+          </td>
+          <td>{{ one.madeAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td>
+          {{ { amount: sums().askingPrice, currency: currency() } | money }}
+        </td>
+        <td>
+          {{ { amount: sums().counterAmount, currency: currency() } | money }}
+        </td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

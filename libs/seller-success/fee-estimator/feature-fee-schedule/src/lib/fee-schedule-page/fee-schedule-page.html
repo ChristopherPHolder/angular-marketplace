@@ -1,0 +1,60 @@
+<core-page-layout
+  page="seller-success/fee-estimator/fee-schedule"
+  [context]="{ categoryId: id() }"
+>
+  @if (category.hasValue()) {
+    @let shown = category.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | categoryTitle"
+        back="seller-success/fee-estimator"
+        backLabel="Fee schedules"
+        [cover]="shown.picture"
+      >
+        @if (shown.status !== 'visible') {
+          <entity-category-label state [category]="shown" />
+        }
+        <entity-category-highlight summary [category]="shown" />
+
+        <core-actions-menu [params]="{ categoryId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <seller-success-fee-schedule-page-story [category]="shown" />
+
+      <entity-category-inspector
+        [category]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More categories' | text }}</h2>
+        <core-arrangement even [label]="'More categories' | text" small>
+          <entity-category-tile
+            *coreEach="let category of others()"
+            [category]="category"
+            [link]="'seller-success/fee-estimator/fee-schedule/' + category.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (category.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="category.error()"
+        (retry)="category.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

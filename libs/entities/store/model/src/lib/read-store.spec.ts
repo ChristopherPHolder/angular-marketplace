@@ -2,7 +2,7 @@ import { readStore } from './read-store';
 import { storeWords, selectStores } from './select-stores';
 import type { Store } from './store';
 
-const store: Store = {
+const shop: Store = {
   id: 'demo:1',
   status: 'planned',
   name: 'Eastmere store',
@@ -23,26 +23,26 @@ const store: Store = {
 
 describe(readStore, () => {
   it('reads what we send, and nothing else', () => {
-    expect(readStore({ ...store, surprise: true })).toEqual(store);
+    expect(readStore({ ...shop, surprise: true })).toEqual(shop);
   });
 
   it('refuses it without name', () => {
-    expect(readStore({ ...store, name: undefined })).toBeUndefined();
-    expect(readStore({ ...store, status: 'made-up' })).toBeUndefined();
+    expect(readStore({ ...shop, name: undefined })).toBeUndefined();
+    expect(readStore({ ...shop, status: 'made-up' })).toBeUndefined();
     expect(readStore('a text')).toBeUndefined();
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readStore({ ...store, picture: Symbol() })).toEqual(store);
+    expect(readStore({ ...shop, picture: Symbol() })).toEqual(shop);
   });
 });
 
 describe(selectStores, () => {
   it('finds by words and exact values, in pages', () => {
-    const others = [2, 3, 4].map((id) => ({ ...store, id: `demo:${id}` }));
-    const all = [store, ...others];
+    const others = [2, 3, 4].map((id) => ({ ...shop, id: `demo:${id}` }));
+    const all = [shop, ...others];
 
-    expect(storeWords(store)).toContain('Eastmere store');
+    expect(storeWords(shop)).toContain('Eastmere store');
     expect(
       selectStores(all, { text: 'eastmere', sort: '-id', pageSize: 3 }),
     ).toMatchObject({

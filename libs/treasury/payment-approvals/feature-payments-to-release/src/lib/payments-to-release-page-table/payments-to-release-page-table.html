@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Payments to release' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Payment' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="amount" data-numeric>{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'For' | text }}</th>
+        <th dsSortHeader="createdAt">{{ 'Started' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (payment of items(); track payment.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(payment.id)"
+              [label]="payment | paymentTitle"
+              (checkedChange)="choose(payment.id)"
+            />
+          </td>
+          <th scope="row">
+            <treasury-payments-to-release-page-item [payment]="payment" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-payment-label [payment]="payment" />
+          </td>
+          <td [attr.data-label]="'Amount' | text" data-numeric>
+            {{ payment.amount | money }}
+          </td>
+          <td [attr.data-label]="'For' | text">
+            {{ payment.purpose | choice: purposeOptions }}
+          </td>
+          <td [attr.data-label]="'Started' | text">
+            <time [attr.datetime]="payment.createdAt">{{
+              payment.createdAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

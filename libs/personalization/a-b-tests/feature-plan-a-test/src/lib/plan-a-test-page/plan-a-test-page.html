@@ -1,0 +1,26 @@
+<core-page-layout page="personalization/a-b-tests/plan-a-test">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a test"
+      intro="State what you expect before you look."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The test is planned."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'personalization/a-b-tests/test-result/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Plan it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

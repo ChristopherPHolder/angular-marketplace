@@ -1,0 +1,24 @@
+<core-page-layout page="saleroom/consignments/take-in-a-consignment">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Take in a consignment"
+      intro="What it is, what it may bring, and our share."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is registered. The owner gets an answer soon."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'saleroom/consignments/consignment/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Take it in" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

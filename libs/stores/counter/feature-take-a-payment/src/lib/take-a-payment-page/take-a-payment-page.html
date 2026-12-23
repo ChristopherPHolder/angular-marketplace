@@ -1,0 +1,26 @@
+<core-page-layout
+  page="stores/counter/take-a-payment"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Take a payment"
+      intro="Say the total out loud before you take it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Paid. The receipt is ready."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Take the money"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

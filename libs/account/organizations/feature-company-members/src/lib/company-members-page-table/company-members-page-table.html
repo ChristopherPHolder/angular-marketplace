@@ -1,0 +1,50 @@
+<ds-table-container [label]="'Company members' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="name">{{ 'Name' | text }}</th>
+        <th dsSortHeader="role">{{ 'Role' | text }}</th>
+        <th dsSortHeader="spendingLimit" data-numeric>
+          {{ 'Spending limit' | text }}
+        </th>
+        <th dsSortHeader="mayApprove">{{ 'May approve' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.name }}</th>
+          <td [attr.data-label]="'Role' | text">{{ row.role }}</td>
+          <td [attr.data-label]="'Spending limit' | text" data-numeric>
+            {{ row.spendingLimit | number }}
+          </td>
+          <td [attr.data-label]="'May approve' | text">
+            <ds-switch
+              [checked]="row.mayApprove"
+              [disabled]="!canEdit()"
+              [label]="row.name + ': ' + ('May approve' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.name }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -1,0 +1,26 @@
+<core-page-layout page="documents/templates/template-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Template editor"
+      intro="Write it once, with blanks for what differs."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The template is saved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="documents/templates">{{
+          'Document templates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the template"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

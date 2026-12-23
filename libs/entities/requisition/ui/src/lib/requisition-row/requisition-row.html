@@ -1,0 +1,35 @@
+<span class="mark icon"><ds-icon name="receipt" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      requisition() | requisitionTitle
+    }}</a>
+  } @else {
+    <span>{{ requisition() | requisitionTitle }}</span>
+  }
+  <span class="subtitle">{{ requisition().requesterName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ requisition().companyName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'How many' | text }}</dt>
+    <dd>{{ requisition().quantity | number }}</dd>
+  </div>
+  @let neededByValue = requisition().neededBy;
+  @if (neededByValue !== undefined) {
+    <div>
+      <dt>{{ 'Needed by' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="neededByValue">{{ neededByValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <strong>{{ requisition().total | money }}</strong>
+  <entity-requisition-label [requisition]="requisition()" />
+</div>
+<ng-content select="[slot=actions]" />

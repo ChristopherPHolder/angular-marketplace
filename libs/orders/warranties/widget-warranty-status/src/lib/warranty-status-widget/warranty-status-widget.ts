@@ -6,13 +6,23 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Scale } from '@marketplace/design-system/scale';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { Order } from '@marketplace/entities/order/model';
 import { WarrantiesStore } from '@marketplace/orders/warranties/data-access';
-import { warrantyMonthsLeft } from '@marketplace/orders/warranties/util';
 import {
   WarrantyStatusOptions,
   readWarrantyStatusOptions,
 } from '../warranty-status-options';
 import { WarrantyStatusStanding } from '../warranty-status-standing';
+
+const MONTH = 30.44 * 86_400_000;
+/** Two years from the day it arrived. Undefined for what never came. */
+const monthsCovered = ({ status, placedAt, expectedAt = placedAt }: Order) =>
+  status === 'cancelled' || status === 'returned'
+    ? undefined
+    : Math.max(
+        0,
+        Math.round(24 - (Date.now() - Date.parse(expectedAt)) / MONTH),
+      );
 
 const TONES = ['danger', 'warning', 'success'] as const;
 
@@ -61,7 +71,7 @@ export class WarrantyStatusWidget {
   protected readonly order = this.store.one(() => this.orderId);
   protected readonly value = computed(() => {
     const order = this.order.hasValue() ? this.order.value() : undefined;
-    return order && warrantyMonthsLeft(order);
+    return order && monthsCovered(order);
   });
   protected readonly standing = computed(
     (): WarrantyStatusStanding | undefined => {

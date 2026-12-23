@@ -18,7 +18,7 @@ import {
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { CategoryCard } from '@marketplace/entities/category/ui';
+import { CategoryCard, CategoryWays } from '@marketplace/entities/category/ui';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -32,6 +32,7 @@ const ORDERS: readonly ListOrder[] = [
   imports: [
     Arrangement,
     CategoryCard,
+    CategoryWays,
     Each,
     ErrorMessage,
     ListEmpty,

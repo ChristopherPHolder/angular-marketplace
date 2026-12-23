@@ -1,0 +1,30 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Role' | text }} · {{ role().id }}</p>
+    <h2>{{ role() | roleTitle }}</h2>
+    <entity-role-label [role]="role()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ role().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Needs a second look' | text }}</th>
+        <td>{{ (role().sensitive ? 'Yes' : 'No') | text }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (role().description !== undefined) {
+    <section>
+      <h3>{{ 'What it is for' | text }}</h3>
+      <p>{{ role().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

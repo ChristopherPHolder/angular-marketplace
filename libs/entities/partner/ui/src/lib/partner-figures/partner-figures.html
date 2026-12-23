@@ -1,0 +1,84 @@
+<div class="figures">
+  @let commissionFigure = commission();
+  <section>
+    <h3>{{ 'Share of a sale' | text }}</h3>
+    @if (commissionFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }} %</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }} %</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let ordersFigure = orders();
+  <section>
+    <h3>{{ 'Orders' | text }}</h3>
+    @if (ordersFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>{{ figure.lowest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>{{ figure.middle | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>{{ figure.highest | number: { maximumFractionDigits: 1 } }}</dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ figure.sum | number: { maximumFractionDigits: 1 } }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let earnedFigure = earned();
+  <section>
+    <h3>{{ 'Earned' | text }}</h3>
+    @if (earnedFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+  @let paidFigure = paid();
+  <section>
+    <h3>{{ 'Paid' | text }}</h3>
+    @if (paidFigure; as figure) {
+      <dl>
+        <dt>{{ 'Lowest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.lowest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Middle' | text }}</dt>
+        <dd>
+          {{ { amount: figure.middle, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Highest' | text }}</dt>
+        <dd>
+          {{ { amount: figure.highest, currency: figure.currency } | money }}
+        </dd>
+        <dt>{{ 'Together' | text }}</dt>
+        <dd>{{ { amount: figure.sum, currency: figure.currency } | money }}</dd>
+      </dl>
+    } @else {
+      <p class="muted">{{ 'Not filled in yet' | text }}</p>
+    }
+  </section>
+</div>

@@ -14,6 +14,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { BID_STATUSES } from '@marketplace/entities/bid/model';
+import { BidWays } from '@marketplace/entities/bid/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { MyBidsPageTable } from '../my-bids-page-table/my-bids-page-table';
 
@@ -30,6 +31,7 @@ const FILTERS: readonly ListFilter[] = [
 @Component({
   selector: 'purchase-my-bids-page',
   imports: [
+    BidWays,
     ErrorMessage,
     ListEmpty,
     ListFilters,

@@ -10,9 +10,14 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { OfferStatus, offerTitle } from '@marketplace/entities/offer/model';
+import {
+  Offer,
+  OfferStatus,
+  offerTitle,
+} from '@marketplace/entities/offer/model';
 import {
   OfferHighlight,
+  OfferInspector,
   OfferLabel,
   OfferTitlePipe,
 } from '@marketplace/entities/offer/ui';
@@ -41,6 +46,7 @@ const ACTIONS: readonly MenuAction[] = [
     Moments,
     NextSteps,
     OfferHighlight,
+    OfferInspector,
     OfferLabel,
     OfferPageFacts,
     OfferPageStory,
@@ -66,6 +72,8 @@ const ACTIONS: readonly MenuAction[] = [
 })
 export class OfferPage {
   private readonly store = inject(OffersStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly offer = this.store.one(this.id);
@@ -103,6 +111,13 @@ export class OfferPage {
     if (!offer) return;
     await this.moving.run(async () =>
       this.offer.set(await this.store.move(offer, status)),
+    );
+  }
+  protected async save(changes: Partial<Offer>): Promise<void> {
+    const offer = this.offer.value();
+    if (!offer) return;
+    await this.saving.run(async () =>
+      this.offer.set(await this.store.change(offer.id, changes)),
     );
   }
 }

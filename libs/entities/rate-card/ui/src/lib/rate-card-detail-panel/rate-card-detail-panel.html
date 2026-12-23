@@ -1,0 +1,38 @@
+<h3>{{ rateCard() | rateCardTitle }}</h3>
+<p class="muted">
+  {{ rateCard().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ rateCard().name }}</dd>
+    <dt>{{ 'Carrier' | text }}</dt>
+    <dd>{{ rateCard().carrierName }}</dd>
+    <dt>{{ 'Service' | text }}</dt>
+    <dd>{{ rateCard().service }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Per parcel' | text }}</dt>
+    <dd>{{ rateCard().base | money }}</dd>
+    <dt>{{ 'Per kilogram' | text }}</dt>
+    <dd>{{ rateCard().perKilo | money }}</dd>
+    <dt>{{ 'Takes' | text }}</dt>
+    <dd>{{ rateCard().leadDays | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Zone' | text }}</dt>
+    <dd>{{ words(RATE_CARD_ZONE_OPTIONS, rateCard().zone) | text }}</dd>
+    <dt>{{ 'Valid from' | text }}</dt>
+    <dd>{{ rateCard().validFrom | date }}</dd>
+  </dl>
+</details>

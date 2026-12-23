@@ -1,0 +1,29 @@
+<core-page-layout
+  page="procurement/purchase-cards/change-a-card-limit"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change a card limit"
+      intro="Raise or lower what a card may spend."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The request is with the card owner."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/purchase-cards">{{
+          'Purchase cards' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for the change"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

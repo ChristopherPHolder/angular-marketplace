@@ -1,0 +1,29 @@
+<core-page-layout
+  page="personalization/consent-preferences/honor-a-withdrawal"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Honor a withdrawal"
+      intro="A no has to take effect quickly."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We stop using their data for this and confirm it to them."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/consent-preferences">{{
+          'Consent records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Stop the use"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,71 @@
+<div role="tablist" [attr.aria-label]="'More about it' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'detail-panel'"
+    (click)="way.set('detail-panel')"
+  >
+    {{ 'Details' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'print-sheet'"
+    (click)="way.set('print-sheet')"
+  >
+    {{ 'Print' | text }}
+  </button>
+  @if (editable()) {
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="way() === 'quick-edit'"
+      (click)="way.set('quick-edit')"
+    >
+      {{ 'Quick edit' | text }}
+    </button>
+  }
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'activity'"
+    (click)="way.set('activity')"
+  >
+    {{ 'Activity' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'flow'"
+    (click)="way.set('flow')"
+  >
+    {{ 'Progress' | text }}
+  </button>
+  @if (way()) {
+    <button type="button" (click)="way.set('')">{{ 'Close' | text }}</button>
+  }
+</div>
+@switch (way()) {
+  @case ('detail-panel') {
+    <entity-message-template-detail-panel
+      [messageTemplate]="messageTemplate()"
+    />
+  }
+  @case ('print-sheet') {
+    <entity-message-template-print-sheet
+      [messageTemplate]="messageTemplate()"
+    />
+  }
+  @case ('quick-edit') {
+    <entity-message-template-quick-edit
+      [messageTemplate]="messageTemplate()"
+      (saved)="saved.emit($event)"
+    />
+  }
+  @case ('activity') {
+    <entity-message-template-activity [messageTemplate]="messageTemplate()" />
+  }
+  @case ('flow') {
+    <entity-message-template-flow [messageTemplate]="messageTemplate()" />
+  }
+}

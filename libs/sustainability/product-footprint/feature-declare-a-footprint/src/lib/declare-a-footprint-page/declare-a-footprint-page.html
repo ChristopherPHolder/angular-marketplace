@@ -1,0 +1,22 @@
+<core-page-layout page="sustainability/product-footprint/declare-a-footprint">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Declare a footprint"
+      intro="State the footprint of an item and how it was found."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The footprint is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/product-footprint">{{
+          'Product footprints' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Declare it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

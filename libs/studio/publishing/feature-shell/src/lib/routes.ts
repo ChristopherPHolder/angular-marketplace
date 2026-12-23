@@ -3,7 +3,7 @@ import { pageLayout } from '@marketplace/core/layout/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 
 /**
- * What is waiting, when it becomes visible, and what was there before.
+ * From draft to live.
  * Only for people with `studio.publishing.view`.
  */
 export const routes: Routes = [

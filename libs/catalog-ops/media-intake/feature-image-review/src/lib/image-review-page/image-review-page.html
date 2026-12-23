@@ -1,0 +1,66 @@
+<core-page-layout
+  page="catalog-ops/media-intake/image-review"
+  [context]="{ mediaAssetId: id() }"
+>
+  @if (mediaAsset.hasValue()) {
+    @let shown = mediaAsset.value();
+    <ng-template coreSlot="media" use="default">
+      <catalog-ops-image-review-page-media [mediaAsset]="shown" />
+    </ng-template>
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | mediaAssetTitle"
+        back="catalog-ops/media-intake"
+        backLabel="Image batches"
+      >
+        <entity-media-asset-label state [mediaAsset]="shown" />
+        <entity-media-asset-highlight summary [mediaAsset]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ mediaAssetId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <entity-media-asset-inspector
+        [mediaAsset]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <catalog-ops-image-review-page-facts [mediaAsset]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More files' | text }}</h2>
+        <core-arrangement even [label]="'More files' | text" small>
+          <entity-media-asset-tile
+            *coreEach="let mediaAsset of others()"
+            [mediaAsset]="mediaAsset"
+            [link]="'catalog-ops/media-intake/image-review/' + mediaAsset.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (mediaAsset.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="mediaAsset.error()"
+        (retry)="mediaAsset.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

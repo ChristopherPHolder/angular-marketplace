@@ -54,13 +54,13 @@ describe('the views of a market', () => {
 });
 
 function mount(view: Type<unknown>, link?: string) {
-  const market = marketMother.build({
+  const tradingPlace = marketMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'draft' },
   });
   TestBed.configureTestingModule({
     providers: [provideRouter([]), provideMarket({ market: 'orbit' })],
   });
-  const bindings: Binding[] = [inputBinding('market', () => market)];
+  const bindings: Binding[] = [inputBinding('market', () => tradingPlace)];
   if (link) bindings.push(inputBinding('link', () => link));
   TestBed.createComponent(view, { bindings });
 }

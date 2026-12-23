@@ -61,14 +61,9 @@ export class HandoverStatusWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(HandoverStore);
   protected readonly options = readHandoverStatusOptions(this.widget.options);
-  /** On the page of an order, only that one. */
-  private readonly orderId = this.widget.context['orderId'];
   protected readonly orders = this.store.list(() => ({
     sort: '-placedAt',
-    filters: {
-      deliveryMode: 'pickup',
-      ...(this.orderId && { id: this.orderId }),
-    },
+    filters: { deliveryMode: 'pickup' },
     pageSize: 1,
   }));
 }

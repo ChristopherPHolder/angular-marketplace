@@ -1,0 +1,30 @@
+@if (ledgerEntries.hasValue()) {
+  @if (!ledgerEntries.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is booked yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('compact-rows') {
+        <finance-latest-entries-compact-rows
+          [options]="options"
+          [ledgerEntries]="ledgerEntries.value().items"
+        />
+      }
+      @default {
+        <finance-latest-entries-table
+          [options]="options"
+          [ledgerEntries]="ledgerEntries.value().items"
+        />
+      }
+    }
+  }
+} @else if (ledgerEntries.error()) {
+  <core-error-message
+    message="We couldn’t load the entries"
+    (retry)="ledgerEntries.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

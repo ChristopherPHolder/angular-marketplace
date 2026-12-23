@@ -1,0 +1,27 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ rental() | rentalTitle }}</a>
+  } @else {
+    <span>{{ rental() | rentalTitle }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'From' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="rental().from">{{ rental().from | date }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Until' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="rental().until">{{ rental().until | date }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <strong>{{ rental().price | money }}</strong>
+  <entity-rental-label [rental]="rental()" />
+</div>
+<ng-content select="[slot=actions]" />

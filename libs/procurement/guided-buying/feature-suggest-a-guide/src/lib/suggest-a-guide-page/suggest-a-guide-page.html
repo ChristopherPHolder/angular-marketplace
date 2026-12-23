@@ -1,0 +1,25 @@
+<core-page-layout
+  page="procurement/guided-buying/suggest-a-guide"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Suggest a guide"
+      intro="Which topic keeps coming up without a clear answer?"
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. A buyer will look at your idea."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/guided-buying">{{
+          'Buying guides' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Suggest it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

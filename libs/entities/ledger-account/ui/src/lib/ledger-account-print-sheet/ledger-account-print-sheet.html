@@ -1,0 +1,47 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">
+      {{ 'Account in the books' | text }} · {{ ledgerAccount().id }}
+    </p>
+    <h2>{{ ledgerAccount() | ledgerAccountTitle }}</h2>
+    <entity-ledger-account-label [ledgerAccount]="ledgerAccount()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Number' | text }}</th>
+        <td>{{ ledgerAccount().code }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ ledgerAccount().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>
+          {{ words(LEDGER_ACCOUNT_KIND_OPTIONS, ledgerAccount().kind) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Balance' | text }}</th>
+        <td>{{ ledgerAccount().balance | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Entries' | text }}</th>
+        <td>{{ ledgerAccount().entries | number }}</td>
+      </tr>
+      @if (ledgerAccount().note !== undefined) {
+        <tr>
+          <th scope="row">{{ 'What goes in here' | text }}</th>
+          <td>{{ ledgerAccount().note }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

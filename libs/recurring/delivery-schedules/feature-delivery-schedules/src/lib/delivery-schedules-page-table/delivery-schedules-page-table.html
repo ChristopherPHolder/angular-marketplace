@@ -1,0 +1,53 @@
+<ds-table-container [label]="'Delivery schedules' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Subscription' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Paid' | text }}</th>
+        <th dsSortHeader="nextAt">{{ 'Next payment' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (subscription of items(); track subscription.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(subscription.id)"
+              [label]="subscription | subscriptionTitle"
+              (checkedChange)="choose(subscription.id)"
+            />
+          </td>
+          <th scope="row">
+            <recurring-delivery-schedules-page-item
+              [subscription]="subscription"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-subscription-label [subscription]="subscription" />
+          </td>
+          <td [attr.data-label]="'Price' | text" data-numeric>
+            {{ subscription.price | money }}
+          </td>
+          <td [attr.data-label]="'Paid' | text">
+            {{ subscription.period | choice: periodOptions }}
+          </td>
+          <td [attr.data-label]="'Next payment' | text">
+            <time [attr.datetime]="subscription.nextAt">{{
+              subscription.nextAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

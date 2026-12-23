@@ -1,0 +1,34 @@
+<ds-card>
+  <div slot="header" class="head">
+    <ds-avatar
+      class="mark"
+      [name]="company() | companyTitle"
+      [image]="company().logo?.src ?? ''"
+      size="medium"
+      shape="square"
+    />
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ company() | companyTitle }}</a>
+      } @else {
+        <span>{{ company() | companyTitle }}</span>
+      }
+      <span class="subtitle">{{ company().contactName }}</span>
+    </div>
+    <entity-company-label [company]="company()" />
+  </div>
+  <entity-company-highlight [company]="company()" />
+  @let noteValue = company().note;
+  @if (noteValue !== undefined) {
+    <p class="text">{{ noteValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'With us since' | text }}
+      <time [attr.datetime]="company().since">{{
+        company().since | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

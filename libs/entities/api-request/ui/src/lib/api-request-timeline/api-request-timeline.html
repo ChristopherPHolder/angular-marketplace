@@ -1,0 +1,45 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.at">{{ one.at | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | apiRequestTitle
+                }}</a>
+              } @else {
+                <span>{{ one | apiRequestTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Method' | text }}:
+              {{ words(API_REQUEST_METHOD_OPTIONS, one.method) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Answer' | text }}: {{ one.statusCode | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Took' | text }}: {{ one.milliseconds | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No requests with a date' | text }}</p>
+}

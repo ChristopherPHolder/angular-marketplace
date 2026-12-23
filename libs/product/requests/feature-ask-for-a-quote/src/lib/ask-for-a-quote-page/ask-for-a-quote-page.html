@@ -1,0 +1,31 @@
+<core-page-layout
+  page="product/requests/ask-for-a-quote"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Ask for a quote"
+      intro="Say what you need, and sellers tell you what it costs."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your request is out. Sellers usually answer within three days."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'product/requests/request/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the request"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

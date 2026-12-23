@@ -1,0 +1,53 @@
+<core-page-layout
+  page="procurement/delivery-points/delivery-point"
+  [context]="{ addressId: id() }"
+>
+  @if (address.hasValue()) {
+    @let shown = address.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | addressTitle"
+        back="procurement/delivery-points"
+        backLabel="Delivery points"
+      >
+        <entity-address-highlight summary [address]="shown" />
+
+        <core-actions-menu [params]="{ addressId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <entity-address-inspector
+        [address]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <procurement-delivery-point-page-facts [address]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More addresses' | text }}</h2>
+        <core-arrangement even [label]="'More addresses' | text">
+          <entity-address-card
+            *coreEach="let address of others()"
+            [address]="address"
+            [link]="'procurement/delivery-points/delivery-point/' + address.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (address.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="address.error()" (retry)="address.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

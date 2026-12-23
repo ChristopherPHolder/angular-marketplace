@@ -1,0 +1,22 @@
+@if (bankTransactions.hasValue()) {
+  @if (!bankTransactions.value().items.length) {
+    <ds-empty-state [heading]="'Every payment is matched' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-bank-transaction-row
+        *coreEach="let bankTransaction of bankTransactions.value().items"
+        [bankTransaction]="bankTransaction"
+      />
+    </core-arrangement>
+  }
+} @else if (bankTransactions.error()) {
+  <core-error-message
+    message="We couldn’t load the bank movements"
+    (retry)="bankTransactions.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

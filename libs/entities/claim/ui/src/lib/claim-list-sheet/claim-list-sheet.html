@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Claims' | text
+      }}
+      ·
+      {{
+        claims().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Claim' | text }}</th>
+        <th scope="col">{{ 'Reason' | text }}</th>
+        <th scope="col">{{ 'What they want' | text }}</th>
+        <th scope="col">{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Answer until' | text }}</th>
+        <th scope="col">{{ 'Opened' | text }}</th>
+        <th scope="col">{{ 'What is wrong' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of claims(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | claimTitle }}</th>
+          <td>{{ words(CLAIM_REASON_OPTIONS, one.reason) | text }}</td>
+          <td>{{ words(CLAIM_WISH_OPTIONS, one.wish) | text }}</td>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.answerBy | date }}</td>
+          <td>{{ one.openedAt | date }}</td>
+          <td>{{ one.subject }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

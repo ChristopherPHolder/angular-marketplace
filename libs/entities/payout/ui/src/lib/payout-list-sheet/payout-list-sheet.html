@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Payouts' | text
+      }}
+      ·
+      {{
+        payouts().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Payout' | text }}</th>
+        <th scope="col">{{ 'Speed' | text }}</th>
+        <th scope="col">{{ 'Sales' | text }}</th>
+        <th scope="col">{{ 'Arrives' | text }}</th>
+        <th scope="col">{{ 'Fees' | text }}</th>
+        <th scope="col">{{ 'Paid out' | text }}</th>
+        <th scope="col">{{ 'Orders' | text }}</th>
+        <th scope="col">{{ 'Sales from' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of payouts(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | payoutTitle }}</th>
+          <td>{{ words(PAYOUT_SPEED_OPTIONS, one.speed) | text }}</td>
+          <td>{{ one.gross | money }}</td>
+          <td>
+            @if (one.arrivesAt !== undefined) {
+              {{ one.arrivesAt | date }}
+            }
+          </td>
+          <td>{{ one.fees | money }}</td>
+          <td>{{ one.amount | money }}</td>
+          <td>{{ one.orders | number }}</td>
+          <td>{{ one.from | date }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().gross, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().fees, currency: currency() } | money }}</td>
+        <td>{{ { amount: sums().amount, currency: currency() } | money }}</td>
+        <td>{{ sums().orders | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

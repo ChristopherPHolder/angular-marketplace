@@ -1,0 +1,28 @@
+<core-page-layout page="recurring/plans/design-a-plan">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Design a plan"
+      intro="Set the price, period and what is included."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The plan is saved as a draft."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'recurring/plans/subscription-plan/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the plan"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

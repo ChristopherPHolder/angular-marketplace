@@ -1,0 +1,30 @@
+<core-page-layout page="identity/role-catalog/create-a-platform-role">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a platform role"
+      intro="Give a job just what it needs."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The role is saved. Assign it when you have checked it."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'identity/role-catalog/platform-role/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the role"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

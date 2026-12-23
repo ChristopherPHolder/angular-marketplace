@@ -1,0 +1,22 @@
+<core-page-layout page="purchasing/supplier-bills/check-a-supplier-bill">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Check a supplier bill"
+      intro="Compare it with the order and the delivery note."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Released for payment."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="purchasing/supplier-bills">{{
+          'Supplier bills' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Release it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

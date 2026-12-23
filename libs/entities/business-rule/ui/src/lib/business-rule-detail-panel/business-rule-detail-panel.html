@@ -1,0 +1,40 @@
+<h3>{{ businessRule() | businessRuleTitle }}</h3>
+<p class="muted">
+  {{ businessRule().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ businessRule().name }}</dd>
+    <dt>{{ 'When' | text }}</dt>
+    <dd>{{ businessRule().condition }}</dd>
+    <dt>{{ 'Then' | text }}</dt>
+    <dd>{{ businessRule().outcome }}</dd>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>{{ businessRule().ownerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ businessRule().priority | number }}</dd>
+    <dt>{{ 'Applied' | text }}</dt>
+    <dd>{{ businessRule().matches | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>{{ words(BUSINESS_RULE_AREA_OPTIONS, businessRule().area) | text }}</dd>
+    @if (businessRule().validFrom !== undefined) {
+      <dt>{{ 'Valid from' | text }}</dt>
+      <dd>{{ businessRule().validFrom | date }}</dd>
+    }
+  </dl>
+</details>

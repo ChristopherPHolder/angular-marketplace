@@ -1,0 +1,29 @@
+<core-page-layout
+  page="projects/resources/request-a-skill"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Request a skill"
+      intro="Ask for somebody who can do what your team cannot."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The resource leads have your request."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="projects/resources">{{
+          'Team capacity' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the request"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

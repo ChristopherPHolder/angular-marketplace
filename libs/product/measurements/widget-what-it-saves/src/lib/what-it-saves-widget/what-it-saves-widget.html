@@ -1,0 +1,20 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+<div class="both">
+  <core-number-play
+    [fields]="fields"
+    [values]="numbers()"
+    (changed)="change($event)"
+  />
+  <div class="result" aria-live="polite">
+    <span>{{ 'Saved over the years' | text }}</span>
+    <strong>{{ result().total | amount: 'money' }}</strong>
+    <dl>
+      <div>
+        <dt>{{ 'Saved a year' | text }}</dt>
+        <dd>{{ result().yearly | amount: 'money' }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>

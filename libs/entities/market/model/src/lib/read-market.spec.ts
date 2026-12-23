@@ -2,7 +2,7 @@ import { readMarket } from './read-market';
 import { marketWords, selectMarkets } from './select-markets';
 import type { Market } from './market';
 
-const market: Market = {
+const tradingPlace: Market = {
   id: 'demo:1',
   status: 'draft',
   name: 'Alder Homes',
@@ -20,26 +20,33 @@ const market: Market = {
 
 describe(readMarket, () => {
   it('reads what we send, and nothing else', () => {
-    expect(readMarket({ ...market, surprise: true })).toEqual(market);
+    expect(readMarket({ ...tradingPlace, surprise: true })).toEqual(
+      tradingPlace,
+    );
   });
 
   it('refuses it without name', () => {
-    expect(readMarket({ ...market, name: undefined })).toBeUndefined();
-    expect(readMarket({ ...market, status: 'made-up' })).toBeUndefined();
+    expect(readMarket({ ...tradingPlace, name: undefined })).toBeUndefined();
+    expect(readMarket({ ...tradingPlace, status: 'made-up' })).toBeUndefined();
     expect(readMarket('a text')).toBeUndefined();
   });
 
   it('leaves out an optional part it does not understand', () => {
-    expect(readMarket({ ...market, logo: Symbol() })).toEqual(market);
+    expect(readMarket({ ...tradingPlace, logo: Symbol() })).toEqual(
+      tradingPlace,
+    );
   });
 });
 
 describe(selectMarkets, () => {
   it('finds by words and exact values, in pages', () => {
-    const others = [2, 3, 4].map((id) => ({ ...market, id: `demo:${id}` }));
-    const all = [market, ...others];
+    const others = [2, 3, 4].map((id) => ({
+      ...tradingPlace,
+      id: `demo:${id}`,
+    }));
+    const all = [tradingPlace, ...others];
 
-    expect(marketWords(market)).toContain('Alder Homes');
+    expect(marketWords(tradingPlace)).toContain('Alder Homes');
     expect(
       selectMarkets(all, { text: 'alder', sort: '-id', pageSize: 3 }),
     ).toMatchObject({

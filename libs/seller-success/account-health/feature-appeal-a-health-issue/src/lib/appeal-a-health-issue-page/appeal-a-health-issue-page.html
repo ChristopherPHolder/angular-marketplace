@@ -1,0 +1,26 @@
+<core-page-layout page="seller-success/account-health/appeal-a-health-issue">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Appeal a health issue"
+      intro="Disagree? Give us the facts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We review appeals within three days."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-success/account-health">{{
+          'Health issues' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the appeal"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

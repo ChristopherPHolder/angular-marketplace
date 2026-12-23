@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { PayoutDraft } from '@marketplace/entities/payout/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoPayoutSource } from './create-demo-payout-source';
 

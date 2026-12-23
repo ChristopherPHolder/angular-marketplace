@@ -1,0 +1,49 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Certificate' | text }} · {{ certificate().id }}</p>
+    <h2>{{ certificate() | certificateTitle }}</h2>
+    <entity-certificate-label [certificate]="certificate()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ certificate().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>
+          {{ words(CERTIFICATE_KIND_OPTIONS, certificate().kind) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Issued to' | text }}</th>
+        <td>{{ certificate().holder }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Issued by' | text }}</th>
+        <td>{{ certificate().issuer }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Issued' | text }}</th>
+        <td>{{ certificate().issuedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Expires' | text }}</th>
+        <td>{{ certificate().expiresAt | date }}</td>
+      </tr>
+      @if (certificate().fileName !== undefined) {
+        <tr>
+          <th scope="row">{{ 'File' | text }}</th>
+          <td>{{ certificate().fileName }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

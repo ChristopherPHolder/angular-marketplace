@@ -1,0 +1,96 @@
+<h3>{{ document() | documentTitle }}</h3>
+<p class="muted">
+  {{ document().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ document().title }}</dd>
+    <dt>{{ 'Document number' | text }}</dt>
+    <dd>{{ document().number }}</dd>
+    <dt>{{ 'Who else can see it' | text }}</dt>
+    <dd>
+      @for (word of document().readerIds; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    @if (document().summary !== undefined) {
+      <dt>{{ 'In short' | text }}</dt>
+      <dd>{{ document().summary }}</dd>
+    }
+    @if (document().text !== undefined) {
+      <dt>{{ 'Text' | text }}</dt>
+      <dd>{{ document().text }}</dd>
+    }
+    @if (document().fileName !== undefined) {
+      <dt>{{ 'File' | text }}</dt>
+      <dd>{{ document().fileName }}</dd>
+    }
+    @if (document().aboutId !== undefined) {
+      <dt>{{ 'About which one' | text }}</dt>
+      <dd>{{ document().aboutId }}</dd>
+    }
+    @if (document().aboutName !== undefined) {
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ document().aboutName }}</dd>
+    }
+    @if (document().ownerName !== undefined) {
+      <dt>{{ 'Looked after by' | text }}</dt>
+      <dd>{{ document().ownerName }}</dd>
+    }
+    <dt>{{ 'Confirmed by' | text }}</dt>
+    <dd>
+      @for (word of document().confirmedByIds; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Version' | text }}</dt>
+    <dd>{{ document().version | number }}</dd>
+    @if (document().amount !== undefined) {
+      <dt>{{ 'Amount' | text }}</dt>
+      <dd>{{ document().amount | money }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(DOCUMENT_KIND_OPTIONS, document().kind) | text }}</dd>
+    @if (document().visibility !== undefined) {
+      <dt>{{ 'Who can see it' | text }}</dt>
+      <dd>
+        {{ words(DOCUMENT_VISIBILITY_OPTIONS, document().visibility) | text }}
+      </dd>
+    }
+    @if (document().aboutKind !== undefined) {
+      <dt>{{ 'About what' | text }}</dt>
+      <dd>
+        {{ words(DOCUMENT_ABOUT_KIND_OPTIONS, document().aboutKind) | text }}
+      </dd>
+    }
+    @if (document().startsAt !== undefined) {
+      <dt>{{ 'Valid from' | text }}</dt>
+      <dd>{{ document().startsAt | date }}</dd>
+    }
+    @if (document().endsAt !== undefined) {
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>{{ document().endsAt | date }}</dd>
+    }
+    @if (document().keepUntil !== undefined) {
+      <dt>{{ 'Keep until' | text }}</dt>
+      <dd>{{ document().keepUntil | date }}</dd>
+    }
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ document().updatedAt | date }}</dd>
+  </dl>
+</details>

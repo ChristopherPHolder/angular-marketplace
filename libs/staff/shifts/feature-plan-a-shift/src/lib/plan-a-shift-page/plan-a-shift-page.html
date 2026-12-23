@@ -1,0 +1,26 @@
+<core-page-layout page="staff/shifts/plan-a-shift">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a shift"
+      intro="Say what work, which team, and from when to when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The shift is in the plan."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton [coreMarketLink]="'staff/shifts/shift/' + createdId()">{{
+          'Have a look at it' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Plan the shift"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

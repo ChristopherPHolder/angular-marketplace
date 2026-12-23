@@ -1,0 +1,41 @@
+<h3>{{ notification() | notificationTitle }}</h3>
+<p class="muted">
+  {{ notification().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ notification().title }}</dd>
+    <dt>{{ 'Text' | text }}</dt>
+    <dd>{{ notification().text }}</dd>
+    <dt>{{ 'Topic' | text }}</dt>
+    <dd>{{ notification().topic }}</dd>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ notification().recipientName }}</dd>
+    @if (notification().link !== undefined) {
+      <dt>{{ 'Leads to' | text }}</dt>
+      <dd>{{ notification().link }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Tone' | text }}</dt>
+    <dd>{{ words(NOTIFICATION_TONE_OPTIONS, notification().tone) | text }}</dd>
+    <dt>{{ 'Sent by' | text }}</dt>
+    <dd>
+      {{ words(NOTIFICATION_CHANNEL_OPTIONS, notification().channel) | text }}
+    </dd>
+    <dt>{{ 'Sent' | text }}</dt>
+    <dd>{{ notification().sentAt | date }}</dd>
+    @if (notification().readAt !== undefined) {
+      <dt>{{ 'Read' | text }}</dt>
+      <dd>{{ notification().readAt | date }}</dd>
+    }
+  </dl>
+</details>

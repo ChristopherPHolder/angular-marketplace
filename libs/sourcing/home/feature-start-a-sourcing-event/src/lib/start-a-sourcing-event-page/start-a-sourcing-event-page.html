@@ -1,0 +1,22 @@
+<core-page-layout page="sourcing/home/start-a-sourcing-event">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a sourcing event"
+      intro="Set up a round in which suppliers answer the same question."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The event is drafted. Invite suppliers next."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/home">{{
+          'Sourcing events' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Start it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

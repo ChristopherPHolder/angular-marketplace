@@ -1,0 +1,44 @@
+<h3>{{ syncRun() | syncRunTitle }}</h3>
+<p class="muted">
+  {{ syncRun().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Connection' | text }}</dt>
+    <dd>{{ syncRun().connectionName }}</dd>
+    <dt>{{ 'Job' | text }}</dt>
+    <dd>{{ syncRun().job }}</dd>
+    @if (syncRun().problem !== undefined) {
+      <dt>{{ 'What went wrong' | text }}</dt>
+      <dd>{{ syncRun().problem }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Read' | text }}</dt>
+    <dd>{{ syncRun().read | number }}</dd>
+    <dt>{{ 'Changed' | text }}</dt>
+    <dd>{{ syncRun().changed | number }}</dd>
+    <dt>{{ 'Failed' | text }}</dt>
+    <dd>{{ syncRun().failed | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Direction' | text }}</dt>
+    <dd>{{ words(SYNC_RUN_DIRECTION_OPTIONS, syncRun().direction) | text }}</dd>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>{{ syncRun().startedAt | date }}</dd>
+    @if (syncRun().finishedAt !== undefined) {
+      <dt>{{ 'Finished' | text }}</dt>
+      <dd>{{ syncRun().finishedAt | date }}</dd>
+    }
+  </dl>
+</details>

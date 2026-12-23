@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/home/move-money">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Move money"
+      intro="Shift funds between our own accounts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The transfer is prepared for release."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/home">{{
+          'Bank accounts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Prepare the transfer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

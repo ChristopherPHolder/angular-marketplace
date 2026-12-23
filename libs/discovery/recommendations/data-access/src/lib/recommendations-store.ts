@@ -33,13 +33,6 @@ export class RecommendationsStore {
     });
   }
 
-  /** These ones, in this order. */
-  many(
-    ids: () => readonly string[],
-  ): ResourceRef<readonly Listing[] | undefined> {
-    return this.listingsLoader.many(ids);
-  }
-
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
     return this.listingsLoader.one(id);
   }

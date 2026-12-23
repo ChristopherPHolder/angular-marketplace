@@ -1,0 +1,45 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Rate card' | text }} · {{ rateCard().id }}</p>
+    <h2>{{ rateCard() | rateCardTitle }}</h2>
+    <entity-rate-card-label [rateCard]="rateCard()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ rateCard().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Service' | text }}</th>
+        <td>{{ rateCard().service }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Zone' | text }}</th>
+        <td>{{ words(RATE_CARD_ZONE_OPTIONS, rateCard().zone) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Per parcel' | text }}</th>
+        <td>{{ rateCard().base | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Per kilogram' | text }}</th>
+        <td>{{ rateCard().perKilo | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Takes' | text }}</th>
+        <td>{{ rateCard().leadDays | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Valid from' | text }}</th>
+        <td>{{ rateCard().validFrom | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,42 @@
+<h3>{{ bidder() | bidderTitle }}</h3>
+<p class="muted">
+  {{ bidder().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Paddle' | text }}</dt>
+    <dd>{{ bidder().paddle }}</dd>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>{{ bidder().userName }}</dd>
+    <dt>{{ 'Auction' | text }}</dt>
+    <dd>{{ bidder().saleName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    @if (bidder().limit !== undefined) {
+      <dt>{{ 'Up to' | text }}</dt>
+      <dd>{{ bidder().limit | money }}</dd>
+    }
+    <dt>{{ 'Deposit paid' | text }}</dt>
+    <dd>{{ (bidder().depositPaid ? 'Yes' : 'No') | text }}</dd>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ bidder().bids | number }}</dd>
+    <dt>{{ 'Lots won' | text }}</dt>
+    <dd>{{ bidder().won | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Bids' | text }}</dt>
+    <dd>{{ words(BIDDER_WAY_OPTIONS, bidder().way) | text }}</dd>
+    <dt>{{ 'Registered' | text }}</dt>
+    <dd>{{ bidder().registeredAt | date }}</dd>
+  </dl>
+</details>

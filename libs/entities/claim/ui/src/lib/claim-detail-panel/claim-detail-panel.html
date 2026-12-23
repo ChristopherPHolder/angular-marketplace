@@ -1,0 +1,44 @@
+<h3>{{ claim() | claimTitle }}</h3>
+<p class="muted">
+  {{ claim().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'What is wrong' | text }}</dt>
+    <dd>{{ claim().subject }}</dd>
+    <dt>{{ 'What happened' | text }}</dt>
+    <dd>{{ claim().description }}</dd>
+    <dt>{{ 'Order' | text }}</dt>
+    <dd>{{ claim().orderName }}</dd>
+    <dt>{{ 'Opened by' | text }}</dt>
+    <dd>{{ claim().openedByName }}</dd>
+    @if (claim().decision !== undefined) {
+      <dt>{{ 'Decision' | text }}</dt>
+      <dd>{{ claim().decision }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Amount' | text }}</dt>
+    <dd>{{ claim().amount | money }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Reason' | text }}</dt>
+    <dd>{{ words(CLAIM_REASON_OPTIONS, claim().reason) | text }}</dd>
+    <dt>{{ 'What they want' | text }}</dt>
+    <dd>{{ words(CLAIM_WISH_OPTIONS, claim().wish) | text }}</dd>
+    <dt>{{ 'Opened' | text }}</dt>
+    <dd>{{ claim().openedAt | date }}</dd>
+    <dt>{{ 'Answer until' | text }}</dt>
+    <dd>{{ claim().answerBy | date }}</dd>
+  </dl>
+</details>

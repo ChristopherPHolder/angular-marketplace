@@ -1,0 +1,42 @@
+<span class="mark icon"><ds-icon name="activity" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ incident() | incidentTitle }}</a>
+  } @else {
+    <span>{{ incident() | incidentTitle }}</span>
+  }
+  @let assigneeNameValue = incident().assigneeName;
+  @if (assigneeNameValue !== undefined) {
+    <span class="subtitle">{{ assigneeNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'How bad' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="severityOption().tone">{{
+        severityOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Area' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="areaOption().tone">{{
+        areaOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="incident().startedAt">{{
+        incident().startedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-incident-label [incident]="incident()" />
+</div>
+<ng-content select="[slot=actions]" />

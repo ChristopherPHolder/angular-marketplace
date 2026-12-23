@@ -1,0 +1,39 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'There is only the finish you see' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('tiles') {
+        <product-finish-picker-tiles
+          [options]="options"
+          [choices]="choices()"
+          [chosen]="chosen()"
+          (picked)="pick($event)"
+        />
+      }
+      @default {
+        <product-finish-picker-list
+          [options]="options"
+          [choices]="choices()"
+          [chosen]="chosen()"
+          (picked)="pick($event)"
+        />
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

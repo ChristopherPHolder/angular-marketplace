@@ -1,0 +1,97 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'board'"
+    (click)="way.set('board')"
+  >
+    {{ 'Board' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'month'"
+    (click)="way.set('month')"
+  >
+    {{ 'Month' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'timeline'"
+    (click)="way.set('timeline')"
+  >
+    {{ 'Timeline' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'comparison'"
+    (click)="way.set('comparison')"
+  >
+    {{ 'Compare' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'breakdown'"
+    (click)="way.set('breakdown')"
+  >
+    {{ 'Breakdown' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list-sheet'"
+    (click)="way.set('list-sheet')"
+  >
+    {{ 'Print list' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'bulk'"
+    (click)="way.set('bulk')"
+  >
+    {{ 'Many at once' | text }}
+  </button>
+</div>
+@switch (way()) {
+  @case ('board') {
+    <entity-absence-board [absences]="absences()" [link]="link()" />
+  }
+  @case ('month') {
+    <entity-absence-month [absences]="absences()" [link]="link()" />
+  }
+  @case ('timeline') {
+    <entity-absence-timeline [absences]="absences()" [link]="link()" />
+  }
+  @case ('comparison') {
+    <entity-absence-comparison [absences]="absences()" [link]="link()" />
+  }
+  @case ('breakdown') {
+    <entity-absence-breakdown [absences]="absences()" [link]="link()" />
+  }
+  @case ('list-sheet') {
+    <entity-absence-list-sheet [absences]="absences()" [link]="link()" />
+  }
+  @case ('bulk') {
+    <entity-absence-bulk
+      [absences]="absences()"
+      [link]="link()"
+      [editable]="editable()"
+      (moved)="moved.emit($event)"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

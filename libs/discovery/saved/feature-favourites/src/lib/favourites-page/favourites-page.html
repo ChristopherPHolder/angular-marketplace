@@ -14,24 +14,26 @@
             [text]="words()"
             (textChange)="words.set($event)"
           />
-          <core-arrangement [label]="'Favourites' | text" small>
-            <div class="one" *coreEach="let listing of all">
-              <entity-listing-minimal-card
-                [listing]="listing"
-                [link]="'listing/details/' + listing.id"
-              />
-              <button
-                type="button"
-                dsButton
-                size="small"
-                variant="ghost"
-                (click)="store.toggle(listing.id)"
-              >
-                <ds-icon name="heart" [filled]="true" [size]="16" />
-                {{ 'Let go' | text }}
-              </button>
-            </div>
-          </core-arrangement>
+          <entity-listing-ways [listings]="all" link="listing/details">
+            <core-arrangement [label]="'Favourites' | text" small>
+              <div class="one" *coreEach="let listing of all">
+                <entity-listing-minimal-card
+                  [listing]="listing"
+                  [link]="'listing/details/' + listing.id"
+                />
+                <button
+                  type="button"
+                  dsButton
+                  size="small"
+                  variant="ghost"
+                  (click)="store.toggle(listing.id)"
+                >
+                  <ds-icon name="heart" [filled]="true" [size]="16" />
+                  {{ 'Let go' | text }}
+                </button>
+              </div>
+            </core-arrangement>
+          </entity-listing-ways>
         } @else {
           <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
             <p>

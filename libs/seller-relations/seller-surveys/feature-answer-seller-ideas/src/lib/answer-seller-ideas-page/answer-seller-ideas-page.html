@@ -1,0 +1,26 @@
+<core-page-layout page="seller-relations/seller-surveys/answer-seller-ideas">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Answer seller ideas"
+      intro="Say yes, not yet or no, and why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Sellers see your answer next to the idea."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/seller-surveys">{{
+          'Seller surveys' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Publish the answer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

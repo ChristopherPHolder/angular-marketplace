@@ -1,0 +1,28 @@
+<core-page-layout page="catalog-ops/offers/add-an-offer">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add an offer"
+      intro="Sell an existing product."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The offer goes to review."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'catalog-ops/offers/offer/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the offer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="facilities/contractors/book-a-contractor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a contractor"
+      intro="Ask a firm to come for a job."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The request is sent."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/contractors">{{
+          'Contractors' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Book the visit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

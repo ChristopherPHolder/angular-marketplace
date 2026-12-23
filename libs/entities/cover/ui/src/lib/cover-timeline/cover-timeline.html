@@ -1,0 +1,44 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.startsAt">{{ one.startsAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | coverTitle
+                }}</a>
+              } @else {
+                <span>{{ one | coverTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Premium' | text }}: {{ one.premium | money }}</span
+            >
+            <span class="muted"
+              >{{ 'Insured up to' | text }}: {{ one.insured | money }}</span
+            >
+            <span class="muted"
+              >{{ 'Own share' | text }}: {{ one.excess | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No covers with a date' | text }}</p>
+}

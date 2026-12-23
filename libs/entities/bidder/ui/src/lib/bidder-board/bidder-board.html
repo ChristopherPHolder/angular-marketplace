@@ -1,0 +1,40 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">
+        {{ { amount: column.sum, currency: currency() } | money }}
+      </p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | bidderTitle
+                }}</a>
+              } @else {
+                <span>{{ one | bidderTitle }}</span>
+              }
+            </strong>
+            @if (one.limit !== undefined) {
+              <span class="amount">{{ one.limit | money }}</span>
+            }
+            <span class="muted"
+              >{{ 'Bids' | text }}:
+              {{ words(BIDDER_WAY_OPTIONS, one.way) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Registered' | text }}: {{ one.registeredAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No bidders here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Rate cards' | text
+      }}
+      ·
+      {{
+        rateCards().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Rate card' | text }}</th>
+        <th scope="col">{{ 'Zone' | text }}</th>
+        <th scope="col">{{ 'Per parcel' | text }}</th>
+        <th scope="col">{{ 'Valid from' | text }}</th>
+        <th scope="col">{{ 'Per kilogram' | text }}</th>
+        <th scope="col">{{ 'Takes' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Service' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of rateCards(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | rateCardTitle }}</th>
+          <td>{{ words(RATE_CARD_ZONE_OPTIONS, one.zone) | text }}</td>
+          <td>{{ one.base | money }}</td>
+          <td>{{ one.validFrom | date }}</td>
+          <td>{{ one.perKilo | money }}</td>
+          <td>{{ one.leadDays | number }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.service }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ { amount: sums().base, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ { amount: sums().perKilo, currency: currency() } | money }}</td>
+        <td>{{ sums().leadDays | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

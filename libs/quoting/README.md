@@ -1,0 +1,101 @@
+# quoting
+
+One library with these parts. Import each by its own path, such as `@marketplace/quoting/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Configure an offer, price it and close it (home). The routes.
+- [home/feature-quote-pipeline](home/feature-quote-pipeline/README.md): Configure an offer, price it and close it (home). The "quote pipeline" page.
+- [home/feature-quote-file](home/feature-quote-file/README.md): Configure an offer, price it and close it (home). The "quote file" page.
+- [home/feature-start-a-quote](home/feature-start-a-quote/README.md): Configure an offer, price it and close it (home). The "start a quote" page.
+- [home/feature-quoting-overview](home/feature-quoting-overview/README.md): Configure an offer, price it and close it (home). The "quoting overview" page.
+- [home/feature-duplicate-a-quote](home/feature-duplicate-a-quote/README.md): Configure an offer, price it and close it (home). The "duplicate a quote" page.
+- [home/data-access](home/data-access/README.md): Configure an offer, price it and close it (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Configure an offer, price it and close it (home). Fakes and sample data for tests.
+- [configurator/feature-shell](configurator/feature-shell/README.md): Configure an offer, price it and close it (configurator). The routes.
+- [configurator/feature-configurable-offers](configurator/feature-configurable-offers/README.md): Configure an offer, price it and close it (configurator). The "configurable offers" page.
+- [configurator/feature-configurable-offer](configurator/feature-configurable-offer/README.md): Configure an offer, price it and close it (configurator). The "configurable offer" page.
+- [configurator/feature-model-a-configurable-offer](configurator/feature-model-a-configurable-offer/README.md): Configure an offer, price it and close it (configurator). The "model a configurable offer" page.
+- [configurator/feature-option-popularity](configurator/feature-option-popularity/README.md): Configure an offer, price it and close it (configurator). The "option popularity" page.
+- [configurator/feature-add-a-compatibility-rule](configurator/feature-add-a-compatibility-rule/README.md): Configure an offer, price it and close it (configurator). The "add a compatibility rule" page.
+- [configurator/data-access](configurator/data-access/README.md): Configure an offer, price it and close it (configurator). Loads, keeps and changes it.
+- [configurator/testing](configurator/testing/README.md): Configure an offer, price it and close it (configurator). Fakes and sample data for tests.
+- [templates/feature-shell](templates/feature-shell/README.md): Configure an offer, price it and close it (templates). The routes.
+- [templates/feature-quote-templates](templates/feature-quote-templates/README.md): Configure an offer, price it and close it (templates). The "quote templates" page.
+- [templates/feature-quote-template](templates/feature-quote-template/README.md): Configure an offer, price it and close it (templates). The "quote template" page.
+- [templates/feature-design-a-quote-template](templates/feature-design-a-quote-template/README.md): Configure an offer, price it and close it (templates). The "design a quote template" page.
+- [templates/feature-template-usage](templates/feature-template-usage/README.md): Configure an offer, price it and close it (templates). The "template usage" page.
+- [templates/feature-add-a-legal-block](templates/feature-add-a-legal-block/README.md): Configure an offer, price it and close it (templates). The "add a legal block" page.
+- [templates/data-access](templates/data-access/README.md): Configure an offer, price it and close it (templates). Loads, keeps and changes it.
+- [templates/testing](templates/testing/README.md): Configure an offer, price it and close it (templates). Fakes and sample data for tests.
+- [negotiations/feature-shell](negotiations/feature-shell/README.md): Configure an offer, price it and close it (negotiations). The routes.
+- [negotiations/feature-negotiations](negotiations/feature-negotiations/README.md): Configure an offer, price it and close it (negotiations). The "negotiations" page.
+- [negotiations/feature-negotiation-thread](negotiations/feature-negotiation-thread/README.md): Configure an offer, price it and close it (negotiations). The "negotiation thread" page.
+- [negotiations/feature-send-a-counter-offer](negotiations/feature-send-a-counter-offer/README.md): Configure an offer, price it and close it (negotiations). The "send a counter offer" page.
+- [negotiations/feature-negotiation-outcomes](negotiations/feature-negotiation-outcomes/README.md): Configure an offer, price it and close it (negotiations). The "negotiation outcomes" page.
+- [negotiations/feature-set-walk-away-terms](negotiations/feature-set-walk-away-terms/README.md): Configure an offer, price it and close it (negotiations). The "set walk away terms" page.
+- [negotiations/data-access](negotiations/data-access/README.md): Configure an offer, price it and close it (negotiations). Loads, keeps and changes it.
+- [negotiations/testing](negotiations/testing/README.md): Configure an offer, price it and close it (negotiations). Fakes and sample data for tests.
+- [deal-desk/feature-shell](deal-desk/feature-shell/README.md): Configure an offer, price it and close it (deal desk). The routes.
+- [deal-desk/feature-deal-requests](deal-desk/feature-deal-requests/README.md): Configure an offer, price it and close it (deal desk). The "deal requests" page.
+- [deal-desk/feature-deal-request](deal-desk/feature-deal-request/README.md): Configure an offer, price it and close it (deal desk). The "deal request" page.
+- [deal-desk/feature-submit-a-deal](deal-desk/feature-submit-a-deal/README.md): Configure an offer, price it and close it (deal desk). The "submit a deal" page.
+- [deal-desk/feature-deal-desk-load](deal-desk/feature-deal-desk-load/README.md): Configure an offer, price it and close it (deal desk). The "deal desk load" page.
+- [deal-desk/feature-decide-on-a-deal](deal-desk/feature-decide-on-a-deal/README.md): Configure an offer, price it and close it (deal desk). The "decide on a deal" page.
+- [deal-desk/data-access](deal-desk/data-access/README.md): Configure an offer, price it and close it (deal desk). Loads, keeps and changes it.
+- [deal-desk/testing](deal-desk/testing/README.md): Configure an offer, price it and close it (deal desk). Fakes and sample data for tests.
+- [bundles/feature-shell](bundles/feature-shell/README.md): Configure an offer, price it and close it (bundles). The routes.
+- [bundles/feature-quote-bundles](bundles/feature-quote-bundles/README.md): Configure an offer, price it and close it (bundles). The "quote bundles" page.
+- [bundles/feature-quote-bundle](bundles/feature-quote-bundle/README.md): Configure an offer, price it and close it (bundles). The "quote bundle" page.
+- [bundles/feature-compose-a-bundle](bundles/feature-compose-a-bundle/README.md): Configure an offer, price it and close it (bundles). The "compose a bundle" page.
+- [bundles/feature-bundle-margin](bundles/feature-bundle-margin/README.md): Configure an offer, price it and close it (bundles). The "bundle margin" page.
+- [bundles/feature-retire-a-bundle](bundles/feature-retire-a-bundle/README.md): Configure an offer, price it and close it (bundles). The "retire a bundle" page.
+- [bundles/data-access](bundles/data-access/README.md): Configure an offer, price it and close it (bundles). Loads, keeps and changes it.
+- [bundles/testing](bundles/testing/README.md): Configure an offer, price it and close it (bundles). Fakes and sample data for tests.
+- [opportunities/feature-shell](opportunities/feature-shell/README.md): Configure an offer, price it and close it (opportunities). The routes.
+- [opportunities/feature-sales-opportunities](opportunities/feature-sales-opportunities/README.md): Configure an offer, price it and close it (opportunities). The "sales opportunities" page.
+- [opportunities/feature-sales-opportunity](opportunities/feature-sales-opportunity/README.md): Configure an offer, price it and close it (opportunities). The "sales opportunity" page.
+- [opportunities/feature-log-an-opportunity](opportunities/feature-log-an-opportunity/README.md): Configure an offer, price it and close it (opportunities). The "log an opportunity" page.
+- [opportunities/feature-sales-forecast](opportunities/feature-sales-forecast/README.md): Configure an offer, price it and close it (opportunities). The "sales forecast" page.
+- [opportunities/feature-plan-next-steps](opportunities/feature-plan-next-steps/README.md): Configure an offer, price it and close it (opportunities). The "plan next steps" page.
+- [opportunities/data-access](opportunities/data-access/README.md): Configure an offer, price it and close it (opportunities). Loads, keeps and changes it.
+- [opportunities/testing](opportunities/testing/README.md): Configure an offer, price it and close it (opportunities). Fakes and sample data for tests.
+- [territories/feature-shell](territories/feature-shell/README.md): Configure an offer, price it and close it (territories). The routes.
+- [territories/feature-sales-territories](territories/feature-sales-territories/README.md): Configure an offer, price it and close it (territories). The "sales territories" page.
+- [territories/feature-sales-territory](territories/feature-sales-territory/README.md): Configure an offer, price it and close it (territories). The "sales territory" page.
+- [territories/feature-draw-a-territory](territories/feature-draw-a-territory/README.md): Configure an offer, price it and close it (territories). The "draw a territory" page.
+- [territories/feature-territory-balance](territories/feature-territory-balance/README.md): Configure an offer, price it and close it (territories). The "territory balance" page.
+- [territories/feature-reassign-accounts](territories/feature-reassign-accounts/README.md): Configure an offer, price it and close it (territories). The "reassign accounts" page.
+- [territories/data-access](territories/data-access/README.md): Configure an offer, price it and close it (territories). Loads, keeps and changes it.
+- [territories/testing](territories/testing/README.md): Configure an offer, price it and close it (territories). Fakes and sample data for tests.
+- [quotas/feature-shell](quotas/feature-shell/README.md): Configure an offer, price it and close it (quotas). The routes.
+- [quotas/feature-sales-quotas](quotas/feature-sales-quotas/README.md): Configure an offer, price it and close it (quotas). The "sales quotas" page.
+- [quotas/feature-sales-quota](quotas/feature-sales-quota/README.md): Configure an offer, price it and close it (quotas). The "sales quota" page.
+- [quotas/feature-set-a-quota](quotas/feature-set-a-quota/README.md): Configure an offer, price it and close it (quotas). The "set a quota" page.
+- [quotas/feature-quota-attainment](quotas/feature-quota-attainment/README.md): Configure an offer, price it and close it (quotas). The "quota attainment" page.
+- [quotas/feature-adjust-a-quota](quotas/feature-adjust-a-quota/README.md): Configure an offer, price it and close it (quotas). The "adjust a quota" page.
+- [quotas/data-access](quotas/data-access/README.md): Configure an offer, price it and close it (quotas). Loads, keeps and changes it.
+- [quotas/testing](quotas/testing/README.md): Configure an offer, price it and close it (quotas). Fakes and sample data for tests.
+- [incentives/feature-shell](incentives/feature-shell/README.md): Configure an offer, price it and close it (incentives). The routes.
+- [incentives/feature-sales-incentives](incentives/feature-sales-incentives/README.md): Configure an offer, price it and close it (incentives). The "sales incentives" page.
+- [incentives/feature-incentive-plan](incentives/feature-incentive-plan/README.md): Configure an offer, price it and close it (incentives). The "incentive plan" page.
+- [incentives/feature-create-an-incentive-plan](incentives/feature-create-an-incentive-plan/README.md): Configure an offer, price it and close it (incentives). The "create an incentive plan" page.
+- [incentives/feature-incentive-forecast](incentives/feature-incentive-forecast/README.md): Configure an offer, price it and close it (incentives). The "incentive forecast" page.
+- [incentives/feature-dispute-an-incentive](incentives/feature-dispute-an-incentive/README.md): Configure an offer, price it and close it (incentives). The "dispute an incentive" page.
+- [incentives/data-access](incentives/data-access/README.md): Configure an offer, price it and close it (incentives). Loads, keeps and changes it.
+- [incentives/testing](incentives/testing/README.md): Configure an offer, price it and close it (incentives). Fakes and sample data for tests.
+- [renewals/feature-shell](renewals/feature-shell/README.md): Configure an offer, price it and close it (renewals). The routes.
+- [renewals/feature-upcoming-renewals](renewals/feature-upcoming-renewals/README.md): Configure an offer, price it and close it (renewals). The "upcoming renewals" page.
+- [renewals/feature-renewal-file](renewals/feature-renewal-file/README.md): Configure an offer, price it and close it (renewals). The "renewal file" page.
+- [renewals/feature-prepare-a-renewal](renewals/feature-prepare-a-renewal/README.md): Configure an offer, price it and close it (renewals). The "prepare a renewal" page.
+- [renewals/feature-renewal-rate](renewals/feature-renewal-rate/README.md): Configure an offer, price it and close it (renewals). The "renewal rate" page.
+- [renewals/feature-record-a-churn-reason](renewals/feature-record-a-churn-reason/README.md): Configure an offer, price it and close it (renewals). The "record a churn reason" page.
+- [renewals/data-access](renewals/data-access/README.md): Configure an offer, price it and close it (renewals). Loads, keeps and changes it.
+- [renewals/testing](renewals/testing/README.md): Configure an offer, price it and close it (renewals). Fakes and sample data for tests.
+- [order-conversion/feature-shell](order-conversion/feature-shell/README.md): Configure an offer, price it and close it (order conversion). The routes.
+- [order-conversion/feature-accepted-quotes](order-conversion/feature-accepted-quotes/README.md): Configure an offer, price it and close it (order conversion). The "accepted quotes" page.
+- [order-conversion/feature-conversion-check](order-conversion/feature-conversion-check/README.md): Configure an offer, price it and close it (order conversion). The "conversion check" page.
+- [order-conversion/feature-convert-to-an-order](order-conversion/feature-convert-to-an-order/README.md): Configure an offer, price it and close it (order conversion). The "convert to an order" page.
+- [order-conversion/feature-conversion-funnel](order-conversion/feature-conversion-funnel/README.md): Configure an offer, price it and close it (order conversion). The "conversion funnel" page.
+- [order-conversion/feature-fix-conversion-errors](order-conversion/feature-fix-conversion-errors/README.md): Configure an offer, price it and close it (order conversion). The "fix conversion errors" page.
+- [order-conversion/data-access](order-conversion/data-access/README.md): Configure an offer, price it and close it (order conversion). Loads, keeps and changes it.
+- [order-conversion/testing](order-conversion/testing/README.md): Configure an offer, price it and close it (order conversion). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

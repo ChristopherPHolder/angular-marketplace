@@ -1,0 +1,23 @@
+<core-page-layout
+  page="identity/home/deactivate-in-bulk"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Deactivate in bulk"
+      intro="Close many accounts when a team or contract ends."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The accounts are closed and their sessions ended."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/home">{{ 'Accounts' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Deactivate" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

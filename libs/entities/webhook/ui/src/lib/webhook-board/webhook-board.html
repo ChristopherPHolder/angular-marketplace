@@ -1,0 +1,38 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | webhookTitle
+                }}</a>
+              } @else {
+                <span>{{ one | webhookTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.failuresInARow | number }}</span>
+            @if (one.lastDeliveryAt !== undefined) {
+              <span class="muted"
+                >{{ 'Last message' | text }}:
+                {{ one.lastDeliveryAt | date }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'Delivered' | text }}: {{ one.successRate | number }} %</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No webhooks here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

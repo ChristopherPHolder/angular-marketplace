@@ -1,0 +1,41 @@
+# rules-engine
+
+One library with these parts. Import each by its own path, such as `@marketplace/rules-engine/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Change how the marketplace behaves without a release (home). The routes.
+- [home/data-access](home/data-access/README.md): Change how the marketplace behaves without a release (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Change how the marketplace behaves without a release (home). Fakes and sample data for tests.
+- [fact-models/feature-shell](fact-models/feature-shell/README.md): Change how the marketplace behaves without a release (fact models). The routes.
+- [fact-models/data-access](fact-models/data-access/README.md): Change how the marketplace behaves without a release (fact models). Loads, keeps and changes it.
+- [fact-models/testing](fact-models/testing/README.md): Change how the marketplace behaves without a release (fact models). Fakes and sample data for tests.
+- [simulation/feature-shell](simulation/feature-shell/README.md): Change how the marketplace behaves without a release (simulation). The routes.
+- [simulation/data-access](simulation/data-access/README.md): Change how the marketplace behaves without a release (simulation). Loads, keeps and changes it.
+- [simulation/testing](simulation/testing/README.md): Change how the marketplace behaves without a release (simulation). Fakes and sample data for tests.
+- [rule-approvals/feature-shell](rule-approvals/feature-shell/README.md): Change how the marketplace behaves without a release (rule approvals). The routes.
+- [rule-approvals/data-access](rule-approvals/data-access/README.md): Change how the marketplace behaves without a release (rule approvals). Loads, keeps and changes it.
+- [rule-approvals/testing](rule-approvals/testing/README.md): Change how the marketplace behaves without a release (rule approvals). Fakes and sample data for tests.
+- [rule-releases/feature-shell](rule-releases/feature-shell/README.md): Change how the marketplace behaves without a release (rule releases). The routes.
+- [rule-releases/data-access](rule-releases/data-access/README.md): Change how the marketplace behaves without a release (rule releases). Loads, keeps and changes it.
+- [rule-releases/testing](rule-releases/testing/README.md): Change how the marketplace behaves without a release (rule releases). Fakes and sample data for tests.
+- [eligibility/feature-shell](eligibility/feature-shell/README.md): Change how the marketplace behaves without a release (eligibility). The routes.
+- [eligibility/data-access](eligibility/data-access/README.md): Change how the marketplace behaves without a release (eligibility). Loads, keeps and changes it.
+- [eligibility/testing](eligibility/testing/README.md): Change how the marketplace behaves without a release (eligibility). Fakes and sample data for tests.
+- [fees-rules/feature-shell](fees-rules/feature-shell/README.md): Change how the marketplace behaves without a release (fees rules). The routes.
+- [fees-rules/data-access](fees-rules/data-access/README.md): Change how the marketplace behaves without a release (fees rules). Loads, keeps and changes it.
+- [fees-rules/testing](fees-rules/testing/README.md): Change how the marketplace behaves without a release (fees rules). Fakes and sample data for tests.
+- [limits/feature-shell](limits/feature-shell/README.md): Change how the marketplace behaves without a release (limits). The routes.
+- [limits/data-access](limits/data-access/README.md): Change how the marketplace behaves without a release (limits). Loads, keeps and changes it.
+- [limits/testing](limits/testing/README.md): Change how the marketplace behaves without a release (limits). Fakes and sample data for tests.
+- [routing-rules/feature-shell](routing-rules/feature-shell/README.md): Change how the marketplace behaves without a release (routing rules). The routes.
+- [routing-rules/data-access](routing-rules/data-access/README.md): Change how the marketplace behaves without a release (routing rules). Loads, keeps and changes it.
+- [routing-rules/testing](routing-rules/testing/README.md): Change how the marketplace behaves without a release (routing rules). Fakes and sample data for tests.
+- [notifications-logic/feature-shell](notifications-logic/feature-shell/README.md): Change how the marketplace behaves without a release (notifications logic). The routes.
+- [notifications-logic/data-access](notifications-logic/data-access/README.md): Change how the marketplace behaves without a release (notifications logic). Loads, keeps and changes it.
+- [notifications-logic/testing](notifications-logic/testing/README.md): Change how the marketplace behaves without a release (notifications logic). Fakes and sample data for tests.
+- [rule-library/feature-shell](rule-library/feature-shell/README.md): Change how the marketplace behaves without a release (rule library). The routes.
+- [rule-library/data-access](rule-library/data-access/README.md): Change how the marketplace behaves without a release (rule library). Loads, keeps and changes it.
+- [rule-library/testing](rule-library/testing/README.md): Change how the marketplace behaves without a release (rule library). Fakes and sample data for tests.
+- [decision-log/feature-shell](decision-log/feature-shell/README.md): Change how the marketplace behaves without a release (decision log). The routes.
+- [decision-log/data-access](decision-log/data-access/README.md): Change how the marketplace behaves without a release (decision log). Loads, keeps and changes it.
+- [decision-log/testing](decision-log/testing/README.md): Change how the marketplace behaves without a release (decision log). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

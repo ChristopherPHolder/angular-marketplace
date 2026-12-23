@@ -1,0 +1,22 @@
+<core-page-layout page="personalization/a-b-tests/stop-a-test-early">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Stop a test early"
+      intro="Stop for harm or a fault, not for impatience."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The test is stopped and everybody sees the chosen version."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/a-b-tests">{{
+          'Tests' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Stop it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

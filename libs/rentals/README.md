@@ -1,0 +1,101 @@
+# rentals
+
+One library with these parts. Import each by its own path, such as `@marketplace/rentals/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Rent things out by the day and get them back (home). The routes.
+- [home/feature-my-rentals](home/feature-my-rentals/README.md): Rent things out by the day and get them back (home). The "my rentals" page.
+- [home/feature-rental-record](home/feature-rental-record/README.md): Rent things out by the day and get them back (home). The "rental record" page.
+- [home/feature-start-a-rental](home/feature-start-a-rental/README.md): Rent things out by the day and get them back (home). The "start a rental" page.
+- [home/feature-rental-desk](home/feature-rental-desk/README.md): Rent things out by the day and get them back (home). The "rental desk" page.
+- [home/feature-extend-a-rental](home/feature-extend-a-rental/README.md): Rent things out by the day and get them back (home). The "extend a rental" page.
+- [home/data-access](home/data-access/README.md): Rent things out by the day and get them back (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Rent things out by the day and get them back (home). Fakes and sample data for tests.
+- [fleet-of-assets/feature-shell](fleet-of-assets/feature-shell/README.md): Rent things out by the day and get them back (fleet of assets). The routes.
+- [fleet-of-assets/feature-rentable-assets](fleet-of-assets/feature-rentable-assets/README.md): Rent things out by the day and get them back (fleet of assets). The "rentable assets" page.
+- [fleet-of-assets/feature-rentable-asset](fleet-of-assets/feature-rentable-asset/README.md): Rent things out by the day and get them back (fleet of assets). The "rentable asset" page.
+- [fleet-of-assets/feature-add-a-rentable-asset](fleet-of-assets/feature-add-a-rentable-asset/README.md): Rent things out by the day and get them back (fleet of assets). The "add a rentable asset" page.
+- [fleet-of-assets/feature-utilisation](fleet-of-assets/feature-utilisation/README.md): Rent things out by the day and get them back (fleet of assets). The "utilisation" page.
+- [fleet-of-assets/feature-set-maintenance-buffers](fleet-of-assets/feature-set-maintenance-buffers/README.md): Rent things out by the day and get them back (fleet of assets). The "set maintenance buffers" page.
+- [fleet-of-assets/data-access](fleet-of-assets/data-access/README.md): Rent things out by the day and get them back (fleet of assets). Loads, keeps and changes it.
+- [fleet-of-assets/testing](fleet-of-assets/testing/README.md): Rent things out by the day and get them back (fleet of assets). Fakes and sample data for tests.
+- [rate-plans/feature-shell](rate-plans/feature-shell/README.md): Rent things out by the day and get them back (rate plans). The routes.
+- [rate-plans/feature-rental-rates](rate-plans/feature-rental-rates/README.md): Rent things out by the day and get them back (rate plans). The "rental rates" page.
+- [rate-plans/feature-rental-rate](rate-plans/feature-rental-rate/README.md): Rent things out by the day and get them back (rate plans). The "rental rate" page.
+- [rate-plans/feature-create-a-rental-rate](rate-plans/feature-create-a-rental-rate/README.md): Rent things out by the day and get them back (rate plans). The "create a rental rate" page.
+- [rate-plans/feature-rate-performance](rate-plans/feature-rate-performance/README.md): Rent things out by the day and get them back (rate plans). The "rate performance" page.
+- [rate-plans/feature-add-seasonal-prices](rate-plans/feature-add-seasonal-prices/README.md): Rent things out by the day and get them back (rate plans). The "add seasonal prices" page.
+- [rate-plans/data-access](rate-plans/data-access/README.md): Rent things out by the day and get them back (rate plans). Loads, keeps and changes it.
+- [rate-plans/testing](rate-plans/testing/README.md): Rent things out by the day and get them back (rate plans). Fakes and sample data for tests.
+- [availability-calendar/feature-shell](availability-calendar/feature-shell/README.md): Rent things out by the day and get them back (availability calendar). The routes.
+- [availability-calendar/feature-reservations-ahead](availability-calendar/feature-reservations-ahead/README.md): Rent things out by the day and get them back (availability calendar). The "reservations ahead" page.
+- [availability-calendar/feature-reservation](availability-calendar/feature-reservation/README.md): Rent things out by the day and get them back (availability calendar). The "reservation" page.
+- [availability-calendar/feature-reserve-an-asset](availability-calendar/feature-reserve-an-asset/README.md): Rent things out by the day and get them back (availability calendar). The "reserve an asset" page.
+- [availability-calendar/feature-occupancy](availability-calendar/feature-occupancy/README.md): Rent things out by the day and get them back (availability calendar). The "occupancy" page.
+- [availability-calendar/feature-block-dates](availability-calendar/feature-block-dates/README.md): Rent things out by the day and get them back (availability calendar). The "block dates" page.
+- [availability-calendar/data-access](availability-calendar/data-access/README.md): Rent things out by the day and get them back (availability calendar). Loads, keeps and changes it.
+- [availability-calendar/testing](availability-calendar/testing/README.md): Rent things out by the day and get them back (availability calendar). Fakes and sample data for tests.
+- [handovers/feature-shell](handovers/feature-shell/README.md): Rent things out by the day and get them back (handovers). The routes.
+- [handovers/feature-handovers-today](handovers/feature-handovers-today/README.md): Rent things out by the day and get them back (handovers). The "handovers today" page.
+- [handovers/feature-handover-record](handovers/feature-handover-record/README.md): Rent things out by the day and get them back (handovers). The "handover record" page.
+- [handovers/feature-record-a-handover](handovers/feature-record-a-handover/README.md): Rent things out by the day and get them back (handovers). The "record a handover" page.
+- [handovers/feature-handover-punctuality](handovers/feature-handover-punctuality/README.md): Rent things out by the day and get them back (handovers). The "handover punctuality" page.
+- [handovers/feature-report-missing-parts](handovers/feature-report-missing-parts/README.md): Rent things out by the day and get them back (handovers). The "report missing parts" page.
+- [handovers/data-access](handovers/data-access/README.md): Rent things out by the day and get them back (handovers). Loads, keeps and changes it.
+- [handovers/testing](handovers/testing/README.md): Rent things out by the day and get them back (handovers). Fakes and sample data for tests.
+- [damage/feature-shell](damage/feature-shell/README.md): Rent things out by the day and get them back (damage). The routes.
+- [damage/feature-damage-reports](damage/feature-damage-reports/README.md): Rent things out by the day and get them back (damage). The "damage reports" page.
+- [damage/feature-damage-report](damage/feature-damage-report/README.md): Rent things out by the day and get them back (damage). The "damage report" page.
+- [damage/feature-report-damage](damage/feature-report-damage/README.md): Rent things out by the day and get them back (damage). The "report damage" page.
+- [damage/feature-damage-cost](damage/feature-damage-cost/README.md): Rent things out by the day and get them back (damage). The "damage cost" page.
+- [damage/feature-charge-for-damage](damage/feature-charge-for-damage/README.md): Rent things out by the day and get them back (damage). The "charge for damage" page.
+- [damage/data-access](damage/data-access/README.md): Rent things out by the day and get them back (damage). Loads, keeps and changes it.
+- [damage/testing](damage/testing/README.md): Rent things out by the day and get them back (damage). Fakes and sample data for tests.
+- [deposits/feature-shell](deposits/feature-shell/README.md): Rent things out by the day and get them back (deposits). The routes.
+- [deposits/feature-deposits-held](deposits/feature-deposits-held/README.md): Rent things out by the day and get them back (deposits). The "deposits held" page.
+- [deposits/feature-deposit](deposits/feature-deposit/README.md): Rent things out by the day and get them back (deposits). The "deposit" page.
+- [deposits/feature-take-a-deposit](deposits/feature-take-a-deposit/README.md): Rent things out by the day and get them back (deposits). The "take a deposit" page.
+- [deposits/feature-deposit-overview](deposits/feature-deposit-overview/README.md): Rent things out by the day and get them back (deposits). The "deposit overview" page.
+- [deposits/feature-release-a-deposit](deposits/feature-release-a-deposit/README.md): Rent things out by the day and get them back (deposits). The "release a deposit" page.
+- [deposits/data-access](deposits/data-access/README.md): Rent things out by the day and get them back (deposits). Loads, keeps and changes it.
+- [deposits/testing](deposits/testing/README.md): Rent things out by the day and get them back (deposits). Fakes and sample data for tests.
+- [late-returns/feature-shell](late-returns/feature-shell/README.md): Rent things out by the day and get them back (late returns). The routes.
+- [late-returns/feature-late-rentals](late-returns/feature-late-rentals/README.md): Rent things out by the day and get them back (late returns). The "late rentals" page.
+- [late-returns/feature-late-case](late-returns/feature-late-case/README.md): Rent things out by the day and get them back (late returns). The "late case" page.
+- [late-returns/feature-send-a-late-reminder](late-returns/feature-send-a-late-reminder/README.md): Rent things out by the day and get them back (late returns). The "send a late reminder" page.
+- [late-returns/feature-lateness-trends](late-returns/feature-lateness-trends/README.md): Rent things out by the day and get them back (late returns). The "lateness trends" page.
+- [late-returns/feature-waive-a-late-fee](late-returns/feature-waive-a-late-fee/README.md): Rent things out by the day and get them back (late returns). The "waive a late fee" page.
+- [late-returns/data-access](late-returns/data-access/README.md): Rent things out by the day and get them back (late returns). Loads, keeps and changes it.
+- [late-returns/testing](late-returns/testing/README.md): Rent things out by the day and get them back (late returns). Fakes and sample data for tests.
+- [renter-checks/feature-shell](renter-checks/feature-shell/README.md): Rent things out by the day and get them back (renter checks). The routes.
+- [renter-checks/feature-renter-checks](renter-checks/feature-renter-checks/README.md): Rent things out by the day and get them back (renter checks). The "renter checks" page.
+- [renter-checks/feature-renter-check](renter-checks/feature-renter-check/README.md): Rent things out by the day and get them back (renter checks). The "renter check" page.
+- [renter-checks/feature-submit-renter-documents](renter-checks/feature-submit-renter-documents/README.md): Rent things out by the day and get them back (renter checks). The "submit renter documents" page.
+- [renter-checks/feature-approval-rates](renter-checks/feature-approval-rates/README.md): Rent things out by the day and get them back (renter checks). The "approval rates" page.
+- [renter-checks/feature-set-renter-requirements](renter-checks/feature-set-renter-requirements/README.md): Rent things out by the day and get them back (renter checks). The "set renter requirements" page.
+- [renter-checks/data-access](renter-checks/data-access/README.md): Rent things out by the day and get them back (renter checks). Loads, keeps and changes it.
+- [renter-checks/testing](renter-checks/testing/README.md): Rent things out by the day and get them back (renter checks). Fakes and sample data for tests.
+- [delivery-runs/feature-shell](delivery-runs/feature-shell/README.md): Rent things out by the day and get them back (delivery runs). The routes.
+- [delivery-runs/feature-rental-deliveries](delivery-runs/feature-rental-deliveries/README.md): Rent things out by the day and get them back (delivery runs). The "rental deliveries" page.
+- [delivery-runs/feature-rental-delivery](delivery-runs/feature-rental-delivery/README.md): Rent things out by the day and get them back (delivery runs). The "rental delivery" page.
+- [delivery-runs/feature-schedule-a-delivery-run](delivery-runs/feature-schedule-a-delivery-run/README.md): Rent things out by the day and get them back (delivery runs). The "schedule a delivery run" page.
+- [delivery-runs/feature-delivery-load](delivery-runs/feature-delivery-load/README.md): Rent things out by the day and get them back (delivery runs). The "delivery load" page.
+- [delivery-runs/feature-assign-a-driver](delivery-runs/feature-assign-a-driver/README.md): Rent things out by the day and get them back (delivery runs). The "assign a driver" page.
+- [delivery-runs/data-access](delivery-runs/data-access/README.md): Rent things out by the day and get them back (delivery runs). Loads, keeps and changes it.
+- [delivery-runs/testing](delivery-runs/testing/README.md): Rent things out by the day and get them back (delivery runs). Fakes and sample data for tests.
+- [long-term/feature-shell](long-term/feature-shell/README.md): Rent things out by the day and get them back (long term). The routes.
+- [long-term/feature-rental-agreements](long-term/feature-rental-agreements/README.md): Rent things out by the day and get them back (long term). The "rental agreements" page.
+- [long-term/feature-rental-agreement](long-term/feature-rental-agreement/README.md): Rent things out by the day and get them back (long term). The "rental agreement" page.
+- [long-term/feature-draft-a-long-rental](long-term/feature-draft-a-long-rental/README.md): Rent things out by the day and get them back (long term). The "draft a long rental" page.
+- [long-term/feature-agreement-value](long-term/feature-agreement-value/README.md): Rent things out by the day and get them back (long term). The "agreement value" page.
+- [long-term/feature-swap-an-asset](long-term/feature-swap-an-asset/README.md): Rent things out by the day and get them back (long term). The "swap an asset" page.
+- [long-term/data-access](long-term/data-access/README.md): Rent things out by the day and get them back (long term). Loads, keeps and changes it.
+- [long-term/testing](long-term/testing/README.md): Rent things out by the day and get them back (long term). Fakes and sample data for tests.
+- [asset-returns/feature-shell](asset-returns/feature-shell/README.md): Rent things out by the day and get them back (asset returns). The routes.
+- [asset-returns/feature-assets-to-check-in](asset-returns/feature-assets-to-check-in/README.md): Rent things out by the day and get them back (asset returns). The "assets to check in" page.
+- [asset-returns/feature-check-in-record](asset-returns/feature-check-in-record/README.md): Rent things out by the day and get them back (asset returns). The "check in record" page.
+- [asset-returns/feature-check-in-an-asset](asset-returns/feature-check-in-an-asset/README.md): Rent things out by the day and get them back (asset returns). The "check in an asset" page.
+- [asset-returns/feature-turnaround-time](asset-returns/feature-turnaround-time/README.md): Rent things out by the day and get them back (asset returns). The "turnaround time" page.
+- [asset-returns/feature-schedule-cleaning](asset-returns/feature-schedule-cleaning/README.md): Rent things out by the day and get them back (asset returns). The "schedule cleaning" page.
+- [asset-returns/data-access](asset-returns/data-access/README.md): Rent things out by the day and get them back (asset returns). Loads, keeps and changes it.
+- [asset-returns/testing](asset-returns/testing/README.md): Rent things out by the day and get them back (asset returns). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -1,0 +1,26 @@
+<core-page-layout page="live/audience/audience-vote">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Audience vote"
+      intro="Say what you want to see next."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your vote counts. The host shows the result soon."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="live/audience">{{
+          'Audience questions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send my vote"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

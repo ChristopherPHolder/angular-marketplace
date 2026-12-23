@@ -1,0 +1,19 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ available() | number }}</strong>
+    <span class="muted">{{
+      'of {count} free' | text: { count: stockItem().quantity }
+    }}</span>
+  </span>
+  @if (stockItem().onOrder) {
+    <span class="line muted"
+      ><ds-icon name="truck" [size]="18" />
+      {{ '{count} on their way' | text: { count: stockItem().onOrder } }}</span
+    >
+  }
+  @if (isLow()) {
+    <span class="line warn"
+      ><ds-icon name="warning" [size]="18" /> {{ 'Running low' | text }}</span
+    >
+  }
+</div>

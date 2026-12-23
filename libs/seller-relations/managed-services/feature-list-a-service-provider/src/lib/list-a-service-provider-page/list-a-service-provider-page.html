@@ -1,0 +1,24 @@
+<core-page-layout
+  page="seller-relations/managed-services/list-a-service-provider"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="List a service provider"
+      intro="Add somebody who helps sellers sell."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The provider is listed once checked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/managed-services">{{
+          'Service providers for sellers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="List them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

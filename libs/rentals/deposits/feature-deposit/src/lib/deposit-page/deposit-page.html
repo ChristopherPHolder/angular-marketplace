@@ -1,0 +1,63 @@
+<core-page-layout
+  page="rentals/deposits/deposit"
+  [context]="{ paymentId: id() }"
+>
+  @if (payment.hasValue()) {
+    @let shown = payment.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | paymentTitle"
+        back="rentals/deposits"
+        backLabel="Deposits held"
+      >
+        <entity-payment-label state [payment]="shown" />
+        <entity-payment-highlight summary [payment]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ paymentId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <rentals-deposit-page-story [payment]="shown" />
+
+      <entity-payment-inspector
+        [payment]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <rentals-deposit-page-facts [payment]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More payments' | text }}</h2>
+        <core-arrangement even [label]="'More payments' | text" small>
+          <entity-payment-tile
+            *coreEach="let payment of others()"
+            [payment]="payment"
+            [link]="'rentals/deposits/deposit/' + payment.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (payment.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="payment.error()" (retry)="payment.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

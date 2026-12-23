@@ -1,0 +1,58 @@
+<h3>{{ item() | itemTitle }}</h3>
+<p class="muted">
+  {{ item().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ item().name }}</dd>
+    <dt>{{ 'Item number' | text }}</dt>
+    <dd>{{ item().number }}</dd>
+    @if (item().barcode !== undefined) {
+      <dt>{{ 'Barcode' | text }}</dt>
+      <dd>{{ item().barcode }}</dd>
+    }
+    @if (item().brand !== undefined) {
+      <dt>{{ 'Brand' | text }}</dt>
+      <dd>{{ item().brand }}</dd>
+    }
+    @if (item().description !== undefined) {
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ item().description }}</dd>
+    }
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>{{ item().categoryName }}</dd>
+    <dt>{{ 'Still missing' | text }}</dt>
+    <dd>
+      @for (word of item().missing; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>{{ item().price | money }}</dd>
+    @if (item().weight !== undefined) {
+      <dt>{{ 'Weight' | text }}</dt>
+      <dd>{{ item().weight | number }}</dd>
+    }
+    <dt>{{ 'Complete' | text }}</dt>
+    <dd>{{ item().completeness | number }} %</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(ITEM_KIND_OPTIONS, item().kind) | text }}</dd>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>{{ item().updatedAt | date }}</dd>
+  </dl>
+</details>

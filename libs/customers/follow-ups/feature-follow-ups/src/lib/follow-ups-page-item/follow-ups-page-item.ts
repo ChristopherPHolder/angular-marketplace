@@ -1,0 +1,54 @@
+import { Component, input } from '@angular/core';
+import { Icon } from '@marketplace/design-system/icon';
+import { Task } from '@marketplace/entities/task/model';
+import { TaskTitlePipe } from '@marketplace/entities/task/ui';
+
+/** Tells one of the tasks from the others. */
+@Component({
+  selector: 'customers-follow-ups-page-item',
+  imports: [Icon, TaskTitlePipe],
+  template: `<span class="mark"><ds-icon name="check" [size]="20" /></span>
+    <div>
+      <strong>{{ task() | taskTitle }}</strong>
+      <small>
+        @if (task().assigneeId) {
+          <span>{{ task().assigneeName }}</span>
+        }
+        <span>{{ task().createdByName }}</span>
+      </small>
+    </div>`,
+  styles: `
+    :host {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: start;
+      gap: calc(var(--space) * 3);
+      text-align: start;
+    }
+    .mark {
+      inline-size: 3rem;
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .mark {
+      display: grid;
+      place-content: center;
+      background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+      color: var(--color-primary);
+    }
+    strong {
+      color: inherit;
+      font-weight: 600;
+    }
+    small {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: calc(var(--space) * 3);
+      color: var(--color-text-muted);
+    }
+  `,
+})
+export class FollowUpsPageItem {
+  readonly task = input.required<Task>();
+}

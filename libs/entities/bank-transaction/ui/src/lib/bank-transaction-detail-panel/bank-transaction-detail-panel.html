@@ -1,0 +1,42 @@
+<h3>{{ bankTransaction() | bankTransactionTitle }}</h3>
+<p class="muted">
+  {{ bankTransaction().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>{{ bankTransaction().counterparty }}</dd>
+    <dt>{{ 'What for' | text }}</dt>
+    <dd>{{ bankTransaction().purpose }}</dd>
+    @if (bankTransaction().reference !== undefined) {
+      <dt>{{ 'Reference' | text }}</dt>
+      <dd>{{ bankTransaction().reference }}</dd>
+    }
+    <dt>{{ 'Our account' | text }}</dt>
+    <dd>{{ bankTransaction().account }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Amount' | text }}</dt>
+    <dd>{{ bankTransaction().amount | money }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'How' | text }}</dt>
+    <dd>
+      {{
+        words(BANK_TRANSACTION_METHOD_OPTIONS, bankTransaction().method) | text
+      }}
+    </dd>
+    <dt>{{ 'Booked' | text }}</dt>
+    <dd>{{ bankTransaction().bookedAt | date }}</dd>
+  </dl>
+</details>

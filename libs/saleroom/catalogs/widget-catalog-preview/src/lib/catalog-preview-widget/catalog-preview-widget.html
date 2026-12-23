@@ -1,0 +1,22 @@
+@if (lots.hasValue()) {
+  @if (!lots.value().items.length) {
+    <ds-empty-state
+      [heading]="'The catalog is still being written' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="carousel" [label]="options.title | text">
+      <entity-lot-card *coreEach="let lot of lots.value().items" [lot]="lot" />
+    </core-arrangement>
+  }
+} @else if (lots.error()) {
+  <core-error-message
+    message="We couldn’t load the lots"
+    (retry)="lots.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

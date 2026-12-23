@@ -1,0 +1,26 @@
+<core-page-layout page="integrations/api-usage/set-a-quota-for-a-consumer">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set a quota for a consumer"
+      intro="A fair limit keeps the interface quick for everybody."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The quota applies within a minute."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/api-usage">{{
+          'Consumers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Set the quota"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

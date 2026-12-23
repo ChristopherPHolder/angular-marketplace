@@ -1,0 +1,48 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.joinedAt">{{ one.joinedAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | userTitle
+                }}</a>
+              } @else {
+                <span>{{ one | userTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Role' | text }}:
+              {{ words(USER_ROLE_OPTIONS, one.role) | text }}</span
+            >
+            @if (one.purchases !== undefined) {
+              <span class="muted"
+                >{{ 'Purchases' | text }}: {{ one.purchases | number }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'Identity checked' | text }}:
+              {{ (one.verified ? 'Yes' : 'No') | text }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No people with a date' | text }}</p>
+}

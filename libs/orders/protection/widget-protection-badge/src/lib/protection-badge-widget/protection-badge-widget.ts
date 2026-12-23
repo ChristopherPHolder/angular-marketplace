@@ -1,9 +1,7 @@
 import { Component } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
-import { Link } from '@marketplace/design-system/link';
 import {
   ProtectionBadgeOptions,
   readProtectionBadgeOptions,
@@ -12,7 +10,7 @@ import {
 /** What the market promises to everybody who buys here. */
 @Component({
   selector: 'orders-protection-badge-widget',
-  imports: [Icon, Link, MarketLink, TextPipe],
+  imports: [Icon, TextPipe],
   templateUrl: './protection-badge-widget.html',
   styles: `
     :host {
@@ -44,10 +42,6 @@ import {
     }
     p {
       margin: 0;
-    }
-    a {
-      display: inline-block;
-      margin-block-start: calc(var(--space) * 4);
     }
   `,
 })

@@ -34,7 +34,6 @@ export function createDemoUserSource(
     begin: (draft, id) => ({
       status: 'active',
       verified: false,
-      purchases: 0,
       joinedAt: demo.at(0),
       ...draft,
       id,

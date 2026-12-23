@@ -1,0 +1,66 @@
+<core-page-layout
+  page="sustainability/circular/trade-in-offer"
+  [context]="{ orderId: id() }"
+>
+  @if (order.hasValue()) {
+    @let shown = order.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | orderTitle"
+        back="sustainability/circular"
+        backLabel="Trade-in offers"
+      >
+        <entity-order-label state [order]="shown" />
+        <p summary class="amount">{{ shown.total | money }}</p>
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ orderId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <sustainability-trade-in-offer-page-story [order]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-order-inspector
+        [order]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <sustainability-trade-in-offer-page-facts [order]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More orders' | text }}</h2>
+        <core-arrangement even [label]="'More orders' | text" small>
+          <entity-order-tile
+            *coreEach="let order of others()"
+            [order]="order"
+            [link]="'sustainability/circular/trade-in-offer/' + order.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (order.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

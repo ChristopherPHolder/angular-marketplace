@@ -1,0 +1,45 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Lessons done' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['lessonsDone']"
+      (input)="set('lessonsDone', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Lessons' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['lessons']"
+      (input)="set('lessons', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Quiz result' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['score']"
+      (input)="set('score', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Time spent' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['minutesSpent']"
+      (input)="set('minutesSpent', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

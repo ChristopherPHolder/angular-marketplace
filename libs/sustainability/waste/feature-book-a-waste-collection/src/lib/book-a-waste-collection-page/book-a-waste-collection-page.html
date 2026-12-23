@@ -1,0 +1,22 @@
+<core-page-layout page="sustainability/waste/book-a-waste-collection">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Book a waste collection"
+      intro="Have containers emptied or bulky waste fetched."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The collector is asked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/waste">{{
+          'Waste records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Book it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

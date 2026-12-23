@@ -17,7 +17,10 @@ import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { listingTitle } from '@marketplace/entities/listing/model';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import {
+  ListingMinimalCard,
+  ListingWays,
+} from '@marketplace/entities/listing/ui';
 
 /** What you saved, with the newest price. */
 @Component({
@@ -31,6 +34,7 @@ import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
     Icon,
     ListToolbar,
     ListingMinimalCard,
+    ListingWays,
     LoadingState,
     MarketLink,
     PageHeading,

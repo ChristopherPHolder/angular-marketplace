@@ -1,0 +1,26 @@
+<core-page-layout page="contract-pricing/price-changes/approve-a-price-change">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approve a price change"
+      intro="Check the numbers before they reach customers."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your decision is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/price-changes">{{
+          'Planned price changes' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Record the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

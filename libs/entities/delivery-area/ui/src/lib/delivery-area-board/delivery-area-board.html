@@ -1,0 +1,39 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">
+        {{ { amount: column.sum, currency: currency() } | money }}
+      </p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | deliveryAreaTitle
+                }}</a>
+              } @else {
+                <span>{{ one | deliveryAreaTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.fee | money }}</span>
+            @if (one.freeFrom !== undefined) {
+              <span class="muted"
+                >{{ 'Free from' | text }}: {{ one.freeFrom | money }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'Arrives after' | text }}: {{ one.leadDays | number }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No delivery areas here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

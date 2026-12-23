@@ -1,0 +1,19 @@
+<core-page-layout page="sustainability/waste/log-waste">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Log waste" intro="Weigh it before it leaves." />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The weight is logged."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/waste">{{
+          'Waste records' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Log it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

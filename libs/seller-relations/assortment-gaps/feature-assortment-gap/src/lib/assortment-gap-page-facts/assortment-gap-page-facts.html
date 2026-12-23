@@ -1,0 +1,30 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = category();
+<dl>
+  <div>
+    <dt>{{ 'In the address' | text }}</dt>
+    <dd>{{ shown.path }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Market' | text }}</dt>
+    <dd>
+      <span>{{ shown.marketName }}</span>
+    </dd>
+  </div>
+  @if (shown.types.length) {
+    <div>
+      <dt>{{ 'What it holds' | text }}</dt>
+      <dd>{{ shown.types.join(', ') }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Position' | text }}</dt>
+    <dd>{{ shown.position | number }}</dd>
+  </div>
+  @if (shown.featured) {
+    <div>
+      <dt>{{ 'On the home page' | text }}</dt>
+      <dd>{{ (shown.featured ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+</dl>

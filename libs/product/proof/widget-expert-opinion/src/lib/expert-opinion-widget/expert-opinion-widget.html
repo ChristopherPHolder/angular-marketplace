@@ -1,0 +1,43 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'No expert has looked at it' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable stacked>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Expert' | text }}</th>
+            <th scope="col">{{ 'Opinion' | text }}</th>
+            <th scope="col">{{ 'Grade' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              <td [attr.data-label]="'Expert' | text">{{ row.who }}</td>
+              <td [attr.data-label]="'Opinion' | text">{{ row.says }}</td>
+              <td [attr.data-label]="'Grade' | text">
+                {{ row.grade | number }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

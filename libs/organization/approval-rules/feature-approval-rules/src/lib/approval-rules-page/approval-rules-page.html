@@ -1,0 +1,57 @@
+<core-page-layout page="organization/approval-rules/approval-rules">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Approval rules"
+      intro="Every rule, what it covers and who approves."
+    />
+    <core-list-toolbar
+      searchLabel="Search in approval rules"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <entity-approval-rule-ways
+          [approvalRules]="found.items"
+          link="organization/approval-rules/approval-rule"
+        >
+          <organization-approval-rules-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-approval-rule-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="shield"
+          heading="No approval rules yet"
+          hint="New approval rules show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the approval rules"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

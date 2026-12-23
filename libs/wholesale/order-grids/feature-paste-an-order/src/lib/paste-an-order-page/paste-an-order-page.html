@@ -1,0 +1,29 @@
+<core-page-layout
+  page="wholesale/order-grids/paste-an-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Paste an order"
+      intro="Copy rows from your spreadsheet instead of typing them."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We read your lines. Look over the result before you confirm."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/order-grids">{{
+          'Order grids' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Check the lines"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

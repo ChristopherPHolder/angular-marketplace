@@ -11,6 +11,7 @@ import {
   ListToolbar,
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ReviewWays } from '@marketplace/entities/review/ui';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { AllReviewsPageTable } from '../all-reviews-page-table/all-reviews-page-table';
 
@@ -33,6 +34,7 @@ const ORDERS: readonly ListOrder[] = [
     LoadingState,
     PageHeading,
     PageLayout,
+    ReviewWays,
     Slot,
     TextPipe,
   ],

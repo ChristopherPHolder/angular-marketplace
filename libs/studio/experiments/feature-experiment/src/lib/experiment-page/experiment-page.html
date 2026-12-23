@@ -1,0 +1,60 @@
+<core-page-layout
+  page="studio/experiments/experiment"
+  [context]="{ marketId: id() }"
+>
+  @if (tradingPlace.hasValue()) {
+    @let shown = tradingPlace.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | marketTitle"
+        back="studio/experiments"
+        backLabel="Experiments"
+        [mark]="shown.logo"
+      >
+        <entity-market-label state [market]="shown" />
+        <entity-market-highlight summary [market]="shown" />
+
+        <core-actions-menu [params]="{ marketId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <studio-experiment-page-story [tradingPlace]="shown" />
+
+      <entity-market-inspector
+        [market]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <studio-experiment-page-facts [tradingPlace]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More markets' | text }}</h2>
+        <core-arrangement even [label]="'More markets' | text" small>
+          <entity-market-tile
+            *coreEach="let tradingPlace of others()"
+            [market]="tradingPlace"
+            [link]="'studio/experiments/experiment/' + tradingPlace.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (tradingPlace.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="tradingPlace.error()"
+        (retry)="tradingPlace.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

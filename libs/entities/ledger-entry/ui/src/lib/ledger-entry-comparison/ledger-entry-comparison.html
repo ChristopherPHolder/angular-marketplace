@@ -1,0 +1,106 @@
+<fieldset>
+  <legend>{{ 'Choose up to four entries' | text }}</legend>
+  @for (one of ledgerEntries(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | ledgerEntryTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Entry' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | ledgerEntryTitle
+                }}</a>
+              } @else {
+                <span>{{ one | ledgerEntryTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('side')) {
+          <tr>
+            <th scope="row">{{ 'Side' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(LEDGER_ENTRY_SIDE_OPTIONS, one.side) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('amount')) {
+          <tr>
+            <th scope="row">{{ 'Amount' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().amount">
+                {{ one.amount | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('bookedOn')) {
+          <tr>
+            <th scope="row">{{ 'Booked on' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.bookedOn | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('taxRate')) {
+          <tr>
+            <th scope="row">{{ 'Tax' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().taxRate">
+                @if (one.taxRate !== undefined) {
+                  {{ one.taxRate | number }} %
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('text')) {
+          <tr>
+            <th scope="row">{{ 'What it is' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('receipt')) {
+          <tr>
+            <th scope="row">{{ 'Receipt' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.receipt !== undefined) {
+                  {{ one.receipt }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

@@ -1,0 +1,37 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Approval rule' | text }} · {{ approvalRule().id }}</p>
+    <h2>{{ approvalRule() | approvalRuleTitle }}</h2>
+    <entity-approval-rule-label [approvalRule]="approvalRule()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ approvalRule().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'About' | text }}</th>
+        <td>
+          {{
+            words(APPROVAL_RULE_SUBJECT_OPTIONS, approvalRule().subject) | text
+          }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'From this amount' | text }}</th>
+        <td>{{ approvalRule().threshold | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Signatures needed' | text }}</th>
+        <td>{{ approvalRule().steps | number }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

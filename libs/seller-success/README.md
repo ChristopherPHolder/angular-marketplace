@@ -1,0 +1,101 @@
+# seller-success
+
+One library with these parts. Import each by its own path, such as `@marketplace/seller-success/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Help sellers start well and stay in good standing (home). The routes.
+- [home/feature-seller-tasks](home/feature-seller-tasks/README.md): Help sellers start well and stay in good standing (home). The "seller tasks" page.
+- [home/feature-seller-task](home/feature-seller-task/README.md): Help sellers start well and stay in good standing (home). The "seller task" page.
+- [home/feature-ask-for-help-with-a-task](home/feature-ask-for-help-with-a-task/README.md): Help sellers start well and stay in good standing (home). The "ask for help with a task" page.
+- [home/feature-seller-today](home/feature-seller-today/README.md): Help sellers start well and stay in good standing (home). The "seller today" page.
+- [home/feature-set-selling-goals](home/feature-set-selling-goals/README.md): Help sellers start well and stay in good standing (home). The "set selling goals" page.
+- [home/data-access](home/data-access/README.md): Help sellers start well and stay in good standing (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Help sellers start well and stay in good standing (home). Fakes and sample data for tests.
+- [account-health/feature-shell](account-health/feature-shell/README.md): Help sellers start well and stay in good standing (account health). The routes.
+- [account-health/feature-health-issues](account-health/feature-health-issues/README.md): Help sellers start well and stay in good standing (account health). The "health issues" page.
+- [account-health/feature-health-issue](account-health/feature-health-issue/README.md): Help sellers start well and stay in good standing (account health). The "health issue" page.
+- [account-health/feature-appeal-a-health-issue](account-health/feature-appeal-a-health-issue/README.md): Help sellers start well and stay in good standing (account health). The "appeal a health issue" page.
+- [account-health/feature-account-health](account-health/feature-account-health/README.md): Help sellers start well and stay in good standing (account health). The "account health" page.
+- [account-health/feature-write-an-action-plan](account-health/feature-write-an-action-plan/README.md): Help sellers start well and stay in good standing (account health). The "write an action plan" page.
+- [account-health/data-access](account-health/data-access/README.md): Help sellers start well and stay in good standing (account health). Loads, keeps and changes it.
+- [account-health/testing](account-health/testing/README.md): Help sellers start well and stay in good standing (account health). Fakes and sample data for tests.
+- [service-levels/feature-shell](service-levels/feature-shell/README.md): Help sellers start well and stay in good standing (service levels). The routes.
+- [service-levels/feature-late-orders-report](service-levels/feature-late-orders-report/README.md): Help sellers start well and stay in good standing (service levels). The "late orders report" page.
+- [service-levels/feature-order-breach](service-levels/feature-order-breach/README.md): Help sellers start well and stay in good standing (service levels). The "order breach" page.
+- [service-levels/feature-explain-a-late-order](service-levels/feature-explain-a-late-order/README.md): Help sellers start well and stay in good standing (service levels). The "explain a late order" page.
+- [service-levels/feature-service-levels](service-levels/feature-service-levels/README.md): Help sellers start well and stay in good standing (service levels). The "service levels" page.
+- [service-levels/feature-set-handling-times](service-levels/feature-set-handling-times/README.md): Help sellers start well and stay in good standing (service levels). The "set handling times" page.
+- [service-levels/data-access](service-levels/data-access/README.md): Help sellers start well and stay in good standing (service levels). Loads, keeps and changes it.
+- [service-levels/testing](service-levels/testing/README.md): Help sellers start well and stay in good standing (service levels). Fakes and sample data for tests.
+- [policy-center/feature-shell](policy-center/feature-shell/README.md): Help sellers start well and stay in good standing (policy center). The routes.
+- [policy-center/feature-selling-policies](policy-center/feature-selling-policies/README.md): Help sellers start well and stay in good standing (policy center). The "selling policies" page.
+- [policy-center/feature-selling-policy](policy-center/feature-selling-policy/README.md): Help sellers start well and stay in good standing (policy center). The "selling policy" page.
+- [policy-center/feature-acknowledge-a-policy](policy-center/feature-acknowledge-a-policy/README.md): Help sellers start well and stay in good standing (policy center). The "acknowledge a policy" page.
+- [policy-center/feature-policy-compliance](policy-center/feature-policy-compliance/README.md): Help sellers start well and stay in good standing (policy center). The "policy compliance" page.
+- [policy-center/feature-ask-about-a-policy](policy-center/feature-ask-about-a-policy/README.md): Help sellers start well and stay in good standing (policy center). The "ask about a policy" page.
+- [policy-center/data-access](policy-center/data-access/README.md): Help sellers start well and stay in good standing (policy center). Loads, keeps and changes it.
+- [policy-center/testing](policy-center/testing/README.md): Help sellers start well and stay in good standing (policy center). Fakes and sample data for tests.
+- [verification/feature-shell](verification/feature-shell/README.md): Help sellers start well and stay in good standing (verification). The routes.
+- [verification/feature-verification-steps](verification/feature-verification-steps/README.md): Help sellers start well and stay in good standing (verification). The "verification steps" page.
+- [verification/feature-verification-step](verification/feature-verification-step/README.md): Help sellers start well and stay in good standing (verification). The "verification step" page.
+- [verification/feature-submit-business-proof](verification/feature-submit-business-proof/README.md): Help sellers start well and stay in good standing (verification). The "submit business proof" page.
+- [verification/feature-verification-progress](verification/feature-verification-progress/README.md): Help sellers start well and stay in good standing (verification). The "verification progress" page.
+- [verification/feature-update-ownership-details](verification/feature-update-ownership-details/README.md): Help sellers start well and stay in good standing (verification). The "update ownership details" page.
+- [verification/data-access](verification/data-access/README.md): Help sellers start well and stay in good standing (verification). Loads, keeps and changes it.
+- [verification/testing](verification/testing/README.md): Help sellers start well and stay in good standing (verification). Fakes and sample data for tests.
+- [permits/feature-shell](permits/feature-shell/README.md): Help sellers start well and stay in good standing (permits). The routes.
+- [permits/feature-category-permits](permits/feature-category-permits/README.md): Help sellers start well and stay in good standing (permits). The "category permits" page.
+- [permits/feature-category-permit](permits/feature-category-permit/README.md): Help sellers start well and stay in good standing (permits). The "category permit" page.
+- [permits/feature-apply-to-sell-a-category](permits/feature-apply-to-sell-a-category/README.md): Help sellers start well and stay in good standing (permits). The "apply to sell a category" page.
+- [permits/feature-permit-coverage](permits/feature-permit-coverage/README.md): Help sellers start well and stay in good standing (permits). The "permit coverage" page.
+- [permits/feature-renew-a-permit](permits/feature-renew-a-permit/README.md): Help sellers start well and stay in good standing (permits). The "renew a permit" page.
+- [permits/data-access](permits/data-access/README.md): Help sellers start well and stay in good standing (permits). Loads, keeps and changes it.
+- [permits/testing](permits/testing/README.md): Help sellers start well and stay in good standing (permits). Fakes and sample data for tests.
+- [listing-quality/feature-shell](listing-quality/feature-shell/README.md): Help sellers start well and stay in good standing (listing quality). The routes.
+- [listing-quality/feature-listings-to-improve](listing-quality/feature-listings-to-improve/README.md): Help sellers start well and stay in good standing (listing quality). The "listings to improve" page.
+- [listing-quality/feature-listing-diagnosis](listing-quality/feature-listing-diagnosis/README.md): Help sellers start well and stay in good standing (listing quality). The "listing diagnosis" page.
+- [listing-quality/feature-fix-a-listing](listing-quality/feature-fix-a-listing/README.md): Help sellers start well and stay in good standing (listing quality). The "fix a listing" page.
+- [listing-quality/feature-quality-score](listing-quality/feature-quality-score/README.md): Help sellers start well and stay in good standing (listing quality). The "quality score" page.
+- [listing-quality/feature-rewrite-titles-in-bulk](listing-quality/feature-rewrite-titles-in-bulk/README.md): Help sellers start well and stay in good standing (listing quality). The "rewrite titles in bulk" page.
+- [listing-quality/data-access](listing-quality/data-access/README.md): Help sellers start well and stay in good standing (listing quality). Loads, keeps and changes it.
+- [listing-quality/testing](listing-quality/testing/README.md): Help sellers start well and stay in good standing (listing quality). Fakes and sample data for tests.
+- [growth-advisor/feature-shell](growth-advisor/feature-shell/README.md): Help sellers start well and stay in good standing (growth advisor). The routes.
+- [growth-advisor/feature-growth-opportunities](growth-advisor/feature-growth-opportunities/README.md): Help sellers start well and stay in good standing (growth advisor). The "growth opportunities" page.
+- [growth-advisor/feature-growth-opportunity](growth-advisor/feature-growth-opportunity/README.md): Help sellers start well and stay in good standing (growth advisor). The "growth opportunity" page.
+- [growth-advisor/feature-accept-a-suggestion](growth-advisor/feature-accept-a-suggestion/README.md): Help sellers start well and stay in good standing (growth advisor). The "accept a suggestion" page.
+- [growth-advisor/feature-growth-potential](growth-advisor/feature-growth-potential/README.md): Help sellers start well and stay in good standing (growth advisor). The "growth potential" page.
+- [growth-advisor/feature-dismiss-suggestions](growth-advisor/feature-dismiss-suggestions/README.md): Help sellers start well and stay in good standing (growth advisor). The "dismiss suggestions" page.
+- [growth-advisor/data-access](growth-advisor/data-access/README.md): Help sellers start well and stay in good standing (growth advisor). Loads, keeps and changes it.
+- [growth-advisor/testing](growth-advisor/testing/README.md): Help sellers start well and stay in good standing (growth advisor). Fakes and sample data for tests.
+- [academy/feature-shell](academy/feature-shell/README.md): Help sellers start well and stay in good standing (academy). The routes.
+- [academy/feature-seller-lessons](academy/feature-seller-lessons/README.md): Help sellers start well and stay in good standing (academy). The "seller lessons" page.
+- [academy/feature-seller-lesson](academy/feature-seller-lesson/README.md): Help sellers start well and stay in good standing (academy). The "seller lesson" page.
+- [academy/feature-book-a-coaching-call](academy/feature-book-a-coaching-call/README.md): Help sellers start well and stay in good standing (academy). The "book a coaching call" page.
+- [academy/feature-learning-progress](academy/feature-learning-progress/README.md): Help sellers start well and stay in good standing (academy). The "learning progress" page.
+- [academy/feature-rate-a-lesson](academy/feature-rate-a-lesson/README.md): Help sellers start well and stay in good standing (academy). The "rate a lesson" page.
+- [academy/data-access](academy/data-access/README.md): Help sellers start well and stay in good standing (academy). Loads, keeps and changes it.
+- [academy/testing](academy/testing/README.md): Help sellers start well and stay in good standing (academy). Fakes and sample data for tests.
+- [holidays/feature-shell](holidays/feature-shell/README.md): Help sellers start well and stay in good standing (holidays). The routes.
+- [holidays/feature-closures](holidays/feature-closures/README.md): Help sellers start well and stay in good standing (holidays). The "closures" page.
+- [holidays/feature-closure](holidays/feature-closure/README.md): Help sellers start well and stay in good standing (holidays). The "closure" page.
+- [holidays/feature-plan-a-closure](holidays/feature-plan-a-closure/README.md): Help sellers start well and stay in good standing (holidays). The "plan a closure" page.
+- [holidays/feature-selling-calendar](holidays/feature-selling-calendar/README.md): Help sellers start well and stay in good standing (holidays). The "selling calendar" page.
+- [holidays/feature-set-an-away-message](holidays/feature-set-an-away-message/README.md): Help sellers start well and stay in good standing (holidays). The "set an away message" page.
+- [holidays/data-access](holidays/data-access/README.md): Help sellers start well and stay in good standing (holidays). Loads, keeps and changes it.
+- [holidays/testing](holidays/testing/README.md): Help sellers start well and stay in good standing (holidays). Fakes and sample data for tests.
+- [seller-support/feature-shell](seller-support/feature-shell/README.md): Help sellers start well and stay in good standing (seller support). The routes.
+- [seller-support/feature-my-support-cases](seller-support/feature-my-support-cases/README.md): Help sellers start well and stay in good standing (seller support). The "my support cases" page.
+- [seller-support/feature-my-support-case](seller-support/feature-my-support-case/README.md): Help sellers start well and stay in good standing (seller support). The "my support case" page.
+- [seller-support/feature-open-a-support-case](seller-support/feature-open-a-support-case/README.md): Help sellers start well and stay in good standing (seller support). The "open a support case" page.
+- [seller-support/feature-support-response](seller-support/feature-support-response/README.md): Help sellers start well and stay in good standing (seller support). The "support response" page.
+- [seller-support/feature-escalate-a-case](seller-support/feature-escalate-a-case/README.md): Help sellers start well and stay in good standing (seller support). The "escalate a case" page.
+- [seller-support/data-access](seller-support/data-access/README.md): Help sellers start well and stay in good standing (seller support). Loads, keeps and changes it.
+- [seller-support/testing](seller-support/testing/README.md): Help sellers start well and stay in good standing (seller support). Fakes and sample data for tests.
+- [fee-estimator/feature-shell](fee-estimator/feature-shell/README.md): Help sellers start well and stay in good standing (fee estimator). The routes.
+- [fee-estimator/feature-fee-schedules](fee-estimator/feature-fee-schedules/README.md): Help sellers start well and stay in good standing (fee estimator). The "fee schedules" page.
+- [fee-estimator/feature-fee-schedule](fee-estimator/feature-fee-schedule/README.md): Help sellers start well and stay in good standing (fee estimator). The "fee schedule" page.
+- [fee-estimator/feature-estimate-my-fees](fee-estimator/feature-estimate-my-fees/README.md): Help sellers start well and stay in good standing (fee estimator). The "estimate my fees" page.
+- [fee-estimator/feature-fee-breakdown](fee-estimator/feature-fee-breakdown/README.md): Help sellers start well and stay in good standing (fee estimator). The "fee breakdown" page.
+- [fee-estimator/feature-compare-selling-plans](fee-estimator/feature-compare-selling-plans/README.md): Help sellers start well and stay in good standing (fee estimator). The "compare selling plans" page.
+- [fee-estimator/data-access](fee-estimator/data-access/README.md): Help sellers start well and stay in good standing (fee estimator). Loads, keeps and changes it.
+- [fee-estimator/testing](fee-estimator/testing/README.md): Help sellers start well and stay in good standing (fee estimator). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

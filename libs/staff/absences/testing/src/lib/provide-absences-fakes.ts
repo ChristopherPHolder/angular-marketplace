@@ -1,0 +1,65 @@
+import {
+  EnvironmentProviders,
+  inject,
+  makeEnvironmentProviders,
+  provideEnvironmentInitializer,
+} from '@angular/core';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideSignedInUser } from '@marketplace/core/session/testing';
+import { provideTrackerFake } from '@marketplace/core/tracking/testing';
+import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+import { Absence } from '@marketplace/entities/absence/model';
+import {
+  AbsenceRepositoryFake,
+  absenceMother,
+  provideAbsenceRepositoryFake,
+} from '@marketplace/entities/absence/testing';
+import { User } from '@marketplace/entities/user/model';
+import {
+  UserRepositoryFake,
+  provideUserRepositoryFake,
+  userMother,
+} from '@marketplace/entities/user/testing';
+
+/** What there is. A few believable ones of each, unless a test says otherwise. */
+export interface AbsencesSeed {
+  readonly absences?: readonly Absence[];
+  readonly users?: readonly User[];
+}
+
+/**
+ * A market with a backend that lives in memory:
+ * `providers: [provideAbsencesFakes({ absences: [] })]`. Ask the fakes for more, such as
+ * `TestBed.inject(AbsenceRepositoryFake).refuse(500)`.
+ */
+export function provideAbsencesFakes(
+  seed: AbsencesSeed = {},
+): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    provideMarket({ market: 'wheels', name: 'Wheels' }),
+    provideSignedInUser({
+      id: 'demo:1',
+      name: 'Ada Buyer',
+      permissions: ['staff.absences.view', 'staff.absences.manage'],
+    }),
+    provideTrackerFake(),
+    provideWidgetRegistryFake(),
+    {
+      // Nobody arranged these pages, so they show only their own content.
+      provide: LayoutRegistry,
+      useValue: {
+        find: () => undefined,
+        load: () => Promise.reject(new Error('No layouts here')),
+      } satisfies LayoutRegistry,
+    },
+    provideAbsenceRepositoryFake(),
+    provideUserRepositoryFake(),
+    provideEnvironmentInitializer(() => {
+      inject(AbsenceRepositoryFake).setAbsences(
+        seed.absences ?? absenceMother.list(5),
+      );
+      inject(UserRepositoryFake).setUsers(seed.users ?? userMother.list(5));
+    }),
+  ]);
+}

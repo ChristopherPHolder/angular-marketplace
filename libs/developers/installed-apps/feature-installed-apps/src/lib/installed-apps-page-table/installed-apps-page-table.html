@@ -1,0 +1,49 @@
+<ds-table-container [label]="'Installed apps' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Installed app' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="installedAt">{{ 'Installed' | text }}</th>
+        <th dsSortHeader="version" data-numeric>{{ 'Version' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (installedApp of items(); track installedApp.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(installedApp.id)"
+              [label]="installedApp | installedAppTitle"
+              (checkedChange)="choose(installedApp.id)"
+            />
+          </td>
+          <th scope="row">
+            <developers-installed-apps-page-item
+              [installedApp]="installedApp"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-installed-app-label [installedApp]="installedApp" />
+          </td>
+          <td [attr.data-label]="'Installed' | text">
+            <time [attr.datetime]="installedApp.installedAt">{{
+              installedApp.installedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Version' | text" data-numeric>
+            {{ installedApp.version | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

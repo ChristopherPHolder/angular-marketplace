@@ -15,7 +15,7 @@ export const PROTECTION_BADGE_DEFAULTS: ProtectionBadgeOptions = {
   checks: [
     {
       name: 'It comes, or you get your money back',
-      text: 'Tell us when it isn’t there a day after it was promised.',
+      text: 'When nothing has arrived a week after the last day we named, tell us.',
     },
     {
       name: 'It is what the seller said',

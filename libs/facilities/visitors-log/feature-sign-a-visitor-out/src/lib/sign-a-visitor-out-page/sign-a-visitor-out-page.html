@@ -1,0 +1,25 @@
+<core-page-layout
+  page="facilities/visitors-log/sign-a-visitor-out"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Sign a visitor out"
+      intro="Note that a guest has left."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The visit is closed."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="facilities/visitors-log">{{
+          'Visitor passes' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Sign out" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

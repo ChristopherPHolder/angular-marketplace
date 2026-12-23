@@ -1,0 +1,26 @@
+<core-page-layout page="automation/data-flows/data-flow-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Data flow editor"
+      intro="From one system to another, with what to change on the way."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The flow is saved. It runs for the first time tonight."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="automation/data-flows">{{
+          'Data flows' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the flow"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

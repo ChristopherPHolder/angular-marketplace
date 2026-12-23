@@ -1,0 +1,42 @@
+<h3>{{ approvalRule() | approvalRuleTitle }}</h3>
+<p class="muted">
+  {{ approvalRule().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ approvalRule().name }}</dd>
+    <dt>{{ 'Approves' | text }}</dt>
+    <dd>{{ approvalRule().approverName }}</dd>
+    @if (approvalRule().backupName !== undefined) {
+      <dt>{{ 'Instead of them' | text }}</dt>
+      <dd>{{ approvalRule().backupName }}</dd>
+    }
+    @if (approvalRule().companyName !== undefined) {
+      <dt>{{ 'Only for' | text }}</dt>
+      <dd>{{ approvalRule().companyName }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'From this amount' | text }}</dt>
+    <dd>{{ approvalRule().threshold | money }}</dd>
+    <dt>{{ 'Signatures needed' | text }}</dt>
+    <dd>{{ approvalRule().steps | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>
+      {{ words(APPROVAL_RULE_SUBJECT_OPTIONS, approvalRule().subject) | text }}
+    </dd>
+  </dl>
+</details>

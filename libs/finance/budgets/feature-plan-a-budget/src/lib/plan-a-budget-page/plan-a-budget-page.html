@@ -1,0 +1,24 @@
+<core-page-layout page="finance/budgets/plan-a-budget">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a budget"
+      intro="Say for whom, how much, and when to warn."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is planned. It counts from its first day."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'finance/budgets/budget/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Plan it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

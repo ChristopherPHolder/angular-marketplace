@@ -1,0 +1,26 @@
+<core-page-layout page="planning/supply/propose-purchases">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Propose purchases"
+      intro="Let the forecast suggest what to buy."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The proposal is ready to review."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/supply">{{
+          'Supply plans' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make a proposal"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

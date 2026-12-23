@@ -1,0 +1,25 @@
+<core-page-layout
+  page="sustainability/green-claims/withdraw-a-claim"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Withdraw a claim"
+      intro="Remove a claim that no longer holds."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The claim is taken off."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/green-claims">{{
+          'Environmental claims' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Withdraw" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

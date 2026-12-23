@@ -1,0 +1,43 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Answers' | text
+      }}
+      ·
+      {{
+        formAnswers().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Answer' | text }}</th>
+        <th scope="col">{{ 'Where' | text }}</th>
+        <th scope="col">{{ 'Time taken' | text }}</th>
+        <th scope="col">{{ 'Sent' | text }}</th>
+        <th scope="col">{{ 'From' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of formAnswers(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | formAnswerTitle }}</th>
+          <td>{{ words(FORM_ANSWER_PLACE_OPTIONS, one.place) | text }}</td>
+          <td>{{ one.seconds | number }}</td>
+          <td>{{ one.sentAt | date }}</td>
+          <td>{{ one.from }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().seconds | number }}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,22 @@
+<core-page-layout page="sustainability/disclosures/assign-a-data-point">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign a data point"
+      intro="Make somebody responsible for one figure."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The person is asked for it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/disclosures">{{
+          'Sustainability disclosures' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Assign it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

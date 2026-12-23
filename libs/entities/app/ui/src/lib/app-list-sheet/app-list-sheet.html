@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Apps' | text
+      }}
+      ·
+      {{
+        apps().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'App' | text }}</th>
+        <th scope="col">{{ 'Category' | text }}</th>
+        <th scope="col">{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Costs' | text }}</th>
+        <th scope="col">{{ 'Changed' | text }}</th>
+        <th scope="col">{{ 'Version' | text }}</th>
+        <th scope="col">{{ 'Installed by' | text }}</th>
+        <th scope="col">{{ 'Rating' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of apps(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | appTitle }}</th>
+          <td>{{ words(APP_CATEGORY_OPTIONS, one.category) | text }}</td>
+          <td>{{ words(APP_PRICING_OPTIONS, one.pricing) | text }}</td>
+          <td>
+            @if (one.price !== undefined) {
+              {{ one.price | money }}
+            }
+          </td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>{{ one.version | number }}</td>
+          <td>{{ one.installs | number }}</td>
+          <td>{{ one.rating | number: { maximumFractionDigits: 1 } }} ★</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().price, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().version | number }}</td>
+        <td>{{ sums().installs | number }}</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

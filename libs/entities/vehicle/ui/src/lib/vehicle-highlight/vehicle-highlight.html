@@ -1,0 +1,13 @@
+<div class="highlight">
+  <span class="line muted">{{
+    vehicle().kilometres
+      | number: { style: 'unit', unit: 'kilometer', unitDisplay: 'long' }
+  }}</span>
+  @if (due()) {
+    <span class="line"
+      ><ds-badge tone="warning" size="small">{{
+        'Inspection due soon' | text
+      }}</ds-badge></span
+    >
+  }
+</div>

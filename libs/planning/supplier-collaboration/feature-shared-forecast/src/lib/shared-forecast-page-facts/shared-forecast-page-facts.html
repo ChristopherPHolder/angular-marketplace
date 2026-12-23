@@ -1,0 +1,80 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = supplier();
+<dl>
+  <div>
+    <dt>{{ 'Supplier number' | text }}</dt>
+    <dd>{{ shown.number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Contact' | text }}</dt>
+    <dd>{{ shown.contactName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Email' | text }}</dt>
+    <dd>{{ shown.email }}</dd>
+  </div>
+  @if (shown.phone) {
+    <div>
+      <dt>{{ 'Phone' | text }}</dt>
+      <dd>{{ shown.phone }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Street and number' | text }}</dt>
+    <dd>{{ shown.street }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ shown.city }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ shown.country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Smallest order' | text }}</dt>
+    <dd>{{ shown.minimumOrder | money }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Delivers within' | text }}</dt>
+    <dd>
+      {{
+        shown.deliveryDays
+          | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Paid within' | text }}</dt>
+    <dd>
+      {{
+        shown.paymentDays
+          | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'On time' | text }}</dt>
+    <dd>
+      {{
+        shown.onTime / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Faulty' | text }}</dt>
+    <dd>
+      {{
+        shown.faulty / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Supplier since' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.since">{{ shown.since | date }}</time>
+    </dd>
+  </div>
+</dl>

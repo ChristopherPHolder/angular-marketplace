@@ -1,0 +1,104 @@
+<fieldset>
+  <legend>{{ 'Choose up to four bids' | text }}</legend>
+  @for (one of bids(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | bidTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Bid' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | bidTitle
+                }}</a>
+              } @else {
+                <span>{{ one | bidTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('amount')) {
+          <tr>
+            <th scope="row">{{ 'Bid' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().amount">
+                {{ one.amount | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('placedAt')) {
+          <tr>
+            <th scope="row">{{ 'Placed' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.placedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('maximum')) {
+          <tr>
+            <th scope="row">{{ 'Goes up to' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().maximum">
+                @if (one.maximum !== undefined) {
+                  {{ one.maximum | money }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('automatic')) {
+          <tr>
+            <th scope="row">{{ 'Placed automatically' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ (one.automatic ? 'Yes' : 'No') | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('position')) {
+          <tr>
+            <th scope="row">{{ 'Position' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().position">
+                {{ one.position | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('endsAt')) {
+          <tr>
+            <th scope="row">{{ 'Auction ends' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.endsAt | date }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

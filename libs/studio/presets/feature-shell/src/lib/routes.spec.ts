@@ -11,6 +11,7 @@ describe('routes of studio/presets', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
       '': 'studio-presets-page',
+      'preset-editor': 'studio-preset-editor-page',
     });
   });
 

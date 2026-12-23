@@ -1,0 +1,98 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import {
+  BoostsSeed,
+  provideBoostsFakes,
+} from '@marketplace/advertising/boosts/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  SellerRepositoryFake,
+  sellerMother,
+} from '@marketplace/entities/seller/testing';
+import { SponsoredSellersWidget } from '../sponsored-sellers-widget/sponsored-sellers-widget';
+
+describe(SponsoredSellersWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountSponsoredSellers({ options: { count: 2 } });
+
+    await screen.findAllByText(sellerMother.list(1)[0].name);
+    expect(screen.queryByText(sellerMother.list(3)[2].name)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountSponsoredSellers({ label: 'In a tab' });
+
+    await screen.findAllByText(sellerMother.list(1)[0].name);
+    expect(
+      screen.queryByRole('heading', { name: 'Sponsored sellers' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountSponsoredSellers({
+      seed: { sellers: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText(
+      'There are no sponsored sellers right now',
+    );
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountSponsoredSellers({ seed: { sellers: [] } });
+
+    const words = await screen.findByText(
+      'There are no sponsored sellers right now',
+    );
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountSponsoredSellers({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountSponsoredSellers();
+
+    expect(
+      (await screen.findAllByText(sellerMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountSponsoredSellers({
+    seed = { sellers: sellerMother.list(4) },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: BoostsSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideBoostsFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(SellerRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(SponsoredSellersWidget);
+    return repository;
+  }
+});

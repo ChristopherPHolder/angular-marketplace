@@ -1,0 +1,22 @@
+<core-page-layout page="identity/role-catalog/compare-two-roles">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Compare two roles"
+      intro="See what differs before you merge or delete."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The comparison is being prepared and will reach you."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/role-catalog">{{
+          'Platform roles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Compare" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

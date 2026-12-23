@@ -1,0 +1,24 @@
+<core-page-layout
+  page="sustainability/repairability/publish-repair-information"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Publish repair information"
+      intro="Share how to fix a product."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The information goes out for review."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/repairability">{{
+          'Repair information' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Publish" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

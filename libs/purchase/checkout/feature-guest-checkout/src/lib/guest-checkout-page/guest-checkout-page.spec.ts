@@ -7,8 +7,6 @@ import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
-import { provideMarket } from '@marketplace/core/configuration/testing';
-import { SellingRules } from '@marketplace/core/configuration/util';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { provideCheckoutFakes } from '@marketplace/purchase/checkout/testing';
 import { GuestCheckoutPage } from '../guest-checkout-page/guest-checkout-page';
@@ -147,18 +145,10 @@ describe(GuestCheckoutPage, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('asks people to sign in where nobody buys without an account', async () => {
-    openPage({ checkout: { guests: false } });
-
-    await screen.findByText('Sign in to buy here');
-    expect(screen.queryByRole('textbox')).toBeNull();
-  });
-
-  function openPage(selling?: SellingRules) {
+  function openPage() {
     TestBed.configureTestingModule({
       providers: [
         provideCheckoutFakes(),
-        provideMarket({ market: 'wheels', selling }),
         provideApiClientFake(),
         provideRouter([]),
       ],

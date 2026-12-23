@@ -1,0 +1,48 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.bookedAt">{{ one.bookedAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | ticketTitle
+                }}</a>
+              } @else {
+                <span>{{ one | ticketTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Sold' | text }}:
+              {{ words(TICKET_CHANNEL_OPTIONS, one.channel) | text }}</span
+            >
+            @if (one.paidWith !== undefined) {
+              <span class="muted"
+                >{{ 'Paid with' | text }}:
+                {{ words(TICKET_PAID_WITH_OPTIONS, one.paidWith) | text }}</span
+              >
+            }
+            <span class="muted"
+              >{{ 'Price' | text }}: {{ one.price | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No tickets with a date' | text }}</p>
+}

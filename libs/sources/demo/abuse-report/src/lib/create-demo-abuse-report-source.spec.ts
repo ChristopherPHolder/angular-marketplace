@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { AbuseReportDraft } from '@marketplace/entities/abuse-report/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoAbuseReportSource } from './create-demo-abuse-report-source';
 

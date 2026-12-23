@@ -1,0 +1,57 @@
+<core-page-layout
+  page="company-site/locations/office"
+  [context]="{ storeId: id() }"
+>
+  @if (shop.hasValue()) {
+    @let shown = shop.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | storeTitle"
+        back="company-site/locations"
+        backLabel="Offices"
+        [cover]="shown.picture"
+      >
+        <entity-store-label state [store]="shown" />
+        <entity-store-highlight summary [store]="shown" />
+
+        <core-actions-menu [params]="{ storeId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <company-site-office-page-story [shop]="shown" />
+
+      <entity-store-inspector
+        [store]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <company-site-office-page-facts [shop]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More stores' | text }}</h2>
+        <core-arrangement even [label]="'More stores' | text" small>
+          <entity-store-tile
+            *coreEach="let shop of others()"
+            [store]="shop"
+            [link]="'company-site/locations/office/' + shop.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (shop.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="shop.error()" (retry)="shop.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

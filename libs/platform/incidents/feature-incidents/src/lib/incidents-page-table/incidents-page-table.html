@@ -1,0 +1,43 @@
+<ds-table-container [label]="'Incidents' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="what">{{ 'What' | text }}</th>
+        <th dsSortHeader="since">{{ 'Since' | text }}</th>
+        <th dsSortHeader="hit" data-numeric>{{ 'Hit' | text }}</th>
+        <th dsSortHeader="state">{{ 'State' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.what }}</th>
+          <td [attr.data-label]="'Since' | text">
+            <time [attr.datetime]="row.since">{{ row.since | date }}</time>
+          </td>
+          <td [attr.data-label]="'Hit' | text" data-numeric>
+            {{ row.hit | number }}
+          </td>
+          <td [attr.data-label]="'State' | text">{{ row.state }}</td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.what }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

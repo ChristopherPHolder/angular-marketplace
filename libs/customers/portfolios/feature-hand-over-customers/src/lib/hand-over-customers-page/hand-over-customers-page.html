@@ -1,0 +1,29 @@
+<core-page-layout
+  page="customers/portfolios/hand-over-customers"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hand over customers"
+      intro="Add what your colleague should know."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Handed over. Your colleague has been told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="customers/portfolios">{{
+          'My customers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Hand them over"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

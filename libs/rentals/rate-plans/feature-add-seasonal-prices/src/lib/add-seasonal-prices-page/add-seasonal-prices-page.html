@@ -1,0 +1,26 @@
+<core-page-layout page="rentals/rate-plans/add-seasonal-prices">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add seasonal prices"
+      intro="Charge differently in the weeks when everybody wants the same thing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The season is noted. It counts for new bookings."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="rentals/rate-plans">{{
+          'Rental rates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Add the season"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

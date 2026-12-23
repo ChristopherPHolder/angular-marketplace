@@ -18,6 +18,7 @@ import {
   PAYMENT_PURPOSE_OPTIONS,
   PAYMENT_STATUSES,
 } from '@marketplace/entities/payment/model';
+import { PaymentWays } from '@marketplace/entities/payment/ui';
 import { EscrowStore } from '@marketplace/purchase/escrow/data-access';
 import { EscrowStatusPageTable } from '../escrow-status-page-table/escrow-status-page-table';
 
@@ -46,6 +47,7 @@ const FILTERS: readonly ListFilter[] = [
     LoadingState,
     PageHeading,
     PageLayout,
+    PaymentWays,
     Slot,
     TextPipe,
   ],

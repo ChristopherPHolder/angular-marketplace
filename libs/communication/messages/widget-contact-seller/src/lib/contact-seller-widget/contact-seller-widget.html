@@ -1,0 +1,38 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else {
+  @if (!label) {
+    <h2>{{ options.title | text }}</h2>
+  }
+  @if (isSent()) {
+    <core-form-success
+      [heading]="options.thanks | text"
+      (again)="isSent.set(false)"
+    />
+  } @else {
+    @switch (design) {
+      @case ('chat') {
+        <communication-contact-seller-chat
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      }
+      @case ('phone-number') {
+        <communication-contact-seller-phone-number
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      }
+      @default {
+        <communication-contact-seller-form
+          [options]="options"
+          [busy]="sending.isBusy()"
+          (submitted)="send($event)"
+        />
+      }
+    }
+    @if (sending.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+  }
+}

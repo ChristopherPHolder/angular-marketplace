@@ -21,11 +21,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <purchase-my-offers-page-table
-          [items]="found.items"
-          [sort]="address.sort()"
-          (sortChange)="address.show({ sort: $event })"
-        />
+        <entity-offer-ways [offers]="found.items" link="purchase/offers/offer">
+          <purchase-my-offers-page-table
+            [items]="found.items"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-offer-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

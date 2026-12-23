@@ -1,0 +1,38 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | businessRuleTitle
+                }}</a>
+              } @else {
+                <span>{{ one | businessRuleTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.priority | number }}</span>
+            <span class="muted"
+              >{{ 'Area' | text }}:
+              {{ words(BUSINESS_RULE_AREA_OPTIONS, one.area) | text }}</span
+            >
+            @if (one.validFrom !== undefined) {
+              <span class="muted"
+                >{{ 'Valid from' | text }}: {{ one.validFrom | date }}</span
+              >
+            }
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No rules here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

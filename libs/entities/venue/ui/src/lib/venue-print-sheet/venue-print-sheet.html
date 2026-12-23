@@ -1,0 +1,42 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Hall' | text }} · {{ venue().id }}</p>
+    <h2>{{ venue() | venueTitle }}</h2>
+    <entity-venue-label [venue]="venue()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ venue().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(VENUE_KIND_OPTIONS, venue().kind) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'City' | text }}</th>
+        <td>{{ venue().city }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'People' | text }}</th>
+        <td>{{ venue().capacity | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Updated' | text }}</th>
+        <td>{{ venue().updatedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (venue().description !== undefined) {
+    <section>
+      <h3>{{ 'About this hall' | text }}</h3>
+      <p>{{ venue().description }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

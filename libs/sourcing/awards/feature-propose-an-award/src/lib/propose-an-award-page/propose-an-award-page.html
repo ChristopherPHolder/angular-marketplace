@@ -1,0 +1,26 @@
+<core-page-layout page="sourcing/awards/propose-an-award">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Propose an award"
+      intro="Recommend a winner and say why."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Sent for sign-off. Nobody is told yet."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sourcing/awards">{{
+          'Award decisions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send for sign-off"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

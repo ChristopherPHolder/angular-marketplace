@@ -9,6 +9,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [personalisation/feature-person-settings](personalisation/feature-person-settings/README.md): Keep the markets safe and running (personalisation). The "person settings" page.
 - [personalisation/ui](personalisation/ui/README.md): Keep the markets safe and running (personalisation). How it looks.
 - [personalisation/data-access](personalisation/data-access/README.md): Keep the markets safe and running (personalisation). Loads, keeps and changes it.
+- [personalisation/testing](personalisation/testing/README.md): Keep the markets safe and running (personalisation). Fakes and sample data for tests.
 - [moderation/util](moderation/util/README.md): Keep the markets safe and running (moderation). Types and plain functions.
 - [moderation/feature-shell](moderation/feature-shell/README.md): Keep the markets safe and running (moderation). The routes.
 - [moderation/feature-review-queue](moderation/feature-review-queue/README.md): Keep the markets safe and running (moderation). The "review queue" page.
@@ -39,4 +40,57 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [fraud/widget-risk-score](fraud/widget-risk-score/README.md): Keep the markets safe and running (fraud). The "risk score" widget.
 - [fraud/data-access](fraud/data-access/README.md): Keep the markets safe and running (fraud). Loads, keeps and changes it.
 - [fraud/testing](fraud/testing/README.md): Keep the markets safe and running (fraud). Fakes and sample data for tests.
+- [support-desk/feature-shell](support-desk/feature-shell/README.md): Keep the markets safe and running (support desk). The routes.
+- [support-desk/feature-case-queue](support-desk/feature-case-queue/README.md): Keep the markets safe and running (support desk). The "case queue" page.
+- [support-desk/feature-case](support-desk/feature-case/README.md): Keep the markets safe and running (support desk). The "case" page.
+- [support-desk/feature-reply-templates](support-desk/feature-reply-templates/README.md): Keep the markets safe and running (support desk). The "reply templates" page.
+- [support-desk/widget-open-cases](support-desk/widget-open-cases/README.md): Keep the markets safe and running (support desk). The "open cases" widget.
+- [support-desk/data-access](support-desk/data-access/README.md): Keep the markets safe and running (support desk). Loads, keeps and changes it.
+- [support-desk/testing](support-desk/testing/README.md): Keep the markets safe and running (support desk). Fakes and sample data for tests.
+- [people/feature-shell](people/feature-shell/README.md): Keep the markets safe and running (people). The routes.
+- [people/feature-people](people/feature-people/README.md): Keep the markets safe and running (people). The "people" page.
+- [people/feature-person](people/feature-person/README.md): Keep the markets safe and running (people). The "person" page.
+- [people/widget-person-summary](people/widget-person-summary/README.md): Keep the markets safe and running (people). The "person summary" widget.
+- [people/data-access](people/data-access/README.md): Keep the markets safe and running (people). Loads, keeps and changes it.
+- [people/testing](people/testing/README.md): Keep the markets safe and running (people). Fakes and sample data for tests.
+- [roles/feature-shell](roles/feature-shell/README.md): Keep the markets safe and running (roles). The routes.
+- [roles/feature-roles](roles/feature-roles/README.md): Keep the markets safe and running (roles). The "roles" page.
+- [roles/feature-role](roles/feature-role/README.md): Keep the markets safe and running (roles). The "role" page.
+- [roles/data-access](roles/data-access/README.md): Keep the markets safe and running (roles). Loads, keeps and changes it.
+- [roles/testing](roles/testing/README.md): Keep the markets safe and running (roles). Fakes and sample data for tests.
+- [support-access/feature-shell](support-access/feature-shell/README.md): Keep the markets safe and running (support access). The routes.
+- [support-access/feature-request-access-to-an-account](support-access/feature-request-access-to-an-account/README.md): Keep the markets safe and running (support access). The "request access to an account" page.
+- [support-access/feature-access-log](support-access/feature-access-log/README.md): Keep the markets safe and running (support access). The "access log" page.
+- [support-access/widget-support-access-banner](support-access/widget-support-access-banner/README.md): Keep the markets safe and running (support access). The "support access banner" widget.
+- [support-access/data-access](support-access/data-access/README.md): Keep the markets safe and running (support access). Loads, keeps and changes it.
+- [support-access/testing](support-access/testing/README.md): Keep the markets safe and running (support access). Fakes and sample data for tests.
+- [seller-admin/feature-shell](seller-admin/feature-shell/README.md): Keep the markets safe and running (seller admin). The routes.
+- [seller-admin/feature-sellers](seller-admin/feature-sellers/README.md): Keep the markets safe and running (seller admin). The "sellers" page.
+- [seller-admin/feature-seller-review](seller-admin/feature-seller-review/README.md): Keep the markets safe and running (seller admin). The "seller review" page.
+- [seller-admin/data-access](seller-admin/data-access/README.md): Keep the markets safe and running (seller admin). Loads, keeps and changes it.
+- [seller-admin/testing](seller-admin/testing/README.md): Keep the markets safe and running (seller admin). Fakes and sample data for tests.
+- [order-admin/feature-shell](order-admin/feature-shell/README.md): Keep the markets safe and running (order admin). The routes.
+- [order-admin/feature-order-lookup](order-admin/feature-order-lookup/README.md): Keep the markets safe and running (order admin). The "order lookup" page.
+- [order-admin/feature-order-record](order-admin/feature-order-record/README.md): Keep the markets safe and running (order admin). The "order record" page.
+- [order-admin/data-access](order-admin/data-access/README.md): Keep the markets safe and running (order admin). Loads, keeps and changes it.
+- [order-admin/testing](order-admin/testing/README.md): Keep the markets safe and running (order admin). Fakes and sample data for tests.
+- [payment-admin/feature-shell](payment-admin/feature-shell/README.md): Keep the markets safe and running (payment admin). The routes.
+- [payment-admin/feature-payment-lookup](payment-admin/feature-payment-lookup/README.md): Keep the markets safe and running (payment admin). The "payment lookup" page.
+- [payment-admin/data-access](payment-admin/data-access/README.md): Keep the markets safe and running (payment admin). Loads, keeps and changes it.
+- [payment-admin/testing](payment-admin/testing/README.md): Keep the markets safe and running (payment admin). Fakes and sample data for tests.
+- [verification-queue/feature-shell](verification-queue/feature-shell/README.md): Keep the markets safe and running (verification queue). The routes.
+- [verification-queue/feature-identity-queue](verification-queue/feature-identity-queue/README.md): Keep the markets safe and running (verification queue). The "identity queue" page.
+- [verification-queue/feature-identity-review](verification-queue/feature-identity-review/README.md): Keep the markets safe and running (verification queue). The "identity review" page.
+- [verification-queue/data-access](verification-queue/data-access/README.md): Keep the markets safe and running (verification queue). Loads, keeps and changes it.
+- [verification-queue/testing](verification-queue/testing/README.md): Keep the markets safe and running (verification queue). Fakes and sample data for tests.
+- [audit/feature-shell](audit/feature-shell/README.md): Keep the markets safe and running (audit). The routes.
+- [audit/feature-audit-log](audit/feature-audit-log/README.md): Keep the markets safe and running (audit). The "audit log" page.
+- [audit/data-access](audit/data-access/README.md): Keep the markets safe and running (audit). Loads, keeps and changes it.
+- [audit/testing](audit/testing/README.md): Keep the markets safe and running (audit). Fakes and sample data for tests.
+- [system/feature-shell](system/feature-shell/README.md): Keep the markets safe and running (system). The routes.
+- [system/feature-service-status](system/feature-service-status/README.md): Keep the markets safe and running (system). The "service status" page.
+- [system/feature-background-jobs](system/feature-background-jobs/README.md): Keep the markets safe and running (system). The "background jobs" page.
+- [system/widget-health-light](system/widget-health-light/README.md): Keep the markets safe and running (system). The "health light" widget.
+- [system/data-access](system/data-access/README.md): Keep the markets safe and running (system). Loads, keeps and changes it.
+- [system/testing](system/testing/README.md): Keep the markets safe and running (system). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

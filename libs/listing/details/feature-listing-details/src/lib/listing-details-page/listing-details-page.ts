@@ -3,14 +3,17 @@ import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { ActionParams } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_QUANTITY,
   CHOSEN_VARIANT,
+  Listing,
   ListingSaleMode,
   asVariant,
   chosenVariant,
@@ -21,6 +24,7 @@ import {
 import {
   ListingCollection,
   ListingFacts,
+  ListingInspector,
   ListingLabel,
   ListingPictures,
   ListingStory,
@@ -63,11 +67,13 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-listing-details-page',
   imports: [
     ActionsMenu,
+    Alert,
     ListingCollection,
     ListingFacts,
+    ListingInspector,
+    ListingLabel,
     ListingPictures,
     ListingStory,
-    ListingLabel,
     ListingTitlePipe,
     LoadFailure,
     LoadingState,
@@ -92,6 +98,7 @@ const ACTIONS: readonly MenuAction[] = [
 export class ListingDetailsPage {
   private readonly store = inject(DetailsStore);
 
+  protected readonly saving = new Attempt();
   private readonly market = inject(MarketStore);
   private readonly layout = viewChild.required(PageLayout);
 
@@ -155,5 +162,13 @@ export class ListingDetailsPage {
         image: listing?.pictures[0]?.src,
       };
     });
+  }
+
+  protected async save(changes: Partial<Listing>): Promise<void> {
+    const listing = this.listing.value();
+    if (!listing) return;
+    await this.saving.run(async () =>
+      this.listing.set(await this.store.change(listing.id, changes)),
+    );
   }
 }

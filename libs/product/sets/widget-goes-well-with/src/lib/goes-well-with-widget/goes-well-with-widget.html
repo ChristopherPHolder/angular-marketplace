@@ -1,0 +1,26 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state [heading]="'It needs nothing else' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('carousel') {
+        <product-goes-well-with-carousel [rows]="rows()" />
+      }
+      @default {
+        <product-goes-well-with-rows [rows]="rows()" />
+      }
+    }
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

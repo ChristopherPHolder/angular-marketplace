@@ -1,0 +1,69 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'What you get' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['description']"
+      (input)="set('description', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Less than single tickets' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['discount']"
+      (input)="set('discount', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'At most' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['atMost']"
+      (input)="set('atMost', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Sold from' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['startsAt']"
+      (input)="set('startsAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Sold until' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['endsAt']"
+      (input)="set('endsAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Keep your seat until' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['keepSeatUntil']"
+      (input)="set('keepSeatUntil', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

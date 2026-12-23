@@ -1,0 +1,26 @@
+<core-page-layout page="automation/schedules/schedule-editor">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule editor"
+      intro="Pick the workflow and the times it should run."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is saved. The next run is shown in the list."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="automation/schedules">{{
+          'Schedules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the schedule"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

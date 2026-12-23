@@ -1,0 +1,33 @@
+@if (campaigns.hasValue()) {
+  @if (!campaigns.value().items.length) {
+    <ds-empty-state
+      [heading]="'There is no ad to show yet' | text"
+      [level]="3"
+    />
+  } @else {
+    <div class="wide">
+      <ds-image
+        class="picture"
+        ratio="4 / 3"
+        [src]="campaigns.value().items[0].picture?.src"
+        alt=""
+      />
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ campaigns.value().items[0] | campaignTitle }}</h2>
+        <p>{{ campaigns.value().items[0].audience }}</p>
+
+        <a dsButton size="large" [coreMarketLink]="'advertising/creatives'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (campaigns.error()) {
+  <core-error-message
+    message="We couldn’t load the campaigns"
+    (retry)="campaigns.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

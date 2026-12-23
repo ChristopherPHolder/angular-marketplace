@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ApiKeyDraft } from '@marketplace/entities/api-key/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoApiKeySource } from './create-demo-api-key-source';
 

@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="play" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ release() | releaseTitle }}</a>
+      } @else {
+        <span>{{ release() | releaseTitle }}</span>
+      }
+      <span class="subtitle">{{ release().ownerName }}</span>
+    </div>
+    <entity-release-label [release]="release()" />
+  </div>
+  <entity-release-highlight [release]="release()" />
+  @let notesValue = release().notes;
+  @if (notesValue !== undefined) {
+    <p class="text">{{ notesValue }}</p>
+  }
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Planned for' | text }}
+      <time [attr.datetime]="release().plannedAt">{{
+        release().plannedAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="seller-success/permits/renew-a-permit"
+  [context]="{ certificateId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Renew a permit"
+      intro="Send updated proof before it runs out."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (certificate.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'The permit is renewed.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Renew it" (sent)="send()" />
+    } @else if (certificate.error()) {
+      <core-load-failure
+        [error]="certificate.error()"
+        message="We couldn’t load what is there now"
+        (retry)="certificate.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

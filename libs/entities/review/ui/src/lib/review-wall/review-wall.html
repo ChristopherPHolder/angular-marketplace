@@ -1,0 +1,43 @@
+<div role="group" [attr.aria-label]="'Size' | text">
+  <button
+    type="button"
+    [attr.aria-pressed]="!isLarge()"
+    (click)="isLarge.set(false)"
+  >
+    {{ 'Small' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="isLarge()"
+    (click)="isLarge.set(true)"
+  >
+    {{ 'Large' | text }}
+  </button>
+</div>
+<ul [class.large]="isLarge()">
+  @for (one of pictured(); track one.id) {
+    <li>
+      <figure>
+        <img
+          [src]="one.pictures?.[0]?.src"
+          [alt]="one.pictures?.[0]?.alt ?? ''"
+          loading="lazy"
+        />
+        <figcaption>
+          @if (link(); as path) {
+            <a [coreMarketLink]="path + '/' + one.id">{{
+              one | reviewTitle
+            }}</a>
+          } @else {
+            <span>{{ one | reviewTitle }}</span>
+          }
+        </figcaption>
+      </figure>
+    </li>
+  }
+</ul>
+@if (without(); as count) {
+  <p class="muted">
+    {{ count | number }} {{ 'reviews without a picture' | text }}
+  </p>
+}

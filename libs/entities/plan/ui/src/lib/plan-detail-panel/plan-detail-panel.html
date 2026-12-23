@@ -1,0 +1,42 @@
+<h3>{{ plan() | planTitle }}</h3>
+<p class="muted">
+  {{ plan().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ plan().name }}</dd>
+    @if (plan().summary !== undefined) {
+      <dt>{{ 'In short' | text }}</dt>
+      <dd>{{ plan().summary }}</dd>
+    }
+    <dt>{{ 'What is in it' | text }}</dt>
+    <dd>
+      @for (word of plan().features; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>{{ plan().price | money }}</dd>
+    <dt>{{ 'Free to try' | text }}</dt>
+    <dd>{{ plan().trialDays | number }}</dd>
+    <dt>{{ 'Subscribers' | text }}</dt>
+    <dd>{{ plan().subscribers | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Paid' | text }}</dt>
+    <dd>{{ words(PLAN_PERIOD_OPTIONS, plan().period) | text }}</dd>
+  </dl>
+</details>

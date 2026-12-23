@@ -1,0 +1,48 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.lastRunAt">{{
+            one.lastRunAt | date
+          }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | reportTitle
+                }}</a>
+              } @else {
+                <span>{{ one | reportTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Topic' | text }}:
+              {{ words(REPORT_TOPIC_OPTIONS, one.topic) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Made' | text }}:
+              {{ words(REPORT_SCHEDULE_OPTIONS, one.schedule) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Rows' | text }}: {{ one.rows | number }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No reports with a date' | text }}</p>
+}

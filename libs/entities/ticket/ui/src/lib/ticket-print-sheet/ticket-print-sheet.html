@@ -1,0 +1,105 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Ticket' | text }} · {{ ticket().id }}</p>
+    <h2>{{ ticket() | ticketTitle }}</h2>
+    <entity-ticket-label [ticket]="ticket()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Ticket number' | text }}</th>
+        <td>{{ ticket().number }}</td>
+      </tr>
+      @if (ticket().code !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Code' | text }}</th>
+          <td>{{ ticket().code }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Place' | text }}</th>
+        <td>{{ ticket().placeId }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Where' | text }}</th>
+        <td>{{ ticket().placeName }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price group' | text }}</th>
+        <td>{{ ticket().zoneName }}</td>
+      </tr>
+      @if (ticket().holderName !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Name on it' | text }}</th>
+          <td>{{ ticket().holderName }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Sold' | text }}</th>
+        <td>{{ words(TICKET_CHANNEL_OPTIONS, ticket().channel) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Price' | text }}</th>
+        <td>{{ ticket().price | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Bought' | text }}</th>
+        <td>{{ ticket().bookedAt | date }}</td>
+      </tr>
+      @if (ticket().reservedUntil !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Held until' | text }}</th>
+          <td>{{ ticket().reservedUntil | date }}</td>
+        </tr>
+      }
+      @if (ticket().holdCode !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Hold' | text }}</th>
+          <td>{{ ticket().holdCode }}</td>
+        </tr>
+      }
+      @if (ticket().enteredAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Came in' | text }}</th>
+          <td>{{ ticket().enteredAt | date }}</td>
+        </tr>
+      }
+      @if (ticket().gate !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Entrance' | text }}</th>
+          <td>{{ ticket().gate }}</td>
+        </tr>
+      }
+      @if (ticket().askingPrice !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Asks for' | text }}</th>
+          <td>{{ ticket().askingPrice | money }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Reduced, with proof' | text }}</th>
+        <td>{{ (ticket().needsProof ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      @if (ticket().desk !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Sold at' | text }}</th>
+          <td>{{ ticket().desk }}</td>
+        </tr>
+      }
+      @if (ticket().paidWith !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Paid with' | text }}</th>
+          <td>
+            {{ words(TICKET_PAID_WITH_OPTIONS, ticket().paidWith) | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

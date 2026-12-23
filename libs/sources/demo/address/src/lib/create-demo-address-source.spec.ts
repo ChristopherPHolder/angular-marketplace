@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { AddressDraft } from '@marketplace/entities/address/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoAddressSource } from './create-demo-address-source';
 

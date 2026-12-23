@@ -1,0 +1,44 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = courseProgress();
+<dl>
+  <div>
+    <dt>{{ 'Course' | text }}</dt>
+    <dd>
+      <span>{{ shown.courseName }}</span>
+    </dd>
+  </div>
+  @if (shown.lessonsDone) {
+    <div>
+      <dt>{{ 'Lessons done' | text }}</dt>
+      <dd>{{ shown.lessonsDone | number }}</dd>
+    </div>
+  }
+  @if (shown.lessons) {
+    <div>
+      <dt>{{ 'Lessons' | text }}</dt>
+      <dd>{{ shown.lessons | number }}</dd>
+    </div>
+  }
+  @if (shown.score) {
+    <div>
+      <dt>{{ 'Quiz result' | text }}</dt>
+      <dd>
+        {{
+          shown.score / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.minutesSpent) {
+    <div>
+      <dt>{{ 'Time spent' | text }}</dt>
+      <dd>
+        {{
+          shown.minutesSpent
+            | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+</dl>

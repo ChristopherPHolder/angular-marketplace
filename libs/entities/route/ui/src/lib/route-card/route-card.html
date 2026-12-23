@@ -1,0 +1,28 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="map-pin" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ route() | routeTitle }}</a>
+      } @else {
+        <span>{{ route() | routeTitle }}</span>
+      }
+      @let userNameValue = route().userName;
+      @if (userNameValue !== undefined) {
+        <span class="subtitle">{{ userNameValue }}</span>
+      }
+    </div>
+    <entity-route-label [route]="route()" />
+  </div>
+  <entity-route-highlight [route]="route()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Leaves' | text }}
+      <time [attr.datetime]="route().startsAt">{{
+        route().startsAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

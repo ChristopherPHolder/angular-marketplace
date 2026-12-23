@@ -4,7 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { caseMother } from '@marketplace/entities/case/testing';
 import { screen } from '@testing-library/dom';
 import { CaseCard } from './case-card/case-card';
+import { CaseHighlight } from './case-highlight/case-highlight';
 import { CaseLabel } from './case-label/case-label';
+import { CaseRow } from './case-row/case-row';
+import { CaseTile } from './case-tile/case-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a case', () => {
@@ -15,6 +18,17 @@ describe('the views of a case', () => {
 
     expect(link.getAttribute('href')).toBe('/orbit/somewhere');
     expect(screen.getAllByText('New').length).toBeGreaterThan(0);
+  });
+
+  it.each<[string, Type<unknown>]>([
+    ['row', CaseRow],
+    ['tile', CaseTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
+
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('says where it stands', async () => {

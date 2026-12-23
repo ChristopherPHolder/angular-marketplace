@@ -1,0 +1,40 @@
+<h3>{{ cover() | coverTitle }}</h3>
+<p class="muted">
+  {{ cover().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Insurance' | text }}</dt>
+    <dd>{{ cover().product }}</dd>
+    <dt>{{ 'Insured person' | text }}</dt>
+    <dd>{{ cover().userName }}</dd>
+    @if (cover().listingName !== undefined) {
+      <dt>{{ 'For' | text }}</dt>
+      <dd>{{ cover().listingName }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Premium' | text }}</dt>
+    <dd>{{ cover().premium | money }}</dd>
+    <dt>{{ 'Insured up to' | text }}</dt>
+    <dd>{{ cover().insured | money }}</dd>
+    <dt>{{ 'Own share' | text }}</dt>
+    <dd>{{ cover().excess | money }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'From' | text }}</dt>
+    <dd>{{ cover().startsAt | date }}</dd>
+    <dt>{{ 'Until' | text }}</dt>
+    <dd>{{ cover().endsAt | date }}</dd>
+  </dl>
+</details>

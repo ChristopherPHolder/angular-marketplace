@@ -1,0 +1,30 @@
+@if (guides.hasValue()) {
+  @if (!guides.value().items.length) {
+    <ds-empty-state [heading]="'There are no stories yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('cards') {
+        <core-arrangement even [label]="options.title | text">
+          <entity-guide-card
+            *coreEach="let guide of guides.value().items"
+            [guide]="guide"
+            [link]="'community/stories/story/' + guide.id"
+          />
+        </core-arrangement>
+      }
+      @default {
+        <community-story-strip-circles [guides]="guides.value().items" />
+      }
+    }
+  }
+} @else if (guides.error()) {
+  <core-error-message
+    message="We couldn’t load the guides"
+    (retry)="guides.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

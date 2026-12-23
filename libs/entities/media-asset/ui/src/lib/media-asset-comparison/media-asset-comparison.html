@@ -1,0 +1,150 @@
+<fieldset>
+  <legend>{{ 'Choose up to four files' | text }}</legend>
+  @for (one of mediaAssets(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | mediaAssetTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'File' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | mediaAssetTitle
+                }}</a>
+              } @else {
+                <span>{{ one | mediaAssetTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('kind')) {
+          <tr>
+            <th scope="row">{{ 'Kind' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(MEDIA_ASSET_KIND_OPTIONS, one.kind) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('bytes')) {
+          <tr>
+            <th scope="row">{{ 'Size' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().bytes">
+                {{ one.bytes | number }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('uploadedAt')) {
+          <tr>
+            <th scope="row">{{ 'Uploaded' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.uploadedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('seconds')) {
+          <tr>
+            <th scope="row">{{ 'Length' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().seconds">
+                @if (one.seconds !== undefined) {
+                  {{ one.seconds | number }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('clipStart')) {
+          <tr>
+            <th scope="row">{{ 'Starts at' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().clipStart">
+                @if (one.clipStart !== undefined) {
+                  {{ one.clipStart | number }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('clipEnd')) {
+          <tr>
+            <th scope="row">{{ 'Stops at' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().clipEnd">
+                @if (one.clipEnd !== undefined) {
+                  {{ one.clipEnd | number }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('name')) {
+          <tr>
+            <th scope="row">{{ 'File name' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.name }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('address')) {
+          <tr>
+            <th scope="row">{{ 'Address' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.address }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('alt')) {
+          <tr>
+            <th scope="row">{{ 'Description' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.alt !== undefined) {
+                  {{ one.alt }}
+                }
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('credit')) {
+          <tr>
+            <th scope="row">{{ 'Made by' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.credit !== undefined) {
+                  {{ one.credit }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

@@ -1,0 +1,40 @@
+<h3>{{ experiment() | experimentTitle }}</h3>
+<p class="muted">
+  {{ experiment().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ experiment().name }}</dd>
+    <dt>{{ 'What we expect' | text }}</dt>
+    <dd>{{ experiment().hypothesis }}</dd>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>{{ experiment().ownerName }}</dd>
+    <dt>{{ 'Measured by' | text }}</dt>
+    <dd>{{ experiment().measure }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Visitors in it' | text }}</dt>
+    <dd>{{ experiment().share | number }} %</dd>
+    @if (experiment().lift !== undefined) {
+      <dt>{{ 'Change in percent' | text }}</dt>
+      <dd>{{ experiment().lift | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    @if (experiment().startedAt !== undefined) {
+      <dt>{{ 'Started' | text }}</dt>
+      <dd>{{ experiment().startedAt | date }}</dd>
+    }
+  </dl>
+</details>

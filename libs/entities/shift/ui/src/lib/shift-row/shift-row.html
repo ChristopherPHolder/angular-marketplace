@@ -1,0 +1,41 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ shift() | shiftTitle }}</a>
+  } @else {
+    <span>{{ shift() | shiftTitle }}</span>
+  }
+  @let userNameValue = shift().userName;
+  @if (userNameValue !== undefined) {
+    <span class="subtitle">{{ userNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Team' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="teamOption().tone">{{
+        teamOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let storeNameValue = shift().storeName;
+  @if (storeNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Store' | text }}</dt>
+      <dd>{{ storeNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shift().startsAt">{{
+        shift().startsAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-shift-label [shift]="shift()" />
+</div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,59 @@
+# documents
+
+One library with these parts. Import each by its own path, such as `@marketplace/documents/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Write, sign and keep contracts and papers (home). The routes.
+- [home/feature-documents-home](home/feature-documents-home/README.md): Write, sign and keep contracts and papers (home). The "documents home" page.
+- [home/data-access](home/data-access/README.md): Write, sign and keep contracts and papers (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Write, sign and keep contracts and papers (home). Fakes and sample data for tests.
+- [library/feature-shell](library/feature-shell/README.md): Write, sign and keep contracts and papers (library). The routes.
+- [library/feature-documents](library/feature-documents/README.md): Write, sign and keep contracts and papers (library). The "documents" page.
+- [library/feature-document-viewer](library/feature-document-viewer/README.md): Write, sign and keep contracts and papers (library). The "document viewer" page.
+- [library/feature-compare-documents](library/feature-compare-documents/README.md): Write, sign and keep contracts and papers (library). The "compare documents" page.
+- [library/data-access](library/data-access/README.md): Write, sign and keep contracts and papers (library). Loads, keeps and changes it.
+- [library/testing](library/testing/README.md): Write, sign and keep contracts and papers (library). Fakes and sample data for tests.
+- [contracts/feature-shell](contracts/feature-shell/README.md): Write, sign and keep contracts and papers (contracts). The routes.
+- [contracts/feature-contracts](contracts/feature-contracts/README.md): Write, sign and keep contracts and papers (contracts). The "contracts" page.
+- [contracts/feature-contract](contracts/feature-contract/README.md): Write, sign and keep contracts and papers (contracts). The "contract" page.
+- [contracts/feature-contract-editor](contracts/feature-contract-editor/README.md): Write, sign and keep contracts and papers (contracts). The "contract editor" page.
+- [contracts/data-access](contracts/data-access/README.md): Write, sign and keep contracts and papers (contracts). Loads, keeps and changes it.
+- [contracts/testing](contracts/testing/README.md): Write, sign and keep contracts and papers (contracts). Fakes and sample data for tests.
+- [clauses/feature-shell](clauses/feature-shell/README.md): Write, sign and keep contracts and papers (clauses). The routes.
+- [clauses/feature-clauses](clauses/feature-clauses/README.md): Write, sign and keep contracts and papers (clauses). The "clauses" page.
+- [clauses/feature-clause-editor](clauses/feature-clause-editor/README.md): Write, sign and keep contracts and papers (clauses). The "clause editor" page.
+- [clauses/data-access](clauses/data-access/README.md): Write, sign and keep contracts and papers (clauses). Loads, keeps and changes it.
+- [clauses/testing](clauses/testing/README.md): Write, sign and keep contracts and papers (clauses). Fakes and sample data for tests.
+- [templates/feature-shell](templates/feature-shell/README.md): Write, sign and keep contracts and papers (templates). The routes.
+- [templates/feature-document-templates](templates/feature-document-templates/README.md): Write, sign and keep contracts and papers (templates). The "document templates" page.
+- [templates/feature-template-editor](templates/feature-template-editor/README.md): Write, sign and keep contracts and papers (templates). The "template editor" page.
+- [templates/feature-fill-in-a-template](templates/feature-fill-in-a-template/README.md): Write, sign and keep contracts and papers (templates). The "fill in a template" page.
+- [templates/data-access](templates/data-access/README.md): Write, sign and keep contracts and papers (templates). Loads, keeps and changes it.
+- [templates/testing](templates/testing/README.md): Write, sign and keep contracts and papers (templates). Fakes and sample data for tests.
+- [signing/feature-shell](signing/feature-shell/README.md): Write, sign and keep contracts and papers (signing). The routes.
+- [signing/feature-sign](signing/feature-sign/README.md): Write, sign and keep contracts and papers (signing). The "sign" page.
+- [signing/feature-signing-order](signing/feature-signing-order/README.md): Write, sign and keep contracts and papers (signing). The "signing order" page.
+- [signing/feature-signing-status](signing/feature-signing-status/README.md): Write, sign and keep contracts and papers (signing). The "signing status" page.
+- [signing/data-access](signing/data-access/README.md): Write, sign and keep contracts and papers (signing). Loads, keeps and changes it.
+- [signing/testing](signing/testing/README.md): Write, sign and keep contracts and papers (signing). Fakes and sample data for tests.
+- [negotiation/feature-shell](negotiation/feature-shell/README.md): Write, sign and keep contracts and papers (negotiation). The routes.
+- [negotiation/feature-negotiation](negotiation/feature-negotiation/README.md): Write, sign and keep contracts and papers (negotiation). The "negotiation" page.
+- [negotiation/feature-suggest-a-change](negotiation/feature-suggest-a-change/README.md): Write, sign and keep contracts and papers (negotiation). The "suggest a change" page.
+- [negotiation/data-access](negotiation/data-access/README.md): Write, sign and keep contracts and papers (negotiation). Loads, keeps and changes it.
+- [negotiation/testing](negotiation/testing/README.md): Write, sign and keep contracts and papers (negotiation). Fakes and sample data for tests.
+- [data-rooms/feature-shell](data-rooms/feature-shell/README.md): Write, sign and keep contracts and papers (data rooms). The routes.
+- [data-rooms/feature-data-rooms](data-rooms/feature-data-rooms/README.md): Write, sign and keep contracts and papers (data rooms). The "data rooms" page.
+- [data-rooms/feature-data-room](data-rooms/feature-data-room/README.md): Write, sign and keep contracts and papers (data rooms). The "data room" page.
+- [data-rooms/feature-set-up-a-data-room](data-rooms/feature-set-up-a-data-room/README.md): Write, sign and keep contracts and papers (data rooms). The "set up a data room" page.
+- [data-rooms/data-access](data-rooms/data-access/README.md): Write, sign and keep contracts and papers (data rooms). Loads, keeps and changes it.
+- [data-rooms/testing](data-rooms/testing/README.md): Write, sign and keep contracts and papers (data rooms). Fakes and sample data for tests.
+- [scanning/feature-shell](scanning/feature-shell/README.md): Write, sign and keep contracts and papers (scanning). The routes.
+- [scanning/feature-scan-papers](scanning/feature-scan-papers/README.md): Write, sign and keep contracts and papers (scanning). The "scan papers" page.
+- [scanning/feature-sort-papers](scanning/feature-sort-papers/README.md): Write, sign and keep contracts and papers (scanning). The "sort papers" page.
+- [scanning/data-access](scanning/data-access/README.md): Write, sign and keep contracts and papers (scanning). Loads, keeps and changes it.
+- [scanning/testing](scanning/testing/README.md): Write, sign and keep contracts and papers (scanning). Fakes and sample data for tests.
+- [labels/feature-shell](labels/feature-shell/README.md): Write, sign and keep contracts and papers (labels). The routes.
+- [labels/feature-label-layouts](labels/feature-label-layouts/README.md): Write, sign and keep contracts and papers (labels). The "label layouts" page.
+- [labels/feature-label-designer](labels/feature-label-designer/README.md): Write, sign and keep contracts and papers (labels). The "label designer" page.
+- [labels/data-access](labels/data-access/README.md): Write, sign and keep contracts and papers (labels). Loads, keeps and changes it.
+- [labels/testing](labels/testing/README.md): Write, sign and keep contracts and papers (labels). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

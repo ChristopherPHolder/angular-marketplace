@@ -10,8 +10,16 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
-import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
+import {
+  Order,
+  OrderStatus,
+  orderTitle,
+} from '@marketplace/entities/order/model';
+import {
+  OrderInspector,
+  OrderLabel,
+  OrderTitlePipe,
+} from '@marketplace/entities/order/ui';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
 import { SubscriptionPageFacts } from '../subscription-page-facts/subscription-page-facts';
 import { SubscriptionPageStory } from '../subscription-page-story/subscription-page-story';
@@ -28,6 +36,7 @@ import { SubscriptionPageStory } from '../subscription-page-story/subscription-p
     Moments,
     MoneyPipe,
     NextSteps,
+    OrderInspector,
     OrderLabel,
     OrderTitlePipe,
     PageLayout,
@@ -57,6 +66,8 @@ import { SubscriptionPageStory } from '../subscription-page-story/subscription-p
 })
 export class SubscriptionPage {
   private readonly store = inject(SubscriptionsStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly order = this.store.one(this.id);
@@ -93,6 +104,13 @@ export class SubscriptionPage {
     if (!order) return;
     await this.moving.run(async () =>
       this.order.set(await this.store.move(order, status)),
+    );
+  }
+  protected async save(changes: Partial<Order>): Promise<void> {
+    const order = this.order.value();
+    if (!order) return;
+    await this.saving.run(async () =>
+      this.order.set(await this.store.change(order.id, changes)),
     );
   }
 }

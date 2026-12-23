@@ -1,0 +1,29 @@
+<core-page-layout
+  page="catalog-ops/matching/confirm-a-match"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Confirm a match"
+      intro="Say whether it is the same product."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Saved. The offer is linked."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/matching">{{
+          'Match candidates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

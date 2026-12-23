@@ -1,0 +1,25 @@
+<core-page-layout
+  page="quality/complaint-analysis/start-an-investigation"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start an investigation"
+      intro="Dig into a pattern before more goods go out."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The investigation is opened."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/complaint-analysis">{{
+          'Quality complaints' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Start it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

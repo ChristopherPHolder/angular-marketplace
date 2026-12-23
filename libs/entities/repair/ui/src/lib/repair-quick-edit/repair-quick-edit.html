@@ -1,0 +1,61 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'What is wrong' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['fault']"
+      (input)="set('fault', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'What we found' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['diagnosis']"
+      (input)="set('diagnosis', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Estimate' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['estimate']"
+      (input)="set('estimate', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'To pay' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['cost']"
+      (input)="set('cost', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Under warranty' | text }}</span>
+    <input
+      type="checkbox"
+      [checked]="draft()['warranty']"
+      (change)="set('warranty', $any($event.target).checked)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Promised for' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['promisedAt']"
+      (input)="set('promisedAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

@@ -1,0 +1,44 @@
+<h3>{{ question() | questionTitle }}</h3>
+<p class="muted">
+  {{ question().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Question' | text }}</dt>
+    <dd>{{ question().text }}</dd>
+    <dt>{{ 'Asked by' | text }}</dt>
+    <dd>{{ question().askedByName }}</dd>
+    <dt>{{ 'About' | text }}</dt>
+    <dd>{{ question().listingName }}</dd>
+    @if (question().answer !== undefined) {
+      <dt>{{ 'Answer' | text }}</dt>
+      <dd>{{ question().answer }}</dd>
+    }
+    @if (question().answeredByName !== undefined) {
+      <dt>{{ 'Answered by' | text }}</dt>
+      <dd>{{ question().answeredByName }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Found helpful' | text }}</dt>
+    <dd>{{ question().helpful | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Asked' | text }}</dt>
+    <dd>{{ question().askedAt | date }}</dd>
+    @if (question().answeredAt !== undefined) {
+      <dt>{{ 'Answered' | text }}</dt>
+      <dd>{{ question().answeredAt | date }}</dd>
+    }
+  </dl>
+</details>

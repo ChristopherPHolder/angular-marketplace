@@ -1,0 +1,65 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = partner();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Level' | text }}</dt>
+    <dd>{{ shown.level | choice: levelOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Who it is' | text }}</dt>
+    <dd>
+      <span>{{ shown.userName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Email' | text }}</dt>
+    <dd>{{ shown.email }}</dd>
+  </div>
+  @if (shown.website) {
+    <div>
+      <dt>{{ 'Website' | text }}</dt>
+      <dd>{{ shown.website }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ shown.city }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ shown.country }}</dd>
+  </div>
+  @if (shown.commission) {
+    <div>
+      <dt>{{ 'Share of a sale' | text }}</dt>
+      <dd>
+        {{
+          shown.commission / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.orders) {
+    <div>
+      <dt>{{ 'Orders' | text }}</dt>
+      <dd>{{ shown.orders | number }}</dd>
+    </div>
+  }
+  @if (shown.paid.amount) {
+    <div>
+      <dt>{{ 'Paid' | text }}</dt>
+      <dd>{{ shown.paid | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Partner since' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.joinedAt">{{ shown.joinedAt | date }}</time>
+    </dd>
+  </div>
+</dl>

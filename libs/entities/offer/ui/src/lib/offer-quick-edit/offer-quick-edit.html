@@ -1,0 +1,45 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Offer' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['amount']"
+      (input)="set('amount', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Counter-offer' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['counterAmount']"
+      (input)="set('counterAmount', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Message' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['message']"
+      (input)="set('message', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Valid until' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['expiresAt']"
+      (input)="set('expiresAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

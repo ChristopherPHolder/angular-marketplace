@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/collections-agency/hand-over-a-debt">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Hand over a debt"
+      intro="Give up chasing alone and ask a collector."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The agency has the case."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/collections-agency">{{
+          'Collection cases' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Hand it over"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,63 @@
+# product-data
+
+One library with these parts. Import each by its own path, such as `@marketplace/product-data/today/feature-shell`.
+
+- [today/feature-shell](today/feature-shell/README.md): Say the right thing about every product (today). The routes.
+- [today/feature-product-data-today](today/feature-product-data-today/README.md): Say the right thing about every product (today). The "product data today" page.
+- [today/widget-completeness-of-products](today/widget-completeness-of-products/README.md): Say the right thing about every product (today). The "completeness of products" widget.
+- [today/data-access](today/data-access/README.md): Say the right thing about every product (today). Loads, keeps and changes it.
+- [today/testing](today/testing/README.md): Say the right thing about every product (today). Fakes and sample data for tests.
+- [items/feature-shell](items/feature-shell/README.md): Say the right thing about every product (items). The routes.
+- [items/feature-items](items/feature-items/README.md): Say the right thing about every product (items). The "items" page.
+- [items/feature-item](items/feature-item/README.md): Say the right thing about every product (items). The "item" page.
+- [items/feature-edit-an-item](items/feature-edit-an-item/README.md): Say the right thing about every product (items). The "edit an item" page.
+- [items/widget-recently-changed-items](items/widget-recently-changed-items/README.md): Say the right thing about every product (items). The "recently changed items" widget.
+- [items/data-access](items/data-access/README.md): Say the right thing about every product (items). Loads, keeps and changes it.
+- [items/testing](items/testing/README.md): Say the right thing about every product (items). Fakes and sample data for tests.
+- [missing-details/feature-shell](missing-details/feature-shell/README.md): Say the right thing about every product (missing details). The routes.
+- [missing-details/feature-missing-details](missing-details/feature-missing-details/README.md): Say the right thing about every product (missing details). The "missing details" page.
+- [missing-details/feature-fill-in-details](missing-details/feature-fill-in-details/README.md): Say the right thing about every product (missing details). The "fill in details" page.
+- [missing-details/widget-missing-details](missing-details/widget-missing-details/README.md): Say the right thing about every product (missing details). The "missing details" widget.
+- [missing-details/data-access](missing-details/data-access/README.md): Say the right thing about every product (missing details). Loads, keeps and changes it.
+- [missing-details/testing](missing-details/testing/README.md): Say the right thing about every product (missing details). Fakes and sample data for tests.
+- [translations/feature-shell](translations/feature-shell/README.md): Say the right thing about every product (translations). The routes.
+- [translations/feature-items-to-translate](translations/feature-items-to-translate/README.md): Say the right thing about every product (translations). The "items to translate" page.
+- [translations/feature-translate-an-item](translations/feature-translate-an-item/README.md): Say the right thing about every product (translations). The "translate an item" page.
+- [translations/widget-translation-progress](translations/widget-translation-progress/README.md): Say the right thing about every product (translations). The "translation progress" widget.
+- [translations/data-access](translations/data-access/README.md): Say the right thing about every product (translations). Loads, keeps and changes it.
+- [translations/testing](translations/testing/README.md): Say the right thing about every product (translations). Fakes and sample data for tests.
+- [pictures/feature-shell](pictures/feature-shell/README.md): Say the right thing about every product (pictures). The routes.
+- [pictures/feature-item-pictures](pictures/feature-item-pictures/README.md): Say the right thing about every product (pictures). The "item pictures" page.
+- [pictures/feature-assign-pictures](pictures/feature-assign-pictures/README.md): Say the right thing about every product (pictures). The "assign pictures" page.
+- [pictures/widget-items-without-pictures](pictures/widget-items-without-pictures/README.md): Say the right thing about every product (pictures). The "items without pictures" widget.
+- [pictures/data-access](pictures/data-access/README.md): Say the right thing about every product (pictures). Loads, keeps and changes it.
+- [pictures/testing](pictures/testing/README.md): Say the right thing about every product (pictures). Fakes and sample data for tests.
+- [item-groups/feature-shell](item-groups/feature-shell/README.md): Say the right thing about every product (item groups). The routes.
+- [item-groups/feature-item-groups](item-groups/feature-item-groups/README.md): Say the right thing about every product (item groups). The "item groups" page.
+- [item-groups/feature-item-group](item-groups/feature-item-group/README.md): Say the right thing about every product (item groups). The "item group" page.
+- [item-groups/feature-build-an-item-group](item-groups/feature-build-an-item-group/README.md): Say the right thing about every product (item groups). The "build an item group" page.
+- [item-groups/data-access](item-groups/data-access/README.md): Say the right thing about every product (item groups). Loads, keeps and changes it.
+- [item-groups/testing](item-groups/testing/README.md): Say the right thing about every product (item groups). Fakes and sample data for tests.
+- [related-items/feature-shell](related-items/feature-shell/README.md): Say the right thing about every product (related items). The routes.
+- [related-items/feature-related-items](related-items/feature-related-items/README.md): Say the right thing about every product (related items). The "related items" page.
+- [related-items/feature-relate-items](related-items/feature-relate-items/README.md): Say the right thing about every product (related items). The "relate items" page.
+- [related-items/data-access](related-items/data-access/README.md): Say the right thing about every product (related items). Loads, keeps and changes it.
+- [related-items/testing](related-items/testing/README.md): Say the right thing about every product (related items). Fakes and sample data for tests.
+- [approvals/feature-shell](approvals/feature-shell/README.md): Say the right thing about every product (approvals). The routes.
+- [approvals/feature-items-to-approve](approvals/feature-items-to-approve/README.md): Say the right thing about every product (approvals). The "items to approve" page.
+- [approvals/feature-approve-an-item](approvals/feature-approve-an-item/README.md): Say the right thing about every product (approvals). The "approve an item" page.
+- [approvals/widget-items-to-approve](approvals/widget-items-to-approve/README.md): Say the right thing about every product (approvals). The "items to approve" widget.
+- [approvals/data-access](approvals/data-access/README.md): Say the right thing about every product (approvals). Loads, keeps and changes it.
+- [approvals/testing](approvals/testing/README.md): Say the right thing about every product (approvals). Fakes and sample data for tests.
+- [duplicates/feature-shell](duplicates/feature-shell/README.md): Say the right thing about every product (duplicates). The routes.
+- [duplicates/feature-possible-duplicates](duplicates/feature-possible-duplicates/README.md): Say the right thing about every product (duplicates). The "possible duplicates" page.
+- [duplicates/feature-merge-items](duplicates/feature-merge-items/README.md): Say the right thing about every product (duplicates). The "merge items" page.
+- [duplicates/data-access](duplicates/data-access/README.md): Say the right thing about every product (duplicates). Loads, keeps and changes it.
+- [duplicates/testing](duplicates/testing/README.md): Say the right thing about every product (duplicates). Fakes and sample data for tests.
+- [outlets/feature-shell](outlets/feature-shell/README.md): Say the right thing about every product (outlets). The routes.
+- [outlets/feature-where-items-appear](outlets/feature-where-items-appear/README.md): Say the right thing about every product (outlets). The "where items appear" page.
+- [outlets/feature-outlet-rules](outlets/feature-outlet-rules/README.md): Say the right thing about every product (outlets). The "outlet rules" page.
+- [outlets/widget-outlet-errors](outlets/widget-outlet-errors/README.md): Say the right thing about every product (outlets). The "outlet errors" widget.
+- [outlets/data-access](outlets/data-access/README.md): Say the right thing about every product (outlets). Loads, keeps and changes it.
+- [outlets/testing](outlets/testing/README.md): Say the right thing about every product (outlets). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

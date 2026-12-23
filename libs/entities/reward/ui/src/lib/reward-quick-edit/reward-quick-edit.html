@@ -1,0 +1,66 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Title' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'What you get' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['description']"
+      (input)="set('description', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'Points needed' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['points']"
+      (input)="set('points', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Kind' | text }}</span>
+    <select (change)="set('kind', $any($event.target).value)">
+      @for (option of REWARD_KIND_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['kind']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Left' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['stock']"
+      (input)="set('stock', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Ends' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['endsAt']"
+      (input)="set('endsAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

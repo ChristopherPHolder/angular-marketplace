@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Lessons learned' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Article' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Changed' | text }}</th>
+        <th dsSortHeader="views" data-numeric>{{ 'Views' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (article of items(); track article.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(article.id)"
+              [label]="article | articleTitle"
+              (checkedChange)="choose(article.id)"
+            />
+          </td>
+          <th scope="row">
+            <projects-lessons-learned-page-item [article]="article" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-article-label [article]="article" />
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ article.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Changed' | text">
+            <time [attr.datetime]="article.updatedAt">{{
+              article.updatedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Views' | text" data-numeric>
+            {{ article.views | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

@@ -20,7 +20,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SELLER_KIND_OPTIONS } from '@marketplace/entities/seller/model';
-import { SellerCard } from '@marketplace/entities/seller/ui';
+import { SellerCard, SellerWays } from '@marketplace/entities/seller/ui';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -49,6 +49,7 @@ const FILTERS: readonly ListFilter[] = [
     PageHeading,
     PageLayout,
     SellerCard,
+    SellerWays,
     Slot,
     TextPipe,
   ],

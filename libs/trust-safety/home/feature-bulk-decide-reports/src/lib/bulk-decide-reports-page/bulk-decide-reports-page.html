@@ -1,0 +1,26 @@
+<core-page-layout page="trust-safety/home/bulk-decide-reports">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Bulk decide reports"
+      intro="One decision for many reports of the same thing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The decision is applied and each reporter is told."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/home">{{
+          'Safety queue' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply the decision"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

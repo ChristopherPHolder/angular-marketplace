@@ -1,0 +1,35 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = route();
+<dl>
+  @if (shown.vehicleId) {
+    <div>
+      <dt>{{ 'Vehicle' | text }}</dt>
+      <dd>
+        <span>{{ shown.vehicleName }}</span>
+      </dd>
+    </div>
+  }
+  @if (shown.userId) {
+    <div>
+      <dt>{{ 'Driver' | text }}</dt>
+      <dd>
+        <span>{{ shown.userName }}</span>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Leaves' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.startsAt">{{ shown.startsAt | date }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Distance' | text }}</dt>
+    <dd>
+      {{
+        shown.distance
+          | number: { style: 'unit', unit: 'kilometer', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+</dl>

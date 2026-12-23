@@ -1,0 +1,52 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Vehicles' | text
+      }}
+      ·
+      {{
+        vehicles().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Vehicle' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Carries' | text }}</th>
+        <th scope="col">{{ 'Inspection due' | text }}</th>
+        <th scope="col">{{ 'Driven' | text }}</th>
+        <th scope="col">{{ 'Electric' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Plate' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of vehicles(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | vehicleTitle }}</th>
+          <td>{{ words(VEHICLE_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ one.payload | number }}</td>
+          <td>{{ one.inspectionDueAt | date }}</td>
+          <td>{{ one.kilometres | number }}</td>
+          <td>{{ (one.electric ? 'Yes' : 'No') | text }}</td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.plate }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().payload | number }}</td>
+        <td></td>
+        <td>{{ sums().kilometres | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

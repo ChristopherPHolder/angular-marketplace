@@ -1,0 +1,22 @@
+<core-page-layout page="planning/lead-times/flag-a-disruption">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Flag a disruption"
+      intro="A strike, a storm or a closed port."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The planners are warned."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/lead-times">{{
+          'Lead times' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Flag it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,50 @@
+<h3>{{ booking() | bookingTitle }}</h3>
+<p class="muted">
+  {{ booking().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'What' | text }}</dt>
+    <dd>{{ booking().listingName }}</dd>
+    <dt>{{ 'Booked by' | text }}</dt>
+    <dd>{{ booking().guestName }}</dd>
+    <dt>{{ 'Meeting point' | text }}</dt>
+    <dd>{{ booking().place }}</dd>
+    @if (booking().note !== undefined) {
+      <dt>{{ 'Note' | text }}</dt>
+      <dd>{{ booking().note }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'People' | text }}</dt>
+    <dd>{{ booking().people | number }}</dd>
+    @if (booking().total !== undefined) {
+      <dt>{{ 'Total' | text }}</dt>
+      <dd>{{ booking().total | money }}</dd>
+    }
+    @if (booking().deposit !== undefined) {
+      <dt>{{ 'Deposit' | text }}</dt>
+      <dd>{{ booking().deposit | money }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(BOOKING_KIND_OPTIONS, booking().kind) | text }}</dd>
+    <dt>{{ 'Starts' | text }}</dt>
+    <dd>{{ booking().startsAt | date }}</dd>
+    <dt>{{ 'Ends' | text }}</dt>
+    <dd>{{ booking().endsAt | date }}</dd>
+    <dt>{{ 'Booked' | text }}</dt>
+    <dd>{{ booking().bookedAt | date }}</dd>
+  </dl>
+</details>

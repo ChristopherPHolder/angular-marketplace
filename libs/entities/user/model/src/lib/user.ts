@@ -7,7 +7,6 @@ export interface User {
   readonly id: string;
   readonly status: UserStatus;
   readonly name: string;
-  /** Only for themselves and the people who run the market. */
   readonly email?: string;
   readonly phone?: string;
   readonly picture?: Picture;

@@ -1,0 +1,57 @@
+<core-page-layout page="product/configurator/my-builds">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My builds"
+      intro="What you put together so far."
+    />
+    <core-list-toolbar
+      searchLabel="Search in listings"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        <entity-listing-ways
+          [listings]="found.items"
+          link="product/configurator/shared-build"
+        >
+          <entity-listing-collection
+            [label]="'Listings' | text"
+            link="product/configurator/shared-build"
+            [listings]="found.items"
+          />
+        </entity-listing-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="tag"
+          heading="No listings yet"
+          hint="As soon as something is there, you find it here."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the listings"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

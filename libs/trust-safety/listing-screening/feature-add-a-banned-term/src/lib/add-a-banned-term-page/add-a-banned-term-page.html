@@ -1,0 +1,29 @@
+<core-page-layout
+  page="trust-safety/listing-screening/add-a-banned-term"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a banned term"
+      intro="Some words should never appear in a listing."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The term is on the list."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/listing-screening">{{
+          'Screened listings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ban the term"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,41 @@
+# returns-center
+
+One library with these parts. Import each by its own path, such as `@marketplace/returns-center/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Take things back and recover their value (home). The routes.
+- [home/data-access](home/data-access/README.md): Take things back and recover their value (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Take things back and recover their value (home). Fakes and sample data for tests.
+- [policies/feature-shell](policies/feature-shell/README.md): Take things back and recover their value (policies). The routes.
+- [policies/data-access](policies/data-access/README.md): Take things back and recover their value (policies). Loads, keeps and changes it.
+- [policies/testing](policies/testing/README.md): Take things back and recover their value (policies). Fakes and sample data for tests.
+- [reasons/feature-shell](reasons/feature-shell/README.md): Take things back and recover their value (reasons). The routes.
+- [reasons/data-access](reasons/data-access/README.md): Take things back and recover their value (reasons). Loads, keeps and changes it.
+- [reasons/testing](reasons/testing/README.md): Take things back and recover their value (reasons). Fakes and sample data for tests.
+- [labels/feature-shell](labels/feature-shell/README.md): Take things back and recover their value (labels). The routes.
+- [labels/data-access](labels/data-access/README.md): Take things back and recover their value (labels). Loads, keeps and changes it.
+- [labels/testing](labels/testing/README.md): Take things back and recover their value (labels). Fakes and sample data for tests.
+- [receiving/feature-shell](receiving/feature-shell/README.md): Take things back and recover their value (receiving). The routes.
+- [receiving/data-access](receiving/data-access/README.md): Take things back and recover their value (receiving). Loads, keeps and changes it.
+- [receiving/testing](receiving/testing/README.md): Take things back and recover their value (receiving). Fakes and sample data for tests.
+- [inspection/feature-shell](inspection/feature-shell/README.md): Take things back and recover their value (inspection). The routes.
+- [inspection/data-access](inspection/data-access/README.md): Take things back and recover their value (inspection). Loads, keeps and changes it.
+- [inspection/testing](inspection/testing/README.md): Take things back and recover their value (inspection). Fakes and sample data for tests.
+- [refund-decisions/feature-shell](refund-decisions/feature-shell/README.md): Take things back and recover their value (refund decisions). The routes.
+- [refund-decisions/data-access](refund-decisions/data-access/README.md): Take things back and recover their value (refund decisions). Loads, keeps and changes it.
+- [refund-decisions/testing](refund-decisions/testing/README.md): Take things back and recover their value (refund decisions). Fakes and sample data for tests.
+- [exchanges/feature-shell](exchanges/feature-shell/README.md): Take things back and recover their value (exchanges). The routes.
+- [exchanges/data-access](exchanges/data-access/README.md): Take things back and recover their value (exchanges). Loads, keeps and changes it.
+- [exchanges/testing](exchanges/testing/README.md): Take things back and recover their value (exchanges). Fakes and sample data for tests.
+- [disposition/feature-shell](disposition/feature-shell/README.md): Take things back and recover their value (disposition). The routes.
+- [disposition/data-access](disposition/data-access/README.md): Take things back and recover their value (disposition). Loads, keeps and changes it.
+- [disposition/testing](disposition/testing/README.md): Take things back and recover their value (disposition). Fakes and sample data for tests.
+- [vendor-returns/feature-shell](vendor-returns/feature-shell/README.md): Take things back and recover their value (vendor returns). The routes.
+- [vendor-returns/data-access](vendor-returns/data-access/README.md): Take things back and recover their value (vendor returns). Loads, keeps and changes it.
+- [vendor-returns/testing](vendor-returns/testing/README.md): Take things back and recover their value (vendor returns). Fakes and sample data for tests.
+- [abuse-screening/feature-shell](abuse-screening/feature-shell/README.md): Take things back and recover their value (abuse screening). The routes.
+- [abuse-screening/data-access](abuse-screening/data-access/README.md): Take things back and recover their value (abuse screening). Loads, keeps and changes it.
+- [abuse-screening/testing](abuse-screening/testing/README.md): Take things back and recover their value (abuse screening). Fakes and sample data for tests.
+- [drop-off/feature-shell](drop-off/feature-shell/README.md): Take things back and recover their value (drop off). The routes.
+- [drop-off/data-access](drop-off/data-access/README.md): Take things back and recover their value (drop off). Loads, keeps and changes it.
+- [drop-off/testing](drop-off/testing/README.md): Take things back and recover their value (drop off). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

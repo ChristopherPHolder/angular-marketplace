@@ -1,0 +1,22 @@
+<core-page-layout page="contract-pricing/catalogs/build-an-assigned-catalog">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Build an assigned catalog"
+      intro="Pick what a group of accounts may buy."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The catalog is built. Assign it next."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/catalogs">{{
+          'Assigned catalogs' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Build it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

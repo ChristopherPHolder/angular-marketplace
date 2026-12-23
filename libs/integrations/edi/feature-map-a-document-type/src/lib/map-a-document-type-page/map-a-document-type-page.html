@@ -1,0 +1,26 @@
+<core-page-layout page="integrations/edi/map-a-document-type">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Map a document type"
+      intro="Tell us where each value sits in their format."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The document type is mapped. Send a test next."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/edi">{{
+          'Electronic documents' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the map"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,26 @@
+<core-page-layout page="documents/templates/fill-in-a-template">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Fill in a template"
+      intro="Answer a few questions, and the paper writes itself."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The paper is made. Look at it before you send it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="documents/templates">{{
+          'Document templates' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the paper"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

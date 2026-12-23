@@ -1,0 +1,50 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Kind' | text }}</span>
+    <select (change)="set('kind', $any($event.target).value)">
+      @for (option of STOCK_MOVEMENT_KIND_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['kind']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'How many' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['quantity']"
+      (input)="set('quantity', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Why' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['reason']"
+      (input)="set('reason', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <label>
+    <span>{{ 'When' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['movedAt']"
+      (input)="set('movedAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

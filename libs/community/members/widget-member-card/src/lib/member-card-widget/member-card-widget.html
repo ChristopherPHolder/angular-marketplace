@@ -1,0 +1,33 @@
+@if (users.hasValue()) {
+  @if (!users.value().items.length) {
+    <ds-empty-state [heading]="'There are no members yet' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <ds-image
+        class="picture"
+        ratio="4 / 3"
+        [src]="users.value().items[0].picture?.src"
+        alt=""
+      />
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ users.value().items[0] | userTitle }}</h2>
+        <p>{{ users.value().items[0].about ?? '' }}</p>
+        <p class="small">{{ users.value().items[0].city ?? '' }}</p>
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'community/members/' + users.value().items[0].id"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (users.error()) {
+  <core-error-message
+    message="We couldn’t load the people"
+    (retry)="users.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

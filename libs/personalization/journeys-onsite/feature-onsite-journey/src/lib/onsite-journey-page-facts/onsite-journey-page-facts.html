@@ -1,0 +1,44 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = campaign();
+<dl>
+  <div>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/sellers/' + shown.advertiserId">{{
+        shown.advertiserName
+      }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Goal' | text }}</dt>
+    <dd>{{ shown.goal | choice: goalOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Shown' | text }}</dt>
+    <dd>{{ shown.placement | choice: placementOptions }}</dd>
+  </div>
+  @if (shown.listingIds.length) {
+    <div>
+      <dt>{{ 'Listings' | text }}</dt>
+      <dd>{{ shown.listingIds.length | number }}</dd>
+    </div>
+  }
+  @if (shown.promotionId) {
+    <div>
+      <dt>{{ 'Promotion' | text }}</dt>
+      <dd>
+        <span>{{ shown.promotionName }}</span>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ shown.audience }}</dd>
+  </div>
+  @if (shown.sales !== undefined) {
+    <div>
+      <dt>{{ 'Sales' | text }}</dt>
+      <dd>{{ shown.sales | number }}</dd>
+    </div>
+  }
+</dl>

@@ -1,0 +1,66 @@
+<core-page-layout
+  page="rentals/home/rental-record"
+  [context]="{ rentalId: id() }"
+>
+  @if (rental.hasValue()) {
+    @let shown = rental.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | rentalTitle"
+        back="rentals/home"
+        backLabel="My rentals"
+      >
+        <entity-rental-label state [rental]="shown" />
+        <entity-rental-highlight summary [rental]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ rentalId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <rentals-rental-record-page-story [rental]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-rental-inspector
+        [rental]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <rentals-rental-record-page-facts [rental]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More rentals' | text }}</h2>
+        <core-arrangement even [label]="'More rentals' | text" small>
+          <entity-rental-tile
+            *coreEach="let rental of others()"
+            [rental]="rental"
+            [link]="'rentals/home/rental-record/' + rental.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (rental.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="rental.error()" (retry)="rental.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

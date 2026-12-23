@@ -29,14 +29,14 @@ const read = object<Campaign>(
     startsAt: moment,
   },
   {
+    promotionId: text,
+    promotionName: text,
+    picture: picture,
     budget: money,
     spent: money,
     impressions: number,
     clicks: number,
     sales: number,
-    promotionId: text,
-    promotionName: text,
-    picture: picture,
     endsAt: moment,
   },
 );

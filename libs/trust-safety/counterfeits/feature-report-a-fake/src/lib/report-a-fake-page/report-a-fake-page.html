@@ -1,0 +1,25 @@
+<core-page-layout
+  page="trust-safety/counterfeits/report-a-fake"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Report a fake"
+      intro="Point us to the copy and say how you can tell."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. We check the listing and tell you the result."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="trust-safety/counterfeits">{{
+          'Counterfeit reports' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Report it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

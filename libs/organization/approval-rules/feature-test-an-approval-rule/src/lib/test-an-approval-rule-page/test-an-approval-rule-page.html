@@ -1,0 +1,29 @@
+<core-page-layout
+  page="organization/approval-rules/test-an-approval-rule"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Test an approval rule"
+      intro="Try a made-up purchase before real ones depend on the rule."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="This is who would approve."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="organization/approval-rules">{{
+          'Approval rules' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Run the test"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

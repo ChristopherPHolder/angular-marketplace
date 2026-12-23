@@ -1,0 +1,28 @@
+<core-page-layout
+  page="personalization/personal-offers/create-a-personal-offer"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Create a personal offer"
+      intro="A good reason to come back, for those it fits."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The offer is saved."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'personalization/personal-offers/personal-offer/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Create it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

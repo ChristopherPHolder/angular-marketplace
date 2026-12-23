@@ -1,0 +1,69 @@
+<core-page-layout
+  page="reporting/data-exports/export-job"
+  [context]="{ documentId: id() }"
+>
+  @if (document.hasValue()) {
+    @let shown = document.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | documentTitle"
+        back="reporting/data-exports"
+        backLabel="Exports"
+      >
+        <entity-document-label state [document]="shown" />
+        <entity-document-highlight summary [document]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ documentId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <reporting-export-job-page-story [document]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-document-inspector
+        [document]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <reporting-export-job-page-facts [document]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More documents' | text }}</h2>
+        <core-arrangement even [label]="'More documents' | text" small>
+          <entity-document-tile
+            *coreEach="let document of others()"
+            [document]="document"
+            [link]="'reporting/data-exports/export-job/' + document.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (document.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="document.error()"
+        (retry)="document.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

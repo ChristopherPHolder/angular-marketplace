@@ -1,0 +1,25 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = deliveryArea();
+<dl>
+  @if (shown.freeFrom) {
+    <div>
+      <dt>{{ 'Free from' | text }}</dt>
+      <dd>{{ shown.freeFrom | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Arrives after' | text }}</dt>
+    <dd>
+      {{
+        shown.leadDays
+          | number: { style: 'unit', unit: 'day', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @if (shown.sameDay) {
+    <div>
+      <dt>{{ 'Same day possible' | text }}</dt>
+      <dd>{{ (shown.sameDay ? 'Yes' : 'No') | text }}</dd>
+    </div>
+  }
+</dl>

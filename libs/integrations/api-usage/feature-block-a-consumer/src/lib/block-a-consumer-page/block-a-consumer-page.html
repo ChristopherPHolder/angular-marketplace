@@ -1,0 +1,22 @@
+<core-page-layout page="integrations/api-usage/block-a-consumer">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Block a consumer"
+      intro="Stop a caller that does harm."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Their key is refused from now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/api-usage">{{
+          'Consumers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Block them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,84 @@
+<h3>{{ job() | jobTitle }}</h3>
+<p class="muted">
+  {{ job().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Title' | text }}</dt>
+    <dd>{{ job().title }}</dd>
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ job().city }}</dd>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ job().country }}</dd>
+    <dt>{{ 'In short' | text }}</dt>
+    <dd>{{ job().summary }}</dd>
+    <dt>{{ 'About the job' | text }}</dt>
+    <dd>{{ job().about }}</dd>
+    <dt>{{ 'What you do' | text }}</dt>
+    <dd>
+      @for (word of job().tasks; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'What you bring' | text }}</dt>
+    <dd>
+      @for (word of job().skills; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'What you get' | text }}</dt>
+    <dd>
+      @for (word of job().offers; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Who decides' | text }}</dt>
+    <dd>{{ job().managerName }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Pay from' | text }}</dt>
+    <dd>{{ job().payFrom | money }}</dd>
+    <dt>{{ 'Pay up to' | text }}</dt>
+    <dd>{{ job().payTo | money }}</dd>
+    <dt>{{ 'Hours a week' | text }}</dt>
+    <dd>{{ job().hours | number }}</dd>
+    <dt>{{ 'How many people' | text }}</dt>
+    <dd>{{ job().places | number }}</dd>
+    @if (job().applicants !== undefined) {
+      <dt>{{ 'Applicants' | text }}</dt>
+      <dd>{{ job().applicants | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Team' | text }}</dt>
+    <dd>{{ words(JOB_TEAM_OPTIONS, job().team) | text }}</dd>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(JOB_KIND_OPTIONS, job().kind) | text }}</dd>
+    <dt>{{ 'Where people work' | text }}</dt>
+    <dd>{{ words(JOB_WORKPLACE_OPTIONS, job().workplace) | text }}</dd>
+    <dt>{{ 'Experience' | text }}</dt>
+    <dd>{{ words(JOB_LEVEL_OPTIONS, job().level) | text }}</dd>
+    @if (job().startsAt !== undefined) {
+      <dt>{{ 'Starts' | text }}</dt>
+      <dd>{{ job().startsAt | date }}</dd>
+    }
+    @if (job().publishedAt !== undefined) {
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>{{ job().publishedAt | date }}</dd>
+    }
+    @if (job().closesAt !== undefined) {
+      <dt>{{ 'Apply until' | text }}</dt>
+      <dd>{{ job().closesAt | date }}</dd>
+    }
+  </dl>
+</details>

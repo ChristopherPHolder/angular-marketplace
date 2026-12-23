@@ -1,0 +1,42 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = sourceConnection();
+<dl>
+  <div>
+    <dt>{{ 'Source' | text }}</dt>
+    <dd>{{ shown.source }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Market' | text }}</dt>
+    <dd>
+      <span>{{ shown.marketName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ shown.address }}</dd>
+  </div>
+  @if (shown.keyHint) {
+    <div>
+      <dt>{{ 'Key' | text }}</dt>
+      <dd>{{ shown.keyHint }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Asked' | text }}</dt>
+    <dd>{{ shown.schedule | choice: scheduleOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Things' | text }}</dt>
+    <dd>{{ shown.items | number }}</dd>
+  </div>
+  @if (shown.lastRunAt) {
+    <div>
+      <dt>{{ 'Last asked' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.lastRunAt">{{
+          shown.lastRunAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

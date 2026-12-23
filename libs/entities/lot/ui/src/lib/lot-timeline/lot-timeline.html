@@ -1,0 +1,44 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (one of month.all; track one.id) {
+        <li>
+          <time [attr.datetime]="one.closesAt">{{ one.closesAt | date }}</time>
+          <div>
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | lotTitle
+                }}</a>
+              } @else {
+                <span>{{ one | lotTitle }}</span>
+              }
+            </strong>
+            <span class="muted"
+              >{{ 'Estimate' | text }}: {{ one.estimate | money }}</span
+            >
+            <span class="muted"
+              >{{ 'Lot number' | text }}: {{ one.number | number }}</span
+            >
+            <span class="muted"
+              >{{ 'Starts at' | text }}: {{ one.startingPrice | money }}</span
+            >
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">{{ 'No lots with a date' | text }}</p>
+}

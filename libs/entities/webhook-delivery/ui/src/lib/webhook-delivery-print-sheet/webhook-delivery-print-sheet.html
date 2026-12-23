@@ -1,0 +1,31 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Message' | text }} · {{ webhookDelivery().id }}</p>
+    <h2>{{ webhookDelivery() | webhookDeliveryTitle }}</h2>
+    <entity-webhook-delivery-label [webhookDelivery]="webhookDelivery()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Topic' | text }}</th>
+        <td>{{ webhookDelivery().topic }}</td>
+      </tr>
+      @if (webhookDelivery().nextAttemptAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Next attempt' | text }}</th>
+          <td>{{ webhookDelivery().nextAttemptAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Made' | text }}</th>
+        <td>{{ webhookDelivery().createdAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,40 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = tradingPlace();
+<dl>
+  <div>
+    <dt>{{ 'Client' | text }}</dt>
+    <dd>
+      <span>{{ shown.clientName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Web address' | text }}</dt>
+    <dd>{{ shown.address }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ shown.country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ shown.language }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Currency' | text }}</dt>
+    <dd>{{ shown.currency }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Started from' | text }}</dt>
+    <dd>{{ shown.blueprint }}</dd>
+  </div>
+  @if (shown.publishedAt) {
+    <div>
+      <dt>{{ 'Last published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.publishedAt">{{
+          shown.publishedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

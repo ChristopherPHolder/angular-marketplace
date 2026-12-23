@@ -1,0 +1,17 @@
+<section>
+  <h2>{{ 'Review' | text }}</h2>
+  <p>{{ review().text }}</p>
+</section>
+
+@if (review().pictures.length) {
+  <section>
+    <h2>{{ 'Pictures' | text }}</h2>
+    <ul class="pictures">
+      @for (picture of review().pictures; track $index) {
+        <li>
+          <ds-image ratio="4 / 3" [src]="picture.src" [alt]="picture.alt" />
+        </li>
+      }
+    </ul>
+  </section>
+}

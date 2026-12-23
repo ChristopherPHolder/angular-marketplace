@@ -1,0 +1,50 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Policies' | text
+      }}
+      ·
+      {{
+        policies().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Policy' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th scope="col">{{ 'Version' | text }}</th>
+        <th scope="col">{{ 'Applies from' | text }}</th>
+        <th scope="col">{{ 'Look at it again' | text }}</th>
+        <th scope="col">{{ 'Title' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of policies(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | policyTitle }}</th>
+          <td>{{ words(POLICY_AREA_OPTIONS, one.area) | text }}</td>
+          <td>{{ one.version | number }}</td>
+          <td>{{ one.effectiveAt | date }}</td>
+          <td>
+            @if (one.reviewAt !== undefined) {
+              {{ one.reviewAt | date }}
+            }
+          </td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td>{{ sums().version | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

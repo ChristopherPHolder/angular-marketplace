@@ -1,0 +1,43 @@
+<h3>{{ carrier() | carrierTitle }}</h3>
+<p class="muted">
+  {{ carrier().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ carrier().name }}</dd>
+    <dt>{{ 'Short code' | text }}</dt>
+    <dd>{{ carrier().code }}</dd>
+    @if (carrier().addressName !== undefined) {
+      <dt>{{ 'Depot' | text }}</dt>
+      <dd>{{ carrier().addressName }}</dd>
+    }
+    <dt>{{ 'Services' | text }}</dt>
+    <dd>
+      @for (word of carrier().services; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Delivers to' | text }}</dt>
+    <dd>
+      @for (word of carrier().countries; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Heaviest parcel' | text }}</dt>
+    <dd>{{ carrier().maxWeight | number }}</dd>
+    <dt>{{ 'On time' | text }}</dt>
+    <dd>{{ carrier().onTime | number }} %</dd>
+    <dt>{{ 'Parcels can be followed' | text }}</dt>
+    <dd>{{ (carrier().tracking ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>

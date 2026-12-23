@@ -1,0 +1,53 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Goal' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['title']"
+      (input)="set('title', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Counted in' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['measure']"
+      (input)="set('measure', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Target' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['target']"
+      (input)="set('target', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'So far' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['current']"
+      (input)="set('current', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Until' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['dueAt']"
+      (input)="set('dueAt', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

@@ -1,0 +1,46 @@
+<span class="mark icon"><ds-icon name="tag" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ priceList() | priceListTitle }}</a>
+  } @else {
+    <span>{{ priceList() | priceListTitle }}</span>
+  }
+  @let companyNameValue = priceList().companyName;
+  @if (companyNameValue !== undefined) {
+    <span class="subtitle">{{ companyNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Off the list price' | text }}</dt>
+    <dd>
+      {{
+        priceList().discount / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Valid from' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="priceList().validFrom">{{
+        priceList().validFrom | date
+      }}</time>
+    </dd>
+  </div>
+  @let validUntilValue = priceList().validUntil;
+  @if (validUntilValue !== undefined) {
+    <div>
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="validUntilValue">{{
+          validUntilValue | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-price-list-label [priceList]="priceList()" />
+</div>
+<ng-content select="[slot=actions]" />

@@ -1,0 +1,73 @@
+<core-page-layout page="product-data/pictures/item-pictures">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Item pictures"
+      intro="Pictures that are ready to be used."
+    />
+    <core-list-toolbar
+      searchLabel="Search in files"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [steps]="steps()"
+            [canRemove]="true"
+            [busy]="work.isBusy()"
+            (moved)="moveAll($event)"
+            (removed)="removeAll()"
+            (cleared)="chosen.set(nothing)"
+          />
+        }
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-media-asset-ways
+          [mediaAssets]="found.items"
+          [editable]="canManage()"
+          (moved)="moveThese($event.ids, $event.status)"
+        >
+          <product-data-item-pictures-page-table
+            [items]="found.items"
+            [(chosen)]="chosen"
+            [sort]="address.sort()"
+            (sortChange)="address.show({ sort: $event })"
+          />
+        </entity-media-asset-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="image"
+          heading="No files yet"
+          hint="New files show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the files"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

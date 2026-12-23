@@ -46,9 +46,49 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [applications/widget-new-applicants](applications/widget-new-applicants/README.md): Tell the world who the company is (applications). The "new applicants" widget.
 - [applications/data-access](applications/data-access/README.md): Tell the world who the company is (applications). Loads, keeps and changes it.
 - [applications/testing](applications/testing/README.md): Tell the world who the company is (applications). Fakes and sample data for tests.
+- [investors/feature-shell](investors/feature-shell/README.md): Tell the world who the company is (investors). The routes.
+- [investors/feature-investors](investors/feature-investors/README.md): Tell the world who the company is (investors). The "investors" page.
+- [investors/feature-financial-reports](investors/feature-financial-reports/README.md): Tell the world who the company is (investors). The "financial reports" page.
+- [investors/feature-share-price](investors/feature-share-price/README.md): Tell the world who the company is (investors). The "share price" page.
+- [investors/data-access](investors/data-access/README.md): Tell the world who the company is (investors). Loads, keeps and changes it.
+- [investors/testing](investors/testing/README.md): Tell the world who the company is (investors). Fakes and sample data for tests.
+- [responsibility/feature-shell](responsibility/feature-shell/README.md): Tell the world who the company is (responsibility). The routes.
+- [responsibility/feature-responsibility](responsibility/feature-responsibility/README.md): Tell the world who the company is (responsibility). The "responsibility" page.
+- [responsibility/feature-footprint-calculator](responsibility/feature-footprint-calculator/README.md): Tell the world who the company is (responsibility). The "footprint calculator" page.
+- [responsibility/widget-climate-progress](responsibility/widget-climate-progress/README.md): Tell the world who the company is (responsibility). The "climate progress" widget.
+- [responsibility/data-access](responsibility/data-access/README.md): Tell the world who the company is (responsibility). Loads, keeps and changes it.
+- [responsibility/testing](responsibility/testing/README.md): Tell the world who the company is (responsibility). Fakes and sample data for tests.
+- [product-tour/feature-shell](product-tour/feature-shell/README.md): Tell the world who the company is (product tour). The routes.
+- [product-tour/feature-product-tour](product-tour/feature-product-tour/README.md): Tell the world who the company is (product tour). The "product tour" page.
+- [product-tour/feature-features](product-tour/feature-features/README.md): Tell the world who the company is (product tour). The "features" page.
+- [product-tour/feature-feature](product-tour/feature-feature/README.md): Tell the world who the company is (product tour). The "feature" page.
+- [product-tour/widget-feature-finder](product-tour/widget-feature-finder/README.md): Tell the world who the company is (product tour). The "feature finder" widget.
+- [product-tour/data-access](product-tour/data-access/README.md): Tell the world who the company is (product tour). Loads, keeps and changes it.
+- [product-tour/testing](product-tour/testing/README.md): Tell the world who the company is (product tour). Fakes and sample data for tests.
 - [pricing/util](pricing/util/README.md): Tell the world who the company is (pricing). Types and plain functions.
 - [pricing/feature-shell](pricing/feature-shell/README.md): Tell the world who the company is (pricing). The routes.
 - [pricing/widget-plans](pricing/widget-plans/README.md): Tell the world who the company is (pricing). The "plans" widget.
+- [customers-stories/feature-shell](customers-stories/feature-shell/README.md): Tell the world who the company is (customers stories). The routes.
+- [customers-stories/feature-customer-stories](customers-stories/feature-customer-stories/README.md): Tell the world who the company is (customers stories). The "customer stories" page.
+- [customers-stories/feature-customer-story](customers-stories/feature-customer-story/README.md): Tell the world who the company is (customers stories). The "customer story" page.
+- [customers-stories/widget-story-of-the-week](customers-stories/widget-story-of-the-week/README.md): Tell the world who the company is (customers stories). The "story of the week" widget.
+- [customers-stories/data-access](customers-stories/data-access/README.md): Tell the world who the company is (customers stories). Loads, keeps and changes it.
+- [customers-stories/testing](customers-stories/testing/README.md): Tell the world who the company is (customers stories). Fakes and sample data for tests.
+- [partners/feature-shell](partners/feature-shell/README.md): Tell the world who the company is (partners). The routes.
+- [partners/feature-find-a-partner](partners/feature-find-a-partner/README.md): Tell the world who the company is (partners). The "find a partner" page.
+- [partners/feature-partner-profile](partners/feature-partner-profile/README.md): Tell the world who the company is (partners). The "partner profile" page.
+- [partners/data-access](partners/data-access/README.md): Tell the world who the company is (partners). Loads, keeps and changes it.
+- [partners/testing](partners/testing/README.md): Tell the world who the company is (partners). Fakes and sample data for tests.
+- [trust/feature-shell](trust/feature-shell/README.md): Tell the world who the company is (trust). The routes.
+- [trust/feature-trust-center](trust/feature-trust-center/README.md): Tell the world who the company is (trust). The "trust center" page.
+- [trust/feature-security-questions](trust/feature-security-questions/README.md): Tell the world who the company is (trust). The "security questions" page.
+- [trust/data-access](trust/data-access/README.md): Tell the world who the company is (trust). Loads, keeps and changes it.
+- [trust/testing](trust/testing/README.md): Tell the world who the company is (trust). Fakes and sample data for tests.
+- [locations/feature-shell](locations/feature-shell/README.md): Tell the world who the company is (locations). The routes.
+- [locations/feature-offices](locations/feature-offices/README.md): Tell the world who the company is (locations). The "offices" page.
+- [locations/feature-office](locations/feature-office/README.md): Tell the world who the company is (locations). The "office" page.
+- [locations/data-access](locations/data-access/README.md): Tell the world who the company is (locations). Loads, keeps and changes it.
+- [locations/testing](locations/testing/README.md): Tell the world who the company is (locations). Fakes and sample data for tests.
 - [contact/util](contact/util/README.md): Tell the world who the company is (contact). Types and plain functions.
 - [contact/feature-shell](contact/feature-shell/README.md): Tell the world who the company is (contact). The routes.
 - [contact/widget-ways-to-reach-us](contact/widget-ways-to-reach-us/README.md): Tell the world who the company is (contact). The "ways to reach us" widget.

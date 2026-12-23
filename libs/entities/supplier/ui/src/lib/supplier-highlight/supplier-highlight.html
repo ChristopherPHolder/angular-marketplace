@@ -1,0 +1,15 @@
+<div class="highlight">
+  <ds-meter
+    [value]="score()"
+    [label]="'Quality' | text"
+    [valueText]="score() | number"
+    [low]="60"
+    [high]="85"
+    [optimum]="100"
+  />
+  <span class="line">
+    @for (one of supplier().goods; track one) {
+      <ds-badge size="small" variant="outline">{{ one }}</ds-badge>
+    }
+  </span>
+</div>

@@ -1,0 +1,26 @@
+@if (messageTemplates.hasValue()) {
+  @if (!messageTemplates.value().items.length) {
+    <ds-empty-state
+      [heading]="'No newsletter has been written yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-message-template-card
+        *coreEach="let messageTemplate of messageTemplates.value().items"
+        [messageTemplate]="messageTemplate"
+        [link]="'marketing/newsletters/newsletter/' + messageTemplate.id"
+      />
+    </core-arrangement>
+  }
+} @else if (messageTemplates.error()) {
+  <core-error-message
+    message="We couldn’t load the messages"
+    (retry)="messageTemplates.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

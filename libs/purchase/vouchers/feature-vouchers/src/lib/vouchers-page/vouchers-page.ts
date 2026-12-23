@@ -20,7 +20,10 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PROMOTION_KIND_OPTIONS } from '@marketplace/entities/promotion/model';
-import { PromotionCard } from '@marketplace/entities/promotion/ui';
+import {
+  PromotionCard,
+  PromotionWays,
+} from '@marketplace/entities/promotion/ui';
 import { VouchersStore } from '@marketplace/purchase/vouchers/data-access';
 
 const ORDERS: readonly ListOrder[] = [
@@ -47,6 +50,7 @@ const FILTERS: readonly ListFilter[] = [
     PageHeading,
     PageLayout,
     PromotionCard,
+    PromotionWays,
     Slot,
     TextPipe,
   ],

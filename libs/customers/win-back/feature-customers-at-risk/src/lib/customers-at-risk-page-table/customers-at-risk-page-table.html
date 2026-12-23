@@ -1,0 +1,58 @@
+<ds-table-container [label]="'Customers at risk' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="customer">{{ 'Customer' | text }}</th>
+        <th dsSortHeader="lastOrder">{{ 'Last order' | text }}</th>
+        <th dsSortHeader="orders" data-numeric>{{ 'Orders' | text }}</th>
+        <th dsSortHeader="value" data-numeric>{{ 'Value' | text }}</th>
+        <th dsSortHeader="contacted">{{ 'Contacted' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.customer }}</th>
+          <td [attr.data-label]="'Last order' | text">
+            <time [attr.datetime]="row.lastOrder">{{
+              row.lastOrder | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Orders' | text" data-numeric>
+            {{ row.orders | number }}
+          </td>
+          <td [attr.data-label]="'Value' | text" data-numeric>
+            {{ row.value | number }}
+          </td>
+          <td [attr.data-label]="'Contacted' | text">
+            <ds-switch
+              [checked]="row.contacted"
+              [disabled]="!canEdit()"
+              [label]="row.customer + ': ' + ('Contacted' | text)"
+              (checkedChange)="switched.emit(row.id)"
+            />
+          </td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="
+                  'Remove {name}' | text: { name: row.customer }
+                "
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

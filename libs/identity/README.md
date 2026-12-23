@@ -1,0 +1,101 @@
+# identity
+
+One library with these parts. Import each by its own path, such as `@marketplace/identity/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Say who may sign in and what they may do (home). The routes.
+- [home/feature-accounts](home/feature-accounts/README.md): Say who may sign in and what they may do (home). The "accounts" page.
+- [home/feature-account-detail](home/feature-account-detail/README.md): Say who may sign in and what they may do (home). The "account detail" page.
+- [home/feature-provision-an-account](home/feature-provision-an-account/README.md): Say who may sign in and what they may do (home). The "provision an account" page.
+- [home/feature-identity-overview](home/feature-identity-overview/README.md): Say who may sign in and what they may do (home). The "identity overview" page.
+- [home/feature-deactivate-in-bulk](home/feature-deactivate-in-bulk/README.md): Say who may sign in and what they may do (home). The "deactivate in bulk" page.
+- [home/data-access](home/data-access/README.md): Say who may sign in and what they may do (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Say who may sign in and what they may do (home). Fakes and sample data for tests.
+- [single-sign-on/feature-shell](single-sign-on/feature-shell/README.md): Say who may sign in and what they may do (single sign on). The routes.
+- [single-sign-on/feature-identity-providers](single-sign-on/feature-identity-providers/README.md): Say who may sign in and what they may do (single sign on). The "identity providers" page.
+- [single-sign-on/feature-identity-provider](single-sign-on/feature-identity-provider/README.md): Say who may sign in and what they may do (single sign on). The "identity provider" page.
+- [single-sign-on/feature-add-an-identity-provider](single-sign-on/feature-add-an-identity-provider/README.md): Say who may sign in and what they may do (single sign on). The "add an identity provider" page.
+- [single-sign-on/feature-sign-on-success](single-sign-on/feature-sign-on-success/README.md): Say who may sign in and what they may do (single sign on). The "sign on success" page.
+- [single-sign-on/feature-map-sign-on-claims](single-sign-on/feature-map-sign-on-claims/README.md): Say who may sign in and what they may do (single sign on). The "map sign on claims" page.
+- [single-sign-on/data-access](single-sign-on/data-access/README.md): Say who may sign in and what they may do (single sign on). Loads, keeps and changes it.
+- [single-sign-on/testing](single-sign-on/testing/README.md): Say who may sign in and what they may do (single sign on). Fakes and sample data for tests.
+- [provisioning/feature-shell](provisioning/feature-shell/README.md): Say who may sign in and what they may do (provisioning). The routes.
+- [provisioning/feature-provisioning-runs](provisioning/feature-provisioning-runs/README.md): Say who may sign in and what they may do (provisioning). The "provisioning runs" page.
+- [provisioning/feature-provisioning-run](provisioning/feature-provisioning-run/README.md): Say who may sign in and what they may do (provisioning). The "provisioning run" page.
+- [provisioning/feature-set-up-provisioning](provisioning/feature-set-up-provisioning/README.md): Say who may sign in and what they may do (provisioning). The "set up provisioning" page.
+- [provisioning/feature-provisioning-coverage](provisioning/feature-provisioning-coverage/README.md): Say who may sign in and what they may do (provisioning). The "provisioning coverage" page.
+- [provisioning/feature-map-a-group-to-a-role](provisioning/feature-map-a-group-to-a-role/README.md): Say who may sign in and what they may do (provisioning). The "map a group to a role" page.
+- [provisioning/data-access](provisioning/data-access/README.md): Say who may sign in and what they may do (provisioning). Loads, keeps and changes it.
+- [provisioning/testing](provisioning/testing/README.md): Say who may sign in and what they may do (provisioning). Fakes and sample data for tests.
+- [role-catalog/feature-shell](role-catalog/feature-shell/README.md): Say who may sign in and what they may do (role catalog). The routes.
+- [role-catalog/feature-platform-roles](role-catalog/feature-platform-roles/README.md): Say who may sign in and what they may do (role catalog). The "platform roles" page.
+- [role-catalog/feature-platform-role](role-catalog/feature-platform-role/README.md): Say who may sign in and what they may do (role catalog). The "platform role" page.
+- [role-catalog/feature-create-a-platform-role](role-catalog/feature-create-a-platform-role/README.md): Say who may sign in and what they may do (role catalog). The "create a platform role" page.
+- [role-catalog/feature-permission-matrix](role-catalog/feature-permission-matrix/README.md): Say who may sign in and what they may do (role catalog). The "permission matrix" page.
+- [role-catalog/feature-compare-two-roles](role-catalog/feature-compare-two-roles/README.md): Say who may sign in and what they may do (role catalog). The "compare two roles" page.
+- [role-catalog/data-access](role-catalog/data-access/README.md): Say who may sign in and what they may do (role catalog). Loads, keeps and changes it.
+- [role-catalog/testing](role-catalog/testing/README.md): Say who may sign in and what they may do (role catalog). Fakes and sample data for tests.
+- [access-requests/feature-shell](access-requests/feature-shell/README.md): Say who may sign in and what they may do (access requests). The routes.
+- [access-requests/feature-access-requests](access-requests/feature-access-requests/README.md): Say who may sign in and what they may do (access requests). The "access requests" page.
+- [access-requests/feature-access-request](access-requests/feature-access-request/README.md): Say who may sign in and what they may do (access requests). The "access request" page.
+- [access-requests/feature-ask-for-access](access-requests/feature-ask-for-access/README.md): Say who may sign in and what they may do (access requests). The "ask for access" page.
+- [access-requests/feature-request-turnaround](access-requests/feature-request-turnaround/README.md): Say who may sign in and what they may do (access requests). The "request turnaround" page.
+- [access-requests/feature-approve-access](access-requests/feature-approve-access/README.md): Say who may sign in and what they may do (access requests). The "approve access" page.
+- [access-requests/data-access](access-requests/data-access/README.md): Say who may sign in and what they may do (access requests). Loads, keeps and changes it.
+- [access-requests/testing](access-requests/testing/README.md): Say who may sign in and what they may do (access requests). Fakes and sample data for tests.
+- [access-reviews/feature-shell](access-reviews/feature-shell/README.md): Say who may sign in and what they may do (access reviews). The routes.
+- [access-reviews/feature-review-campaigns](access-reviews/feature-review-campaigns/README.md): Say who may sign in and what they may do (access reviews). The "review campaigns" page.
+- [access-reviews/feature-review-campaign](access-reviews/feature-review-campaign/README.md): Say who may sign in and what they may do (access reviews). The "review campaign" page.
+- [access-reviews/feature-start-an-access-review](access-reviews/feature-start-an-access-review/README.md): Say who may sign in and what they may do (access reviews). The "start an access review" page.
+- [access-reviews/feature-certification-progress](access-reviews/feature-certification-progress/README.md): Say who may sign in and what they may do (access reviews). The "certification progress" page.
+- [access-reviews/feature-revoke-in-a-review](access-reviews/feature-revoke-in-a-review/README.md): Say who may sign in and what they may do (access reviews). The "revoke in a review" page.
+- [access-reviews/data-access](access-reviews/data-access/README.md): Say who may sign in and what they may do (access reviews). Loads, keeps and changes it.
+- [access-reviews/testing](access-reviews/testing/README.md): Say who may sign in and what they may do (access reviews). Fakes and sample data for tests.
+- [separation-of-duties/feature-shell](separation-of-duties/feature-shell/README.md): Say who may sign in and what they may do (separation of duties). The routes.
+- [separation-of-duties/feature-conflict-rules](separation-of-duties/feature-conflict-rules/README.md): Say who may sign in and what they may do (separation of duties). The "conflict rules" page.
+- [separation-of-duties/feature-conflict-rule](separation-of-duties/feature-conflict-rule/README.md): Say who may sign in and what they may do (separation of duties). The "conflict rule" page.
+- [separation-of-duties/feature-define-a-conflict](separation-of-duties/feature-define-a-conflict/README.md): Say who may sign in and what they may do (separation of duties). The "define a conflict" page.
+- [separation-of-duties/feature-conflicts-found](separation-of-duties/feature-conflicts-found/README.md): Say who may sign in and what they may do (separation of duties). The "conflicts found" page.
+- [separation-of-duties/feature-grant-an-exception](separation-of-duties/feature-grant-an-exception/README.md): Say who may sign in and what they may do (separation of duties). The "grant an exception" page.
+- [separation-of-duties/data-access](separation-of-duties/data-access/README.md): Say who may sign in and what they may do (separation of duties). Loads, keeps and changes it.
+- [separation-of-duties/testing](separation-of-duties/testing/README.md): Say who may sign in and what they may do (separation of duties). Fakes and sample data for tests.
+- [sessions/feature-shell](sessions/feature-shell/README.md): Say who may sign in and what they may do (sessions). The routes.
+- [sessions/feature-active-sessions](sessions/feature-active-sessions/README.md): Say who may sign in and what they may do (sessions). The "active sessions" page.
+- [sessions/feature-session-detail](sessions/feature-session-detail/README.md): Say who may sign in and what they may do (sessions). The "session detail" page.
+- [sessions/feature-set-session-rules](sessions/feature-set-session-rules/README.md): Say who may sign in and what they may do (sessions). The "set session rules" page.
+- [sessions/feature-session-map](sessions/feature-session-map/README.md): Say who may sign in and what they may do (sessions). The "session map" page.
+- [sessions/feature-end-sessions-in-bulk](sessions/feature-end-sessions-in-bulk/README.md): Say who may sign in and what they may do (sessions). The "end sessions in bulk" page.
+- [sessions/data-access](sessions/data-access/README.md): Say who may sign in and what they may do (sessions). Loads, keeps and changes it.
+- [sessions/testing](sessions/testing/README.md): Say who may sign in and what they may do (sessions). Fakes and sample data for tests.
+- [authentication-policy/feature-shell](authentication-policy/feature-shell/README.md): Say who may sign in and what they may do (authentication policy). The routes.
+- [authentication-policy/feature-sign-in-policies](authentication-policy/feature-sign-in-policies/README.md): Say who may sign in and what they may do (authentication policy). The "sign in policies" page.
+- [authentication-policy/feature-sign-in-policy](authentication-policy/feature-sign-in-policy/README.md): Say who may sign in and what they may do (authentication policy). The "sign in policy" page.
+- [authentication-policy/feature-write-a-sign-in-policy](authentication-policy/feature-write-a-sign-in-policy/README.md): Say who may sign in and what they may do (authentication policy). The "write a sign in policy" page.
+- [authentication-policy/feature-second-factor-adoption](authentication-policy/feature-second-factor-adoption/README.md): Say who may sign in and what they may do (authentication policy). The "second factor adoption" page.
+- [authentication-policy/feature-reset-a-second-factor](authentication-policy/feature-reset-a-second-factor/README.md): Say who may sign in and what they may do (authentication policy). The "reset a second factor" page.
+- [authentication-policy/data-access](authentication-policy/data-access/README.md): Say who may sign in and what they may do (authentication policy). Loads, keeps and changes it.
+- [authentication-policy/testing](authentication-policy/testing/README.md): Say who may sign in and what they may do (authentication policy). Fakes and sample data for tests.
+- [service-accounts/feature-shell](service-accounts/feature-shell/README.md): Say who may sign in and what they may do (service accounts). The routes.
+- [service-accounts/feature-service-accounts](service-accounts/feature-service-accounts/README.md): Say who may sign in and what they may do (service accounts). The "service accounts" page.
+- [service-accounts/feature-service-account](service-accounts/feature-service-account/README.md): Say who may sign in and what they may do (service accounts). The "service account" page.
+- [service-accounts/feature-create-a-service-account](service-accounts/feature-create-a-service-account/README.md): Say who may sign in and what they may do (service accounts). The "create a service account" page.
+- [service-accounts/feature-machine-access](service-accounts/feature-machine-access/README.md): Say who may sign in and what they may do (service accounts). The "machine access" page.
+- [service-accounts/feature-rotate-a-secret](service-accounts/feature-rotate-a-secret/README.md): Say who may sign in and what they may do (service accounts). The "rotate a secret" page.
+- [service-accounts/data-access](service-accounts/data-access/README.md): Say who may sign in and what they may do (service accounts). Loads, keeps and changes it.
+- [service-accounts/testing](service-accounts/testing/README.md): Say who may sign in and what they may do (service accounts). Fakes and sample data for tests.
+- [delegated-admin/feature-shell](delegated-admin/feature-shell/README.md): Say who may sign in and what they may do (delegated admin). The routes.
+- [delegated-admin/feature-delegated-administrators](delegated-admin/feature-delegated-administrators/README.md): Say who may sign in and what they may do (delegated admin). The "delegated administrators" page.
+- [delegated-admin/feature-delegated-administrator](delegated-admin/feature-delegated-administrator/README.md): Say who may sign in and what they may do (delegated admin). The "delegated administrator" page.
+- [delegated-admin/feature-appoint-an-administrator](delegated-admin/feature-appoint-an-administrator/README.md): Say who may sign in and what they may do (delegated admin). The "appoint an administrator" page.
+- [delegated-admin/feature-delegation-coverage](delegated-admin/feature-delegation-coverage/README.md): Say who may sign in and what they may do (delegated admin). The "delegation coverage" page.
+- [delegated-admin/feature-limit-an-administrator](delegated-admin/feature-limit-an-administrator/README.md): Say who may sign in and what they may do (delegated admin). The "limit an administrator" page.
+- [delegated-admin/data-access](delegated-admin/data-access/README.md): Say who may sign in and what they may do (delegated admin). Loads, keeps and changes it.
+- [delegated-admin/testing](delegated-admin/testing/README.md): Say who may sign in and what they may do (delegated admin). Fakes and sample data for tests.
+- [activity-trail/feature-shell](activity-trail/feature-shell/README.md): Say who may sign in and what they may do (activity trail). The routes.
+- [activity-trail/feature-audit-events](activity-trail/feature-audit-events/README.md): Say who may sign in and what they may do (activity trail). The "audit events" page.
+- [activity-trail/feature-audit-event](activity-trail/feature-audit-event/README.md): Say who may sign in and what they may do (activity trail). The "audit event" page.
+- [activity-trail/feature-export-the-trail](activity-trail/feature-export-the-trail/README.md): Say who may sign in and what they may do (activity trail). The "export the trail" page.
+- [activity-trail/feature-activity-overview](activity-trail/feature-activity-overview/README.md): Say who may sign in and what they may do (activity trail). The "activity overview" page.
+- [activity-trail/feature-set-a-retention-period](activity-trail/feature-set-a-retention-period/README.md): Say who may sign in and what they may do (activity trail). The "set a retention period" page.
+- [activity-trail/data-access](activity-trail/data-access/README.md): Say who may sign in and what they may do (activity trail). Loads, keeps and changes it.
+- [activity-trail/testing](activity-trail/testing/README.md): Say who may sign in and what they may do (activity trail). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

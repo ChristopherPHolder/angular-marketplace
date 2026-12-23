@@ -1,0 +1,22 @@
+<core-page-layout page="field-service/remote-help/start-a-remote-session">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a remote session"
+      intro="Look through their camera and talk them through it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The customer gets a link."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/remote-help">{{
+          'Remote sessions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Start it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

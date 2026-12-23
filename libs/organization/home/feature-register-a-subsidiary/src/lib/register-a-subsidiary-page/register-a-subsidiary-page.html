@@ -1,0 +1,24 @@
+<core-page-layout page="organization/home/register-a-subsidiary">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Register a subsidiary"
+      intro="Give a daughter company its own account."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Registered. Add its members next."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'organization/home/company-account/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Register it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

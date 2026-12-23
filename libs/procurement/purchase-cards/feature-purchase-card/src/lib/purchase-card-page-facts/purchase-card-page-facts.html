@@ -1,0 +1,28 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = payment();
+<dl>
+  @if (shown.orderId) {
+    <div>
+      <dt>{{ 'Order' | text }}</dt>
+      <dd>
+        <span>{{ shown.orderName }}</span>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ shown.purpose | choice: purposeOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Paid with' | text }}</dt>
+    <dd>{{ shown.method | choice: methodOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.createdAt">{{
+        shown.createdAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

@@ -1,0 +1,25 @@
+<core-page-layout
+  page="procurement/blanket-orders/set-up-a-blanket-order"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Set up a blanket order"
+      intro="Agree the total once and take it in parts."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The blanket order is ready for calls."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="procurement/blanket-orders">{{
+          'Blanket orders' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Set it up" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

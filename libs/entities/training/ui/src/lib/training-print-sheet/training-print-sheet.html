@@ -1,0 +1,53 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Training' | text }} · {{ training().id }}</p>
+    <h2>{{ training() | trainingTitle }}</h2>
+    <entity-training-label [training]="training()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ training().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Topic' | text }}</th>
+        <td>{{ words(TRAINING_TOPIC_OPTIONS, training().topic) | text }}</td>
+      </tr>
+      @if (training().trainer !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Held by' | text }}</th>
+          <td>{{ training().trainer }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Takes' | text }}</th>
+        <td>{{ training().hours | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Required' | text }}</th>
+        <td>{{ (training().required ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Due' | text }}</th>
+        <td>{{ training().dueAt | date }}</td>
+      </tr>
+      @if (training().passedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Passed' | text }}</th>
+          <td>{{ training().passedAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Valid for' | text }}</th>
+        <td>{{ training().validMonths | number }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

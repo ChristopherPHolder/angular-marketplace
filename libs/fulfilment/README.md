@@ -1,0 +1,41 @@
+# fulfilment
+
+One library with these parts. Import each by its own path, such as `@marketplace/fulfilment/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Decide where each order ships from and see it arrive (home). The routes.
+- [home/data-access](home/data-access/README.md): Decide where each order ships from and see it arrive (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Decide where each order ships from and see it arrive (home). Fakes and sample data for tests.
+- [sourcing-rules/feature-shell](sourcing-rules/feature-shell/README.md): Decide where each order ships from and see it arrive (sourcing rules). The routes.
+- [sourcing-rules/data-access](sourcing-rules/data-access/README.md): Decide where each order ships from and see it arrive (sourcing rules). Loads, keeps and changes it.
+- [sourcing-rules/testing](sourcing-rules/testing/README.md): Decide where each order ships from and see it arrive (sourcing rules). Fakes and sample data for tests.
+- [nodes/feature-shell](nodes/feature-shell/README.md): Decide where each order ships from and see it arrive (nodes). The routes.
+- [nodes/data-access](nodes/data-access/README.md): Decide where each order ships from and see it arrive (nodes). Loads, keeps and changes it.
+- [nodes/testing](nodes/testing/README.md): Decide where each order ships from and see it arrive (nodes). Fakes and sample data for tests.
+- [availability-promise/feature-shell](availability-promise/feature-shell/README.md): Decide where each order ships from and see it arrive (availability promise). The routes.
+- [availability-promise/data-access](availability-promise/data-access/README.md): Decide where each order ships from and see it arrive (availability promise). Loads, keeps and changes it.
+- [availability-promise/testing](availability-promise/testing/README.md): Decide where each order ships from and see it arrive (availability promise). Fakes and sample data for tests.
+- [splits/feature-shell](splits/feature-shell/README.md): Decide where each order ships from and see it arrive (splits). The routes.
+- [splits/data-access](splits/data-access/README.md): Decide where each order ships from and see it arrive (splits). Loads, keeps and changes it.
+- [splits/testing](splits/testing/README.md): Decide where each order ships from and see it arrive (splits). Fakes and sample data for tests.
+- [backorders/feature-shell](backorders/feature-shell/README.md): Decide where each order ships from and see it arrive (backorders). The routes.
+- [backorders/data-access](backorders/data-access/README.md): Decide where each order ships from and see it arrive (backorders). Loads, keeps and changes it.
+- [backorders/testing](backorders/testing/README.md): Decide where each order ships from and see it arrive (backorders). Fakes and sample data for tests.
+- [preorders/feature-shell](preorders/feature-shell/README.md): Decide where each order ships from and see it arrive (preorders). The routes.
+- [preorders/data-access](preorders/data-access/README.md): Decide where each order ships from and see it arrive (preorders). Loads, keeps and changes it.
+- [preorders/testing](preorders/testing/README.md): Decide where each order ships from and see it arrive (preorders). Fakes and sample data for tests.
+- [store-fulfilment/feature-shell](store-fulfilment/feature-shell/README.md): Decide where each order ships from and see it arrive (store fulfilment). The routes.
+- [store-fulfilment/data-access](store-fulfilment/data-access/README.md): Decide where each order ships from and see it arrive (store fulfilment). Loads, keeps and changes it.
+- [store-fulfilment/testing](store-fulfilment/testing/README.md): Decide where each order ships from and see it arrive (store fulfilment). Fakes and sample data for tests.
+- [dropship/feature-shell](dropship/feature-shell/README.md): Decide where each order ships from and see it arrive (dropship). The routes.
+- [dropship/data-access](dropship/data-access/README.md): Decide where each order ships from and see it arrive (dropship). Loads, keeps and changes it.
+- [dropship/testing](dropship/testing/README.md): Decide where each order ships from and see it arrive (dropship). Fakes and sample data for tests.
+- [exceptions/feature-shell](exceptions/feature-shell/README.md): Decide where each order ships from and see it arrive (exceptions). The routes.
+- [exceptions/data-access](exceptions/data-access/README.md): Decide where each order ships from and see it arrive (exceptions). Loads, keeps and changes it.
+- [exceptions/testing](exceptions/testing/README.md): Decide where each order ships from and see it arrive (exceptions). Fakes and sample data for tests.
+- [pickup-network/feature-shell](pickup-network/feature-shell/README.md): Decide where each order ships from and see it arrive (pickup network). The routes.
+- [pickup-network/data-access](pickup-network/data-access/README.md): Decide where each order ships from and see it arrive (pickup network). Loads, keeps and changes it.
+- [pickup-network/testing](pickup-network/testing/README.md): Decide where each order ships from and see it arrive (pickup network). Fakes and sample data for tests.
+- [peak-readiness/feature-shell](peak-readiness/feature-shell/README.md): Decide where each order ships from and see it arrive (peak readiness). The routes.
+- [peak-readiness/data-access](peak-readiness/data-access/README.md): Decide where each order ships from and see it arrive (peak readiness). Loads, keeps and changes it.
+- [peak-readiness/testing](peak-readiness/testing/README.md): Decide where each order ships from and see it arrive (peak readiness). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -1,0 +1,26 @@
+<core-page-layout page="field-service/home/reschedule-visits">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reschedule visits"
+      intro="Move visits when somebody is ill or a van breaks down."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The new times are sent out."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/home">{{
+          'Service visits' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Move the visits"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,52 @@
+<core-page-layout page="product/guidance/step-by-step-guide">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Step-by-step guide"
+      intro="From unpacking to the first use, one step at a time."
+    />
+
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <entity-listing-collection
+          even
+          [label]="'The newest' | text"
+          link="listing/details"
+          [listings]="list.value().items"
+        />
+      } @else {
+        <ds-empty-state
+          icon="tag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Before you start' | text }}</h2>
+      <p>
+        {{
+          'Lay everything out and count the parts. You need about an hour and a second pair of hands.'
+            | text
+        }}
+      </p>
+    </section>
+    <section>
+      <h2>{{ 'If you get stuck' | text }}</h2>
+      <p>
+        {{
+          'Ask the seller. Say which step you are on, and add a picture.' | text
+        }}
+      </p>
+    </section>
+  </ng-template>
+</core-page-layout>

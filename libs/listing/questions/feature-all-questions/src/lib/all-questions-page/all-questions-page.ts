@@ -14,6 +14,7 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { QUESTION_STATUSES } from '@marketplace/entities/question/model';
+import { QuestionWays } from '@marketplace/entities/question/ui';
 import { QuestionsStore } from '@marketplace/listing/questions/data-access';
 import { AllQuestionsPageTable } from '../all-questions-page-table/all-questions-page-table';
 
@@ -39,6 +40,7 @@ const FILTERS: readonly ListFilter[] = [
     LoadingState,
     PageHeading,
     PageLayout,
+    QuestionWays,
     Slot,
     TextPipe,
   ],

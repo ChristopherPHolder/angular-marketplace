@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+.highlight {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.warn {
+  color: var(--color-warning);
+}
+.figure {
+  font: 700 1.25rem / 1.2 var(--font-heading);
+}
+.sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space) calc(var(--space) * 4);
+  margin: 0;
+}
+.sum dt,
+.sum dd {
+  margin: 0;
+}
+.sum dd {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

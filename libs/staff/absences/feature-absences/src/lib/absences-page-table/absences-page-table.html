@@ -1,0 +1,49 @@
+<ds-table-container [label]="'Absences' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Absence' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="from">{{ 'First day' | text }}</th>
+        <th scope="col">{{ 'Half a day' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (absence of items(); track absence.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(absence.id)"
+              [label]="absence | absenceTitle"
+              (checkedChange)="choose(absence.id)"
+            />
+          </td>
+          <th scope="row"><staff-absences-page-item [absence]="absence" /></th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-absence-label [absence]="absence" />
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ absence.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'First day' | text">
+            <time [attr.datetime]="absence.from">{{
+              absence.from | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Half a day' | text">
+            {{ (absence.halfDay ? 'Yes' : 'No') | text }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

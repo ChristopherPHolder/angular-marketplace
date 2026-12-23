@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/currency-conversion/convert-currency">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Convert currency"
+      intro="Change money at the rate of the day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The conversion is ordered."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/currency-conversion">{{
+          'Conversions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Request the conversion"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -4,8 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { messageTemplateMother } from '@marketplace/entities/message-template/testing';
 import { screen } from '@testing-library/dom';
 import { MessageTemplateCard } from './message-template-card/message-template-card';
+import { MessageTemplateHighlight } from './message-template-highlight/message-template-highlight';
 import { MessageTemplateLabel } from './message-template-label/message-template-label';
 import { MessageTemplateRow } from './message-template-row/message-template-row';
+import { MessageTemplateTile } from './message-template-tile/message-template-tile';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a message', () => {
@@ -18,16 +20,16 @@ describe('the views of a message', () => {
     expect(screen.getAllByText('Draft').length).toBeGreaterThan(0);
   });
 
-  it.each<[string, Type<unknown>]>([['row', MessageTemplateRow]])(
-    'shows its name in a %s, also without a link',
-    async (_, view) => {
-      mount(view);
+  it.each<[string, Type<unknown>]>([
+    ['row', MessageTemplateRow],
+    ['tile', MessageTemplateTile],
+  ])('shows its name in a %s, also without a link', async (_, view) => {
+    mount(view);
 
-      expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
 
-      expect(screen.queryByRole('link')).toBeNull();
-    },
-  );
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 
   it('says where it stands', async () => {
     mount(MessageTemplateLabel);

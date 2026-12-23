@@ -1,0 +1,23 @@
+<core-page-layout
+  page="live/hosts/become-a-host"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Become a host"
+      intro="Tell us what you would sell, and how you talk about it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We have your application. We answer within a week."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="live/hosts">{{ 'Hosts' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Apply" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

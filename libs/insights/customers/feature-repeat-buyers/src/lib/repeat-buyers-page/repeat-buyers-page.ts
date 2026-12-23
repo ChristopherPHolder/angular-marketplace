@@ -14,12 +14,12 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { USER_STATUSES } from '@marketplace/entities/user/model';
+import { UserWays } from '@marketplace/entities/user/ui';
 import { CustomersStore } from '@marketplace/insights/customers/data-access';
 import { RepeatBuyersPageTable } from '../repeat-buyers-page-table/repeat-buyers-page-table';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'name', label: 'From A to Z' },
-  { value: '-purchases', label: 'Purchases: highest first' },
   { value: '-joinedAt', label: 'Newest first' },
 ];
 const FILTERS: readonly ListFilter[] = [
@@ -41,6 +41,7 @@ const FILTERS: readonly ListFilter[] = [
     RepeatBuyersPageTable,
     Slot,
     TextPipe,
+    UserWays,
   ],
   templateUrl: './repeat-buyers-page.html',
 })

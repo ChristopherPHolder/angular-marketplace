@@ -1,0 +1,58 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Tax number' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['taxNumber']"
+      (input)="set('taxNumber', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Industry' | text }}</span>
+    <select (change)="set('industry', $any($event.target).value)">
+      @for (option of COMPANY_INDUSTRY_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['industry']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'City' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['city']"
+      (input)="set('city', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Note' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['note']"
+      (input)="set('note', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

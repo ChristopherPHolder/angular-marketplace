@@ -1,0 +1,56 @@
+<h3>{{ user() | userTitle }}</h3>
+<p class="muted">
+  {{ user().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ user().name }}</dd>
+    @if (user().email !== undefined) {
+      <dt>{{ 'Email' | text }}</dt>
+      <dd>{{ user().email }}</dd>
+    }
+    @if (user().phone !== undefined) {
+      <dt>{{ 'Phone' | text }}</dt>
+      <dd>{{ user().phone }}</dd>
+    }
+    @if (user().city !== undefined) {
+      <dt>{{ 'City' | text }}</dt>
+      <dd>{{ user().city }}</dd>
+    }
+    <dt>{{ 'Language' | text }}</dt>
+    <dd>{{ user().language }}</dd>
+    @if (user().about !== undefined) {
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ user().about }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Identity checked' | text }}</dt>
+    <dd>{{ (user().verified ? 'Yes' : 'No') | text }}</dd>
+    @if (user().purchases !== undefined) {
+      <dt>{{ 'Purchases' | text }}</dt>
+      <dd>{{ user().purchases | number }}</dd>
+    }
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Role' | text }}</dt>
+    <dd>{{ words(USER_ROLE_OPTIONS, user().role) | text }}</dd>
+    <dt>{{ 'Member since' | text }}</dt>
+    <dd>{{ user().joinedAt | date }}</dd>
+    @if (user().lastSeenAt !== undefined) {
+      <dt>{{ 'Last seen' | text }}</dt>
+      <dd>{{ user().lastSeenAt | date }}</dd>
+    }
+  </dl>
+</details>

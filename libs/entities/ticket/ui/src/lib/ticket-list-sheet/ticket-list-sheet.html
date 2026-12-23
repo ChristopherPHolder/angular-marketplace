@@ -1,0 +1,70 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Tickets' | text
+      }}
+      ·
+      {{
+        tickets().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Ticket' | text }}</th>
+        <th scope="col">{{ 'Sold' | text }}</th>
+        <th scope="col">{{ 'Paid with' | text }}</th>
+        <th scope="col">{{ 'Price' | text }}</th>
+        <th scope="col">{{ 'Bought' | text }}</th>
+        <th scope="col">{{ 'Held until' | text }}</th>
+        <th scope="col">{{ 'Came in' | text }}</th>
+        <th scope="col">{{ 'Asks for' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of tickets(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | ticketTitle }}</th>
+          <td>{{ words(TICKET_CHANNEL_OPTIONS, one.channel) | text }}</td>
+          <td>
+            @if (one.paidWith !== undefined) {
+              {{ words(TICKET_PAID_WITH_OPTIONS, one.paidWith) | text }}
+            }
+          </td>
+          <td>{{ one.price | money }}</td>
+          <td>{{ one.bookedAt | date }}</td>
+          <td>
+            @if (one.reservedUntil !== undefined) {
+              {{ one.reservedUntil | date }}
+            }
+          </td>
+          <td>
+            @if (one.enteredAt !== undefined) {
+              {{ one.enteredAt | date }}
+            }
+          </td>
+          <td>
+            @if (one.askingPrice !== undefined) {
+              {{ one.askingPrice | money }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td></td>
+        <td></td>
+        <td>{{ { amount: sums().price, currency: currency() } | money }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>
+          {{ { amount: sums().askingPrice, currency: currency() } | money }}
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

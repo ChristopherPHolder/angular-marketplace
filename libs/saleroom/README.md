@@ -1,0 +1,66 @@
+# saleroom
+
+One library with these parts. Import each by its own path, such as `@marketplace/saleroom/today/feature-shell`.
+
+- [today/feature-shell](today/feature-shell/README.md): Run auctions in a room and online (today). The routes.
+- [today/feature-saleroom-today](today/feature-saleroom-today/README.md): Run auctions in a room and online (today). The "saleroom today" page.
+- [today/widget-next-sale](today/widget-next-sale/README.md): Run auctions in a room and online (today). The "next sale" widget.
+- [today/data-access](today/data-access/README.md): Run auctions in a room and online (today). Loads, keeps and changes it.
+- [today/testing](today/testing/README.md): Run auctions in a room and online (today). Fakes and sample data for tests.
+- [sales/feature-shell](sales/feature-shell/README.md): Run auctions in a room and online (sales). The routes.
+- [sales/feature-auction-sales](sales/feature-auction-sales/README.md): Run auctions in a room and online (sales). The "auction sales" page.
+- [sales/feature-auction-sale](sales/feature-auction-sale/README.md): Run auctions in a room and online (sales). The "auction sale" page.
+- [sales/feature-plan-a-sale](sales/feature-plan-a-sale/README.md): Run auctions in a room and online (sales). The "plan a sale" page.
+- [sales/widget-sale-countdown](sales/widget-sale-countdown/README.md): Run auctions in a room and online (sales). The "sale countdown" widget.
+- [sales/data-access](sales/data-access/README.md): Run auctions in a room and online (sales). Loads, keeps and changes it.
+- [sales/testing](sales/testing/README.md): Run auctions in a room and online (sales). Fakes and sample data for tests.
+- [consignments/feature-shell](consignments/feature-shell/README.md): Run auctions in a room and online (consignments). The routes.
+- [consignments/feature-consignments](consignments/feature-consignments/README.md): Run auctions in a room and online (consignments). The "consignments" page.
+- [consignments/feature-consignment](consignments/feature-consignment/README.md): Run auctions in a room and online (consignments). The "consignment" page.
+- [consignments/feature-take-in-a-consignment](consignments/feature-take-in-a-consignment/README.md): Run auctions in a room and online (consignments). The "take in a consignment" page.
+- [consignments/widget-consignments-to-answer](consignments/widget-consignments-to-answer/README.md): Run auctions in a room and online (consignments). The "consignments to answer" widget.
+- [consignments/data-access](consignments/data-access/README.md): Run auctions in a room and online (consignments). Loads, keeps and changes it.
+- [consignments/testing](consignments/testing/README.md): Run auctions in a room and online (consignments). Fakes and sample data for tests.
+- [lots/feature-shell](lots/feature-shell/README.md): Run auctions in a room and online (lots). The routes.
+- [lots/feature-lots](lots/feature-lots/README.md): Run auctions in a room and online (lots). The "lots" page.
+- [lots/feature-lot](lots/feature-lot/README.md): Run auctions in a room and online (lots). The "lot" page.
+- [lots/feature-describe-a-lot](lots/feature-describe-a-lot/README.md): Run auctions in a room and online (lots). The "describe a lot" page.
+- [lots/widget-lots-without-pictures](lots/widget-lots-without-pictures/README.md): Run auctions in a room and online (lots). The "lots without pictures" widget.
+- [lots/data-access](lots/data-access/README.md): Run auctions in a room and online (lots). Loads, keeps and changes it.
+- [lots/testing](lots/testing/README.md): Run auctions in a room and online (lots). Fakes and sample data for tests.
+- [catalogs/feature-shell](catalogs/feature-shell/README.md): Run auctions in a room and online (catalogs). The routes.
+- [catalogs/feature-sale-catalogs](catalogs/feature-sale-catalogs/README.md): Run auctions in a room and online (catalogs). The "sale catalogs" page.
+- [catalogs/feature-sale-catalog](catalogs/feature-sale-catalog/README.md): Run auctions in a room and online (catalogs). The "sale catalog" page.
+- [catalogs/widget-catalog-preview](catalogs/widget-catalog-preview/README.md): Run auctions in a room and online (catalogs). The "catalog preview" widget.
+- [catalogs/data-access](catalogs/data-access/README.md): Run auctions in a room and online (catalogs). Loads, keeps and changes it.
+- [catalogs/testing](catalogs/testing/README.md): Run auctions in a room and online (catalogs). Fakes and sample data for tests.
+- [bidders/feature-shell](bidders/feature-shell/README.md): Run auctions in a room and online (bidders). The routes.
+- [bidders/feature-bidders](bidders/feature-bidders/README.md): Run auctions in a room and online (bidders). The "bidders" page.
+- [bidders/feature-bidder](bidders/feature-bidder/README.md): Run auctions in a room and online (bidders). The "bidder" page.
+- [bidders/feature-register-to-bid](bidders/feature-register-to-bid/README.md): Run auctions in a room and online (bidders). The "register to bid" page.
+- [bidders/widget-bidders-to-approve](bidders/widget-bidders-to-approve/README.md): Run auctions in a room and online (bidders). The "bidders to approve" widget.
+- [bidders/data-access](bidders/data-access/README.md): Run auctions in a room and online (bidders). Loads, keeps and changes it.
+- [bidders/testing](bidders/testing/README.md): Run auctions in a room and online (bidders). Fakes and sample data for tests.
+- [live/feature-shell](live/feature-shell/README.md): Run auctions in a room and online (live). The routes.
+- [live/feature-live-saleroom](live/feature-live-saleroom/README.md): Run auctions in a room and online (live). The "live saleroom" page.
+- [live/feature-auctioneer-desk](live/feature-auctioneer-desk/README.md): Run auctions in a room and online (live). The "auctioneer desk" page.
+- [live/widget-live-sale](live/widget-live-sale/README.md): Run auctions in a room and online (live). The "live sale" widget.
+- [live/data-access](live/data-access/README.md): Run auctions in a room and online (live). Loads, keeps and changes it.
+- [live/testing](live/testing/README.md): Run auctions in a room and online (live). Fakes and sample data for tests.
+- [absentee-bids/feature-shell](absentee-bids/feature-shell/README.md): Run auctions in a room and online (absentee bids). The routes.
+- [absentee-bids/feature-absentee-bids](absentee-bids/feature-absentee-bids/README.md): Run auctions in a room and online (absentee bids). The "absentee bids" page.
+- [absentee-bids/feature-leave-a-bid](absentee-bids/feature-leave-a-bid/README.md): Run auctions in a room and online (absentee bids). The "leave a bid" page.
+- [absentee-bids/data-access](absentee-bids/data-access/README.md): Run auctions in a room and online (absentee bids). Loads, keeps and changes it.
+- [absentee-bids/testing](absentee-bids/testing/README.md): Run auctions in a room and online (absentee bids). Fakes and sample data for tests.
+- [settlement/feature-shell](settlement/feature-shell/README.md): Run auctions in a room and online (settlement). The routes.
+- [settlement/feature-sale-results](settlement/feature-sale-results/README.md): Run auctions in a room and online (settlement). The "sale results" page.
+- [settlement/feature-settle-a-lot](settlement/feature-settle-a-lot/README.md): Run auctions in a room and online (settlement). The "settle a lot" page.
+- [settlement/widget-sale-total](settlement/widget-sale-total/README.md): Run auctions in a room and online (settlement). The "sale total" widget.
+- [settlement/data-access](settlement/data-access/README.md): Run auctions in a room and online (settlement). Loads, keeps and changes it.
+- [settlement/testing](settlement/testing/README.md): Run auctions in a room and online (settlement). Fakes and sample data for tests.
+- [unsold/feature-shell](unsold/feature-shell/README.md): Run auctions in a room and online (unsold). The routes.
+- [unsold/feature-unsold-lots](unsold/feature-unsold-lots/README.md): Run auctions in a room and online (unsold). The "unsold lots" page.
+- [unsold/feature-offer-after-the-sale](unsold/feature-offer-after-the-sale/README.md): Run auctions in a room and online (unsold). The "offer after the sale" page.
+- [unsold/data-access](unsold/data-access/README.md): Run auctions in a room and online (unsold). Loads, keeps and changes it.
+- [unsold/testing](unsold/testing/README.md): Run auctions in a room and online (unsold). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

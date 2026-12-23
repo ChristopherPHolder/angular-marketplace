@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
+import { NextStep } from '@marketplace/core/processes/util';
 import {
   ClaimLoader,
   ClaimRepository,
@@ -22,7 +23,10 @@ import { OrderLoader } from '@marketplace/entities/order/data-access';
 import { Order } from '@marketplace/entities/order/model';
 
 /** What can be done here. Others may do more elsewhere. */
-const ALLOWED: readonly ClaimStatus[] = ['withdrawn', 'escalated'];
+const STEPS: readonly NextStep<ClaimStatus>[] = [
+  { value: 'withdrawn', label: 'Withdraw', isFinal: true },
+  { value: 'escalated', label: 'Ask us to decide' },
+];
 
 /** When buyer and seller can't agree. */
 @Service()
@@ -60,10 +64,9 @@ export class ClaimsStore {
   }
 
   /** What can be done with this one now. */
-  steps(claim: Claim): readonly ClaimStatus[] {
-    return nextClaimStatuses(claim).filter((status) =>
-      ALLOWED.includes(status),
-    );
+  steps(claim: Claim): readonly NextStep<ClaimStatus>[] {
+    const next = nextClaimStatuses(claim);
+    return STEPS.filter(({ value }) => next.includes(value));
   }
 
   async move(claim: Claim, status: ClaimStatus): Promise<Claim> {

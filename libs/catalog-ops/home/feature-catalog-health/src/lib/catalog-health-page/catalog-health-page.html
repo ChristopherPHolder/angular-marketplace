@@ -1,0 +1,46 @@
+<core-page-layout page="catalog-ops/home/catalog-health">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Catalog health"
+      intro="Products live, incomplete and failing."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Listings' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (listings.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (listings.value().items.length) {
+        <ul>
+          @for (listing of listings.value().items; track listing.id) {
+            <li>
+              <entity-listing-row
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="tag"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (listings.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="listings.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Fix the cause' | text }}</h2>
+      <p>{{ 'One wrong column can reject thousands of rows.' | text }}</p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

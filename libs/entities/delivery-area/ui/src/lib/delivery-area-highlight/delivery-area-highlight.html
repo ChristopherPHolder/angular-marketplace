@@ -1,0 +1,8 @@
+<div class="highlight">
+  <span class="chips">
+    @for (code of deliveryArea().postalCodes; track code) {
+      <ds-badge size="small" variant="outline">{{ code }}</ds-badge>
+    }
+  </span>
+  <span class="line muted">{{ deliveryArea().weekdays.join(' · ') }}</span>
+</div>

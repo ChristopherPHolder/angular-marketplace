@@ -1,0 +1,29 @@
+<core-page-layout
+  page="warehouse/picking/pick-a-list"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Pick a list"
+      intro="Walk the places in order and tick what you take."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Picked. The goods are ready for packing."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="warehouse/picking">{{
+          'Pick lists' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Finish the list"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

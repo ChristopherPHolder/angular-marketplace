@@ -1,0 +1,37 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = ledgerEntry();
+<dl>
+  <div>
+    <dt>{{ 'Account' | text }}</dt>
+    <dd>
+      <span>{{ shown.accountName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Side' | text }}</dt>
+    <dd>{{ shown.side | choice: sideOptions }}</dd>
+  </div>
+  @if (shown.taxRate !== undefined) {
+    <div>
+      <dt>{{ 'Tax' | text }}</dt>
+      <dd>
+        {{
+          shown.taxRate / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.receipt) {
+    <div>
+      <dt>{{ 'Receipt' | text }}</dt>
+      <dd>{{ shown.receipt }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Booked on' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.bookedOn">{{ shown.bookedOn | date }}</time>
+    </dd>
+  </div>
+</dl>

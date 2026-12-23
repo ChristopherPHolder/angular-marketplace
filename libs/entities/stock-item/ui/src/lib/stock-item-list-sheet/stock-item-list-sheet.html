@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Stock' | text
+      }}
+      ·
+      {{
+        stockItems().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Stock item' | text }}</th>
+        <th scope="col">{{ 'Cost of one' | text }}</th>
+        <th scope="col">{{ 'Best before' | text }}</th>
+        <th scope="col">{{ 'In stock' | text }}</th>
+        <th scope="col">{{ 'Promised' | text }}</th>
+        <th scope="col">{{ 'On its way' | text }}</th>
+        <th scope="col">{{ 'Reorder at' | text }}</th>
+        <th scope="col">{{ 'Fill up to' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of stockItems(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | stockItemTitle }}</th>
+          <td>{{ one.unitCost | money }}</td>
+          <td>
+            @if (one.bestBefore !== undefined) {
+              {{ one.bestBefore | date }}
+            }
+          </td>
+          <td>{{ one.quantity | number }}</td>
+          <td>{{ one.reserved | number }}</td>
+          <td>{{ one.onOrder | number }}</td>
+          <td>{{ one.reorderAt | number }}</td>
+          <td>{{ one.reorderTo | number }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().unitCost, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().quantity | number }}</td>
+        <td>{{ sums().reserved | number }}</td>
+        <td>{{ sums().onOrder | number }}</td>
+        <td>{{ sums().reorderAt | number }}</td>
+        <td>{{ sums().reorderTo | number }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

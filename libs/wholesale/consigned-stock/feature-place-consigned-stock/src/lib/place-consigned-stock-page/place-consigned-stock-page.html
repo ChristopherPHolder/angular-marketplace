@@ -1,0 +1,26 @@
+<core-page-layout page="wholesale/consigned-stock/place-consigned-stock">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Place consigned stock"
+      intro="Lend goods to a dealer who pays when they sell."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The consignment is planned. The dealer confirms on arrival."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/consigned-stock">{{
+          'Stock at dealers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Arrange the delivery"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

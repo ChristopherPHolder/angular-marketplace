@@ -19,7 +19,7 @@ import { Category, CategoryDraft } from '@marketplace/entities/category/model';
 export class TrendsStore {
   private readonly categoriesLoader = inject(CategoryLoader);
   private readonly repository = inject(CategoryRepository);
-  private readonly categories = inject(CategoriesStore);
+  private readonly categoriesStore = inject(CategoriesStore);
   private readonly version = signal(0);
 
   /** Categories, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -62,6 +62,6 @@ export class TrendsStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.categories.refresh();
+    this.categoriesStore.refresh();
   }
 }

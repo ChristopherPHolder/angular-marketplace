@@ -1,0 +1,62 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Guide' | text }} · {{ guide().id }}</p>
+    <h2>{{ guide() | guideTitle }}</h2>
+    <entity-guide-label [guide]="guide()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Title' | text }}</th>
+        <td>{{ guide().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Topic' | text }}</th>
+        <td>{{ guide().topic }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(GUIDE_KIND_OPTIONS, guide().kind) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Written by' | text }}</th>
+        <td>{{ guide().authorName }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Reading time' | text }}</th>
+        <td>{{ guide().minutes | number }}</td>
+      </tr>
+      @if (guide().startsAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Starts' | text }}</th>
+          <td>{{ guide().startsAt | date }}</td>
+        </tr>
+      }
+      @if (guide().place !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Place' | text }}</th>
+          <td>{{ guide().place }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Views' | text }}</th>
+        <td>{{ guide().views | number }}</td>
+      </tr>
+      @if (guide().publishedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Published' | text }}</th>
+          <td>{{ guide().publishedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'In short' | text }}</h3>
+    <p>{{ guide().summary }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

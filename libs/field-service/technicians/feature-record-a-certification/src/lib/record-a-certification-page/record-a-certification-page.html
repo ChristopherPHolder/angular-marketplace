@@ -1,0 +1,25 @@
+<core-page-layout
+  page="field-service/technicians/record-a-certification"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record a certification"
+      intro="Note a licence somebody earned."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The certificate is on file."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/technicians">{{
+          'Technicians' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Record it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

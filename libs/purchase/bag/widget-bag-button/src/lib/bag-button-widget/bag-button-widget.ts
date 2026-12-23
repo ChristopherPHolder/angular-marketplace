@@ -15,29 +15,17 @@ import { BagButtonOptions } from '../bag-button-options';
   imports: [Button, Icon, MarketLink, NotificationDot, TextPipe],
   template: `@let one = counts()[0];
     <a dsButton variant="secondary" size="small" [coreMarketLink]="one.path">
-      <ds-icon [name]="one.icon" />
-      <span class="name">{{ one.name | text }}</span>
-      @if (total() > 0) {
-        <ds-notification-dot
-          [count]="total()"
-          [label]="'{count} waiting' | text: { count: total() }"
-        />
-      }
+      <ds-icon [name]="one.icon" /> {{ one.name | text }}
+      <ds-notification-dot
+        [count]="total()"
+        [label]="'{count} waiting' | text: { count: total() }"
+        [visible]="total() > 0"
+      />
     </a>`,
   styles: `
     :host {
       display: block;
-    }
-
-    /* The picture says enough where the market's name needs the room. */
-    @media (max-width: 479px) {
-      .name {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
+      container-type: inline-size;
     }
   `,
 })

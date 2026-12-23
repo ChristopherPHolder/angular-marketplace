@@ -1,7 +1,12 @@
 # venues
 
-One library with these parts. Import each by its own path, such as `@marketplace/venues/events/util`.
+One library with these parts. Import each by its own path, such as `@marketplace/venues/home/feature-shell`.
 
+- [home/feature-shell](home/feature-shell/README.md): Plan events, sell places and let people in (home). The routes.
+- [home/feature-events-today](home/feature-events-today/README.md): Plan events, sell places and let people in (home). The "events today" page.
+- [home/widget-tickets-sold](home/widget-tickets-sold/README.md): Plan events, sell places and let people in (home). The "tickets sold" widget.
+- [home/data-access](home/data-access/README.md): Plan events, sell places and let people in (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Plan events, sell places and let people in (home). Fakes and sample data for tests.
 - [events/util](events/util/README.md): Plan events, sell places and let people in (events). Types and plain functions.
 - [events/feature-shell](events/feature-shell/README.md): Plan events, sell places and let people in (events). The routes.
 - [events/feature-events](events/feature-events/README.md): Plan events, sell places and let people in (events). The "events" page.
@@ -31,9 +36,54 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [holds/feature-hold-places](holds/feature-hold-places/README.md): Plan events, sell places and let people in (holds). The "hold places" page.
 - [holds/data-access](holds/data-access/README.md): Plan events, sell places and let people in (holds). Loads, keeps and changes it.
 - [holds/testing](holds/testing/README.md): Plan events, sell places and let people in (holds). Fakes and sample data for tests.
+- [guest-lists/feature-shell](guest-lists/feature-shell/README.md): Plan events, sell places and let people in (guest lists). The routes.
+- [guest-lists/feature-guest-list](guest-lists/feature-guest-list/README.md): Plan events, sell places and let people in (guest lists). The "guest list" page.
+- [guest-lists/feature-invite-guests](guest-lists/feature-invite-guests/README.md): Plan events, sell places and let people in (guest lists). The "invite guests" page.
+- [guest-lists/data-access](guest-lists/data-access/README.md): Plan events, sell places and let people in (guest lists). Loads, keeps and changes it.
+- [guest-lists/testing](guest-lists/testing/README.md): Plan events, sell places and let people in (guest lists). Fakes and sample data for tests.
 - [box-office/util](box-office/util/README.md): Plan events, sell places and let people in (box office). Types and plain functions.
 - [box-office/feature-shell](box-office/feature-shell/README.md): Plan events, sell places and let people in (box office). The routes.
 - [box-office/feature-box-office](box-office/feature-box-office/README.md): Plan events, sell places and let people in (box office). The "box office" page.
 - [box-office/feature-sell-at-the-door](box-office/feature-sell-at-the-door/README.md): Plan events, sell places and let people in (box office). The "sell at the door" page.
 - [box-office/data-access](box-office/data-access/README.md): Plan events, sell places and let people in (box office). Loads, keeps and changes it.
+- [entry/feature-shell](entry/feature-shell/README.md): Plan events, sell places and let people in (entry). The routes.
+- [entry/feature-ticket-check](entry/feature-ticket-check/README.md): Plan events, sell places and let people in (entry). The "ticket check" page.
+- [entry/feature-entry-gates](entry/feature-entry-gates/README.md): Plan events, sell places and let people in (entry). The "entry gates" page.
+- [entry/widget-people-inside](entry/widget-people-inside/README.md): Plan events, sell places and let people in (entry). The "people inside" widget.
+- [entry/data-access](entry/data-access/README.md): Plan events, sell places and let people in (entry). Loads, keeps and changes it.
+- [entry/testing](entry/testing/README.md): Plan events, sell places and let people in (entry). Fakes and sample data for tests.
+- [programs/feature-shell](programs/feature-shell/README.md): Plan events, sell places and let people in (programs). The routes.
+- [programs/feature-program](programs/feature-program/README.md): Plan events, sell places and let people in (programs). The "program" page.
+- [programs/feature-program-editor](programs/feature-program-editor/README.md): Plan events, sell places and let people in (programs). The "program editor" page.
+- [programs/widget-program-today](programs/widget-program-today/README.md): Plan events, sell places and let people in (programs). The "program today" widget.
+- [programs/data-access](programs/data-access/README.md): Plan events, sell places and let people in (programs). Loads, keeps and changes it.
+- [programs/testing](programs/testing/README.md): Plan events, sell places and let people in (programs). Fakes and sample data for tests.
+- [speakers/feature-shell](speakers/feature-shell/README.md): Plan events, sell places and let people in (speakers). The routes.
+- [speakers/feature-speakers](speakers/feature-speakers/README.md): Plan events, sell places and let people in (speakers). The "speakers" page.
+- [speakers/feature-speaker](speakers/feature-speaker/README.md): Plan events, sell places and let people in (speakers). The "speaker" page.
+- [speakers/feature-call-for-talks](speakers/feature-call-for-talks/README.md): Plan events, sell places and let people in (speakers). The "call for talks" page.
+- [speakers/data-access](speakers/data-access/README.md): Plan events, sell places and let people in (speakers). Loads, keeps and changes it.
+- [speakers/testing](speakers/testing/README.md): Plan events, sell places and let people in (speakers). Fakes and sample data for tests.
+- [crew/feature-shell](crew/feature-shell/README.md): Plan events, sell places and let people in (crew). The routes.
+- [crew/feature-crew-plan](crew/feature-crew-plan/README.md): Plan events, sell places and let people in (crew). The "crew plan" page.
+- [crew/feature-crew-briefing](crew/feature-crew-briefing/README.md): Plan events, sell places and let people in (crew). The "crew briefing" page.
+- [crew/data-access](crew/data-access/README.md): Plan events, sell places and let people in (crew). Loads, keeps and changes it.
+- [crew/testing](crew/testing/README.md): Plan events, sell places and let people in (crew). Fakes and sample data for tests.
+- [exhibitors/feature-shell](exhibitors/feature-shell/README.md): Plan events, sell places and let people in (exhibitors). The routes.
+- [exhibitors/feature-exhibitors](exhibitors/feature-exhibitors/README.md): Plan events, sell places and let people in (exhibitors). The "exhibitors" page.
+- [exhibitors/feature-exhibitor](exhibitors/feature-exhibitor/README.md): Plan events, sell places and let people in (exhibitors). The "exhibitor" page.
+- [exhibitors/feature-stand-planner](exhibitors/feature-stand-planner/README.md): Plan events, sell places and let people in (exhibitors). The "stand planner" page.
+- [exhibitors/data-access](exhibitors/data-access/README.md): Plan events, sell places and let people in (exhibitors). Loads, keeps and changes it.
+- [exhibitors/testing](exhibitors/testing/README.md): Plan events, sell places and let people in (exhibitors). Fakes and sample data for tests.
+- [seasons/feature-shell](seasons/feature-shell/README.md): Plan events, sell places and let people in (seasons). The routes.
+- [seasons/feature-season-tickets](seasons/feature-season-tickets/README.md): Plan events, sell places and let people in (seasons). The "season tickets" page.
+- [seasons/feature-season-ticket](seasons/feature-season-ticket/README.md): Plan events, sell places and let people in (seasons). The "season ticket" page.
+- [seasons/feature-set-up-a-season-ticket](seasons/feature-set-up-a-season-ticket/README.md): Plan events, sell places and let people in (seasons). The "set up a season ticket" page.
+- [seasons/data-access](seasons/data-access/README.md): Plan events, sell places and let people in (seasons). Loads, keeps and changes it.
+- [seasons/testing](seasons/testing/README.md): Plan events, sell places and let people in (seasons). Fakes and sample data for tests.
+- [resale/feature-shell](resale/feature-shell/README.md): Plan events, sell places and let people in (resale). The routes.
+- [resale/feature-tickets-for-resale](resale/feature-tickets-for-resale/README.md): Plan events, sell places and let people in (resale). The "tickets for resale" page.
+- [resale/feature-offer-my-ticket](resale/feature-offer-my-ticket/README.md): Plan events, sell places and let people in (resale). The "offer my ticket" page.
+- [resale/data-access](resale/data-access/README.md): Plan events, sell places and let people in (resale). Loads, keeps and changes it.
+- [resale/testing](resale/testing/README.md): Plan events, sell places and let people in (resale). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

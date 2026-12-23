@@ -1,0 +1,45 @@
+import { Component, input } from '@angular/core';
+import { CareAdviceTopic } from '../care-advice-topic';
+
+/** A box for each, for texts of about the same length. */
+@Component({
+  selector: 'product-care-advice-boxes',
+  template: `<ul>
+    @for (topic of topics(); track $index) {
+      <li>
+        <h3>{{ topic.title }}</h3>
+        <p>{{ topic.text }}</p>
+      </li>
+    }
+  </ul>`,
+  styles: `
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: calc(var(--space) * 4);
+    }
+    li {
+      padding: calc(var(--space) * 5);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      border-block-start: 4px solid var(--color-primary);
+    }
+    h3 {
+      margin: 0 0 calc(var(--space) * 2);
+      font: 600 1.0625rem / 1.3 var(--font-heading);
+    }
+    p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+  `,
+})
+export class CareAdviceBoxes {
+  readonly topics = input.required<readonly CareAdviceTopic[]>();
+}

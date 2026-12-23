@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { WebhookDraft } from '@marketplace/entities/webhook/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoWebhookSource } from './create-demo-webhook-source';
 

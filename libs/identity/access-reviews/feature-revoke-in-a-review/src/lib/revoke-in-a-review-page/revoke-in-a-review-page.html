@@ -1,0 +1,22 @@
+<core-page-layout page="identity/access-reviews/revoke-in-a-review">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Revoke in a review"
+      intro="Take away what nobody can justify."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The right is removed and logged."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/access-reviews">{{
+          'Review campaigns' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Revoke" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

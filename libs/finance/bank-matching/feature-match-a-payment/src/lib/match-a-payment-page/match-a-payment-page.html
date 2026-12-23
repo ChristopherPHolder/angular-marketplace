@@ -1,0 +1,22 @@
+<core-page-layout page="finance/bank-matching/match-a-payment">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Match a payment"
+      intro="Name the invoice a payment belongs to."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Matched. The invoice is marked as paid."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="finance/bank-matching">{{
+          'Bank transactions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Match it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

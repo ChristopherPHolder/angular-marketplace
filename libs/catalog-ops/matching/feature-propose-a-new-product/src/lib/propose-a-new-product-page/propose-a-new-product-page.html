@@ -1,0 +1,23 @@
+<core-page-layout page="catalog-ops/matching/propose-a-new-product">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Propose a new product"
+      intro="Nothing matches? Describe the new product."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success heading="Sent for review." (again)="flow.startAgain()">
+        <a
+          dsButton
+          [coreMarketLink]="
+            'catalog-ops/matching/match-candidate/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Propose it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,24 @@
+<core-page-layout page="studio/sources/connect-a-source">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Connect a source"
+      intro="We test it before anything appears on your market."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Connected. We look around first, without changing anything."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'studio/sources/source-choice/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Connect it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

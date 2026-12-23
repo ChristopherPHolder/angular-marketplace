@@ -1,0 +1,36 @@
+<ds-table-container [label]="'Selling policies' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Policy' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Area' | text }}</th>
+        <th dsSortHeader="effectiveAt">{{ 'Applies from' | text }}</th>
+        <th dsSortHeader="version" data-numeric>{{ 'Version' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (policy of items(); track policy.id) {
+        <tr>
+          <th scope="row">
+            <seller-success-selling-policies-page-item [policy]="policy" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-policy-label [policy]="policy" />
+          </td>
+          <td [attr.data-label]="'Area' | text">
+            {{ policy.area | choice: areaOptions }}
+          </td>
+          <td [attr.data-label]="'Applies from' | text">
+            <time [attr.datetime]="policy.effectiveAt">{{
+              policy.effectiveAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Version' | text" data-numeric>
+            {{ policy.version | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

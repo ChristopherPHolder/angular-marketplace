@@ -1,0 +1,26 @@
+<core-page-layout page="seller-relations/onboarding-program/unblock-a-seller">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Unblock a seller"
+      intro="Name what they are stuck on and who can help."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="A colleague takes it up and the seller hears from us."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/onboarding-program">{{
+          'Sellers onboarding' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Get them moving"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

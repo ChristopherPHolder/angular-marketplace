@@ -1,0 +1,46 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Time entry' | text }} · {{ timeEntry().id }}</p>
+    <h2>{{ timeEntry() | timeEntryTitle }}</h2>
+    <entity-time-entry-label [timeEntry]="timeEntry()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Worked on' | text }}</th>
+        <td>{{ timeEntry().work }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Clocked in' | text }}</th>
+        <td>{{ timeEntry().startedAt | date }}</td>
+      </tr>
+      @if (timeEntry().endedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Clocked out' | text }}</th>
+          <td>{{ timeEntry().endedAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Break' | text }}</th>
+        <td>{{ timeEntry().breakMinutes | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Recorded by' | text }}</th>
+        <td>
+          {{ words(TIME_ENTRY_SOURCE_OPTIONS, timeEntry().source) | text }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  @if (timeEntry().note !== undefined) {
+    <section>
+      <h3>{{ 'Note' | text }}</h3>
+      <p>{{ timeEntry().note }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

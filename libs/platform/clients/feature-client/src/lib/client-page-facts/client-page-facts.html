@@ -1,0 +1,24 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = client();
+<dl>
+  <div>
+    <dt>{{ 'Contact' | text }}</dt>
+    <dd>{{ shown.contactName }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Email' | text }}</dt>
+    <dd>{{ shown.contactEmail }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Country' | text }}</dt>
+    <dd>{{ shown.country }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Package' | text }}</dt>
+    <dd>{{ shown.package | choice: packageOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Markets' | text }}</dt>
+    <dd>{{ shown.markets | number }}</dd>
+  </div>
+</dl>

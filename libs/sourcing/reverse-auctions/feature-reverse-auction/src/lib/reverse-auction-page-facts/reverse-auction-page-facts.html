@@ -1,0 +1,23 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = auctionSale();
+<dl>
+  <div>
+    <dt>{{ 'Where' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  @if (shown.city) {
+    <div>
+      <dt>{{ 'City' | text }}</dt>
+      <dd>{{ shown.city }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Buyer’s premium' | text }}</dt>
+    <dd>
+      {{
+        shown.premium / 100
+          | number: { style: 'percent', maximumFractionDigits: 1 }
+      }}
+    </dd>
+  </div>
+</dl>

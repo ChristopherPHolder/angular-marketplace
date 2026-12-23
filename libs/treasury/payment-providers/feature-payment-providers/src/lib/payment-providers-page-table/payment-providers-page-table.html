@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Payment providers' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Partner' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="earned" data-numeric>{{ 'Earned' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="joinedAt">{{ 'Partner since' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (partner of items(); track partner.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(partner.id)"
+              [label]="partner | partnerTitle"
+              (checkedChange)="choose(partner.id)"
+            />
+          </td>
+          <th scope="row">
+            <treasury-payment-providers-page-item [partner]="partner" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-partner-label [partner]="partner" />
+          </td>
+          <td [attr.data-label]="'Earned' | text" data-numeric>
+            {{ partner.earned | money }}
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ partner.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Partner since' | text">
+            <time [attr.datetime]="partner.joinedAt">{{
+              partner.joinedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

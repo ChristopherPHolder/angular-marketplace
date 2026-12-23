@@ -1,0 +1,26 @@
+<core-page-layout page="treasury/guarantees/release-a-guarantee">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Release a guarantee"
+      intro="The obligation is met, so close it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The bank is asked to release it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/guarantees">{{
+          'Bank guarantees' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for release"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

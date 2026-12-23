@@ -1,0 +1,60 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Supplier prices' | text
+      }}
+      ·
+      {{
+        supplierPrices().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Supplier price' | text }}</th>
+        <th scope="col">{{ 'Price of one' | text }}</th>
+        <th scope="col">{{ 'Valid until' | text }}</th>
+        <th scope="col">{{ 'From this many' | text }}</th>
+        <th scope="col">{{ 'Delivers within' | text }}</th>
+        <th scope="col">{{ 'Buy here first' | text }}</th>
+        <th scope="col">{{ 'Updated' | text }}</th>
+        <th scope="col">{{ 'Their item number' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of supplierPrices(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | supplierPriceTitle }}</th>
+          <td>{{ one.price | money }}</td>
+          <td>
+            @if (one.validUntil !== undefined) {
+              {{ one.validUntil | date }}
+            }
+          </td>
+          <td>{{ one.minimumQuantity | number }}</td>
+          <td>{{ one.deliveryDays | number }}</td>
+          <td>{{ (one.preferred ? 'Yes' : 'No') | text }}</td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>
+            @if (one.supplierCode !== undefined) {
+              {{ one.supplierCode }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ { amount: sums().price, currency: currency() } | money }}</td>
+        <td></td>
+        <td>{{ sums().minimumQuantity | number }}</td>
+        <td>{{ sums().deliveryDays | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

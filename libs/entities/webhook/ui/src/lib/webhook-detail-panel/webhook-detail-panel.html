@@ -1,0 +1,50 @@
+<h3>{{ webhook() | webhookTitle }}</h3>
+<p class="muted">
+  {{ webhook().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ webhook().name }}</dd>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ webhook().address }}</dd>
+    <dt>{{ 'Belongs to' | text }}</dt>
+    <dd>{{ webhook().ownerName }}</dd>
+    @if (webhook().appName !== undefined) {
+      <dt>{{ 'App' | text }}</dt>
+      <dd>{{ webhook().appName }}</dd>
+    }
+    <dt>{{ 'When' | text }}</dt>
+    <dd>
+      @for (word of webhook().topics; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Signed with' | text }}</dt>
+    <dd>{{ webhook().secretHint }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Failures in a row' | text }}</dt>
+    <dd>{{ webhook().failuresInARow | number }}</dd>
+    <dt>{{ 'Delivered' | text }}</dt>
+    <dd>{{ webhook().successRate | number }} %</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    @if (webhook().lastDeliveryAt !== undefined) {
+      <dt>{{ 'Last message' | text }}</dt>
+      <dd>{{ webhook().lastDeliveryAt | date }}</dd>
+    }
+    <dt>{{ 'Made' | text }}</dt>
+    <dd>{{ webhook().createdAt | date }}</dd>
+  </dl>
+</details>

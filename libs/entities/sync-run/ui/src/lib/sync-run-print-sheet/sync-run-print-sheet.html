@@ -1,0 +1,58 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Sync run' | text }} · {{ syncRun().id }}</p>
+    <h2>{{ syncRun() | syncRunTitle }}</h2>
+    <entity-sync-run-label [syncRun]="syncRun()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Connection' | text }}</th>
+        <td>{{ syncRun().connectionName }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Job' | text }}</th>
+        <td>{{ syncRun().job }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Direction' | text }}</th>
+        <td>
+          {{ words(SYNC_RUN_DIRECTION_OPTIONS, syncRun().direction) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Started' | text }}</th>
+        <td>{{ syncRun().startedAt | date }}</td>
+      </tr>
+      @if (syncRun().finishedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Finished' | text }}</th>
+          <td>{{ syncRun().finishedAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Read' | text }}</th>
+        <td>{{ syncRun().read | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Changed' | text }}</th>
+        <td>{{ syncRun().changed | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Failed' | text }}</th>
+        <td>{{ syncRun().failed | number }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (syncRun().problem !== undefined) {
+    <section>
+      <h3>{{ 'What went wrong' | text }}</h3>
+      <p>{{ syncRun().problem }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

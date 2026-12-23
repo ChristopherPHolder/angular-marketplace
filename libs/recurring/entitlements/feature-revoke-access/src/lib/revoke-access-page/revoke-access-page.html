@@ -1,0 +1,25 @@
+<core-page-layout
+  page="recurring/entitlements/revoke-access"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Revoke access"
+      intro="Remove a right that should not be there."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Access is removed."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="recurring/entitlements">{{
+          'Entitlements' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Revoke" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

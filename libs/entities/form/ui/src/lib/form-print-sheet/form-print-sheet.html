@@ -1,0 +1,82 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Form' | text }} · {{ form().id }}</p>
+    <h2>{{ form() | formTitle }}</h2>
+    <entity-form-label [form]="form()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ form().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Kind' | text }}</th>
+        <td>{{ words(FORM_KIND_OPTIONS, form().kind) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Button' | text }}</th>
+        <td>{{ form().button }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Language' | text }}</th>
+        <td>{{ form().language }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Only with an account' | text }}</th>
+        <td>{{ (form().needsAccount ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Only once per person' | text }}</th>
+        <td>{{ (form().once ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      @if (form().most !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Closes after' | text }}</th>
+          <td>{{ form().most | number }}</td>
+        </tr>
+      }
+      @if (form().opensAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Opens' | text }}</th>
+          <td>{{ form().opensAt | date }}</td>
+        </tr>
+      }
+      @if (form().closesAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Closes' | text }}</th>
+          <td>{{ form().closesAt | date }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Answers' | text }}</th>
+        <td>{{ form().answers | number }}</td>
+      </tr>
+      @if (form().opened !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Opened' | text }}</th>
+          <td>{{ form().opened | number }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Changed' | text }}</th>
+        <td>{{ form().updatedAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (form().intro !== undefined) {
+    <section>
+      <h3>{{ 'Introduction' | text }}</h3>
+      <p>{{ form().intro }}</p>
+    </section>
+  }
+  <section>
+    <h3>{{ 'After sending' | text }}</h3>
+    <p>{{ form().thanks }}</p>
+  </section>
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,46 @@
+<span class="mark icon"><ds-icon name="file" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ document() | documentTitle }}</a>
+  } @else {
+    <span>{{ document() | documentTitle }}</span>
+  }
+  @let aboutNameValue = document().aboutName;
+  @if (aboutNameValue !== undefined) {
+    <span class="subtitle">{{ aboutNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  @let visibilityValue = document().visibility;
+  @if (visibilityValue !== undefined) {
+    <div>
+      <dt>{{ 'Who can see it' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="visibilityOption().tone">{{
+          visibilityOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+  }
+  @let endsAtValue = document().endsAt;
+  @if (endsAtValue !== undefined) {
+    <div>
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="endsAtValue">{{ endsAtValue | date }}</time>
+      </dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-document-label [document]="document()" />
+</div>
+<ng-content select="[slot=actions]" />

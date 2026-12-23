@@ -1,0 +1,29 @@
+<core-page-layout
+  page="venues/exhibitors/stand-planner"
+  [context]="{ venueEventId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Stand planner"
+      intro="Put stands on the floor and give them to companies."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (venueEvent.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{
+          'The floor plan is saved.' | text
+        }}</ds-alert>
+      }
+      <core-form-flow [flow]="flow" submitLabel="Save" (sent)="send()" />
+    } @else if (venueEvent.error()) {
+      <core-load-failure
+        [error]="venueEvent.error()"
+        message="We couldn’t load what is there now"
+        (retry)="venueEvent.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

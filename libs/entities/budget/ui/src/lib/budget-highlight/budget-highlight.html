@@ -1,0 +1,11 @@
+<div class="highlight">
+  <ds-meter
+    [value]="budget().spent.amount"
+    [max]="budget().amount.amount"
+    [label]="'Spent' | text"
+    [valueText]="
+      used() / 100 | number: { style: 'percent', maximumFractionDigits: 1 }
+    "
+  />
+  <span class="line muted">{{ left() | money }}</span>
+</div>

@@ -1,0 +1,29 @@
+<core-page-layout
+  page="seller-relations/interventions/warn-a-seller"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Warn a seller"
+      intro="Be specific, so they know what to change."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The seller has the warning and a date to improve by."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/interventions">{{
+          'Seller warnings' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the warning"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

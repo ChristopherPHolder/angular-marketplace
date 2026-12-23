@@ -1,0 +1,23 @@
+<core-page-layout page="earnings/seller-credit/credit-application">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Credit application"
+      intro="You see the full price before you say yes."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="We answer within a day."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Ask for the credit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

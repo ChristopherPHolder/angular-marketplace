@@ -1,0 +1,32 @@
+{
+  "name": "@marketplace/insurance",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/session": "0.0.1",
+    "@marketplace/core/tracking": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
+    "@marketplace/entities/abuse-report": "0.0.1",
+    "@marketplace/entities/business-rule": "0.0.1",
+    "@marketplace/entities/certificate": "0.0.1",
+    "@marketplace/entities/claim": "0.0.1",
+    "@marketplace/entities/contract": "0.0.1",
+    "@marketplace/entities/cover": "0.0.1",
+    "@marketplace/entities/ledger-entry": "0.0.1",
+    "@marketplace/entities/notification": "0.0.1",
+    "@marketplace/entities/partner": "0.0.1",
+    "@marketplace/entities/payment": "0.0.1",
+    "@marketplace/entities/plan": "0.0.1",
+    "@marketplace/entities/quote": "0.0.1",
+    "@marketplace/entities/task": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

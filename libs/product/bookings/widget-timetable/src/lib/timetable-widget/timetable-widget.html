@@ -1,0 +1,45 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'There is no timetable yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable stacked>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Day' | text }}</th>
+            <th scope="col">{{ 'Time' | text }}</th>
+            <th scope="col">{{ 'What' | text }}</th>
+            <th scope="col">{{ 'Free places' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              <td [attr.data-label]="'Day' | text">{{ row.day }}</td>
+              <td [attr.data-label]="'Time' | text">{{ row.time }}</td>
+              <td [attr.data-label]="'What' | text">{{ row.what }}</td>
+              <td [attr.data-label]="'Free places' | text">
+                {{ row.places | number }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

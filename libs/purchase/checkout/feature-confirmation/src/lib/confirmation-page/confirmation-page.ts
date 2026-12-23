@@ -15,8 +15,13 @@ import { NextSteps } from '@marketplace/core/processes/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { OrderStatus, orderTitle } from '@marketplace/entities/order/model';
 import {
+  Order,
+  OrderStatus,
+  orderTitle,
+} from '@marketplace/entities/order/model';
+import {
+  OrderInspector,
   OrderLabel,
   OrderTile,
   OrderTitlePipe,
@@ -43,6 +48,7 @@ const ACTIONS: readonly MenuAction[] = [
     LoadingState,
     MoneyPipe,
     NextSteps,
+    OrderInspector,
     OrderLabel,
     OrderTile,
     OrderTitlePipe,
@@ -65,6 +71,8 @@ const ACTIONS: readonly MenuAction[] = [
 })
 export class ConfirmationPage {
   private readonly store = inject(CheckoutStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly order = this.store.one(this.id);
@@ -97,6 +105,13 @@ export class ConfirmationPage {
     if (!order) return;
     await this.moving.run(async () =>
       this.order.set(await this.store.move(order, status)),
+    );
+  }
+  protected async save(changes: Partial<Order>): Promise<void> {
+    const order = this.order.value();
+    if (!order) return;
+    await this.saving.run(async () =>
+      this.order.set(await this.store.change(order.id, changes)),
     );
   }
 }

@@ -40,13 +40,42 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [notifications](notifications/README.md): Provides notifications from demo. Runs on the server only.
 - [authentication](authentication/README.md): Provides authentication from demo. Runs on the server only.
 - [task](task/README.md): Provides task from demo. Runs on the server only.
+- [document](document/README.md): Provides document from demo. Runs on the server only.
+- [company](company/README.md): Provides company from demo. Runs on the server only.
+- [budget](budget/README.md): Provides budget from demo. Runs on the server only.
 - [item](item/README.md): Provides item from demo. Runs on the server only.
 - [segment](segment/README.md): Provides segment from demo. Runs on the server only.
+- [supplier](supplier/README.md): Provides supplier from demo. Runs on the server only.
+- [supplier-price](supplier-price/README.md): Provides supplier price from demo. Runs on the server only.
+- [purchase-order](purchase-order/README.md): Provides purchase order from demo. Runs on the server only.
+- [storage-place](storage-place/README.md): Provides storage place from demo. Runs on the server only.
+- [stock-item](stock-item/README.md): Provides stock item from demo. Runs on the server only.
+- [stock-movement](stock-movement/README.md): Provides stock movement from demo. Runs on the server only.
+- [vehicle](vehicle/README.md): Provides vehicle from demo. Runs on the server only.
+- [route](route/README.md): Provides route from demo. Runs on the server only.
+- [delivery-area](delivery-area/README.md): Provides delivery area from demo. Runs on the server only.
 - [store](store/README.md): Provides store from demo. Runs on the server only.
+- [till](till/README.md): Provides till from demo. Runs on the server only.
+- [shift](shift/README.md): Provides shift from demo. Runs on the server only.
+- [time-entry](time-entry/README.md): Provides time entry from demo. Runs on the server only.
+- [absence](absence/README.md): Provides absence from demo. Runs on the server only.
+- [training](training/README.md): Provides training from demo. Runs on the server only.
+- [ledger-account](ledger-account/README.md): Provides ledger account from demo. Runs on the server only.
+- [ledger-entry](ledger-entry/README.md): Provides ledger entry from demo. Runs on the server only.
+- [bank-transaction](bank-transaction/README.md): Provides bank transaction from demo. Runs on the server only.
+- [requisition](requisition/README.md): Provides requisition from demo. Runs on the server only.
+- [recall](recall/README.md): Provides recall from demo. Runs on the server only.
+- [repair](repair/README.md): Provides repair from demo. Runs on the server only.
+- [auction-sale](auction-sale/README.md): Provides auction sale from demo. Runs on the server only.
+- [consignment](consignment/README.md): Provides consignment from demo. Runs on the server only.
+- [lot](lot/README.md): Provides lot from demo. Runs on the server only.
+- [bidder](bidder/README.md): Provides bidder from demo. Runs on the server only.
 - [article](article/README.md): Provides article from demo. Runs on the server only.
 - [message-template](message-template/README.md): Provides message template from demo. Runs on the server only.
 - [form](form/README.md): Provides form from demo. Runs on the server only.
 - [form-answer](form-answer/README.md): Provides form answer from demo. Runs on the server only.
+- [marketing-campaign](marketing-campaign/README.md): Provides marketing campaign from demo. Runs on the server only.
+- [partner](partner/README.md): Provides partner from demo. Runs on the server only.
 - [job](job/README.md): Provides job from demo. Runs on the server only.
 - [job-application](job-application/README.md): Provides job application from demo. Runs on the server only.
 - [app](app/README.md): Provides app from demo. Runs on the server only.
@@ -57,7 +86,33 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [webhook](webhook/README.md): Provides webhook from demo. Runs on the server only.
 - [webhook-delivery](webhook-delivery/README.md): Provides webhook delivery from demo. Runs on the server only.
 - [api-request](api-request/README.md): Provides api request from demo. Runs on the server only.
+- [course](course/README.md): Provides course from demo. Runs on the server only.
+- [course-progress](course-progress/README.md): Provides course progress from demo. Runs on the server only.
+- [live-show](live-show/README.md): Provides live show from demo. Runs on the server only.
 - [venue](venue/README.md): Provides venue from demo. Runs on the server only.
 - [venue-event](venue-event/README.md): Provides venue event from demo. Runs on the server only.
 - [season](season/README.md): Provides season from demo. Runs on the server only.
 - [ticket](ticket/README.md): Provides ticket from demo. Runs on the server only.
+- [plan](plan/README.md): Provides plan from demo. Runs on the server only.
+- [asset](asset/README.md): Provides asset from demo. Runs on the server only.
+- [carrier](carrier/README.md): Provides carrier from demo. Runs on the server only.
+- [approval-rule](approval-rule/README.md): Provides approval rule from demo. Runs on the server only.
+- [business-rule](business-rule/README.md): Provides business rule from demo. Runs on the server only.
+- [catalog](catalog/README.md): Provides catalog from demo. Runs on the server only.
+- [certificate](certificate/README.md): Provides certificate from demo. Runs on the server only.
+- [contract](contract/README.md): Provides contract from demo. Runs on the server only.
+- [cover](cover/README.md): Provides cover from demo. Runs on the server only.
+- [experiment](experiment/README.md): Provides experiment from demo. Runs on the server only.
+- [goal](goal/README.md): Provides goal from demo. Runs on the server only.
+- [incident](incident/README.md): Provides incident from demo. Runs on the server only.
+- [policy](policy/README.md): Provides policy from demo. Runs on the server only.
+- [price-list](price-list/README.md): Provides price list from demo. Runs on the server only.
+- [project](project/README.md): Provides project from demo. Runs on the server only.
+- [rate-card](rate-card/README.md): Provides rate card from demo. Runs on the server only.
+- [release](release/README.md): Provides release from demo. Runs on the server only.
+- [rental](rental/README.md): Provides rental from demo. Runs on the server only.
+- [report](report/README.md): Provides report from demo. Runs on the server only.
+- [reward](reward/README.md): Provides reward from demo. Runs on the server only.
+- [role](role/README.md): Provides role from demo. Runs on the server only.
+- [subscription](subscription/README.md): Provides subscription from demo. Runs on the server only.
+- [sync-run](sync-run/README.md): Provides sync run from demo. Runs on the server only.

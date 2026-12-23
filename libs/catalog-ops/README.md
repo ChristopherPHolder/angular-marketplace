@@ -1,0 +1,101 @@
+# catalog-ops
+
+One library with these parts. Import each by its own path, such as `@marketplace/catalog-ops/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Get many products listed, matched and kept complete (home). The routes.
+- [home/feature-catalog-batches](home/feature-catalog-batches/README.md): Get many products listed, matched and kept complete (home). The "catalog batches" page.
+- [home/feature-catalog-batch](home/feature-catalog-batch/README.md): Get many products listed, matched and kept complete (home). The "catalog batch" page.
+- [home/feature-upload-products](home/feature-upload-products/README.md): Get many products listed, matched and kept complete (home). The "upload products" page.
+- [home/feature-catalog-health](home/feature-catalog-health/README.md): Get many products listed, matched and kept complete (home). The "catalog health" page.
+- [home/feature-retry-a-batch](home/feature-retry-a-batch/README.md): Get many products listed, matched and kept complete (home). The "retry a batch" page.
+- [home/data-access](home/data-access/README.md): Get many products listed, matched and kept complete (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Get many products listed, matched and kept complete (home). Fakes and sample data for tests.
+- [feeds/feature-shell](feeds/feature-shell/README.md): Get many products listed, matched and kept complete (feeds). The routes.
+- [feeds/feature-product-feeds](feeds/feature-product-feeds/README.md): Get many products listed, matched and kept complete (feeds). The "product feeds" page.
+- [feeds/feature-product-feed](feeds/feature-product-feed/README.md): Get many products listed, matched and kept complete (feeds). The "product feed" page.
+- [feeds/feature-add-a-product-feed](feeds/feature-add-a-product-feed/README.md): Get many products listed, matched and kept complete (feeds). The "add a product feed" page.
+- [feeds/feature-feed-freshness](feeds/feature-feed-freshness/README.md): Get many products listed, matched and kept complete (feeds). The "feed freshness" page.
+- [feeds/feature-map-feed-fields](feeds/feature-map-feed-fields/README.md): Get many products listed, matched and kept complete (feeds). The "map feed fields" page.
+- [feeds/data-access](feeds/data-access/README.md): Get many products listed, matched and kept complete (feeds). Loads, keeps and changes it.
+- [feeds/testing](feeds/testing/README.md): Get many products listed, matched and kept complete (feeds). Fakes and sample data for tests.
+- [matching/feature-shell](matching/feature-shell/README.md): Get many products listed, matched and kept complete (matching). The routes.
+- [matching/feature-match-candidates](matching/feature-match-candidates/README.md): Get many products listed, matched and kept complete (matching). The "match candidates" page.
+- [matching/feature-match-candidate](matching/feature-match-candidate/README.md): Get many products listed, matched and kept complete (matching). The "match candidate" page.
+- [matching/feature-confirm-a-match](matching/feature-confirm-a-match/README.md): Get many products listed, matched and kept complete (matching). The "confirm a match" page.
+- [matching/feature-match-rate](matching/feature-match-rate/README.md): Get many products listed, matched and kept complete (matching). The "match rate" page.
+- [matching/feature-propose-a-new-product](matching/feature-propose-a-new-product/README.md): Get many products listed, matched and kept complete (matching). The "propose a new product" page.
+- [matching/data-access](matching/data-access/README.md): Get many products listed, matched and kept complete (matching). Loads, keeps and changes it.
+- [matching/testing](matching/testing/README.md): Get many products listed, matched and kept complete (matching). Fakes and sample data for tests.
+- [offers/feature-shell](offers/feature-shell/README.md): Get many products listed, matched and kept complete (offers). The routes.
+- [offers/feature-offers](offers/feature-offers/README.md): Get many products listed, matched and kept complete (offers). The "offers" page.
+- [offers/feature-offer](offers/feature-offer/README.md): Get many products listed, matched and kept complete (offers). The "offer" page.
+- [offers/feature-add-an-offer](offers/feature-add-an-offer/README.md): Get many products listed, matched and kept complete (offers). The "add an offer" page.
+- [offers/feature-offer-competitiveness](offers/feature-offer-competitiveness/README.md): Get many products listed, matched and kept complete (offers). The "offer competitiveness" page.
+- [offers/feature-update-offers-in-bulk](offers/feature-update-offers-in-bulk/README.md): Get many products listed, matched and kept complete (offers). The "update offers in bulk" page.
+- [offers/data-access](offers/data-access/README.md): Get many products listed, matched and kept complete (offers). Loads, keeps and changes it.
+- [offers/testing](offers/testing/README.md): Get many products listed, matched and kept complete (offers). Fakes and sample data for tests.
+- [variants/feature-shell](variants/feature-shell/README.md): Get many products listed, matched and kept complete (variants). The routes.
+- [variants/feature-variant-families](variants/feature-variant-families/README.md): Get many products listed, matched and kept complete (variants). The "variant families" page.
+- [variants/feature-variant-family](variants/feature-variant-family/README.md): Get many products listed, matched and kept complete (variants). The "variant family" page.
+- [variants/feature-group-variants](variants/feature-group-variants/README.md): Get many products listed, matched and kept complete (variants). The "group variants" page.
+- [variants/feature-family-completeness](variants/feature-family-completeness/README.md): Get many products listed, matched and kept complete (variants). The "family completeness" page.
+- [variants/feature-split-a-family](variants/feature-split-a-family/README.md): Get many products listed, matched and kept complete (variants). The "split a family" page.
+- [variants/data-access](variants/data-access/README.md): Get many products listed, matched and kept complete (variants). Loads, keeps and changes it.
+- [variants/testing](variants/testing/README.md): Get many products listed, matched and kept complete (variants). Fakes and sample data for tests.
+- [attribute-mapping/feature-shell](attribute-mapping/feature-shell/README.md): Get many products listed, matched and kept complete (attribute mapping). The routes.
+- [attribute-mapping/feature-attribute-maps](attribute-mapping/feature-attribute-maps/README.md): Get many products listed, matched and kept complete (attribute mapping). The "attribute maps" page.
+- [attribute-mapping/feature-attribute-map](attribute-mapping/feature-attribute-map/README.md): Get many products listed, matched and kept complete (attribute mapping). The "attribute map" page.
+- [attribute-mapping/feature-map-an-attribute](attribute-mapping/feature-map-an-attribute/README.md): Get many products listed, matched and kept complete (attribute mapping). The "map an attribute" page.
+- [attribute-mapping/feature-mapping-coverage](attribute-mapping/feature-mapping-coverage/README.md): Get many products listed, matched and kept complete (attribute mapping). The "mapping coverage" page.
+- [attribute-mapping/feature-test-a-mapping](attribute-mapping/feature-test-a-mapping/README.md): Get many products listed, matched and kept complete (attribute mapping). The "test a mapping" page.
+- [attribute-mapping/data-access](attribute-mapping/data-access/README.md): Get many products listed, matched and kept complete (attribute mapping). Loads, keeps and changes it.
+- [attribute-mapping/testing](attribute-mapping/testing/README.md): Get many products listed, matched and kept complete (attribute mapping). Fakes and sample data for tests.
+- [media-intake/feature-shell](media-intake/feature-shell/README.md): Get many products listed, matched and kept complete (media intake). The routes.
+- [media-intake/feature-image-batches](media-intake/feature-image-batches/README.md): Get many products listed, matched and kept complete (media intake). The "image batches" page.
+- [media-intake/feature-image-review](media-intake/feature-image-review/README.md): Get many products listed, matched and kept complete (media intake). The "image review" page.
+- [media-intake/feature-upload-product-images](media-intake/feature-upload-product-images/README.md): Get many products listed, matched and kept complete (media intake). The "upload product images" page.
+- [media-intake/feature-image-coverage](media-intake/feature-image-coverage/README.md): Get many products listed, matched and kept complete (media intake). The "image coverage" page.
+- [media-intake/feature-crop-and-tag-images](media-intake/feature-crop-and-tag-images/README.md): Get many products listed, matched and kept complete (media intake). The "crop and tag images" page.
+- [media-intake/data-access](media-intake/data-access/README.md): Get many products listed, matched and kept complete (media intake). Loads, keeps and changes it.
+- [media-intake/testing](media-intake/testing/README.md): Get many products listed, matched and kept complete (media intake). Fakes and sample data for tests.
+- [content-enrichment/feature-shell](content-enrichment/feature-shell/README.md): Get many products listed, matched and kept complete (content enrichment). The routes.
+- [content-enrichment/feature-enrichment-jobs](content-enrichment/feature-enrichment-jobs/README.md): Get many products listed, matched and kept complete (content enrichment). The "enrichment jobs" page.
+- [content-enrichment/feature-enrichment-job](content-enrichment/feature-enrichment-job/README.md): Get many products listed, matched and kept complete (content enrichment). The "enrichment job" page.
+- [content-enrichment/feature-request-better-content](content-enrichment/feature-request-better-content/README.md): Get many products listed, matched and kept complete (content enrichment). The "request better content" page.
+- [content-enrichment/feature-content-lift](content-enrichment/feature-content-lift/README.md): Get many products listed, matched and kept complete (content enrichment). The "content lift" page.
+- [content-enrichment/feature-review-suggested-text](content-enrichment/feature-review-suggested-text/README.md): Get many products listed, matched and kept complete (content enrichment). The "review suggested text" page.
+- [content-enrichment/data-access](content-enrichment/data-access/README.md): Get many products listed, matched and kept complete (content enrichment). Loads, keeps and changes it.
+- [content-enrichment/testing](content-enrichment/testing/README.md): Get many products listed, matched and kept complete (content enrichment). Fakes and sample data for tests.
+- [identifiers/feature-shell](identifiers/feature-shell/README.md): Get many products listed, matched and kept complete (identifiers). The routes.
+- [identifiers/feature-product-identifiers](identifiers/feature-product-identifiers/README.md): Get many products listed, matched and kept complete (identifiers). The "product identifiers" page.
+- [identifiers/feature-identifier-record](identifiers/feature-identifier-record/README.md): Get many products listed, matched and kept complete (identifiers). The "identifier record" page.
+- [identifiers/feature-claim-an-identifier-range](identifiers/feature-claim-an-identifier-range/README.md): Get many products listed, matched and kept complete (identifiers). The "claim an identifier range" page.
+- [identifiers/feature-identifier-conflicts](identifiers/feature-identifier-conflicts/README.md): Get many products listed, matched and kept complete (identifiers). The "identifier conflicts" page.
+- [identifiers/feature-request-an-exemption](identifiers/feature-request-an-exemption/README.md): Get many products listed, matched and kept complete (identifiers). The "request an exemption" page.
+- [identifiers/data-access](identifiers/data-access/README.md): Get many products listed, matched and kept complete (identifiers). Loads, keeps and changes it.
+- [identifiers/testing](identifiers/testing/README.md): Get many products listed, matched and kept complete (identifiers). Fakes and sample data for tests.
+- [brand-registry/feature-shell](brand-registry/feature-shell/README.md): Get many products listed, matched and kept complete (brand registry). The routes.
+- [brand-registry/feature-registered-brands](brand-registry/feature-registered-brands/README.md): Get many products listed, matched and kept complete (brand registry). The "registered brands" page.
+- [brand-registry/feature-registered-brand](brand-registry/feature-registered-brand/README.md): Get many products listed, matched and kept complete (brand registry). The "registered brand" page.
+- [brand-registry/feature-register-a-brand](brand-registry/feature-register-a-brand/README.md): Get many products listed, matched and kept complete (brand registry). The "register a brand" page.
+- [brand-registry/feature-brand-usage](brand-registry/feature-brand-usage/README.md): Get many products listed, matched and kept complete (brand registry). The "brand usage" page.
+- [brand-registry/feature-report-a-brand-misuse](brand-registry/feature-report-a-brand-misuse/README.md): Get many products listed, matched and kept complete (brand registry). The "report a brand misuse" page.
+- [brand-registry/data-access](brand-registry/data-access/README.md): Get many products listed, matched and kept complete (brand registry). Loads, keeps and changes it.
+- [brand-registry/testing](brand-registry/testing/README.md): Get many products listed, matched and kept complete (brand registry). Fakes and sample data for tests.
+- [lifecycle/feature-shell](lifecycle/feature-shell/README.md): Get many products listed, matched and kept complete (lifecycle). The routes.
+- [lifecycle/feature-product-lifecycle](lifecycle/feature-product-lifecycle/README.md): Get many products listed, matched and kept complete (lifecycle). The "product lifecycle" page.
+- [lifecycle/feature-product-record](lifecycle/feature-product-record/README.md): Get many products listed, matched and kept complete (lifecycle). The "product record" page.
+- [lifecycle/feature-retire-a-product](lifecycle/feature-retire-a-product/README.md): Get many products listed, matched and kept complete (lifecycle). The "retire a product" page.
+- [lifecycle/feature-lifecycle-stages](lifecycle/feature-lifecycle-stages/README.md): Get many products listed, matched and kept complete (lifecycle). The "lifecycle stages" page.
+- [lifecycle/feature-announce-a-successor](lifecycle/feature-announce-a-successor/README.md): Get many products listed, matched and kept complete (lifecycle). The "announce a successor" page.
+- [lifecycle/data-access](lifecycle/data-access/README.md): Get many products listed, matched and kept complete (lifecycle). Loads, keeps and changes it.
+- [lifecycle/testing](lifecycle/testing/README.md): Get many products listed, matched and kept complete (lifecycle). Fakes and sample data for tests.
+- [validation-rules/feature-shell](validation-rules/feature-shell/README.md): Get many products listed, matched and kept complete (validation rules). The routes.
+- [validation-rules/feature-validation-rules](validation-rules/feature-validation-rules/README.md): Get many products listed, matched and kept complete (validation rules). The "validation rules" page.
+- [validation-rules/feature-validation-rule](validation-rules/feature-validation-rule/README.md): Get many products listed, matched and kept complete (validation rules). The "validation rule" page.
+- [validation-rules/feature-write-a-validation-rule](validation-rules/feature-write-a-validation-rule/README.md): Get many products listed, matched and kept complete (validation rules). The "write a validation rule" page.
+- [validation-rules/feature-rule-hit-rate](validation-rules/feature-rule-hit-rate/README.md): Get many products listed, matched and kept complete (validation rules). The "rule hit rate" page.
+- [validation-rules/feature-try-a-rule-on-samples](validation-rules/feature-try-a-rule-on-samples/README.md): Get many products listed, matched and kept complete (validation rules). The "try a rule on samples" page.
+- [validation-rules/data-access](validation-rules/data-access/README.md): Get many products listed, matched and kept complete (validation rules). Loads, keeps and changes it.
+- [validation-rules/testing](validation-rules/testing/README.md): Get many products listed, matched and kept complete (validation rules). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

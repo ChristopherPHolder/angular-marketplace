@@ -1,0 +1,44 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = recall();
+<dl>
+  <div>
+    <dt>{{ 'Recall number' | text }}</dt>
+    <dd>{{ shown.number }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Item' | text }}</dt>
+    <dd>
+      <span>{{ shown.itemName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Risk' | text }}</dt>
+    <dd>{{ shown.risk | choice: riskOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'What people get' | text }}</dt>
+    <dd>{{ shown.remedy | choice: remedyOptions }}</dd>
+  </div>
+  @if (shown.batches.length) {
+    <div>
+      <dt>{{ 'Batches' | text }}</dt>
+      <dd>{{ shown.batches.join(', ') }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  @if (shown.startedAt) {
+    <div>
+      <dt>{{ 'Started' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.startedAt">{{
+          shown.startedAt | date
+        }}</time>
+      </dd>
+    </div>
+  }
+</dl>

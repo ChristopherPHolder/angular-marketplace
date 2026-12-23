@@ -1,0 +1,31 @@
+<core-page-layout
+  page="repairs/jobs/work-on-a-repair"
+  [context]="{ repairId: id() }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Work on a repair"
+      intro="Write down what you found and what it takes."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (repair.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ 'The job is updated.' | text }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the work"
+        (sent)="send()"
+      />
+    } @else if (repair.error()) {
+      <core-load-failure
+        [error]="repair.error()"
+        message="We couldn’t load what is there now"
+        (retry)="repair.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

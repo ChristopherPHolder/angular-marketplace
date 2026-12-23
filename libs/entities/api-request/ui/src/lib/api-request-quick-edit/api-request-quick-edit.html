@@ -1,0 +1,66 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Method' | text }}</span>
+    <select (change)="set('method', $any($event.target).value)">
+      @for (option of API_REQUEST_METHOD_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['method']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Path' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['path']"
+      (input)="set('path', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Answer' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['statusCode']"
+      (input)="set('statusCode', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Took' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['milliseconds']"
+      (input)="set('milliseconds', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'What went wrong' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['problem']"
+      (input)="set('problem', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'When' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['at']"
+      (input)="set('at', $any($event.target).value)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

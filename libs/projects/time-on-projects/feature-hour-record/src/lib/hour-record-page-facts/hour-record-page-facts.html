@@ -1,0 +1,23 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = timeEntry();
+<dl>
+  <div>
+    <dt>{{ 'Who' | text }}</dt>
+    <dd>
+      <span>{{ shown.userName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Break' | text }}</dt>
+    <dd>
+      {{
+        shown.breakMinutes
+          | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Recorded by' | text }}</dt>
+    <dd>{{ shown.source | choice: sourceOptions }}</dd>
+  </div>
+</dl>

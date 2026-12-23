@@ -1,0 +1,22 @@
+<core-page-layout page="wholesale/line-sheets/schedule-a-release">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Schedule a release"
+      intro="A sheet goes out to all chosen dealers at the same moment."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The release is scheduled. Dealers hear of it that morning."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="wholesale/line-sheets">{{
+          'Line sheets' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Schedule it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

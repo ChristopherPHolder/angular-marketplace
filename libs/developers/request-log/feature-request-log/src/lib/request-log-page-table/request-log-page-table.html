@@ -1,0 +1,34 @@
+<ds-table-container [label]="'Request log' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Request' | text }}</th>
+        <th scope="col">{{ 'Method' | text }}</th>
+        <th dsSortHeader="statusCode" data-numeric>{{ 'Answer' | text }}</th>
+        <th scope="col">{{ 'What went wrong' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (apiRequest of items(); track apiRequest.id) {
+        <tr>
+          <th scope="row">
+            <developers-request-log-page-item [apiRequest]="apiRequest" />
+          </th>
+          <td [attr.data-label]="'Method' | text">
+            {{ apiRequest.method | choice: methodOptions }}
+          </td>
+          <td [attr.data-label]="'Answer' | text" data-numeric>
+            {{ apiRequest.statusCode | number }}
+          </td>
+          <td [attr.data-label]="'What went wrong' | text">
+            @if (apiRequest.problem !== undefined) {
+              {{ apiRequest.problem }}
+            } @else {
+              –
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

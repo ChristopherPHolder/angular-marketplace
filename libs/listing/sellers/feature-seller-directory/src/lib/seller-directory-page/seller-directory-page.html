@@ -21,13 +21,15 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <core-arrangement [label]="'Sellers' | text">
-          <entity-seller-card
-            *coreEach="let seller of found.items"
-            [seller]="seller"
-            [link]="'listing/sellers/' + seller.id"
-          />
-        </core-arrangement>
+        <entity-seller-ways [sellers]="found.items" link="listing/sellers">
+          <core-arrangement [label]="'Sellers' | text">
+            <entity-seller-card
+              *coreEach="let seller of found.items"
+              [seller]="seller"
+              [link]="'listing/sellers/' + seller.id"
+            />
+          </core-arrangement>
+        </entity-seller-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

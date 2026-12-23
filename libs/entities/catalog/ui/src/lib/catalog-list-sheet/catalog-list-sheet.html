@@ -1,0 +1,38 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Catalogs' | text
+      }}
+      ·
+      {{
+        catalogs().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Catalog' | text }}</th>
+        <th scope="col">{{ 'Language' | text }}</th>
+        <th scope="col">{{ 'Valid until' | text }}</th>
+        <th scope="col">{{ 'Updated' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of catalogs(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | catalogTitle }}</th>
+          <td>{{ words(CATALOG_LANGUAGE_OPTIONS, one.language) | text }}</td>
+          <td>
+            @if (one.validUntil !== undefined) {
+              {{ one.validUntil | date }}
+            }
+          </td>
+          <td>{{ one.updatedAt | date }}</td>
+          <td>{{ one.name }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

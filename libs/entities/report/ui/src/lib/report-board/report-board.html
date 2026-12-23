@@ -1,0 +1,37 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | reportTitle
+                }}</a>
+              } @else {
+                <span>{{ one | reportTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.rows | number }}</span>
+            <span class="muted"
+              >{{ 'Topic' | text }}:
+              {{ words(REPORT_TOPIC_OPTIONS, one.topic) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Made' | text }}:
+              {{ words(REPORT_SCHEDULE_OPTIONS, one.schedule) | text }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No reports here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

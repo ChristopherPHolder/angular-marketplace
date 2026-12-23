@@ -1,0 +1,101 @@
+# sustainability
+
+One library with these parts. Import each by its own path, such as `@marketplace/sustainability/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Measure the footprint and shrink it (home). The routes.
+- [home/feature-sustainability-initiatives](home/feature-sustainability-initiatives/README.md): Measure the footprint and shrink it (home). The "sustainability initiatives" page.
+- [home/feature-initiative](home/feature-initiative/README.md): Measure the footprint and shrink it (home). The "initiative" page.
+- [home/feature-start-an-initiative](home/feature-start-an-initiative/README.md): Measure the footprint and shrink it (home). The "start an initiative" page.
+- [home/feature-footprint-overview](home/feature-footprint-overview/README.md): Measure the footprint and shrink it (home). The "footprint overview" page.
+- [home/feature-report-progress](home/feature-report-progress/README.md): Measure the footprint and shrink it (home). The "report progress" page.
+- [home/data-access](home/data-access/README.md): Measure the footprint and shrink it (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Measure the footprint and shrink it (home). Fakes and sample data for tests.
+- [emissions/feature-shell](emissions/feature-shell/README.md): Measure the footprint and shrink it (emissions). The routes.
+- [emissions/feature-emission-records](emissions/feature-emission-records/README.md): Measure the footprint and shrink it (emissions). The "emission records" page.
+- [emissions/feature-emission-record](emissions/feature-emission-record/README.md): Measure the footprint and shrink it (emissions). The "emission record" page.
+- [emissions/feature-add-activity-data](emissions/feature-add-activity-data/README.md): Measure the footprint and shrink it (emissions). The "add activity data" page.
+- [emissions/feature-emissions-by-source](emissions/feature-emissions-by-source/README.md): Measure the footprint and shrink it (emissions). The "emissions by source" page.
+- [emissions/feature-upload-a-utility-bill](emissions/feature-upload-a-utility-bill/README.md): Measure the footprint and shrink it (emissions). The "upload a utility bill" page.
+- [emissions/data-access](emissions/data-access/README.md): Measure the footprint and shrink it (emissions). Loads, keeps and changes it.
+- [emissions/testing](emissions/testing/README.md): Measure the footprint and shrink it (emissions). Fakes and sample data for tests.
+- [product-footprint/feature-shell](product-footprint/feature-shell/README.md): Measure the footprint and shrink it (product footprint). The routes.
+- [product-footprint/feature-product-footprints](product-footprint/feature-product-footprints/README.md): Measure the footprint and shrink it (product footprint). The "product footprints" page.
+- [product-footprint/feature-product-footprint](product-footprint/feature-product-footprint/README.md): Measure the footprint and shrink it (product footprint). The "product footprint" page.
+- [product-footprint/feature-declare-a-footprint](product-footprint/feature-declare-a-footprint/README.md): Measure the footprint and shrink it (product footprint). The "declare a footprint" page.
+- [product-footprint/feature-footprint-coverage](product-footprint/feature-footprint-coverage/README.md): Measure the footprint and shrink it (product footprint). The "footprint coverage" page.
+- [product-footprint/feature-compare-materials](product-footprint/feature-compare-materials/README.md): Measure the footprint and shrink it (product footprint). The "compare materials" page.
+- [product-footprint/data-access](product-footprint/data-access/README.md): Measure the footprint and shrink it (product footprint). Loads, keeps and changes it.
+- [product-footprint/testing](product-footprint/testing/README.md): Measure the footprint and shrink it (product footprint). Fakes and sample data for tests.
+- [green-claims/feature-shell](green-claims/feature-shell/README.md): Measure the footprint and shrink it (green claims). The routes.
+- [green-claims/feature-environmental-claims](green-claims/feature-environmental-claims/README.md): Measure the footprint and shrink it (green claims). The "environmental claims" page.
+- [green-claims/feature-environmental-claim](green-claims/feature-environmental-claim/README.md): Measure the footprint and shrink it (green claims). The "environmental claim" page.
+- [green-claims/feature-substantiate-a-claim](green-claims/feature-substantiate-a-claim/README.md): Measure the footprint and shrink it (green claims). The "substantiate a claim" page.
+- [green-claims/feature-claim-compliance](green-claims/feature-claim-compliance/README.md): Measure the footprint and shrink it (green claims). The "claim compliance" page.
+- [green-claims/feature-withdraw-a-claim](green-claims/feature-withdraw-a-claim/README.md): Measure the footprint and shrink it (green claims). The "withdraw a claim" page.
+- [green-claims/data-access](green-claims/data-access/README.md): Measure the footprint and shrink it (green claims). Loads, keeps and changes it.
+- [green-claims/testing](green-claims/testing/README.md): Measure the footprint and shrink it (green claims). Fakes and sample data for tests.
+- [packaging-footprint/feature-shell](packaging-footprint/feature-shell/README.md): Measure the footprint and shrink it (packaging footprint). The routes.
+- [packaging-footprint/feature-packaging-materials](packaging-footprint/feature-packaging-materials/README.md): Measure the footprint and shrink it (packaging footprint). The "packaging materials" page.
+- [packaging-footprint/feature-packaging-material](packaging-footprint/feature-packaging-material/README.md): Measure the footprint and shrink it (packaging footprint). The "packaging material" page.
+- [packaging-footprint/feature-record-packaging-weights](packaging-footprint/feature-record-packaging-weights/README.md): Measure the footprint and shrink it (packaging footprint). The "record packaging weights" page.
+- [packaging-footprint/feature-recycled-content](packaging-footprint/feature-recycled-content/README.md): Measure the footprint and shrink it (packaging footprint). The "recycled content" page.
+- [packaging-footprint/feature-file-a-packaging-return](packaging-footprint/feature-file-a-packaging-return/README.md): Measure the footprint and shrink it (packaging footprint). The "file a packaging return" page.
+- [packaging-footprint/data-access](packaging-footprint/data-access/README.md): Measure the footprint and shrink it (packaging footprint). Loads, keeps and changes it.
+- [packaging-footprint/testing](packaging-footprint/testing/README.md): Measure the footprint and shrink it (packaging footprint). Fakes and sample data for tests.
+- [circular/feature-shell](circular/feature-shell/README.md): Measure the footprint and shrink it (circular). The routes.
+- [circular/feature-trade-in-offers](circular/feature-trade-in-offers/README.md): Measure the footprint and shrink it (circular). The "trade in offers" page.
+- [circular/feature-trade-in-offer](circular/feature-trade-in-offer/README.md): Measure the footprint and shrink it (circular). The "trade in offer" page.
+- [circular/feature-make-a-trade-in-offer](circular/feature-make-a-trade-in-offer/README.md): Measure the footprint and shrink it (circular). The "make a trade in offer" page.
+- [circular/feature-circular-revenue](circular/feature-circular-revenue/README.md): Measure the footprint and shrink it (circular). The "circular revenue" page.
+- [circular/feature-accept-a-traded-item](circular/feature-accept-a-traded-item/README.md): Measure the footprint and shrink it (circular). The "accept a traded item" page.
+- [circular/data-access](circular/data-access/README.md): Measure the footprint and shrink it (circular). Loads, keeps and changes it.
+- [circular/testing](circular/testing/README.md): Measure the footprint and shrink it (circular). Fakes and sample data for tests.
+- [supplier-footprint/feature-shell](supplier-footprint/feature-shell/README.md): Measure the footprint and shrink it (supplier footprint). The routes.
+- [supplier-footprint/feature-supplier-disclosures](supplier-footprint/feature-supplier-disclosures/README.md): Measure the footprint and shrink it (supplier footprint). The "supplier disclosures" page.
+- [supplier-footprint/feature-supplier-disclosure](supplier-footprint/feature-supplier-disclosure/README.md): Measure the footprint and shrink it (supplier footprint). The "supplier disclosure" page.
+- [supplier-footprint/feature-request-a-disclosure](supplier-footprint/feature-request-a-disclosure/README.md): Measure the footprint and shrink it (supplier footprint). The "request a disclosure" page.
+- [supplier-footprint/feature-disclosure-rate](supplier-footprint/feature-disclosure-rate/README.md): Measure the footprint and shrink it (supplier footprint). The "disclosure rate" page.
+- [supplier-footprint/feature-score-a-disclosure](supplier-footprint/feature-score-a-disclosure/README.md): Measure the footprint and shrink it (supplier footprint). The "score a disclosure" page.
+- [supplier-footprint/data-access](supplier-footprint/data-access/README.md): Measure the footprint and shrink it (supplier footprint). Loads, keeps and changes it.
+- [supplier-footprint/testing](supplier-footprint/testing/README.md): Measure the footprint and shrink it (supplier footprint). Fakes and sample data for tests.
+- [offsets/feature-shell](offsets/feature-shell/README.md): Measure the footprint and shrink it (offsets). The routes.
+- [offsets/feature-offset-purchases](offsets/feature-offset-purchases/README.md): Measure the footprint and shrink it (offsets). The "offset purchases" page.
+- [offsets/feature-offset-purchase](offsets/feature-offset-purchase/README.md): Measure the footprint and shrink it (offsets). The "offset purchase" page.
+- [offsets/feature-buy-offsets](offsets/feature-buy-offsets/README.md): Measure the footprint and shrink it (offsets). The "buy offsets" page.
+- [offsets/feature-offset-balance](offsets/feature-offset-balance/README.md): Measure the footprint and shrink it (offsets). The "offset balance" page.
+- [offsets/feature-retire-offsets](offsets/feature-retire-offsets/README.md): Measure the footprint and shrink it (offsets). The "retire offsets" page.
+- [offsets/data-access](offsets/data-access/README.md): Measure the footprint and shrink it (offsets). Loads, keeps and changes it.
+- [offsets/testing](offsets/testing/README.md): Measure the footprint and shrink it (offsets). Fakes and sample data for tests.
+- [low-impact-delivery/feature-shell](low-impact-delivery/feature-shell/README.md): Measure the footprint and shrink it (low impact delivery). The routes.
+- [low-impact-delivery/feature-green-delivery-options](low-impact-delivery/feature-green-delivery-options/README.md): Measure the footprint and shrink it (low impact delivery). The "green delivery options" page.
+- [low-impact-delivery/feature-green-delivery-option](low-impact-delivery/feature-green-delivery-option/README.md): Measure the footprint and shrink it (low impact delivery). The "green delivery option" page.
+- [low-impact-delivery/feature-add-a-green-option](low-impact-delivery/feature-add-a-green-option/README.md): Measure the footprint and shrink it (low impact delivery). The "add a green option" page.
+- [low-impact-delivery/feature-green-option-uptake](low-impact-delivery/feature-green-option-uptake/README.md): Measure the footprint and shrink it (low impact delivery). The "green option uptake" page.
+- [low-impact-delivery/feature-reward-slower-delivery](low-impact-delivery/feature-reward-slower-delivery/README.md): Measure the footprint and shrink it (low impact delivery). The "reward slower delivery" page.
+- [low-impact-delivery/data-access](low-impact-delivery/data-access/README.md): Measure the footprint and shrink it (low impact delivery). Loads, keeps and changes it.
+- [low-impact-delivery/testing](low-impact-delivery/testing/README.md): Measure the footprint and shrink it (low impact delivery). Fakes and sample data for tests.
+- [repairability/feature-shell](repairability/feature-shell/README.md): Measure the footprint and shrink it (repairability). The routes.
+- [repairability/feature-repair-information](repairability/feature-repair-information/README.md): Measure the footprint and shrink it (repairability). The "repair information" page.
+- [repairability/feature-repair-sheet](repairability/feature-repair-sheet/README.md): Measure the footprint and shrink it (repairability). The "repair sheet" page.
+- [repairability/feature-publish-repair-information](repairability/feature-publish-repair-information/README.md): Measure the footprint and shrink it (repairability). The "publish repair information" page.
+- [repairability/feature-repairability-scores](repairability/feature-repairability-scores/README.md): Measure the footprint and shrink it (repairability). The "repairability scores" page.
+- [repairability/feature-add-spare-part-links](repairability/feature-add-spare-part-links/README.md): Measure the footprint and shrink it (repairability). The "add spare part links" page.
+- [repairability/data-access](repairability/data-access/README.md): Measure the footprint and shrink it (repairability). Loads, keeps and changes it.
+- [repairability/testing](repairability/testing/README.md): Measure the footprint and shrink it (repairability). Fakes and sample data for tests.
+- [waste/feature-shell](waste/feature-shell/README.md): Measure the footprint and shrink it (waste). The routes.
+- [waste/feature-waste-records](waste/feature-waste-records/README.md): Measure the footprint and shrink it (waste). The "waste records" page.
+- [waste/feature-waste-record](waste/feature-waste-record/README.md): Measure the footprint and shrink it (waste). The "waste record" page.
+- [waste/feature-log-waste](waste/feature-log-waste/README.md): Measure the footprint and shrink it (waste). The "log waste" page.
+- [waste/feature-diversion-rate](waste/feature-diversion-rate/README.md): Measure the footprint and shrink it (waste). The "diversion rate" page.
+- [waste/feature-book-a-waste-collection](waste/feature-book-a-waste-collection/README.md): Measure the footprint and shrink it (waste). The "book a waste collection" page.
+- [waste/data-access](waste/data-access/README.md): Measure the footprint and shrink it (waste). Loads, keeps and changes it.
+- [waste/testing](waste/testing/README.md): Measure the footprint and shrink it (waste). Fakes and sample data for tests.
+- [disclosures/feature-shell](disclosures/feature-shell/README.md): Measure the footprint and shrink it (disclosures). The routes.
+- [disclosures/feature-sustainability-disclosures](disclosures/feature-sustainability-disclosures/README.md): Measure the footprint and shrink it (disclosures). The "sustainability disclosures" page.
+- [disclosures/feature-disclosure](disclosures/feature-disclosure/README.md): Measure the footprint and shrink it (disclosures). The "disclosure" page.
+- [disclosures/feature-draft-a-disclosure](disclosures/feature-draft-a-disclosure/README.md): Measure the footprint and shrink it (disclosures). The "draft a disclosure" page.
+- [disclosures/feature-disclosure-readiness](disclosures/feature-disclosure-readiness/README.md): Measure the footprint and shrink it (disclosures). The "disclosure readiness" page.
+- [disclosures/feature-assign-a-data-point](disclosures/feature-assign-a-data-point/README.md): Measure the footprint and shrink it (disclosures). The "assign a data point" page.
+- [disclosures/data-access](disclosures/data-access/README.md): Measure the footprint and shrink it (disclosures). Loads, keeps and changes it.
+- [disclosures/testing](disclosures/testing/README.md): Measure the footprint and shrink it (disclosures). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

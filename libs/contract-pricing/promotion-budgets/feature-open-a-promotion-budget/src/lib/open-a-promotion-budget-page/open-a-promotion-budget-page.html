@@ -1,0 +1,28 @@
+<core-page-layout
+  page="contract-pricing/promotion-budgets/open-a-promotion-budget"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Open a promotion budget"
+      intro="Set money aside before the offers go out."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The budget is open for campaigns."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'contract-pricing/promotion-budgets/promotion-budget/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Open it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

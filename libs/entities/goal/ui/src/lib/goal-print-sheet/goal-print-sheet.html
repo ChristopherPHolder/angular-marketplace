@@ -1,0 +1,37 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Goal' | text }} · {{ goal().id }}</p>
+    <h2>{{ goal() | goalTitle }}</h2>
+    <entity-goal-label [goal]="goal()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Goal' | text }}</th>
+        <td>{{ goal().title }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Counted in' | text }}</th>
+        <td>{{ goal().measure }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Target' | text }}</th>
+        <td>{{ goal().target | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'So far' | text }}</th>
+        <td>{{ goal().current | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Until' | text }}</th>
+        <td>{{ goal().dueAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

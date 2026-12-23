@@ -1,0 +1,24 @@
+<core-page-layout page="recurring/home/start-a-subscription">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a subscription"
+      intro="Sign a customer up to a plan."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The subscription is active from its start date."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'recurring/home/subscription-file/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Start it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

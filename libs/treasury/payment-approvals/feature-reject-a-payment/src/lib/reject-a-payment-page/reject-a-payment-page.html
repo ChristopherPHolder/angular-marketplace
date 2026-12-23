@@ -1,0 +1,22 @@
+<core-page-layout page="treasury/payment-approvals/reject-a-payment">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reject a payment"
+      intro="Hold back a payment that looks wrong."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The payment is stopped."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="treasury/payment-approvals">{{
+          'Payments to release' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Reject" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

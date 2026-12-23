@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Campaigns' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Marketing campaign' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="budget" data-numeric>{{ 'Budget' | text }}</th>
+        <th scope="col">{{ 'Sent by' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (marketingCampaign of items(); track marketingCampaign.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(marketingCampaign.id)"
+              [label]="marketingCampaign | marketingCampaignTitle"
+              (checkedChange)="choose(marketingCampaign.id)"
+            />
+          </td>
+          <th scope="row">
+            <marketing-campaigns-page-item
+              [marketingCampaign]="marketingCampaign"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-marketing-campaign-label
+              [marketingCampaign]="marketingCampaign"
+            />
+          </td>
+          <td [attr.data-label]="'Budget' | text" data-numeric>
+            {{ marketingCampaign.budget | money }}
+          </td>
+          <td [attr.data-label]="'Sent by' | text">
+            {{ marketingCampaign.channel | choice: channelOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="marketingCampaign.startsAt">{{
+              marketingCampaign.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

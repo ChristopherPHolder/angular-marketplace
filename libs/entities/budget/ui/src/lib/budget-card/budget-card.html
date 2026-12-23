@@ -1,0 +1,25 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="chart" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ budget() | budgetTitle }}</a>
+      } @else {
+        <span>{{ budget() | budgetTitle }}</span>
+      }
+      <span class="subtitle">{{ budget().companyName }}</span>
+    </div>
+    <entity-budget-label [budget]="budget()" />
+  </div>
+  <entity-budget-highlight [budget]="budget()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Until' | text }}
+      <time [attr.datetime]="budget().endsAt">{{
+        budget().endsAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

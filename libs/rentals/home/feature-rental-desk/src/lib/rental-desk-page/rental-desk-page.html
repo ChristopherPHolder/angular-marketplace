@@ -1,0 +1,56 @@
+<core-page-layout page="rentals/home/rental-desk">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Rental desk"
+      intro="What goes out today, what comes back, and who is late."
+    />
+    <ds-stat-group divided>
+      @for (state of states; track state.status) {
+        <ds-stat
+          [label]="state.label | text"
+          [value]="counts[state.status]() ?? 0 | number"
+        />
+      }
+    </ds-stat-group>
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <ul>
+          @for (rental of list.value().items; track rental.id) {
+            <li>
+              <entity-rental-row
+                [rental]="rental"
+                [link]="'rentals/home/rental-record/' + rental.id"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <ds-empty-state
+          icon="calendar"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Before you hand over' | text }}</h2>
+      <p>
+        {{
+          'Check the deposit and the papers of the renter. Both are on the record.'
+            | text
+        }}
+      </p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

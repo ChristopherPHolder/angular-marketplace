@@ -1,0 +1,41 @@
+# insurance
+
+One library with these parts. Import each by its own path, such as `@marketplace/insurance/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (home). The routes.
+- [home/data-access](home/data-access/README.md): Cover goods and transactions and handle what goes wrong (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Cover goods and transactions and handle what goes wrong (home). Fakes and sample data for tests.
+- [products/feature-shell](products/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (products). The routes.
+- [products/data-access](products/data-access/README.md): Cover goods and transactions and handle what goes wrong (products). Loads, keeps and changes it.
+- [products/testing](products/testing/README.md): Cover goods and transactions and handle what goes wrong (products). Fakes and sample data for tests.
+- [quotes/feature-shell](quotes/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (quotes). The routes.
+- [quotes/data-access](quotes/data-access/README.md): Cover goods and transactions and handle what goes wrong (quotes). Loads, keeps and changes it.
+- [quotes/testing](quotes/testing/README.md): Cover goods and transactions and handle what goes wrong (quotes). Fakes and sample data for tests.
+- [underwriting/feature-shell](underwriting/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (underwriting). The routes.
+- [underwriting/data-access](underwriting/data-access/README.md): Cover goods and transactions and handle what goes wrong (underwriting). Loads, keeps and changes it.
+- [underwriting/testing](underwriting/testing/README.md): Cover goods and transactions and handle what goes wrong (underwriting). Fakes and sample data for tests.
+- [claims-handling/feature-shell](claims-handling/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The routes.
+- [claims-handling/data-access](claims-handling/data-access/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Loads, keeps and changes it.
+- [claims-handling/testing](claims-handling/testing/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Fakes and sample data for tests.
+- [assessors/feature-shell](assessors/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (assessors). The routes.
+- [assessors/data-access](assessors/data-access/README.md): Cover goods and transactions and handle what goes wrong (assessors). Loads, keeps and changes it.
+- [assessors/testing](assessors/testing/README.md): Cover goods and transactions and handle what goes wrong (assessors). Fakes and sample data for tests.
+- [premiums/feature-shell](premiums/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (premiums). The routes.
+- [premiums/data-access](premiums/data-access/README.md): Cover goods and transactions and handle what goes wrong (premiums). Loads, keeps and changes it.
+- [premiums/testing](premiums/testing/README.md): Cover goods and transactions and handle what goes wrong (premiums). Fakes and sample data for tests.
+- [renewals-desk/feature-shell](renewals-desk/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The routes.
+- [renewals-desk/data-access](renewals-desk/data-access/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Loads, keeps and changes it.
+- [renewals-desk/testing](renewals-desk/testing/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Fakes and sample data for tests.
+- [insurer-partners/feature-shell](insurer-partners/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). The routes.
+- [insurer-partners/data-access](insurer-partners/data-access/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). Loads, keeps and changes it.
+- [insurer-partners/testing](insurer-partners/testing/README.md): Cover goods and transactions and handle what goes wrong (insurer partners). Fakes and sample data for tests.
+- [fraud-screening/feature-shell](fraud-screening/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). The routes.
+- [fraud-screening/data-access](fraud-screening/data-access/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). Loads, keeps and changes it.
+- [fraud-screening/testing](fraud-screening/testing/README.md): Cover goods and transactions and handle what goes wrong (fraud screening). Fakes and sample data for tests.
+- [certificates-of-cover/feature-shell](certificates-of-cover/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The routes.
+- [certificates-of-cover/data-access](certificates-of-cover/data-access/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Loads, keeps and changes it.
+- [certificates-of-cover/testing](certificates-of-cover/testing/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Fakes and sample data for tests.
+- [reserves/feature-shell](reserves/feature-shell/README.md): Cover goods and transactions and handle what goes wrong (reserves). The routes.
+- [reserves/data-access](reserves/data-access/README.md): Cover goods and transactions and handle what goes wrong (reserves). Loads, keeps and changes it.
+- [reserves/testing](reserves/testing/README.md): Cover goods and transactions and handle what goes wrong (reserves). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

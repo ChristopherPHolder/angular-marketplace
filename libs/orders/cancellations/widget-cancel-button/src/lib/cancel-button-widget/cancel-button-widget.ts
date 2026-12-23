@@ -56,9 +56,9 @@ import {
 })
 export class CancelButtonWidget {
   private readonly widget = injectWidget<CancelButtonOptions>();
+  protected readonly orderId = this.widget.context['orderId'];
   private readonly store = inject(CancellationsStore);
   private readonly order = this.store.one(() => this.orderId);
-  protected readonly orderId = this.widget.context['orderId'];
   protected readonly options = readCancelButtonOptions(this.widget.options);
   protected readonly params: Params = this.orderId
     ? { orderId: this.orderId }

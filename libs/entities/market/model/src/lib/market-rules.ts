@@ -2,8 +2,8 @@ import type { Market } from './market';
 import type { MarketStatus } from './market-options';
 
 /** What to call one, in a list or a page title. */
-export function marketTitle(market: Market): string {
-  return market.name;
+export function marketTitle(tradingPlace: Market): string {
+  return tradingPlace.name;
 }
 
 /** What may come after what. Whoever keeps it checks this again. */

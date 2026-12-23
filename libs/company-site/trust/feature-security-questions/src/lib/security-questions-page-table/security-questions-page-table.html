@@ -1,0 +1,20 @@
+<ds-table-container [label]="'Security questions' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="question">{{ 'Question' | text }}</th>
+        <th dsSortHeader="shortAnswer">{{ 'Short answer' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.question }}</th>
+          <td [attr.data-label]="'Short answer' | text">
+            {{ row.shortAnswer }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

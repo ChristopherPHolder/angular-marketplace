@@ -1,0 +1,26 @@
+<core-page-layout page="contract-pricing/customer-prices/add-a-customer-price">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Add a customer price"
+      intro="Set a special price for one customer and product."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The price applies to their next order."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="contract-pricing/customer-prices">{{
+          'Customer prices' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the price"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

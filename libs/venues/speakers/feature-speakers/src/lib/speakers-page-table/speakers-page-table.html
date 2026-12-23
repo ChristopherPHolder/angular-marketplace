@@ -1,0 +1,55 @@
+<ds-table-container [label]="'Speakers' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Event' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="revenue" data-numeric>{{ 'Income' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (venueEvent of items(); track venueEvent.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(venueEvent.id)"
+              [label]="venueEvent | venueEventTitle"
+              (checkedChange)="choose(venueEvent.id)"
+            />
+          </td>
+          <th scope="row">
+            <venues-speakers-page-item [venueEvent]="venueEvent" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-venue-event-label [venueEvent]="venueEvent" />
+          </td>
+          <td [attr.data-label]="'Income' | text" data-numeric>
+            @if (venueEvent.revenue !== undefined) {
+              {{ venueEvent.revenue | money }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ venueEvent.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="venueEvent.startsAt">{{
+              venueEvent.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

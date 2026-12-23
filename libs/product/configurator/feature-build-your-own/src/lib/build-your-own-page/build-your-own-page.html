@@ -1,0 +1,29 @@
+<core-page-layout
+  page="product/configurator/build-your-own"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Build your own"
+      intro="Choose the base, the finish and the extras."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Your build is saved. Share it or order it."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="product/configurator/my-builds">{{
+          'My builds' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save my build"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

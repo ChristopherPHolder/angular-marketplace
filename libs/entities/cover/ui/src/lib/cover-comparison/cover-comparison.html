@@ -1,0 +1,102 @@
+<fieldset>
+  <legend>{{ 'Choose up to four covers' | text }}</legend>
+  @for (one of covers(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | coverTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Cover' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | coverTitle
+                }}</a>
+              } @else {
+                <span>{{ one | coverTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('premium')) {
+          <tr>
+            <th scope="row">{{ 'Premium' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().premium">
+                {{ one.premium | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('startsAt')) {
+          <tr>
+            <th scope="row">{{ 'From' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.startsAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('insured')) {
+          <tr>
+            <th scope="row">{{ 'Insured up to' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().insured">
+                {{ one.insured | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('excess')) {
+          <tr>
+            <th scope="row">{{ 'Own share' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === highest().excess">
+                {{ one.excess | money }}
+              </td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('endsAt')) {
+          <tr>
+            <th scope="row">{{ 'Until' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.endsAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('product')) {
+          <tr>
+            <th scope="row">{{ 'Insurance' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.product }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

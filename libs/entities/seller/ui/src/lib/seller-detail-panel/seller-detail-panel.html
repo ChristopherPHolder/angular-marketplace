@@ -1,0 +1,78 @@
+<h3>{{ seller() | sellerTitle }}</h3>
+<p class="muted">
+  {{ seller().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ seller().name }}</dd>
+    <dt>{{ 'Run by' | text }}</dt>
+    <dd>{{ seller().userName }}</dd>
+    @if (seller().about !== undefined) {
+      <dt>{{ 'About' | text }}</dt>
+      <dd>{{ seller().about }}</dd>
+    }
+    <dt>{{ 'Known for' | text }}</dt>
+    <dd>
+      @for (word of seller().specialties; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'In the window' | text }}</dt>
+    <dd>
+      @for (word of seller().featuredIds; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    @if (seller().legalName !== undefined) {
+      <dt>{{ 'Registered name' | text }}</dt>
+      <dd>{{ seller().legalName }}</dd>
+    }
+    @if (seller().registrationNumber !== undefined) {
+      <dt>{{ 'Registration number' | text }}</dt>
+      <dd>{{ seller().registrationNumber }}</dd>
+    }
+    @if (seller().contactEmail !== undefined) {
+      <dt>{{ 'Email for buyers' | text }}</dt>
+      <dd>{{ seller().contactEmail }}</dd>
+    }
+    @if (seller().contactPhone !== undefined) {
+      <dt>{{ 'Phone for buyers' | text }}</dt>
+      <dd>{{ seller().contactPhone }}</dd>
+    }
+    @if (seller().addressName !== undefined) {
+      <dt>{{ 'Address' | text }}</dt>
+      <dd>{{ seller().addressName }}</dd>
+    }
+    <dt>{{ 'City' | text }}</dt>
+    <dd>{{ seller().city }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Rating' | text }}</dt>
+    <dd>{{ seller().rating | number: { maximumFractionDigits: 1 } }} ★</dd>
+    <dt>{{ 'Reviews' | text }}</dt>
+    <dd>{{ seller().reviews | number }}</dd>
+    <dt>{{ 'Sales' | text }}</dt>
+    <dd>{{ seller().sales | number }}</dd>
+    <dt>{{ 'Usually answers within' | text }}</dt>
+    <dd>{{ seller().answersWithin | number }}</dd>
+    <dt>{{ 'Checked by us' | text }}</dt>
+    <dd>{{ (seller().verified ? 'Yes' : 'No') | text }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ words(SELLER_KIND_OPTIONS, seller().kind) | text }}</dd>
+    <dt>{{ 'Here since' | text }}</dt>
+    <dd>{{ seller().joinedAt | date }}</dd>
+  </dl>
+</details>

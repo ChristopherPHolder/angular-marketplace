@@ -1,0 +1,26 @@
+<core-page-layout page="identity/access-reviews/start-an-access-review">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start an access review"
+      intro="Ask owners to confirm or remove every right."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Reviewers have their lists."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="identity/access-reviews">{{
+          'Review campaigns' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Start the review"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

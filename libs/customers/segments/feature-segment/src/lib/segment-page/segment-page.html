@@ -1,0 +1,63 @@
+<core-page-layout
+  page="customers/segments/segment"
+  [context]="{ segmentId: id() }"
+>
+  @if (segment.hasValue()) {
+    @let shown = segment.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | segmentTitle"
+        back="customers/segments"
+        backLabel="Segments"
+      >
+        <entity-segment-label state [segment]="shown" />
+        <entity-segment-highlight summary [segment]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ segmentId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <customers-segment-page-story [segment]="shown" />
+
+      <entity-segment-inspector
+        [segment]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <customers-segment-page-facts [segment]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More segments' | text }}</h2>
+        <core-arrangement even [label]="'More segments' | text" small>
+          <entity-segment-tile
+            *coreEach="let segment of others()"
+            [segment]="segment"
+            [link]="'customers/segments/segment/' + segment.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (segment.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="segment.error()" (retry)="segment.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

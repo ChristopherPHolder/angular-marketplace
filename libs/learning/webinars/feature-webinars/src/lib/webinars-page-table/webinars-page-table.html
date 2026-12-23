@@ -1,0 +1,40 @@
+<ds-table-container [label]="'Webinars' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Booking' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="total" data-numeric>{{ 'Total' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (booking of items(); track booking.id) {
+        <tr>
+          <th scope="row">
+            <learning-webinars-page-item [booking]="booking" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-booking-label [booking]="booking" />
+          </td>
+          <td [attr.data-label]="'Total' | text" data-numeric>
+            @if (booking.total !== undefined) {
+              {{ booking.total | money }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ booking.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="booking.startsAt">{{
+              booking.startsAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

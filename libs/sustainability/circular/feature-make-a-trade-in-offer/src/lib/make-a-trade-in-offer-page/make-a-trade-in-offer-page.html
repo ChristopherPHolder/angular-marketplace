@@ -1,0 +1,29 @@
+<core-page-layout
+  page="sustainability/circular/make-a-trade-in-offer"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Make a trade-in offer"
+      intro="Put a price on something a customer wants to give back."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The offer is sent."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/circular">{{
+          'Trade-in offers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send the offer"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

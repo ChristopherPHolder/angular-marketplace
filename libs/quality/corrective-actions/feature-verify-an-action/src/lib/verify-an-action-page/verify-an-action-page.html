@@ -1,0 +1,22 @@
+<core-page-layout page="quality/corrective-actions/verify-an-action">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Verify an action"
+      intro="Look for proof that the change works."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The verification is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="quality/corrective-actions">{{
+          'Corrective actions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Verify" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

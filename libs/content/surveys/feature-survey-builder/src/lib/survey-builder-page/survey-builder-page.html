@@ -1,0 +1,24 @@
+<core-page-layout page="content/surveys/survey-builder">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Survey builder"
+      intro="Few questions get more answers than many."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The survey is ready. Open it when the questions are right."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="content/surveys">{{ 'Surveys' | text }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Create the survey"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

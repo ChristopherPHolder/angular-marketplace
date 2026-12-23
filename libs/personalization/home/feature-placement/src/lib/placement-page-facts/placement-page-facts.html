@@ -1,0 +1,28 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = segment();
+<dl>
+  <div>
+    <dt>{{ 'Who belongs to it' | text }}</dt>
+    <dd>{{ shown.match | choice: matchOptions }}</dd>
+  </div>
+  @if (shown.sizeBefore !== undefined) {
+    <div>
+      <dt>{{ 'People a month ago' | text }}</dt>
+      <dd>{{ shown.sizeBefore | number }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Looked after by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Updated' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.updatedAt">{{
+        shown.updatedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

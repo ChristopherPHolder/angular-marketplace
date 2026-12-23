@@ -1,0 +1,38 @@
+<label
+  >{{ 'Meeting point' | text }}
+  <input
+    type="search"
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+/></label>
+<ul class="places">
+  @for (place of places(); track place.name) {
+    <li class="card">
+      <h3>{{ place.name || ('Somewhere else' | text) }}</h3>
+      <meter
+        min="0"
+        [max]="bookings().length"
+        [value]="place.all.length"
+        [attr.aria-label]="place.name"
+      ></meter>
+      <span class="muted"
+        >{{ place.all.length | number }} {{ 'bookings' | text }}</span
+      >
+      <ul>
+        @for (one of place.all.slice(0, 5); track one.id) {
+          <li>
+            @if (link(); as path) {
+              <a [coreMarketLink]="path + '/' + one.id">{{
+                one | bookingTitle
+              }}</a>
+            } @else {
+              <span>{{ one | bookingTitle }}</span>
+            }
+          </li>
+        }
+      </ul>
+    </li>
+  } @empty {
+    <li class="muted">{{ 'No place fits' | text }}</li>
+  }
+</ul>

@@ -1,0 +1,22 @@
+<core-page-layout page="field-service/quotes-on-site/collect-a-signature">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Collect a signature"
+      intro="The customer agrees to the price on the spot."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The acceptance is recorded."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="field-service/quotes-on-site">{{
+          'On-site quotes' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Confirm" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

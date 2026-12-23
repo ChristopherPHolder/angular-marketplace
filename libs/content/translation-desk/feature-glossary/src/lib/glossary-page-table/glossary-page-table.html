@@ -1,0 +1,39 @@
+<ds-table-container [label]="'Glossary' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th dsSortHeader="term">{{ 'Term' | text }}</th>
+        <th dsSortHeader="german">{{ 'German' | text }}</th>
+        <th dsSortHeader="spanish">{{ 'Spanish' | text }}</th>
+        <th dsSortHeader="note">{{ 'Note' | text }}</th>
+        <th scope="col">
+          <span class="hidden">{{ 'Actions' | text }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        <tr>
+          <th scope="row">{{ row.term }}</th>
+          <td [attr.data-label]="'German' | text">{{ row.german }}</td>
+          <td [attr.data-label]="'Spanish' | text">{{ row.spanish }}</td>
+          <td [attr.data-label]="'Note' | text">{{ row.note }}</td>
+          <td>
+            @if (canEdit()) {
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: row.term }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

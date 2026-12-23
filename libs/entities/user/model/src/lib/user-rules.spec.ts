@@ -11,11 +11,9 @@ const user: User = {
   id: 'demo:1',
   status: 'active',
   name: 'Ada Field',
-  email: 'ada@mail.invalid',
   role: 'member',
   language: 'en',
   verified: false,
-  purchases: 0,
   joinedAt: '2026-03-09T12:00:00Z',
 };
 const create = (changes: Partial<User> = {}): User => ({ ...user, ...changes });

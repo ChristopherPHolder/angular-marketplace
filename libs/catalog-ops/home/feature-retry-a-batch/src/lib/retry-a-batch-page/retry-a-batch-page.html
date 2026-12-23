@@ -1,0 +1,25 @@
+<core-page-layout
+  page="catalog-ops/home/retry-a-batch"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Retry a batch"
+      intro="Run the rejected rows again after a fix."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The failed rows are running again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="catalog-ops/home">{{
+          'Catalog batches' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Retry" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,28 @@
+<core-page-layout
+  page="sustainability/packaging-footprint/record-packaging-weights"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record packaging weights"
+      intro="Note what each material weighs."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The weights are saved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="sustainability/packaging-footprint">{{
+          'Packaging materials' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the weights"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,82 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Kind' | text }}</span>
+    <select (change)="set('kind', $any($event.target).value)">
+      @for (option of BOOKING_KIND_OPTIONS; track option.value) {
+        <option
+          [value]="option.value"
+          [selected]="option.value === draft()['kind']"
+        >
+          {{ option.label | text }}
+        </option>
+      }
+    </select>
+  </label>
+  <label>
+    <span>{{ 'Starts' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['startsAt']"
+      (input)="set('startsAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Ends' | text }}</span>
+    <input
+      type="date"
+      [value]="draft()['endsAt']"
+      (input)="set('endsAt', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'People' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['people']"
+      (input)="set('people', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Total' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['total']"
+      (input)="set('total', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Deposit' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['deposit']"
+      (input)="set('deposit', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Meeting point' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['place']"
+      (input)="set('place', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Note' | text }}</span>
+    <textarea
+      rows="3"
+      [value]="draft()['note']"
+      (input)="set('note', $any($event.target).value)"
+    ></textarea>
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

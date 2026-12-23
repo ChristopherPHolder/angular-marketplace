@@ -1,0 +1,26 @@
+<core-page-layout page="seller-success/verification/submit-business-proof">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Submit business proof"
+      intro="Upload a document that proves your business."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Received. We check it within two days."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="
+            'seller-success/verification/verification-step/' + createdId()
+          "
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Submit it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,27 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+<div class="both">
+  <core-number-play
+    [fields]="fields"
+    [values]="numbers()"
+    (changed)="change($event)"
+  />
+  <div class="result" aria-live="polite">
+    <span>{{ 'What is left' | text }}</span>
+    <strong>{{ result().left | amount: 'money' }}</strong>
+    <dl>
+      <div>
+        <dt>{{ 'Selling price' | text }}</dt>
+        <dd>{{ result().value | amount: 'money' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'Cost of the repair' | text }}</dt>
+        <dd>{{ result().cost | amount: 'money' }}</dd>
+      </div>
+    </dl>
+    <p class="hint">
+      {{ 'When nothing is left, recycling is the better way.' | text }}
+    </p>
+  </div>
+</div>

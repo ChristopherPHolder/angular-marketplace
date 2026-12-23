@@ -1,0 +1,101 @@
+# contract-pricing
+
+One library with these parts. Import each by its own path, such as `@marketplace/contract-pricing/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Agree who pays what and keep the prices right (home). The routes.
+- [home/feature-price-lists](home/feature-price-lists/README.md): Agree who pays what and keep the prices right (home). The "price lists" page.
+- [home/feature-price-list](home/feature-price-list/README.md): Agree who pays what and keep the prices right (home). The "price list" page.
+- [home/feature-create-a-price-list](home/feature-create-a-price-list/README.md): Agree who pays what and keep the prices right (home). The "create a price list" page.
+- [home/feature-pricing-overview](home/feature-pricing-overview/README.md): Agree who pays what and keep the prices right (home). The "pricing overview" page.
+- [home/feature-copy-a-price-list](home/feature-copy-a-price-list/README.md): Agree who pays what and keep the prices right (home). The "copy a price list" page.
+- [home/data-access](home/data-access/README.md): Agree who pays what and keep the prices right (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Agree who pays what and keep the prices right (home). Fakes and sample data for tests.
+- [tiers/feature-shell](tiers/feature-shell/README.md): Agree who pays what and keep the prices right (tiers). The routes.
+- [tiers/feature-volume-tiers](tiers/feature-volume-tiers/README.md): Agree who pays what and keep the prices right (tiers). The "volume tiers" page.
+- [tiers/feature-tier-table](tiers/feature-tier-table/README.md): Agree who pays what and keep the prices right (tiers). The "tier table" page.
+- [tiers/feature-define-volume-tiers](tiers/feature-define-volume-tiers/README.md): Agree who pays what and keep the prices right (tiers). The "define volume tiers" page.
+- [tiers/feature-tier-uptake](tiers/feature-tier-uptake/README.md): Agree who pays what and keep the prices right (tiers). The "tier uptake" page.
+- [tiers/feature-simulate-a-tier-change](tiers/feature-simulate-a-tier-change/README.md): Agree who pays what and keep the prices right (tiers). The "simulate a tier change" page.
+- [tiers/data-access](tiers/data-access/README.md): Agree who pays what and keep the prices right (tiers). Loads, keeps and changes it.
+- [tiers/testing](tiers/testing/README.md): Agree who pays what and keep the prices right (tiers). Fakes and sample data for tests.
+- [customer-prices/feature-shell](customer-prices/feature-shell/README.md): Agree who pays what and keep the prices right (customer prices). The routes.
+- [customer-prices/feature-customer-prices](customer-prices/feature-customer-prices/README.md): Agree who pays what and keep the prices right (customer prices). The "customer prices" page.
+- [customer-prices/feature-customer-price-sheet](customer-prices/feature-customer-price-sheet/README.md): Agree who pays what and keep the prices right (customer prices). The "customer price sheet" page.
+- [customer-prices/feature-add-a-customer-price](customer-prices/feature-add-a-customer-price/README.md): Agree who pays what and keep the prices right (customer prices). The "add a customer price" page.
+- [customer-prices/feature-customer-margin](customer-prices/feature-customer-margin/README.md): Agree who pays what and keep the prices right (customer prices). The "customer margin" page.
+- [customer-prices/feature-import-customer-prices](customer-prices/feature-import-customer-prices/README.md): Agree who pays what and keep the prices right (customer prices). The "import customer prices" page.
+- [customer-prices/data-access](customer-prices/data-access/README.md): Agree who pays what and keep the prices right (customer prices). Loads, keeps and changes it.
+- [customer-prices/testing](customer-prices/testing/README.md): Agree who pays what and keep the prices right (customer prices). Fakes and sample data for tests.
+- [catalogs/feature-shell](catalogs/feature-shell/README.md): Agree who pays what and keep the prices right (catalogs). The routes.
+- [catalogs/feature-assigned-catalogs](catalogs/feature-assigned-catalogs/README.md): Agree who pays what and keep the prices right (catalogs). The "assigned catalogs" page.
+- [catalogs/feature-assigned-catalog](catalogs/feature-assigned-catalog/README.md): Agree who pays what and keep the prices right (catalogs). The "assigned catalog" page.
+- [catalogs/feature-build-an-assigned-catalog](catalogs/feature-build-an-assigned-catalog/README.md): Agree who pays what and keep the prices right (catalogs). The "build an assigned catalog" page.
+- [catalogs/feature-catalog-visibility](catalogs/feature-catalog-visibility/README.md): Agree who pays what and keep the prices right (catalogs). The "catalog visibility" page.
+- [catalogs/feature-assign-a-catalog-to-accounts](catalogs/feature-assign-a-catalog-to-accounts/README.md): Agree who pays what and keep the prices right (catalogs). The "assign a catalog to accounts" page.
+- [catalogs/data-access](catalogs/data-access/README.md): Agree who pays what and keep the prices right (catalogs). Loads, keeps and changes it.
+- [catalogs/testing](catalogs/testing/README.md): Agree who pays what and keep the prices right (catalogs). Fakes and sample data for tests.
+- [discount-agreements/feature-shell](discount-agreements/feature-shell/README.md): Agree who pays what and keep the prices right (discount agreements). The routes.
+- [discount-agreements/feature-discount-agreements](discount-agreements/feature-discount-agreements/README.md): Agree who pays what and keep the prices right (discount agreements). The "discount agreements" page.
+- [discount-agreements/feature-discount-agreement](discount-agreements/feature-discount-agreement/README.md): Agree who pays what and keep the prices right (discount agreements). The "discount agreement" page.
+- [discount-agreements/feature-draft-a-discount-agreement](discount-agreements/feature-draft-a-discount-agreement/README.md): Agree who pays what and keep the prices right (discount agreements). The "draft a discount agreement" page.
+- [discount-agreements/feature-discount-leakage](discount-agreements/feature-discount-leakage/README.md): Agree who pays what and keep the prices right (discount agreements). The "discount leakage" page.
+- [discount-agreements/feature-amend-a-discount](discount-agreements/feature-amend-a-discount/README.md): Agree who pays what and keep the prices right (discount agreements). The "amend a discount" page.
+- [discount-agreements/data-access](discount-agreements/data-access/README.md): Agree who pays what and keep the prices right (discount agreements). Loads, keeps and changes it.
+- [discount-agreements/testing](discount-agreements/testing/README.md): Agree who pays what and keep the prices right (discount agreements). Fakes and sample data for tests.
+- [rebates/feature-shell](rebates/feature-shell/README.md): Agree who pays what and keep the prices right (rebates). The routes.
+- [rebates/feature-rebate-programs](rebates/feature-rebate-programs/README.md): Agree who pays what and keep the prices right (rebates). The "rebate programs" page.
+- [rebates/feature-rebate-program](rebates/feature-rebate-program/README.md): Agree who pays what and keep the prices right (rebates). The "rebate program" page.
+- [rebates/feature-set-up-a-rebate](rebates/feature-set-up-a-rebate/README.md): Agree who pays what and keep the prices right (rebates). The "set up a rebate" page.
+- [rebates/feature-rebate-accruals](rebates/feature-rebate-accruals/README.md): Agree who pays what and keep the prices right (rebates). The "rebate accruals" page.
+- [rebates/feature-settle-a-rebate](rebates/feature-settle-a-rebate/README.md): Agree who pays what and keep the prices right (rebates). The "settle a rebate" page.
+- [rebates/data-access](rebates/data-access/README.md): Agree who pays what and keep the prices right (rebates). Loads, keeps and changes it.
+- [rebates/testing](rebates/testing/README.md): Agree who pays what and keep the prices right (rebates). Fakes and sample data for tests.
+- [price-floors/feature-shell](price-floors/feature-shell/README.md): Agree who pays what and keep the prices right (price floors). The routes.
+- [price-floors/feature-price-floors](price-floors/feature-price-floors/README.md): Agree who pays what and keep the prices right (price floors). The "price floors" page.
+- [price-floors/feature-price-floor](price-floors/feature-price-floor/README.md): Agree who pays what and keep the prices right (price floors). The "price floor" page.
+- [price-floors/feature-set-a-price-floor](price-floors/feature-set-a-price-floor/README.md): Agree who pays what and keep the prices right (price floors). The "set a price floor" page.
+- [price-floors/feature-floor-breaches](price-floors/feature-floor-breaches/README.md): Agree who pays what and keep the prices right (price floors). The "floor breaches" page.
+- [price-floors/feature-request-a-floor-exception](price-floors/feature-request-a-floor-exception/README.md): Agree who pays what and keep the prices right (price floors). The "request a floor exception" page.
+- [price-floors/data-access](price-floors/data-access/README.md): Agree who pays what and keep the prices right (price floors). Loads, keeps and changes it.
+- [price-floors/testing](price-floors/testing/README.md): Agree who pays what and keep the prices right (price floors). Fakes and sample data for tests.
+- [price-changes/feature-shell](price-changes/feature-shell/README.md): Agree who pays what and keep the prices right (price changes). The routes.
+- [price-changes/feature-planned-price-changes](price-changes/feature-planned-price-changes/README.md): Agree who pays what and keep the prices right (price changes). The "planned price changes" page.
+- [price-changes/feature-price-change](price-changes/feature-price-change/README.md): Agree who pays what and keep the prices right (price changes). The "price change" page.
+- [price-changes/feature-schedule-a-price-change](price-changes/feature-schedule-a-price-change/README.md): Agree who pays what and keep the prices right (price changes). The "schedule a price change" page.
+- [price-changes/feature-change-impact](price-changes/feature-change-impact/README.md): Agree who pays what and keep the prices right (price changes). The "change impact" page.
+- [price-changes/feature-approve-a-price-change](price-changes/feature-approve-a-price-change/README.md): Agree who pays what and keep the prices right (price changes). The "approve a price change" page.
+- [price-changes/data-access](price-changes/data-access/README.md): Agree who pays what and keep the prices right (price changes). Loads, keeps and changes it.
+- [price-changes/testing](price-changes/testing/README.md): Agree who pays what and keep the prices right (price changes). Fakes and sample data for tests.
+- [currencies/feature-shell](currencies/feature-shell/README.md): Agree who pays what and keep the prices right (currencies). The routes.
+- [currencies/feature-currency-price-books](currencies/feature-currency-price-books/README.md): Agree who pays what and keep the prices right (currencies). The "currency price books" page.
+- [currencies/feature-currency-price-book](currencies/feature-currency-price-book/README.md): Agree who pays what and keep the prices right (currencies). The "currency price book" page.
+- [currencies/feature-add-a-currency-price-book](currencies/feature-add-a-currency-price-book/README.md): Agree who pays what and keep the prices right (currencies). The "add a currency price book" page.
+- [currencies/feature-exchange-exposure](currencies/feature-exchange-exposure/README.md): Agree who pays what and keep the prices right (currencies). The "exchange exposure" page.
+- [currencies/feature-set-rounding-rules](currencies/feature-set-rounding-rules/README.md): Agree who pays what and keep the prices right (currencies). The "set rounding rules" page.
+- [currencies/data-access](currencies/data-access/README.md): Agree who pays what and keep the prices right (currencies). Loads, keeps and changes it.
+- [currencies/testing](currencies/testing/README.md): Agree who pays what and keep the prices right (currencies). Fakes and sample data for tests.
+- [cost-inputs/feature-shell](cost-inputs/feature-shell/README.md): Agree who pays what and keep the prices right (cost inputs). The routes.
+- [cost-inputs/feature-cost-records](cost-inputs/feature-cost-records/README.md): Agree who pays what and keep the prices right (cost inputs). The "cost records" page.
+- [cost-inputs/feature-cost-record](cost-inputs/feature-cost-record/README.md): Agree who pays what and keep the prices right (cost inputs). The "cost record" page.
+- [cost-inputs/feature-update-costs](cost-inputs/feature-update-costs/README.md): Agree who pays what and keep the prices right (cost inputs). The "update costs" page.
+- [cost-inputs/feature-margin-by-item](cost-inputs/feature-margin-by-item/README.md): Agree who pays what and keep the prices right (cost inputs). The "margin by item" page.
+- [cost-inputs/feature-upload-a-cost-file](cost-inputs/feature-upload-a-cost-file/README.md): Agree who pays what and keep the prices right (cost inputs). The "upload a cost file" page.
+- [cost-inputs/data-access](cost-inputs/data-access/README.md): Agree who pays what and keep the prices right (cost inputs). Loads, keeps and changes it.
+- [cost-inputs/testing](cost-inputs/testing/README.md): Agree who pays what and keep the prices right (cost inputs). Fakes and sample data for tests.
+- [competitor-watch/feature-shell](competitor-watch/feature-shell/README.md): Agree who pays what and keep the prices right (competitor watch). The routes.
+- [competitor-watch/feature-tracked-competitor-prices](competitor-watch/feature-tracked-competitor-prices/README.md): Agree who pays what and keep the prices right (competitor watch). The "tracked competitor prices" page.
+- [competitor-watch/feature-competitor-offer](competitor-watch/feature-competitor-offer/README.md): Agree who pays what and keep the prices right (competitor watch). The "competitor offer" page.
+- [competitor-watch/feature-track-a-competitor-price](competitor-watch/feature-track-a-competitor-price/README.md): Agree who pays what and keep the prices right (competitor watch). The "track a competitor price" page.
+- [competitor-watch/feature-price-position](competitor-watch/feature-price-position/README.md): Agree who pays what and keep the prices right (competitor watch). The "price position" page.
+- [competitor-watch/feature-set-a-matching-rule](competitor-watch/feature-set-a-matching-rule/README.md): Agree who pays what and keep the prices right (competitor watch). The "set a matching rule" page.
+- [competitor-watch/data-access](competitor-watch/data-access/README.md): Agree who pays what and keep the prices right (competitor watch). Loads, keeps and changes it.
+- [competitor-watch/testing](competitor-watch/testing/README.md): Agree who pays what and keep the prices right (competitor watch). Fakes and sample data for tests.
+- [promotion-budgets/feature-shell](promotion-budgets/feature-shell/README.md): Agree who pays what and keep the prices right (promotion budgets). The routes.
+- [promotion-budgets/feature-promotion-budgets](promotion-budgets/feature-promotion-budgets/README.md): Agree who pays what and keep the prices right (promotion budgets). The "promotion budgets" page.
+- [promotion-budgets/feature-promotion-budget](promotion-budgets/feature-promotion-budget/README.md): Agree who pays what and keep the prices right (promotion budgets). The "promotion budget" page.
+- [promotion-budgets/feature-open-a-promotion-budget](promotion-budgets/feature-open-a-promotion-budget/README.md): Agree who pays what and keep the prices right (promotion budgets). The "open a promotion budget" page.
+- [promotion-budgets/feature-budget-burn](promotion-budgets/feature-budget-burn/README.md): Agree who pays what and keep the prices right (promotion budgets). The "budget burn" page.
+- [promotion-budgets/feature-move-promotion-money](promotion-budgets/feature-move-promotion-money/README.md): Agree who pays what and keep the prices right (promotion budgets). The "move promotion money" page.
+- [promotion-budgets/data-access](promotion-budgets/data-access/README.md): Agree who pays what and keep the prices right (promotion budgets). Loads, keeps and changes it.
+- [promotion-budgets/testing](promotion-budgets/testing/README.md): Agree who pays what and keep the prices right (promotion budgets). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

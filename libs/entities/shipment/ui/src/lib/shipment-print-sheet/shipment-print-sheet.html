@@ -1,0 +1,57 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Delivery' | text }} · {{ shipment().id }}</p>
+    <h2>{{ shipment() | shipmentTitle }}</h2>
+    <entity-shipment-label [shipment]="shipment()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Tracking number' | text }}</th>
+        <td>{{ shipment().trackingNumber }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Carrier' | text }}</th>
+        <td>{{ shipment().carrier }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Direction' | text }}</th>
+        <td>
+          {{ words(SHIPMENT_DIRECTION_OPTIONS, shipment().direction) | text }}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Weight' | text }}</th>
+        <td>{{ shipment().weight | number }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Parcels' | text }}</th>
+        <td>{{ shipment().parcels | number }}</td>
+      </tr>
+      @if (shipment().cost !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Cost' | text }}</th>
+          <td>{{ shipment().cost | money }}</td>
+        </tr>
+      }
+      @if (shipment().sentAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Sent' | text }}</th>
+          <td>{{ shipment().sentAt | date }}</td>
+        </tr>
+      }
+      @if (shipment().expectedAt !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Arrives' | text }}</th>
+          <td>{{ shipment().expectedAt | date }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

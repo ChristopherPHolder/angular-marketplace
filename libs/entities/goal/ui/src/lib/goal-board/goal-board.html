@@ -1,0 +1,35 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | goalTitle
+                }}</a>
+              } @else {
+                <span>{{ one | goalTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.target | number }}</span>
+            <span class="muted"
+              >{{ 'Until' | text }}: {{ one.dueAt | date }}</span
+            >
+            <span class="muted"
+              >{{ 'So far' | text }}: {{ one.current | number }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No goals here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

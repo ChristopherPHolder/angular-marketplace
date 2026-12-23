@@ -1,0 +1,22 @@
+<core-page-layout page="integrations/sync-jobs/replay-a-run">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Replay a run"
+      intro="After a fix, send the same data once more."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The run is queued again."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/sync-jobs">{{
+          'Sync runs' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Replay it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

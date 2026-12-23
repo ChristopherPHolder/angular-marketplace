@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ absence() | absenceTitle }}</a>
+  } @else {
+    <span>{{ absence() | absenceTitle }}</span>
+  }
+  <span class="subtitle">{{ absence().userName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'First day' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="absence().from">{{ absence().from | date }}</time>
+    </dd>
+  </div>
+  @let standInNameValue = absence().standInName;
+  @if (standInNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Stands in' | text }}</dt>
+      <dd>{{ standInNameValue }}</dd>
+    </div>
+  }
+</dl>
+<div class="end">
+  <entity-absence-label [absence]="absence()" />
+</div>
+<ng-content select="[slot=actions]" />

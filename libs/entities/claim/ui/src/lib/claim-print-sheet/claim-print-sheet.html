@@ -1,0 +1,50 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Claim' | text }} · {{ claim().id }}</p>
+    <h2>{{ claim() | claimTitle }}</h2>
+    <entity-claim-label [claim]="claim()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'What is wrong' | text }}</th>
+        <td>{{ claim().subject }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Reason' | text }}</th>
+        <td>{{ words(CLAIM_REASON_OPTIONS, claim().reason) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'What they want' | text }}</th>
+        <td>{{ words(CLAIM_WISH_OPTIONS, claim().wish) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Amount' | text }}</th>
+        <td>{{ claim().amount | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Opened' | text }}</th>
+        <td>{{ claim().openedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Answer until' | text }}</th>
+        <td>{{ claim().answerBy | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <section>
+    <h3>{{ 'What happened' | text }}</h3>
+    <p>{{ claim().description }}</p>
+  </section>
+  @if (claim().decision !== undefined) {
+    <section>
+      <h3>{{ 'Decision' | text }}</h3>
+      <p>{{ claim().decision }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

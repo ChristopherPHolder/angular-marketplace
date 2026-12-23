@@ -1,0 +1,44 @@
+<span class="mark icon"><ds-icon name="settings" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ repair() | repairTitle }}</a>
+  } @else {
+    <span>{{ repair() | repairTitle }}</span>
+  }
+  <span class="subtitle">{{ repair().userName }}</span>
+</div>
+<dl>
+  @let itemNameValue = repair().itemName;
+  @if (itemNameValue !== undefined) {
+    <div>
+      <dt>{{ 'Item' | text }}</dt>
+      <dd>{{ itemNameValue }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Promised for' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="repair().promisedAt">{{
+        repair().promisedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Under warranty' | text }}</dt>
+    <dd>
+      <ds-icon
+        [name]="repair().warranty ? 'check' : 'minus'"
+        [size]="18"
+        [label]="(repair().warranty ? 'Yes' : 'No') | text"
+      />
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  @let estimateValue = repair().estimate;
+  @if (estimateValue !== undefined) {
+    <strong>{{ estimateValue | money }}</strong>
+  }
+  <entity-repair-label [repair]="repair()" />
+</div>
+<ng-content select="[slot=actions]" />

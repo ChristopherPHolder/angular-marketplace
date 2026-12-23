@@ -1,0 +1,33 @@
+@if (purchaseOrders.hasValue()) {
+  @if (!purchaseOrders.value().items.length) {
+    <ds-empty-state
+      [heading]="'No deliveries are expected' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('table') {
+        <warehouse-arrivals-today-table
+          [options]="options"
+          [purchaseOrders]="purchaseOrders.value().items"
+        />
+      }
+      @default {
+        <warehouse-arrivals-today-compact-rows
+          [options]="options"
+          [purchaseOrders]="purchaseOrders.value().items"
+        />
+      }
+    }
+  }
+} @else if (purchaseOrders.error()) {
+  <core-error-message
+    message="We couldn’t load the purchase orders"
+    (retry)="purchaseOrders.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

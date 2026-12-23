@@ -1,0 +1,52 @@
+<core-page-layout
+  page="catalog-ops/feeds/product-feed"
+  [context]="{ syncRunId: id() }"
+>
+  @if (syncRun.hasValue()) {
+    @let shown = syncRun.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | syncRunTitle"
+        back="catalog-ops/feeds"
+        backLabel="Product feeds"
+      >
+        <entity-sync-run-label state [syncRun]="shown" />
+        <entity-sync-run-highlight summary [syncRun]="shown" />
+
+        <core-actions-menu [params]="{ syncRunId: shown.id }" />
+      </core-record-heading>
+    </ng-template>
+    <ng-template coreSlot="main">
+      <catalog-ops-product-feed-page-story [syncRun]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-sync-run-inspector [syncRun]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <catalog-ops-product-feed-page-facts [syncRun]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More sync runs' | text }}</h2>
+        <core-arrangement even [label]="'More sync runs' | text">
+          <entity-sync-run-card
+            *coreEach="let syncRun of others()"
+            [syncRun]="syncRun"
+            [link]="'catalog-ops/feeds/product-feed/' + syncRun.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (syncRun.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="syncRun.error()" (retry)="syncRun.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

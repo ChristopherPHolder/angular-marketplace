@@ -1,0 +1,24 @@
+<core-page-layout
+  page="planning/supplier-collaboration/record-a-supplier-commitment"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Record a supplier commitment"
+      intro="Note what a supplier agreed to deliver."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The commitment is on record."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/supplier-collaboration">{{
+          'Shared forecasts' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Record it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

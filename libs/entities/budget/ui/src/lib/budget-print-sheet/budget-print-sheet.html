@@ -1,0 +1,51 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Budget' | text }} · {{ budget().id }}</p>
+    <h2>{{ budget() | budgetTitle }}</h2>
+    <entity-budget-label [budget]="budget()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ budget().title }}</td>
+      </tr>
+      @if (budget().team !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Team' | text }}</th>
+          <td>{{ budget().team }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Per' | text }}</th>
+        <td>{{ words(BUDGET_PERIOD_OPTIONS, budget().period) | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Budget' | text }}</th>
+        <td>{{ budget().amount | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Spent' | text }}</th>
+        <td>{{ budget().spent | money }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Warn at' | text }}</th>
+        <td>{{ budget().warnAt | number }} %</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'From' | text }}</th>
+        <td>{{ budget().startsAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Until' | text }}</th>
+        <td>{{ budget().endsAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

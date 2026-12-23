@@ -1,0 +1,77 @@
+<form (submit)="save($event)">
+  <label>
+    <span>{{ 'Name' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['name']"
+      (input)="set('name', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Street and number' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['street']"
+      (input)="set('street', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Postal code' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['postalCode']"
+      (input)="set('postalCode', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'City' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['city']"
+      (input)="set('city', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Country' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['country']"
+      (input)="set('country', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Phone' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['phone']"
+      (input)="set('phone', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Time zone' | text }}</span>
+    <input
+      type="text"
+      [value]="draft()['timeZone']"
+      (input)="set('timeZone', $any($event.target).value)"
+    />
+  </label>
+  <label>
+    <span>{{ 'Square meters' | text }}</span>
+    <input
+      type="number"
+      [value]="draft()['area']"
+      (input)="set('area', $any($event.target).valueAsNumber)"
+    />
+  </label>
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

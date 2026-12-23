@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ReviewDraft } from '@marketplace/entities/review/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoReviewSource } from './create-demo-review-source';
 

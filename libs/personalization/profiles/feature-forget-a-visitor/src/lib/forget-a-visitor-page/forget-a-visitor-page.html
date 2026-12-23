@@ -1,0 +1,25 @@
+<core-page-layout
+  page="personalization/profiles/forget-a-visitor"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Forget a visitor"
+      intro="The right to be forgotten, carried out in full."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Their profile is being erased. We confirm when it is done."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="personalization/profiles">{{
+          'Visitor profiles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Forget them" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -5,6 +5,7 @@ import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { useMarket } from '@marketplace/core/configuration/testing';
 import { DateDisplay } from './date-display/date-display';
+import { DateCardLabel } from './date-card-label/date-card-label';
 import { DateFilter } from './date-filter/date-filter';
 import { DateFormInput } from './date-form-input/date-form-input';
 import { DateComparisonCell } from './date-comparison-cell/date-comparison-cell';
@@ -40,6 +41,7 @@ describe('fields/date', () => {
   );
 
   it.each([
+    ['card label', DateCardLabel, '2026-03-09', 'Mar 9, 2026'],
     ['table cell', DateTableCell, '2026-03-09', 'Mar 9, 2026'],
     ['comparison cell', DateComparisonCell, '2026-03-09', 'Mar 9, 2026'],
   ])(

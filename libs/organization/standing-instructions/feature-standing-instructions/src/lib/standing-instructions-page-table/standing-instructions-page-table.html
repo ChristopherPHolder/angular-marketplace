@@ -1,0 +1,42 @@
+<ds-table-container [label]="'Standing instructions' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Document' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="amount" data-numeric>{{ 'Amount' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th dsSortHeader="updatedAt">{{ 'Updated' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (document of items(); track document.id) {
+        <tr>
+          <th scope="row">
+            <organization-standing-instructions-page-item
+              [document]="document"
+            />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-document-label [document]="document" />
+          </td>
+          <td [attr.data-label]="'Amount' | text" data-numeric>
+            @if (document.amount !== undefined) {
+              {{ document.amount | money }}
+            } @else {
+              –
+            }
+          </td>
+          <td [attr.data-label]="'Kind' | text">
+            {{ document.kind | choice: kindOptions }}
+          </td>
+          <td [attr.data-label]="'Updated' | text">
+            <time [attr.datetime]="document.updatedAt">{{
+              document.updatedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

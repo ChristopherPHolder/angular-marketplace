@@ -1,0 +1,30 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'It hasn’t been tested against others' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-breakdown-table
+      hideLabel
+      hideShares
+      [label]="options.title"
+      partLabel="Model"
+      valueLabel="Points"
+      [parts]="entries()"
+      [format]="{ maximumFractionDigits: 1 }"
+    />
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

@@ -1,0 +1,3 @@
+export type { FloorPlanOptions } from './lib/floor-plan-options';
+export * from './lib/floor-plan-widget/floor-plan-widget';
+export * from './lib/floor-plan-settings';

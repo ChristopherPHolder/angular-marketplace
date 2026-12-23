@@ -1,0 +1,25 @@
+<core-page-layout
+  page="helpdesk/knowledge/flag-an-outdated-article"
+  [context]="{ caseId: caseId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Flag an outdated article"
+      intro="Tell the editors that a text is no longer right."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. An editor will look."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="helpdesk/knowledge">{{
+          'Knowledge articles' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Flag it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

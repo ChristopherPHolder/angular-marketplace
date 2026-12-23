@@ -7,7 +7,6 @@ import {
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
-import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
@@ -34,7 +33,6 @@ export function provideHandoverFakes(
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions: [] }),
-    provideBrowserStorageFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {

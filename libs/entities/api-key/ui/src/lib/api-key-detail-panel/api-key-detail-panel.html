@@ -1,0 +1,60 @@
+<h3>{{ apiKey() | apiKeyTitle }}</h3>
+<p class="muted">
+  {{ apiKey().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+<details open>
+  <summary>{{ 'About' | text }}</summary>
+  <dl>
+    <dt>{{ 'Name' | text }}</dt>
+    <dd>{{ apiKey().name }}</dd>
+    <dt>{{ 'Belongs to' | text }}</dt>
+    <dd>{{ apiKey().ownerName }}</dd>
+    @if (apiKey().appName !== undefined) {
+      <dt>{{ 'App' | text }}</dt>
+      <dd>{{ apiKey().appName }}</dd>
+    }
+    <dt>{{ 'Looks like' | text }}</dt>
+    <dd>{{ apiKey().hint }}</dd>
+    <dt>{{ 'What it may do' | text }}</dt>
+    <dd>
+      @for (word of apiKey().scopes; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+    <dt>{{ 'Only from' | text }}</dt>
+    <dd>
+      @for (word of apiKey().addresses; track $index) {
+        <span class="chip">{{ word }}</span>
+      }
+    </dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Numbers' | text }}</summary>
+  <dl>
+    <dt>{{ 'Most requests in a minute' | text }}</dt>
+    <dd>{{ apiKey().requestsPerMinute | number }}</dd>
+    <dt>{{ 'Requests this month' | text }}</dt>
+    <dd>{{ apiKey().requests | number }}</dd>
+  </dl>
+</details>
+<details>
+  <summary>{{ 'Kind and dates' | text }}</summary>
+  <dl>
+    <dt>{{ 'For' | text }}</dt>
+    <dd>{{ words(API_KEY_MODE_OPTIONS, apiKey().mode) | text }}</dd>
+    <dt>{{ 'Made' | text }}</dt>
+    <dd>{{ apiKey().createdAt | date }}</dd>
+    @if (apiKey().expiresAt !== undefined) {
+      <dt>{{ 'Valid until' | text }}</dt>
+      <dd>{{ apiKey().expiresAt | date }}</dd>
+    }
+    @if (apiKey().lastUsedAt !== undefined) {
+      <dt>{{ 'Last used' | text }}</dt>
+      <dd>{{ apiKey().lastUsedAt | date }}</dd>
+    }
+  </dl>
+</details>

@@ -1,0 +1,36 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      <p class="muted">{{ column.sum | number }}</p>
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | policyTitle
+                }}</a>
+              } @else {
+                <span>{{ one | policyTitle }}</span>
+              }
+            </strong>
+            <span class="amount">{{ one.version | number }}</span>
+            <span class="muted"
+              >{{ 'Area' | text }}:
+              {{ words(POLICY_AREA_OPTIONS, one.area) | text }}</span
+            >
+            <span class="muted"
+              >{{ 'Applies from' | text }}: {{ one.effectiveAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No policies here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

@@ -1,0 +1,26 @@
+<core-page-layout page="integrations/events-stream/filter-a-subscription">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Filter a subscription"
+      intro="Less noise for the receiver."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Only matching events are sent from now on."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="integrations/events-stream">{{
+          'Event types' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Apply the filter"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

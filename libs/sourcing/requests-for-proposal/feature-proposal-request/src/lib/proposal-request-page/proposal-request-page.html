@@ -1,0 +1,68 @@
+<core-page-layout
+  page="sourcing/requests-for-proposal/proposal-request"
+  [context]="{ quoteId: id() }"
+>
+  @if (quote.hasValue()) {
+    @let shown = quote.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | quoteTitle"
+        back="sourcing/requests-for-proposal"
+        backLabel="Proposal requests"
+      >
+        <entity-quote-label state [quote]="shown" />
+        <entity-quote-highlight summary [quote]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ quoteId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <sourcing-proposal-request-page-story [quote]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-quote-inspector
+        [quote]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <sourcing-proposal-request-page-facts [quote]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More quotes' | text }}</h2>
+        <core-arrangement even [label]="'More quotes' | text" small>
+          <entity-quote-tile
+            *coreEach="let quote of others()"
+            [quote]="quote"
+            [link]="
+              'sourcing/requests-for-proposal/proposal-request/' + quote.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (quote.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="quote.error()" (retry)="quote.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

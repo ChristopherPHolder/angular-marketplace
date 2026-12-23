@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Sync runs' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Sync run' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Direction' | text }}</th>
+        <th dsSortHeader="startedAt">{{ 'Started' | text }}</th>
+        <th dsSortHeader="read" data-numeric>{{ 'Read' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (syncRun of items(); track syncRun.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(syncRun.id)"
+              [label]="syncRun | syncRunTitle"
+              (checkedChange)="choose(syncRun.id)"
+            />
+          </td>
+          <th scope="row">
+            <integrations-sync-runs-page-item [syncRun]="syncRun" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-sync-run-label [syncRun]="syncRun" />
+          </td>
+          <td [attr.data-label]="'Direction' | text">
+            {{ syncRun.direction | choice: directionOptions }}
+          </td>
+          <td [attr.data-label]="'Started' | text">
+            <time [attr.datetime]="syncRun.startedAt">{{
+              syncRun.startedAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Read' | text" data-numeric>
+            {{ syncRun.read | number }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

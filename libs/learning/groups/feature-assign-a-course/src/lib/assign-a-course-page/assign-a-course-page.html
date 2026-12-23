@@ -1,0 +1,25 @@
+<core-page-layout
+  page="learning/groups/assign-a-course"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Assign a course"
+      intro="Pick the course, the people and the last day."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is assigned. They get a message with the date."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="learning/groups">{{
+          'Learning groups' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Assign it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

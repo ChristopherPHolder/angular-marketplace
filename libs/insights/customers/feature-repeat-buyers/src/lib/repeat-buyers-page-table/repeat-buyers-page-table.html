@@ -27,7 +27,11 @@
             }}</time>
           </td>
           <td [attr.data-label]="'Purchases' | text" data-numeric>
-            {{ user.purchases | number }}
+            @if (user.purchases !== undefined) {
+              {{ user.purchases | number }}
+            } @else {
+              –
+            }
           </td>
         </tr>
       }

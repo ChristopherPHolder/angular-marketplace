@@ -1,0 +1,44 @@
+<core-page-layout page="contract-pricing/promotion-budgets/budget-burn">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Budget burn"
+      intro="How fast each budget is being spent."
+    />
+    <ds-stat-group divided>
+      <ds-stat [label]="'Promotions' | text" [value]="total() ?? 0 | number" />
+    </ds-stat-group>
+    @if (promotions.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (promotions.value().items.length) {
+        <core-arrangement even [label]="'The newest' | text">
+          <entity-promotion-card
+            *coreEach="let promotion of promotions.value().items"
+            [promotion]="promotion"
+          />
+        </core-arrangement>
+      } @else {
+        <ds-empty-state
+          icon="gift"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (promotions.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="promotions.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+    <section>
+      <h2>{{ 'Pace' | text }}</h2>
+      <p>
+        {{ 'Spending most of a budget early leaves the season thin.' | text }}
+      </p>
+    </section>
+    <core-page-links [links]="links" />
+  </ng-template>
+</core-page-layout>

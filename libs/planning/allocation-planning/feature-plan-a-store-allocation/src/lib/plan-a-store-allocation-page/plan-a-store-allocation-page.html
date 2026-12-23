@@ -1,0 +1,22 @@
+<core-page-layout page="planning/allocation-planning/plan-a-store-allocation">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Plan a store allocation"
+      intro="Split a delivery between shops."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The allocation is planned."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/allocation-planning">{{
+          'Store allocations' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Plan it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,27 @@
+<core-page-layout
+  page="community/forums/start-a-thread"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start a thread"
+      intro="Look first whether somebody asked it before."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="It is up. We tell you when somebody answers."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'community/forums/thread/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Post it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

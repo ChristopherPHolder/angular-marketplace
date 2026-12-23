@@ -1,0 +1,63 @@
+<core-page-layout
+  page="recurring/memberships/member-tier"
+  [context]="{ planId: id() }"
+>
+  @if (plan.hasValue()) {
+    @let shown = plan.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | planTitle"
+        back="recurring/memberships"
+        backLabel="Member tiers"
+      >
+        <entity-plan-label state [plan]="shown" />
+        <entity-plan-highlight summary [plan]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ planId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <recurring-member-tier-page-story [plan]="shown" />
+
+      <entity-plan-inspector
+        [plan]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <recurring-member-tier-page-facts [plan]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More plans' | text }}</h2>
+        <core-arrangement even [label]="'More plans' | text" small>
+          <entity-plan-tile
+            *coreEach="let plan of others()"
+            [plan]="plan"
+            [link]="'recurring/memberships/member-tier/' + plan.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (plan.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="plan.error()" (retry)="plan.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

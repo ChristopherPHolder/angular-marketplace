@@ -1,0 +1,108 @@
+<fieldset>
+  <legend>{{ 'Choose up to four certificates' | text }}</legend>
+  @for (one of certificates(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ one | certificateTitle }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'Certificate' | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | certificateTitle
+                }}</a>
+              } @else {
+                <span>{{ one | certificateTitle }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (!onlyDifferent() || differs('kind')) {
+          <tr>
+            <th scope="row">{{ 'Kind' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ words(CERTIFICATE_KIND_OPTIONS, one.kind) | text }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('issuedAt')) {
+          <tr>
+            <th scope="row">{{ 'Issued' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.issuedAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('expiresAt')) {
+          <tr>
+            <th scope="row">{{ 'Expires' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.expiresAt | date }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('title')) {
+          <tr>
+            <th scope="row">{{ 'Title' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.title }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('holder')) {
+          <tr>
+            <th scope="row">{{ 'Issued to' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.holder }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('issuer')) {
+          <tr>
+            <th scope="row">{{ 'Issued by' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>{{ one.issuer }}</td>
+            }
+          </tr>
+        }
+        @if (!onlyDifferent() || differs('fileName')) {
+          <tr>
+            <th scope="row">{{ 'File' | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td>
+                @if (one.fileName !== undefined) {
+                  {{ one.fileName }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

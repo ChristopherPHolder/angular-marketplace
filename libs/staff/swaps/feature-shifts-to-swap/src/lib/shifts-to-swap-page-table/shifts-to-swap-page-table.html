@@ -1,0 +1,54 @@
+<ds-table-container [label]="'Shifts to swap' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Shift' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th scope="col">{{ 'Team' | text }}</th>
+        <th dsSortHeader="startsAt">{{ 'Starts' | text }}</th>
+        <th dsSortHeader="breakMinutes" data-numeric>{{ 'Break' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (shift of items(); track shift.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(shift.id)"
+              [label]="shift | shiftTitle"
+              (checkedChange)="choose(shift.id)"
+            />
+          </td>
+          <th scope="row">
+            <staff-shifts-to-swap-page-item [shift]="shift" />
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-shift-label [shift]="shift" />
+          </td>
+          <td [attr.data-label]="'Team' | text">
+            {{ shift.team | choice: teamOptions }}
+          </td>
+          <td [attr.data-label]="'Starts' | text">
+            <time [attr.datetime]="shift.startsAt">{{
+              shift.startsAt | date
+            }}</time>
+          </td>
+          <td [attr.data-label]="'Break' | text" data-numeric>
+            {{
+              shift.breakMinutes
+                | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+            }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

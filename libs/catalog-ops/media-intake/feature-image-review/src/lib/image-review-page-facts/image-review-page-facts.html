@@ -1,0 +1,73 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = mediaAsset();
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>{{ shown.kind | choice: kindOptions }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Address' | text }}</dt>
+    <dd>{{ shown.address }}</dd>
+  </div>
+  @if (shown.alt) {
+    <div>
+      <dt>{{ 'Description' | text }}</dt>
+      <dd>{{ shown.alt }}</dd>
+    </div>
+  }
+  @if (shown.credit) {
+    <div>
+      <dt>{{ 'Made by' | text }}</dt>
+      <dd>{{ shown.credit }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Folder' | text }}</dt>
+    <dd>{{ shown.folder }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Size' | text }}</dt>
+    <dd>
+      {{
+        shown.bytes
+          | number: { style: 'unit', unit: 'byte', unitDisplay: 'long' }
+      }}
+    </dd>
+  </div>
+  @if (shown.clipStart !== undefined) {
+    <div>
+      <dt>{{ 'Starts at' | text }}</dt>
+      <dd>
+        {{
+          shown.clipStart
+            | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.clipEnd !== undefined) {
+    <div>
+      <dt>{{ 'Stops at' | text }}</dt>
+      <dd>
+        {{
+          shown.clipEnd
+            | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
+        }}
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Uploaded by' | text }}</dt>
+    <dd>
+      <span>{{ shown.ownerName }}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Uploaded' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.uploadedAt">{{
+        shown.uploadedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

@@ -1,0 +1,56 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Stores' | text
+      }}
+      ·
+      {{
+        stores().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Store' | text }}</th>
+        <th scope="col">{{ 'Square meters' | text }}</th>
+        <th scope="col">{{ 'Open since' | text }}</th>
+        <th scope="col">{{ 'Name' | text }}</th>
+        <th scope="col">{{ 'Street and number' | text }}</th>
+        <th scope="col">{{ 'Postal code' | text }}</th>
+        <th scope="col">{{ 'City' | text }}</th>
+        <th scope="col">{{ 'Country' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of stores(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | storeTitle }}</th>
+          <td>{{ one.area | number }}</td>
+          <td>
+            @if (one.openedAt !== undefined) {
+              {{ one.openedAt | date }}
+            }
+          </td>
+          <td>{{ one.name }}</td>
+          <td>{{ one.street }}</td>
+          <td>{{ one.postalCode }}</td>
+          <td>{{ one.city }}</td>
+          <td>{{ one.country }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">{{ 'Together' | text }}</th>
+        <td>{{ sums().area | number }}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

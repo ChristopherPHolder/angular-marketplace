@@ -1,6 +1,7 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ClaimDraft } from '@marketplace/entities/claim/model';
+
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoClaimSource } from './create-demo-claim-source';
 

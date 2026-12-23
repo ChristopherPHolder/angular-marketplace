@@ -1,0 +1,47 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state
+      [heading]="'It comes in one version only' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @switch (design) {
+      @case ('tiles') {
+        <product-option-picker-tiles
+          [options]="options"
+          [choices]="choices()"
+          [chosen]="chosen()"
+          (picked)="pick($event)"
+        />
+      }
+      @default {
+        <product-option-picker-list
+          [options]="options"
+          [choices]="choices()"
+          [chosen]="chosen()"
+          (picked)="pick($event)"
+        />
+      }
+    }
+    <p class="next">
+      <a
+        dsButton
+        coreMarketLink="purchase/checkout"
+        [marketLinkParams]="{ listingId: listingId ?? '', choice: chosen() }"
+        >{{ 'Go on with this version' | text }}</a
+      >
+    </p>
+  }
+} @else if (listing.error()) {
+  <core-error-message
+    message="We couldn’t load this listing"
+    (retry)="listing.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

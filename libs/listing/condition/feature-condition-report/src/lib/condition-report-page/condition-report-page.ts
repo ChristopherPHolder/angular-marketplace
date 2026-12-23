@@ -1,18 +1,22 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  Listing,
   listingPrice,
   listingTitle,
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
   ListingFacts,
+  ListingInspector,
   ListingLabel,
   ListingPictures,
   ListingStory,
@@ -26,11 +30,13 @@ import { ConditionStore } from '@marketplace/listing/condition/data-access';
   selector: 'listing-condition-report-page',
   imports: [
     ActionsMenu,
+    Alert,
+    ListingCollection,
     ListingFacts,
+    ListingInspector,
+    ListingLabel,
     ListingPictures,
     ListingStory,
-    ListingCollection,
-    ListingLabel,
     ListingTitlePipe,
     LoadFailure,
     LoadingState,
@@ -54,6 +60,8 @@ import { ConditionStore } from '@marketplace/listing/condition/data-access';
 })
 export class ConditionReportPage {
   private readonly store = inject(ConditionStore);
+
+  protected readonly saving = new Attempt();
 
   protected readonly id = injectRouteId();
   protected readonly listing = this.store.one(this.id);
@@ -80,5 +88,13 @@ export class ConditionReportPage {
         image: listing?.pictures[0]?.src,
       };
     });
+  }
+
+  protected async save(changes: Partial<Listing>): Promise<void> {
+    const listing = this.listing.value();
+    if (!listing) return;
+    await this.saving.run(async () =>
+      this.listing.set(await this.store.change(listing.id, changes)),
+    );
   }
 }

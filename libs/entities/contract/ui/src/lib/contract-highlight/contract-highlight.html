@@ -1,0 +1,11 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ contract().value | money }}</strong>
+    <span class="muted"
+      >{{ 'Ends' | text }}
+      <time [attr.datetime]="contract().endsAt">{{
+        contract().endsAt | date
+      }}</time></span
+    >
+  </span>
+</div>

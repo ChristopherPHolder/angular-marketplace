@@ -1,0 +1,26 @@
+<core-page-layout
+  page="account/verification/identity-check"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Identity check"
+      intro="It shows others that you are who you say you are. Nobody else sees your papers."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. We look at it within a day."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Send for checking"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

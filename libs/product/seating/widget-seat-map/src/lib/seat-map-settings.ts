@@ -1,0 +1,15 @@
+import { toOptions } from '@marketplace/core/forms/util';
+import { widgetSettings } from '@marketplace/core/widgets/util';
+import { readSeatMapOptions } from './seat-map-options';
+
+/** What the studio asks about “Seat map”. */
+export const seatmapSettings = widgetSettings(readSeatMapOptions, [
+  { name: 'title', label: 'Heading', type: 'text' },
+  { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
+  {
+    name: 'whenEmpty',
+    label: 'When there is nothing to show',
+    type: 'choice',
+    options: toOptions(['hide', 'say']),
+  },
+]);

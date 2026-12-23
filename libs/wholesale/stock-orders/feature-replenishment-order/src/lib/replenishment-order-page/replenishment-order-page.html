@@ -1,0 +1,70 @@
+<core-page-layout
+  page="wholesale/stock-orders/replenishment-order"
+  [context]="{ stockItemId: id() }"
+>
+  @if (stockItem.hasValue()) {
+    @let shown = stockItem.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | stockItemTitle"
+        back="wholesale/stock-orders"
+        backLabel="Replenishment orders"
+      >
+        <entity-stock-item-label state [stockItem]="shown" />
+        <entity-stock-item-highlight summary [stockItem]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ stockItemId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-stock-item-inspector
+        [stockItem]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <wholesale-replenishment-order-page-facts [stockItem]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More stock' | text }}</h2>
+        <core-arrangement even [label]="'More stock' | text" small>
+          <entity-stock-item-tile
+            *coreEach="let stockItem of others()"
+            [stockItem]="stockItem"
+            [link]="
+              'wholesale/stock-orders/replenishment-order/' + stockItem.id
+            "
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (stockItem.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure
+        [error]="stockItem.error()"
+        (retry)="stockItem.reload()"
+      />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

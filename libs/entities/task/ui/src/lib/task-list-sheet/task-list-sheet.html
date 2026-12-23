@@ -1,0 +1,48 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        'Tasks' | text
+      }}
+      ·
+      {{
+        tasks().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Task' | text }}</th>
+        <th scope="col">{{ 'Kind' | text }}</th>
+        <th scope="col">{{ 'Priority' | text }}</th>
+        <th scope="col">{{ 'Due' | text }}</th>
+        <th scope="col">{{ 'About what' | text }}</th>
+        <th scope="col">{{ 'Handed out' | text }}</th>
+        <th scope="col">{{ 'Finished' | text }}</th>
+        <th scope="col">{{ 'Title' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of tasks(); track one.id) {
+        <tr>
+          <th scope="row">{{ one | taskTitle }}</th>
+          <td>{{ words(TASK_KIND_OPTIONS, one.kind) | text }}</td>
+          <td>{{ words(TASK_PRIORITY_OPTIONS, one.priority) | text }}</td>
+          <td>{{ one.dueAt | date }}</td>
+          <td>
+            @if (one.aboutKind !== undefined) {
+              {{ words(TASK_ABOUT_KIND_OPTIONS, one.aboutKind) | text }}
+            }
+          </td>
+          <td>{{ one.createdAt | date }}</td>
+          <td>
+            @if (one.finishedAt !== undefined) {
+              {{ one.finishedAt | date }}
+            }
+          </td>
+          <td>{{ one.title }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

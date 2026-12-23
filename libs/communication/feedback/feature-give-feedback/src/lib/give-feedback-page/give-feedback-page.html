@@ -1,0 +1,22 @@
+<core-page-layout
+  page="communication/feedback/give-feedback"
+  [context]="{ userId: userId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Give feedback"
+      intro="What should we do better?"
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Thank you. We read every one."
+        (again)="flow.startAgain()"
+      >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Send it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

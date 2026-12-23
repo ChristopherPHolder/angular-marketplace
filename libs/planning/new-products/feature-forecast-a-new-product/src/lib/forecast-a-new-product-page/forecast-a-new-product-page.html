@@ -1,0 +1,26 @@
+<core-page-layout page="planning/new-products/forecast-a-new-product">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Forecast a new product"
+      intro="Guess well, using something similar."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The estimate is saved."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="planning/new-products">{{
+          'Product introductions' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Save the estimate"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

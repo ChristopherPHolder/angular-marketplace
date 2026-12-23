@@ -1,0 +1,66 @@
+<core-page-layout
+  page="field-service/home/service-visit"
+  [context]="{ bookingId: id() }"
+>
+  @if (booking.hasValue()) {
+    @let shown = booking.value();
+
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="shown | bookingTitle"
+        back="field-service/home"
+        backLabel="Service visits"
+      >
+        <entity-booking-label state [booking]="shown" />
+        <entity-booking-highlight summary [booking]="shown" />
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="moving.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [params]="{ bookingId: shown.id }" />
+      </core-record-heading>
+      @if (moving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main">
+      <field-service-service-visit-page-story [booking]="shown" />
+      <section>
+        <h2>{{ 'What happened when' | text }}</h2>
+        <core-moments [moments]="moments()" />
+      </section>
+      <entity-booking-inspector
+        [booking]="shown"
+        [editable]="true"
+        (saved)="save($event)"
+      />
+      @if (saving.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="side" use="default">
+      <field-service-service-visit-page-facts [booking]="shown" />
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More bookings' | text }}</h2>
+        <core-arrangement even [label]="'More bookings' | text" small>
+          <entity-booking-tile
+            *coreEach="let booking of others()"
+            [booking]="booking"
+            [link]="'field-service/home/service-visit/' + booking.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  } @else if (booking.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="booking.error()" (retry)="booking.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

@@ -1,0 +1,24 @@
+<core-page-layout page="sustainability/home/start-an-initiative">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Start an initiative"
+      intro="Name what you want to reduce, and by when."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="The initiative is on the list."
+        (again)="flow.startAgain()"
+      >
+        <a
+          dsButton
+          [coreMarketLink]="'sustainability/home/initiative/' + createdId()"
+          >{{ 'Have a look at it' | text }}</a
+        >
+      </core-form-success>
+    } @else {
+      <core-form-flow [flow]="flow" submitLabel="Start it" (sent)="send()" />
+    }
+  </ng-template>
+</core-page-layout>

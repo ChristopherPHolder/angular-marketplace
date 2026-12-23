@@ -1,0 +1,41 @@
+# merchandising
+
+One library with these parts. Import each by its own path, such as `@marketplace/merchandising/home/feature-shell`.
+
+- [home/feature-shell](home/feature-shell/README.md): Arrange what shoppers see and in what order (home). The routes.
+- [home/data-access](home/data-access/README.md): Arrange what shoppers see and in what order (home). Loads, keeps and changes it.
+- [home/testing](home/testing/README.md): Arrange what shoppers see and in what order (home). Fakes and sample data for tests.
+- [category-curation/feature-shell](category-curation/feature-shell/README.md): Arrange what shoppers see and in what order (category curation). The routes.
+- [category-curation/data-access](category-curation/data-access/README.md): Arrange what shoppers see and in what order (category curation). Loads, keeps and changes it.
+- [category-curation/testing](category-curation/testing/README.md): Arrange what shoppers see and in what order (category curation). Fakes and sample data for tests.
+- [ranking-rules/feature-shell](ranking-rules/feature-shell/README.md): Arrange what shoppers see and in what order (ranking rules). The routes.
+- [ranking-rules/data-access](ranking-rules/data-access/README.md): Arrange what shoppers see and in what order (ranking rules). Loads, keeps and changes it.
+- [ranking-rules/testing](ranking-rules/testing/README.md): Arrange what shoppers see and in what order (ranking rules). Fakes and sample data for tests.
+- [synonyms/feature-shell](synonyms/feature-shell/README.md): Arrange what shoppers see and in what order (synonyms). The routes.
+- [synonyms/data-access](synonyms/data-access/README.md): Arrange what shoppers see and in what order (synonyms). Loads, keeps and changes it.
+- [synonyms/testing](synonyms/testing/README.md): Arrange what shoppers see and in what order (synonyms). Fakes and sample data for tests.
+- [collections-planning/feature-shell](collections-planning/feature-shell/README.md): Arrange what shoppers see and in what order (collections planning). The routes.
+- [collections-planning/data-access](collections-planning/data-access/README.md): Arrange what shoppers see and in what order (collections planning). Loads, keeps and changes it.
+- [collections-planning/testing](collections-planning/testing/README.md): Arrange what shoppers see and in what order (collections planning). Fakes and sample data for tests.
+- [assortment/feature-shell](assortment/feature-shell/README.md): Arrange what shoppers see and in what order (assortment). The routes.
+- [assortment/data-access](assortment/data-access/README.md): Arrange what shoppers see and in what order (assortment). Loads, keeps and changes it.
+- [assortment/testing](assortment/testing/README.md): Arrange what shoppers see and in what order (assortment). Fakes and sample data for tests.
+- [visual/feature-shell](visual/feature-shell/README.md): Arrange what shoppers see and in what order (visual). The routes.
+- [visual/data-access](visual/data-access/README.md): Arrange what shoppers see and in what order (visual). Loads, keeps and changes it.
+- [visual/testing](visual/testing/README.md): Arrange what shoppers see and in what order (visual). Fakes and sample data for tests.
+- [slots/feature-shell](slots/feature-shell/README.md): Arrange what shoppers see and in what order (slots). The routes.
+- [slots/data-access](slots/data-access/README.md): Arrange what shoppers see and in what order (slots). Loads, keeps and changes it.
+- [slots/testing](slots/testing/README.md): Arrange what shoppers see and in what order (slots). Fakes and sample data for tests.
+- [cross-sell/feature-shell](cross-sell/feature-shell/README.md): Arrange what shoppers see and in what order (cross sell). The routes.
+- [cross-sell/data-access](cross-sell/data-access/README.md): Arrange what shoppers see and in what order (cross sell). Loads, keeps and changes it.
+- [cross-sell/testing](cross-sell/testing/README.md): Arrange what shoppers see and in what order (cross sell). Fakes and sample data for tests.
+- [labels-badges/feature-shell](labels-badges/feature-shell/README.md): Arrange what shoppers see and in what order (labels badges). The routes.
+- [labels-badges/data-access](labels-badges/data-access/README.md): Arrange what shoppers see and in what order (labels badges). Loads, keeps and changes it.
+- [labels-badges/testing](labels-badges/testing/README.md): Arrange what shoppers see and in what order (labels badges). Fakes and sample data for tests.
+- [brand-stores/feature-shell](brand-stores/feature-shell/README.md): Arrange what shoppers see and in what order (brand stores). The routes.
+- [brand-stores/data-access](brand-stores/data-access/README.md): Arrange what shoppers see and in what order (brand stores). Loads, keeps and changes it.
+- [brand-stores/testing](brand-stores/testing/README.md): Arrange what shoppers see and in what order (brand stores). Fakes and sample data for tests.
+- [launch-control/feature-shell](launch-control/feature-shell/README.md): Arrange what shoppers see and in what order (launch control). The routes.
+- [launch-control/data-access](launch-control/data-access/README.md): Arrange what shoppers see and in what order (launch control). Loads, keeps and changes it.
+- [launch-control/testing](launch-control/testing/README.md): Arrange what shoppers see and in what order (launch control). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

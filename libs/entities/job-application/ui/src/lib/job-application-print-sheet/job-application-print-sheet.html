@@ -1,0 +1,79 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ 'Applicant' | text }} · {{ jobApplication().id }}</p>
+    <h2>{{ jobApplication() | jobApplicationTitle }}</h2>
+    <entity-job-application-label [jobApplication]="jobApplication()" />
+  </header>
+  <table>
+    <tbody>
+      <tr>
+        <th scope="row">{{ 'Name' | text }}</th>
+        <td>{{ jobApplication().name }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Email' | text }}</th>
+        <td>{{ jobApplication().email }}</td>
+      </tr>
+      @if (jobApplication().phone !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Phone' | text }}</th>
+          <td>{{ jobApplication().phone }}</td>
+        </tr>
+      }
+      @if (jobApplication().city !== undefined) {
+        <tr>
+          <th scope="row">{{ 'City' | text }}</th>
+          <td>{{ jobApplication().city }}</td>
+        </tr>
+      }
+      @if (jobApplication().profile !== undefined) {
+        <tr>
+          <th scope="row">{{ 'CV or profile' | text }}</th>
+          <td>{{ jobApplication().profile }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'Came from' | text }}</th>
+        <td>
+          {{
+            words(JOB_APPLICATION_SOURCE_OPTIONS, jobApplication().source)
+              | text
+          }}
+        </td>
+      </tr>
+      @if (jobApplication().reason !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Why not' | text }}</th>
+          <td>{{ jobApplication().reason }}</td>
+        </tr>
+      }
+      <tr>
+        <th scope="row">{{ 'May ask again later' | text }}</th>
+        <td>{{ (jobApplication().mayKeep ? 'Yes' : 'No') | text }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Applied' | text }}</th>
+        <td>{{ jobApplication().appliedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Last step' | text }}</th>
+        <td>{{ jobApplication().updatedAt | date }}</td>
+      </tr>
+      <tr>
+        <th scope="row">{{ 'Will be deleted' | text }}</th>
+        <td>{{ jobApplication().deleteAt | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+  @if (jobApplication().letter !== undefined) {
+    <section>
+      <h3>{{ 'Why this job' | text }}</h3>
+      <p>{{ jobApplication().letter }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -1,0 +1,51 @@
+<ds-table-container [label]="'Clients' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        <th scope="col">
+          <ds-checkbox
+            [checked]="state() === 'all'"
+            [indeterminate]="state() === 'some'"
+            [label]="'Choose all on this page' | text"
+            (checkedChange)="chooseAll()"
+          />
+        </th>
+        <th scope="col">{{ 'Client' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="monthlyFee" data-numeric>
+          {{ 'Monthly fee' | text }}
+        </th>
+        <th scope="col">{{ 'Package' | text }}</th>
+        <th dsSortHeader="signedAt">{{ 'Client since' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (client of items(); track client.id) {
+        <tr>
+          <td>
+            <ds-checkbox
+              [checked]="chosen().has(client.id)"
+              [label]="client | clientTitle"
+              (checkedChange)="choose(client.id)"
+            />
+          </td>
+          <th scope="row"><platform-clients-page-item [client]="client" /></th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-client-label [client]="client" />
+          </td>
+          <td [attr.data-label]="'Monthly fee' | text" data-numeric>
+            {{ client.monthlyFee | money }}
+          </td>
+          <td [attr.data-label]="'Package' | text">
+            {{ client.package | choice: packageOptions }}
+          </td>
+          <td [attr.data-label]="'Client since' | text">
+            <time [attr.datetime]="client.signedAt">{{
+              client.signedAt | date
+            }}</time>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

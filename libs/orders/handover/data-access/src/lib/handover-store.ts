@@ -78,7 +78,6 @@ export class HandoverStore {
   /** Lists that are open load again, also where this one leaves traces. */
   refresh(): void {
     this.version.update((version) => version + 1);
-    this.history.refresh();
   }
 
   /**

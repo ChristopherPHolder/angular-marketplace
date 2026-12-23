@@ -1,0 +1,28 @@
+<core-page-layout
+  page="seller-relations/managed-services/match-a-seller-to-help"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Match a seller to help"
+      intro="Connect a seller’s problem with someone who solves it."
+    />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success
+        heading="Both have each other’s contact now."
+        (again)="flow.startAgain()"
+      >
+        <a dsButton coreMarketLink="seller-relations/managed-services">{{
+          'Service providers for sellers' | text
+        }}</a>
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        submitLabel="Make the introduction"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

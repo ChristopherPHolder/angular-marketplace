@@ -9,6 +9,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [access/feature-sign-in-with-a-code](access/feature-sign-in-with-a-code/README.md): Who you are and what you prefer (access). The "sign in with a code" page.
 - [access/feature-confirm-identity](access/feature-confirm-identity/README.md): Who you are and what you prefer (access). The "confirm identity" page.
 - [access/feature-choose-a-company](access/feature-choose-a-company/README.md): Who you are and what you prefer (access). The "choose a company" page.
+- [access/widget-sign-in-prompt](access/widget-sign-in-prompt/README.md): Who you are and what you prefer (access). The "sign in prompt" widget.
 - [access/ui](access/ui/README.md): Who you are and what you prefer (access). How it looks.
 - [access/data-access](access/data-access/README.md): Who you are and what you prefer (access). Loads, keeps and changes it.
 - [access/testing](access/testing/README.md): Who you are and what you prefer (access). Fakes and sample data for tests.
@@ -52,4 +53,21 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [loyalty/ui](loyalty/ui/README.md): Who you are and what you prefer (loyalty). How it looks.
 - [loyalty/data-access](loyalty/data-access/README.md): Who you are and what you prefer (loyalty). Loads, keeps and changes it.
 - [loyalty/testing](loyalty/testing/README.md): Who you are and what you prefer (loyalty). Fakes and sample data for tests.
+- [verification/feature-shell](verification/feature-shell/README.md): Who you are and what you prefer (verification). The routes.
+- [verification/feature-identity-check](verification/feature-identity-check/README.md): Who you are and what you prefer (verification). The "identity check" page.
+- [verification/feature-business-check](verification/feature-business-check/README.md): Who you are and what you prefer (verification). The "business check" page.
+- [verification/data-access](verification/data-access/README.md): Who you are and what you prefer (verification). Loads, keeps and changes it.
+- [verification/testing](verification/testing/README.md): Who you are and what you prefer (verification). Fakes and sample data for tests.
+- [organizations/feature-shell](organizations/feature-shell/README.md): Who you are and what you prefer (organizations). The routes.
+- [organizations/feature-company-account](organizations/feature-company-account/README.md): Who you are and what you prefer (organizations). The "company account" page.
+- [organizations/feature-company-members](organizations/feature-company-members/README.md): Who you are and what you prefer (organizations). The "company members" page.
+- [organizations/feature-approvals](organizations/feature-approvals/README.md): Who you are and what you prefer (organizations). The "approvals" page.
+- [organizations/widget-company-switcher](organizations/widget-company-switcher/README.md): Who you are and what you prefer (organizations). The "company switcher" widget.
+- [organizations/data-access](organizations/data-access/README.md): Who you are and what you prefer (organizations). Loads, keeps and changes it.
+- [organizations/testing](organizations/testing/README.md): Who you are and what you prefer (organizations). Fakes and sample data for tests.
+- [referrals/feature-shell](referrals/feature-shell/README.md): Who you are and what you prefer (referrals). The routes.
+- [referrals/feature-invite-friends](referrals/feature-invite-friends/README.md): Who you are and what you prefer (referrals). The "invite friends" page.
+- [referrals/widget-referral-banner](referrals/widget-referral-banner/README.md): Who you are and what you prefer (referrals). The "referral banner" widget.
+- [referrals/data-access](referrals/data-access/README.md): Who you are and what you prefer (referrals). Loads, keeps and changes it.
+- [referrals/testing](referrals/testing/README.md): Who you are and what you prefer (referrals). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
