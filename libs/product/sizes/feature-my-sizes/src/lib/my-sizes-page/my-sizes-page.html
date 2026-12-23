@@ -1,0 +1,73 @@
+<core-page-layout page="product/sizes/my-sizes">
+  <ng-template coreSlot="main">
+    <header>
+      <h1>{{ 'My sizes' | text }}</h1>
+      @if (measures().length) {
+        <product-unit-switch
+          [unit]="my.unit()"
+          (unitChange)="my.useUnit($event)"
+        />
+      }
+    </header>
+    @if (kinds().length) {
+      <p>
+        {{
+          'Every listing with sizes tells you which one is yours. This stays in this browser.'
+            | text
+        }}
+      </p>
+      <section>
+        <h2>{{ 'What you measured' | text }}</h2>
+        <product-measure-fields
+          [of]="measures()"
+          [mine]="my.measures()"
+          [unit]="my.unit()"
+          (measured)="my.measure($event)"
+        />
+      </section>
+      <section>
+        <h2>{{ 'What you take' | text }}</h2>
+        <ul>
+          @for (kind of kinds(); track kind.type) {
+            <li>
+              <ds-form-field
+                [label]="kind.label | text"
+                [help]="
+                  (kind.isSaid
+                    ? 'As you said'
+                    : kind.size
+                      ? 'By your measures'
+                      : 'Measure once, or pick your usual size'
+                  ) | text
+                "
+              >
+                <select
+                  dsSelect
+                  [options]="kind.choices"
+                  [value]="kind.size"
+                  (valueChange)="my.say(kind.type, $event || undefined)"
+                ></select>
+              </ds-form-field>
+              @if (kind.others) {
+                <p>{{ kind.others }}</p>
+              }
+              <a
+                dsButton
+                variant="ghost"
+                size="small"
+                coreMarketLink="product/sizes/find-my-size"
+                [marketLinkParams]="{ kind: kind.type }"
+                >{{ 'Show me how to measure' | text }}</a
+              >
+            </li>
+          }
+        </ul>
+      </section>
+    } @else {
+      <ds-empty-state
+        [heading]="'Nothing here comes in sizes' | text"
+        [level]="2"
+      />
+    }
+  </ng-template>
+</core-page-layout>

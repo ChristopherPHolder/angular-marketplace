@@ -1,0 +1,48 @@
+h1 {
+  margin: 0 0 calc(var(--space) * 5);
+  font-family: var(--font-heading);
+}
+
+.kinds,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+.step {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  max-inline-size: 36rem;
+  margin-block-start: calc(var(--space) * 6);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.kinds + p {
+  margin-block-start: calc(var(--space) * 5);
+}
+
+strong {
+  font-size: 1.25rem;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 4);
+  margin: calc(var(--space) * 2) 0 0;
+}
+
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
