@@ -1642,6 +1642,7 @@
     },
     {
       "name": "product",
+      "split": true,
       "purpose": "Show, check and choose what a kind of product needs",
       "basics": true,
       "core": [],
@@ -1763,6 +1764,7 @@
         },
         {
           "name": "advice",
+          "asks": true,
           "pages": ["find what suits me", "my result"],
           "widgets": ["needs quiz", "match score"],
           "uses": [],
@@ -1770,6 +1772,7 @@
         },
         {
           "name": "configurator",
+          "asks": true,
           "pages": ["build your own", "my builds", "shared build"],
           "widgets": [
             "option picker",
@@ -1784,6 +1787,7 @@
         },
         {
           "name": "plans",
+          "asks": true,
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
@@ -1817,6 +1821,7 @@
         },
         {
           "name": "drawings",
+          "asks": true,
           "pages": ["drawing viewer"],
           "widgets": ["marked drawing", "dimensions", "floor plan"],
           "uses": [],
@@ -1824,6 +1829,7 @@
         },
         {
           "name": "seating",
+          "asks": true,
           "pages": ["choose your places"],
           "widgets": ["seat map", "view from the seat", "price zones"],
           "uses": [],
@@ -1831,6 +1837,7 @@
         },
         {
           "name": "previews",
+          "asks": true,
           "pages": ["try it in your room"],
           "widgets": [
             "in your room",
@@ -1843,6 +1850,7 @@
         },
         {
           "name": "samples",
+          "asks": true,
           "pages": ["sample viewer"],
           "widgets": [
             "sample pages",
@@ -1855,6 +1863,7 @@
         },
         {
           "name": "places",
+          "asks": true,
           "pages": ["place explorer"],
           "widgets": [
             "what is nearby",
@@ -1874,6 +1883,7 @@
         },
         {
           "name": "proof",
+          "asks": true,
           "pages": ["certificate", "ask for a check"],
           "widgets": [
             "certificate card",
@@ -1886,6 +1896,7 @@
         },
         {
           "name": "people",
+          "asks": true,
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
@@ -1900,6 +1911,7 @@
         },
         {
           "name": "guidance",
+          "asks": true,
           "pages": ["step-by-step guide"],
           "widgets": [
             "step guide",
@@ -1912,6 +1924,7 @@
         },
         {
           "name": "progress",
+          "asks": true,
           "pages": ["follow it"],
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
@@ -1919,6 +1932,7 @@
         },
         {
           "name": "sets",
+          "asks": true,
           "pages": ["my collection"],
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],

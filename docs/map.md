@@ -51,7 +51,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |         1 |        52 |         80 |
 | [`community`](#community)                                   | For everyone         |       5 |      12 |       5 |         1 |        33 |         54 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |         1 |        87 |         87 |
-| [`product`](#product)                                       | For everyone         |      25 |      31 |      92 |         1 |       160 |        267 |
+| [`product`](#product)                                       | For everyone         |      25 |      31 |      92 |        27 |       186 |        267 |
 | [`warehouse`](#warehouse)                                   | Running the company  |      10 |      22 |       9 |         1 |        62 |        106 |
 | [`fleet`](#fleet)                                           | Running the company  |      10 |      22 |       8 |         1 |        61 |        105 |
 | [`stores`](#stores)                                         | Running the company  |      10 |      21 |       8 |         1 |        60 |        101 |
@@ -87,17 +87,17 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |         |         |         |         1 |        13 |            |
 | Shell                                                       |                      |         |         |         |         1 |        10 |         11 |
 | Server                                                      |                      |         |         |         |         1 |        32 |            |
-| **Total**                                                   |                      | **628** | **875** | **562** |   **225** | **3,739** |  **5,505** |
+| **Total**                                                   |                      | **628** | **875** | **562** |   **251** | **3,765** |  **5,505** |
 
-The parts import each other 50,595 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 50,891 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |   846 | A page opened by a route, or a few that always change together                   |
 | `widget`       |   562 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   360 | Presentational components                                                        |
-| `data-access`  |   532 | State and API calls                                                              |
-| `testing`      |   509 | Fakes and sample data for the tests of other parts                               |
+| `data-access`  |   545 | State and API calls                                                              |
+| `testing`      |   522 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   422 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    42 | The names of what an area has, and where to load it                              |
 | `util`         |   199 | Types and plain functions                                                        |
