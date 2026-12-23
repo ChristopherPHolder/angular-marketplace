@@ -3023,7 +3023,7 @@
           "pages": ["applicants", "applicant", "hiring board"],
           "widgets": ["new applicants"],
           "uses": ["careers", "home"],
-          "entities": ["job", "user"],
+          "entities": ["job-application", "job", "user"],
           "access": "permission"
         },
         {
@@ -4588,7 +4588,12 @@
     },
     {
       "name": "job",
-      "uses": ["address"],
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "job-application",
+      "uses": ["job", "user"],
       "views": ["row"]
     },
     {
@@ -6427,6 +6432,7 @@
         "entities/marketing-campaign",
         "entities/partner",
         "entities/job",
+        "entities/job-application",
         "entities/app",
         "entities/workflow",
         "entities/workflow-run",

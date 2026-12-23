@@ -15,6 +15,7 @@
  */
 import { COMPANY_DEMO_ENTITIES } from '../company/demo.mjs';
 import { EVENTS_DEMO_ENTITIES } from '../events/demo.mjs';
+import { MARKETING_DEMO_ENTITIES } from '../marketing/demo.mjs';
 import { CONTENT_DEMO_ENTITIES } from '../content/demo.mjs';
 import { PLATFORM_DEMO_ENTITIES } from '../platform/demo.mjs';
 export const DEMO_ENTITIES = {
@@ -981,6 +982,7 @@ const FEE = 0.06;`,
 
   ...COMPANY_DEMO_ENTITIES,
   ...EVENTS_DEMO_ENTITIES,
+  ...MARKETING_DEMO_ENTITIES,
   ...CONTENT_DEMO_ENTITIES,
   ...PLATFORM_DEMO_ENTITIES,
 };
