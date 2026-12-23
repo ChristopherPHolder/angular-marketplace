@@ -1210,6 +1210,7 @@
         },
         {
           "name": "verification",
+          "later": true,
           "pages": ["identity check", "business check"],
           "widgets": [],
           "uses": ["profile"],
@@ -1218,6 +1219,7 @@
         },
         {
           "name": "organizations",
+          "later": true,
           "pages": ["company account", "company members", "approvals"],
           "widgets": ["company switcher"],
           "uses": ["access"],
@@ -1227,6 +1229,7 @@
         },
         {
           "name": "referrals",
+          "later": true,
           "pages": ["invite friends"],
           "widgets": ["referral banner"],
           "uses": ["loyalty"],
