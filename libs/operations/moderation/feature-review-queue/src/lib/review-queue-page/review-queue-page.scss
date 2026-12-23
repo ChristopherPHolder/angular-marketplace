@@ -16,6 +16,17 @@ ds-split-view {
   background: var(--color-surface);
 }
 
+/* Without a keyboard, buttons next to the decision do what the keys do. */
+.moves {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: space-between;
+
+  @media (hover: hover) and (pointer: fine) and (width >= 48rem) {
+    display: none;
+  }
+}
+
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;

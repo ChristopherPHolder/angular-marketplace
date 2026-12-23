@@ -75,7 +75,28 @@
               [rules]="rules()"
               [canDecide]="canDecide()"
               (decided)="decide($event)"
-            />
+            >
+              <div
+                moves
+                class="moves"
+                role="group"
+                [attr.aria-label]="'Go through the queue' | text"
+              >
+                @for (one of moves(); track one.label) {
+                  <button
+                    dsButton
+                    iconOnly
+                    type="button"
+                    variant="ghost"
+                    [attr.aria-label]="one.label | text"
+                    [disabled]="one.isOff"
+                    (click)="one.run()"
+                  >
+                    <ds-icon [name]="one.icon" />
+                  </button>
+                }
+              </div>
+            </operations-listing-check>
           } @else if (elsewhere.error()) {
             <core-load-failure
               [error]="elsewhere.error()"

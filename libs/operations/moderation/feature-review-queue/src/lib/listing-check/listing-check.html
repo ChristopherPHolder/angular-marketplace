@@ -63,6 +63,9 @@
   </div>
 </div>
 <footer>
+  @if (!asking()) {
+    <ng-content select="[moves]" />
+  }
   @if (!waits()) {
     <p>
       {{ 'Nothing to decide here.' | text }}
