@@ -363,6 +363,36 @@
       "@marketplace/company-site/about/widget-who-decides-what": [
         "./libs/company-site/about/widget-who-decides-what/src/index.ts"
       ],
+      "@marketplace/company-site/careers/data-access": [
+        "./libs/company-site/careers/data-access/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/feature-shell": [
+        "./libs/company-site/careers/feature-shell/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/testing": [
+        "./libs/company-site/careers/testing/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/util": [
+        "./libs/company-site/careers/util/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-a-week-here": [
+        "./libs/company-site/careers/widget-a-week-here/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-how-we-hire": [
+        "./libs/company-site/careers/widget-how-we-hire/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-job-description": [
+        "./libs/company-site/careers/widget-job-description/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-jobs-like-this": [
+        "./libs/company-site/careers/widget-jobs-like-this/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-open-jobs": [
+        "./libs/company-site/careers/widget-open-jobs/src/index.ts"
+      ],
+      "@marketplace/company-site/careers/widget-what-you-get": [
+        "./libs/company-site/careers/widget-what-you-get/src/index.ts"
+      ],
       "@marketplace/company-site/home/feature-shell": [
         "./libs/company-site/home/feature-shell/src/index.ts"
       ],

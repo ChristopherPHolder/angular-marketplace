@@ -27,4 +27,12 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'careers',
+    canMatch: [moduleGuard('company-site/careers')],
+    loadChildren: () =>
+      import('@marketplace/company-site/careers/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

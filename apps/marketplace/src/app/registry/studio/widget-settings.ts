@@ -301,6 +301,30 @@ export const widgetSettings: Readonly<
     import('@marketplace/company-site/press/widget-press-contact').then(
       (m) => m.pressContactSettings,
     ),
+  'company-site/careers/open-jobs': () =>
+    import('@marketplace/company-site/careers/widget-open-jobs').then(
+      (m) => m.openJobsSettings,
+    ),
+  'company-site/careers/job-description': () =>
+    import('@marketplace/company-site/careers/widget-job-description').then(
+      (m) => m.jobDescriptionSettings,
+    ),
+  'company-site/careers/how-we-hire': () =>
+    import('@marketplace/company-site/careers/widget-how-we-hire').then(
+      (m) => m.howWeHireSettings,
+    ),
+  'company-site/careers/what-you-get': () =>
+    import('@marketplace/company-site/careers/widget-what-you-get').then(
+      (m) => m.whatYouGetSettings,
+    ),
+  'company-site/careers/a-week-here': () =>
+    import('@marketplace/company-site/careers/widget-a-week-here').then(
+      (m) => m.aWeekHereSettings,
+    ),
+  'company-site/careers/jobs-like-this': () =>
+    import('@marketplace/company-site/careers/widget-jobs-like-this').then(
+      (m) => m.jobsLikeThisSettings,
+    ),
   'venues/price-plans/places-left': () =>
     import('@marketplace/venues/price-plans/widget-places-left').then(
       (m) => m.placesLeftSettings,

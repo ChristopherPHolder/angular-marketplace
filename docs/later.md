@@ -42,8 +42,8 @@ One domain after the other works best, each with a commit of its own.
 | [`repairs`](#repairs)           |      10 |    20 |       8 |
 | [`saleroom`](#saleroom)         |      10 |    23 |       8 |
 | [`content`](#content)           |       4 |     9 |       1 |
-| [`marketing`](#marketing)       |       6 |    18 |       6 |
-| [`company-site`](#company-site) |       7 |    16 |       5 |
+| [`marketing`](#marketing)       |      13 |    37 |      10 |
+| [`company-site`](#company-site) |      10 |    24 |       7 |
 | [`developers`](#developers)     |       4 |     8 |       1 |
 | [`automation`](#automation)     |       4 |     9 |       1 |
 | [`learning`](#learning)         |      10 |    21 |       6 |
@@ -412,18 +412,25 @@ Needs entities that wait too: `document`.
 
 ## Marketing
 
-Win customers and bring them back. 6 of its 14 domains are left out, the others exist.
+Win customers and bring them back. 13 of its 14 domains are left out, the others exist.
 
-| Domain             | Pages                                                | Widgets                                        | Needs first |
-| ------------------ | ---------------------------------------------------- | ---------------------------------------------- | ----------- |
-| `contests`         | contests, contest, set up a contest, take part       | running contest                                |             |
-| `partners`         | partner program, partners, partner, become a partner | partner link                                   |             |
-| `creators`         | creators, creator, creator brief                     |                                                | `partners`  |
-| `spin-and-win`     | games, game editor                                   | wheel of offers, scratch card, advent calendar |             |
-| `price-comparison` | product feeds, feed editor, feed errors              | feed health                                    |             |
-| `brand-kit`        | brand kit, brand guidelines                          |                                                |             |
+| Domain              | Pages                                                | Widgets                                        | Needs first |
+| ------------------- | ---------------------------------------------------- | ---------------------------------------------- | ----------- |
+| `plan`              | marketing calendar, marketing budget                 | running campaigns                              |             |
+| `landing-pages`     | landing pages, landing page, landing page editor     |                                                | `campaigns` |
+| `newsletters`       | newsletters, newsletter, write a newsletter          | newsletter result                              | `campaigns` |
+| `customer-journeys` | customer journeys, journey canvas, journey result    |                                                | `campaigns` |
+| `coupons`           | coupon codes, coupon, create coupons                 | coupons used                                   |             |
+| `contests`          | contests, contest, set up a contest, take part       | running contest                                |             |
+| `launches`          | product launches, launch room, plan a launch         | launch countdown                               |             |
+| `partners`          | partner program, partners, partner, become a partner | partner link                                   |             |
+| `creators`          | creators, creator, creator brief                     |                                                | `partners`  |
+| `recommendations`   | recommendation rules, recommendation editor          |                                                |             |
+| `spin-and-win`      | games, game editor                                   | wheel of offers, scratch card, advent calendar |             |
+| `price-comparison`  | product feeds, feed editor, feed errors              | feed health                                    |             |
+| `brand-kit`         | brand kit, brand guidelines                          |                                                |             |
 
-Works with entities that don't wait: `marketing-campaign`, `user`, `media-asset`, `promotion`, `listing`, `source-connection`.
+Works with entities that don't wait: `marketing-campaign`, `article`, `message-template`, `segment`, `promotion`, `user`, `item`, `media-asset`, `listing`, `source-connection`.
 
 Needs entities that wait too: `partner`.
 
@@ -434,21 +441,28 @@ Connections that wait for it:
 
 ## Company-site
 
-Tell the world who the company is. 7 of its 14 domains are left out, the others exist.
+Tell the world who the company is. 10 of its 14 domains are left out, the others exist.
 
-| Domain              | Pages                                     | Widgets            | Needs first |
-| ------------------- | ----------------------------------------- | ------------------ | ----------- |
-| `investors`         | investors, financial reports, share price | share price        | `home`      |
-| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`      |
-| `product-tour`      | product tour, features, feature           | feature finder     | `home`      |
-| `customers-stories` | customer stories, customer story          | story of the week  | `home`      |
-| `partners`          | find a partner, partner profile           |                    | `home`      |
-| `trust`             | trust center, security questions          | service status now | `home`      |
-| `locations`         | offices, office                           |                    | `home`      |
+| Domain              | Pages                                     | Widgets            | Needs first       |
+| ------------------- | ----------------------------------------- | ------------------ | ----------------- |
+| `applications`      | applicants, applicant, hiring board       | new applicants     | `careers`, `home` |
+| `investors`         | investors, financial reports, share price | share price        | `home`            |
+| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`            |
+| `product-tour`      | product tour, features, feature           | feature finder     | `home`            |
+| `pricing`           | pricing, price calculator                 | plan advice        | `home`            |
+| `customers-stories` | customer stories, customer story          | story of the week  | `home`            |
+| `partners`          | find a partner, partner profile           |                    | `home`            |
+| `trust`             | trust center, security questions          | service status now | `home`            |
+| `locations`         | offices, office                           |                    | `home`            |
+| `contact`           | contact, talk to sales, book a demo       |                    | `home`            |
 
-Works with entities that don't wait: `metric`, `article`, `store`.
+Works with entities that don't wait: `job-application`, `job`, `user`, `metric`, `article`, `price`, `store`, `booking`.
 
 Needs entities that wait too: `document`, `partner`.
+
+Connections that wait for it:
+
+- `company-site/careers` tells `company-site/applications` about `application.received`
 
 ## Developers
 

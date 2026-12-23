@@ -123,72 +123,72 @@ flowchart LR
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
 
-| Entity               | Used by                                                                                                                                |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `user`               | search, selling, insights, account, communication, community, company-site, automation, studio, analytics, operations                  |
-| `address`            | search, listing, purchase, account                                                                                                     |
-| `price`              | discovery, search, listing, purchase, selling, insights, earnings, company-site, studio                                                |
-| `metric`             | insights, analytics                                                                                                                    |
-| `media-asset`        | search, listing, advertising, community, content, company-site                                                                         |
-| `client`             | platform                                                                                                                               |
-| `market`             | studio, analytics, operations, platform                                                                                                |
-| `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                        |
-| `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                             |
-| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, marketing, studio, operations |
-| `collection`         | discovery, blocks                                                                                                                      |
-| `guide`              | discovery, communication, community, blocks                                                                                            |
-| `review`             | listing, selling, blocks                                                                                                               |
-| `question`           | listing                                                                                                                                |
-| `booking`            | listing, purchase, services, product, company-site                                                                                     |
-| `offer`              | purchase, selling                                                                                                                      |
-| `bid`                | purchase                                                                                                                               |
-| `order`              | purchase, orders, selling, insights, account, studio, analytics, operations                                                            |
-| `shipment`           | orders, selling, operations                                                                                                            |
-| `payment`            | purchase, orders, earnings, venues, operations                                                                                         |
-| `payout`             | earnings, operations                                                                                                                   |
-| `invoice`            | orders, earnings, platform                                                                                                             |
-| `claim`              | orders, selling, analytics, operations                                                                                                 |
-| `promotion`          | discovery, purchase, selling, account, blocks, marketing                                                                               |
-| `campaign`           | insights, advertising, blocks                                                                                                          |
-| `conversation`       | search, communication, community, operations                                                                                           |
-| `notification`       | search, insights, account, communication, studio                                                                                       |
-| `abuse-report`       | communication, operations                                                                                                              |
-| `case`               | communication, operations                                                                                                              |
-| `source-connection`  | automation, studio, platform                                                                                                           |
-| `quote`              | services, product                                                                                                                      |
-| `task`               | content, automation                                                                                                                    |
-| `item`               | marketing                                                                                                                              |
-| `segment`            | marketing                                                                                                                              |
-| `store`              | blocks                                                                                                                                 |
-| `article`            | content, marketing, company-site, developers                                                                                           |
-| `message-template`   | content, marketing                                                                                                                     |
-| `form`               | content                                                                                                                                |
-| `form-answer`        | content                                                                                                                                |
-| `marketing-campaign` | marketing                                                                                                                              |
-| `job`                | company-site                                                                                                                           |
-| `job-application`    | company-site                                                                                                                           |
-| `app`                | developers                                                                                                                             |
-| `workflow`           | automation                                                                                                                             |
-| `workflow-run`       | automation                                                                                                                             |
-| `installed-app`      | developers                                                                                                                             |
-| `api-key`            | developers                                                                                                                             |
-| `webhook`            | developers                                                                                                                             |
-| `webhook-delivery`   | developers                                                                                                                             |
-| `api-request`        | developers                                                                                                                             |
-| `venue`              | venues                                                                                                                                 |
-| `venue-event`        | venues                                                                                                                                 |
-| `season`             | venues                                                                                                                                 |
-| `ticket`             | venues                                                                                                                                 |
+| Entity               | Used by                                                                                                                     |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `user`               | search, selling, insights, account, communication, community, automation, studio, analytics, operations                     |
+| `address`            | search, listing, purchase, account                                                                                          |
+| `price`              | discovery, search, listing, purchase, selling, insights, earnings, studio                                                   |
+| `metric`             | insights, analytics                                                                                                         |
+| `media-asset`        | search, listing, advertising, community, content, company-site                                                              |
+| `client`             | platform                                                                                                                    |
+| `market`             | studio, analytics, operations, platform                                                                                     |
+| `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                             |
+| `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                  |
+| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, studio, operations |
+| `collection`         | discovery, blocks                                                                                                           |
+| `guide`              | discovery, communication, community, blocks                                                                                 |
+| `review`             | listing, selling, blocks                                                                                                    |
+| `question`           | listing                                                                                                                     |
+| `booking`            | listing, purchase, services, product                                                                                        |
+| `offer`              | purchase, selling                                                                                                           |
+| `bid`                | purchase                                                                                                                    |
+| `order`              | purchase, orders, selling, insights, account, studio, analytics, operations                                                 |
+| `shipment`           | orders, selling, operations                                                                                                 |
+| `payment`            | purchase, orders, earnings, venues, operations                                                                              |
+| `payout`             | earnings, operations                                                                                                        |
+| `invoice`            | orders, earnings, platform                                                                                                  |
+| `claim`              | orders, selling, analytics, operations                                                                                      |
+| `promotion`          | discovery, purchase, selling, account, blocks                                                                               |
+| `campaign`           | insights, advertising, blocks                                                                                               |
+| `conversation`       | search, communication, community, operations                                                                                |
+| `notification`       | search, insights, account, communication, studio                                                                            |
+| `abuse-report`       | communication, operations                                                                                                   |
+| `case`               | communication, operations                                                                                                   |
+| `source-connection`  | automation, studio, platform                                                                                                |
+| `quote`              | services, product                                                                                                           |
+| `task`               | content, automation                                                                                                         |
+| `item`               |                                                                                                                             |
+| `segment`            | marketing                                                                                                                   |
+| `store`              | blocks                                                                                                                      |
+| `article`            | content, company-site, developers                                                                                           |
+| `message-template`   | content                                                                                                                     |
+| `form`               | content                                                                                                                     |
+| `form-answer`        | content                                                                                                                     |
+| `marketing-campaign` | marketing                                                                                                                   |
+| `job`                | company-site                                                                                                                |
+| `job-application`    |                                                                                                                             |
+| `app`                | developers                                                                                                                  |
+| `workflow`           | automation                                                                                                                  |
+| `workflow-run`       | automation                                                                                                                  |
+| `installed-app`      | developers                                                                                                                  |
+| `api-key`            | developers                                                                                                                  |
+| `webhook`            | developers                                                                                                                  |
+| `webhook-delivery`   | developers                                                                                                                  |
+| `api-request`        | developers                                                                                                                  |
+| `venue`              | venues                                                                                                                      |
+| `venue-event`        | venues                                                                                                                      |
+| `season`             | venues                                                                                                                      |
+| `ticket`             | venues                                                                                                                      |
 
 ## What a change reaches
 
-How many of the 2,422 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,361 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,351 |
-| `core/session/data-access`              |          1,259 |
-| `entities/listing/ui`                   |            625 |
+| `core/api/data-access`                  |          1,300 |
+| `core/session/data-access`              |          1,208 |
+| `entities/listing/ui`                   |            618 |
 | `core/reporting/ui`                     |            112 |
 | `entities/order/data-access`            |            186 |
 | `purchase/bag/data-access`              |              7 |
@@ -330,7 +330,6 @@ How many of the 2,422 libraries depend on these, directly or through others. The
 | content.approved         | `content/approvals`             | `content/articles`              |
 | form.answered            | `content/forms`                 | `automation/workflows`          |
 | campaign.started         | `marketing/campaigns`           | `discovery/deals`               |
-| application.received     | `company-site/careers`          | `company-site/applications`     |
 | webhook.failed           | `developers/webhooks`           | `communication/inbox`           |
 | approval.requested       | `automation/approvals`          | `communication/inbox`           |
 | order.placed             | `purchase/checkout`             | `automation/workflows`          |

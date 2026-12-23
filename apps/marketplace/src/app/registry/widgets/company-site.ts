@@ -58,4 +58,28 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/press/widget-press-contact').then(
       (m) => m.PressContactWidget,
     ),
+  'careers/open-jobs': () =>
+    import('@marketplace/company-site/careers/widget-open-jobs').then(
+      (m) => m.OpenJobsWidget,
+    ),
+  'careers/job-description': () =>
+    import('@marketplace/company-site/careers/widget-job-description').then(
+      (m) => m.JobDescriptionWidget,
+    ),
+  'careers/how-we-hire': () =>
+    import('@marketplace/company-site/careers/widget-how-we-hire').then(
+      (m) => m.HowWeHireWidget,
+    ),
+  'careers/what-you-get': () =>
+    import('@marketplace/company-site/careers/widget-what-you-get').then(
+      (m) => m.WhatYouGetWidget,
+    ),
+  'careers/a-week-here': () =>
+    import('@marketplace/company-site/careers/widget-a-week-here').then(
+      (m) => m.AWeekHereWidget,
+    ),
+  'careers/jobs-like-this': () =>
+    import('@marketplace/company-site/careers/widget-jobs-like-this').then(
+      (m) => m.JobsLikeThisWidget,
+    ),
 };
