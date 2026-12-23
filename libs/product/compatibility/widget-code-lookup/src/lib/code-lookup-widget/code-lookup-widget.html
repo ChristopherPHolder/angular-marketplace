@@ -1,0 +1,35 @@
+<product-frame [of]="listing" [heading]="options.title" [count]="2">
+  <ng-template>
+    <form (submit)="check($event)">
+      <ds-form-field [label]="options.asks | text" [help]="options.example">
+        <input
+          dsInput
+          autocomplete="off"
+          [value]="written()"
+          (valueChange)="draft.set($event)"
+        />
+      </ds-form-field>
+      <button dsButton type="submit" variant="secondary">
+        {{ 'Check' | text }}
+      </button>
+    </form>
+    @if (asked()) {
+      <ds-alert [tone]="found() ? 'success' : 'warning'">
+        <strong>{{ asked() }}</strong>
+        {{ (found() ? options.found : options.notFound) | text }}
+        @if (found(); as line) {
+          @if (notes().length) {
+            <dl>
+              @for (column of notes(); track column.name) {
+                <div>
+                  <dt>{{ column.label | text }}</dt>
+                  <dd>{{ line[column.name] | cell: column }}</dd>
+                </div>
+              }
+            </dl>
+          }
+        }
+      </ds-alert>
+    }
+  </ng-template>
+</product-frame>

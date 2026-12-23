@@ -1,0 +1,31 @@
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--space) * 3);
+}
+
+ds-form-field {
+  flex: 1 1 12rem;
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+
+dl {
+  display: grid;
+  gap: var(--space);
+  margin: calc(var(--space) * 2) 0 0;
+}
+
+dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 2);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
