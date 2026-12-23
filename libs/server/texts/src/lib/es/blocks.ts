@@ -5,7 +5,10 @@ export const blocks: Words = {
   'A few pages to read later, or to print.':
     'Unas páginas para leer más tarde o imprimir.',
   'A reward with your order': 'Un regalo con tu pedido',
+  Ad: 'Anuncio',
+  'Ad from {name}': 'Anuncio de {name}',
   'Add to my calendar': 'Añadir a mi calendario',
+  'Add {name} to the bag': 'Añadir {name} a la cesta',
   'All stores': 'Todas las tiendas',
   'Ask about it': 'Pregunta',
   'Ask us something': 'Pregúntanos algo',
