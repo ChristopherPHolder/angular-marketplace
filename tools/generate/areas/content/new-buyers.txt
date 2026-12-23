@@ -1,0 +1,858 @@
+# procurement/home | requisition | approved,rejected,cancelled | Buying for a company, from the wish to the order.
+my buying | Your requests and orders, and what each one is waiting for.
+buying task | What you are asked to do, and by when.
+start a purchase | +requisition | Send for approval | Your request is with the approver. | Say what you need. The rules of your company decide who looks at it.
+buying today | Requests and orders that moved since this morning.
+  * Before you order: Check the preferred list first. It is usually cheaper and needs no second approval.
+hand over my tasks | ask | Hand them over | Your open tasks have moved. | Going away? Somebody else takes over until you are back.
+  Handover: Who takes over?!; From!~date; Until!~date; Anything they should know~long
+# procurement/guided-buying | catalog | | Steering people to the right place to buy.
+buying guides | Where to buy the usual things, and what to avoid.
+buying guide | What to choose, what it costs, and when to ask procurement.
+ask for something new | ask | Ask for it | Procurement will tell you where to get it. | Nothing in the catalogs fits? Describe what you are after.
+  What: What do you need?!; Why the usual choice does not work!~long
+  When and how much: Needed by~date; Budget~number 1-1000000
+where to buy it | Catalogs and listings we prefer, side by side.
+  * Why it matters: Buying from a preferred source keeps agreed prices and terms.
+suggest a guide | ask | Suggest it | Thank you. A buyer will look at your idea. | Which topic keeps coming up without a clear answer?
+  Idea: Topic!; Who would read it?~choice Everyone/One department/Buyers only; What should it say?~long
+# procurement/punchout | source-connection | connected,off | Connections between buying systems and this market.
+punchout sessions | Each visit from a buying system, and how it ended.
+punchout session | Who came, what went into the cart, and what was sent back.
+connect a buying system | settings | Save the connection | Saved. Run a test visit next. | The addresses and names both sides have to agree on.
+  System: System name!; Protocol!~choice cXML/OCI; Sender identity!
+  Addresses: Return address!~link; Shared secret reference!
+punchout health | Transfers that worked, and those that did not.
+  * When a transfer fails: The cart stays here for seven days, so nobody has to start again.
+map buyer fields | settings | Save the mapping | Saved. New carts use it at once. | Match the names your system uses to ours.
+  Fields: Cost centre field!; Account code field; Unit of measure field
+  Fallbacks: When a field is empty~choice Send it empty/Block the cart/Use the unit default
+# procurement/hosted-catalogs | catalog | | Catalogs that suppliers or buyers upload and keep here.
+hosted catalogs | Every uploaded catalog, its age and its state.
+hosted catalog | What is in it, and until when the prices hold.
+upload a catalog | ask | Start the upload | We are reading the file. You will hear about rows that fail. | A spreadsheet or catalog file with one row for each product.
+  File: Name of the catalog!; Link to the file!~link; Format~choice Spreadsheet/BMEcat/CIF
+  Validity: Valid from!~date; Valid until~date
+catalog coverage | Which needs are covered, and where people still shop outside.
+  * Gaps: A category with many free-text requests usually needs a catalog.
+map catalog columns | settings | Save the columns | Saved. The next upload reads them this way. | Tell us which column means what.
+  Columns: Article number column!; Name column!; Price column!
+  Extras: Unit column; Category column; First row is a header~yes
+# procurement/purchase-lists | item | | Lists of things bought again and again.
+shared purchase lists | Lists your colleagues keep for the usual orders.
+purchase list @listing | Everything on the list, with the price it has today.
+build a purchase list | ask | Save the list | The list is saved and ready to use. | Collect the things your team orders most.
+  List: Name of the list!; For which team?
+  Entries: Article numbers, one per line!~long; Remind us every~choice Never/Week/Month
+list usage | Which lists people use, and which gather dust.
+  * Tidy up: A list unused for half a year is worth a second look.
+share a purchase list | ask | Share it | Shared. They find it among their lists. | Let others order from your list without copying it.
+  Who: Colleague or team!; May they change it?~yes; A note~long
+# procurement/blanket-orders | order | cancelled | Agreed quantities that are called off over time.
+blanket orders | Standing agreements, how much is used and how long they run.
+blanket order | The agreed quantity, the calls so far and what is left.
+set up a blanket order | ask | Set it up | The blanket order is ready for calls. | Agree the total once and take it in parts.
+  Terms: Supplier!; What is ordered!; Total quantity!~number 1-1000000; Agreed unit price!~number 0-1000000
+  Period: Starts!~date; Ends!~date
+blanket consumption | How fast each agreement is used up.
+  * Watch the pace: If usage runs ahead of time, renew before the quantity is gone.
+call off a quantity | ask | Call it off | The call is sent to the supplier. | Take a part of what was agreed.
+  Call: Blanket order number!; Quantity!~number 1-100000; Deliver by!~date; Delivery point
+# procurement/goods-receipt | shipment | | Recording what actually arrived.
+expected receipts | Deliveries on their way, soonest first.
+goods receipt | What was sent, what arrived and what differs.
+record a receipt | ask | Record it | Recorded. Invoice matching can use it now. | Count what came and note anything wrong.
+  Delivery: Delivery note number!; Received on!~date; Complete?~yes
+  Condition: Damaged items~number 0-100000; What is wrong?~long
+receiving accuracy | How often deliveries match the order.
+  * Count at the door: Differences noted on the day are far easier to settle.
+report a short delivery | ask | Report it | The supplier is told what is missing. | Fewer arrived than you ordered? Say how many.
+  Missing: Order number!; What is missing!; How many?!~number 1-100000; Still needed?~choice Send the rest/Cancel the rest
+# procurement/invoice-matching | invoice | paid,cancelled | Checking invoices against orders and receipts.
+invoices to match | Invoices waiting for a match, the oldest first.
+match result | Order, receipt and invoice line by line, with the differences marked.
+resolve a mismatch | ask | Resolve it | Saved. The invoice moves on. | Decide what happens with the difference.
+  Decision: Invoice number!; What do we do?!~choice Accept the difference/Ask for a credit note/Hold payment; Reason!~long
+matching rate | How many invoices pass without anybody touching them.
+  * Raise the rate: Most failures come from missing receipts, not wrong prices.
+set tolerances | settings | Save | Saved. New invoices are checked this way. | How far an invoice may differ and still pass.
+  Price: Price difference in percent!~number 0-20; Highest amount that passes!~number 0-10000
+  Quantity: Quantity difference in percent!~number 0-20; Require a receipt~yes
+# procurement/purchase-cards | payment | | Company cards for small purchases.
+purchase cards | Every card, who holds it and what is left this month.
+purchase card | The limit, the recent purchases and missing receipts.
+request a card | ask | Request it | Your request went to your manager. | For small purchases that are not worth an order.
+  Card: Who is it for?!; Monthly limit!~number 50-50000; Card type~choice Physical/Virtual
+  Purpose: What will it be used for?!~long
+card spending | Where card money goes, month by month.
+  * Receipts: Add them within two weeks, while you still have the paper.
+change a card limit | ask | Ask for the change | The request is with the card owner. | Raise or lower what a card may spend.
+  Limit: Card ending in!; New monthly limit!~number 0-100000; Until when?~date; Reason!~long
+# procurement/delivery-points | address | | Places where goods are dropped off.
+delivery points | Docks, desks and depots where your company receives.
+delivery point | Where it is, when it is open and what drivers should know.
+add a delivery point | +address | Add it | The delivery point is ready to use. | Somewhere new to receive goods.
+delivery point usage | Which points get the most deliveries.
+  * Spread the load: A crowded dock keeps drivers waiting and costs you.
+book a delivery slot | ask | Book the slot | The slot is yours. The carrier is told. | Reserve a time at the dock before the truck sets off.
+  Slot: Delivery point!; Day!~date; Time!~time; Pallets~number 1-60
+# procurement/buyer-intake | requisition | approved,rejected | The first stop for requests that need a buyer.
+intake requests | New wishes waiting to be sorted and handled.
+intake request | What was asked, who handles it and how long it has been.
+new intake request | ask | Send it | It is in the queue. A buyer picks it up soon. | For anything that needs advice, a contract or a new supplier.
+  Request: Short title!; Kind~choice Goods/Service/Software/Other; Describe the need!~long
+  Frame: Estimated spend~number 0-10000000; Needed by~date
+intake turnaround | How long requests take from asking to answer.
+  * Speed it up: Requests with a budget and a date are handled faster.
+route an intake request | ask | Route it | Sent on to the right team. | Pick who is best placed to handle it.
+  Route: Request number!; Send to!~choice Category buyer/Legal/IT/Finance; Urgent~yes; Note~long
+# procurement/savings | contract | | Projects that lower what the company pays.
+savings projects | Every initiative, its owner and what it should save.
+savings project | The baseline, the new price and what is proven so far.
+log a saving | ask | Log it | Logged. Finance can now check it. | Write down a saving while the numbers are fresh.
+  Saving: What was negotiated?!; Old yearly cost!~number 0-100000000; New yearly cost!~number 0-100000000
+  Evidence: Starts!~date; How it was measured~long
+savings pipeline | Ideas, negotiations and savings already banked.
+  * Count carefully: A saving counts once it shows up in an invoice.
+validate a saving | ask | Confirm the saving | Confirmed. It now counts for the year. | Finance checks the figures before they are reported.
+  Check: Project name!; Verdict!~choice Confirmed/Partly confirmed/Not confirmed; Confirmed amount~number 0-100000000; Comment~long
+# sourcing/home | quote | accepted,declined | Events where suppliers compete for business.
+sourcing events | Every running and planned event, with its closing date.
+sourcing event | Who is invited, who answered and what happens next.
+start a sourcing event | ask | Start it | The event is drafted. Invite suppliers next. | Set up a round in which suppliers answer the same question.
+  Event: Title!; Type!~choice Information/Proposal/Auction; Category
+  Timing: Opens!~date; Closes!~date; Expected spend~number 0-100000000
+sourcing overview | How busy sourcing is, and what it has delivered.
+  * Invite widely: Three answers or more usually get a better result.
+clone a sourcing event | ask | Make a copy | The copy is ready to edit. | Reuse the questions and suppliers from an earlier round.
+  Copy: Event to copy!; New title!; Keep the same suppliers~yes; New closing date!~date
+# sourcing/requests-for-information | form | open,closed | Asking the market what it can do, before asking what it costs.
+information requests | Requests you sent, with how many have answered.
+information request | The questions, the recipients and their answers.
+write an information request | +form | Publish it | Published. Suppliers are invited to answer. | Ask what suppliers offer and can prove.
+response rate | Who answers and how quickly.
+  * Fewer questions: Short requests get more answers back.
+score the answers | ask | Save the score | Your score is saved. | Rate one supplier's answers against what you need.
+  Score: Supplier!; Capability!~number 1-10; Experience!~number 1-10; Why~long
+# sourcing/requests-for-proposal | quote | accepted,declined | Formal proposals with price and terms.
+proposal requests | Open and closed requests for proposals.
+proposal request | The brief, the documents and the proposals received.
+write a proposal request | ask | Send it out | Sent. Proposals arrive in one place. | Give every bidder the same brief.
+  Brief: Title!; What should be delivered?!~long
+  Rules: Deadline!~date; Price weight in percent!~number 0-100; Allow questions~yes
+proposal comparison | Proposals next to each other, weighted by your criteria.
+  * Compare fairly: Ask every bidder the same clarification, and share the answer.
+evaluate a proposal | ask | Submit scores | Your scores count towards the ranking. | Score one proposal on its own merits before comparing.
+  Evaluation: Bidder!; Quality!~number 1-10; Delivery!~number 1-10; Risk~choice Low/Medium/High; Notes~long
+# sourcing/reverse-auctions | auction-sale | open,cancelled | Auctions in which suppliers bid the price down.
+reverse auctions | Planned, running and finished bidding rounds.
+reverse auction | The lots, the current lowest price and time left.
+set up a reverse auction | ask | Schedule it | Scheduled. Invite the bidders next. | Choose what is bought and how bids must fall.
+  Lot: What is bought!; Starting price!~number 1-100000000; Smallest step down!~number 1-100000
+  Time: Day!~date; Opens at!~time; Extend on late bids~yes
+auction savings | What the auctions saved against the starting price.
+  * When to use it: Auctions work best for goods that are easy to specify.
+invite bidders to compete | ask | Send invitations | Invited. They confirm before they can bid. | Only qualified suppliers should be on the list.
+  Invitees: Auction name!; Supplier e-mail addresses!~long; Require accepted rules~yes
+# sourcing/supplier-discovery | supplier | approved,blocked | Finding companies you do not buy from yet.
+supplier search results | Companies that might deliver what you need.
+supplier candidate | What they offer, where they are and what others say.
+describe what you need | ask | Search | These companies come closest. | Tell us what you want made or delivered.
+  Need: What do you need?!~long; Region; Yearly volume~number 0-100000000
+  Demands: Certifications required; Delivery within days~number 1-365
+market coverage | Where you have choice and where you depend on one.
+  * Single source: One supplier for a critical item is a risk worth naming.
+invite a candidate | ask | Send the invitation | Invited. You will see when they register. | Ask a company to join and be assessed.
+  Company: Company name!; Contact person!; E-mail!~email; Why them?~long
+# sourcing/qualification | supplier | approved,paused,blocked | Checking suppliers before money goes to them.
+qualification queue | Suppliers waiting to be checked, longest waiting first.
+qualification file | Their answers, certificates and open points.
+send a qualification questionnaire | ask | Send it | Sent. We remind them after a week. | Collect what you need to know before trusting them.
+  Questionnaire: Supplier!; Template!~choice General/Food safety/Information security; Answer by!~date
+qualification status | How much spend is with checked suppliers.
+  * Expiry: Certificates lapse quietly. Set reminders two months ahead.
+approve a supplier for spend | ask | Record the decision | Recorded. Buyers see it at once. | Say what may be bought from them, and how much.
+  Approval: Supplier!; Decision!~choice Approved/Approved with limits/Not approved; Yearly limit~number 0-100000000; Review on!~date
+# sourcing/scorecards | supplier | approved,paused | How well suppliers keep their promises.
+supplier scorecards | Scores for delivery, quality and price, best first.
+supplier scorecard | One supplier's scores over time, with comments.
+rate a supplier | ask | Save the rating | Saved. It counts in the next scorecard. | Rate while the delivery is fresh in your memory.
+  Rating: Supplier!; On time!~number 1-5; Quality!~number 1-5; Communication!~number 1-5; Comment~long
+scorecard trends | Which suppliers are getting better or worse.
+  * Look at the slope: A falling score matters more than one bad month.
+plan an improvement | ask | Agree the plan | The plan is shared with the supplier. | Turn a weak score into dates and actions.
+  Plan: Supplier!; Problem!~long; Action!~long; Done by!~date
+# sourcing/awards | quote | accepted,declined | Deciding who gets the business.
+award decisions | Proposals waiting for a decision, and the ones made.
+award decision | The winner, the reasons and the value.
+propose an award | ask | Send for sign-off | Sent for sign-off. Nobody is told yet. | Recommend a winner and say why.
+  Award: Event name!; Winning supplier!; Contract value!~number 0-100000000; Reasoning!~long
+award savings | What the awards save compared with last year.
+  * Tell everyone: Losing bidders deserve a short, honest answer.
+split an award | ask | Save the split | The split is saved for sign-off. | Share the volume between two suppliers to lower risk.
+  Split: Event name!; First supplier!; Share in percent!~number 1-99; Second supplier!
+# sourcing/category-plans | category | hidden,visible | How each kind of spend should be bought.
+category plans | A plan for each category, and when it is due for review.
+category plan | The market, the risks and what to do next.
+draft a category plan | ask | Save the draft | The draft is saved. | Set the direction for one kind of spend.
+  Plan: Category!; Owner!; Goal for the year!~long
+  Market: Number of suppliers~number 0-10000; Main risk~long
+spend by category | Where the money goes, and how concentrated it is.
+  * Start at the top: A few categories usually make up most of the spend.
+review a category plan | ask | Record the review | Reviewed. The next date is set. | Check whether the plan still holds.
+  Review: Category!; Still valid?!~choice Yes/With changes/No; Next review!~date; Changes~long
+# sourcing/supplier-portal | purchase-order | approved,ordered,received | What a supplier sees about its buyers.
+orders from buyers @purchase-order | Purchase orders sent to you, newest first.
+buyer order | The lines, the dates and where it should go.
+confirm a buyer order | ask | Confirm it | Confirmed. The buyer is told. | Accept the order, or say what you can change.
+  Answer: Order number!; Can you deliver it all?!~choice Yes/In part/No; Delivery date!~date; Comment~long
+supplier overview @supplier | Your open orders, payments and requests.
+  * Stay on time: Confirm within two days so the buyer can plan.
+announce a shipment | ask | Announce it | The buyer knows it is on the way. | Say what you sent and when it arrives.
+  Shipment: Order number!; Carrier!; Tracking number; Arrives on!~date; Parcels~number 1-500
+# sourcing/supplier-changes | supplier | approved,paused,blocked | Changes to supplier records that need checking.
+change requests @task | Changes suppliers asked for, waiting to be checked.
+change request @task | What should change, what it was and who checks it.
+request a data change | ask | Send the request | Received. Somebody checks it before it applies. | Change an address, contact or bank detail.
+  Change: Supplier!; What changes?!~choice Address/Contact/Bank details/Tax number; New value!~long; Proof link~link
+change volume | How many changes come in, and how long they take.
+  * Bank changes: Fraud often starts here. Never accept one from an e-mail alone.
+verify a bank change | ask | Save the check | Saved. The new account applies only if it passed. | Call a known contact and confirm the new account.
+  Check: Supplier!; Who did you call?!; Called on!~date; Result!~choice Confirmed/Not confirmed; Notes~long
+# sourcing/spend-analysis | metric | | Understanding where company money goes.
+spend records | Figures on spend, one measure at a time.
+spend breakdown | How one figure moved and what drives it.
+upload spend data | ask | Start the upload | We are reading the data. Classification follows. | Bring invoice lines from your finance system.
+  File: Source system!; Link to the file!~link; Period from!~date; Period to!~date
+spend cube | Spend by category, supplier and unit together.
+  * Off contract: Purchases outside agreements are the first place to look.
+classify spend | ask | Save the class | Saved. Similar lines follow it. | Give unclassified lines a category.
+  Class: Supplier or line text!; Category!; Apply to past records~yes
+# organization/home | company | active,paused | The company itself and the accounts under it.
+company accounts | All accounts in your group.
+company account | Its details, contacts and people.
+register a subsidiary | +company | Register it | Registered. Add its members next. | Give a daughter company its own account.
+organization overview | How complete and busy your organization is.
+  * Set up once: Add units and approvers before inviting everybody.
+merge two accounts | ask | Ask to merge | We check both accounts before merging them. | Join duplicates so history stays together.
+  Merge: Account to keep!; Account to close!; Why?!~long; I understand it cannot be undone!~yes
+# organization/units | company | active,paused | The parts of a company that buy.
+business units | Every unit, its manager and its address.
+business unit | Who belongs to it and where it receives.
+add a business unit | ask | Add the unit | The unit is added to the chart. | Create a department, site or cost centre.
+  Unit: Name!; Belongs under; Cost centre; Head of unit!
+organization chart | How the units sit under each other.
+  * Keep it simple: Follow how money is approved, not the printed chart.
+move a unit | ask | Move it | Moved. Approval paths follow the new place. | Place a unit under a different parent.
+  Move: Unit!; New parent!; Effective from!~date
+# organization/members | user | active,blocked | People who may act for the company.
+company members | Everybody with access, and when they were last here.
+company member | Their roles, limits and recent activity.
+invite a member | ask | Send the invitation | Invited. The link works for seven days. | Bring a colleague on board.
+  Person: E-mail!~email; Full name!; Role!~choice Requester/Buyer/Approver/Finance/Administrator; Unit
+member activity | Who is active and who has not signed in for months.
+  * Leavers: Remove access the day somebody leaves.
+change member access | ask | Save access | Access changed. It applies the next time they sign in. | Change what one colleague may do.
+  Access: Member e-mail!~email; New role!~choice Requester/Buyer/Approver/Finance/Administrator/No access; Reason~long
+# organization/roles | role | | Bundles of rights people are given.
+company roles | Every role and how many people have it.
+company role | What it allows and who holds it.
+create a company role | +role | Create it | The role is ready to assign. | Combine rights into one name that fits your company.
+permission coverage | Which rights are held by nobody or by too many.
+  * Separate duties: Whoever orders should not also approve.
+assign a role in bulk | ask | Assign the role | Assigned. They see the change at once. | Give many people the same role in one go.
+  Assignment: Role name!; E-mail addresses, one per line!~long; Replace their old roles~yes
+# organization/approval-rules | approval-rule | | Who must agree before money is spent.
+approval rules | Every rule, what it covers and who approves.
+approval rule | The conditions, the steps and the approvers.
+write an approval rule | +approval-rule | Save the rule | The rule applies to new requests. | Say when somebody has to agree, and who.
+approval paths @user | The people a request passes on its way.
+  * Short paths: Two approvals are usually enough for everyday spend.
+test an approval rule | ask | Run the test | This is who would approve. | Try a made-up purchase before real ones depend on the rule.
+  Purchase: Amount!~number 0-10000000; Unit!; Category~choice Goods/Services/Software/Travel
+# organization/spending-limits | budget | active,closed | How much people and units may spend.
+spending limits | Limits by person and team, with what is used.
+spending limit | The amount, the period and the spending so far.
+set a spending limit | +budget | Set the limit | The limit is in place. | Put a ceiling on a person or team.
+limit usage | How close limits are to being used up.
+  * Early warning: A warning at eighty percent leaves time to react.
+request a higher limit | ask | Send the request | Your request is with the budget owner. | Ask for more room, and say why.
+  Request: Limit concerned!; New amount!~number 1-10000000; Until~date; Reason!~long
+# organization/delegations | user | active,blocked | Who approves while somebody is away.
+delegations @approval-rule | Current and planned stand-ins.
+delegation | Who covers, for which rules and until when.
+hand over approvals | ask | Hand them over | Your stand-in is set and told. | Choose who approves in your place.
+  Cover: Stand-in!; First day!~date; Last day!~date; Highest amount they may approve~number 0-10000000
+delegation calendar | Who covers for whom over the coming weeks.
+  * Overlap: Avoid two approvers of one team being away without cover.
+end a delegation | ask | End it | Ended. Approvals come to you again. | Back early? Take your approvals back.
+  End: Stand-in!; Last day of cover!~date; Tell them~yes
+# organization/payment-terms | company | | When and how your company pays.
+payment terms | Terms agreed for each account.
+payment term | Days to pay, discounts and the credit limit.
+request payment terms | ask | Ask for terms | Your request is with our credit team. | Pay later instead of at checkout.
+  Request: Days to pay!~choice 14/30/45/60; Credit limit wanted!~number 1000-5000000; Expected yearly purchases~number 0-100000000
+credit overview @invoice | What you owe, what is due and what is left.
+  * Pay on time: Late payments can lower the credit limit.
+submit credit documents | ask | Submit them | Received. The review takes a few days. | Send what we need to grant credit.
+  Documents: Annual accounts link!~link; Bank reference link~link; Contact for questions!~email
+# organization/tax-exemptions | certificate | | Proof that some purchases carry no tax.
+exemption certificates | Certificates by region, with their expiry.
+exemption certificate | What it covers and whether it was accepted.
+upload a certificate | +certificate | Upload it | Uploaded. We check it within two days. | Add a new exemption proof.
+exemption coverage | Regions where you buy, with and without proof.
+  * Before ordering: Tax already charged is harder to get back than to avoid.
+renew a certificate | =certificate | Save the renewal | Renewed. The new dates apply. | Replace an expiring certificate with the new one.
+# organization/account-contacts | user | | The people on both sides of the relationship.
+account contacts | Who to call for orders, bills and problems.
+account contact | What they look after and how to reach them.
+add a contact | ask | Add them | The contact is added. | Tell us whom to reach for what.
+  Contact: Full name!; E-mail!~email; Phone~phone; Responsible for!~choice Orders/Invoices/Deliveries/Contracts/Escalations
+relationship overview @conversation | Recent conversations and open points with your account team.
+  * One thread: Keeping one topic per conversation makes it easy to find again.
+message an account team | ask | Send the message | Sent. The team answers within a working day. | Ask the people who know your account.
+  Message: Subject!; Urgency~choice Normal/Soon/Today; Your message!~long
+# organization/standing-instructions | company | | Rules every order to your company should follow.
+standing instructions @document | Delivery, packing and billing instructions in one place.
+standing instruction @document | What it asks for and which units it applies to.
+add an instruction | ask | Add it | Added. Suppliers see it on new orders. | Write once what you want on every delivery.
+  Instruction: Title!; Area!~choice Packing/Delivery/Billing/Labelling; Instruction!~long
+instruction coverage | Which units have instructions, and which have none.
+  * Keep it short: Drivers and packers read one screen, not ten.
+change packing rules | settings | Save the rules | Saved. They apply to new orders. | How goods should be packed for you.
+  Packing: Pallet height in centimetres~number 40-250; Mixed pallets allowed~yes; Labels on each carton~yes
+  Material: Preferred material~choice Cardboard/Reusable crates/No preference
+# organization/account-documents | document | final,archived | Company papers kept with the account.
+company documents | Contracts, certificates and reports on file.
+company document | The file, its version and who may read it.
+file a company document | +document | File it | Filed. Colleagues with access can read it. | Keep an important paper where others find it.
+document completeness | Which expected papers are on file and which are missing.
+  * Check yearly: Old copies of policies cause real confusion.
+request a document | ask | Request it | Your request is sent. | Ask for a paper you cannot find.
+  Request: Which document?!; Needed by~date; Why?~long
+# contract-pricing/home | price-list | | Price lists and the agreements behind them.
+price lists | Every list, who it applies to and when it is valid.
+price list | Its prices, its customers and its changes.
+create a price list | +price-list | Create it | The list is created. Add prices next. | Start a new set of prices for some buyers.
+pricing overview @contract | Lists going live, running out and contracts behind them.
+  * Name lists well: A clear name saves mistakes when assigning them.
+copy a price list | ask | Copy it | The copy is ready to adjust. | Start from a list that already works.
+  Copy: List to copy!; New name!; Change all prices by percent~number -50-100; Valid from!~date
+# contract-pricing/tiers | price-list | | Lower unit prices for larger quantities.
+volume tiers @item | Products with tiered prices.
+tier table | The quantity steps and the price at each.
+define volume tiers | ask | Save the tiers | The tiers apply from the start date. | Say from which quantity each price applies.
+  Tiers: Product number!; First step quantity!~number 1-100000; First step price!~number 0-1000000; Second step quantity~number 1-1000000; Second step price~number 0-1000000
+tier uptake | Which steps buyers actually reach.
+  * Gaps: A step nobody reaches may be set too high.
+simulate a tier change | ask | Simulate | Here is what would change. | Try new steps on last year's orders first.
+  Trial: Product number!; New step quantity!~number 1-1000000; New step price!~number 0-1000000
+# contract-pricing/customer-prices | price-list | | Prices agreed with one customer.
+customer prices @company | Customers with their own prices.
+customer price sheet | What this customer pays for each product.
+add a customer price | ask | Save the price | The price applies to their next order. | Set a special price for one customer and product.
+  Price: Customer!; Product number!; Price!~number 0-1000000; Valid until~date
+customer margin | How much margin each customer's prices leave.
+  * Check the floor: Special prices should still pass the price floor.
+import customer prices | ask | Start the import | We are checking the rows. | Load many prices from a spreadsheet.
+  File: Link to the spreadsheet!~link; Customer!; Replace existing prices~yes
+# contract-pricing/catalogs | catalog | | Catalogs each account is allowed to see.
+assigned catalogs | Catalogs and the accounts that get them.
+assigned catalog | Its products, its prices and its accounts.
+build an assigned catalog | ask | Build it | The catalog is built. Assign it next. | Pick what a group of accounts may buy.
+  Catalog: Name!; Start from!~choice All products/A category/A price list; Hide products without stock~yes
+catalog visibility @company | Which accounts see what, and who has none.
+  * Empty views: An account without a catalog sees list prices.
+assign a catalog to accounts | ask | Assign it | Assigned. They see it from the start date. | Give accounts their range of products.
+  Assign: Catalog name!; Account names, one per line!~long; From!~date
+# contract-pricing/discount-agreements | contract | active,ended | Discounts promised in writing.
+discount agreements | Every agreement, its rate and end date.
+discount agreement | The terms, the periods and what was given so far.
+draft a discount agreement | +contract | Save the draft | The draft is saved for review. | Put a promised discount on paper.
+discount leakage @promotion | Discounts given beyond what was agreed.
+  * Stacking: A promotion on top of an agreed discount can sink the margin.
+amend a discount | =contract | Save the amendment | Amended. Both sides see the new terms. | Change the rate or the period of a running agreement.
+# contract-pricing/rebates | contract | active,ended | Money paid back when targets are reached.
+rebate programs | Programs running, with their targets and payouts.
+rebate program | The levels, the progress and what is owed.
+set up a rebate | ask | Set it up | The program is ready. Sales count from the start date. | Reward a yearly volume with money back.
+  Program: Customer!; Target amount!~number 1000-100000000; Rate in percent!~number 0-30; From!~date; To!~date
+rebate accruals @payout | What has been set aside and not yet paid.
+  * Set aside monthly: Booking it as you go avoids a surprise at year end.
+settle a rebate | ask | Settle it | Settled. The payout is scheduled. | Close a period and pay what was earned.
+  Settlement: Program name!; Period end!~date; Amount!~number 0-10000000; Pay by~choice Credit note/Bank transfer
+# contract-pricing/price-floors | business-rule | | The lowest prices anyone may quote.
+price floors | Floors by product and category.
+price floor | The limit, its reason and its exceptions.
+set a price floor | ask | Set the floor | Quotes below it are stopped from now on. | Protect the margin with a hard lower limit.
+  Floor: Product or category!; Lowest price~number 0-1000000; Lowest margin in percent~number 0-90; Reason!~long
+floor breaches @item | Products quoted or sold below their floor.
+  * Look for patterns: Many breaches on one product mean the floor may be wrong.
+request a floor exception | ask | Request it | The request is with the pricing lead. | Ask to go lower for one deal.
+  Exception: Product number!; Requested price!~number 0-1000000; Customer!; Why it is worth it!~long
+# contract-pricing/price-changes | price-list | | Price changes planned, approved and applied.
+planned price changes @task | Changes waiting for their day.
+price change | Old and new prices, and who is affected.
+schedule a price change | ask | Schedule it | Scheduled. Approval comes first. | Raise or lower prices on a chosen day.
+  Change: Price list!; Change in percent!~number -50-100; Effective on!~date; Tell customers~yes
+change impact | What a planned change does to revenue and accounts.
+  * Notice: Many contracts require a month of notice before a rise.
+approve a price change | ask | Record the decision | Your decision is recorded. | Check the numbers before they reach customers.
+  Decision: Change reference!; Decision!~choice Approve/Send back; Comment~long
+# contract-pricing/currencies | price-list | | Prices kept in more than one currency.
+currency price books @market | Price books for each currency and market.
+currency price book | Its prices, rate and next refresh.
+add a currency price book | ask | Add it | Added. Prices are converted overnight. | Sell in a new currency with its own book.
+  Book: Currency!~choice EUR/USD/GBP/CHF/SEK; Base price list!; Refresh~choice Daily/Weekly/Never
+exchange exposure | How rate movements change your margin.
+  * Fixed prices: Stable prices please buyers but shift the risk to you.
+set rounding rules | settings | Save rounding | Saved. The next refresh uses it. | Decide how converted prices are rounded.
+  Rounding: Round to~choice Whole amounts/Fifty cents/Ninety-nine cents; Always round up~yes
+# contract-pricing/cost-inputs | item | approved,retired | What products cost you, the base of every margin.
+cost records @supplier-price | Purchase prices by product and supplier.
+cost record @supplier-price | One price, its source and how it moved.
+update costs | ask | Update | Updated. Margins are recalculated. | Change what a product costs you.
+  Cost: Product number!; New cost!~number 0-1000000; Valid from!~date; Source~choice Quote/Invoice/Estimate
+margin by item | Margin for each product, the thinnest first.
+  * Old costs: A stale cost makes every margin figure wrong.
+upload a cost file | ask | Start the upload | We are reading the file. | Bring new costs from a supplier list.
+  File: Supplier!; Link to the file!~link; Valid from!~date
+# contract-pricing/competitor-watch | listing | | What others charge for similar things.
+tracked competitor prices | Offers elsewhere that you watch.
+competitor offer | Their price over time next to yours.
+track a competitor price | ask | Start tracking | Tracking. The first check is today. | Point us at an offer you want to watch.
+  Offer: Your product number!; Link to their offer!~link; Shop name!; Check~choice Daily/Weekly
+price position | Where you are cheaper and where you are not.
+  * Compare like with like: Delivery and warranty change what a price is worth.
+set a matching rule | settings | Save the rule | Saved. We suggest changes when it applies. | Say how to answer a cheaper offer.
+  Rule: Stay within percent of the lowest~number 0-20; Never go below the floor~yes; Act~choice Suggest only/Change automatically
+# contract-pricing/promotion-budgets | budget | active,closed | Money set aside for discounts and promotions.
+promotion budgets | Budgets by team, with what is left.
+promotion budget | The amount, the campaigns and the burn.
+open a promotion budget | +budget | Open it | The budget is open for campaigns. | Set money aside before the offers go out.
+budget burn @promotion | How fast each budget is being spent.
+  * Pace: Spending most of a budget early leaves the season thin.
+move promotion money | ask | Move it | Moved. Both budgets show the new amounts. | Shift money from a quiet campaign to a busy one.
+  Move: From budget!; To budget!; Amount!~number 1-10000000; Why?~long
+# quoting/home | quote | offered,accepted,declined | Offers to customers from draft to closed.
+quote pipeline | Every open quote, its value and state.
+quote file | The terms, the customer and what happened so far.
+start a quote | ask | Start the quote | The quote is drafted. Add lines next. | Begin an offer for a customer.
+  Customer: Company!; Contact e-mail!~email
+  Offer: Title!; Valid until!~date; Note to the customer~long
+quoting overview @company | Value in the pipeline, win rate and time to close.
+  * Follow up: Quotes answered within a day win more often.
+duplicate a quote | ask | Duplicate it | A copy is ready to edit. | Reuse an offer that already worked.
+  Copy: Quote to copy!; New customer!; Refresh prices~yes
+# quoting/configurator | item | approved,retired | Products that are put together from options.
+configurable offers | Models that buyers can configure.
+configurable offer | Its options, prices and rules.
+model a configurable offer | ask | Save the model | The model is saved. Add rules next. | Describe what can be chosen.
+  Model: Name!; Base price!~number 0-1000000; Option groups, one per line!~long
+option popularity | Which options are chosen, and which never are.
+  * Fewer choices: Options nobody picks only slow people down.
+add a compatibility rule | ask | Add the rule | The configurator now checks it. | Stop combinations that cannot be built.
+  Rule: If this is chosen!; Then this is!~choice Required/Forbidden; This option!; Message shown to the buyer!
+# quoting/templates | document | final,archived | Reusable shapes for quote documents.
+quote templates | Templates your team may use.
+quote template @document | Its layout, clauses and where it is used.
+design a quote template | ask | Save the template | The template is ready to use. | Set how your offers look and read.
+  Template: Name!; Language~choice English/German/French; Opening text~long; Show unit prices~yes
+template usage @quote | Which templates win, and which are forgotten.
+  * Retire old ones: Outdated clauses hide in templates nobody reviews.
+add a legal block | ask | Add the block | Added to the template library. | Keep approved wording ready to insert.
+  Block: Title!; Kind~choice Terms/Warranty/Liability/Data protection; Wording!~long; Approved by legal~yes
+# quoting/negotiations | quote | accepted,declined | The back and forth until both agree.
+negotiations @conversation | Offers under discussion.
+negotiation thread | Every offer and answer, in order.
+send a counter offer | ask | Send it | Sent. The customer has seven days. | Answer with new numbers and a reason.
+  Counter: Quote number!; New total!~number 0-100000000; What changes for them?!~long
+negotiation outcomes | What was asked and what was given.
+  * Trade, not give: Offer a discount only for something in return.
+set walk-away terms | settings | Save the terms | Saved. You see a warning when a deal passes them. | Know before the call where you will stop.
+  Limits: Highest discount in percent!~number 0-60; Longest payment days~number 0-120; Lowest margin in percent!~number 0-90
+# quoting/deal-desk | quote | offered,declined | Unusual deals that need a second look.
+deal requests | Deals waiting for the desk, oldest first.
+deal request | What is asked, why, and the margin effect.
+submit a deal | ask | Submit | The desk will answer within two days. | Ask for terms outside the usual rules.
+  Deal: Quote number!; What is unusual?!~long; Discount in percent~number 0-80; Decision needed by!~date
+deal desk load @approval-rule | Volume, waiting time and who decides.
+  * Cleaner requests: Deals with a clear reason are decided sooner.
+decide on a deal | ask | Record the decision | The requester is told. | Approve, change or refuse.
+  Decision: Deal reference!; Outcome!~choice Approve/Approve with changes/Decline; Conditions~long
+# quoting/bundles | item | approved,retired | Products sold together at one price.
+quote bundles @price-list | Bundles your team can add to a quote.
+quote bundle | What is inside, its price and margin.
+compose a bundle | ask | Save the bundle | The bundle can be quoted now. | Group things that belong together.
+  Bundle: Name!; Product numbers, one per line!~long; Bundle price!~number 0-1000000
+bundle margin | What each bundle earns compared with its parts.
+  * Hidden costs: Packing several items together costs time too.
+retire a bundle | ask | Retire it | Retired. Open quotes keep their price. | Take a bundle off the shelf.
+  Retire: Bundle name!; Last day!~date; Replacement bundle
+# quoting/opportunities | company | prospect,active,ended | Possible sales before there is a quote.
+sales opportunities | Companies that may buy, and how far along.
+sales opportunity @company | The need, the value and the next step.
+log an opportunity | ask | Log it | Logged. It appears in your forecast. | Write down a lead before it gets lost.
+  Lead: Company!; What do they need?!~long; Estimated value~number 0-100000000; Expected close~date; Likelihood~choice Low/Medium/High
+sales forecast @quote | What is likely to close, month by month.
+  * Be honest: A forecast that only hopes helps nobody plan.
+plan next steps | ask | Save the plan | Saved. You get a reminder. | Decide what happens next and when.
+  Step: Company!; Next step!~choice Call/Meeting/Demo/Send quote; On!~date; Notes~long
+# quoting/territories | user | | Who looks after which customers.
+sales territories @company | Accounts grouped by owner.
+sales territory | Its accounts, value and owner.
+draw a territory | ask | Save the territory | The territory is saved. | Decide what one person covers.
+  Territory: Name!; Owner!; Covered by~choice Region/Industry/Account size; Description~long
+territory balance | Whether workload and value are shared fairly.
+  * Too many accounts: A territory too big leaves customers unheard.
+reassign accounts | ask | Move the accounts | Moved. New owners are told. | Pass accounts from one person to another.
+  Move: From!; To!; Accounts, one per line!~long; From which day?!~date
+# quoting/quotas | goal | | Targets for each seller.
+sales quotas | Targets and progress for every person.
+sales quota | The target, the period and the progress.
+set a quota | +goal | Set it | The quota is set. | Give a person or team a target.
+quota attainment @user | Who is ahead and who needs help.
+  * Fair targets: A quota should fit the territory behind it.
+adjust a quota | =goal | Save the change | The new target applies. | Change a target when the territory changes.
+# quoting/incentives | payout | held,cancelled | What sellers earn for results.
+sales incentives | Money earned and paid under incentive plans.
+incentive plan | What is rewarded and what you have earned.
+create an incentive plan | ask | Create the plan | The plan is ready. Announce it next. | Say which results are rewarded.
+  Plan: Name!; Rate in percent!~number 0-30; Starts at percent of quota~number 0-200; Period!~choice Month/Quarter/Year
+incentive forecast @goal | What you stand to earn if the deals close.
+  * Paid on payment: Many plans pay only after the customer paid.
+dispute an incentive | ask | Raise it | Your dispute is filed. | Something looks wrong? Say what.
+  Dispute: Payout reference!; Expected amount!~number 0-10000000; What is wrong?!~long
+# quoting/renewals | contract | active,ended | Contracts that come up for renewal.
+upcoming renewals | Contracts ending soon, with their owner.
+renewal file | The old terms, the history and the risk.
+prepare a renewal | ask | Prepare it | A renewal quote is drafted. | Start early enough to talk, not to panic.
+  Renewal: Contract number!; Term in months!~number 1-60; Price change in percent~number -30-50; Send by!~date
+renewal rate @quote | How many customers stay, and why others leave.
+  * Ninety days: Begin the conversation three months before the end.
+record a churn reason | ask | Save the reason | Saved. It shows up in the renewal figures. | Note why a customer did not renew.
+  Reason: Contract number!; Main reason!~choice Price/Product fit/Service/Competitor/No longer needed; Details~long
+# quoting/order-conversion | quote | accepted | Turning accepted offers into orders.
+accepted quotes | Accepted offers not yet turned into orders.
+conversion check | What is missing before the order can be created.
+convert to an order | ask | Create the order | The order is created. | Turn the accepted offer into something to deliver.
+  Order: Quote number!; Customer's purchase order number; Deliver by~date; Split into several deliveries~yes
+conversion funnel @order | From accepted quote to placed order.
+  * Leaks: Most delays are missing addresses or tax details.
+fix conversion errors | ask | Try again | Fixed. The conversion runs again. | Correct what stopped an order.
+  Fix: Quote number!; Problem!~choice Missing address/Price expired/Out of stock/Customer on hold; Correction!~long
+# recurring/home | subscription | active,paused,cancelled | Everything customers pay for again and again.
+subscriptions | All subscriptions, their plan and next charge.
+subscription file | The plan, payments and history of one subscription.
+start a subscription | +subscription | Start it | The subscription is active from its start date. | Sign a customer up to a plan.
+recurring overview @plan | Recurring revenue, new starts and departures.
+  * Net change: Watch new and lost together. Either alone misleads.
+change a subscription in bulk | ask | Apply the change | The changes are being applied. | Change many subscriptions at once.
+  Change: Which plan?!; What changes?!~choice Plan/Price/Billing day; New value!; Effective from!~date
+# recurring/plans | plan | active,paused | The offers people subscribe to.
+subscription plans | Plans on sale, their price and subscribers.
+subscription plan | What is included and how it is billed.
+design a plan | +plan | Save the plan | The plan is saved as a draft. | Set the price, period and what is included.
+plan mix @price | Which plans people choose.
+  * Three is enough: Too many plans make choosing harder.
+compare plan changes | ask | Compare | Here is who would pay more or less. | See the effect before you change a plan.
+  Change: Plan!; New monthly price!~number 0-100000; Keep old price for current members~yes
+# recurring/usage | subscription | | Measuring what is used and charging for it.
+usage meters @metric | Meters and what they recorded.
+usage meter @metric | One meter's readings over time.
+define a meter | ask | Create the meter | The meter is ready to receive records. | Decide what is counted.
+  Meter: Name!; Unit!; Add up by~choice Sum/Highest value/Last value; Price per unit!~number 0-10000
+usage trends | How consumption changes from week to week.
+  * Surprises: A sudden jump is worth a message before the bill.
+correct usage records | ask | Correct it | Corrected. The next invoice shows it. | Fix a wrong reading before it is billed.
+  Correction: Subscription reference!; Day!~date; Correct quantity!~number 0-100000000; Reason!~long
+# recurring/billing-runs | invoice | paid,cancelled | Creating many invoices at once, on schedule.
+billing runs | Invoices produced by recurring billing.
+billing run | What one invoice contains and whether it went through.
+schedule a billing run | ask | Schedule it | The run is scheduled. | Choose when and for whom invoices are made.
+  Run: Day!~date; Plans to bill!~choice All/Monthly/Yearly; Hold for review first~yes
+billing calendar @subscription | What is billed on which day.
+  * Month ends: Runs on the last days often fail at the bank.
+rerun failed invoices | ask | Run them again | They are running again. | Retry the invoices that did not go through.
+  Retry: Run reference!; Only those with~choice Any failure/Payment refused/Missing address
+# recurring/dunning | payment | paid,cancelled | Getting failed renewal payments through.
+failed renewals | Payments that did not go through.
+recovery case | What failed, what was tried and what is next.
+write a dunning schedule | ask | Save the schedule | Saved. New failures follow it. | Say when to retry and when to write.
+  Retries: First retry after days!~number 1-30; Second retry after days~number 1-60; Pause after days!~number 1-90
+  Messages: Tone~choice Friendly/Neutral/Firm; Include a payment link~yes
+recovery rate @subscription | How much failed money is won back.
+  * Expiring cards: A reminder before expiry prevents many failures.
+offer a payment pause | ask | Offer it | The offer is sent. | Keep a customer who cannot pay right now.
+  Pause: Subscription reference!; Months!~number 1-6; Keep access during pause~yes; Message~long
+# recurring/delivery-schedules | subscription | active,paused | When subscribed goods are sent.
+delivery schedules | Who gets what, and how often.
+delivery schedule @shipment | Coming and past deliveries.
+change a schedule | ask | Save the schedule | The next delivery follows the new plan. | Change the frequency or day.
+  Schedule: Subscription reference!; Every!~choice Week/Two weeks/Month/Quarter; Delivery day~choice Monday/Wednesday/Friday
+upcoming volume @shipment | What must be packed in the coming weeks.
+  * Plan packing: Holidays move peaks a week earlier.
+skip a delivery | ask | Skip it | Skipped. You will not be charged for it. | Going away? Miss one delivery and carry on.
+  Skip: Subscription reference!; Delivery date!~date; Reason~choice Travelling/Too much/Other
+# recurring/boxes | subscription | active,paused | Curated boxes sent regularly.
+subscription boxes | Box subscriptions and their state.
+box edition @item | What goes into this edition.
+plan a box edition | ask | Plan it | The edition is planned. Stock is reserved. | Choose the theme and contents of the next box.
+  Edition: Theme!; Ships on!~date; Product numbers, one per line!~long; Number of boxes!~number 1-100000
+box satisfaction | How people rated past editions.
+  * Variety: Repeating a favourite is fine. Repeating it twice is not.
+choose box contents | ask | Save my choice | Saved for the next box. | Swap an item before the deadline.
+  Choice: Subscription reference!; Item to leave out!; Item instead; Dietary or other wishes~long
+# recurring/retention | subscription | active,cancelled,paused | Keeping those who want to leave.
+cancellation requests | People who asked to stop.
+cancellation case | Their history, reason and what was offered.
+build a save offer | ask | Save the offer | The offer shows up in matching cases. | Make something better than leaving.
+  Offer: Name!; Kind!~choice Discount/Pause/Smaller plan/Free month; For reason~choice Price/Unused/Problems; Runs until~date
+retention results @segment | Which offers keep people, and which do not.
+  * Listen first: An offer that ignores the reason rarely works.
+record why they left | ask | Save | Thank you. It helps us improve. | Note the real reason while it is known.
+  Why: Subscription reference!; Reason!~choice Price/Not used/Missing feature/Poor service/Other; In their words~long
+# recurring/entitlements | subscription | active,cancelled | What subscribers may use.
+entitlements | Rights granted by subscriptions.
+entitlement @user | Who holds it and when it ends.
+grant an entitlement | ask | Grant access | Access is granted. | Give a person a right outside their plan.
+  Grant: Person's e-mail!~email; What may they use?!; Seats~number 1-10000; Until~date
+entitlement usage @user | Seats in use compared with seats bought.
+  * Unused seats: Offering to lower them earns trust.
+revoke access | ask | Revoke | Access is removed. | Remove a right that should not be there.
+  Revoke: Person's e-mail!~email; Right to remove!; From~date; Reason!~long
+# recurring/trials | subscription | active,cancelled | Trying before paying.
+free trials | Trials running and ending soon.
+free trial @user | How active the person is and when it ends.
+set up a trial | settings | Save trial settings | Saved. New trials use it. | Decide how trials work.
+  Trial: Length in days!~number 3-90; Ask for a card at sign-up~yes; Remind days before end~number 1-14
+trial funnel | From sign-up to paying.
+  * First week: People who try the main feature early usually stay.
+extend a trial | ask | Extend it | Extended. They get a message. | Give somebody more time to decide.
+  Extension: Person's e-mail!~email; Extra days!~number 1-60; Why?~long
+# recurring/memberships | plan | active,paused | Tiers that give members more.
+member tiers | Every tier, its price and members.
+member tier | Its benefits and who is in it.
+create a member tier | +plan | Create it | The tier is ready. | Add a level with its own price and benefits.
+membership value @user | What members get and what they spend.
+  * Used benefits: A benefit nobody claims adds cost but no loyalty.
+move members between tiers | ask | Move them | Moved. They see their new benefits. | Shift members up or down.
+  Move: From tier!; To tier!; Members' e-mails, one per line!~long; Tell them~yes
+# recurring/revenue-schedules | ledger-entry | posted,cancelled | When prepaid money counts as revenue.
+revenue schedules @subscription | Subscriptions with revenue spread over time.
+revenue schedule | Entries that recognise revenue month by month.
+adjust a schedule | ask | Save the adjustment | Adjusted. The entries are updated. | Change how the rest is spread.
+  Adjustment: Subscription reference!; Amount still to recognise!~number 0-10000000; Over months!~number 1-60; Reason!~long
+deferred revenue | Money received that is not yet earned.
+  * Not yet income: Prepayments count only as the service is delivered.
+close a revenue month | ask | Close the month | The month is closed. Entries are locked. | Lock entries once they are checked.
+  Month: Any day in the month!~date; All entries checked!~yes
+# seller-success/home | task | doing,done | What a seller should do to do well.
+seller tasks | Things to do, the most urgent first.
+seller task | What it is, why it matters and how to finish it.
+ask for help with a task | ask | Ask for help | A coach will answer you. | Stuck? Tell us where.
+  Help: Task name!; Where are you stuck?!~long; Best time to call~time
+seller today @seller | Your shop at a glance and what needs you.
+  * Small steps: One fixed listing a day adds up.
+set selling goals | settings | Save my goals | Saved. We track them for you. | Say what you want to reach this month.
+  Goals: Sales goal!~number 0-10000000; New listings goal~number 0-10000; Answer messages within hours~number 1-72
+# seller-success/account-health | metric | | Signs that a shop is in good standing.
+health issues @seller | Problems that affect your standing.
+health issue | What happened, its effect and what to do.
+appeal a health issue | ask | Send the appeal | We review appeals within three days. | Disagree? Give us the facts.
+  Appeal: Issue reference!; Why is it wrong?!~long; Proof link~link
+account health | The measures that decide your standing.
+  * Fix early: A warning is easier to clear than a restriction.
+write an action plan | ask | Submit the plan | Submitted. We check progress with you. | Show how you will stop it happening again.
+  Plan: Issue reference!; Cause!~long; What you will change!~long; By when!~date
+# seller-success/service-levels | metric | | Shipping and answering on time.
+late orders report @order | Orders that missed their ship date.
+order breach @order | The promise, what happened and the effect.
+explain a late order | ask | Send the explanation | Recorded. Good reasons are taken into account. | Tell us why an order was late.
+  Why: Order number!; Reason!~choice Stock error/Carrier delay/Holiday/Illness/Other; What happened?!~long
+service levels | On-time shipping, response time and cancellations.
+  * Promise what you keep: A longer handling time beats a broken promise.
+set handling times | settings | Save times | Saved. Buyers see the new promise. | How long you need before sending.
+  Times: Handling days!~number 0-30; Cut-off time!~time; Ship on Saturdays~yes
+# seller-success/policy-center | policy | | The rules for selling here.
+selling policies | Every rule, newest changes first.
+selling policy | The full wording and what changed.
+acknowledge a policy | ask | I have read it | Your acknowledgement is recorded. | Confirm that you understood a rule.
+  Acknowledgement: Policy name!; Your full name!; I have read and understood it!~yes
+policy compliance @seller | Where your shop stands against the rules.
+  * New rules: Read changes before they take effect, not after.
+ask about a policy | ask | Send the question | We answer within two working days. | Not sure what a rule means for you?
+  Question: Policy!; Your question!~long; Product it concerns~link
+# seller-success/verification | certificate | | Proving who you are before you get paid.
+verification steps | What still needs proof.
+verification step | What to send and why it is needed.
+submit business proof | +certificate | Submit it | Received. We check it within two days. | Upload a document that proves your business.
+verification progress @seller | How far you are and what holds payouts.
+  * Clear scans: Blurred documents are the most common reason for a refusal.
+update ownership details | ask | Send the details | Received. Payouts continue after the check. | Tell us who owns the business.
+  Owner: Full name!; Date of birth!~date; Share in percent!~number 1-100; Country of residence!
+# seller-success/permits | certificate | | Permission to sell in protected categories.
+category permits | Permits you hold and their expiry.
+category permit @certificate | What it allows and until when.
+apply to sell a category | ask | Apply | Your application is in review. | Some goods need permission first.
+  Application: Category!; Business licence link!~link; Where do you source it?!~long
+permit coverage @category | Categories open to you and those still locked.
+  * Start early: Reviews take longer before the holidays.
+renew a permit | =certificate | Renew it | The permit is renewed. | Send updated proof before it runs out.
+# seller-success/listing-quality | listing | paused,live | Making listings easier to find and buy.
+listings to improve | Listings that could do better, worst first.
+listing diagnosis | What is weak and how to fix it.
+fix a listing | =listing | Save the changes | Saved. The score updates soon. | Improve title, pictures and details.
+quality score @metric | How good your listings are, over time.
+  * Pictures first: More and clearer pictures lift the score most.
+rewrite titles in bulk | ask | Preview titles | Your preview is being prepared. | Apply one pattern to many titles.
+  Pattern: Which listings?!~choice All live/Low scoring/One category; Title pattern!; Keep the brand name~yes
+# seller-success/growth-advisor | listing | live,paused | Ideas to sell more.
+growth opportunities | Listings with something to gain.
+growth opportunity | The suggestion and the expected effect.
+accept a suggestion | ask | Apply it | Applied. We measure the effect. | Turn a suggestion into a change.
+  Accept: Listing!; Suggestion!~choice Lower price/Better pictures/Longer offer/Free delivery; Try for days~number 7-90
+growth potential @goal | How much more you could sell.
+  * One at a time: Change one thing, then see what it did.
+dismiss suggestions | ask | Dismiss | We will not suggest these again. | Hide advice that does not fit your shop.
+  Dismiss: Kind of suggestion!~choice Price/Pictures/Delivery/Advertising; Why?~long
+# seller-success/academy | course | published,archived | Learning to sell better.
+seller lessons | Lessons from short tips to full courses.
+seller lesson | What you learn and how long it takes.
+book a coaching call | ask | Book the call | Booked. We send the link. | Talk with somebody who has sold a lot.
+  Call: Topic!; Day!~date; Time!~time; What do you want to solve?~long
+learning progress @seller | Lessons you finished and those left.
+  * Ten minutes: A short lesson a week is enough to keep improving.
+rate a lesson | ask | Send rating | Thank you for the rating. | Say whether a lesson helped.
+  Rating: Lesson!; Stars!~number 1-5; What was missing?~long
+# seller-success/holidays | seller | active,away | Time off without unhappy buyers.
+closures @listing | Listings affected while you are away.
+closure @listing | What happens to this listing while closed.
+plan a closure | ask | Plan it | Your closure is planned. Buyers see it. | Say when your shop is shut.
+  Closure: First day!~date; Last day!~date; Orders during closure~choice Block them/Accept and ship later
+selling calendar | Peaks, holidays and your own closed days.
+  * Tell early: Buyers forgive a closure they knew about.
+set an away message | settings | Save message | Saved. It shows while you are away. | What buyers read while you are gone.
+  Message: Away message!~long; Reply automatically~yes; Show return date~yes
+# seller-success/seller-support | case | solved,closed | Help from the people who run the market.
+my support cases | Your questions and their answers.
+my support case | The conversation so far and its status.
+open a support case | +case | Send it | We received your case. | Tell us what went wrong.
+support response @seller | How fast answers arrive and what solves most cases.
+  * Details help: An order number and a screenshot save a round of questions.
+escalate a case | ask | Escalate | A senior colleague will look at it. | Not solved? Ask for another pair of eyes.
+  Escalate: Case number!; Why now?!~long; Business impact~choice Sales blocked/Money held/Minor
+# seller-success/fee-estimator | category | | Knowing the costs before selling.
+fee schedules | Fees for each category.
+fee schedule | What is charged, and when.
+estimate my fees | ask | Show the fees | Here is what you would keep. | Put in a price and see what remains.
+  Sale: Category!; Selling price!~number 1-10000000; Shipping charged~number 0-100000; Items per month~number 1-100000
+fee breakdown | What each part of a fee pays for.
+  * Volume matters: Higher plans lower the share once you sell enough.
+compare selling plans | ask | Compare plans | This plan fits you best. | Find the plan that costs you least.
+  Volume: Sales per month!~number 0-10000000; Listings!~number 1-1000000; Use advertising~yes
+# catalog-ops/home | item | review,approved | Loading many products and keeping them healthy.
+catalog batches | Uploads and their results.
+catalog batch | Rows accepted, rejected and why.
+upload products | ask | Start the upload | We are checking your rows. | Add many products from one file.
+  File: Batch name!; Link to the file!~link; Format~choice Spreadsheet/CSV/XML; Publish when valid~yes
+catalog health @listing | Products live, incomplete and failing.
+  * Fix the cause: One wrong column can reject thousands of rows.
+retry a batch | ask | Retry | The failed rows are running again. | Run the rejected rows again after a fix.
+  Retry: Batch name!; Which rows?~choice All rejected/Only corrected
+# catalog-ops/feeds | source-connection | connected,off | Automatic product data from suppliers.
+product feeds | Connected feeds and their last run.
+product feed @sync-run | What came in and what was rejected.
+add a product feed | +source-connection | Add the feed | The feed is added and will run on schedule. | Point us at data that updates itself.
+feed freshness @sync-run | Which feeds are late.
+  * Stale data: Old stock figures sell things you do not have.
+map feed fields | settings | Save mapping | Saved. The next run uses it. | Match the feed's names to product fields.
+  Fields: Name field!; Price field!; Stock field!; Identifier field
+  Rules: Skip rows without a price~yes
+# catalog-ops/matching | item | approved,retired | Deciding whether two offers are the same product.
+match candidates @listing | Offers that may match an existing product.
+match candidate | Both side by side, with differences marked.
+confirm a match | ask | Save the decision | Saved. The offer is linked. | Say whether it is the same product.
+  Match: Offer title!; Product number!; Verdict!~choice Same product/Different/Not sure; Note~long
+match rate | How much is matched automatically.
+  * Barcodes: A missing barcode causes most manual work.
+propose a new product | +item | Propose it | Sent for review. | Nothing matches? Describe the new product.
+# catalog-ops/offers | listing | paused,live | What sellers offer for a product.
+offers | Every offer, price and stock.
+offer | Price, stock and competing offers.
+add an offer | +listing | Add the offer | The offer goes to review. | Sell an existing product.
+offer competitiveness | Where your offers win and lose.
+  * More than price: Delivery speed and stock matter too.
+update offers in bulk | ask | Update offers | The changes are being applied. | Change prices or stock for many offers.
+  Change: Which offers?!~choice All live/One category/From a file; Price change in percent~number -50-100; Set stock to~number 0-1000000
+# catalog-ops/variants | item | approved,retired | Sizes and colours of one product.
+variant families @category | Products grouped by family.
+variant family | The variants and what differs.
+group variants | ask | Group them | Grouped into one family. | Put products that differ only in size or colour together.
+  Group: Family name!; Product numbers, one per line!~long; Differ by!~choice Size/Colour/Size and colour/Capacity
+family completeness | Families with gaps in size or colour.
+  * Fill the gaps: A missing middle size looks like a sold out shop.
+split a family | ask | Split it | The family is split. | Separate products that do not belong together.
+  Split: Family name!; Products to move, one per line!~long; New family name!
+# catalog-ops/attribute-mapping | business-rule | | Turning suppliers' words into ours.
+attribute maps @category | Mappings for each category.
+attribute map | Source values and what they become.
+map an attribute | ask | Save mapping | Saved. Matching values convert now. | Teach us what a supplier's word means.
+  Mapping: Source name!; Our attribute!; Source value!; Our value!
+mapping coverage | How many values are mapped.
+  * New words: Check unmapped values after every new feed.
+test a mapping | ask | Test it | Here is what comes out. | Try a sample before it changes real data.
+  Test: Attribute!; Sample values, one per line!~long
+# catalog-ops/media-intake | media-asset | ready,rejected | Pictures coming in for products.
+image batches | Images received and their processing state.
+image review | The picture, its quality and where it is used.
+upload product images | +media-asset | Upload | Uploaded. Processing has started. | Add pictures to products.
+image coverage @item | Products without enough pictures.
+  * Plain background: Clean pictures sell and pass checks more often.
+crop and tag images | ask | Apply | The images are being updated. | Trim and label pictures in one step.
+  Edit: Folder or batch!; Crop~choice Square/Portrait/Keep; Tags~text; Remove background~yes
+# catalog-ops/content-enrichment | item | review,approved | Improving product texts.
+enrichment jobs @task | Work to improve product content.
+enrichment job @task | What needs writing and its state.
+request better content | ask | Request it | The job is queued. | Ask for better titles, descriptions or translations.
+  Request: Product numbers, one per line!~long; What needs work?!~choice Title/Description/Attributes/Translation; Language
+content lift | How sales change after better content.
+  * Measure it: Compare the same weeks before and after.
+review suggested text | ask | Save review | Saved. Accepted text goes live. | Check suggestions before buyers see them.
+  Review: Product number!; Verdict!~choice Accept/Edit/Reject; Edited text~long
+# catalog-ops/identifiers | item | | Barcodes and numbers that name products.
+product identifiers | Products and their codes.
+identifier record | The codes, where they came from and conflicts.
+claim an identifier range | ask | Claim it | Your range is recorded. | Register the block of numbers you own.
+  Range: Company prefix!; First number!; Last number!; Proof link~link
+identifier conflicts @certificate | Codes used by more than one product.
+  * Never reuse: A retired code can still be on shelves.
+request an exemption | ask | Request | The request is with our team. | Sell something that has no barcode.
+  Exemption: Brand!; Product type!; Why is there no barcode?!~long
+# catalog-ops/brand-registry | company | | Protecting brands from misuse.
+registered brands | Brands registered and who owns them.
+registered brand | Its owner, its products and authorised sellers.
+register a brand | ask | Register it | Your claim is being checked. | Protect your brand name on this market.
+  Brand: Brand name!; Trademark number!; Country of registration!; Website~link
+brand usage @item | Where your brand appears.
+  * Allow your resellers: Authorising honest sellers avoids false alarms.
+report a brand misuse | ask | Send the report | Received. We look at it within a day. | Spotted a fake or an unauthorised seller?
+  Report: Brand name!; Link to the listing!~link; Kind!~choice Fake product/Wrong use of name/Stolen pictures; Details~long
+# catalog-ops/lifecycle | item | approved,retired | From launch to the last sale.
+product lifecycle @task | Work around products coming and going.
+product record | Its state, history and successor.
+retire a product | ask | Retire it | It stops selling on the chosen day. | Take a product out of the range.
+  Retire: Product number!; Last sales day!~date; Sell off stock~yes; Successor number
+lifecycle stages | How many products are new, running or leaving.
+  * Tell buyers: Announcing early lets them stock up.
+announce a successor | ask | Announce it | Buyers of the old product are told. | Point people from the old model to the new one.
+  Successor: Old product number!; New product number!; From!~date; Message~long
+# catalog-ops/validation-rules | business-rule | | Checks that stop bad product data.
+validation rules @category | Rules by category.
+validation rule | What it checks and how often it fails.
+write a validation rule | ask | Save the rule | The rule runs on new data. | Say what a valid product looks like.
+  Rule: Name!; Category!; Field!; Condition!~choice Required/Within a range/Matches a list; Severity~choice Block/Warn
+rule hit rate | Which rules stop the most rows.
+  * Noisy rules: A rule that fails everything teaches people to ignore it.
+try a rule on samples | ask | Run it | Here is what would fail. | Check a rule against sample rows first.
+  Trial: Rule name!; Sample rows, one per line!~long
