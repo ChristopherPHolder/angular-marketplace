@@ -17,7 +17,7 @@ export const CHECKOUT = 'purchase/checkout/checkout';
 export const HOW_IT_WORKS =
   'Search or look around, ask what you want to know, then buy, book or bid. We keep your payment until all is well.';
 
-type Placed = string | WidgetPlacement;
+export type Placed = string | WidgetPlacement;
 
 /** One section: `section('even-grid', ['blocks/showcases/seller-grid'], { minWidth: 200 })`. */
 export function section(

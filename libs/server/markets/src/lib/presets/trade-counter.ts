@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
 export const tradeCounter: Preset = {
@@ -17,6 +18,7 @@ export const tradeCounter: Preset = {
     theme: { motion: '0s' },
     pages: {
       ...WORK_PAGES,
+      ...personalPages('personal/side-menu', 'groups', { card: false }),
       [LANDING]: {
         template: 'search-first',
         slots: {

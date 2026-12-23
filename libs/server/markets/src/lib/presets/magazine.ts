@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
 export const magazine: Preset = {
@@ -16,6 +17,7 @@ export const magazine: Preset = {
     frame: 'magazine',
     pages: {
       ...WORK_PAGES,
+      ...personalPages('personal/tabs', 'row', { side: 'below' }),
       [LANDING]: {
         template: 'magazine',
         slots: {

@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
 export const mapFirst: Preset = {
@@ -9,6 +10,7 @@ export const mapFirst: Preset = {
     frame: 'header-and-footer',
     pages: {
       ...WORK_PAGES,
+      ...personalPages('personal/tiles', 'groups', { mainFirst: true }),
       [LANDING]: {
         template: 'search-first',
         slots: {
