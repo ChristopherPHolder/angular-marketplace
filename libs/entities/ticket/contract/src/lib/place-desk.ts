@@ -1,4 +1,8 @@
-import type { Ticket, TicketChannel } from '@marketplace/entities/ticket/model';
+import type {
+  AdmissionResult,
+  Ticket,
+  TicketChannel,
+} from '@marketplace/entities/ticket/model';
 
 export interface HoldRequest {
   readonly eventId: string;
@@ -38,4 +42,28 @@ export interface PlaceDesk {
   release(holdCode: string): Promise<void>;
   /** The places are theirs now. Rejects with 409 when they took too long. */
   confirm(holdCode: string, details?: HoldDetails): Promise<readonly Ticket[]>;
+}
+
+/** One look at a ticket at the door. */
+export interface Scan {
+  /** Made where it was read, so the same one sent twice counts once. */
+  readonly id: string;
+  /** What is in the picture on the ticket, or what somebody typed. */
+  readonly code: string;
+  /** When it was read, which can be long before it arrives. */
+  readonly at: string;
+  readonly gate?: string;
+  /** Goes out for a moment and wants to come back. */
+  readonly leaves?: boolean;
+}
+
+export interface Admission {
+  readonly scanId: string;
+  readonly result: AdmissionResult;
+  readonly ticket?: Ticket;
+}
+
+/** Lets people in, each ticket once. It looks and writes in one step, like the `PlaceDesk`. */
+export interface DoorDesk {
+  admit(eventId: string, scan: Scan): Promise<Admission>;
 }

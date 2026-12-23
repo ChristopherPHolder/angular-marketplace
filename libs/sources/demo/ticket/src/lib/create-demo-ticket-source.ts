@@ -1,12 +1,14 @@
 import { ApiError } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type {
+  DoorDesk,
   PlaceDesk,
   TicketSource,
 } from '@marketplace/entities/ticket/contract';
 import {
   Ticket,
   TicketDraft,
+  admissionOf,
   canTicketBecome,
   resaleProblem,
   selectTickets,
@@ -58,7 +60,7 @@ type EventFacts = Pick<
 export function createDemoTicketSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): TicketSource & PlaceDesk {
+): TicketSource & PlaceDesk & DoorDesk {
   const demo = connection.market(market);
   const hall = new Hall(demo);
 
@@ -241,8 +243,32 @@ export function createDemoTicketSource(
         ),
       );
     },
+
+    async admit(eventId, { id: scanId, code, at, gate, leaves }) {
+      const written = plain(code);
+      const found = table
+        .all()
+        .find((one) => one.code && plain(one.code) === written);
+      const result = admissionOf(found, { eventId, leaves });
+      if (!found || (result !== 'welcome' && result !== 'goodbye'))
+        return { scanId, result, ticket: found };
+      const isIn = result === 'welcome';
+      const ticket = table.put(
+        settle({
+          ...found,
+          status: isIn ? 'inside' : 'outside',
+          enteredAt: found.enteredAt ?? at,
+          gate: isIn ? (gate ?? found.gate) : found.gate,
+        }),
+      );
+      return { scanId, result, ticket };
+    },
   };
 }
+
+/** Somebody who types a code leaves out the dash, or writes it small. */
+const plain = (code: string) =>
+  code.replace(/[^\p{L}\p{N}]/gu, '').toUpperCase();
 
 /** What this market says about its events and halls, also what was changed today. */
 class Hall {
