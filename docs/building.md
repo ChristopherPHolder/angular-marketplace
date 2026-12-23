@@ -106,7 +106,7 @@ If two components only differ in names, texts or fields, they are one component 
 ## Checking your work
 
 ```sh
-npx nx run-many -t lint test build -p design-system,purchase-bag
+npx nx run-many -t lint test build -p design-system,purchase
 npx nx test design-system --include=button   # only one part
 npx prettier --write libs/design-system/button
 ```

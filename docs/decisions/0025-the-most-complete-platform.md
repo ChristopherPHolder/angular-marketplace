@@ -10,7 +10,7 @@ A first plan to get there added components by rule, such as a settings form and 
 
 ## Decision
 
-The app grows by **things people can do**. The first aim was about 8,000 components. We cut it three times to finish: the app has 1,938 components in 1,819 libraries, about 617,000 lines. All but 24 differ in more than names and texts.
+The app grows by **things people can do**. The first aim was about 8,000 components. We cut it three times to finish: the app has 1,938 components in 1,819 parts of [162 libraries](0028-one-library-per-area.md), about 617,000 lines. All but 24 differ in more than names and texts.
 
 - **Content and promotion:** `content` with editors for pages, articles and pictures, and `company-site`.
 - **Tools around it:** `automation`, and `venues` for events and tickets.

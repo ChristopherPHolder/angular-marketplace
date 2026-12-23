@@ -4,7 +4,7 @@ A demo of what a large enterprise Angular codebase feels like to work in: one ap
 
 What it sells, how it looks, how pages are arranged and which features exist come from the backend. The same build runs a sneaker shop, a site for flats, an art auction and a wholesaler. Everything in it is made up, and nothing is stored: the server forgets it when it stops.
 
-It has 340 libraries with 1,819 parts and 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and says so in its README. [The map](docs/map.md) shows all of it.
+It has 162 libraries with 1,819 parts and 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and says so in its README. [The map](docs/map.md) shows all of it.
 
 ## Commands
 
@@ -12,7 +12,7 @@ It has 340 libraries with 1,819 parts and 1,938 components, about 617,000 lines 
 npm install
 npx nx serve marketplace              # dev server on http://localhost:4200
 npx nx serve-ssr marketplace          # production server on http://localhost:4000
-npx nx build marketplace              # production build, reusing libraries that didn't change
+npx nx build marketplace              # production build, from source
 npx nx run-many -t lint test build    # everything
 npx nx affected -t lint test build    # only what your changes affect
 npm run map                           # check the plan and rewrite its docs
@@ -51,5 +51,5 @@ docs/                 How it is structured, and why
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [White label](docs/white-label.md): what a client can change, switchable features and pluggable data sources
 - [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked
-- [Builds](docs/builds.md): incremental builds, when they help, and how to build from source
+- [Builds](docs/builds.md): how long everything takes, and the two ways to build
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it

@@ -1,6 +1,6 @@
 # 4. Incremental builds, without webpack
 
-Status: accepted
+Status: changed by [28](0028-one-library-per-area.md): building from source is the default, and this is an option
 
 ## Context
 
