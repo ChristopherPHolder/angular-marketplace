@@ -10,19 +10,16 @@ import { routes } from './routes';
 describe('routes of account/preferences', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      'notification-settings': 'account-notification-settings-page',
+      '': 'account-notification-settings-page',
       'reading-and-display': 'account-reading-and-display-page',
     });
   });
 
   it('lets visitors sign in first, and brings them back', async () => {
-    const router = await open(
-      '/wheels/account/preferences/notification-settings',
-      undefined,
-    );
+    const router = await open('/wheels/account/preferences', undefined);
 
     expect(router.url).toBe(
-      '/wheels/sign-in?returnTo=%2Fwheels%2Faccount%2Fpreferences%2Fnotification-settings',
+      '/wheels/sign-in?returnTo=%2Fwheels%2Faccount%2Fpreferences',
     );
   });
 

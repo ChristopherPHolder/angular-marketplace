@@ -8,7 +8,8 @@ import { signedInGuard } from '@marketplace/core/session/data-access';
  */
 export const routes: Routes = [
   {
-    path: 'notification-settings',
+    path: '',
+    pathMatch: 'full',
     title: 'Notification settings',
     canMatch: [signedInGuard],
     resolve: { page: pageLayout('account/preferences/notification-settings') },

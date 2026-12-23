@@ -13,7 +13,8 @@ export const routes: Routes = [
     canMatch: [moduleGuard('account/loyalty'), signedInGuard],
     children: [
       {
-        path: 'membership',
+        path: '',
+        pathMatch: 'full',
         title: 'Membership',
         resolve: { page: pageLayout('account/loyalty/membership') },
         loadComponent: async () =>

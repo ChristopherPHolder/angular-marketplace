@@ -22,11 +22,8 @@ describe(ProfileCompletenessWidget, () => {
     expect(
       links.map((link) => [link.textContent, link.getAttribute('href')]),
     ).toEqual([
-      ['Add a picture of you', '/wheels/account/profile/profile'],
-      [
-        'Show us that you are you',
-        '/wheels/account/verification/identity-check',
-      ],
+      ['Add a picture of you', '/wheels/account/profile'],
+      ['Show us that you are you', '/wheels/account/verification'],
     ]);
     expect(screen.getByRole('meter').getAttribute('aria-valuetext')).toBe(
       '2 of 4 done',

@@ -10,22 +10,22 @@ import { routes } from './routes';
 describe('routes of account/loyalty', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      membership: 'account-membership-page',
+      '': 'account-membership-page',
       rewards: 'account-rewards-page',
     });
   });
 
   it('lets visitors sign in first, and brings them back', async () => {
-    const router = await open('/wheels/account/loyalty/membership', undefined);
+    const router = await open('/wheels/account/loyalty', undefined);
 
     expect(router.url).toBe(
-      '/wheels/sign-in?returnTo=%2Fwheels%2Faccount%2Floyalty%2Fmembership',
+      '/wheels/sign-in?returnTo=%2Fwheels%2Faccount%2Floyalty',
     );
   });
 
   it('does not exist where a market switched it off', async () => {
     await open(
-      '/wheels/account/loyalty/membership',
+      '/wheels/account/loyalty',
       {
         id: 'demo:1',
         name: 'Ada Buyer',

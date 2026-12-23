@@ -2,11 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideLanguagesFake } from '@marketplace/core/localization/testing';
 import {
   BrowserStorageFake,
   provideBrowserStorageFake,
 } from '@marketplace/core/storage/testing';
+import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { ReadingAndDisplayPage } from './reading-and-display-page';
 
 describe(ReadingAndDisplayPage, () => {
@@ -54,6 +56,8 @@ describe(ReadingAndDisplayPage, () => {
     TestBed.configureTestingModule({
       providers: [
         provideMarket(),
+        provideNoLayouts(),
+        provideWidgetRegistryFake(),
         provideBrowserStorageFake(),
         provideLanguagesFake({
           'Reading and display': 'Lesen und Darstellung',

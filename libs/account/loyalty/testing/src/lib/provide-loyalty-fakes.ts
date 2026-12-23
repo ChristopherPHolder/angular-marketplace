@@ -21,7 +21,9 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
+import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 
 /** Where the backend answers. */
 export const LOYALTY_PATH = 'markets/wheels/areas/account/loyalty';
@@ -92,6 +94,8 @@ export function provideLoyaltyFakes(
     provideRouter([]),
     provideMarket({ market: 'wheels' }),
     provideApiClientFake(),
+    provideNoLayouts(),
+    provideWidgetRegistryFake(),
     ...(seed.isSignedIn === false ? [] : [provideSignedInUser()]),
     provideEnvironmentInitializer(() => {
       inject(ApiClientFake).onGet(LOYALTY_PATH, loyaltyAnswer(seed));

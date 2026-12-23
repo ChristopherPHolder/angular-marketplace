@@ -8,7 +8,9 @@
     "@marketplace/core/api/testing": "0.0.1",
     "@marketplace/core/configuration/testing": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
-    "@marketplace/core/session/testing": "0.0.1"
+    "@marketplace/core/layout/testing": "0.0.1",
+    "@marketplace/core/session/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1"
   },
   "sideEffects": false,
   "private": true

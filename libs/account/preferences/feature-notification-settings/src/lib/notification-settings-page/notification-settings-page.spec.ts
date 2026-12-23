@@ -1,11 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import {
   NotificationPreferencesFake,
   provideNotificationPreferencesFake,
 } from '@marketplace/core/notifications/testing';
 import { DeliveryPreferences } from '@marketplace/core/notifications/util';
+import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { NotificationSettingsPage } from './notification-settings-page';
 
 describe(NotificationSettingsPage, () => {
@@ -94,7 +98,13 @@ describe(NotificationSettingsPage, () => {
 
   function openPage(wishes?: Partial<DeliveryPreferences>) {
     TestBed.configureTestingModule({
-      providers: [provideNotificationPreferencesFake(wishes)],
+      providers: [
+        provideRouter([]),
+        provideMarket(),
+        provideNoLayouts(),
+        provideWidgetRegistryFake(),
+        provideNotificationPreferencesFake(wishes),
+      ],
     });
     TestBed.createComponent(NotificationSettingsPage);
     return { preferences: TestBed.inject(NotificationPreferencesFake) };
