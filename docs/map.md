@@ -64,14 +64,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      53 |         |         |       263 |        207 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       114 |            |
-| [Core](core.md)                                             |                      |      37 |         |         |       125 |        123 |
+| [Core](core.md)                                             |                      |      37 |         |         |       125 |        122 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,528** |
+| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,527** |
 
 These libraries import each other 30,050 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
