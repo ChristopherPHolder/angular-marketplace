@@ -35,6 +35,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   addresses: 'web-addresses',
   audiences: 'audience-rules',
   tests: 'experiments',
+  loyalty: 'markets',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -431,6 +432,42 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
       ['name', 'label', 'goal', 'state', 'share', 'versions'],
     ),
     40,
+  ),
+  loyalty: only(
+    {
+      pointsPerUnit: { type: 'number', exclusiveMinimum: 0, maximum: 1000 },
+      validMonths: { type: 'integer', minimum: 1, maximum: 120 },
+      levels: list(
+        only(
+          {
+            name: text(40, { minLength: 1 }),
+            from: { type: 'integer', minimum: 0 },
+            perks: list(text(120), 12),
+            factor: { type: 'number', minimum: 1, maximum: 10 },
+          },
+          ['name', 'from', 'perks'],
+        ),
+        6,
+      ),
+      rewards: list(
+        only(
+          {
+            id: path,
+            name: text(80, { minLength: 1 }),
+            text: text(300),
+            points: { type: 'integer', minimum: 1 },
+            kind: {
+              type: 'string',
+              enum: ['free-delivery', 'amount', 'percentage', 'gift'],
+            },
+            value: { type: 'number', exclusiveMinimum: 0 },
+          },
+          ['id', 'name', 'points', 'kind'],
+        ),
+        40,
+      ),
+    },
+    [],
   ),
 };
 

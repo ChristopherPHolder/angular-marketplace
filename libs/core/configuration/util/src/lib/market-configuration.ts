@@ -1,5 +1,6 @@
 import type { Audience } from './rules/audience';
 import type { LegalRules } from './rules/legal-rules';
+import type { LoyaltyRules } from './rules/loyalty-rules';
 import type { MarketTest } from './rules/market-test';
 import type { SearchTuning } from './rules/search-tuning';
 import type { SellingRules } from './rules/selling-rules';
@@ -56,6 +57,8 @@ export interface MarketConfiguration {
   readonly addresses?: WebAddresses;
   readonly audiences?: readonly Audience[];
   readonly tests?: readonly MarketTest[];
+  /** Points for what people buy. What is missing is the usual, see `account/loyalty`. */
+  readonly loyalty?: LoyaltyRules;
 }
 
 /**
