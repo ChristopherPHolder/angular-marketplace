@@ -1,9 +1,10 @@
-import { attribute } from '@marketplace/server/kinds';
+import { attribute, furniture } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   SHOPPING,
@@ -49,6 +50,7 @@ export const secondSitting: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
@@ -63,72 +65,7 @@ export const secondSitting: MarketDefinition = {
       'purchase/reservations',
     ],
     catalog: {
-      furniture: {
-        label: 'Furniture',
-        attributes: [
-          attribute('kind', 'Kind', 'single-choice', {
-            options: [
-              'Seating',
-              'Tables',
-              'Storage',
-              'Beds',
-              'Desks',
-              'Outdoor',
-            ],
-            filter: 'list',
-            required: true,
-          }),
-          attribute('condition', 'Condition', 'grade', {
-            options: ['Like new', 'Good', 'Marks of use', 'For repair'],
-            filter: 'list',
-            onCard: true,
-            required: true,
-          }),
-          attribute('dimensions', 'Dimensions', 'dimensions', {
-            unit: 'cm',
-            onCard: true,
-          }),
-          attribute('weight', 'Weight', 'measurement', {
-            unit: 'kg',
-            settings: {
-              note: 'Takes two people to carry',
-              noteFrom: 25,
-              noteTo: 100,
-            },
-          }),
-          attribute('material', 'Material', 'multiple-choice', {
-            options: ['Oak', 'Walnut', 'Pine', 'Steel', 'Leather', 'Wool'],
-            filter: 'list',
-          }),
-          attribute('colour', 'Colour', 'colour', { filter: 'list' }),
-          attribute('made', 'Made around', 'number', {
-            settings: { format: 'year' },
-            filter: 'range',
-          }),
-          attribute('maker', 'Maker', 'person-or-company', {
-            settings: { who: 'brand' },
-            filter: 'list',
-          }),
-          attribute('apart', 'Comes apart', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'Moving it',
-          }),
-          attribute('carry', 'People to carry it', 'number', {
-            group: 'Moving it',
-          }),
-          attribute('pickup', 'Pick up in', 'place', {
-            group: 'Moving it',
-            onCard: true,
-          }),
-          attribute('pickup-times', 'When to pick it up', 'schedule', {
-            group: 'Moving it',
-          }),
-          attribute('new-price', 'Price when new', 'price'),
-          attribute('smoke-free', 'From a smoke-free home', 'yes-or-no', {
-            filter: 'yes-no',
-          }),
-        ],
-      },
+      furniture,
       lamp: {
         label: 'Lamps and decor',
         attributes: [

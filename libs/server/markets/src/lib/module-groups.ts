@@ -34,6 +34,7 @@ export const PRODUCT = [
   'product/records',
   'product/scales',
   'product/checklists',
+  'product/compatibility',
 ] as const;
 
 /** Who is behind the market. */
