@@ -4045,7 +4045,9 @@
             "localization",
             "media",
             "permissions",
-            "processes"
+            "processes",
+            "storage",
+            "tables"
           ],
           "parts": [
             "checked listing",
@@ -4886,11 +4888,9 @@
       "name": "activity",
       "group": "page",
       "purpose": "What happened to a record, and notes about it",
-      "libraries": ["feature", "ui", "data-access", "util", "testing"],
-      "components": ["activity log", "notes"],
-      "uses": ["localization", "api", "configuration"],
-      "pageUses": ["errors"],
-      "pageComponents": ["record history"]
+      "libraries": ["ui", "util", "testing"],
+      "components": ["activity log", "notes", "record history"],
+      "uses": ["localization", "api", "configuration", "errors"]
     },
     {
       "name": "tables",

@@ -1,0 +1,29 @@
+.count {
+  margin: 0 0 calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+
+operations-last-decision {
+  display: block;
+  margin-block-end: calc(var(--space) * 3);
+}
+
+/* Both sides scroll on their own, so the queue stays where it is. */
+ds-split-view {
+  block-size: max(32rem, var(--frame-height, 100dvh) - 14rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--space) * 2);
+  padding: calc(var(--space) * 3);
+  border-block-end: 1px solid var(--color-border);
+}
+
+ds-shortcut-list {
+  margin-block-start: calc(var(--space) * 4);
+}

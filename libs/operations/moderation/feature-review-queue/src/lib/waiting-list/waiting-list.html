@@ -1,0 +1,61 @@
+<ul>
+  @for (one of waiting(); track one.listing.id) {
+    @let listing = one.listing;
+    <li>
+      <button
+        type="button"
+        [attr.aria-current]="current() === listing.id"
+        [attr.data-listing]="listing.id"
+        (click)="picked.emit(listing.id)"
+      >
+        <span class="picture">
+          @if (listing.pictures[0]; as picture) {
+            <core-media-image
+              ratio="1"
+              [picture]="{
+                src: picture.src,
+                alt: '',
+                width: picture.width,
+                height: picture.height,
+              }"
+              [sizes]="small"
+            />
+          } @else {
+            <ds-icon name="image" [size]="20" />
+          }
+        </span>
+        <span class="words">
+          <strong>{{ listing.title }}</strong>
+          <span class="facts">
+            {{ listing.price | money }} · {{ listing.sellerName }} ·
+            {{ listing.publishedAt | date }}
+          </span>
+          @if (one.serious || one.others || one.question || one.openedBy) {
+            <span class="marks">
+              @if (one.serious) {
+                <ds-badge size="small" tone="danger">{{
+                  '{count} serious' | text: { count: one.serious }
+                }}</ds-badge>
+              }
+              @if (one.others) {
+                <ds-badge size="small" tone="warning">{{
+                  '{count} to look at' | text: { count: one.others }
+                }}</ds-badge>
+              }
+              @if (one.question) {
+                <ds-badge size="small" tone="primary">{{
+                  'Second look' | text
+                }}</ds-badge>
+              }
+              @if (one.openedBy; as name) {
+                <ds-badge size="small">{{
+                  '{name} has it open' | text: { name }
+                }}</ds-badge>
+              }
+            </span>
+          }
+        </span>
+      </button>
+    </li>
+  }
+</ul>

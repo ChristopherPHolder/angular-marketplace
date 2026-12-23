@@ -13,6 +13,7 @@ import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { AbuseReport } from '@marketplace/entities/abuse-report/model';
@@ -73,6 +74,7 @@ export function provideModerationFakes({
     provideFieldRegistryFake(),
     provideApiClientFake(),
     provideRecordHistoriesFake(),
+    provideBrowserStorageFake(),
     provideListingRepositoryFake(),
     provideAbuseReportRepositoryFake(),
     provideSellerRepositoryFake(),

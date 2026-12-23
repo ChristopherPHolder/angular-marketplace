@@ -1,0 +1,86 @@
+@let one = listing();
+@if (openedBy(); as name) {
+  <ds-alert tone="warning">{{
+    '{name} has this open right now.' | text: { name }
+  }}</ds-alert>
+}
+<div class="columns">
+  <section class="hints" [attr.aria-label]="'What our rules found' | text">
+    <operations-policy-hints
+      [hints]="hints()"
+      [canUse]="isMyTurn()"
+      (used)="use($event)"
+    />
+  </section>
+  <operations-checked-listing [listing]="one" [hints]="hints()" />
+  <div class="rest">
+    <section>
+      <h3>{{ 'Looks like others?' | text }}</h3>
+      @if (others.error()) {
+        <core-error-message
+          message="We couldn’t compare it with others"
+          (retry)="others.reload()"
+        />
+      } @else if (isComparing() && !lookAlikes().length) {
+        <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
+      } @else {
+        <operations-look-alikes [listing]="one" [found]="lookAlikes()" />
+      }
+    </section>
+    @if (seller.hasValue()) {
+      <section>
+        <h3>{{ 'Who sells it' | text }}</h3>
+        <operations-seller-glance
+          [seller]="seller.value()"
+          [listings]="theirs()"
+        />
+      </section>
+    }
+    @if (reports.hasValue() && reports.value().items.length) {
+      <section>
+        <h3>{{ 'Reported before' | text }}</h3>
+        <ul>
+          @for (report of reports.value().items; track report.id) {
+            <li>
+              <strong>{{ report.reason | choice: reasons }}</strong>
+              <p>{{ report.description }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    @defer (on idle) {
+      <core-record-history
+        entities="listings"
+        [id]="one.id"
+        [fields]="fields"
+        [seen]="one.status"
+        [readonly]="!canDecide()"
+      />
+    } @placeholder {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </div>
+</div>
+<footer>
+  @if (!waits()) {
+    <p>
+      {{ 'Nothing to decide here.' | text }}
+      <entity-listing-label [listing]="one" />
+    </p>
+  } @else {
+    @if (isMyTurn()) {
+      <core-decision-form
+        [choices]="choices()"
+        [(asking)]="asking"
+        (decided)="decide($event)"
+      />
+    } @else if (!canDecide()) {
+      <p>{{ 'You can look, but not decide.' | text }}</p>
+    }
+    <operations-second-look
+      [listingId]="one.id"
+      [canAsk]="isMyTurn() && !asking()"
+    />
+  }
+</footer>

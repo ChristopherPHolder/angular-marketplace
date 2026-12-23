@@ -7,17 +7,22 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { RecordHistories } from '@marketplace/core/activity/data-access';
-import { ApiClient, ListRequest, Page } from '@marketplace/core/api/util';
+import { RecordHistories } from '@marketplace/core/activity/util';
+import {
+  ApiClient,
+  ListRequest,
+  Page,
+  reloadOn,
+} from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { AbuseReportLoader } from '@marketplace/entities/abuse-report/data-access';
+import { AbuseReportRepository } from '@marketplace/entities/abuse-report/data-access';
 import { AbuseReport } from '@marketplace/entities/abuse-report/model';
 import {
   ListingLoader,
   ListingRepository,
 } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { SellerLoader } from '@marketplace/entities/seller/data-access';
+import { SellerRepository } from '@marketplace/entities/seller/data-access';
 import { Seller } from '@marketplace/entities/seller/model';
 import {
   HouseRules,
@@ -39,8 +44,8 @@ const TO_COMPARE = 60;
 export class ModerationStore {
   private readonly listings = inject(ListingLoader);
   private readonly repository = inject(ListingRepository);
-  private readonly sellers = inject(SellerLoader);
-  private readonly abuseReports = inject(AbuseReportLoader);
+  private readonly sellers = inject(SellerRepository);
+  private readonly abuseReports = inject(AbuseReportRepository);
   private readonly histories = inject(RecordHistories);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
@@ -50,17 +55,20 @@ export class ModerationStore {
   queue(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
-    return this.listings.list(() => {
-      this.version();
-      const asked = request();
-      return (
-        asked && {
-          sort: 'publishedAt',
-          ...asked,
-          filters: { ...asked.filters, status: 'review' },
-        }
-      );
-    });
+    // The desk stays as it is while the queue loads again after a decision.
+    return reloadOn(
+      this.listings.list(() => {
+        const asked = request();
+        return (
+          asked && {
+            sort: 'publishedAt',
+            ...asked,
+            filters: { ...asked.filters, status: 'review' },
+          }
+        );
+      }),
+      this.version,
+    );
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
@@ -107,17 +115,23 @@ export class ModerationStore {
     }));
   }
 
+  // Parts of a page ask for the next two. They get their listing later, so
+  // nothing can be known about it while they are constructed.
   seller(id: () => string | undefined): ResourceRef<Seller | undefined> {
-    return this.sellers.one(id);
+    return resource({
+      params: id,
+      loader: ({ params }) => this.sellers.get(params),
+    });
   }
 
   /** What people said about this listing before. */
   reports(
     listingId: () => string | undefined,
   ): ResourceRef<Page<AbuseReport> | undefined> {
-    return this.abuseReports.list(() => {
-      const id = listingId();
-      return id ? { filters: { listingId: id } } : undefined;
+    return resource({
+      params: listingId,
+      loader: ({ params }) =>
+        this.abuseReports.list({ filters: { listingId: params } }),
     });
   }
 

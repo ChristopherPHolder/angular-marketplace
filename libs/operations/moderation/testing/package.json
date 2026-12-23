@@ -9,6 +9,7 @@
     "@marketplace/core/configuration/testing": "0.0.1",
     "@marketplace/core/layout/testing": "0.0.1",
     "@marketplace/core/session/testing": "0.0.1",
+    "@marketplace/core/storage/testing": "0.0.1",
     "@marketplace/core/tracking/testing": "0.0.1",
     "@marketplace/core/widgets/testing": "0.0.1",
     "@marketplace/entities/abuse-report/model": "0.0.1",
