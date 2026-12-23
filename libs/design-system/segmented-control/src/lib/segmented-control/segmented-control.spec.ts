@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, form } from '@angular/forms/signals';
-import { screen } from '@testing-library/dom';
+import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { SegmentedOption } from '../segmented-option/segmented-option';
 import { SegmentedControl } from './segmented-control';
@@ -40,6 +40,26 @@ describe(SegmentedControl, () => {
     view.set('grid');
 
     await expect.poll(getChecked).toEqual(['grid']);
+  });
+
+  it('scrolls to the chosen one where not all of them fit', async () => {
+    mountViewSwitch();
+    const group = await screen.findByRole('radiogroup', { name: 'View' });
+    // jsdom has no layout: the group is 100 wide, with "Map" outside of it.
+    Object.defineProperties(group, {
+      clientWidth: { get: () => 100 },
+      scrollWidth: { get: () => 400 },
+    });
+    group.getBoundingClientRect = () => new DOMRect(0, 0, 100, 40);
+    screen.getByRole('radio', { name: 'List' }).getBoundingClientRect = () =>
+      new DOMRect(20, 0, 60, 40);
+    screen.getByRole('radio', { name: 'Map' }).getBoundingClientRect = () =>
+      new DOMRect(200, 0, 60, 40);
+    fireEvent.scroll(group);
+
+    await userEvent.click(screen.getByText('Map'));
+
+    await expect.poll(() => group.scrollLeft).toBe(180);
   });
 });
 
