@@ -36,6 +36,15 @@ import { VariantPickerOptions } from '../variant-picker-options';
       font: inherit;
       cursor: pointer;
     }
+    .pill[aria-pressed='true'] {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+    [data-state='sold-out'] {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
     .swatch {
       inline-size: 44px;
       block-size: 44px;
@@ -43,6 +52,9 @@ import { VariantPickerOptions } from '../variant-picker-options';
       border-radius: 50%;
       box-shadow: 0 0 0 1px var(--color-border);
       cursor: pointer;
+    }
+    .swatch[aria-pressed='true'] {
+      box-shadow: 0 0 0 2px var(--color-primary);
     }
   `,
 })

@@ -61,6 +61,15 @@ import { VariantPickerOptions } from '../variant-picker-options';
       font: inherit;
       cursor: pointer;
     }
+    .pill[aria-pressed='true'] {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+    [data-state='sold-out'] {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
   `,
 })
 export class VariantPickerButtons {
