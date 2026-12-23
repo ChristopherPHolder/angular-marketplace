@@ -17,6 +17,7 @@ import { MARKETING_LOOKS } from '../marketing/looks.mjs';
 import { CONTENT_LOOKS } from '../content/looks.mjs';
 import { PLATFORM_LOOKS } from '../platform/looks.mjs';
 import { FINANCE_AUCTION_LOOKS } from '../finance-auctions/looks.mjs';
+import { FLEET_STAFF_LOOKS } from '../fleet-staff/looks.mjs';
 
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
 const unit = (name) =>
@@ -695,4 +696,5 @@ code { font-size: 1.125em; letter-spacing: 0.08em; }`,
   ...CONTENT_LOOKS,
   ...PLATFORM_LOOKS,
   ...FINANCE_AUCTION_LOOKS,
+  ...FLEET_STAFF_LOOKS,
 };
