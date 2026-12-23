@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-report-a-spill](feature-report-a-spill/README.md): Keep buildings and equipment working (cleaning). The "report a spill" page.
 - [widget-next-round](widget-next-round/README.md): Keep buildings and equipment working (cleaning). The "next round" widget.
 - [widget-missed-areas](widget-missed-areas/README.md): Keep buildings and equipment working (cleaning). The "missed areas" widget.
-- [widget-supplies-low](widget-supplies-low/README.md): Keep buildings and equipment working (cleaning). The "supplies low" widget.
 - [data-access](data-access/README.md): Keep buildings and equipment working (cleaning). Loads, keeps and changes it.
 - [testing](testing/README.md): Keep buildings and equipment working (cleaning). Fakes and sample data for tests.
