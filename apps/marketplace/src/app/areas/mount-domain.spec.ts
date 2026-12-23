@@ -1,6 +1,6 @@
 import { Component, REQUEST, RESPONSE_INIT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
@@ -34,6 +34,16 @@ describe(mountDomain, () => {
     expect(heading()).toBe('Sign in');
   });
 
+  it('is not found at its own address where every page needs an id', async () => {
+    const response = await open('/people', []);
+
+    expect(heading()).toBe("This page doesn't exist");
+    expect(response.status).toBe(404);
+
+    await TestBed.inject(Router).navigateByUrl('/people/7');
+    expect(heading()).toBe('Sales');
+  });
+
   async function open(url: string, permissions?: readonly string[]) {
     const response: ResponseInit = {};
     TestBed.configureTestingModule({
@@ -52,6 +62,12 @@ describe(mountDomain, () => {
                 canMatch: [permissionGuard('selling.sales.view')],
                 component: Sales,
               },
+            ],
+          }),
+          mountDomain({
+            path: 'people',
+            loadChildren: async () => [
+              { path: '', children: [{ path: ':id', component: Sales }] },
             ],
           }),
         ]),
