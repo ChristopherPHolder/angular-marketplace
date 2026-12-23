@@ -65,21 +65,51 @@ const options = byName(
   40,
 );
 
-const widget = only(
+/** Who sees something, and when. */
+const when = only(
   {
-    widget: path,
-    design: text(60),
-    options,
-    label: text(80),
-    only: { type: 'string', enum: ['phone', 'desktop'] },
+    signedIn: { type: 'boolean' },
+    company: { type: 'boolean' },
+    permission: text(100),
+    audiences: list(text(80), 20),
+    listingTypes: list(path, 60),
+    experiment: only(
+      { name: text(60), group: { type: 'string', enum: ['a', 'b'] } },
+      ['name', 'group'],
+    ),
+    from: text(40, { format: 'date-time' }),
+    until: text(40, { format: 'date-time' }),
   },
-  ['widget'],
+  [],
 );
-const section = only({ arrange: path, options, widgets: list(widget, 30) }, [
-  'arrange',
-  'widgets',
-]);
-const slots = byName(list(section, 20), 10);
+/** @param depth how many may stand in for each other, or be inside of each other */
+const widget = (depth: number): object =>
+  only(
+    {
+      widget: path,
+      design: text(60),
+      options,
+      label: text(80),
+      only: { type: 'string', enum: ['phone', 'desktop'] },
+      when,
+      ...(depth > 1 && { fallback: widget(depth - 1) }),
+    },
+    ['widget'],
+  );
+const section = (depth: number): object =>
+  only(
+    {
+      arrange: path,
+      options,
+      widgets: list(widget(4), 30),
+      label: text(80),
+      when,
+      onPhone: { type: 'string', enum: ['first', 'last'] },
+      ...(depth > 1 && { sections: list(section(depth - 1), 20) }),
+    },
+    ['arrange', 'widgets'],
+  );
+const slots = byName(list(section(4), 20), 10);
 const page = only(
   {
     // Empty for a page that only holds what its code brings.

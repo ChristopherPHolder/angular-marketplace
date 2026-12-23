@@ -76,6 +76,42 @@ export interface Section {
   readonly arrange: string;
   readonly options?: Options;
   readonly widgets: readonly WidgetPlacement[];
+  /** Sections inside of this one, after its widgets, such as columns in a tab. */
+  readonly sections?: readonly Section[];
+  /** What a section around it calls it, such as on a tab. */
+  readonly label?: string;
+  /** Without it, everybody sees it all the time. */
+  readonly when?: Condition;
+  /**
+   * On a phone it comes before or after everything else in its slot. Only what
+   * people see changes, so use it where the order says nothing.
+   */
+  readonly onPhone?: 'first' | 'last';
+}
+
+/**
+ * Who sees something, and when. All of it has to be true. It decides what is
+ * drawn and protects nothing: everybody can read the configuration.
+ */
+export interface Condition {
+  readonly signedIn?: boolean;
+  /** Whether they act for a company. */
+  readonly company?: boolean;
+  /** What they may do, such as `listing.publish`. */
+  readonly permission?: string;
+  /** One of these groups of people. The backend decides who belongs to which. */
+  readonly audiences?: readonly string[];
+  /** One of these kinds of listing, on a page about a listing. */
+  readonly listingTypes?: readonly string[];
+  /**
+   * Half of the visitors, the same ones every time. `a` is also for whoever
+   * comes for the first time, so it should be what everybody saw before.
+   */
+  readonly experiment?: { readonly name: string; readonly group: 'a' | 'b' };
+  /** The moment it appears, such as `2026-11-27T08:00:00+01:00`. */
+  readonly from?: string;
+  /** The moment it is gone. */
+  readonly until?: string;
 }
 
 /**
@@ -94,6 +130,9 @@ export interface WidgetPlacement {
   readonly label?: string;
   /** Hidden on the other screen, with CSS. It still loads, so use it rarely. */
   readonly only?: 'phone' | 'desktop';
+  readonly when?: Condition;
+  /** Drawn instead when the widget is missing, switched off or breaks. */
+  readonly fallback?: WidgetPlacement;
 }
 
 export interface NavigationItem {

@@ -4,6 +4,7 @@ import {
   MarketConfiguration,
   OwnedKind,
 } from '@marketplace/core/configuration/util';
+import { readSlots } from './read-slots';
 
 const isText = (value: unknown) => typeof value === 'string';
 const isList = (value: unknown) => Array.isArray(value);
@@ -24,8 +25,6 @@ const isConsent = (value: unknown) =>
   (value['purposes'] === undefined || isList(value['purposes']));
 const isListingType = (value: unknown): value is ListingType =>
   isObject(value) && isText(value['label']) && isList(value['attributes']);
-const isSlots = (value: unknown) =>
-  isObject(value) && Object.values(value).every(isList);
 
 /** A kind of something nobody can use must not take the others with it. */
 function readCatalog(catalog: Record<string, unknown>) {
@@ -33,8 +32,21 @@ function readCatalog(catalog: Record<string, unknown>) {
     Object.entries(catalog).flatMap(([name, type]) => {
       if (!isListingType(type)) return [];
       const { slots, ...rest } = type;
-      return [[name, isSlots(slots) ? { ...rest, slots } : rest]];
+      return [
+        [name, isObject(slots) ? { ...rest, slots: readSlots(slots) } : rest],
+      ];
     }),
+  );
+}
+
+/** A page nobody can draw starts the way it does without a market. */
+function readPages(pages: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(pages).flatMap(([name, page]) =>
+      isObject(page) && isText(page['template'])
+        ? [[name, { ...page, slots: readSlots(page['slots']) }]]
+        : [],
+    ),
   );
 }
 
@@ -86,10 +98,11 @@ export function readLayer(answer: unknown): ConfigurationLayer {
       isUsable(answer[setting]) ? [[setting, answer[setting]]] : [],
     ),
   );
-  const { catalog, things } = layer;
+  const { catalog, pages, things } = layer;
   return {
     ...layer,
     ...(isObject(catalog) ? { catalog: readCatalog(catalog) } : {}),
+    ...(isObject(pages) ? { pages: readPages(pages) } : {}),
     ...(isObject(things) ? { things: readThings(things) } : {}),
   };
 }
