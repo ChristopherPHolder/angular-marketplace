@@ -89,7 +89,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Server                                                      |                      |         |         |         |         1 |        33 |            |
 | **Total**                                                   |                      | **628** | **875** | **562** |   **225** | **3,740** |  **5,505** |
 
-The parts import each other 50,617 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 50,621 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |

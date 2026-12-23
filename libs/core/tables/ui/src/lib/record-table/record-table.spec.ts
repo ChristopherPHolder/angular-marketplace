@@ -23,6 +23,7 @@ interface LampsSetup {
   readonly total?: number;
   readonly isNarrowed?: boolean;
   readonly hasFailed?: boolean;
+  readonly keepAs?: string;
 }
 
 const COLUMNS: readonly TableColumn<Lamp>[] = [
@@ -92,11 +93,30 @@ describe(RecordTable, () => {
     expect(readRetries()).toBe(1);
   });
 
+  it('leaves out columns somebody switched off, and keeps searches', async () => {
+    mountLamps({ keepAs: 'lamps' });
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Columns and searches' }),
+    );
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Price' }));
+
+    expect(screen.queryByRole('columnheader', { name: /Price/ })).toBeNull();
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Save this search as' }),
+      'Mine{Enter}',
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Delete Mine' }),
+    ).toBeTruthy();
+  });
+
   function mountLamps({
     lamps = LAMPS,
     total,
     isNarrowed = false,
     hasFailed = false,
+    keepAs = '',
   }: LampsSetup = {}) {
     const asked: (ListChange | string)[] = [];
     const { componentInstance: page } = TestBed.createComponent(Lamps);
@@ -110,6 +130,7 @@ describe(RecordTable, () => {
       show: (changes) => asked.push(changes),
       clear: () => asked.push('everything'),
     };
+    page.keepAs.set(keepAs);
     page.found.set(
       hasFailed
         ? undefined
@@ -132,6 +153,7 @@ describe(RecordTable, () => {
     imports: [RecordTable, TableCell],
     template: `<core-record-table
       label="Lamps"
+      [keepAs]="keepAs()"
       searchLabel="Search in lamps"
       selectable
       [columns]="columns"
@@ -157,6 +179,7 @@ describe(RecordTable, () => {
     readonly idOf = ({ id }: Lamp) => id;
     readonly nameOf = ({ name }: Lamp) => name;
     state!: ListState;
+    readonly keepAs = signal('');
     readonly found = signal<Page<Lamp> | undefined>(undefined);
     readonly error = signal<unknown>(undefined);
     readonly selected = signal(NOTHING_SELECTED);

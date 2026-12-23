@@ -5246,7 +5246,7 @@
         "record table"
       ],
       "interactions": ["applying-filters", "confirming"],
-      "uses": ["api", "errors", "localization"]
+      "uses": ["api", "errors", "localization", "configuration"]
     },
     {
       "name": "editor",
