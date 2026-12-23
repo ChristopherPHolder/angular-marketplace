@@ -45,6 +45,8 @@ export const COMPANY = [
   'company-site/about',
   'company-site/press',
   'company-site/careers',
+  'company-site/pricing',
+  'company-site/contact',
 ] as const;
 
 /** Everything for people who sell. */
@@ -65,6 +67,7 @@ export const FOUR_EYES = ['content/approvals'] as const;
 
 /** What the people who run a market work with. */
 export const RUNNING = [
+  'company-site/applications',
   'studio/*',
   ...CONTENT,
   'analytics/*',
