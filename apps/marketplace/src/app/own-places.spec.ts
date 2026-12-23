@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { areas } from '../registry/areas';
+import { areas } from './registry/areas';
 
 /** Reading the routes of so many domains takes its time on a busy machine. */
 const PATIENCE = 30_000;
