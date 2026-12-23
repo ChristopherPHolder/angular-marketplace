@@ -96,7 +96,7 @@ export class GroupEditor {
 
   /** Options belong to an arrangement, so another one starts without. */
   protected arrange(arrange: string): void {
-    this.changed.emit({ arrange, widgets: this.group().widgets });
+    this.changed.emit({ ...this.group(), arrange, options: undefined });
   }
 
   protected change(changes: Partial<Section>): void {
