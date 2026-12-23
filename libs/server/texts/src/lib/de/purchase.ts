@@ -212,8 +212,8 @@ export const purchase: Words = {
   'This one has no end': 'Diese Auktion hat kein Ende',
   'This one is sold in another way': 'Das wird auf andere Weise verkauft',
   'This one isn’t sold at an auction': 'Das wird nicht versteigert',
-  'Three short steps, and it is yours.':
-    'Drei kurze Schritte, und es gehört Ihnen.',
+  'A few short steps, and it is yours.':
+    'Wenige kurze Schritte, und es gehört Ihnen.',
   'Time to bid': 'Zeit zum Bieten',
   'Two percent on top': 'Zwei Prozent Aufschlag',
   'Type it in at the checkout. What is left stays on the card.':
@@ -291,6 +291,7 @@ export const purchase: Words = {
   '{answer} is one of our gift cards': '{answer} ist einer unserer Gutscheine',
   '{answer} isn’t one of ours. They start with GC and have ten signs':
     '{answer} ist keiner von unseren. Sie beginnen mit GC und haben zehn Zeichen',
+  'One thing': 'Ein Artikel',
   '{count} things': '{count} Artikel',
   'The seller has your offer for {what}':
     'Ihr Preisvorschlag für {what} liegt beim Anbieter',

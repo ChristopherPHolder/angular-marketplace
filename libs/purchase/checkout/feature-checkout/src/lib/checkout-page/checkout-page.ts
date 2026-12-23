@@ -7,7 +7,7 @@ import { checkoutFor } from '@marketplace/core/selling/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
 
-/** Three short steps, and it is yours. */
+/** A few short steps, and it is yours. */
 @Component({
   selector: 'purchase-checkout-page',
   imports: [FormFlowView, FormSuccess, PageHeading, PageLayout, Slot],
@@ -30,7 +30,7 @@ export class CheckoutPage {
   constructor() {
     describePage(() => ({
       title: 'Checkout',
-      description: 'Three short steps, and it is yours.',
+      description: 'A few short steps, and it is yours.',
     }));
   }
 
