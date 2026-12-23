@@ -17,8 +17,14 @@ function withoutLater({ areas, links, entities, sources, ...others }) {
     .map((area) => {
       const domains = area.domains.filter(({ later }) => !later);
       const isPlanned = (name) => domains.some((one) => one.name === name);
+      // A workflow can already have a table in it before tables have pages.
+      const known = area.domains.filter(
+        ({ name, later }) =>
+          later && domains.some(({ knows }) => knows?.includes(name)),
+      );
       return {
         ...area,
+        ...(known.length && { known }),
         domains: domains.map((domain) => ({
           ...domain,
           uses: domain.uses.filter(isPlanned),
@@ -522,7 +528,7 @@ export function planLibraries() {
       ...coreForServer(needed),
     ]);
   }
-  for (const { name, domains, server } of map.areas) {
+  for (const { name, domains, known = [], server } of map.areas) {
     // Only where an area does more than read and write its entities.
     if (!server) continue;
     const entities = new Set([
@@ -534,7 +540,7 @@ export function planLibraries() {
         // The rest is how the server works, and none of an area's business.
         .filter(({ forAreas }) => forAreas)
         .map((one) => `server/${one.name}`),
-      ...domains
+      ...[...domains, ...known]
         .filter(({ util }) => util)
         .map((domain) => `${name}/${domain.name}/util`),
       ...[...entities].flatMap(entityForServer),
@@ -600,7 +606,9 @@ export function planLibraries() {
         core('seo', 'data-access'),
       ]);
     }
-    for (const domain of area.domains) {
+    /** Those that come later have rules only, for whoever knows them. */
+    const withRules = [...area.domains, ...(area.known ?? [])];
+    for (const domain of withRules) {
       const hasUi = Boolean(domain.parts);
       const hasStore = loadsSomething(domain);
       const at = (library) => `${area.name}/${domain.name}/${library}`;
@@ -610,11 +618,11 @@ export function planLibraries() {
       /** Calculations and rules of its own, written by hand: `"util": true`. */
       const rulesOf = ({ uses, knows = [] }) =>
         [...uses, ...knows]
-          .filter((name) => find(area.domains, name).util)
+          .filter((name) => find(withRules, name)?.util)
           .map((name) => `${area.name}/${name}/util`);
       /** `"knows"` is for the rules of a domain that builds on this one, such as a table in a workflow. */
       const isKnownBy = (path) =>
-        find(area.domains, path.split('/')[1]).knows?.includes(domain.name);
+        find(withRules, path.split('/')[1]).knows?.includes(domain.name);
       // Whoever builds on another domain knows its rules, too.
       const rules = [...(domain.util ? [at('util')] : []), ...rulesOf(domain)];
       if (domain.util) {
@@ -627,6 +635,7 @@ export function planLibraries() {
           ...needs('util'),
         ]);
       }
+      if (domain.later) continue;
       const entities = (library) =>
         domain.entities
           .filter((entity) => entityHas(entity, library))

@@ -3212,7 +3212,15 @@
           "entities": ["workflow", "user"],
           "util": true,
           "core": ["session"],
-          "needs": ["api", "forms", "localization", "tables"]
+          "needs": ["api", "forms", "localization", "tables"],
+          "parts": [
+            "workflow list",
+            "start form",
+            "flow canvas",
+            "step card",
+            "flow outline",
+            "publish form"
+          ]
         },
         {
           "name": "templates",
