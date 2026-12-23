@@ -3319,7 +3319,8 @@
           "pages": ["runs", "run"],
           "widgets": ["failed runs"],
           "uses": ["workflows"],
-          "entities": ["workflow-run"],
+          "shows": ["workflows"],
+          "entities": ["workflow-run", "workflow"],
           "parts": ["run list", "run steps"]
         },
         {
