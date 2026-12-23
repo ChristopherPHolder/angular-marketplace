@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { ArticleStore } from '@marketplace/content/articles/data-access';
+import { Permissions } from '@marketplace/core/permissions/util';
+import { ArticleRepository } from '@marketplace/entities/article/data-access';
 import {
   ArticleSeed,
   article,
@@ -22,15 +23,14 @@ describe(provideArticleFakes, () => {
       providers: [provideArticleFakes({ permissions: [] })],
     });
 
-    expect(TestBed.inject(ArticleStore).canWrite()).toBe(false);
+    expect(TestBed.inject(Permissions).can('content.articles.manage')).toBe(
+      false,
+    );
   });
 
   async function titlesWith(seed?: ArticleSeed) {
     TestBed.configureTestingModule({ providers: [provideArticleFakes(seed)] });
-    const page = TestBed.runInInjectionContext(() =>
-      TestBed.inject(ArticleStore).list(),
-    );
-    await expect.poll(() => page.hasValue()).toBe(true);
-    return page.value()?.items.map(({ title }) => title);
+    const { items } = await TestBed.inject(ArticleRepository).list();
+    return items.map(({ title }) => title);
   }
 });
