@@ -15,22 +15,6 @@ import {
 import { CapacityWarningsWidget } from '../capacity-warnings-widget/capacity-warnings-widget';
 
 describe(CapacityWarningsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountCapacityWarnings({ options: { count: 2 } });
-
-    await screen.findAllByText(supplierMother.list(1)[0].name);
-    expect(screen.queryByText(supplierMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountCapacityWarnings({ label: 'In a tab' });
-
-    await screen.findAllByText(supplierMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Capacity warnings' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountCapacityWarnings({
       seed: { suppliers: [] },

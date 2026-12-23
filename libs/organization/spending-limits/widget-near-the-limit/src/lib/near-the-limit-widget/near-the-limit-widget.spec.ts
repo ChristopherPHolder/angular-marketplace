@@ -1,0 +1,99 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  BudgetRepositoryFake,
+  budgetMother,
+} from '@marketplace/entities/budget/testing';
+import {
+  SpendingLimitsSeed,
+  provideSpendingLimitsFakes,
+} from '@marketplace/organization/spending-limits/testing';
+import { NearTheLimitWidget } from '../near-the-limit-widget/near-the-limit-widget';
+
+describe(NearTheLimitWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountNearTheLimit({ options: { count: 2 } });
+
+    await screen.findAllByText(budgetMother.list(1)[0].title);
+    expect(screen.queryByText(budgetMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountNearTheLimit({ label: 'In a tab' });
+
+    await screen.findAllByText(budgetMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'Budgets close to the limit' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountNearTheLimit({
+      seed: { budgets: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('No budget is near its limit');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountNearTheLimit({ seed: { budgets: [] } });
+
+    const words = await screen.findByText('No budget is near its limit');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountNearTheLimit({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountNearTheLimit();
+
+    expect(
+      (await screen.findAllByText(budgetMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountNearTheLimit({
+    seed = {
+      budgets: budgetMother.list(4, {
+        status: 'active',
+        spent: { amount: 700, currency: 'EUR' },
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: SpendingLimitsSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideSpendingLimitsFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(BudgetRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(NearTheLimitWidget);
+    return repository;
+  }
+});

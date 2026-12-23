@@ -66,7 +66,9 @@ describe(PraiseWidget, () => {
   });
 
   function mountPraise({
-    seed = { reviews: reviewMother.list(4, { status: 'published' }) },
+    seed = {
+      reviews: reviewMother.list(4, { status: 'published', rating: 4 }),
+    },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

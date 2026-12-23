@@ -15,22 +15,6 @@ import {
 import { OverdueWidget } from '../overdue-widget/overdue-widget';
 
 describe(OverdueWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountOverdue({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountOverdue({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Plans to publish' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountOverdue({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

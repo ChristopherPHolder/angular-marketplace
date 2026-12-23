@@ -1,0 +1,28 @@
+@if (listings.hasValue()) {
+  @if (!listings.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is being missed' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of listings.value().items; track item.id) {
+        <li>
+          <entity-listing-row
+            [listing]="item"
+            [link]="
+              'seller-success/growth-advisor/growth-opportunity/' + item.id
+            "
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

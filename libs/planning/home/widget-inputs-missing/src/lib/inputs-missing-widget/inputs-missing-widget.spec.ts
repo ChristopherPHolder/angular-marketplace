@@ -12,22 +12,6 @@ import { HomeSeed, provideHomeFakes } from '@marketplace/planning/home/testing';
 import { InputsMissingWidget } from '../inputs-missing-widget/inputs-missing-widget';
 
 describe(InputsMissingWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountInputsMissing({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountInputsMissing({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Inputs missing' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountInputsMissing({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

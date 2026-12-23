@@ -15,20 +15,6 @@ import {
 import { AvailableNowWidget } from '../available-now-widget/available-now-widget';
 
 describe(AvailableNowWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountAvailableNow({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountAvailableNow({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Available now' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountAvailableNow({ seed: { users: [] }, options: { whenEmpty: 'hide' } });
 

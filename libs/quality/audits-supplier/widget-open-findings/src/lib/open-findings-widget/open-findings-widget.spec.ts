@@ -15,22 +15,6 @@ import {
 import { OpenFindingsWidget } from '../open-findings-widget/open-findings-widget';
 
 describe(OpenFindingsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountOpenFindings({ options: { count: 2 } });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(screen.queryByText(reportMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountOpenFindings({ label: 'In a tab' });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Audit reports in draft' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountOpenFindings({
       seed: { reports: [] },

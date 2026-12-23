@@ -1,0 +1,22 @@
+@if (priceLists.hasValue()) {
+  @if (!priceLists.value().items.length) {
+    <ds-empty-state [heading]="'No bundle is offered' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-price-list-card
+        *coreEach="let priceList of priceLists.value().items"
+        [priceList]="priceList"
+      />
+    </core-arrangement>
+  }
+} @else if (priceLists.error()) {
+  <core-error-message
+    message="We couldn’t load the price lists"
+    (retry)="priceLists.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

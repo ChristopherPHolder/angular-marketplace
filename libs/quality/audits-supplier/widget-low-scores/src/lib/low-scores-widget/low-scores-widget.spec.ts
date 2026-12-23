@@ -66,7 +66,7 @@ describe(LowScoresWidget, () => {
   });
 
   function mountLowScores({
-    seed = { suppliers: supplierMother.list(4) },
+    seed = { suppliers: supplierMother.list(4, { onTime: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

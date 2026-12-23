@@ -1,0 +1,21 @@
+@if (companies.hasValue()) {
+  @if (!companies.value().items.length) {
+    <ds-empty-state [heading]="'No prospect is open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of companies.value().items; track item.id) {
+        <li><entity-company-row [company]="item" /></li>
+      }
+    </ul>
+  }
+} @else if (companies.error()) {
+  <core-error-message
+    message="We couldn’t load the companies"
+    (retry)="companies.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

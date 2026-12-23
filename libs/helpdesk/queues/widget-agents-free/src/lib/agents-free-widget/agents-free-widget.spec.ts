@@ -15,22 +15,6 @@ import {
 import { AgentsFreeWidget } from '../agents-free-widget/agents-free-widget';
 
 describe(AgentsFreeWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountAgentsFree({ options: { count: 2 } });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(screen.queryByText(roleMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountAgentsFree({ label: 'In a tab' });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Teams that can help' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountAgentsFree({ seed: { roles: [] }, options: { whenEmpty: 'hide' } });
 

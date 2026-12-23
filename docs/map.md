@@ -77,14 +77,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        53 |         40 |
 | [`operations`](#operations)                                 | Running a market     |       15 |       32 |        7 |         1 |        92 |        160 |
 | [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        35 |         46 |
-| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
+| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
 | [`wholesale`](#wholesale)                                   | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`trust-safety`](#trust-safety)                             | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
 | [`commissions`](#commissions)                               | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
@@ -121,9 +121,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1059** | **3072** | **1751** |   **622** | **8,550** | **18,440** |
+| **Total**                                                   |                      | **1059** | **3072** | **1751** |   **718** | **8,550** | **18,440** |
 
-The parts import each other 138,107 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 138,505 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |

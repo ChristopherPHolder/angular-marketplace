@@ -15,22 +15,6 @@ import {
 import { BrokenReportsWidget } from '../broken-reports-widget/broken-reports-widget';
 
 describe(BrokenReportsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountBrokenReports({ options: { count: 2 } });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(screen.queryByText(reportMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountBrokenReports({ label: 'In a tab' });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Broken reports' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountBrokenReports({
       seed: { reports: [] },

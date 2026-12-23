@@ -69,7 +69,9 @@ describe(ConflictsWidget, () => {
   });
 
   function mountConflicts({
-    seed = { experiments: experimentMother.list(4, { status: 'running' }) },
+    seed = {
+      experiments: experimentMother.list(4, { status: 'running', share: 7 }),
+    },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

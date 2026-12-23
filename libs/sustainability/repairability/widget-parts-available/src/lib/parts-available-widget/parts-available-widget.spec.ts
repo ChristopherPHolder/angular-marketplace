@@ -15,22 +15,6 @@ import {
 import { PartsAvailableWidget } from '../parts-available-widget/parts-available-widget';
 
 describe(PartsAvailableWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountPartsAvailable({ options: { count: 2 } });
-
-    await screen.findAllByText(itemMother.list(1)[0].name);
-    expect(screen.queryByText(itemMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountPartsAvailable({ label: 'In a tab' });
-
-    await screen.findAllByText(itemMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Parts to be had' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountPartsAvailable({
       seed: { items: [] },

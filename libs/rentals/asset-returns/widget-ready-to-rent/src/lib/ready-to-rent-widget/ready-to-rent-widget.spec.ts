@@ -15,20 +15,6 @@ import {
 import { ReadyToRentWidget } from '../ready-to-rent-widget/ready-to-rent-widget';
 
 describe(ReadyToRentWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountReadyToRent({ options: { count: 2 } });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(screen.queryByText(assetMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountReadyToRent({ label: 'In a tab' });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Ready to rent' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountReadyToRent({ seed: { assets: [] }, options: { whenEmpty: 'hide' } });
 

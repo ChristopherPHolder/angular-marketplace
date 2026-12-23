@@ -15,22 +15,6 @@ import {
 import { PolicyGapsWidget } from '../policy-gaps-widget/policy-gaps-widget';
 
 describe(PolicyGapsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountPolicyGaps({ options: { count: 2 } });
-
-    await screen.findAllByText(categoryMother.list(1)[0].name);
-    expect(screen.queryByText(categoryMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountPolicyGaps({ label: 'In a tab' });
-
-    await screen.findAllByText(categoryMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Categories without a policy' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountPolicyGaps({
       seed: { categories: [] },

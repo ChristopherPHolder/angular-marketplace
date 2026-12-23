@@ -68,7 +68,7 @@ describe(DimensionGapsWidget, () => {
   });
 
   function mountDimensionGaps({
-    seed = { items: itemMother.list(4, { status: 'draft' }) },
+    seed = { items: itemMother.list(4, { status: 'draft', completeness: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

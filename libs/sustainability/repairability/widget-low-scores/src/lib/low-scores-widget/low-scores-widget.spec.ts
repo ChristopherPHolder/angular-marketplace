@@ -68,7 +68,7 @@ describe(LowScoresWidget, () => {
   });
 
   function mountLowScores({
-    seed = { items: itemMother.list(4) },
+    seed = { items: itemMother.list(4, { completeness: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

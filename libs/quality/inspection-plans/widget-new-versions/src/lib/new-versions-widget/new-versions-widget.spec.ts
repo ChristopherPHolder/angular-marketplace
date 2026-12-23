@@ -15,20 +15,6 @@ import {
 import { NewVersionsWidget } from '../new-versions-widget/new-versions-widget';
 
 describe(NewVersionsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountNewVersions({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountNewVersions({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'New versions' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountNewVersions({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

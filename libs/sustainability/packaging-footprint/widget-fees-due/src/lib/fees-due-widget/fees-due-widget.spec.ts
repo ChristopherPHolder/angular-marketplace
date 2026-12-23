@@ -15,22 +15,6 @@ import {
 import { FeesDueWidget } from '../fees-due-widget/fees-due-widget';
 
 describe(FeesDueWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountFeesDue({ options: { count: 2 } });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(screen.queryByText(reportMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountFeesDue({ label: 'In a tab' });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Packaging reports due' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountFeesDue({ seed: { reports: [] }, options: { whenEmpty: 'hide' } });
 

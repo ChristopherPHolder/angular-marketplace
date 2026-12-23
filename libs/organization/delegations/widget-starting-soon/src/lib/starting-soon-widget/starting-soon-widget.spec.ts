@@ -1,0 +1,91 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  UserRepositoryFake,
+  userMother,
+} from '@marketplace/entities/user/testing';
+import {
+  DelegationsSeed,
+  provideDelegationsFakes,
+} from '@marketplace/organization/delegations/testing';
+import { StartingSoonWidget } from '../starting-soon-widget/starting-soon-widget';
+
+describe(StartingSoonWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountStartingSoon({ options: { count: 2 } });
+
+    await screen.findAllByText(userMother.list(1)[0].name);
+    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountStartingSoon({ label: 'In a tab' });
+
+    await screen.findAllByText(userMother.list(1)[0].name);
+    expect(
+      screen.queryByRole('heading', { name: 'Newly added people' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountStartingSoon({ seed: { users: [] }, options: { whenEmpty: 'hide' } });
+
+    const words = await screen.findByText('Nobody was added');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountStartingSoon({ seed: { users: [] } });
+
+    const words = await screen.findByText('Nobody was added');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountStartingSoon({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountStartingSoon();
+
+    expect(
+      (await screen.findAllByText(userMother.list(1)[0].name)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountStartingSoon({
+    seed = { users: userMother.list(4, { joinedAt: '2026-03-02T10:00:00Z' }) },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: DelegationsSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideDelegationsFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(UserRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(StartingSoonWidget);
+    return repository;
+  }
+});

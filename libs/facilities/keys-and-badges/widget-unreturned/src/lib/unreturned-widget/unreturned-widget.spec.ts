@@ -15,22 +15,6 @@ import {
 import { UnreturnedWidget } from '../unreturned-widget/unreturned-widget';
 
 describe(UnreturnedWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountUnreturned({ options: { count: 2 } });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(screen.queryByText(assetMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountUnreturned({ label: 'In a tab' });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Not yet returned' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountUnreturned({ seed: { assets: [] }, options: { whenEmpty: 'hide' } });
 

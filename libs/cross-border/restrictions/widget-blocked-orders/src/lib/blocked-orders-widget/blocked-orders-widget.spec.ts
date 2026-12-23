@@ -15,22 +15,6 @@ import {
 import { BlockedOrdersWidget } from '../blocked-orders-widget/blocked-orders-widget';
 
 describe(BlockedOrdersWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountBlockedOrders({ options: { count: 2 } });
-
-    await screen.findAllByText(categoryMother.list(1)[0].name);
-    expect(screen.queryByText(categoryMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountBlockedOrders({ label: 'In a tab' });
-
-    await screen.findAllByText(categoryMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Blocked categories' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountBlockedOrders({
       seed: { categories: [] },

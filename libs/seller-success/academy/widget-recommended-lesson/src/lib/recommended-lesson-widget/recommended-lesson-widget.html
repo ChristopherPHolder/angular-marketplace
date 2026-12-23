@@ -1,0 +1,23 @@
+@if (courses.hasValue()) {
+  @if (!courses.value().items.length) {
+    <ds-empty-state [heading]="'There are no courses yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-course-card
+        *coreEach="let course of courses.value().items"
+        [course]="course"
+        [link]="'seller-success/academy/seller-lesson/' + course.id"
+      />
+    </core-arrangement>
+  }
+} @else if (courses.error()) {
+  <core-error-message
+    message="We couldn’t load the courses"
+    (retry)="courses.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

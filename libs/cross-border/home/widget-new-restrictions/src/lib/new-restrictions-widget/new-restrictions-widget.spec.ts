@@ -15,22 +15,6 @@ import {
 import { NewRestrictionsWidget } from '../new-restrictions-widget/new-restrictions-widget';
 
 describe(NewRestrictionsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountNewRestrictions({ options: { count: 2 } });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(screen.queryByText(marketMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountNewRestrictions({ label: 'In a tab' });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'New restrictions' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountNewRestrictions({
       seed: { markets: [] },

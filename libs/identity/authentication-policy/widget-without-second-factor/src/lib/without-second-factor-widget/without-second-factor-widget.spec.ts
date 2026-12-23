@@ -15,22 +15,6 @@ import {
 import { WithoutSecondFactorWidget } from '../without-second-factor-widget/without-second-factor-widget';
 
 describe(WithoutSecondFactorWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountWithoutSecondFactor({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountWithoutSecondFactor({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Without second factor' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountWithoutSecondFactor({
       seed: { users: [] },

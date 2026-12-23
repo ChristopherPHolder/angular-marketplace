@@ -69,7 +69,7 @@ describe(HeldPaymentsWidget, () => {
   });
 
   function mountHeldPayments({
-    seed = { payments: paymentMother.list(4, { status: 'pending' }) },
+    seed = { payments: paymentMother.list(4, { status: 'pending', risk: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

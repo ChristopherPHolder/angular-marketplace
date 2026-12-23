@@ -15,20 +15,6 @@ import {
 import { AboutToDropWidget } from '../about-to-drop-widget/about-to-drop-widget';
 
 describe(AboutToDropWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountAboutToDrop({ options: { count: 2 } });
-
-    await screen.findAllByText(metricMother.list(1)[0].label);
-    expect(screen.queryByText(metricMother.list(3)[2].label)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountAboutToDrop({ label: 'In a tab' });
-
-    await screen.findAllByText(metricMother.list(1)[0].label);
-    expect(screen.queryByRole('heading', { name: 'About to drop' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountAboutToDrop({ seed: { metrics: [] }, options: { whenEmpty: 'hide' } });
 

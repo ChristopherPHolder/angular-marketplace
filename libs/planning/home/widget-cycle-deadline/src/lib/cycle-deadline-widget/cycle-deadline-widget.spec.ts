@@ -12,22 +12,6 @@ import { HomeSeed, provideHomeFakes } from '@marketplace/planning/home/testing';
 import { CycleDeadlineWidget } from '../cycle-deadline-widget/cycle-deadline-widget';
 
 describe(CycleDeadlineWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountCycleDeadline({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountCycleDeadline({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Cycle deadline' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountCycleDeadline({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

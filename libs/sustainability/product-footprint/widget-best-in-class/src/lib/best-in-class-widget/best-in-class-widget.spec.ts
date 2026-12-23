@@ -66,7 +66,9 @@ describe(BestInClassWidget, () => {
   });
 
   function mountBestInClass({
-    seed = { items: itemMother.list(4, { status: 'approved' }) },
+    seed = {
+      items: itemMother.list(4, { status: 'approved', completeness: 7 }),
+    },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

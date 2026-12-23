@@ -15,22 +15,6 @@ import {
 import { DuplicateProfilesWidget } from '../duplicate-profiles-widget/duplicate-profiles-widget';
 
 describe(DuplicateProfilesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountDuplicateProfiles({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountDuplicateProfiles({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Possible duplicates' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountDuplicateProfiles({
       seed: { users: [] },

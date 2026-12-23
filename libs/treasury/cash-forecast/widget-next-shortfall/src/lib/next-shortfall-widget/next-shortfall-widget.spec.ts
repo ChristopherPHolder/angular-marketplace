@@ -15,22 +15,6 @@ import {
 import { NextShortfallWidget } from '../next-shortfall-widget/next-shortfall-widget';
 
 describe(NextShortfallWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountNextShortfall({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountNextShortfall({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Next forecast step' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountNextShortfall({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

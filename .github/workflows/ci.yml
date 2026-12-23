@@ -58,7 +58,7 @@ jobs:
           - name: Build, from source
             run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
-            memory: 12288
+            memory: 20480
             swap: true
           - name: Build, libraries first
             run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static

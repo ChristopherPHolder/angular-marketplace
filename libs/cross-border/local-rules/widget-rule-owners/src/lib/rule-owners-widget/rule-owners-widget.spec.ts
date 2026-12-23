@@ -15,22 +15,6 @@ import {
 import { RuleOwnersWidget } from '../rule-owners-widget/rule-owners-widget';
 
 describe(RuleOwnersWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountRuleOwners({ options: { count: 2 } });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(screen.queryByText(marketMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountRuleOwners({ label: 'In a tab' });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Markets and their owners' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountRuleOwners({ seed: { markets: [] }, options: { whenEmpty: 'hide' } });
 

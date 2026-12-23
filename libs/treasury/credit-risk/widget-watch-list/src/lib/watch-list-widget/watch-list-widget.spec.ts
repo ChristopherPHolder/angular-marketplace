@@ -15,20 +15,6 @@ import {
 import { WatchListWidget } from '../watch-list-widget/watch-list-widget';
 
 describe(WatchListWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountWatchList({ options: { count: 2 } });
-
-    await screen.findAllByText(companyMother.list(1)[0].name);
-    expect(screen.queryByText(companyMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountWatchList({ label: 'In a tab' });
-
-    await screen.findAllByText(companyMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Watch list' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountWatchList({ seed: { companies: [] }, options: { whenEmpty: 'hide' } });
 

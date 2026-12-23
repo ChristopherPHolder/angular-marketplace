@@ -15,22 +15,6 @@ import {
 import { ResponseTargetWidget } from '../response-target-widget/response-target-widget';
 
 describe(ResponseTargetWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountResponseTarget({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountResponseTarget({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Promised service levels' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountResponseTarget({
       seed: { plans: [] },

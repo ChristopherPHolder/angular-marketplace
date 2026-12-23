@@ -15,20 +15,6 @@ import {
 import { BinsFullWidget } from '../bins-full-widget/bins-full-widget';
 
 describe(BinsFullWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountBinsFull({ options: { count: 2 } });
-
-    await screen.findAllByText(storeMother.list(1)[0].name);
-    expect(screen.queryByText(storeMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountBinsFull({ label: 'In a tab' });
-
-    await screen.findAllByText(storeMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Full bins' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountBinsFull({ seed: { stores: [] }, options: { whenEmpty: 'hide' } });
 

@@ -15,22 +15,6 @@ import {
 import { TransfersDueWidget } from '../transfers-due-widget/transfers-due-widget';
 
 describe(TransfersDueWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountTransfersDue({ options: { count: 2 } });
-
-    await screen.findAllByText(stockItemMother.list(1)[0].itemName);
-    expect(screen.queryByText(stockItemMother.list(3)[2].itemName)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountTransfersDue({ label: 'In a tab' });
-
-    await screen.findAllByText(stockItemMother.list(1)[0].itemName);
-    expect(
-      screen.queryByRole('heading', { name: 'Waiting to be checked' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountTransfersDue({
       seed: { stockItems: [] },

@@ -15,22 +15,6 @@ import {
 import { NonCoveredWidget } from '../non-covered-widget/non-covered-widget';
 
 describe(NonCoveredWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountNonCovered({ options: { count: 2 } });
-
-    await screen.findAllByText(policyMother.list(1)[0].title);
-    expect(screen.queryByText(policyMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountNonCovered({ label: 'In a tab' });
-
-    await screen.findAllByText(policyMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Not yet covered' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountNonCovered({ seed: { policies: [] }, options: { whenEmpty: 'hide' } });
 

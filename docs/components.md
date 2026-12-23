@@ -128,31 +128,31 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 | Family     | What it is for                                | Designs to choose from | Widgets |
 | ---------- | --------------------------------------------- | ---------------------- | ------: |
-| collection | several things of one kind                    | rows, carousel         |     317 |
+| collection | several things of one kind                    | rows, carousel         |     461 |
 | spotlight  | one thing worth a closer look                 | one                    |      26 |
-| progress   | something of your own, and how far it is      | one                    |      21 |
+| progress   | something of your own, and how far it is      | one                    |      37 |
 | stat       | a number, and how it moves                    | one                    |      15 |
 | chart      | numbers over time                             | one                    |      44 |
-| ranking    | who or what comes first                       | one                    |     204 |
+| ranking    | who or what comes first                       | one                    |     247 |
 | counter    | how much waits for somebody                   | one                    |       4 |
-| goal       | how far it is to the end                      | one                    |      69 |
+| goal       | how far it is to the end                      | one                    |      98 |
 | match      | a score, and what it is made of               | one                    |      13 |
 | scale      | where something stands on a scale             | steps, dial            |       8 |
 | form       | a question to somebody, or a wish             | one                    |      13 |
 | check      | type something in, and get an answer          | one                    |       6 |
-| calculator | numbers to play with, and what they come to   | one                    |      10 |
+| calculator | numbers to play with, and what they come to   | one                    |      22 |
 | finder     | a few questions that end in advice            | one                    |       3 |
 | builder    | parts to choose, and their price together     | one                    |       2 |
 | plans      | a few offers beside each other                | columns, table         |       7 |
 | slots      | moments to choose from                        | one                    |       3 |
 | days       | free and taken days                           | one                    |       2 |
-| records    | what the seller wrote down, row by row        | table, timeline        |      23 |
+| records    | what the seller wrote down, row by row        | table, timeline        |      30 |
 | facts      | a few things to know                          | table, tiles           |       9 |
-| checklist  | what is there, and what is missing            | one                    |      15 |
+| checklist  | what is there, and what is missing            | one                    |      28 |
 | sizes      | one size in several systems                   | one                    |       2 |
 | season     | what happens in which month                   | one                    |       3 |
-| steps      | what happens after what                       | one                    |       3 |
-| explainer  | something to read, in short pieces            | accordion, boxes       |       6 |
+| steps      | what happens after what                       | one                    |      13 |
+| explainer  | something to read, in short pieces            | accordion, boxes       |      12 |
 | tags       | words that say enough                         | chips, columns         |       2 |
 | drawing    | a picture with numbers on it                  | one                    |       4 |
 | scene      | how large it is, or how it looks in its place | one                    |       3 |
@@ -162,7 +162,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | map        | places, and what is there                     | one                    |       9 |
 | picker     | one of several to choose                      | list, tiles            |       9 |
 | action     | one thing to do                               | one                    |      12 |
-| notice     | something to know right now                   | one                    |      22 |
+| notice     | something to know right now                   | one                    |      30 |
 | badge      | a promise somebody checked                    | one                    |       6 |
 | trail      | the way back up                               | one                    |       1 |
 

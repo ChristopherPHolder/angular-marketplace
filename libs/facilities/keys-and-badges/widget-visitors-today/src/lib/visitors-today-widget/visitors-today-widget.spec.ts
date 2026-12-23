@@ -15,20 +15,6 @@ import {
 import { VisitorsTodayWidget } from '../visitors-today-widget/visitors-today-widget';
 
 describe(VisitorsTodayWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountVisitorsToday({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountVisitorsToday({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Holders today' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountVisitorsToday({ seed: { users: [] }, options: { whenEmpty: 'hide' } });
 

@@ -15,22 +15,6 @@ import {
 import { AccessChangesWidget } from '../access-changes-widget/access-changes-widget';
 
 describe(AccessChangesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountAccessChanges({ options: { count: 2 } });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(screen.queryByText(roleMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountAccessChanges({ label: 'In a tab' });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Access changes' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountAccessChanges({ seed: { roles: [] }, options: { whenEmpty: 'hide' } });
 

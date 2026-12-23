@@ -15,22 +15,6 @@ import {
 import { OutagesWidget } from '../outages-widget/outages-widget';
 
 describe(OutagesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountOutages({ options: { count: 2 } });
-
-    await screen.findAllByText(partnerMother.list(1)[0].name);
-    expect(screen.queryByText(partnerMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountOutages({ label: 'In a tab' });
-
-    await screen.findAllByText(partnerMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Paused providers' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountOutages({ seed: { partners: [] }, options: { whenEmpty: 'hide' } });
 

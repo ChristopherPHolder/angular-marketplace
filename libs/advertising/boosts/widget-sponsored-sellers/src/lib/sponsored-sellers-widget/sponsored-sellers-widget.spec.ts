@@ -75,7 +75,7 @@ describe(SponsoredSellersWidget, () => {
   });
 
   function mountSponsoredSellers({
-    seed = { sellers: sellerMother.list(4) },
+    seed = { sellers: sellerMother.list(4, { rating: 4 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

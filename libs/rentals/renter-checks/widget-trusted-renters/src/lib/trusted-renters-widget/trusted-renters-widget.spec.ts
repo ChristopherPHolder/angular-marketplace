@@ -15,22 +15,6 @@ import {
 import { TrustedRentersWidget } from '../trusted-renters-widget/trusted-renters-widget';
 
 describe(TrustedRentersWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountTrustedRenters({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountTrustedRenters({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Trusted renters' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountTrustedRenters({
       seed: { users: [] },

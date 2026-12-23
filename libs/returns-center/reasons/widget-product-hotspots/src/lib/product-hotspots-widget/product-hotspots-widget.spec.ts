@@ -71,7 +71,7 @@ describe(ProductHotspotsWidget, () => {
   });
 
   function mountProductHotspots({
-    seed = { items: itemMother.list(4, { status: 'review' }) },
+    seed = { items: itemMother.list(4, { status: 'review', completeness: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

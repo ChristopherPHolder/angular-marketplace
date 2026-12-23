@@ -21,7 +21,45 @@
       "@marketplace/automation/*": ["./libs/automation/*/src/index.ts"],
       "@marketplace/blocks/*": ["./libs/blocks/*/src/index.ts"],
       "@marketplace/business/*": ["./libs/business/*/src/index.ts"],
-      "@marketplace/catalog-ops/*": ["./libs/catalog-ops/*/src/index.ts"],
+      "@marketplace/catalog-ops/attribute-mapping/*": [
+        "./libs/catalog-ops/attribute-mapping/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/brand-registry/*": [
+        "./libs/catalog-ops/brand-registry/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/content-enrichment/*": [
+        "./libs/catalog-ops/content-enrichment/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/feeds/*": [
+        "./libs/catalog-ops/feeds/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/home/*": [
+        "./libs/catalog-ops/home/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/identifiers/*": [
+        "./libs/catalog-ops/identifiers/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/lifecycle/*": [
+        "./libs/catalog-ops/lifecycle/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/matching/*": [
+        "./libs/catalog-ops/matching/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/media-intake/*": [
+        "./libs/catalog-ops/media-intake/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/offers/*": [
+        "./libs/catalog-ops/offers/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/registration": [
+        "./libs/catalog-ops/registration/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/validation-rules/*": [
+        "./libs/catalog-ops/validation-rules/*/src/index.ts"
+      ],
+      "@marketplace/catalog-ops/variants/*": [
+        "./libs/catalog-ops/variants/*/src/index.ts"
+      ],
       "@marketplace/commissions/home/*": [
         "./libs/commissions/home/*/src/index.ts"
       ],
@@ -101,8 +139,44 @@
       "@marketplace/content/translation-desk/*": [
         "./libs/content/translation-desk/*/src/index.ts"
       ],
-      "@marketplace/contract-pricing/*": [
-        "./libs/contract-pricing/*/src/index.ts"
+      "@marketplace/contract-pricing/catalogs/*": [
+        "./libs/contract-pricing/catalogs/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/competitor-watch/*": [
+        "./libs/contract-pricing/competitor-watch/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/cost-inputs/*": [
+        "./libs/contract-pricing/cost-inputs/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/currencies/*": [
+        "./libs/contract-pricing/currencies/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/customer-prices/*": [
+        "./libs/contract-pricing/customer-prices/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/discount-agreements/*": [
+        "./libs/contract-pricing/discount-agreements/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/home/*": [
+        "./libs/contract-pricing/home/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/price-changes/*": [
+        "./libs/contract-pricing/price-changes/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/price-floors/*": [
+        "./libs/contract-pricing/price-floors/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/promotion-budgets/*": [
+        "./libs/contract-pricing/promotion-budgets/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/rebates/*": [
+        "./libs/contract-pricing/rebates/*/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/registration": [
+        "./libs/contract-pricing/registration/src/index.ts"
+      ],
+      "@marketplace/contract-pricing/tiers/*": [
+        "./libs/contract-pricing/tiers/*/src/index.ts"
       ],
       "@marketplace/core/actions/*": ["./libs/core/actions/*/src/index.ts"],
       "@marketplace/core/activity/*": ["./libs/core/activity/*/src/index.ts"],
@@ -795,7 +869,45 @@
       ],
       "@marketplace/operations/*": ["./libs/operations/*/src/index.ts"],
       "@marketplace/orders/*": ["./libs/orders/*/src/index.ts"],
-      "@marketplace/organization/*": ["./libs/organization/*/src/index.ts"],
+      "@marketplace/organization/account-contacts/*": [
+        "./libs/organization/account-contacts/*/src/index.ts"
+      ],
+      "@marketplace/organization/account-documents/*": [
+        "./libs/organization/account-documents/*/src/index.ts"
+      ],
+      "@marketplace/organization/approval-rules/*": [
+        "./libs/organization/approval-rules/*/src/index.ts"
+      ],
+      "@marketplace/organization/delegations/*": [
+        "./libs/organization/delegations/*/src/index.ts"
+      ],
+      "@marketplace/organization/home/*": [
+        "./libs/organization/home/*/src/index.ts"
+      ],
+      "@marketplace/organization/members/*": [
+        "./libs/organization/members/*/src/index.ts"
+      ],
+      "@marketplace/organization/payment-terms/*": [
+        "./libs/organization/payment-terms/*/src/index.ts"
+      ],
+      "@marketplace/organization/registration": [
+        "./libs/organization/registration/src/index.ts"
+      ],
+      "@marketplace/organization/roles/*": [
+        "./libs/organization/roles/*/src/index.ts"
+      ],
+      "@marketplace/organization/spending-limits/*": [
+        "./libs/organization/spending-limits/*/src/index.ts"
+      ],
+      "@marketplace/organization/standing-instructions/*": [
+        "./libs/organization/standing-instructions/*/src/index.ts"
+      ],
+      "@marketplace/organization/tax-exemptions/*": [
+        "./libs/organization/tax-exemptions/*/src/index.ts"
+      ],
+      "@marketplace/organization/units/*": [
+        "./libs/organization/units/*/src/index.ts"
+      ],
       "@marketplace/personalization/a-b-tests/*": [
         "./libs/personalization/a-b-tests/*/src/index.ts"
       ],
@@ -873,7 +985,45 @@
         "./libs/planning/supply/*/src/index.ts"
       ],
       "@marketplace/platform/*": ["./libs/platform/*/src/index.ts"],
-      "@marketplace/procurement/*": ["./libs/procurement/*/src/index.ts"],
+      "@marketplace/procurement/blanket-orders/*": [
+        "./libs/procurement/blanket-orders/*/src/index.ts"
+      ],
+      "@marketplace/procurement/buyer-intake/*": [
+        "./libs/procurement/buyer-intake/*/src/index.ts"
+      ],
+      "@marketplace/procurement/delivery-points/*": [
+        "./libs/procurement/delivery-points/*/src/index.ts"
+      ],
+      "@marketplace/procurement/goods-receipt/*": [
+        "./libs/procurement/goods-receipt/*/src/index.ts"
+      ],
+      "@marketplace/procurement/guided-buying/*": [
+        "./libs/procurement/guided-buying/*/src/index.ts"
+      ],
+      "@marketplace/procurement/home/*": [
+        "./libs/procurement/home/*/src/index.ts"
+      ],
+      "@marketplace/procurement/hosted-catalogs/*": [
+        "./libs/procurement/hosted-catalogs/*/src/index.ts"
+      ],
+      "@marketplace/procurement/invoice-matching/*": [
+        "./libs/procurement/invoice-matching/*/src/index.ts"
+      ],
+      "@marketplace/procurement/punchout/*": [
+        "./libs/procurement/punchout/*/src/index.ts"
+      ],
+      "@marketplace/procurement/purchase-cards/*": [
+        "./libs/procurement/purchase-cards/*/src/index.ts"
+      ],
+      "@marketplace/procurement/purchase-lists/*": [
+        "./libs/procurement/purchase-lists/*/src/index.ts"
+      ],
+      "@marketplace/procurement/registration": [
+        "./libs/procurement/registration/src/index.ts"
+      ],
+      "@marketplace/procurement/savings/*": [
+        "./libs/procurement/savings/*/src/index.ts"
+      ],
       "@marketplace/product-data/*": ["./libs/product-data/*/src/index.ts"],
       "@marketplace/product/advice/*": ["./libs/product/advice/*/src/index.ts"],
       "@marketplace/product/basics/*": ["./libs/product/basics/*/src/index.ts"],
@@ -1008,7 +1158,41 @@
       "@marketplace/quality/standards/*": [
         "./libs/quality/standards/*/src/index.ts"
       ],
-      "@marketplace/quoting/*": ["./libs/quoting/*/src/index.ts"],
+      "@marketplace/quoting/bundles/*": [
+        "./libs/quoting/bundles/*/src/index.ts"
+      ],
+      "@marketplace/quoting/configurator/*": [
+        "./libs/quoting/configurator/*/src/index.ts"
+      ],
+      "@marketplace/quoting/deal-desk/*": [
+        "./libs/quoting/deal-desk/*/src/index.ts"
+      ],
+      "@marketplace/quoting/home/*": ["./libs/quoting/home/*/src/index.ts"],
+      "@marketplace/quoting/incentives/*": [
+        "./libs/quoting/incentives/*/src/index.ts"
+      ],
+      "@marketplace/quoting/negotiations/*": [
+        "./libs/quoting/negotiations/*/src/index.ts"
+      ],
+      "@marketplace/quoting/opportunities/*": [
+        "./libs/quoting/opportunities/*/src/index.ts"
+      ],
+      "@marketplace/quoting/order-conversion/*": [
+        "./libs/quoting/order-conversion/*/src/index.ts"
+      ],
+      "@marketplace/quoting/quotas/*": ["./libs/quoting/quotas/*/src/index.ts"],
+      "@marketplace/quoting/registration": [
+        "./libs/quoting/registration/src/index.ts"
+      ],
+      "@marketplace/quoting/renewals/*": [
+        "./libs/quoting/renewals/*/src/index.ts"
+      ],
+      "@marketplace/quoting/templates/*": [
+        "./libs/quoting/templates/*/src/index.ts"
+      ],
+      "@marketplace/quoting/territories/*": [
+        "./libs/quoting/territories/*/src/index.ts"
+      ],
       "@marketplace/records/auctions/*": [
         "./libs/records/auctions/*/src/index.ts"
       ],
@@ -1035,7 +1219,43 @@
         "./libs/records/technology/*/src/index.ts"
       ],
       "@marketplace/records/work/*": ["./libs/records/work/*/src/index.ts"],
-      "@marketplace/recurring/*": ["./libs/recurring/*/src/index.ts"],
+      "@marketplace/recurring/billing-runs/*": [
+        "./libs/recurring/billing-runs/*/src/index.ts"
+      ],
+      "@marketplace/recurring/boxes/*": [
+        "./libs/recurring/boxes/*/src/index.ts"
+      ],
+      "@marketplace/recurring/delivery-schedules/*": [
+        "./libs/recurring/delivery-schedules/*/src/index.ts"
+      ],
+      "@marketplace/recurring/dunning/*": [
+        "./libs/recurring/dunning/*/src/index.ts"
+      ],
+      "@marketplace/recurring/entitlements/*": [
+        "./libs/recurring/entitlements/*/src/index.ts"
+      ],
+      "@marketplace/recurring/home/*": ["./libs/recurring/home/*/src/index.ts"],
+      "@marketplace/recurring/memberships/*": [
+        "./libs/recurring/memberships/*/src/index.ts"
+      ],
+      "@marketplace/recurring/plans/*": [
+        "./libs/recurring/plans/*/src/index.ts"
+      ],
+      "@marketplace/recurring/registration": [
+        "./libs/recurring/registration/src/index.ts"
+      ],
+      "@marketplace/recurring/retention/*": [
+        "./libs/recurring/retention/*/src/index.ts"
+      ],
+      "@marketplace/recurring/revenue-schedules/*": [
+        "./libs/recurring/revenue-schedules/*/src/index.ts"
+      ],
+      "@marketplace/recurring/trials/*": [
+        "./libs/recurring/trials/*/src/index.ts"
+      ],
+      "@marketplace/recurring/usage/*": [
+        "./libs/recurring/usage/*/src/index.ts"
+      ],
       "@marketplace/rentals/asset-returns/*": [
         "./libs/rentals/asset-returns/*/src/index.ts"
       ],
@@ -1265,7 +1485,45 @@
       "@marketplace/seller-relations/seller-tiers/*": [
         "./libs/seller-relations/seller-tiers/*/src/index.ts"
       ],
-      "@marketplace/seller-success/*": ["./libs/seller-success/*/src/index.ts"],
+      "@marketplace/seller-success/academy/*": [
+        "./libs/seller-success/academy/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/account-health/*": [
+        "./libs/seller-success/account-health/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/fee-estimator/*": [
+        "./libs/seller-success/fee-estimator/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/growth-advisor/*": [
+        "./libs/seller-success/growth-advisor/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/holidays/*": [
+        "./libs/seller-success/holidays/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/home/*": [
+        "./libs/seller-success/home/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/listing-quality/*": [
+        "./libs/seller-success/listing-quality/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/permits/*": [
+        "./libs/seller-success/permits/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/policy-center/*": [
+        "./libs/seller-success/policy-center/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/registration": [
+        "./libs/seller-success/registration/src/index.ts"
+      ],
+      "@marketplace/seller-success/seller-support/*": [
+        "./libs/seller-success/seller-support/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/service-levels/*": [
+        "./libs/seller-success/service-levels/*/src/index.ts"
+      ],
+      "@marketplace/seller-success/verification/*": [
+        "./libs/seller-success/verification/*/src/index.ts"
+      ],
       "@marketplace/selling/editor/*": ["./libs/selling/editor/*/src/index.ts"],
       "@marketplace/selling/inventory/*": [
         "./libs/selling/inventory/*/src/index.ts"
@@ -1395,7 +1653,43 @@
       "@marketplace/sources/support-tool/*": [
         "./libs/sources/support-tool/*/src/index.ts"
       ],
-      "@marketplace/sourcing/*": ["./libs/sourcing/*/src/index.ts"],
+      "@marketplace/sourcing/awards/*": [
+        "./libs/sourcing/awards/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/category-plans/*": [
+        "./libs/sourcing/category-plans/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/home/*": ["./libs/sourcing/home/*/src/index.ts"],
+      "@marketplace/sourcing/qualification/*": [
+        "./libs/sourcing/qualification/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/registration": [
+        "./libs/sourcing/registration/src/index.ts"
+      ],
+      "@marketplace/sourcing/requests-for-information/*": [
+        "./libs/sourcing/requests-for-information/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/requests-for-proposal/*": [
+        "./libs/sourcing/requests-for-proposal/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/reverse-auctions/*": [
+        "./libs/sourcing/reverse-auctions/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/scorecards/*": [
+        "./libs/sourcing/scorecards/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/spend-analysis/*": [
+        "./libs/sourcing/spend-analysis/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/supplier-changes/*": [
+        "./libs/sourcing/supplier-changes/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/supplier-discovery/*": [
+        "./libs/sourcing/supplier-discovery/*/src/index.ts"
+      ],
+      "@marketplace/sourcing/supplier-portal/*": [
+        "./libs/sourcing/supplier-portal/*/src/index.ts"
+      ],
       "@marketplace/staff/*": ["./libs/staff/*/src/index.ts"],
       "@marketplace/stores/*": ["./libs/stores/*/src/index.ts"],
       "@marketplace/studio/audience-rules/*": [

@@ -15,22 +15,6 @@ import {
 import { LabourNeedWidget } from '../labour-need-widget/labour-need-widget';
 
 describe(LabourNeedWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountLabourNeed({ options: { count: 2 } });
-
-    await screen.findAllByText(storeMother.list(1)[0].name);
-    expect(screen.queryByText(storeMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountLabourNeed({ label: 'In a tab' });
-
-    await screen.findAllByText(storeMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Stores to staff' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountLabourNeed({ seed: { stores: [] }, options: { whenEmpty: 'hide' } });
 

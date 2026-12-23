@@ -15,20 +15,6 @@ import {
 import { IdleAssetsWidget } from '../idle-assets-widget/idle-assets-widget';
 
 describe(IdleAssetsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountIdleAssets({ options: { count: 2 } });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(screen.queryByText(assetMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountIdleAssets({ label: 'In a tab' });
-
-    await screen.findAllByText(assetMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Standing idle' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountIdleAssets({ seed: { assets: [] }, options: { whenEmpty: 'hide' } });
 

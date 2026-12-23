@@ -279,7 +279,7 @@ How many of the 8,550 parts depend on these, directly or through others. The app
 | `core/api/data-access`                  |          5,276 |
 | `core/session/data-access`              |          5,268 |
 | `entities/listing/ui`                   |          2,036 |
-| `core/reporting/ui`                     |            377 |
+| `core/reporting/ui`                     |            428 |
 | `entities/order/data-access`            |            584 |
 | `purchase/bag/data-access`              |              8 |
 | `listing/reviews/data-access`           |              8 |

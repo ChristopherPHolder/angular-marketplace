@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/sourcing/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/sourcing/awards": "0.0.1",
+    "@marketplace/sourcing/category-plans": "0.0.1",
+    "@marketplace/sourcing/home": "0.0.1",
+    "@marketplace/sourcing/qualification": "0.0.1",
+    "@marketplace/sourcing/requests-for-information": "0.0.1",
+    "@marketplace/sourcing/requests-for-proposal": "0.0.1",
+    "@marketplace/sourcing/reverse-auctions": "0.0.1",
+    "@marketplace/sourcing/scorecards": "0.0.1",
+    "@marketplace/sourcing/spend-analysis": "0.0.1",
+    "@marketplace/sourcing/supplier-changes": "0.0.1",
+    "@marketplace/sourcing/supplier-discovery": "0.0.1",
+    "@marketplace/sourcing/supplier-portal": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

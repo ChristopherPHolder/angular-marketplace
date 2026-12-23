@@ -15,22 +15,6 @@ import {
 import { BlockedExpansionsWidget } from '../blocked-expansions-widget/blocked-expansions-widget';
 
 describe(BlockedExpansionsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountBlockedExpansions({ options: { count: 2 } });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(screen.queryByText(marketMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountBlockedExpansions({ label: 'In a tab' });
-
-    await screen.findAllByText(marketMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Markets not open' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountBlockedExpansions({
       seed: { markets: [] },

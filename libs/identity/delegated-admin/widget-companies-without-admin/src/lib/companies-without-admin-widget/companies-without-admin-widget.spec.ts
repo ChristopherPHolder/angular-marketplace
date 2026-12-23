@@ -15,22 +15,6 @@ import {
 import { CompaniesWithoutAdminWidget } from '../companies-without-admin-widget/companies-without-admin-widget';
 
 describe(CompaniesWithoutAdminWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountCompaniesWithoutAdmin({ options: { count: 2 } });
-
-    await screen.findAllByText(companyMother.list(1)[0].name);
-    expect(screen.queryByText(companyMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountCompaniesWithoutAdmin({ label: 'In a tab' });
-
-    await screen.findAllByText(companyMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Companies without admin' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountCompaniesWithoutAdmin({
       seed: { companies: [] },

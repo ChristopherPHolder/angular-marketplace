@@ -71,7 +71,7 @@ describe(FailingSupplierWidget, () => {
   });
 
   function mountFailingSupplier({
-    seed = { suppliers: supplierMother.list(4) },
+    seed = { suppliers: supplierMother.list(4, { faulty: 7 }) },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

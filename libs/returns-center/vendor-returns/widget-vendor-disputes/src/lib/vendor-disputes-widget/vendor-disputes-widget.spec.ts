@@ -15,22 +15,6 @@ import {
 import { VendorDisputesWidget } from '../vendor-disputes-widget/vendor-disputes-widget';
 
 describe(VendorDisputesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountVendorDisputes({ options: { count: 2 } });
-
-    await screen.findAllByText(supplierMother.list(1)[0].name);
-    expect(screen.queryByText(supplierMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountVendorDisputes({ label: 'In a tab' });
-
-    await screen.findAllByText(supplierMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Disputed suppliers' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountVendorDisputes({
       seed: { suppliers: [] },

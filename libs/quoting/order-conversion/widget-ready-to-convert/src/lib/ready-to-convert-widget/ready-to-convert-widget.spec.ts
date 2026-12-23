@@ -1,0 +1,99 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  QuoteRepositoryFake,
+  quoteMother,
+} from '@marketplace/entities/quote/testing';
+import {
+  OrderConversionSeed,
+  provideOrderConversionFakes,
+} from '@marketplace/quoting/order-conversion/testing';
+import { ReadyToConvertWidget } from '../ready-to-convert-widget/ready-to-convert-widget';
+
+describe(ReadyToConvertWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountReadyToConvert({ options: { count: 2 } });
+
+    await screen.findAllByText(quoteMother.list(1)[0].title);
+    expect(screen.queryByText(quoteMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountReadyToConvert({ label: 'In a tab' });
+
+    await screen.findAllByText(quoteMother.list(1)[0].title);
+    expect(
+      screen.queryByRole('heading', { name: 'Ready to order' }),
+    ).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountReadyToConvert({
+      seed: { quotes: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('Nothing is ready');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountReadyToConvert({ seed: { quotes: [] } });
+
+    const words = await screen.findByText('Nothing is ready');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountReadyToConvert({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountReadyToConvert();
+
+    expect(
+      (await screen.findAllByText(quoteMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountReadyToConvert({
+    seed = {
+      quotes: quoteMother.list(4, {
+        status: 'accepted',
+        createdAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: OrderConversionSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideOrderConversionFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(QuoteRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(ReadyToConvertWidget);
+    return repository;
+  }
+});

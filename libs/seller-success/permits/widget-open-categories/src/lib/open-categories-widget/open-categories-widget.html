@@ -1,0 +1,23 @@
+@if (categories.hasValue()) {
+  @if (!categories.value().items.length) {
+    <ds-empty-state [heading]="'No category is open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-category-card
+        *coreEach="let category of categories.value().items"
+        [category]="category"
+        [link]="'discovery/categories/category/' + category.id"
+      />
+    </core-arrangement>
+  }
+} @else if (categories.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="categories.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

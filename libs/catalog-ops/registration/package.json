@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/catalog-ops/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/catalog-ops/attribute-mapping": "0.0.1",
+    "@marketplace/catalog-ops/brand-registry": "0.0.1",
+    "@marketplace/catalog-ops/content-enrichment": "0.0.1",
+    "@marketplace/catalog-ops/feeds": "0.0.1",
+    "@marketplace/catalog-ops/home": "0.0.1",
+    "@marketplace/catalog-ops/identifiers": "0.0.1",
+    "@marketplace/catalog-ops/lifecycle": "0.0.1",
+    "@marketplace/catalog-ops/matching": "0.0.1",
+    "@marketplace/catalog-ops/media-intake": "0.0.1",
+    "@marketplace/catalog-ops/offers": "0.0.1",
+    "@marketplace/catalog-ops/validation-rules": "0.0.1",
+    "@marketplace/catalog-ops/variants": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

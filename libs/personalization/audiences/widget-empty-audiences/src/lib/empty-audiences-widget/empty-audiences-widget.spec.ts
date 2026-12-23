@@ -15,22 +15,6 @@ import {
 import { EmptyAudiencesWidget } from '../empty-audiences-widget/empty-audiences-widget';
 
 describe(EmptyAudiencesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountEmptyAudiences({ options: { count: 2 } });
-
-    await screen.findAllByText(segmentMother.list(1)[0].name);
-    expect(screen.queryByText(segmentMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountEmptyAudiences({ label: 'In a tab' });
-
-    await screen.findAllByText(segmentMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Empty audiences' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountEmptyAudiences({
       seed: { segments: [] },

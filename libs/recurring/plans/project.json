@@ -1,0 +1,31 @@
+{
+  "name": "recurring-plans",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/recurring/plans",
+  "prefix": "recurring",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:recurring"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/recurring/plans/ng-package.json",
+        "tsConfig": "libs/recurring/plans/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/recurring/plans/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

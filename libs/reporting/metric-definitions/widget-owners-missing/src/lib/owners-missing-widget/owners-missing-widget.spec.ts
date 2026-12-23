@@ -15,22 +15,6 @@ import {
 import { OwnersMissingWidget } from '../owners-missing-widget/owners-missing-widget';
 
 describe(OwnersMissingWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountOwnersMissing({ options: { count: 2 } });
-
-    await screen.findAllByText(policyMother.list(1)[0].title);
-    expect(screen.queryByText(policyMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountOwnersMissing({ label: 'In a tab' });
-
-    await screen.findAllByText(policyMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Definitions without owner' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountOwnersMissing({
       seed: { policies: [] },

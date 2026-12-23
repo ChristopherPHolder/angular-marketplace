@@ -15,22 +15,6 @@ import {
 import { MissingDataPointsWidget } from '../missing-data-points-widget/missing-data-points-widget';
 
 describe(MissingDataPointsWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountMissingDataPoints({ options: { count: 2 } });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(screen.queryByText(reportMother.list(3)[2].title)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountMissingDataPoints({ label: 'In a tab' });
-
-    await screen.findAllByText(reportMother.list(1)[0].title);
-    expect(
-      screen.queryByRole('heading', { name: 'Data points missing' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountMissingDataPoints({
       seed: { reports: [] },

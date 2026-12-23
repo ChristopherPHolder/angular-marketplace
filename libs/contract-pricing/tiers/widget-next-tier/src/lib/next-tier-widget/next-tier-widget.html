@@ -1,0 +1,27 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+<ds-table-container [label]="options.title | text">
+  <table dsTable stacked>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'From a volume of' | text }}</th>
+        <th scope="col">{{ 'Discount in %' | text }}</th>
+        <th scope="col">{{ 'Tier' | text }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of options.rows; track $index) {
+        <tr>
+          <td [attr.data-label]="'From a volume of' | text">
+            {{ row.from | amount: 'money' }}
+          </td>
+          <td [attr.data-label]="'Discount in %' | text">
+            {{ row.off | number }}
+          </td>
+          <td [attr.data-label]="'Tier' | text">{{ row.name | text }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

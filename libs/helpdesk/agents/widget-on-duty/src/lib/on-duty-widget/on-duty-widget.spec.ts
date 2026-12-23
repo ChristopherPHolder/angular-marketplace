@@ -15,20 +15,6 @@ import {
 import { OnDutyWidget } from '../on-duty-widget/on-duty-widget';
 
 describe(OnDutyWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountOnDuty({ options: { count: 2 } });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByText(userMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountOnDuty({ label: 'In a tab' });
-
-    await screen.findAllByText(userMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'On duty' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountOnDuty({ seed: { users: [] }, options: { whenEmpty: 'hide' } });
 

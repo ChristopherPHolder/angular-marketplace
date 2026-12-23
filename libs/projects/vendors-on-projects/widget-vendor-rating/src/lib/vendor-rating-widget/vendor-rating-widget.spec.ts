@@ -71,7 +71,9 @@ describe(VendorRatingWidget, () => {
   });
 
   function mountVendorRating({
-    seed = { suppliers: supplierMother.list(4, { status: 'approved' }) },
+    seed = {
+      suppliers: supplierMother.list(4, { status: 'approved', onTime: 7 }),
+    },
     refusal,
     ...placed
   }: Partial<PlacedWidget> & {

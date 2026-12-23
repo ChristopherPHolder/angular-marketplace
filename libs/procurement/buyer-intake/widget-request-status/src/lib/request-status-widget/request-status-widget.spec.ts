@@ -1,0 +1,97 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
+import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import {
+  RequisitionRepositoryFake,
+  requisitionMother,
+} from '@marketplace/entities/requisition/testing';
+import {
+  BuyerIntakeSeed,
+  provideBuyerIntakeFakes,
+} from '@marketplace/procurement/buyer-intake/testing';
+import { RequestStatusWidget } from '../request-status-widget/request-status-widget';
+
+describe(RequestStatusWidget, () => {
+  it('shows no more than the market wants', async () => {
+    mountRequestStatus({ options: { count: 2 } });
+
+    await screen.findAllByText(requisitionMother.list(1)[0].title);
+    expect(screen.queryByText(requisitionMother.list(3)[2].title)).toBeNull();
+  });
+
+  it('leaves the heading to a tab around it', async () => {
+    mountRequestStatus({ label: 'In a tab' });
+
+    await screen.findAllByText(requisitionMother.list(1)[0].title);
+    expect(screen.queryByRole('heading', { name: 'My requests' })).toBeNull();
+  });
+
+  it('disappears when there is nothing to show', async () => {
+    mountRequestStatus({
+      seed: { requisitions: [] },
+      options: { whenEmpty: 'hide' },
+    });
+
+    const words = await screen.findByText('You asked for nothing yet');
+    await expect
+      .poll(() => words.closest('[hidden]'))
+      .toBeInstanceOf(HTMLElement);
+  });
+
+  it('says so instead where that helps', async () => {
+    mountRequestStatus({ seed: { requisitions: [] } });
+
+    const words = await screen.findByText('You asked for nothing yet');
+    expect(words.closest('[hidden]')).toBeNull();
+  });
+
+  it('can be tried again when loading failed', async () => {
+    const repository = mountRequestStatus({ refusal: 503 });
+    const again = await screen.findByRole('button', { name: 'Try again' });
+
+    repository.refuse(undefined);
+    await userEvent.click(again);
+
+    await expect
+      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
+      .toBeNull();
+  });
+
+  it('says what matters', async () => {
+    mountRequestStatus();
+
+    expect(
+      (await screen.findAllByText(requisitionMother.list(1)[0].title)).length,
+    ).toBeGreaterThan(0);
+  });
+
+  function mountRequestStatus({
+    seed = {
+      requisitions: requisitionMother.list(4, {
+        requesterId: 'demo:1',
+        createdAt: '2026-03-02T10:00:00Z',
+      }),
+    },
+    refusal,
+    ...placed
+  }: Partial<PlacedWidget> & {
+    readonly seed?: BuyerIntakeSeed;
+    readonly refusal?: number;
+  } = {}) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget(placed),
+        provideBuyerIntakeFakes(seed),
+        provideRouter([{ path: '**', children: [] }]),
+        provideApiClientFake(),
+      ],
+    });
+    const repository = TestBed.inject(RequisitionRepositoryFake);
+    repository.refuse(refusal);
+    TestBed.createComponent(RequestStatusWidget);
+    return repository;
+  }
+});

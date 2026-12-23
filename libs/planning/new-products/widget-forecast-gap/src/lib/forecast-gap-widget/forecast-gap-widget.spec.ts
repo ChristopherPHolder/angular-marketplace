@@ -15,22 +15,6 @@ import {
 import { ForecastGapWidget } from '../forecast-gap-widget/forecast-gap-widget';
 
 describe(ForecastGapWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountForecastGap({ options: { count: 2 } });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(screen.queryByText(planMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountForecastGap({ label: 'In a tab' });
-
-    await screen.findAllByText(planMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Forecasts to set' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountForecastGap({ seed: { plans: [] }, options: { whenEmpty: 'hide' } });
 

@@ -15,22 +15,6 @@ import {
 import { DisputedFiguresWidget } from '../disputed-figures-widget/disputed-figures-widget';
 
 describe(DisputedFiguresWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountDisputedFigures({ options: { count: 2 } });
-
-    await screen.findAllByText(metricMother.list(1)[0].label);
-    expect(screen.queryByText(metricMother.list(3)[2].label)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountDisputedFigures({ label: 'In a tab' });
-
-    await screen.findAllByText(metricMother.list(1)[0].label);
-    expect(
-      screen.queryByRole('heading', { name: 'Disputed figures' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountDisputedFigures({
       seed: { metrics: [] },

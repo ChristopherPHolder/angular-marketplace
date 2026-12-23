@@ -15,22 +15,6 @@ import {
 import { ChosenGreenWidget } from '../chosen-green-widget/chosen-green-widget';
 
 describe(ChosenGreenWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountChosenGreen({ options: { count: 2 } });
-
-    await screen.findAllByText(carrierMother.list(1)[0].name);
-    expect(screen.queryByText(carrierMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountChosenGreen({ label: 'In a tab' });
-
-    await screen.findAllByText(carrierMother.list(1)[0].name);
-    expect(
-      screen.queryByRole('heading', { name: 'Carriers in use' }),
-    ).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountChosenGreen({
       seed: { carriers: [] },

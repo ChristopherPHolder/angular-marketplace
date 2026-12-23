@@ -1,0 +1,3 @@
+export type { WhoApprovesThisOptions } from './lib/who-approves-this-options';
+export * from './lib/who-approves-this-widget/who-approves-this-widget';
+export * from './lib/who-approves-this-settings';

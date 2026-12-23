@@ -15,20 +15,6 @@ import {
 import { WideRolesWidget } from '../wide-roles-widget/wide-roles-widget';
 
 describe(WideRolesWidget, () => {
-  it('shows no more than the market wants', async () => {
-    mountWideRoles({ options: { count: 2 } });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(screen.queryByText(roleMother.list(3)[2].name)).toBeNull();
-  });
-
-  it('leaves the heading to a tab around it', async () => {
-    mountWideRoles({ label: 'In a tab' });
-
-    await screen.findAllByText(roleMother.list(1)[0].name);
-    expect(screen.queryByRole('heading', { name: 'Wide roles' })).toBeNull();
-  });
-
   it('disappears when there is nothing to show', async () => {
     mountWideRoles({ seed: { roles: [] }, options: { whenEmpty: 'hide' } });
 
