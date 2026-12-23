@@ -135,6 +135,18 @@
       "@marketplace/automation/workflows/data-access": [
         "./libs/automation/workflows/data-access/src/index.ts"
       ],
+      "@marketplace/automation/workflows/feature-shell": [
+        "./libs/automation/workflows/feature-shell/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflow-editor": [
+        "./libs/automation/workflows/feature-workflow-editor/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflow-versions": [
+        "./libs/automation/workflows/feature-workflow-versions/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/feature-workflows": [
+        "./libs/automation/workflows/feature-workflows/src/index.ts"
+      ],
       "@marketplace/automation/workflows/testing": [
         "./libs/automation/workflows/testing/src/index.ts"
       ],
