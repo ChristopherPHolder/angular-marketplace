@@ -1,9 +1,11 @@
-import { DOCUMENT, Service, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, PLATFORM_ID, Service, inject } from '@angular/core';
 
 /** Takes still pictures out of a film. Only in a browser. */
 @Service()
 export class FilmFrames {
   private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /**
    * One after the other, as soon as each is there. Stops early when the film
@@ -40,6 +42,8 @@ export class FilmFrames {
   }
 
   private async open(address: string): Promise<HTMLVideoElement> {
+    // On a server no film ever loads, and the page would wait for it.
+    if (!this.isBrowser) throw new Error('Only a browser reads films');
     const film = this.document.createElement('video');
     film.muted = true;
     film.preload = 'auto';
