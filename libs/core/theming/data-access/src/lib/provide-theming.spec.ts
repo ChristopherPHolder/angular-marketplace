@@ -5,6 +5,7 @@ import {
   provideMarket,
   useMarket,
 } from '@marketplace/core/configuration/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTheming } from './provide-theming';
 
 describe(provideTheming, () => {
@@ -60,7 +61,11 @@ describe(provideTheming, () => {
 
   function openMarket(theme: Record<string, string>) {
     TestBed.configureTestingModule({
-      providers: [provideMarket({ theme }), provideTheming()],
+      providers: [
+        provideMarket({ theme }),
+        provideBrowserStorageFake(),
+        provideTheming(),
+      ],
     });
     const document = TestBed.inject(DOCUMENT);
     const getStylesheet = () => document.getElementById('market-theme');
