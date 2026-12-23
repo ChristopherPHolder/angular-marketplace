@@ -1,5 +1,6 @@
 import {
   ListingType,
+  OwnedKind,
   MarketConfiguration,
   NavigationItem,
   PageConfiguration,
@@ -60,12 +61,11 @@ export function compare(
         page(labelOf(name), [before.pages[name], after.pages[name]], labelOf),
       );
     case 'catalog':
-    case 'things': {
-      const [kinds, others] = [before[section] ?? {}, after[section] ?? {}];
-      return differentNames([kinds, others]).flatMap((name) =>
-        kind(name, [kinds[name], others[name]]),
+      return differentNames([before.catalog, after.catalog]).flatMap((name) =>
+        kind(name, [before.catalog[name], after.catalog[name]]),
       );
-    }
+    case 'things':
+      return things([before, after]);
     case 'interactions':
       return namedValues(
         [before.interactions, after.interactions],
@@ -170,6 +170,32 @@ const widgetsOn = (page?: PageConfiguration): readonly string[] => [
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget)),
   ),
 ];
+
+/** The kinds of listing something goes with matter as much as its questions. */
+function things([
+  before,
+  after,
+]: Both<MarketConfiguration>): readonly ChangeLine[] {
+  const [owned, others] = [before.things ?? {}, after.things ?? {}];
+  const namesOf = ({ catalog }: MarketConfiguration, thing?: OwnedKind) =>
+    thing?.goesWith?.map((name) => catalog[name]?.label ?? name).join(', ') ||
+    (thing?.goesWith ? 'Nothing' : 'Everything');
+  return differentNames([owned, others]).flatMap((name) => {
+    const [thing, other] = [owned[name], others[name]];
+    if (!thing || !other || isSame(thing.goesWith, other.goesWith))
+      return kind(name, [thing, other]);
+    const goesWith = {
+      what: `${other.label}: What it goes with`,
+      before: namesOf(before, thing),
+      after: namesOf(after, other),
+    };
+    const isAll = isSame(
+      { ...thing, goesWith: undefined },
+      { ...other, goesWith: undefined },
+    );
+    return isAll ? [goesWith] : [...kind(name, [thing, other]), goesWith];
+  });
+}
 
 function kind(
   name: string,

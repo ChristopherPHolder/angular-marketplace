@@ -84,6 +84,24 @@ describe(compare, () => {
     ]);
   });
 
+  it('says what else something people own goes with', () => {
+    const bike = { label: 'Bike', attributes: [] };
+
+    expect(
+      changesOf(
+        'things',
+        { things: { bike } },
+        { things: { bike: { ...bike, goesWith: ['sneaker'] } } },
+      ),
+    ).toEqual([
+      {
+        what: 'Bike: What it goes with',
+        before: 'Everything',
+        after: 'Sneaker',
+      },
+    ]);
+  });
+
   const changesOf = (
     section: SectionName,
     before: Partial<MarketConfiguration>,
