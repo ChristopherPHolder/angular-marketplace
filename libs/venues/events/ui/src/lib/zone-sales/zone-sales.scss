@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 3);
+}
+
+i {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+}
+
+ds-meter {
+  grid-column: 1 / 3;
+}
+
+small {
+  color: var(--color-text-muted);
+}
+
+@container (width >= 36rem) {
+  li {
+    grid-template-columns: auto 10rem 5rem minmax(0, 1fr) 7rem;
+  }
+
+  ds-meter {
+    grid-column: auto;
+  }
+}
