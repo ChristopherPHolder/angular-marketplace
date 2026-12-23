@@ -383,11 +383,14 @@ function headingInputs({ domain, entity, media }) {
   const back =
     domain.pages.find((one) => one.kind === 'list') ??
     domain.pages.find((one) => one.kind === 'overview');
+  const isMany = entity.fields.some(
+    (field) => field.name === image && field.kind === 'pictures',
+  );
   return [
     `[heading]="shown | ${propertyName}Title"`,
     back &&
       `back="${back.path}" backLabel="${titleOf(back).replaceAll("'", '’')}"`,
-    !media && image && `[cover]="shown.${image}"`,
+    !media && image && `[cover]="shown.${image}${isMany ? '[0]' : ''}"`,
     avatar && `[mark]="shown.${avatar}"`,
   ]
     .filter(Boolean)

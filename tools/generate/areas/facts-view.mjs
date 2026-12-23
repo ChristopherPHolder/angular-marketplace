@@ -119,7 +119,7 @@ function conditionOf({ kind, optional }, value, domain) {
     case 'flag':
       return value;
     case 'list':
-      return `${value}.length`;
+      return optional ? `${value}?.length` : `${value}.length`;
     case 'number':
     case 'percentage':
     case 'rating':
