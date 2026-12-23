@@ -40,7 +40,7 @@ export class PlaceHoldsFake implements Pick<PlaceHolds, keyof PlaceHolds> {
 
   async hold(request: HoldRequest): Promise<HoldAnswer> {
     this.requests.push(request);
-    const { eventId, places, keepRest = false } = request;
+    const { eventId, places, reduced = [], keepRest = false } = request;
     const gone = places.filter((id) => this.taken.has(id));
     const wanted = places.filter((id) => !this.taken.has(id));
     if (!wanted.length || (gone.length && !keepRest))
@@ -53,6 +53,7 @@ export class PlaceHoldsFake implements Pick<PlaceHolds, keyof PlaceHolds> {
         placeId,
         placeName: placeId,
         status: 'reserved',
+        needsProof: reduced.includes(placeId),
         holdCode,
       }),
     );
@@ -66,7 +67,7 @@ export class PlaceHoldsFake implements Pick<PlaceHolds, keyof PlaceHolds> {
 
   async confirm(
     holdCode: string,
-    { holderNames = [] }: HoldDetails = {},
+    { holderNames = [], channel, desk, paidWith }: HoldDetails = {},
   ): Promise<readonly Ticket[]> {
     const tickets = this.held.get(holdCode);
     if (!tickets) throw new ApiError(409, 'These places are free again');
@@ -75,6 +76,9 @@ export class PlaceHoldsFake implements Pick<PlaceHolds, keyof PlaceHolds> {
     return tickets.map((one, index) => ({
       ...one,
       status: 'valid',
+      channel: channel ?? one.channel,
+      desk,
+      paidWith,
       holderName: holderNames[index] ?? one.holderName,
     }));
   }
