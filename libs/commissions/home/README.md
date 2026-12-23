@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-correct-commissions-in-bulk](feature-correct-commissions-in-bulk/README.md): Decide what the marketplace earns and collect it (home). The "correct commissions in bulk" page.
 - [widget-earned-today](widget-earned-today/README.md): Decide what the marketplace earns and collect it (home). The "earned today" widget.
 - [widget-effective-rate](widget-effective-rate/README.md): Decide what the marketplace earns and collect it (home). The "effective rate" widget.
-- [widget-disputes-open](widget-disputes-open/README.md): Decide what the marketplace earns and collect it (home). The "disputes open" widget.
 - [data-access](data-access/README.md): Decide what the marketplace earns and collect it (home). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide what the marketplace earns and collect it (home). Fakes and sample data for tests.

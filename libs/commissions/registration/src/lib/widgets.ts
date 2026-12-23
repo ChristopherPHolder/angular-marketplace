@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'home/earned-today': () =>
@@ -10,14 +11,25 @@ export const loads: WidgetLoads = {
     import('@marketplace/commissions/home/widget-effective-rate').then(
       (m) => m.EffectiveRateWidget,
     ),
-  'home/disputes-open': () =>
-    import('@marketplace/commissions/home/widget-disputes-open').then(
-      (m) => m.DisputesOpenWidget,
-    ),
-  'schedules/unrated-categories': () =>
-    import('@marketplace/commissions/schedules/widget-unrated-categories').then(
-      (m) => m.UnratedCategoriesWidget,
-    ),
+  'home/disputes-open': preset('records/explorer/record-list', {
+    kind: 'ledger-entry',
+    title: 'Disputed bookings',
+    empty: 'Nothing is disputed',
+    as: 'table',
+    sort: '-bookedOn',
+    filters: [{ name: 'status', value: 'draft' }],
+    whenEmpty: 'say',
+  }),
+  'schedules/unrated-categories': preset('records/explorer/record-list', {
+    kind: 'category',
+    title: 'Unrated categories',
+    empty: 'Every category has a rate',
+    as: 'rows',
+    sort: '-listings',
+    filters: [{ name: 'status', value: 'hidden' }],
+    link: 'discovery/categories/category',
+    whenEmpty: 'say',
+  }),
   'schedules/upcoming-change': () =>
     import('@marketplace/commissions/schedules/widget-upcoming-change').then(
       (m) => m.UpcomingChangeWidget,
@@ -30,34 +42,72 @@ export const loads: WidgetLoads = {
     import('@marketplace/commissions/seller-plans/widget-upgrades').then(
       (m) => m.UpgradesWidget,
     ),
-  'seller-plans/downgrade-risk': () =>
-    import('@marketplace/commissions/seller-plans/widget-downgrade-risk').then(
-      (m) => m.DowngradeRiskWidget,
-    ),
-  'seller-plans/plan-revenue': () =>
-    import('@marketplace/commissions/seller-plans/widget-plan-revenue').then(
-      (m) => m.PlanRevenueWidget,
-    ),
-  'listing-fees/fees-today': () =>
-    import('@marketplace/commissions/listing-fees/widget-fees-today').then(
-      (m) => m.FeesTodayWidget,
-    ),
+  'seller-plans/downgrade-risk': preset('records/explorer/record-list', {
+    kind: 'seller',
+    title: 'Downgrade risk',
+    empty: 'No seller is at risk',
+    as: 'grid',
+    filters: [{ name: 'status', value: 'away' }],
+    link: 'listing/sellers',
+    whenEmpty: 'say',
+  }),
+  'seller-plans/plan-revenue': preset('records/explorer/record-breakdown', {
+    kind: 'plan',
+    title: 'Revenue by plan',
+    empty: 'There are no plans',
+    by: 'period',
+    sum: 'price',
+    partLabel: 'Billed by',
+    valueLabel: 'Price',
+    whenEmpty: 'say',
+  }),
+  'listing-fees/fees-today': preset('records/explorer/record-breakdown', {
+    kind: 'invoice',
+    title: 'Fees by state',
+    empty: 'No fees were billed',
+    by: 'status',
+    sum: 'total',
+    partLabel: 'State',
+    valueLabel: 'Amount',
+    whenEmpty: 'say',
+  }),
   'listing-fees/free-allowance': () =>
     import('@marketplace/commissions/listing-fees/widget-free-allowance').then(
       (m) => m.FreeAllowanceWidget,
     ),
-  'listing-fees/unpaid-fees': () =>
-    import('@marketplace/commissions/listing-fees/widget-unpaid-fees').then(
-      (m) => m.UnpaidFeesWidget,
-    ),
-  'incentive-offers/cost-this-month': () =>
-    import(
-      '@marketplace/commissions/incentive-offers/widget-cost-this-month'
-    ).then((m) => m.CostThisMonthWidget),
-  'incentive-offers/expiring-waivers': () =>
-    import(
-      '@marketplace/commissions/incentive-offers/widget-expiring-waivers'
-    ).then((m) => m.ExpiringWaiversWidget),
+  'listing-fees/unpaid-fees': preset('records/explorer/record-list', {
+    kind: 'invoice',
+    title: 'Unpaid fees',
+    empty: 'Every fee is paid',
+    as: 'table',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'overdue' }],
+    link: 'commissions/listing-fees/listing-fee',
+    whenEmpty: 'say',
+  }),
+  'incentive-offers/cost-this-month': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'promotion',
+      title: 'Cost by offer type',
+      empty: 'No offer is running',
+      by: 'kind',
+      sum: 'amount',
+      partLabel: 'Type',
+      valueLabel: 'Given',
+      whenEmpty: 'say',
+    },
+  ),
+  'incentive-offers/expiring-waivers': preset('records/explorer/record-list', {
+    kind: 'promotion',
+    title: 'Expiring waivers',
+    empty: 'No waiver ends soon',
+    as: 'table',
+    sort: 'endsAt',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'commissions/incentive-offers/fee-waiver',
+    whenEmpty: 'say',
+  }),
   'incentive-offers/activation': () =>
     import('@marketplace/commissions/incentive-offers/widget-activation').then(
       (m) => m.ActivationWidget,
@@ -66,10 +116,16 @@ export const loads: WidgetLoads = {
     import('@marketplace/commissions/seller-invoices/widget-cycle-status').then(
       (m) => m.CycleStatusWidget,
     ),
-  'seller-invoices/unpaid-invoices': () =>
-    import(
-      '@marketplace/commissions/seller-invoices/widget-unpaid-invoices'
-    ).then((m) => m.UnpaidInvoicesWidget),
+  'seller-invoices/unpaid-invoices': preset('records/explorer/record-list', {
+    kind: 'invoice',
+    title: 'Unpaid invoices',
+    empty: 'Every invoice is paid',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'commissions/seller-invoices/seller-invoice',
+    whenEmpty: 'say',
+  }),
   'seller-invoices/disputed-lines': () =>
     import(
       '@marketplace/commissions/seller-invoices/widget-disputed-lines'
@@ -78,22 +134,45 @@ export const loads: WidgetLoads = {
     import('@marketplace/commissions/payout-runs/widget-next-payout').then(
       (m) => m.NextPayoutWidget,
     ),
-  'payout-runs/held-amount': () =>
-    import('@marketplace/commissions/payout-runs/widget-held-amount').then(
-      (m) => m.HeldAmountWidget,
-    ),
-  'payout-runs/failed-transfers': () =>
-    import('@marketplace/commissions/payout-runs/widget-failed-transfers').then(
-      (m) => m.FailedTransfersWidget,
-    ),
-  'reserves-holds/negative-balances': () =>
-    import(
-      '@marketplace/commissions/reserves-holds/widget-negative-balances'
-    ).then((m) => m.NegativeBalancesWidget),
-  'reserves-holds/release-queue': () =>
-    import('@marketplace/commissions/reserves-holds/widget-release-queue').then(
-      (m) => m.ReleaseQueueWidget,
-    ),
+  'payout-runs/held-amount': preset('records/explorer/record-breakdown', {
+    kind: 'payout',
+    title: 'Money by state',
+    empty: 'There are no payouts',
+    by: 'status',
+    sum: 'amount',
+    partLabel: 'State',
+    valueLabel: 'Amount',
+    whenEmpty: 'say',
+  }),
+  'payout-runs/failed-transfers': preset('records/explorer/record-list', {
+    kind: 'payout',
+    title: 'Failed transfers',
+    empty: 'Every transfer arrived',
+    as: 'table',
+    sort: '-createdAt',
+    filters: [{ name: 'status', value: 'failed' }],
+    link: 'commissions/payout-runs/payout-run',
+    whenEmpty: 'say',
+  }),
+  'reserves-holds/negative-balances': preset('records/explorer/record-list', {
+    kind: 'seller',
+    title: 'Negative balances',
+    empty: 'No balance is below zero',
+    as: 'rows',
+    filters: [{ name: 'status', value: 'blocked' }],
+    link: 'listing/sellers',
+    whenEmpty: 'say',
+  }),
+  'reserves-holds/release-queue': preset('records/explorer/record-list', {
+    kind: 'payment',
+    title: 'Release queue',
+    empty: 'Nothing waits for release',
+    as: 'table',
+    sort: 'createdAt',
+    filters: [{ name: 'status', value: 'authorized' }],
+    link: 'commissions/reserves-holds/rolling-reserve',
+    whenEmpty: 'say',
+  }),
   'reserves-holds/exposure': () =>
     import('@marketplace/commissions/reserves-holds/widget-exposure').then(
       (m) => m.ExposureWidget,
@@ -102,18 +181,39 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/commissions/reconciliation/widget-difference-today'
     ).then((m) => m.DifferenceTodayWidget),
-  'reconciliation/unmatched-lines': () =>
-    import(
-      '@marketplace/commissions/reconciliation/widget-unmatched-lines'
-    ).then((m) => m.UnmatchedLinesWidget),
-  'reconciliation/last-file': () =>
-    import('@marketplace/commissions/reconciliation/widget-last-file').then(
-      (m) => m.LastFileWidget,
-    ),
-  'tax-collection/due-to-authorities': () =>
-    import(
-      '@marketplace/commissions/tax-collection/widget-due-to-authorities'
-    ).then((m) => m.DueToAuthoritiesWidget),
+  'reconciliation/unmatched-lines': preset('records/explorer/record-list', {
+    kind: 'bank-transaction',
+    title: 'Unmatched lines',
+    empty: 'Every line is matched',
+    as: 'table',
+    sort: '-bookedAt',
+    filters: [{ name: 'status', value: 'new' }],
+    link: 'commissions/reconciliation/transaction-match',
+    whenEmpty: 'say',
+  }),
+  'reconciliation/last-file': preset('records/explorer/record-list', {
+    kind: 'bank-transaction',
+    title: 'From the last file',
+    empty: 'No file has arrived',
+    as: 'table',
+    sort: '-bookedAt',
+    filters: [],
+    link: 'commissions/reconciliation/transaction-match',
+    whenEmpty: 'say',
+  }),
+  'tax-collection/due-to-authorities': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'ledger-entry',
+      title: 'Due to authorities',
+      empty: 'Nothing is due',
+      by: 'accountName',
+      sum: 'amount',
+      partLabel: 'Account',
+      valueLabel: 'Amount',
+      whenEmpty: 'say',
+    },
+  ),
   'tax-collection/missing-tax-ids': () =>
     import(
       '@marketplace/commissions/tax-collection/widget-missing-tax-ids'
@@ -122,28 +222,50 @@ export const loads: WidgetLoads = {
     import('@marketplace/commissions/tax-collection/widget-next-filing').then(
       (m) => m.NextFilingWidget,
     ),
-  'negotiated-terms/terms-expiring': () =>
-    import(
-      '@marketplace/commissions/negotiated-terms/widget-terms-expiring'
-    ).then((m) => m.TermsExpiringWidget),
+  'negotiated-terms/terms-expiring': preset('records/explorer/record-list', {
+    kind: 'contract',
+    title: 'Terms expiring',
+    empty: 'No terms end soon',
+    as: 'table',
+    sort: 'endsAt',
+    filters: [{ name: 'status', value: 'signed' }],
+    link: 'commissions/negotiated-terms/seller-agreement',
+    whenEmpty: 'say',
+  }),
   'negotiated-terms/rate-exceptions': () =>
     import(
       '@marketplace/commissions/negotiated-terms/widget-rate-exceptions'
     ).then((m) => m.RateExceptionsWidget),
-  'negotiated-terms/approval-queue': () =>
-    import(
-      '@marketplace/commissions/negotiated-terms/widget-approval-queue'
-    ).then((m) => m.ApprovalQueueWidget),
-  'revenue-planning/forecast-gap': () =>
-    import(
-      '@marketplace/commissions/revenue-planning/widget-forecast-gap'
-    ).then((m) => m.ForecastGapWidget),
+  'negotiated-terms/approval-queue': preset('records/explorer/record-list', {
+    kind: 'contract',
+    title: 'Waiting for approval',
+    empty: 'Nothing waits for approval',
+    as: 'rows',
+    sort: 'startsAt',
+    filters: [{ name: 'status', value: 'review' }],
+    link: 'commissions/negotiated-terms/seller-agreement',
+    whenEmpty: 'say',
+  }),
+  'revenue-planning/forecast-gap': preset('records/explorer/record-list', {
+    kind: 'goal',
+    title: 'Forecast gap',
+    empty: 'The plan holds',
+    as: 'table',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'at-risk' }],
+    link: 'commissions/revenue-planning/revenue-scenario',
+    whenEmpty: 'say',
+  }),
   'revenue-planning/best-scenario': () =>
     import(
       '@marketplace/commissions/revenue-planning/widget-best-scenario'
     ).then((m) => m.BestScenarioWidget),
-  'revenue-planning/driver-changes': () =>
-    import(
-      '@marketplace/commissions/revenue-planning/widget-driver-changes'
-    ).then((m) => m.DriverChangesWidget),
+  'revenue-planning/driver-changes': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Driver changes',
+    empty: 'No figure changed',
+    as: 'table',
+    filters: [],
+    whenEmpty: 'say',
+  }),
 };
