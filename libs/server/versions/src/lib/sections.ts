@@ -28,6 +28,12 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   notifications: 'notification-rules',
   experiments: 'experiments',
   consent: 'markets',
+  selling: 'selling-rules',
+  search: 'search-tuning',
+  legal: 'legal',
+  addresses: 'web-addresses',
+  audiences: 'audience-rules',
+  tests: 'experiments',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -147,6 +153,41 @@ const menuItem = only(
   ['label', 'path'],
 );
 
+const money = { type: 'number', minimum: 0, maximum: 1_000_000_000 };
+const share = { type: 'number', minimum: 0, maximum: 100 };
+const whole = (maximum: number) => ({ type: 'integer', minimum: 0, maximum });
+/** Names of kinds of listing. */
+const listed = list(path, 60);
+const countries = list(text(2, { pattern: '^[A-Z]{2}$' }), 250);
+const day = text(10, { pattern: '^\\d{4}-\\d{2}-\\d{2}$' });
+/** Within the market. */
+const place = text(300, { pattern: '^([a-z0-9][A-Za-z0-9/_:?=&.-]*)?$' });
+
+/** Lines, and groups of lines inside: only so deep that people still get them. */
+const conditions = (depth: number): object =>
+  only(
+    {
+      match: { type: 'string', enum: ['all', 'any'] },
+      rules: list(
+        {
+          anyOf: [
+            only(
+              {
+                field: text(60),
+                comparison: text(40),
+                value: { type: ['string', 'number'], maxLength: 200 },
+              },
+              ['field', 'comparison'],
+            ),
+            ...(depth > 1 ? [conditions(depth - 1)] : []),
+          ],
+        },
+        20,
+      ),
+    },
+    ['match', 'rules'],
+  );
+
 /** Kinds of something, each with what can be said about it. */
 const kinds = (more: Body = {}) =>
   byName(
@@ -198,6 +239,195 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
       version: { type: 'integer', minimum: 1 },
     },
     [],
+  ),
+  selling: only(
+    {
+      ways: byName(
+        only({ kinds: listed, days: whole(365), least: share }, []),
+        10,
+      ),
+      fees: list(
+        only(
+          {
+            name: text(80, { minLength: 1 }),
+            kinds: listed,
+            ways: listed,
+            from: money,
+            percent: share,
+            fixed: money,
+            least: money,
+            most: money,
+          },
+          ['name', 'percent'],
+        ),
+        40,
+      ),
+      limits: only(
+        {
+          lowestPrice: money,
+          highestPrice: money,
+          fewestPictures: whole(20),
+          mostListings: whole(1_000_000),
+          daysToSend: whole(365),
+          daysToReturn: whole(365),
+        },
+        [],
+      ),
+      deadlines: byName(
+        only(
+          {
+            days: whole(365),
+            then: { type: 'string', enum: ['remind', 'cancel', 'go-on'] },
+          },
+          ['days', 'then'],
+        ),
+        20,
+      ),
+      checkout: only(
+        {
+          guests: { type: 'boolean' },
+          payments: list(text(60), 20),
+          steps: list(
+            only(
+              {
+                name: text(60, { minLength: 1 }),
+                asks: list(
+                  only({ name: text(60), required: { type: 'boolean' } }, [
+                    'name',
+                  ]),
+                  30,
+                ),
+              },
+              ['name', 'asks'],
+            ),
+            8,
+          ),
+        },
+        [],
+      ),
+    },
+    [],
+  ),
+  search: only(
+    {
+      ranking: byName({ type: 'number', minimum: 0, maximum: 5 }, 20),
+      synonyms: list(
+        only({ words: list(text(60), 30), from: list(text(60), 30) }, [
+          'words',
+        ]),
+        500,
+      ),
+      pinned: list(
+        only(
+          {
+            words: text(120, { minLength: 1 }),
+            first: list(text(120), 20),
+            hidden: list(text(120), 50),
+          },
+          ['words', 'first'],
+        ),
+        200,
+      ),
+    },
+    [],
+  ),
+  legal: only(
+    {
+      documents: list(
+        only(
+          {
+            name: path,
+            title: text(120, { minLength: 1 }),
+            texts: byName(text(60_000), 20),
+            countries,
+            from: day,
+            needsConsent: { type: 'boolean' },
+          },
+          ['name', 'title', 'texts', 'from'],
+        ),
+        60,
+      ),
+      notices: list(
+        only(
+          {
+            name: path,
+            text: text(600, { minLength: 1 }),
+            at: {
+              type: 'string',
+              enum: ['listing', 'checkout', 'selling', 'footer'],
+            },
+            countries,
+            kinds: listed,
+          },
+          ['name', 'text', 'at'],
+        ),
+        60,
+      ),
+    },
+    [],
+  ),
+  addresses: only(
+    {
+      domains: list(
+        only(
+          {
+            host: text(253, {
+              pattern: '^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$',
+            }),
+            language: text(20, { pattern: '^[a-z]{2}(-[A-Z]{2})?$' }),
+          },
+          ['host'],
+        ),
+        20,
+      ),
+      // Never to another website: a market would send its visitors anywhere.
+      redirects: list(only({ from: place, to: place }, ['from', 'to']), 1000),
+    },
+    [],
+  ),
+  audiences: list(
+    only(
+      { name: path, label: text(80, { minLength: 1 }), when: conditions(3) },
+      ['name', 'label', 'when'],
+    ),
+    60,
+  ),
+  tests: list(
+    only(
+      {
+        name: path,
+        label: text(80, { minLength: 1 }),
+        question: text(400),
+        goal: text(80),
+        state: { type: 'string', enum: ['draft', 'running', 'over'] },
+        share: { type: 'integer', minimum: 1, maximum: 100 },
+        versions: list(
+          only(
+            {
+              name: path,
+              label: text(80, { minLength: 1 }),
+              changes: only(
+                {
+                  theme: byName(text(200), 40),
+                  texts: byName(text(2000), 100),
+                  pages: byName(page, 20),
+                  interactions: byName(text(60), 40),
+                  frame: path,
+                  frameOptions: options,
+                },
+                [],
+              ),
+            },
+            ['name', 'label', 'changes'],
+          ),
+          6,
+        ),
+        from: day,
+        until: day,
+      },
+      ['name', 'label', 'goal', 'state', 'share', 'versions'],
+    ),
+    40,
   ),
 };
 
