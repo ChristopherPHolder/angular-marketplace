@@ -2775,7 +2775,7 @@
           ],
           "widgets": ["media picker"],
           "uses": [],
-          "entities": ["media-asset"],
+          "entities": ["media-asset", "article"],
           "util": true,
           "core": ["session"],
           "needs": ["media", "editor", "localization"]
