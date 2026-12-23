@@ -31,9 +31,13 @@ export const services: Words = {
   'A vehicle': 'Un vehículo',
   'A video call from there': 'Una videollamada desde allí',
   'A visit or a video call': 'Una visita o una videollamada',
+  'A week': 'Una semana',
+  'A weekend': 'Un fin de semana',
+  'A year': 'Un año',
   'About what does it cost?': '¿Cuánto cuesta más o menos?',
   'Accidents that were your own fault': 'Accidentes por culpa propia',
   'Add it to the price': 'Sumarlo al precio',
+  'Add pictures': 'Añadir fotos',
   'Add to calendar': 'Añadir al calendario',
   'After tax, all of it together.': 'Después de impuestos, todo junto.',
   'After this payment, almost nothing would be left of your month.':
@@ -65,6 +69,8 @@ export const services: Words = {
   'As good as new': 'Como nuevo',
   'As long as a hand, without rust.': 'Largo como una mano, sin óxido.',
   'Ask an expert': 'Preguntar a una persona experta',
+  'Ask for this cover': 'Pedir esta cobertura',
+  'Ask for this transport': 'Pedir este transporte',
   'Ask the bank for this': 'Pedírselo al banco',
   'Back to the listing': 'Volver al anuncio',
   Basics: 'Básico',
@@ -76,12 +82,15 @@ export const services: Words = {
   'Book a visit for {price}': 'Reservar una visita por {price}',
   'Book an inspection': 'Reservar una inspección',
   'Book this visit': 'Reservar esta visita',
+  'Both of you signed this already': 'Ya lo habéis firmado los dos',
+  'Both sides, and not run out': 'Por las dos caras y sin caducar',
   Brakes: 'Frenos',
   Broken: 'Roto',
   'Calm Cover': 'Calm Cover',
   'Cancel this visit': 'Cancelar esta visita',
   'Change the loan': 'Cambiar el préstamo',
   'Change the owner': 'Cambiar de titular',
+  Clean: 'Limpio',
   Comfort: 'Confort',
   'Comfort cover': 'Seguro confort',
   'Compare banks': 'Comparar bancos',
@@ -92,8 +101,10 @@ export const services: Words = {
   'Damage somebody else did': 'Daños causados por otros',
   'Damages in the last three years': 'Daños en los últimos tres años',
   'Damp below a window': 'Humedad debajo de una ventana',
+  'Days too late': 'Días de retraso',
   'Do you need it on paper?': '¿Lo necesitas por escrito?',
   'Done on': 'Termina el',
+  'Done within a week': 'Listo en una semana',
   'Each of them makes it a little more expensive.':
     'Cada uno lo encarece un poco.',
   'Easy to plan with.': 'Fácil de planificar.',
@@ -105,6 +116,7 @@ export const services: Words = {
   'Every part we checked': 'Todo lo que hemos revisado',
   'Every payment': 'Todos los pagos',
   'Everything measured and tried out': 'Todo medido y probado',
+  'Everything was fine.': 'Todo estaba bien.',
   'Everything works, with small marks': 'Todo funciona, con pequeñas marcas',
   'Fairlane Finance': 'Fairlane Finance',
   'Fewer than three similar things are here. An expert knows more, or try other words.':
@@ -112,8 +124,11 @@ export const services: Words = {
   'Finance application': 'Solicitar financiación',
   'Finance calculator': 'Calculadora de financiación',
   'Find your price': 'Encuentra tu precio',
+  Fine: 'Bien',
   'Fire and water': 'Fuego y agua',
   First: 'Primero',
+  'First comes the day it goes.': 'Primero viene el día de la entrega.',
+  'For how long': 'Cuánto tiempo',
   'For what you can’t do without': 'Para lo que no puede faltarle',
   'For what you could replace yourself':
     'Para lo que podría reponer usted mismo',
@@ -121,6 +136,7 @@ export const services: Words = {
   'For when you know that money comes later, such as from selling it again.':
     'Para cuando sabe que el dinero llegará más tarde, por ejemplo al volver a venderlo.',
   'Forty pictures': 'Cuarenta fotos',
+  'Four weeks': 'Cuatro semanas',
   'From door to door, with the price at once':
     'De puerta a puerta, con el precio al momento',
   'From the prices of {count} similar things. This is a guide, not a promise.':
@@ -129,8 +145,11 @@ export const services: Words = {
     'De dónde a dónde, cuánto cuesta y cuándo llega.',
   'From where?': '¿Desde dónde?',
   Good: 'Bueno',
+  'Half a year': 'Medio año',
   'Half of the similar things cost this much.':
     'La mitad de las cosas parecidas cuesta esto.',
+  'Hand in': 'Entregar',
+  'Hand in your papers': 'Entregar tus papeles',
   'Have it brought to you': 'Que te lo lleven',
   'Have it checked': 'Que lo revisen',
   'Have it looked at': 'Haz que lo revisen',
@@ -139,7 +158,10 @@ export const services: Words = {
   'Have the key and the papers ready.': 'Ten a mano la llave y los papeles.',
   Heating: 'Calefacción',
   'Heavy Haul': 'Heavy Haul',
+  'Help with the papers': 'Ayuda con los papeles',
   'Holds until': 'Válida hasta',
+  'How far the office is, and what it still waits for.':
+    'Por dónde va la oficina y qué espera todavía.',
   'How heavy is it?': '¿Cuánto pesa?',
   'How long the offer holds': 'Hasta cuándo vale la oferta',
   'How soon?': '¿Cuándo lo necesitas?',
@@ -147,12 +169,15 @@ export const services: Words = {
   'How you pay it back': 'Cómo lo devuelve',
   'I don’t need it any more': 'Ya no lo necesito',
   'I want to sell it within two weeks': 'Quiero venderlo en dos semanas',
+  'If the repair costs less, you get the rest as well.':
+    'Si la reparación cuesta menos, recibes también el resto.',
   'If this happens': 'Si pasa esto',
   'If you pay a little more': 'Si paga un poco más',
   'In all': 'En total',
   'In the middle': 'En el medio',
   'In what shape is it?': '¿En qué estado está?',
   'In your calendar': 'En tu calendario',
+  Inside: 'Por dentro',
   'Insurance for a year': 'Seguro por un año',
   'Insurance on the way': 'Seguro durante el viaje',
   'Insurance quote': 'Calcular el seguro',
@@ -164,8 +189,14 @@ export const services: Words = {
   'It holds, but it moves. Glue is enough.':
     'Aguanta, pero se mueve. Basta con cola.',
   'It is about': 'Se trata de',
+  'It is back': 'Está de vuelta',
+  'It is back in your account within three days.':
+    'Vuelve a tu cuenta en tres días.',
+  'It is done. The papers are on their way to you.':
+    'Está hecho. Los papeles van de camino.',
   'It is in the shape one hopes for at its age. Nothing keeps you from buying it.':
     'Está como se espera a su edad. Nada te impide comprarlo.',
+  'It is still with its owner': 'Todavía lo tiene su dueño',
   'It is there between': 'Llega entre',
   'It is there on': 'Llega el',
   'It is too close to cancel for free. Call us.':
@@ -187,10 +218,14 @@ export const services: Words = {
     'Deja libre la escalera y mide las puertas.',
   'Leave the forms to us': 'Déjanos los trámites',
   'Less every month': 'Cada mes menos',
+  'Let us do it': 'Déjalo en nuestras manos',
   'Like new': 'Como nuevo',
   'Little now, a lot at the end': 'Poco ahora, mucho al final',
   'Loading and unloading': 'Carga y descarga',
   'Loan over {months} months': 'Préstamo a {months} meses',
+  'Look at it together when it goes and when it comes back, and both of you know where you stand.':
+    'Miradlo juntos al entregarlo y al devolverlo, y los dos sabréis a qué ateneros.',
+  'Marked at the start': 'Anotado al principio',
   'Marks of use': 'Marcas de uso',
   'Marrowby Desk': 'Marrowby Desk',
   'Month {number}': 'Mes {number}',
@@ -199,10 +234,14 @@ export const services: Words = {
   'Moving parts': 'Piezas móviles',
   'My loan': 'Mi préstamo',
   'My own business': 'Mi propio negocio',
+  'My paperwork': 'Mis papeles',
   'My policy': 'Mi seguro',
   'My services': 'Mis servicios',
   'My transport': 'Mi transporte',
   'Needs work': 'Necesita reparación',
+  'New marks': 'Marcas nuevas',
+  'No time for the office? We go there for {price}.':
+    '¿Sin tiempo para ir a la oficina? Vamos nosotros por {price}.',
   'Nobody drives before you say yes to the offer.':
     'Nadie sale hasta que aceptes la oferta.',
   'Nobody drives on Sundays.': 'Los domingos no se conduce.',
@@ -211,11 +250,15 @@ export const services: Words = {
   'Nobody works on this day. Choose another one.':
     'Ese día no trabaja nadie. Elige otro.',
   'Nobody would see that it was used': 'Nadie diría que se ha usado',
+  'Not older than a year': 'De hace menos de un año',
+  'Not quite': 'No del todo',
   'Not yet': 'Todavía no',
   'Nothing came of this one.': 'Esta no salió adelante.',
   'Nothing comes through yet.': 'Todavía no entra nada.',
   'Nothing to pay for us': 'No pagamos nada',
   'Offers side by side': 'Ofertas una junto a otra',
+  'Offices, forms and stamps: what it costs, what we need, and when it is done.':
+    'Oficinas, formularios y sellos: cuánto cuesta, qué necesitamos y cuándo está listo.',
   'Oil below the engine': 'Aceite debajo del motor',
   'Oldbridge Mutual': 'Oldbridge Mutual',
   'On paper': 'En papel',
@@ -224,6 +267,7 @@ export const services: Words = {
   'On which day?': '¿Qué día?',
   'On your day': 'El día que elija',
   'One month a year without a payment': 'Un mes al año sin cuota',
+  'One night': 'Una noche',
   'Only for questions about this loan.':
     'Solo para preguntas sobre este préstamo.',
   'Only these': 'Solo estas',
@@ -231,11 +275,15 @@ export const services: Words = {
   'Open something you like, and book the visit from there.':
     'Abre algo que te guste y reserva la visita desde ahí.',
   'Other days and prices': 'Otros días y precios',
+  Outside: 'Por fuera',
   'Outside the driver’s view.': 'Fuera del campo de visión al conducir.',
   'Pack what can break, and empty the drawers.':
     'Embala lo que se puede romper y vacía los cajones.',
+  'Paid back': 'Devuelto',
   'Papers and numbers compared': 'Papeles y números comparados',
   'Papers for another country': 'Papeles para otro país',
+  'Papers we have': 'Papeles que tenemos',
+  'Paperwork help': 'Ayuda con papeles',
   'Pay it over time': 'Pagarlo a plazos',
   'Paying it back earlier costs nothing': 'Devolverlo antes no cuesta nada',
   'Phone number': 'Número de teléfono',
@@ -250,14 +298,19 @@ export const services: Words = {
   'Register it for the first time': 'Matricularlo por primera vez',
   'Rent, food, insurance and whatever else has to be paid.':
     'Alquiler, comida, seguros y lo demás que haya que pagar.',
+  'Rental handover': 'Entrega',
   'Repair it first': 'Repararlo primero',
   'Repairs that come first': 'Reparaciones más urgentes',
   'Repairs within a year': 'Reparaciones en un año',
+  Replace: 'Cambiar',
   'Report a damage': 'Comunicar un daño',
+  'Report it': 'Comunicarlo',
   Reports: 'Informes',
   Roof: 'Tejado',
   'Runs until': 'Vigente hasta',
   'Say about what it costs': 'Indica cuánto cuesta más o menos',
+  'Say in a few words what you see at every mark.':
+    'Describe cada marca en pocas palabras.',
   'Say no': 'Decir que no',
   'Say no to this offer': 'Rechazar esta oferta',
   'Say what it is, and see what similar things cost.':
@@ -281,6 +334,8 @@ export const services: Words = {
   'Service offer': 'Oferta de servicio',
   'Show it on paper': 'Verla en papel',
   'Show me what there is': 'Mostrar lo que hay',
+  'Signed by both': 'Firmado por ambas partes',
+  'Signed by both of you': 'Firmado por los dos',
   'Somebody else offers more': 'Otra empresa ofrece más',
   'Somebody else took this time': 'Otra persona ha cogido esta hora',
   'Somebody has to sign at both ends.':
@@ -308,6 +363,7 @@ export const services: Words = {
     'Haz fotos antes. Ayudan si algo se rompe.',
   'Take pictures first, and throw nothing away before we answered.':
     'Haz fotos primero y no tires nada hasta que respondamos.',
+  'Takes about two weeks': 'Tarda unas dos semanas',
   'Tallowmere Home Loans': 'Tallowmere Home Loans',
   'Tarnwick Institute': 'Tarnwick Institute',
   'Tell us more': 'Cuéntanos más',
@@ -320,6 +376,8 @@ export const services: Words = {
     'El banco mira tus tres últimas nóminas antes de pagar.',
   'The bank may check what I wrote':
     'El banco puede comprobar lo que he escrito',
+  'The deposit comes back when it comes back as it was.':
+    'La fianza vuelve si lo devuelves como estaba.',
   'The driver calls half an hour before.':
     'El conductor llama media hora antes.',
   'The fees of the office': 'Las tasas de la oficina',
@@ -335,6 +393,7 @@ export const services: Words = {
     'Cuanto más asumes tú, menos cuesta.',
   'The next free time': 'La próxima hora libre',
   'The next payment': 'El próximo pago',
+  'The ones the seller gave you': 'Los que te dio el vendedor',
   'The papers it has': 'Los papeles que tiene',
   'The report comes within a day. We tell you when it is here.':
     'El informe llega en un día. Te avisamos cuando esté.',
@@ -364,6 +423,7 @@ export const services: Words = {
   'This one': 'Esta',
   'This visit doesn’t take place. You pay nothing.':
     'Esta visita no tiene lugar. No pagas nada.',
+  'Three months': 'Tres meses',
   'Three short steps, and the bank answers at once.':
     'Tres pasos cortos, y el banco responde al momento.',
   'Three short steps, and the bank answers within two days.':
@@ -378,6 +438,7 @@ export const services: Words = {
     'Pruebe con otro número de meses o ponga más dinero propio.',
   'Try it out': 'Pruébalo',
   'Two loose tiles on the roof': 'Dos tejas sueltas en el tejado',
+  'Two weeks': 'Dos semanas',
   Tyres: 'Neumáticos',
   'Tyres with little profile': 'Neumáticos con poco dibujo',
   'Until it is paid': 'Hasta que esté pagado',
@@ -395,43 +456,59 @@ export const services: Words = {
   'We are asking': 'Estamos preguntando',
   'We asked the bank. They write to you when it changes.':
     'Se lo hemos pedido al banco. Le escribirán cuando cambie.',
+  'We both saw this': 'Lo hemos visto los dos',
   'We call you from there, so you can ask to see something.':
     'Te llamamos desde allí para que puedas pedir que te enseñen algo.',
   'We can’t find this place': 'No encontramos este lugar',
+  'We couldn’t load these papers': 'No hemos podido cargar estos papeles',
+  'We couldn’t load this handover': 'No hemos podido cargar esta entrega',
   'We couldn’t load this inspection': 'No hemos podido cargar esta inspección',
   'We couldn’t load this insurance': 'No hemos podido cargar este seguro',
   'We couldn’t load this loan': 'No hemos podido cargar este préstamo',
   'We couldn’t load this offer': 'No hemos podido cargar esta oferta',
   'We couldn’t load this transport': 'No hemos podido cargar este transporte',
   'We couldn’t load your services': 'No hemos podido cargar tus servicios',
+  'We count from the day we have every paper.':
+    'Contamos desde el día en que tenemos todos los papeles.',
   'We don’t need this one': 'Este no lo necesitamos',
+  'We go to the office as soon as we have them all.':
+    'Vamos a la oficina en cuanto los tengamos todos.',
+  'We have everything. It is done on': 'Lo tenemos todo. Estará listo el',
   'We pay': 'Pagamos',
+  'We start once you say yes to the offer.':
+    'Empezamos en cuanto aceptes la oferta.',
   'We would ask for': 'Pediríamos',
   'What can you afford?': '¿Qué puede permitirse?',
   'What comes with it': 'Lo que viene incluido',
   'What didn’t come about': 'Lo que no salió adelante',
+  'What do you see?': '¿Qué ves?',
   'What do you want to sell?': '¿Qué quieres vender?',
   'What each cover pays for': 'Qué paga cada cobertura',
+  'What happened?': '¿Qué ha pasado?',
   'What happens now': 'Qué pasa ahora',
   'What happens when': 'Qué pasa y cuándo',
   'What is covered, what it costs, and what to do when something happened.':
     'Qué está cubierto, cuánto cuesta y qué hacer si pasa algo.',
   'What is covered?': '¿Qué está cubierto?',
+  'What is in it': 'Qué incluye',
   'What is it worth?': '¿Cuánto vale?',
   'What is it?': '¿Qué es?',
   'What is left': 'Lo que queda',
   'What is paid, what is left, and how to be done sooner.':
     'Lo pagado, lo que queda y cómo terminar antes.',
+  'What is wrong:': 'Qué falla:',
   'What it costs': 'Lo que cuesta',
   'What it costs a month, who lends the money, and every payment until it is yours.':
     'Lo que cuesta al mes, quién presta el dinero y cada pago hasta que sea suyo.',
   'What it costs on top': 'Lo que cuesta de más',
+  'What it costs to borrow it': 'Cuánto cuesta pedirlo prestado',
   'What it costs, what is covered, and who pays when something happens.':
     'Cuánto cuesta, qué está cubierto y quién paga cuando pasa algo.',
   'What it costs, what is in it, and how long it holds.':
     'Lo que cuesta, lo que incluye y hasta cuándo vale.',
   'What it pays for': 'Qué paga',
   'What others offer for the same': 'Lo que ofrecen otros por lo mismo',
+  'What should we do for you?': '¿Qué hacemos por ti?',
   'What should we look at?': '¿Qué quieres que revisemos?',
   'What similar things cost, and a price for yours in two answers.':
     'Cuánto cuesta algo parecido y un precio para lo tuyo con dos respuestas.',
@@ -440,13 +517,18 @@ export const services: Words = {
   'What to know first': 'Lo que conviene saber antes',
   'What we can do for you': 'Lo que podemos hacer por ti',
   'What we found': 'Lo que encontramos',
+  'What we need from you': 'Qué necesitamos de ti',
   'What you asked for, what we offer, and what comes next.':
     'Lo que has pedido, lo que ofrecemos y lo que viene después.',
+  'What you borrow': 'Lo que tienes prestado',
+  'What you both saw when it went, and when it came back.':
+    'Lo que visteis los dos al entregarlo y al devolverlo.',
   'What you get a month': 'Lo que recibe al mes',
   'What you have': 'Lo que tienes',
   'What you have already': 'Lo que ya tiene',
   'What you live from': 'De qué vive',
   'What you need a month': 'Lo que necesita al mes',
+  'What you need after you bought it': 'Qué necesitas después de comprarlo',
   'What you need, and when it is done':
     'Lo que necesitas y cuándo estará listo',
   'What you pay': 'Lo que paga',
@@ -455,6 +537,8 @@ export const services: Words = {
   'Whatever you ask for here has its answer on this page.':
     'Lo que pidas aquí tendrá su respuesta en esta página.',
   When: 'Cuándo',
+  'When it comes back': 'Cuando vuelve',
+  'When it goes': 'Cuando sale',
   'When it has had more than one owner': 'Cuando ha tenido más de un dueño',
   'When it is close, but you can’t go yourself':
     'Cuando está cerca, pero no puede ir usted',
@@ -465,11 +549,13 @@ export const services: Words = {
   'Where it is now': 'Donde está ahora',
   'Where you live': 'Dónde vive',
   'Where your price stands': 'Dónde queda tu precio',
+  'Which cover?': '¿Qué cobertura?',
   'Which days, which way, and what to have ready.':
     'Qué días, qué recorrido y qué tener preparado.',
   'Who lends you the money': 'Quién le presta el dinero',
   'Why not?': '¿Por qué no?',
   Windows: 'Ventanas',
+  'With a name and the country': 'Con un nombre y el país',
   'With all the papers': 'Con todos los papeles',
   'With this, nobody lends you money': 'Así nadie le presta dinero',
   'With you, on this day at the latest': 'En tu casa, como muy tarde este día',
@@ -485,15 +571,21 @@ export const services: Words = {
   'You are done {months} months earlier and save {saved}.':
     'Termina {months} meses antes y ahorra {saved}.',
   'You borrow': 'Pide prestado',
+  'You bring it back': 'Lo devuelves',
   'You can cancel until the day before. This is a demo: nobody really comes.':
     'Puedes cancelar hasta el día anterior. Es una demo: no va nadie de verdad.',
   'You can look for something up to': 'Puede buscar algo de hasta',
   'You can say yes until': 'Puedes aceptar hasta el',
   'You choose the day': 'Usted elige el día',
+  'You do this together on the first day.': 'Lo hacéis juntos el primer día.',
   'You get': 'Recibes',
+  'You get back': 'Recibes',
+  'You have everything. The office takes it from here.':
+    'Lo tienes todo. A partir de aquí sigue la oficina.',
   'You haven’t asked for anything yet': 'Todavía no has pedido nada',
   'You hear the day before when exactly.':
     'El día anterior te decimos la hora exacta.',
+  'You left': 'Dejaste',
   'You pay': 'Usted paga',
   'You pay at once': 'Paga al momento',
   'You pay back': 'Devuelve',
@@ -501,17 +593,22 @@ export const services: Words = {
   'You pay the first part of every damage yourself.':
     'Pagas tú la primera parte de cada daño.',
   'You pay yourself each time': 'De eso pagas tú cada vez',
+  'You pick it up': 'Lo recoges',
   'You probably get': 'Probablemente recibes',
   'You said no to this one.': 'Rechazaste esta oferta.',
   'You said yes. {provider} takes it from here.':
     'Has aceptado. {provider} se encarga a partir de ahora.',
   'Your address': 'Tu dirección',
   'Your birthday': 'Su fecha de nacimiento',
+  'Your deposit': 'Tu fianza',
   'Your identity card': 'Su documento de identidad',
   'Your money': 'Su dinero',
+  'Your papers': 'Tus papeles',
   'a month at {bank}': 'al mes en {bank}',
   'about {kilometers} km': 'unos {kilometers} km',
   months: 'meses',
+  '{given} of {needs} papers are here.':
+    'Han llegado {given} de {needs} papeles.',
   '{interest} a year': '{interest} al año',
   '{monthly} a month at {bank}. The rest stays yours.':
     '{monthly} al mes en {bank}. El resto sigue siendo suyo.',
