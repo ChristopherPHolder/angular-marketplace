@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-define-who-qualifies](feature-define-who-qualifies/README.md): Change how the marketplace behaves without a release (eligibility). The "define who qualifies" page.
 - [feature-eligibility-hit-rate](feature-eligibility-hit-rate/README.md): Change how the marketplace behaves without a release (eligibility). The "eligibility hit rate" page.
 - [feature-check-one-customer](feature-check-one-customer/README.md): Change how the marketplace behaves without a release (eligibility). The "check one customer" page.
-- [widget-refused-today](widget-refused-today/README.md): Change how the marketplace behaves without a release (eligibility). The "refused today" widget.
 - [widget-borderline-cases](widget-borderline-cases/README.md): Change how the marketplace behaves without a release (eligibility). The "borderline cases" widget.
 - [widget-rule-reach](widget-rule-reach/README.md): Change how the marketplace behaves without a release (eligibility). The "rule reach" widget.
 - [data-access](data-access/README.md): Change how the marketplace behaves without a release (eligibility). Loads, keeps and changes it.

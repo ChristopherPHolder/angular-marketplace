@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-roll-back-a-release](feature-roll-back-a-release/README.md): Change how the marketplace behaves without a release (rule releases). The "roll back a release" page.
 - [widget-next-release](widget-next-release/README.md): Change how the marketplace behaves without a release (rule releases). The "next release" widget.
 - [widget-live-version](widget-live-version/README.md): Change how the marketplace behaves without a release (rule releases). The "live version" widget.
-- [widget-failed-checks](widget-failed-checks/README.md): Change how the marketplace behaves without a release (rule releases). The "failed checks" widget.
 - [data-access](data-access/README.md): Change how the marketplace behaves without a release (rule releases). Loads, keeps and changes it.
 - [testing](testing/README.md): Change how the marketplace behaves without a release (rule releases). Fakes and sample data for tests.
