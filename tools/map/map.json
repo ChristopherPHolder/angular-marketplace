@@ -1633,10 +1633,23 @@
             "running costs",
             "quantity needed",
             "bulk price",
-            "return on investment"
+            "return on investment",
+            "range by conditions",
+            "scaled amounts"
           ],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "util": true,
+          "asks": "browser",
+          "parts": ["number questions"],
+          "needs": [
+            "configuration",
+            "catalog",
+            "localization",
+            "charts",
+            "forms",
+            "documents"
+          ]
         },
         {
           "name": "advice",
