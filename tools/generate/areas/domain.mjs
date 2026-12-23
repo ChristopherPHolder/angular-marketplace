@@ -74,7 +74,9 @@ function readDomain(path) {
   const main = content.entity ? entityOf(content.entity) : undefined;
   const links = (via, side) =>
     map.links.filter((link) => link.via === via && link[side] === path);
-  const pages = planned.pages.map((page) => pageOf(path, page, content));
+  /** It stands at the domain's own address, also where all pages are by hand. */
+  const [first = slug(planned.pages[0] ?? '')] = content.pages.keys();
+  const pages = planned.pages.map((page) => pageOf(path, page, content, first));
   const access = accessTo(area, planned);
   /** Everybody looks at these here. Whoever owns them works on them elsewhere. */
   const isOnShow = access === 'anyone' && ON_SHOW.includes(content.entity);
@@ -122,12 +124,12 @@ function readDomain(path) {
 
 const BY_HAND = { intro: '', notes: [], base: {} };
 
-function pageOf(path, page, content) {
+function pageOf(path, page, content, first) {
   /** Nothing is told about a page that is written by hand. */
   const isByHand = !content.pages.has(slug(page));
   const told = content.pages.get(slug(page)) ?? { ...BY_HAND, name: page };
   const kind = kindOfPage(page, path);
-  const isFirst = content.pages.keys().next().value === slug(page);
+  const isFirst = first === slug(page);
   const needsId = needsAnId(kind) || told.does === 'change';
   const at = isFirst ? path : `${path}/${slug(page)}`;
   return {
