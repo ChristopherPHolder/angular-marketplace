@@ -50,4 +50,29 @@ export const WORK_PAGES = {
       main: [section('stack', ['orders/delivery/pickup-points'])],
     },
   },
+  'selling/overview/seller-home': {
+    template: 'tabs',
+    slots: {
+      side: [
+        section('stack', [
+          'selling/sales/sales-chart',
+          widget('selling/repricing/price-suggestion', { whenEmpty: 'hide' }),
+        ]),
+      ],
+    },
+  },
+  'selling/sales/sales': {
+    template: 'tabs',
+    slots: {
+      side: [
+        section('stack', [
+          widget('selling/shipping/labels-to-print', { whenEmpty: 'hide' }),
+          widget('selling/returns-received/open-returns', {
+            whenEmpty: 'hide',
+          }),
+          widget('selling/offers-received/new-offers', { whenEmpty: 'hide' }),
+        ]),
+      ],
+    },
+  },
 } satisfies ConfigurationLayer['pages'];
