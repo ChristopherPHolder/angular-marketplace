@@ -95,6 +95,9 @@ const COLUMNS: readonly TableColumn<Order>[] = [
     :host {
       display: block;
     }
+    a {
+      white-space: nowrap;
+    }
     small {
       display: block;
       color: var(--color-text-muted);
