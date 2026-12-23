@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/planning/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/planning/allocation-planning": "0.0.1",
+    "@marketplace/planning/capacity": "0.0.1",
+    "@marketplace/planning/demand": "0.0.1",
+    "@marketplace/planning/home": "0.0.1",
+    "@marketplace/planning/inventory-targets": "0.0.1",
+    "@marketplace/planning/lead-times": "0.0.1",
+    "@marketplace/planning/markdowns": "0.0.1",
+    "@marketplace/planning/new-products": "0.0.1",
+    "@marketplace/planning/open-to-buy": "0.0.1",
+    "@marketplace/planning/scenarios": "0.0.1",
+    "@marketplace/planning/supplier-collaboration": "0.0.1",
+    "@marketplace/planning/supply": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

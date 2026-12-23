@@ -1,0 +1,42 @@
+@if (bids.hasValue()) {
+  @if (!bids.value().items.length) {
+    <ds-empty-state [heading]="'No bid was made yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Bid' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Bid' | text }}</th>
+            <th scope="col">{{ 'Placed' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of bids.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | bidTitle }}</th>
+              <td><entity-bid-label [bid]="item" /></td>
+              <td>{{ item.amount | money }}</td>
+              <td>
+                <time [attr.datetime]="item.placedAt">{{
+                  item.placedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (bids.error()) {
+  <core-error-message
+    message="We couldn’t load the bids"
+    (retry)="bids.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

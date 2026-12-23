@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/integrations/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/integrations/api-usage": "0.0.1",
+    "@marketplace/integrations/connector-catalog": "0.0.1",
+    "@marketplace/integrations/edi": "0.0.1",
+    "@marketplace/integrations/environments": "0.0.1",
+    "@marketplace/integrations/erp": "0.0.1",
+    "@marketplace/integrations/error-queue": "0.0.1",
+    "@marketplace/integrations/events-stream": "0.0.1",
+    "@marketplace/integrations/field-mappings": "0.0.1",
+    "@marketplace/integrations/files": "0.0.1",
+    "@marketplace/integrations/home": "0.0.1",
+    "@marketplace/integrations/monitoring": "0.0.1",
+    "@marketplace/integrations/sync-jobs": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

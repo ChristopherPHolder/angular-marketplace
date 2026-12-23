@@ -1,0 +1,31 @@
+{
+  "name": "rentals-fleet-of-assets",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/rentals/fleet-of-assets",
+  "prefix": "rentals",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:rentals"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/rentals/fleet-of-assets/ng-package.json",
+        "tsConfig": "libs/rentals/fleet-of-assets/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/rentals/fleet-of-assets/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

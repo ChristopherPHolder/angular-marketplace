@@ -1,4 +1,68 @@
 import { Words } from '../words';
 
 /** What only `advertising` says, in Spanish. */
-export const advertising: Words = {};
+export const advertising: Words = {
+  'Boost a listing': 'Promocionar un anuncio',
+  'For how many days': 'Durante cuántos días',
+  'It moves up within the hour.': 'Sube en menos de una hora.',
+  'Moves your listing to the top of matching searches.':
+    'Sitúa tu anuncio en lo más alto de las búsquedas relacionadas.',
+  'Spend per day': 'Gasto por día',
+  'Sponsored sellers': 'Vendedores patrocinados',
+  'Stop when it is sold': 'Parar cuando se venda',
+  'There are no sponsored listings right now':
+    'Ahora mismo no hay anuncios patrocinados',
+  'There are no sponsored sellers right now':
+    'Ahora mismo no hay vendedores patrocinados',
+  'Budget used, in percent': 'Presupuesto usado, en porcentaje',
+  Budgets: 'Presupuestos',
+  Campaign: 'Campaña',
+  'How much is left, and how long it lasts.': 'Cuánto queda y cuánto durará.',
+  'No campaign is running': 'No hay ninguna campaña activa',
+  'No campaigns yet': 'Aún no hay campañas',
+  'The budget of {what} is used up': 'El presupuesto de {what} se ha agotado',
+  'We couldn’t load the campaigns': 'No hemos podido cargar las campañas',
+  'Ad campaign': 'Campaña publicitaria',
+  'Ad campaigns': 'Campañas publicitarias',
+  'All campaigns': 'Todas las campañas',
+  'Create a campaign': 'Crear una campaña',
+  'How this one is doing.': 'Cómo va esta.',
+  'More campaigns': 'Más campañas',
+  'People see it now.': 'La gente ya lo ve.',
+  'Send it for review': 'Enviar a revisión',
+  'Sent. We look at it within a day.':
+    'Enviado. Lo revisamos en el plazo de un día.',
+  'We look at it, usually within a day.':
+    'Lo revisamos, normalmente en menos de un día.',
+  'What runs, what it costs, and what it brings.':
+    'Qué está activo, cuánto cuesta y qué aporta.',
+  'You have no campaign yet': 'Aún no tienes ninguna campaña',
+  'You only pay when somebody clicks.': 'Solo pagas cuando alguien hace clic.',
+  'Your campaign': 'Tu campaña',
+  'Address of the picture': 'Dirección de la imagen',
+  Button: 'Botón',
+  'Buy now': 'Comprar ahora',
+  'Creative editor': 'Editor de anuncios',
+  Headline: 'Titular',
+  'How your ad looks': 'Así se ve tu publicidad',
+  'One picture, one sentence, one button.': 'Una imagen, una frase, un botón.',
+  'Save the ad': 'Guardar la publicidad',
+  'Saved as a draft.': 'Guardado como borrador.',
+  'There is no ad to show yet': 'Aún no hay publicidad que mostrar',
+  'A push for one listing.': 'Un impulso para un anuncio.',
+  'Ad performance': 'Rendimiento de la publicidad',
+  'Ad preview': 'Vista previa de la publicidad',
+  'Being seen for money.': 'Pagar para que te vean.',
+  Boosts: 'Promociones',
+  'Campaign status': 'Estado de la campaña',
+  Creatives: 'Creatividades',
+  'Sponsored listings': 'Anuncios patrocinados',
+  'What ads may cost.': 'Lo que puede costar la publicidad.',
+  'What an ad looks like.': 'Qué aspecto tiene la publicidad.',
+  'Whether ads were worth it.': 'Si la publicidad ha merecido la pena.',
+  'Ad report': 'Informe de publicidad',
+  'How your ads do': 'Cómo va tu publicidad',
+  'Times seen': 'Veces visto',
+  'What you spent, and what came back.':
+    'Lo que has gastado y lo que has recuperado.',
+};

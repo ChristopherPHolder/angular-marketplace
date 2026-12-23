@@ -1,0 +1,44 @@
+@if (rateCards.hasValue()) {
+  @if (!rateCards.value().items.length) {
+    <ds-empty-state [heading]="'Every rate is active' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Rate card' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Per parcel' | text }}</th>
+            <th scope="col">{{ 'Zone' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of rateCards.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="'rentals/rate-plans/rental-rate/' + item.id"
+                  >{{ item | rateCardTitle }}</a
+                >
+              </th>
+              <td><entity-rate-card-label [rateCard]="item" /></td>
+              <td>{{ item.base | money }}</td>
+              <td>{{ item.zone | choice: zoneOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (rateCards.error()) {
+  <core-error-message
+    message="We couldn’t load the rate cards"
+    (retry)="rateCards.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

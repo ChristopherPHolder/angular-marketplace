@@ -56,10 +56,13 @@ function create(n: number): Partner {
     level: pick(['registered', 'silver', 'gold'] as const, n),
     userId: `demo:${(n % 7) + 1}`,
     userName: pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
-    email: pick(
-      ['ada@mail.invalid', 'milo@mail.invalid', 'noor@mail.invalid'],
-      n,
-    ),
+    email:
+      n % 4 === 3
+        ? undefined
+        : pick(
+            ['ada@mail.invalid', 'milo@mail.invalid', 'noor@mail.invalid'],
+            n,
+          ),
     website: n % 4 === 3 ? undefined : pick(['lantern.invalid'], n),
     city: pick(
       [
@@ -76,10 +79,10 @@ function create(n: number): Partner {
     ),
     country: pick(['AT', 'DE', 'ES', 'CH', 'IT'], n),
     about: pick(['Eight people who set up shops and stay until it runs.'], n),
-    commission: between(2, 12, n),
-    orders: between(0, 240, n),
-    earned: euros(between(0, 1900, n)),
-    paid: euros(between(0, 1500, n)),
+    commission: n % 4 === 3 ? undefined : between(2, 12, n),
+    orders: n % 4 === 3 ? undefined : between(0, 240, n),
+    earned: n % 4 === 3 ? undefined : euros(between(0, 1900, n)),
+    paid: n % 4 === 3 ? undefined : euros(between(0, 1500, n)),
     joinedAt: daysFromStart(between(-900, 0, n)),
   };
 }

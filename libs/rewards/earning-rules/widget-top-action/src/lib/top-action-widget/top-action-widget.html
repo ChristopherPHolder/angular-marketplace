@@ -1,0 +1,30 @@
+@if (businessRules.hasValue()) {
+  @if (!businessRules.value().items.length) {
+    <ds-empty-state [heading]="'No earning rules yet' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="workflow" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ businessRules.value().items[0] | businessRuleTitle }}</h2>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="
+            'rewards/earning-rules/earning-rule/' +
+            businessRules.value().items[0].id
+          "
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (businessRules.error()) {
+  <core-error-message
+    message="We couldn’t load the rules"
+    (retry)="businessRules.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

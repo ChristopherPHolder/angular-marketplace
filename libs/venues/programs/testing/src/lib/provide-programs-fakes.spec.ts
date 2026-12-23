@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { VenueEventRepository } from '@marketplace/entities/venue-event/data-access';
 import {
   VenueEventRepositoryFake,
@@ -10,9 +9,7 @@ import { provideProgramsFakes } from './provide-programs-fakes';
 
 describe(provideProgramsFakes, () => {
   it('starts with a few events', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideProgramsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideProgramsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(ProgramsStore).list(),

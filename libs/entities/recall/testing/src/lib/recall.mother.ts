@@ -49,10 +49,13 @@ function create(n: number): Recall {
       n % 4 === 3 ? undefined : pick(['Stop using it and bring it back.'], n),
     remedy: pick(['refund', 'replace', 'repair'] as const, n),
     batches: someOf(['B-26-04', 'B-26-07'], n),
-    sold: between(10, 400, n),
+    sold: n % 4 === 3 ? undefined : between(10, 400, n),
     returned: between(0, 10, n),
-    ownerId: `demo:${(n % 7) + 1}`,
-    ownerName: pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
+    ownerId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
+    ownerName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
     startedAt: n % 4 === 3 ? undefined : daysFromStart(between(-200, 0, n)),
   };
 }

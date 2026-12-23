@@ -1,0 +1,25 @@
+{
+  "name": "quoting-registration",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/quoting/registration/src",
+  "prefix": "quoting",
+  "projectType": "library",
+  "tags": ["layer:area", "type:registration", "scope:quoting"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/quoting/registration/ng-package.json",
+        "tsConfig": "libs/quoting/registration/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/quoting/registration/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

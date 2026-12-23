@@ -1,0 +1,38 @@
+@if (items.hasValue()) {
+  @if (!items.value().items.length) {
+    <ds-empty-state [heading]="'Every item is complete' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Item' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Price' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | itemTitle }}</th>
+              <td><entity-item-label [item]="item" /></td>
+              <td>{{ item.price | money }}</td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (items.error()) {
+  <core-error-message
+    message="We couldn’t load the items"
+    (retry)="items.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

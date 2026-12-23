@@ -50,6 +50,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [investors/feature-investors](investors/feature-investors/README.md): Tell the world who the company is (investors). The "investors" page.
 - [investors/feature-financial-reports](investors/feature-financial-reports/README.md): Tell the world who the company is (investors). The "financial reports" page.
 - [investors/feature-share-price](investors/feature-share-price/README.md): Tell the world who the company is (investors). The "share price" page.
+- [investors/widget-share-price](investors/widget-share-price/README.md): Tell the world who the company is (investors). The "share price" widget.
 - [investors/data-access](investors/data-access/README.md): Tell the world who the company is (investors). Loads, keeps and changes it.
 - [investors/testing](investors/testing/README.md): Tell the world who the company is (investors). Fakes and sample data for tests.
 - [responsibility/feature-shell](responsibility/feature-shell/README.md): Tell the world who the company is (responsibility). The routes.
@@ -82,6 +83,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [trust/feature-shell](trust/feature-shell/README.md): Tell the world who the company is (trust). The routes.
 - [trust/feature-trust-center](trust/feature-trust-center/README.md): Tell the world who the company is (trust). The "trust center" page.
 - [trust/feature-security-questions](trust/feature-security-questions/README.md): Tell the world who the company is (trust). The "security questions" page.
+- [trust/widget-service-status-now](trust/widget-service-status-now/README.md): Tell the world who the company is (trust). The "service status now" widget.
 - [trust/data-access](trust/data-access/README.md): Tell the world who the company is (trust). Loads, keeps and changes it.
 - [trust/testing](trust/testing/README.md): Tell the world who the company is (trust). Fakes and sample data for tests.
 - [locations/feature-shell](locations/feature-shell/README.md): Tell the world who the company is (locations). The routes.

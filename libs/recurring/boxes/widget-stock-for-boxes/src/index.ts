@@ -1,0 +1,3 @@
+export type { StockForBoxesOptions } from './lib/stock-for-boxes-options';
+export * from './lib/stock-for-boxes-widget/stock-for-boxes-widget';
+export * from './lib/stock-for-boxes-settings';

@@ -32,7 +32,12 @@ export const MARKET_NUMBERS: Readonly<Record<string, readonly MetricName[]>> = {
     'checkouts',
     'orders',
   ],
-  'analytics/search-quality': ['searches', 'missed-searches', 'search-clicks'],
+  'analytics/search-quality': [
+    'searches',
+    'missed-searches',
+    'search-clicks',
+    'impressions',
+  ],
   'analytics/supply': ['new-listings', 'searches', 'sell-through'],
   'analytics/cohorts': ['repeat-buyers', 'sign-ups'],
   'analytics/seller-performance': ['active-sellers', 'answer-time', 'revenue'],

@@ -5,12 +5,14 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [plan/feature-shell](plan/feature-shell/README.md): Win customers and bring them back (plan). The routes.
 - [plan/feature-marketing-calendar](plan/feature-marketing-calendar/README.md): Win customers and bring them back (plan). The "marketing calendar" page.
 - [plan/feature-marketing-budget](plan/feature-marketing-budget/README.md): Win customers and bring them back (plan). The "marketing budget" page.
+- [plan/widget-running-campaigns](plan/widget-running-campaigns/README.md): Win customers and bring them back (plan). The "running campaigns" widget.
 - [plan/data-access](plan/data-access/README.md): Win customers and bring them back (plan). Loads, keeps and changes it.
 - [plan/testing](plan/testing/README.md): Win customers and bring them back (plan). Fakes and sample data for tests.
 - [campaigns/feature-shell](campaigns/feature-shell/README.md): Win customers and bring them back (campaigns). The routes.
 - [campaigns/feature-campaigns](campaigns/feature-campaigns/README.md): Win customers and bring them back (campaigns). The "campaigns" page.
 - [campaigns/feature-campaign](campaigns/feature-campaign/README.md): Win customers and bring them back (campaigns). The "campaign" page.
 - [campaigns/feature-campaign-planner](campaigns/feature-campaign-planner/README.md): Win customers and bring them back (campaigns). The "campaign planner" page.
+- [campaigns/widget-campaign-result](campaigns/widget-campaign-result/README.md): Win customers and bring them back (campaigns). The "campaign result" widget.
 - [campaigns/data-access](campaigns/data-access/README.md): Win customers and bring them back (campaigns). Loads, keeps and changes it.
 - [campaigns/testing](campaigns/testing/README.md): Win customers and bring them back (campaigns). Fakes and sample data for tests.
 - [landing-pages/feature-shell](landing-pages/feature-shell/README.md): Win customers and bring them back (landing pages). The routes.
@@ -44,12 +46,14 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [contests/feature-contest](contests/feature-contest/README.md): Win customers and bring them back (contests). The "contest" page.
 - [contests/feature-set-up-a-contest](contests/feature-set-up-a-contest/README.md): Win customers and bring them back (contests). The "set up a contest" page.
 - [contests/feature-take-part](contests/feature-take-part/README.md): Win customers and bring them back (contests). The "take part" page.
+- [contests/widget-running-contest](contests/widget-running-contest/README.md): Win customers and bring them back (contests). The "running contest" widget.
 - [contests/data-access](contests/data-access/README.md): Win customers and bring them back (contests). Loads, keeps and changes it.
 - [contests/testing](contests/testing/README.md): Win customers and bring them back (contests). Fakes and sample data for tests.
 - [launches/feature-shell](launches/feature-shell/README.md): Win customers and bring them back (launches). The routes.
 - [launches/feature-product-launches](launches/feature-product-launches/README.md): Win customers and bring them back (launches). The "product launches" page.
 - [launches/feature-launch-room](launches/feature-launch-room/README.md): Win customers and bring them back (launches). The "launch room" page.
 - [launches/feature-plan-a-launch](launches/feature-plan-a-launch/README.md): Win customers and bring them back (launches). The "plan a launch" page.
+- [launches/widget-launch-countdown](launches/widget-launch-countdown/README.md): Win customers and bring them back (launches). The "launch countdown" widget.
 - [launches/data-access](launches/data-access/README.md): Win customers and bring them back (launches). Loads, keeps and changes it.
 - [launches/testing](launches/testing/README.md): Win customers and bring them back (launches). Fakes and sample data for tests.
 - [partners/feature-shell](partners/feature-shell/README.md): Win customers and bring them back (partners). The routes.
@@ -57,6 +61,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [partners/feature-partners](partners/feature-partners/README.md): Win customers and bring them back (partners). The "partners" page.
 - [partners/feature-partner](partners/feature-partner/README.md): Win customers and bring them back (partners). The "partner" page.
 - [partners/feature-become-a-partner](partners/feature-become-a-partner/README.md): Win customers and bring them back (partners). The "become a partner" page.
+- [partners/widget-partner-link](partners/widget-partner-link/README.md): Win customers and bring them back (partners). The "partner link" widget.
 - [partners/data-access](partners/data-access/README.md): Win customers and bring them back (partners). Loads, keeps and changes it.
 - [partners/testing](partners/testing/README.md): Win customers and bring them back (partners). Fakes and sample data for tests.
 - [creators/feature-shell](creators/feature-shell/README.md): Win customers and bring them back (creators). The routes.

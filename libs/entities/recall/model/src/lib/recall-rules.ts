@@ -50,8 +50,10 @@ export function recallProblem({
   sold,
   returned,
 }: Recall): string | undefined {
-  if (sold < 0 || returned < 0) return 'There can’t be less than nothing';
-  if (returned > sold) return 'More came back than were sold';
+  if ((sold ?? 0) < 0 || returned < 0)
+    return 'There can’t be less than nothing';
+  if (sold !== undefined && returned > sold)
+    return 'More came back than were sold';
   if (status === 'open' && !instructions?.trim())
     return 'Tell people what to do first';
   return undefined;

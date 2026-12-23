@@ -35,7 +35,6 @@ import { RecallsPageTable } from '../recalls-page-table/recalls-page-table';
 const ORDERS: readonly ListOrder[] = [
   { value: '-startedAt', label: 'Newest first' },
   { value: 'startedAt', label: 'Oldest first' },
-  { value: '-sold', label: 'Sold: highest first' },
   { value: '-returned', label: 'Came back: highest first' },
 ];
 const FILTERS: readonly ListFilter[] = [

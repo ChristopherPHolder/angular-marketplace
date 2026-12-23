@@ -4,6 +4,8 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -33,6 +35,8 @@ export function provideHandoverFakes(
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions: [] }),
+    provideApiClientFake(),
+    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {

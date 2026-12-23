@@ -1,0 +1,26 @@
+@if (catalogs.hasValue()) {
+  @if (!catalogs.value().items.length) {
+    <ds-empty-state
+      [heading]="'No catalog is published yet' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-catalog-card
+        *coreEach="let catalog of catalogs.value().items"
+        [catalog]="catalog"
+        [link]="'procurement/guided-buying/buying-guide/' + catalog.id"
+      />
+    </core-arrangement>
+  }
+} @else if (catalogs.error()) {
+  <core-error-message
+    message="We couldn’t load the catalogs"
+    (retry)="catalogs.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

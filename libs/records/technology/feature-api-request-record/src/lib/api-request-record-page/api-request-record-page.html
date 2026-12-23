@@ -1,0 +1,31 @@
+<core-page-layout page="records/technology/api-request-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/technology/api-requests">{{
+      'Requests' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | apiRequestTitle" intro="Request" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-api-request-inspector
+        [apiRequest]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-api-request-label [apiRequest]="shown" />
+        <entity-api-request-highlight [apiRequest]="shown" />
+        <entity-api-request-card [apiRequest]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

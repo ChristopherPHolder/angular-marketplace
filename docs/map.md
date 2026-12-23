@@ -11,12 +11,12 @@ This page is written by `npm run map` from [`tools/map/map.json`](../tools/map/m
 ```mermaid
 flowchart TB
   app["<b>App</b><br/>loads the market, knows every area"]
-  subgraph areas["73 areas"]
+  subgraph areas["74 areas"]
     direction LR
     buying["<b>Buying</b><br/>discovery<br/>search<br/>listing<br/>purchase<br/>orders<br/>business<br/>procurement<br/>sourcing<br/>organization"]
     selling["<b>Selling</b><br/>selling<br/>insights<br/>earnings<br/>advertising<br/>contract-pricing<br/>quoting<br/>recurring<br/>seller-success<br/>catalog-ops<br/>wholesale"]
     everyone["<b>For everyone</b><br/>services<br/>account<br/>communication<br/>community<br/>blocks<br/>product<br/>company-site<br/>learning<br/>live<br/>rentals<br/>field-service"]
-    market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations<br/>trust-safety<br/>commissions<br/>seller-relations<br/>reporting<br/>personalization<br/>merchandising<br/>rules-engine<br/>rewards"]
+    market["<b>Running a market</b><br/>studio<br/>analytics<br/>operations<br/>trust-safety<br/>commissions<br/>seller-relations<br/>reporting<br/>personalization<br/>merchandising<br/>rules-engine<br/>rewards<br/>records"]
     company["<b>Running the company</b><br/>warehouse<br/>fleet<br/>stores<br/>purchasing<br/>product-data<br/>customers<br/>finance<br/>compliance<br/>staff<br/>repairs<br/>saleroom<br/>content<br/>marketing<br/>automation<br/>documents<br/>venues<br/>fulfilment<br/>returns-center<br/>shipping-desk<br/>cross-border<br/>insurance<br/>helpdesk<br/>projects<br/>planning<br/>facilities<br/>quality<br/>sustainability<br/>treasury"]
     platform["<b>Running the platform</b><br/>developers<br/>platform<br/>integrations<br/>identity"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
@@ -77,39 +77,40 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        53 |         40 |
 | [`operations`](#operations)                                 | Running a market     |       15 |       32 |        7 |         1 |        92 |        160 |
 | [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        35 |         46 |
-| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
+| [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`organization`](#organization)                             | Buying               |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`contract-pricing`](#contract-pricing)                     | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`quoting`](#quoting)                                       | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`recurring`](#recurring)                                   | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`seller-success`](#seller-success)                         | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`catalog-ops`](#catalog-ops)                               | Selling              |       12 |       60 |       36 |        13 |       133 |        312 |
 | [`wholesale`](#wholesale)                                   | Selling              |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`trust-safety`](#trust-safety)                             | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`commissions`](#commissions)                               | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`seller-relations`](#seller-relations)                     | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`integrations`](#integrations)                             | Running the platform |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`identity`](#identity)                                     | Running the platform |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`reporting`](#reporting)                                   | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`personalization`](#personalization)                       | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`merchandising`](#merchandising)                           | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`rules-engine`](#rules-engine)                             | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`rewards`](#rewards)                                       | Running a market     |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`fulfilment`](#fulfilment)                                 | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`returns-center`](#returns-center)                         | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`shipping-desk`](#shipping-desk)                           | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`cross-border`](#cross-border)                             | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`insurance`](#insurance)                                   | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`rentals`](#rentals)                                       | For everyone         |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`helpdesk`](#helpdesk)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`projects`](#projects)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`planning`](#planning)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`facilities`](#facilities)                                 | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`quality`](#quality)                                       | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
-| [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |         1 |       133 |        312 |
+| [`trust-safety`](#trust-safety)                             | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`commissions`](#commissions)                               | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`seller-relations`](#seller-relations)                     | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`integrations`](#integrations)                             | Running the platform |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`identity`](#identity)                                     | Running the platform |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`reporting`](#reporting)                                   | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`personalization`](#personalization)                       | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`merchandising`](#merchandising)                           | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`rules-engine`](#rules-engine)                             | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`rewards`](#rewards)                                       | Running a market     |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`fulfilment`](#fulfilment)                                 | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`returns-center`](#returns-center)                         | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`shipping-desk`](#shipping-desk)                           | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`cross-border`](#cross-border)                             | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`insurance`](#insurance)                                   | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`rentals`](#rentals)                                       | For everyone         |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`helpdesk`](#helpdesk)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`projects`](#projects)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`planning`](#planning)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`facilities`](#facilities)                                 | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`quality`](#quality)                                       | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |        13 |       133 |        312 |
+| [`records`](#records)                                       | Running a market     |       11 |      214 |        0 |        12 |       226 |        856 |
 | [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2002 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
@@ -120,19 +121,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1048** | **2858** | **1751** |   **322** | **8,324** | **17,584** |
+| **Total**                                                   |                      | **1059** | **3072** | **1751** |   **718** | **8,550** | **18,440** |
 
-The parts import each other 127,011 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 138,505 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
-| `feature`      |  2829 | A page opened by a route, or a few that always change together                   |
+| `feature`      |  3043 | A page opened by a route, or a few that always change together                   |
 | `widget`       |  1751 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   384 | Presentational components                                                        |
 | `data-access`  |   975 | State and API calls                                                              |
 | `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
-| `shell`        |   819 | A domain's routes, and how the app gives them an address                         |
-| `registration` |    75 | The names of what an area has, and where to load it                              |
+| `shell`        |   830 | A domain's routes, and how the app gives them an address                         |
+| `registration` |    76 | The names of what an area has, and where to load it                              |
 | `util`         |   224 | Types and plain functions                                                        |
 | `server`       |   202 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
@@ -3471,6 +3472,41 @@ flowchart LR
   field-service --- field-service_remote-help["<b>remote-help</b>"]
   field-service_remote-help --- field-service_remote-help_pages["remote sessions<br/>remote session<br/>start a remote session<br/>remote fix rate<br/>send setup instructions"]:::pages
   field-service_remote-help_pages --- field-service_remote-help_widgets["waiting customers<br/>saved visits<br/>session length"]:::widgets
+  classDef pages stroke-width:2px
+  classDef widgets stroke-dasharray:4 3
+```
+
+Solid boxes are pages, dashed ones are widgets.
+
+## Records
+
+Look up any record of the market.
+
+```mermaid
+flowchart LR
+  records(["<b>records</b>"])
+  records --- records_people["<b>people</b>"]
+  records_people --- records_people_pages["users<br/>user record<br/>addresses<br/>address record<br/>sellers<br/>seller record<br/>companies<br/>company record<br/>clients<br/>client record<br/>partners<br/>partner record<br/>roles<br/>role record"]:::pages
+  records --- records_catalog["<b>catalog</b>"]
+  records_catalog --- records_catalog_pages["categories<br/>category record<br/>listings<br/>listing record<br/>collections<br/>collection record<br/>media assets<br/>media asset record<br/>guides<br/>guide record<br/>articles<br/>article record<br/>reviews<br/>review record<br/>questions<br/>question record<br/>catalogs<br/>catalog record"]:::pages
+  records --- records_sales["<b>sales</b>"]
+  records_sales --- records_sales_pages["offers<br/>offer record<br/>orders<br/>order record<br/>bookings<br/>booking record<br/>quotes<br/>quote record<br/>invoices<br/>invoice record<br/>claims<br/>claim record<br/>promotions<br/>promotion record<br/>subscriptions<br/>subscription record<br/>contracts<br/>contract record<br/>price lists<br/>price list record<br/>rate cards<br/>rate card record"]:::pages
+  records --- records_money["<b>money</b>"]
+  records_money --- records_money_pages["payments<br/>payment record<br/>payouts<br/>payout record<br/>ledger accounts<br/>ledger account record<br/>ledger entries<br/>ledger entry record<br/>bank transactions<br/>bank transaction record<br/>budgets<br/>budget record<br/>covers<br/>cover record<br/>reports<br/>report record"]:::pages
+  records --- records_stock["<b>stock</b>"]
+  records_stock --- records_stock_pages["items<br/>item record<br/>stock items<br/>stock item record<br/>stock movements<br/>stock movement record<br/>storage places<br/>storage place record<br/>suppliers<br/>supplier record<br/>supplier prices<br/>supplier price record<br/>purchase orders<br/>purchase order record<br/>requisitions<br/>requisition record<br/>recalls<br/>recall record<br/>assets<br/>asset record"]:::pages
+  records --- records_logistics["<b>logistics</b>"]
+  records_logistics --- records_logistics_pages["shipments<br/>shipment record<br/>vehicles<br/>vehicle record<br/>routes<br/>route record<br/>delivery areas<br/>delivery area record<br/>carriers<br/>carrier record<br/>stores<br/>store record<br/>tills<br/>till record<br/>rentals<br/>rental record<br/>repairs<br/>repair record"]:::pages
+  records --- records_auctions["<b>auctions</b>"]
+  records_auctions --- records_auctions_pages["auction sales<br/>auction sale record<br/>consignments<br/>consignment record<br/>lots<br/>lot record<br/>bidders<br/>bidder record<br/>bids<br/>bid record<br/>live shows<br/>live show record<br/>venues<br/>venue record<br/>venue events<br/>venue event record<br/>seasons<br/>season record<br/>tickets<br/>ticket record<br/>plans<br/>plan record"]:::pages
+  records --- records_outreach["<b>outreach</b>"]
+  records_outreach --- records_outreach_pages["campaigns<br/>campaign record<br/>marketing campaigns<br/>marketing campaign record<br/>message templates<br/>message template record<br/>notifications<br/>notification record<br/>conversations<br/>conversation record<br/>segments<br/>segment record<br/>experiments<br/>experiment record<br/>rewards<br/>reward record<br/>goals<br/>goal record"]:::pages
+  records --- records_work["<b>work</b>"]
+  records_work --- records_work_pages["tasks<br/>task record<br/>shifts<br/>shift record<br/>time entries<br/>time entry record<br/>absences<br/>absence record<br/>trainings<br/>training record<br/>jobs<br/>job record<br/>job applications<br/>job application record<br/>courses<br/>course record<br/>course progresses<br/>course progress record<br/>projects<br/>project record<br/>documents<br/>document record"]:::pages
+  records --- records_governance["<b>governance</b>"]
+  records_governance --- records_governance_pages["abuse reports<br/>abuse report record<br/>cases<br/>case record<br/>approval rules<br/>approval rule record<br/>business rules<br/>business rule record<br/>policies<br/>policy record<br/>certificates<br/>certificate record<br/>incidents<br/>incident record<br/>forms<br/>form record<br/>form answers<br/>form answer record"]:::pages
+  records --- records_technology["<b>technology</b>"]
+  records_technology --- records_technology_pages["markets<br/>market record<br/>metrics<br/>metric record<br/>source connections<br/>source connection record<br/>apps<br/>app record<br/>installed apps<br/>installed app record<br/>api keys<br/>api key record<br/>webhooks<br/>webhook record<br/>webhook deliveries<br/>webhook delivery record<br/>api requests<br/>api request record<br/>workflows<br/>workflow record<br/>workflow runs<br/>workflow run record<br/>sync runs<br/>sync run record<br/>releases<br/>release record"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```

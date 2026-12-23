@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/contract-pricing/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/contract-pricing/catalogs": "0.0.1",
+    "@marketplace/contract-pricing/competitor-watch": "0.0.1",
+    "@marketplace/contract-pricing/cost-inputs": "0.0.1",
+    "@marketplace/contract-pricing/currencies": "0.0.1",
+    "@marketplace/contract-pricing/customer-prices": "0.0.1",
+    "@marketplace/contract-pricing/discount-agreements": "0.0.1",
+    "@marketplace/contract-pricing/home": "0.0.1",
+    "@marketplace/contract-pricing/price-changes": "0.0.1",
+    "@marketplace/contract-pricing/price-floors": "0.0.1",
+    "@marketplace/contract-pricing/promotion-budgets": "0.0.1",
+    "@marketplace/contract-pricing/rebates": "0.0.1",
+    "@marketplace/contract-pricing/tiers": "0.0.1",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

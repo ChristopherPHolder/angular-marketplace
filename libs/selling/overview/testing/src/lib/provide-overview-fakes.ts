@@ -4,6 +4,8 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -40,12 +42,26 @@ export function provideOverviewFakes(
   seed: OverviewSeed = {},
 ): EnvironmentProviders {
   return makeEnvironmentProviders([
-    provideMarket({ market: 'wheels', name: 'Wheels' }),
+    provideMarket({
+      market: 'wheels',
+      name: 'Wheels',
+      modules: [
+        'selling/editor',
+        'selling/inventory',
+        'selling/offers-received',
+        'selling/returns-received',
+        'selling/sales',
+        'search/wanted',
+      ],
+    }),
     provideSignedInUser({
       id: 'demo:1',
       name: 'Ada Buyer',
+      organization: 'Corner Shop',
       permissions: ['selling.overview.view', 'selling.overview.manage'],
     }),
+    provideActionsFake(),
+    provideApiClientFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {
@@ -57,9 +73,9 @@ export function provideOverviewFakes(
       } satisfies LayoutRegistry,
     },
     provideOrderRepositoryFake(),
-    provideListingRepositoryFake(),
     provideShipmentRepositoryFake(),
     provideClaimRepositoryFake(),
+    provideListingRepositoryFake(),
     provideOfferRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(OrderRepositoryFake).setOrders(seed.orders ?? orderMother.list(5));

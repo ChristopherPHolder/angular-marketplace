@@ -1,0 +1,23 @@
+@if (catalogs.hasValue()) {
+  @if (!catalogs.value().items.length) {
+    <ds-empty-state [heading]="'No draft is open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-catalog-row
+        *coreEach="let catalog of catalogs.value().items"
+        [catalog]="catalog"
+        [link]="'contract-pricing/catalogs/assigned-catalog/' + catalog.id"
+      />
+    </core-arrangement>
+  }
+} @else if (catalogs.error()) {
+  <core-error-message
+    message="We couldn’t load the catalogs"
+    (retry)="catalogs.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

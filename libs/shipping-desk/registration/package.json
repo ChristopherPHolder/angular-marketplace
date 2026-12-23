@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/shipping-desk/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/shipping-desk/carrier-claims": "0.0.1",
+    "@marketplace/shipping-desk/carriers": "0.0.1",
+    "@marketplace/shipping-desk/checkout-options": "0.0.1",
+    "@marketplace/shipping-desk/customs-papers": "0.0.1",
+    "@marketplace/shipping-desk/freight": "0.0.1",
+    "@marketplace/shipping-desk/freight-audit": "0.0.1",
+    "@marketplace/shipping-desk/home": "0.0.1",
+    "@marketplace/shipping-desk/packaging": "0.0.1",
+    "@marketplace/shipping-desk/pickups": "0.0.1",
+    "@marketplace/shipping-desk/rate-cards": "0.0.1",
+    "@marketplace/shipping-desk/tracking": "0.0.1",
+    "@marketplace/shipping-desk/zones": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

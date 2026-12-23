@@ -74,6 +74,8 @@ function inOrder(entity, { sort = '', with: own = '' }) {
   const same = {
     date: "'2026-03-02T10:00:00Z'",
     number: '7',
+    percentage: '7',
+    rating: '4',
     money: "{ amount: 700, currency: 'EUR' }",
   }[field.kind];
   return [own, same && `${name}: ${same}`].filter(Boolean).join(', ');
@@ -231,15 +233,20 @@ export const collection = family((at, say) => {
     skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
-    proof: say.proof ?? `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
+    proof:
+      say.proof ??
+      `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
     tests: [
       ...(say.moreTests ?? []),
       ...(say.tests ?? [
         `  it('shows no more than the market wants', async () => {
     mount${at.name}({ options: { count: 2 } });
 
-    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
-    expect(screen.queryByText(${sampleTitle(`${entity.propertyName}Mother.list(3)[2]`, title)})).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = [...new Set(${entity.propertyName}Mother.list(4).map((one) => ${sampleTitle('one', title)}))];
+    const shown = () => names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });`,
         `  it('leaves the heading to a tab around it', async () => {
     mount${at.name}({ label: 'In a tab' });

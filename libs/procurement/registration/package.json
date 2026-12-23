@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/procurement/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/procurement/blanket-orders": "0.0.1",
+    "@marketplace/procurement/buyer-intake": "0.0.1",
+    "@marketplace/procurement/delivery-points": "0.0.1",
+    "@marketplace/procurement/goods-receipt": "0.0.1",
+    "@marketplace/procurement/guided-buying": "0.0.1",
+    "@marketplace/procurement/home": "0.0.1",
+    "@marketplace/procurement/hosted-catalogs": "0.0.1",
+    "@marketplace/procurement/invoice-matching": "0.0.1",
+    "@marketplace/procurement/punchout": "0.0.1",
+    "@marketplace/procurement/purchase-cards": "0.0.1",
+    "@marketplace/procurement/purchase-lists": "0.0.1",
+    "@marketplace/procurement/savings": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

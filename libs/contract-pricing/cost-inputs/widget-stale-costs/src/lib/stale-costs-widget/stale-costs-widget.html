@@ -1,0 +1,50 @@
+@if (supplierPrices.hasValue()) {
+  @if (!supplierPrices.value().items.length) {
+    <ds-empty-state [heading]="'All costs are fresh' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Supplier price' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Price of one' | text }}</th>
+            <th scope="col">{{ 'Updated' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of supplierPrices.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'contract-pricing/cost-inputs/cost-record/' + item.id
+                  "
+                  >{{ item | supplierPriceTitle }}</a
+                >
+              </th>
+              <td><entity-supplier-price-label [supplierPrice]="item" /></td>
+              <td>{{ item.price | money }}</td>
+              <td>
+                <time [attr.datetime]="item.updatedAt">{{
+                  item.updatedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (supplierPrices.error()) {
+  <core-error-message
+    message="We couldn’t load the supplier prices"
+    (retry)="supplierPrices.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

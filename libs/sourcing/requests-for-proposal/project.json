@@ -1,0 +1,31 @@
+{
+  "name": "sourcing-requests-for-proposal",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sourcing/requests-for-proposal",
+  "prefix": "sourcing",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:sourcing"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/sourcing/requests-for-proposal/ng-package.json",
+        "tsConfig": "libs/sourcing/requests-for-proposal/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/sourcing/requests-for-proposal/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

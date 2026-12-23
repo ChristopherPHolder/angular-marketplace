@@ -1,0 +1,29 @@
+@if (rewards.hasValue()) {
+  @if (!rewards.value().items.length) {
+    <ds-empty-state [heading]="'No gift was chosen' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="tag" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ rewards.value().items[0] | rewardTitle }}</h2>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="
+            'rewards/gift-programs/gift-program/' + rewards.value().items[0].id
+          "
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (rewards.error()) {
+  <core-error-message
+    message="We couldn’t load the rewards"
+    (retry)="rewards.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

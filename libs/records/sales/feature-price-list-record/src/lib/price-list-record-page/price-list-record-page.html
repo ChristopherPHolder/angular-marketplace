@@ -1,0 +1,33 @@
+<core-page-layout page="records/sales/price-list-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/sales/price-lists">{{ 'Price lists' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading
+        [heading]="shown | priceListTitle"
+        intro="Price list"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-price-list-inspector
+        [priceList]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-price-list-label [priceList]="shown" />
+        <entity-price-list-highlight [priceList]="shown" />
+        <entity-price-list-card [priceList]="shown" />
+        <entity-price-list-tile [priceList]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

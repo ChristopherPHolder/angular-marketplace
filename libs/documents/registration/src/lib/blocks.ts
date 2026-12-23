@@ -283,6 +283,28 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgets: [],
+  widgets: [
+    {
+      name: 'documents/home/papers-to-sign',
+      label: 'Papers to sign',
+      module: 'documents/home',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'documents/contracts/contracts-that-end-soon',
+      label: 'Contracts that end soon',
+      module: 'documents/contracts',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'documents/signing/waiting-for-signature',
+      label: 'Waiting for signature',
+      module: 'documents/signing',
+      designs: [],
+      isForStaff: false,
+    },
+  ],
   widgetSettings: {},
 };

@@ -13,7 +13,6 @@ describe(BecomeAPartnerPage, () => {
     await screen.findByRole('heading', { name: 'In a few words' });
     await fillInForm({
       Name: 'Harbour',
-      Email: 'ada@harbour.example',
       City: 'Harbour',
       Country: 'Harbour',
       About: 'Close to the water, if possible',
@@ -22,11 +21,7 @@ describe(BecomeAPartnerPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({
-      Kind: 'Recommends us',
-      Level: 'Registered',
-      'Share of a sale': 5,
-    });
+    await fillInForm({ Kind: 'Recommends us', Level: 'Registered' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );
@@ -58,7 +53,6 @@ describe(BecomeAPartnerPage, () => {
     await screen.findByRole('heading', { name: 'In a few words' });
     await fillInForm({
       Name: 'Harbour',
-      Email: 'ada@harbour.example',
       City: 'Harbour',
       Country: 'Harbour',
       About: 'Close to the water, if possible',
@@ -67,11 +61,7 @@ describe(BecomeAPartnerPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({
-      Kind: 'Recommends us',
-      Level: 'Registered',
-      'Share of a sale': 5,
-    });
+    await fillInForm({ Kind: 'Recommends us', Level: 'Registered' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );
@@ -96,7 +86,6 @@ describe(BecomeAPartnerPage, () => {
     await screen.findByRole('heading', { name: 'In a few words' });
     await fillInForm({
       Name: 'Harbour',
-      Email: 'ada@harbour.example',
       City: 'Harbour',
       Country: 'Harbour',
       About: 'Close to the water, if possible',
@@ -105,11 +94,7 @@ describe(BecomeAPartnerPage, () => {
       await screen.findByRole('button', { name: 'Continue' }),
     );
     await screen.findByRole('heading', { name: 'The details' });
-    await fillInForm({
-      Kind: 'Recommends us',
-      Level: 'Registered',
-      'Share of a sale': 5,
-    });
+    await fillInForm({ Kind: 'Recommends us', Level: 'Registered' });
     await userEvent.click(
       await screen.findByRole('button', { name: 'Continue' }),
     );

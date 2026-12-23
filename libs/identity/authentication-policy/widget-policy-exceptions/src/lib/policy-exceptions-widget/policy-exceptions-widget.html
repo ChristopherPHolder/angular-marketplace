@@ -1,0 +1,50 @@
+@if (policies.hasValue()) {
+  @if (!policies.value().items.length) {
+    <ds-empty-state [heading]="'No exception' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Policy' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Area' | text }}</th>
+            <th scope="col">{{ 'Applies from' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of policies.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'identity/authentication-policy/sign-in-policy/' + item.id
+                  "
+                  >{{ item | policyTitle }}</a
+                >
+              </th>
+              <td><entity-policy-label [policy]="item" /></td>
+              <td>{{ item.area | choice: areaOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.effectiveAt">{{
+                  item.effectiveAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (policies.error()) {
+  <core-error-message
+    message="We couldn’t load the policies"
+    (retry)="policies.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

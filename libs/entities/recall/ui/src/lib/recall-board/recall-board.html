@@ -18,7 +18,9 @@
                 <span>{{ one | recallTitle }}</span>
               }
             </strong>
-            <span class="amount">{{ one.sold | number }}</span>
+            @if (one.sold !== undefined) {
+              <span class="amount">{{ one.sold | number }}</span>
+            }
             <span class="muted"
               >{{ 'Risk' | text }}:
               {{ words(RECALL_RISK_OPTIONS, one.risk) | text }}</span

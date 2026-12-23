@@ -1,0 +1,23 @@
+@if (campaigns.hasValue()) {
+  @if (!campaigns.value().items.length) {
+    <ds-empty-state [heading]="'No journey is running' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-campaign-card
+        *coreEach="let campaign of campaigns.value().items"
+        [campaign]="campaign"
+        [link]="'personalization/journeys-onsite/onsite-journey/' + campaign.id"
+      />
+    </core-arrangement>
+  }
+} @else if (campaigns.error()) {
+  <core-error-message
+    message="We couldn’t load the campaigns"
+    (retry)="campaigns.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

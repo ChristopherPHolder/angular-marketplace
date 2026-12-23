@@ -1,0 +1,25 @@
+@if (sourceConnections.hasValue()) {
+  @if (!sourceConnections.value().items.length) {
+    <ds-empty-state [heading]="'Every provider answers' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-source-connection-row
+        *coreEach="let sourceConnection of sourceConnections.value().items"
+        [sourceConnection]="sourceConnection"
+        [link]="
+          'identity/single-sign-on/identity-provider/' + sourceConnection.id
+        "
+      />
+    </core-arrangement>
+  }
+} @else if (sourceConnections.error()) {
+  <core-error-message
+    message="We couldn’t load the connected sources"
+    (retry)="sourceConnections.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

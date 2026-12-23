@@ -1,0 +1,5 @@
+# fulfilment-nodes-widget-capacity-today
+
+Decide where each order ships from and see it arrive (nodes). The "capacity today" widget.
+
+<!-- origin:generated. Without this line the generator leaves the code alone. -->

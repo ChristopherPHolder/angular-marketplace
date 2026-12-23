@@ -26,7 +26,7 @@ export function createDemoRecallSource(
   const settle = (item: RecallRecord): Recall => ({
     ...item,
     itemName: demo.nameOf('item', item.itemId),
-    ownerName: demo.nameOf('user', item.ownerId),
+    ownerName: item.ownerId ? demo.nameOf('user', item.ownerId) : undefined,
     startedAt:
       item.startedAt ?? (item.status === 'open' ? demo.at(0) : undefined),
   });

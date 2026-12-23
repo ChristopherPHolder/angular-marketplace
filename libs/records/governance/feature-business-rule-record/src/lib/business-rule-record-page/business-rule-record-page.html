@@ -1,0 +1,32 @@
+<core-page-layout page="records/governance/business-rule-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/governance/business-rules">{{
+      'Rules' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | businessRuleTitle" intro="Rule" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-business-rule-inspector
+        [businessRule]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-business-rule-label [businessRule]="shown" />
+        <entity-business-rule-highlight [businessRule]="shown" />
+        <entity-business-rule-card [businessRule]="shown" />
+        <entity-business-rule-tile [businessRule]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

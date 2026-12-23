@@ -33,6 +33,7 @@ const KINDS = [
   [/^fields\//, './fields/index.mjs'],
   [/^entities\//, './entities/index.mjs'],
   [/^sources\//, './sources/index.mjs'],
+  [/^records\//, './records/index.mjs'],
   [/^/, './areas/index.mjs'],
 ];
 

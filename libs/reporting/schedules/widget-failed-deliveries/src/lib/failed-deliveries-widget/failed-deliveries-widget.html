@@ -1,0 +1,42 @@
+@if (notifications.hasValue()) {
+  @if (!notifications.value().items.length) {
+    <ds-empty-state [heading]="'Every delivery arrived' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Notification' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Tone' | text }}</th>
+            <th scope="col">{{ 'Sent' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of notifications.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | notificationTitle }}</th>
+              <td><entity-notification-label [notification]="item" /></td>
+              <td>{{ item.tone | choice: toneOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.sentAt">{{
+                  item.sentAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (notifications.error()) {
+  <core-error-message
+    message="We couldn’t load the notifications"
+    (retry)="notifications.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

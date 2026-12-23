@@ -19,7 +19,6 @@ import {
   MarketRepository,
 } from '@marketplace/entities/market/data-access';
 import { Market, MarketDraft } from '@marketplace/entities/market/model';
-import { MarketsStore } from '@marketplace/studio/markets/data-access';
 
 /** Where a market lives. */
 @Service()
@@ -28,7 +27,6 @@ export class WebAddressesStore {
   private readonly repository = inject(MarketRepository);
   private readonly api = inject(ApiClient);
   private readonly marketStore = inject(MarketStore);
-  private readonly marketsStore = inject(MarketsStore);
   private readonly version = signal(0);
 
   /** Markets, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -68,7 +66,7 @@ export class WebAddressesStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

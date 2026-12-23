@@ -1,0 +1,31 @@
+{
+  "name": "sustainability-offsets",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sustainability/offsets",
+  "prefix": "sustainability",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:sustainability"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/sustainability/offsets/ng-package.json",
+        "tsConfig": "libs/sustainability/offsets/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/sustainability/offsets/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

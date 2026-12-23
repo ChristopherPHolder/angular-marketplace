@@ -1,0 +1,30 @@
+<core-page-layout page="records/governance/case-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/governance/cases">{{ 'Cases' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | caseTitle" intro="Case" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-case-inspector
+        [case]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-case-label [case]="shown" />
+        <entity-case-highlight [case]="shown" />
+        <entity-case-card [case]="shown" />
+        <entity-case-tile [case]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

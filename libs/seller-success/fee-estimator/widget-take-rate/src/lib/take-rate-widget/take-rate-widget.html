@@ -1,0 +1,46 @@
+@if (categories.hasValue()) {
+  @if (!categories.value().items.length) {
+    <ds-empty-state [heading]="'No category is shown' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Category' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Listings' | text }}</th>
+            <th scope="col">{{ 'On the home page' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of categories.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'seller-success/fee-estimator/fee-schedule/' + item.id
+                  "
+                  >{{ item | categoryTitle }}</a
+                >
+              </th>
+              <td><entity-category-label [category]="item" /></td>
+              <td>{{ item.listings | number }}</td>
+              <td>{{ (item.featured ? 'Yes' : 'No') | text }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (categories.error()) {
+  <core-error-message
+    message="We couldn’t load the categories"
+    (retry)="categories.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

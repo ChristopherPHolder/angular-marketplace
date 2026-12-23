@@ -1,0 +1,42 @@
+@if (suppliers.hasValue()) {
+  @if (!suppliers.value().items.length) {
+    <ds-empty-state [heading]="'No lead time is known' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Supplier' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Smallest order' | text }}</th>
+            <th scope="col">{{ 'Supplier since' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of suppliers.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | supplierTitle }}</th>
+              <td><entity-supplier-label [supplier]="item" /></td>
+              <td>{{ item.minimumOrder | money }}</td>
+              <td>
+                <time [attr.datetime]="item.since">{{
+                  item.since | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (suppliers.error()) {
+  <core-error-message
+    message="We couldn’t load the suppliers"
+    (retry)="suppliers.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

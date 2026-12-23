@@ -1,0 +1,23 @@
+@if (items.hasValue()) {
+  @if (!items.value().items.length) {
+    <ds-empty-state [heading]="'Every part can be sold' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-item-row
+        *coreEach="let item of items.value().items"
+        [item]="item"
+        [link]="'quoting/bundles/quote-bundle/' + item.id"
+      />
+    </core-arrangement>
+  }
+} @else if (items.error()) {
+  <core-error-message
+    message="We couldn’t load the items"
+    (retry)="items.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

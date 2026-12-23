@@ -1,0 +1,35 @@
+<core-page-layout page="records/money/bank-transaction-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/money/bank-transactions">{{
+      'Bank movements' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading
+        [heading]="shown | bankTransactionTitle"
+        intro="Bank movement"
+      />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-bank-transaction-inspector
+        [bankTransaction]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-bank-transaction-label [bankTransaction]="shown" />
+        <entity-bank-transaction-highlight [bankTransaction]="shown" />
+        <entity-bank-transaction-card [bankTransaction]="shown" />
+        <entity-bank-transaction-tile [bankTransaction]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

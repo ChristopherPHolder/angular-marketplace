@@ -1,0 +1,28 @@
+@if (plans.hasValue()) {
+  @if (!plans.value().items.length) {
+    <ds-empty-state [heading]="'No service is offered' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="tag" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ plans.value().items[0] | planTitle }}</h2>
+        <p>{{ plans.value().items[0].summary }}</p>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'field-service/service-catalog'"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (plans.error()) {
+  <core-error-message
+    message="We couldn’t load the plans"
+    (retry)="plans.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

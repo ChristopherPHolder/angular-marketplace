@@ -1,0 +1,53 @@
+@if (incidents.hasValue()) {
+  @if (!incidents.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing keeps coming back' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Incident' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'How bad' | text }}</th>
+            <th scope="col">{{ 'Started' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of incidents.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'quality/nonconformities/nonconformity/' + item.id
+                  "
+                  >{{ item | incidentTitle }}</a
+                >
+              </th>
+              <td><entity-incident-label [incident]="item" /></td>
+              <td>{{ item.severity | choice: severityOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.startedAt">{{
+                  item.startedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (incidents.error()) {
+  <core-error-message
+    message="We couldn’t load the incidents"
+    (retry)="incidents.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

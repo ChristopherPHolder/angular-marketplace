@@ -1,0 +1,29 @@
+<core-page-layout page="records/technology/api-key-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/technology/api-keys">{{ 'API keys' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | apiKeyTitle" intro="API key" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-api-key-inspector
+        [apiKey]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-api-key-label [apiKey]="shown" />
+        <entity-api-key-highlight [apiKey]="shown" />
+        <entity-api-key-card [apiKey]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

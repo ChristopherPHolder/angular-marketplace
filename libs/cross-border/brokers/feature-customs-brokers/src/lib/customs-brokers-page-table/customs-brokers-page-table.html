@@ -34,7 +34,11 @@
             <entity-partner-label [partner]="partner" />
           </td>
           <td [attr.data-label]="'Earned' | text" data-numeric>
-            {{ partner.earned | money }}
+            @if (partner.earned !== undefined) {
+              {{ partner.earned | money }}
+            } @else {
+              –
+            }
           </td>
           <td [attr.data-label]="'Kind' | text">
             {{ partner.kind | choice: kindOptions }}

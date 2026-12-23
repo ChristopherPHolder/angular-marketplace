@@ -780,6 +780,8 @@ export function planLibraries() {
             ...rules,
             ...entities('ui'),
             ...entities('model'),
+            // A records explorer loads each kind of thing on its own page.
+            ...(area.records ? entities('data-access') : []),
             core('localization', 'ui'),
             core('layout', 'ui'),
             core('seo', 'data-access'),
@@ -1028,6 +1030,8 @@ export function planLibraries() {
         ...rules,
         // For what isn't about one of its entities, such as settings.
         core('api', 'testing'),
+        // Code by hand may run actions.
+        core('actions', 'testing'),
         ...((domain.core ?? []).includes('authentication')
           ? [core('authentication', 'testing')]
           : []),

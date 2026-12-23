@@ -258,3 +258,555 @@ saleroom/catalogs: catalog preview = collection
 saleroom/bidders: bidders to approve = collection
 saleroom/live: live sale = spotlight
 saleroom/settlement: sale total = ranking
+trust-safety/home: urgent cases = collection, queue age = collection, repeat offenders = ranking
+trust-safety/notices: deadlines = collection, trusted flaggers = ranking, pending replies = collection
+trust-safety/statements-of-reasons: unsent statements = collection, automated share = match, appeal rate = chart
+trust-safety/appeals: appeals waiting = collection, overturned share = goal, oldest appeal = collection
+trust-safety/trader-checks: incomplete traders = collection, expiring proof = collection, checks today = goal
+trust-safety/listing-screening: held listings = collection, false alarms = chart, new terms = collection
+trust-safety/counterfeits: fakes removed = collection, rights to verify = collection, hot brands = ranking
+trust-safety/product-recalls: buyers to tell = collection, listings pulled = ranking, new recalls = notice
+trust-safety/account-risk: risk spikes = collection, linked accounts = collection, blocked logins = collection
+trust-safety/review-integrity: bursts detected = chart, incentivised share = goal, waiting reviews = collection
+trust-safety/transparency: next report = collection, requests open = records, median action time = facts
+trust-safety/policy-lab: rules changing = collection, violations by rule = ranking, comments received = ranking
+commissions/home: earned today = chart, effective rate = facts, disputes open = collection
+commissions/schedules: unrated categories = collection, upcoming change = collection, average rate = records
+commissions/seller-plans: upgrades = chart, downgrade risk = collection, plan revenue = ranking
+commissions/listing-fees: fees today = ranking, free allowance = match, unpaid fees = collection
+commissions/incentive-offers: cost this month = ranking, expiring waivers = collection, activation = goal
+commissions/seller-invoices: cycle status = goal, unpaid invoices = collection, disputed lines = records
+commissions/payout-runs: next payout = collection, held amount = ranking, failed transfers = collection
+commissions/reserves-holds: negative balances = collection, release queue = collection, exposure = ranking
+commissions/reconciliation: difference today = facts, unmatched lines = collection, last file = collection
+commissions/tax-collection: due to authorities = ranking, missing tax ids = checklist, next filing = records
+commissions/negotiated-terms: terms expiring = collection, rate exceptions = records, approval queue = collection
+commissions/revenue-planning: forecast gap = collection, best scenario = ranking, driver changes = collection
+seller-relations/home: my sellers = collection, at-risk sellers = collection, new this month = collection
+seller-relations/recruitment: response rate = chart, hot prospects = collection, category gaps = ranking
+seller-relations/onboarding-program: stuck sellers = collection, days to first sale = chart, steps failing = collection
+seller-relations/applications-review: awaiting review = collection, approval rate = goal, missing answers = checklist
+seller-relations/account-reviews: reviews due = collection, open actions = collection, growth versus plan = facts
+seller-relations/assortment-gaps: unmet searches = ranking, biggest gap = collection, gaps closed = goal
+seller-relations/announcements-desk: unread bulletins = records, next send = collection, feedback received = ranking
+seller-relations/seller-tiers: promoted sellers = collection, about to drop = collection, benefit cost = ranking
+seller-relations/interventions: follow-ups due = collection, improved sellers = goal, repeat warnings = ranking
+seller-relations/seller-surveys: sentiment score = match, top requests = ranking, ideas planned = records
+seller-relations/managed-services: popular services = ranking, provider ratings = collection, requests waiting = collection
+seller-relations/expansion: ready sellers = collection, blocked expansions = collection, new revenue = chart
+integrations/home: failing now = collection, sync volume = ranking, expiring credentials = records
+integrations/connector-catalog: new connectors = collection, most used = collection, deprecated = collection
+integrations/sync-jobs: running now = collection, next run = collection, slowest job = ranking
+integrations/field-mappings: unmapped fields = checklist, broken mappings = collection, last change = collection
+integrations/error-queue: queue depth = ranking, oldest error = collection, error spike = chart
+integrations/erp: unposted orders = collection, last posting = collection, mismatched totals = facts
+integrations/edi: unacknowledged = collection, rejected messages = records, partner status = collection
+integrations/files: missing file = notice, late arrivals = records, file size alert = chart
+integrations/events-stream: lagging consumers = collection, events per minute = chart, dead letters = collection
+integrations/api-usage: top consumer = ranking, near quota = collection, error share = ranking
+integrations/environments: drift found = checklist, pending promotion = collection, last release = collection
+integrations/monitoring: open alerts = collection, uptime today = match, on call = records
+identity/home: sign-ins today = chart, locked accounts = collection, dormant accounts = collection
+identity/single-sign-on: failing provider = collection, certificate expiry = records, fallback use = facts
+identity/provisioning: pending changes = collection, orphan accounts = collection, last sync = collection
+identity/role-catalog: unused permissions = checklist, wide roles = collection, recent changes = collection
+identity/access-requests: waiting on me = collection, expiring grants = collection, my access = collection
+identity/access-reviews: reviews overdue = collection, items left = goal, risky grants = collection
+identity/separation-of-duties: open conflicts = collection, exceptions ending = collection, top conflict = ranking
+identity/sessions: concurrent now = chart, odd locations = records, long sessions = collection
+identity/authentication-policy: without second factor = collection, blocked attempts = chart, policy exceptions = collection
+identity/service-accounts: secrets ageing = collection, unowned accounts = collection, last used = collection
+identity/delegated-admin: companies without admin = collection, recent appointments = collection, admin actions = ranking
+identity/activity-trail: sensitive actions = records, after hours = chart, export status = goal
+reporting/home: favourite reports = collection, shared with me = collection, broken reports = collection
+reporting/builder: preview rows = records, query cost = match, field suggestions = collection
+reporting/dashboards-studio: my dashboard = collection, stale tiles = collection, most viewed = ranking
+reporting/schedules: next delivery = collection, failed deliveries = collection, recipient count = ranking
+reporting/data-exports: ready downloads = collection, running exports = collection, large exports = records
+reporting/data-sources: out of date = collection, row counts = ranking, sensitive columns = checklist
+reporting/metric-definitions: disputed figures = collection, owners missing = collection, new figures = collection
+reporting/targets: off track = collection, nearly there = collection, owner list = ranking
+reporting/alerts-on-data: fired today = collection, noisy alerts = ranking, muted = collection
+reporting/commentary: unanswered = collection, latest notes = collection, mentions of me = notice
+reporting/statements-pack: missing sections = checklist, due date = collection, reviewers = records
+reporting/access-to-data: who can see = collection, external shares = records, access changes = collection
+personalization/home: lift today = chart, traffic covered = match, conflicts = collection
+personalization/audiences: growing audiences = collection, overlap = ranking, empty audiences = collection
+personalization/signals: strongest signal = ranking, missing data = checklist, consent share = facts
+personalization/content-targeting: winning variant = collection, unseen variants = collection, expiring targets = collection
+personalization/recommendation-models: click rate = chart, cold items = collection, strategy mix = ranking
+personalization/affinities: rising interests = collection, fading interests = chart, cross sell = records
+personalization/journeys-onsite: drop-off step = ranking, people inside = collection, journey revenue = ranking
+personalization/triggered-messages: sent today = ranking, fatigue risk = collection, top trigger = collection
+personalization/consent-preferences: opt-in trend = chart, purposes missing = checklist, expiring consent = explainer
+personalization/a-b-tests: significant results = collection, running tests = collection, sample progress = goal
+personalization/personal-offers: redeemed today = ranking, spend left = facts, best segment = collection
+personalization/profiles: known share = goal, duplicate profiles = collection, recent merges = collection
+marketing/campaigns: campaign result = ranking
+company-site/investors: share price = ranking
+live/results: show sales = ranking
+rentals/fleet-of-assets: most rented = ranking
+rentals/damage: repair time = ranking
+rentals/deposits: held total = ranking
+rentals/late-returns: fees earned = ranking
+rentals/delivery-runs: distance today = ranking
+rentals/long-term: monthly billing = ranking
+helpdesk/queues: overflow = ranking
+helpdesk/agents: resolved today = ranking
+helpdesk/knowledge: top searches = ranking
+helpdesk/calls: average talk = ranking
+helpdesk/satisfaction: score today = ranking, comment themes = ranking
+helpdesk/escalations: time open = ranking
+helpdesk/desk-settings: form drop-off = ranking
+projects/boards: cycle time = ranking
+projects/resources: free capacity = ranking
+projects/time-on-projects: top projects = ranking
+projects/change-requests: cost added = ranking, time added = ranking
+projects/project-budgets: commitments = ranking
+projects/templates: average duration = ranking
+projects/lessons: themes = ranking
+planning/demand: overrides = ranking
+planning/supply: cover in weeks = ranking
+planning/open-to-buy: committed = ranking
+planning/markdowns: margin given = ranking
+planning/capacity: space left = ranking
+planning/supplier-collaboration: lead time shifts = ranking
+facilities/preventive: next month load = ranking
+facilities/contractors: response time = ranking
+facilities/spaces: crowded floors = ranking
+facilities/energy: cost forecast = ranking
+facilities/safety-walks: repeat issues = ranking
+facilities/spare-supplies: monthly spend = ranking
+facilities/building-incidents: near misses = ranking
+quality/home: severity mix = ranking
+quality/nonconformities: cost of quality = ranking, top defect = ranking
+quality/corrective-actions: owners = ranking
+quality/lab-tests: lab turnaround = ranking
+quality/standards: owners = ranking
+quality/complaint-analysis: rising complaints = ranking
+quality/batch-tracing: traced units = ranking
+sustainability/emissions: largest source = ranking, year to date = ranking
+sustainability/packaging-footprint: recyclable share = ranking
+sustainability/circular: resale value = ranking
+sustainability/offsets: balance left = ranking, project mix = ranking
+sustainability/low-impact-delivery: saved emissions = ranking
+sustainability/waste: cost of waste = ranking
+sustainability/disclosures: assurance state = ranking
+treasury/home: cash today = ranking
+treasury/cash-forecast: inflows = ranking
+treasury/payment-approvals: batch total = ranking
+treasury/credit-risk: overdue exposure = ranking
+treasury/chargebacks: at-risk amount = ranking
+treasury/payment-providers: decline rate = ranking
+treasury/loans: headroom = ranking
+treasury/guarantees: committed amount = ranking
+treasury/currency-conversion: spread paid = ranking
+field-service/dispatch: travel time = ranking
+field-service/technicians: ratings = ranking
+field-service/service-catalog: duration accuracy = ranking
+field-service/parts-on-van: parts used = ranking
+field-service/visit-payments: taken today = ranking
+field-service/remote-help: session length = ranking
+learning/paths: path progress = goal
+rentals/handovers: photos missing = goal
+helpdesk/sla: attainment today = goal
+helpdesk/live-chat: chats active = goal
+helpdesk/problem-records: fix status = goal
+projects/milestones: completed = goal
+projects/time-on-projects: budget of hours = goal
+projects/project-budgets: remaining = goal
+planning/open-to-buy: left to spend = goal
+facilities/equipment: downtime = goal
+quality/authentication-lab: turnaround = goal
+sustainability/home: goal gap = goal
+sustainability/circular: items diverted = goal
+sustainability/supplier-footprint: improved = goal
+treasury/collections-agency: recovered = goal
+treasury/chargebacks: ratio alert = goal
+treasury/fraud-payments: loss rate = goal
+field-service/service-contracts: visits left = goal
+field-service/quotes-on-site: acceptance = goal
+merchandising/home: slots empty = collection, today's launches = collection, underperformers = ranking
+merchandising/category-curation: pinned items = collection, dead ends = collection, conversion by rank = chart
+merchandising/ranking-rules: active boosts = collection, clashing rules = ranking, biggest mover = spotlight
+merchandising/synonyms: no results today = collection, new terms = collection, helpful synonyms = ranking
+merchandising/collections-planning: thin collections = collection, sold-out share = goal
+merchandising/assortment: range health = ranking, gaps = collection, long tail = ranking
+merchandising/visual: top image = spotlight, spots missing = collection, fresh looks = collection
+merchandising/slots: unsold slots = collection, yield today = goal
+merchandising/cross-sell: suggested pairs = collection, attach rate = goal, stale pairs = collection
+merchandising/labels-badges: over-badged = ranking, expiring badges = collection, click uplift = chart
+merchandising/brand-stores: brand visits = ranking, followers gained = goal, stale stores = collection
+merchandising/launch-control: waiting visitors = notice, stock for launch = collection
+rules-engine/home: recently changed = collection, errors in rules = collection, evaluations today = ranking
+rules-engine/fact-models: unused facts = collection, missing values = ranking, schema changes = collection
+rules-engine/simulation: changed outcomes = ranking, run time = collection, coverage = goal
+rules-engine/rule-approvals: waiting for me = collection, stale reviews = collection, rejected changes = collection
+rules-engine/rule-releases: live version = spotlight, failed checks = ranking
+rules-engine/eligibility: refused today = collection, borderline cases = collection, rule reach = chart
+rules-engine/fees-rules: applied today = collection, complaints = notice, stacked charges = collection
+rules-engine/limits: limits hit = ranking, bot suspicion = collection, top item = spotlight
+rules-engine/routing-rules: misrouted = collection, rule order = collection, queue share = ranking
+rules-engine/notifications-logic: muted by rule = collection, duplicate risk = ranking, channel mix = ranking
+rules-engine/rule-library: popular templates = ranking, new this month = collection, outdated copies = collection
+rules-engine/decision-log: unexpected results = collection, slow rules = chart, traces stored = goal
+rewards/home: points liability = ranking, active members = goal, redemptions today = ranking
+rewards/earning-rules: cost of points = chart, top action = spotlight, upcoming bonus = collection
+rewards/catalog-of-rewards: most wanted = collection, stock of rewards = collection, new rewards = collection
+rewards/redemptions: pending = collection, unusual activity = notice, average value = ranking
+rewards/tiers-program: near next level = collection, downgrades = collection, perk use = ranking
+rewards/challenges: joined today = ranking, completions = goal
+rewards/referral-program: top advocates = collection, pending rewards = collection, fraud flags = collection
+rewards/partner-rewards: points in = ranking, points out = collection, due amount = ranking
+rewards/store-credit: unused credit = ranking, issued today = collection, breakage = goal
+rewards/gift-programs: unopened gifts = collection, budget used = goal, popular choice = spotlight
+rewards/birthdays: celebrating today = collection, redeemed = goal, cost = ranking
+rewards/program-terms: unaccepted = collection, complaints = notice
+fulfilment/home: at-risk orders = collection, backlog = ranking
+fulfilment/sourcing-rules: split rate = goal, top source = ranking, fallbacks today = collection
+fulfilment/nodes: capacity today = ranking, full locations = collection, opening hours = collection
+fulfilment/availability-promise: low availability = collection, broken promises = collection
+fulfilment/splits: parcels per order = ranking, avoidable splits = collection, waiting lines = collection
+fulfilment/backorders: oldest backorder = spotlight, incoming stock = collection, customers to tell = collection
+fulfilment/preorders: units reserved = goal, allocation gap = collection
+fulfilment/store-fulfilment: waiting in store = collection, pick time = ranking, rejected share = goal
+fulfilment/dropship: unacknowledged = collection, supplier delay = ranking, tracking gaps = notice
+fulfilment/exceptions: new exceptions = collection, oldest open = spotlight, cause of the day = ranking
+fulfilment/pickup-network: nearest point = collection, shelf space = ranking, expiring holds = collection
+fulfilment/peak-readiness: forecast load = chart, open actions = collection, capacity gap = goal
+returns-center/home: returns today = collection, awaiting decision = collection, refund backlog = ranking
+returns-center/policies: exceptions made = collection, window length = spotlight, policy gaps = collection
+returns-center/reasons: top reason = ranking, rising reason = chart, product hotspots = collection
+returns-center/labels: labels this week = collection, cost per return = ranking, unused spend = ranking
+returns-center/receiving: unmatched parcels = collection, dock queue = collection
+returns-center/inspection: to inspect = collection, disposal share = goal, inspector pace = goal
+returns-center/refund-decisions: refunds waiting = collection, auto refund share = goal, large refunds = collection
+returns-center/exchanges: kept revenue = ranking, popular swaps = ranking, stock for swaps = collection
+returns-center/disposition: recovery rate = goal, lots waiting = collection, write-off total = ranking
+returns-center/vendor-returns: credits due = collection, vendor disputes = collection, aging returns = collection
+returns-center/abuse-screening: high risk today = collection, pattern alerts = ranking, blocked returns = collection
+returns-center/drop-off: nearest drop-off = collection, bins full = collection, next collection = notice
+shipping-desk/home: in transit = collection, delivery problems = collection, labels to print = goal
+shipping-desk/carriers: best carrier = spotlight, service outages = collection
+shipping-desk/rate-cards: cheapest lane = collection, surcharges = ranking
+shipping-desk/checkout-options: chosen option = ranking, promise hit rate = ranking, free shipping gap = notice
+shipping-desk/zones: uncovered regions = collection, zone demand = chart, island surcharges = collection
+shipping-desk/packaging: void space = goal, box stock = collection, dimension gaps = collection
+shipping-desk/tracking: stuck parcels = collection, message opens = goal, exception feed = collection
+shipping-desk/carrier-claims: recovered money = ranking, open claims = collection
+shipping-desk/freight: awaiting quotes = collection, lane cost = ranking
+shipping-desk/freight-audit: overcharges found = collection, credits pending = collection, audit coverage = goal
+shipping-desk/pickups: parcels staged = collection, missed today = collection
+shipping-desk/customs-papers: held at border = collection, missing codes = collection, duty estimate = ranking
+cross-border/home: top destinations = ranking, readiness = goal, new restrictions = collection
+cross-border/duties: duty share = ranking, changed rates = collection, unclassified goods = collection
+cross-border/commodity-codes: to classify = collection, confidence = ranking, code changes = collection
+cross-border/restrictions: blocked orders = collection, affected listings = ranking
+cross-border/import-taxes: thresholds near = notice, unpaid tax = ranking
+cross-border/translations: missing languages = collection, review queue = collection, word budget = goal
+cross-border/local-payments: preferred method = ranking, declines abroad = collection, fee per method = ranking
+cross-border/brokers: shipments with broker = ranking, broker response = collection, fee total = ranking
+cross-border/trade-agreements: missing proofs = collection, saved duty = ranking
+cross-border/sizing-localization: wrong size returns = ranking, table gaps = collection, unit mismatch = collection
+cross-border/local-rules: open gaps = collection, rule owners = collection
+cross-border/exchange-risk: exposure today = ranking, rate alert = notice, hedged share = goal
+insurance/home: covers active = goal, premium today = ranking, claims open = collection
+insurance/products: best seller = spotlight, loss ratio = ranking, attach rate = ranking
+insurance/quotes: quotes open = collection, conversion today = goal, referrals = collection
+insurance/underwriting: waiting risks = collection, declined share = goal
+insurance/claims-handling: new losses = collection, reserve total = ranking, oldest claim = spotlight
+insurance/assessors: assessments due = collection, available assessors = collection, average estimate = ranking
+insurance/premiums: overdue premiums = collection, collected share = goal, refunds due = collection
+insurance/renewals-desk: retention = goal, price complaints = collection
+insurance/insurer-partners: capacity left = ranking, commission due = ranking
+insurance/fraud-screening: alerts today = collection, saved amount = goal, linked claims = ranking
+insurance/certificates-of-cover: unsent certificates = collection, downloads = collection, verification checks = ranking
+insurance/reserves: reserve change = ranking, shortfall risk = notice, large losses = collection
+procurement/home: waiting for me = collection
+procurement/home: my open purchases = collection
+procurement/home: buying shortcuts = checklist
+procurement/guided-buying: preferred choice = collection
+procurement/guided-buying: off-contract warning = notice
+procurement/guided-buying: guide finder = steps
+procurement/punchout: failed transfers = collection
+procurement/punchout: connected buyers = ranking
+procurement/punchout: last session = collection
+procurement/hosted-catalogs: catalogs to renew = collection
+procurement/hosted-catalogs: price changes = collection
+procurement/hosted-catalogs: upload state = ranking
+procurement/purchase-lists: my usual items = collection
+procurement/purchase-lists: list total = calculator
+procurement/purchase-lists: unavailable entries = collection
+procurement/blanket-orders: quantity left = goal
+procurement/blanket-orders: next call-off = progress
+procurement/blanket-orders: expiring blankets = collection
+procurement/goods-receipt: arriving today = collection
+procurement/goods-receipt: unconfirmed receipts = collection
+procurement/goods-receipt: damaged goods = steps
+procurement/invoice-matching: mismatch count = ranking
+procurement/invoice-matching: discount deadlines = progress
+procurement/invoice-matching: blocked value = ranking
+procurement/purchase-cards: card balance = goal
+procurement/purchase-cards: missing receipts = collection
+procurement/purchase-cards: declined payments = collection
+procurement/delivery-points: my delivery point = collection
+procurement/delivery-points: gate instructions = explainer
+procurement/delivery-points: next arrivals = ranking
+procurement/buyer-intake: request status = collection
+procurement/buyer-intake: stuck requests = collection
+procurement/buyer-intake: request types = records
+procurement/savings: savings this year = goal
+procurement/savings: target gap = goal
+procurement/savings: top categories = ranking
+sourcing/home: events closing soon = progress
+sourcing/home: unanswered suppliers = collection
+sourcing/home: my events = collection
+sourcing/requests-for-information: answers pending = collection
+sourcing/requests-for-information: top respondents = collection
+sourcing/requests-for-information: closing date = progress
+sourcing/requests-for-proposal: weighted ranking = records
+sourcing/requests-for-proposal: evaluator progress = goal
+sourcing/requests-for-proposal: clarification queue = collection
+sourcing/reverse-auctions: live lowest bid = collection
+sourcing/reverse-auctions: auction clock = progress
+sourcing/reverse-auctions: participants online = ranking
+sourcing/supplier-discovery: new candidates = collection
+sourcing/supplier-discovery: shortlist size = goal
+sourcing/supplier-discovery: regional spread = ranking
+sourcing/qualification: expiring certificates = collection
+sourcing/qualification: files to review = collection
+sourcing/qualification: approved share = goal
+sourcing/scorecards: lowest scores = collection
+sourcing/scorecards: score movement = ranking
+sourcing/scorecards: reviews due = collection
+sourcing/awards: awaiting sign-off = collection
+sourcing/awards: awarded value = goal
+sourcing/awards: unsuccessful bidders = collection
+sourcing/category-plans: plans due = progress
+sourcing/category-plans: category spend = ranking
+sourcing/category-plans: supplier concentration = steps
+sourcing/supplier-portal: unconfirmed orders = collection
+sourcing/supplier-portal: payment status = ranking
+sourcing/supplier-portal: document requests = checklist
+sourcing/supplier-changes: risky changes = notice
+sourcing/supplier-changes: pending verification = collection
+sourcing/supplier-changes: turnaround time = calculator
+sourcing/spend-analysis: maverick spend = goal
+sourcing/spend-analysis: top suppliers = collection
+sourcing/spend-analysis: classified share = ranking
+organization/home: members joining = collection
+organization/home: account health = ranking
+organization/home: setup steps = checklist
+organization/units: unit switcher = collection
+organization/units: units without approver = collection
+organization/units: unit spending = ranking
+organization/members: my colleagues = collection
+organization/members: inactive members = collection
+organization/members: invite status = ranking
+organization/roles: my permissions = collection
+organization/roles: roles without holders = collection
+organization/roles: risky combinations = explainer
+organization/approval-rules: who approves this = steps
+organization/approval-rules: rule conflicts = collection
+organization/approval-rules: slow approvals = collection
+organization/spending-limits: my remaining limit = goal
+organization/spending-limits: near the limit = collection
+organization/spending-limits: raise requests = notice
+organization/delegations: who covers for whom = collection
+organization/delegations: starting soon = collection
+organization/delegations: my delegation = checklist
+organization/payment-terms: credit left = goal
+organization/payment-terms: overdue total = ranking
+organization/payment-terms: next due date = progress
+organization/tax-exemptions: certificates expiring = collection
+organization/tax-exemptions: covered regions = ranking
+organization/tax-exemptions: review state = collection
+organization/account-contacts: my account manager = collection
+organization/account-contacts: escalation contact = explainer
+organization/account-contacts: open conversations = collection
+organization/standing-instructions: active instructions = collection
+organization/standing-instructions: unread changes = collection
+organization/standing-instructions: unit exceptions = records
+organization/account-documents: missing documents = checklist
+organization/account-documents: recently filed = collection
+organization/account-documents: signature requests = collection
+contract-pricing/home: lists going live = progress
+contract-pricing/home: margin warnings = notice
+contract-pricing/home: price list reach = ranking
+contract-pricing/tiers: next tier = records
+contract-pricing/tiers: tier revenue = ranking
+contract-pricing/tiers: unused tiers = collection
+contract-pricing/customer-prices: prices expiring = collection
+contract-pricing/customer-prices: below floor = collection
+contract-pricing/customer-prices: recent overrides = collection
+contract-pricing/catalogs: catalog preview = collection
+contract-pricing/catalogs: accounts without catalog = collection
+contract-pricing/catalogs: new items = collection
+contract-pricing/discount-agreements: agreements ending = collection
+contract-pricing/discount-agreements: discount earned = ranking
+contract-pricing/discount-agreements: pending amendments = collection
+contract-pricing/rebates: rebate progress = goal
+contract-pricing/rebates: accrued total = ranking
+contract-pricing/rebates: due settlements = progress
+contract-pricing/price-floors: blocked quotes = collection
+contract-pricing/price-floors: exceptions waiting = collection
+contract-pricing/price-floors: floor coverage = goal
+contract-pricing/price-changes: changes this week = collection
+contract-pricing/price-changes: affected accounts = collection
+contract-pricing/price-changes: rollback ready = checklist
+contract-pricing/currencies: rate movement = calculator
+contract-pricing/currencies: unpriced currencies = collection
+contract-pricing/currencies: next refresh = collection
+contract-pricing/cost-inputs: margin at risk = calculator
+contract-pricing/cost-inputs: stale costs = collection
+contract-pricing/cost-inputs: largest increases = collection
+contract-pricing/competitor-watch: cheaper elsewhere = collection
+contract-pricing/competitor-watch: position shift = collection
+contract-pricing/competitor-watch: watch coverage = goal
+contract-pricing/promotion-budgets: budget remaining = goal
+contract-pricing/promotion-budgets: overspend risk = collection
+contract-pricing/promotion-budgets: campaign split = ranking
+quoting/home: quotes expiring = progress
+quoting/home: my quotes = collection
+quoting/home: win rate = goal
+quoting/configurator: configuration check = checklist
+quoting/configurator: popular options = collection
+quoting/configurator: broken rules = collection
+quoting/templates: default template = collection
+quoting/templates: outdated clauses = collection
+quoting/templates: top templates = collection
+quoting/negotiations: awaiting our reply = collection
+quoting/negotiations: discount asked = calculator
+quoting/negotiations: deal temperature = ranking
+quoting/deal-desk: deals waiting = collection
+quoting/deal-desk: approval time = steps
+quoting/deal-desk: largest deals = collection
+quoting/bundles: best bundle = collection
+quoting/bundles: bundle savings = calculator
+quoting/bundles: missing stock = collection
+quoting/opportunities: closing this month = collection
+quoting/opportunities: stalled opportunities = collection
+quoting/opportunities: forecast value = ranking
+quoting/territories: my territory = collection
+quoting/territories: coverage gaps = collection
+quoting/territories: account count = ranking
+quoting/quotas: my attainment = goal
+quoting/quotas: team leaders = collection
+quoting/quotas: days remaining = progress
+quoting/incentives: earned so far = goal
+quoting/incentives: next threshold = records
+quoting/incentives: open disputes = collection
+quoting/renewals: renewals at risk = collection
+quoting/renewals: renewal value = ranking
+quoting/renewals: owner workload = ranking
+quoting/order-conversion: ready to convert = collection
+quoting/order-conversion: blocked conversions = notice
+quoting/order-conversion: converted today = collection
+recurring/home: recurring revenue = ranking
+recurring/home: new this week = collection
+recurring/home: churn today = collection
+recurring/plans: popular plan = collection
+recurring/plans: trial conversion = goal
+recurring/plans: plan margin = calculator
+recurring/usage: usage spikes = collection
+recurring/usage: unbilled usage = collection
+recurring/usage: meter status = ranking
+recurring/billing-runs: next run = progress
+recurring/billing-runs: invoices held = collection
+recurring/billing-runs: run duration = steps
+recurring/dunning: at-risk revenue = ranking
+recurring/dunning: retry queue = collection
+recurring/dunning: expiring cards = collection
+recurring/delivery-schedules: next boxes = progress
+recurring/delivery-schedules: packing demand = ranking
+recurring/delivery-schedules: paused schedules = collection
+recurring/boxes: swap deadline = progress
+recurring/boxes: stock for boxes = goal
+recurring/retention: save rate = goal
+recurring/retention: cancel reasons = records
+recurring/retention: offers running = collection
+recurring/entitlements: seats in use = goal
+recurring/entitlements: expiring access = collection
+recurring/entitlements: over-used = collection
+recurring/trials: trials ending = collection
+recurring/trials: activation rate = ranking
+recurring/trials: extension requests = notice
+recurring/memberships: member count = ranking
+recurring/memberships: benefit use = checklist
+recurring/memberships: renewals due = collection
+recurring/revenue-schedules: recognised this month = goal
+recurring/revenue-schedules: deferred balance = ranking
+recurring/revenue-schedules: unposted lines = collection
+seller-success/home: health score = goal
+seller-success/home: next best action = collection
+seller-success/home: policy news = explainer
+seller-success/account-health: standing = ranking
+seller-success/account-health: metric at risk = collection
+seller-success/account-health: appeal status = steps
+seller-success/service-levels: ship on time = goal
+seller-success/service-levels: response time = calculator
+seller-success/service-levels: cancellation rate = ranking
+seller-success/policy-center: unread policies = collection
+seller-success/policy-center: upcoming changes = progress
+seller-success/policy-center: my acknowledgements = checklist
+seller-success/verification: what is missing = checklist
+seller-success/verification: review time = steps
+seller-success/verification: payout hold = collection
+seller-success/permits: open categories = collection
+seller-success/permits: permits expiring = collection
+seller-success/permits: application state = ranking
+seller-success/listing-quality: worst listings = collection
+seller-success/listing-quality: score trend = ranking
+seller-success/listing-quality: quick fixes = checklist
+seller-success/growth-advisor: missed sales = collection
+seller-success/growth-advisor: demand near you = collection
+seller-success/growth-advisor: price advice = calculator
+seller-success/academy: recommended lesson = collection
+seller-success/academy: certificate progress = goal
+seller-success/academy: next webinar = collection
+seller-success/holidays: shop closed soon = notice
+seller-success/holidays: peak dates = records
+seller-success/holidays: affected orders = collection
+seller-success/seller-support: open cases = collection
+seller-success/seller-support: suggested answers = explainer
+seller-success/seller-support: callback slot = progress
+seller-success/fee-estimator: fee preview = calculator
+seller-success/fee-estimator: take rate = collection
+seller-success/fee-estimator: upcoming fee changes = explainer
+catalog-ops/home: batches running = collection
+catalog-ops/home: error rate = goal
+catalog-ops/home: products live = ranking
+catalog-ops/feeds: stale feeds = collection
+catalog-ops/feeds: last import = collection
+catalog-ops/feeds: rows rejected = ranking
+catalog-ops/matching: to review = collection
+catalog-ops/matching: confident matches = goal
+catalog-ops/matching: unmatched offers = collection
+catalog-ops/offers: winning offers = collection
+catalog-ops/offers: out of stock offers = collection
+catalog-ops/offers: price gaps = calculator
+catalog-ops/variants: broken families = collection
+catalog-ops/variants: missing sizes = ranking
+catalog-ops/variants: merge suggestions = steps
+catalog-ops/attribute-mapping: unmapped count = goal
+catalog-ops/attribute-mapping: new source values = collection
+catalog-ops/attribute-mapping: auto mapped = collection
+catalog-ops/media-intake: missing images = collection
+catalog-ops/media-intake: low resolution = collection
+catalog-ops/media-intake: background problems = checklist
+catalog-ops/content-enrichment: drafts to check = collection
+catalog-ops/content-enrichment: language gaps = ranking
+catalog-ops/content-enrichment: lift estimate = calculator
+catalog-ops/identifiers: duplicates found = collection
+catalog-ops/identifiers: invalid codes = notice
+catalog-ops/identifiers: free numbers = collection
+catalog-ops/brand-registry: my brands = collection
+catalog-ops/brand-registry: unauthorised sellers = collection
+catalog-ops/brand-registry: claim status = steps
+catalog-ops/lifecycle: ending soon = collection
+catalog-ops/lifecycle: stock of retiring = collection
+catalog-ops/lifecycle: successor gaps = checklist
+catalog-ops/validation-rules: noisiest rule = collection
+catalog-ops/validation-rules: blocked rows = ranking
+catalog-ops/validation-rules: draft rules = collection
+recurring/boxes: this month's box = collection

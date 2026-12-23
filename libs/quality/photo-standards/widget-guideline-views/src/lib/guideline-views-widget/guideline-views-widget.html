@@ -1,0 +1,25 @@
+@if (policies.hasValue()) {
+  @if (!policies.value().items.length) {
+    <ds-empty-state [heading]="'There is no guideline' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="file" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ policies.value().items[0] | policyTitle }}</h2>
+        <p>{{ policies.value().items[0].summary }}</p>
+
+        <a dsButton size="large" [coreMarketLink]="'quality/photo-standards'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (policies.error()) {
+  <core-error-message
+    message="We couldn’t load the policies"
+    (retry)="policies.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

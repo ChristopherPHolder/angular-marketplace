@@ -6,7 +6,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MediaStore } from '@marketplace/content/media/data-access';
 import {
   ApiClient,
   ListRequest,
@@ -50,7 +49,6 @@ export class EmailsStore {
   private readonly repository = inject(MessageTemplateRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly media = inject(MediaStore);
   private readonly version = signal(0);
 
   /** Messages, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -110,7 +108,7 @@ export class EmailsStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { SocialPostsStore } from '@marketplace/content/social-posts/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ArticleRepository } from '@marketplace/entities/article/data-access';
 import {
   ArticleRepositoryFake,
@@ -10,9 +9,7 @@ import { provideSocialPostsFakes } from './provide-social-posts-fakes';
 
 describe(provideSocialPostsFakes, () => {
   it('starts with a few articles', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideSocialPostsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideSocialPostsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(SocialPostsStore).list(),

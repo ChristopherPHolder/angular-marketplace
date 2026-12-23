@@ -1,0 +1,30 @@
+<core-page-layout page="records/outreach/goal-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/outreach/goals">{{ 'Goals' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | goalTitle" intro="Goal" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-goal-inspector
+        [goal]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-goal-label [goal]="shown" />
+        <entity-goal-highlight [goal]="shown" />
+        <entity-goal-card [goal]="shown" />
+        <entity-goal-tile [goal]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

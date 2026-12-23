@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/rules-engine/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/rules-engine/decision-log": "0.0.1",
+    "@marketplace/rules-engine/eligibility": "0.0.1",
+    "@marketplace/rules-engine/fact-models": "0.0.1",
+    "@marketplace/rules-engine/fees-rules": "0.0.1",
+    "@marketplace/rules-engine/home": "0.0.1",
+    "@marketplace/rules-engine/limits": "0.0.1",
+    "@marketplace/rules-engine/notifications-logic": "0.0.1",
+    "@marketplace/rules-engine/routing-rules": "0.0.1",
+    "@marketplace/rules-engine/rule-approvals": "0.0.1",
+    "@marketplace/rules-engine/rule-library": "0.0.1",
+    "@marketplace/rules-engine/rule-releases": "0.0.1",
+    "@marketplace/rules-engine/simulation": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

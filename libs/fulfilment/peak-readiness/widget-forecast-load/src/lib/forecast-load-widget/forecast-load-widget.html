@@ -1,0 +1,31 @@
+@if (plans.hasValue()) {
+  @if (!rows().length) {
+    <ds-empty-state [heading]="'No plans yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-line-chart
+      [label]="'Orders' | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="{ maximumFractionDigits: 1 }"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="figure.value | number: { maximumFractionDigits: 1 }"
+          [changeNote]="figure.label"
+        />
+      }
+    </ds-stat-group>
+  }
+} @else if (plans.error()) {
+  <core-error-message
+    message="We couldn’t load the plans"
+    (retry)="plans.reload()"
+  />
+} @else {
+  <ds-loading-state like="chart" [label]="'Loading' | text" />
+}

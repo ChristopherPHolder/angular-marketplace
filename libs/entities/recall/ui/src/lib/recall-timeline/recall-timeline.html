@@ -35,9 +35,11 @@
               >{{ 'What people get' | text }}:
               {{ words(RECALL_REMEDY_OPTIONS, one.remedy) | text }}</span
             >
-            <span class="muted"
-              >{{ 'Sold' | text }}: {{ one.sold | number }}</span
-            >
+            @if (one.sold !== undefined) {
+              <span class="muted"
+                >{{ 'Sold' | text }}: {{ one.sold | number }}</span
+              >
+            }
           </div>
         </li>
       }

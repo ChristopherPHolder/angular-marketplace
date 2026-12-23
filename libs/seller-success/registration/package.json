@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/seller-success/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/seller-success/academy": "0.0.1",
+    "@marketplace/seller-success/account-health": "0.0.1",
+    "@marketplace/seller-success/fee-estimator": "0.0.1",
+    "@marketplace/seller-success/growth-advisor": "0.0.1",
+    "@marketplace/seller-success/holidays": "0.0.1",
+    "@marketplace/seller-success/home": "0.0.1",
+    "@marketplace/seller-success/listing-quality": "0.0.1",
+    "@marketplace/seller-success/permits": "0.0.1",
+    "@marketplace/seller-success/policy-center": "0.0.1",
+    "@marketplace/seller-success/seller-support": "0.0.1",
+    "@marketplace/seller-success/service-levels": "0.0.1",
+    "@marketplace/seller-success/verification": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

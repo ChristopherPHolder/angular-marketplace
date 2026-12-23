@@ -1,0 +1,23 @@
+@if (policies.hasValue()) {
+  @if (!policies.value().items.length) {
+    <ds-empty-state [heading]="'No gaps are open' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-policy-row
+        *coreEach="let policy of policies.value().items"
+        [policy]="policy"
+        [link]="'cross-border/local-rules/local-selling-rule/' + policy.id"
+      />
+    </core-arrangement>
+  }
+} @else if (policies.error()) {
+  <core-error-message
+    message="We couldn’t load the policies"
+    (retry)="policies.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

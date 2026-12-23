@@ -1,0 +1,29 @@
+@if (orders.hasValue()) {
+  @if (!orders.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is on backorder' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="package" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ orders.value().items[0] | orderTitle }}</h2>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="
+            'fulfilment/backorders/backorder/' + orders.value().items[0].id
+          "
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (orders.error()) {
+  <core-error-message
+    message="We couldn’t load the orders"
+    (retry)="orders.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

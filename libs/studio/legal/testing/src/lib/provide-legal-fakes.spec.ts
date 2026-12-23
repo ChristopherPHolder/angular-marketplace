@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { MarketRepository } from '@marketplace/entities/market/data-access';
 import {
   MarketRepositoryFake,
@@ -10,9 +9,7 @@ import { provideLegalFakes } from './provide-legal-fakes';
 
 describe(provideLegalFakes, () => {
   it('starts with a few markets', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideLegalFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideLegalFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(LegalStore).list(),

@@ -1,0 +1,23 @@
+@if (claims.hasValue()) {
+  @if (!claims.value().items.length) {
+    <ds-empty-state [heading]="'Nothing is damaged' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-claim-row
+        *coreEach="let claim of claims.value().items"
+        [claim]="claim"
+        [link]="'rentals/damage/damage-report/' + claim.id"
+      />
+    </core-arrangement>
+  }
+} @else if (claims.error()) {
+  <core-error-message
+    message="We couldn’t load the claims"
+    (retry)="claims.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

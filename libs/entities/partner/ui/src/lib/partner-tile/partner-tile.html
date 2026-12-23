@@ -10,4 +10,7 @@
 } @else {
   <span>{{ partner() | partnerTitle }}</span>
 }
-<span class="main">{{ partner().earned | money }}</span>
+@let earnedValue = partner().earned;
+@if (earnedValue !== undefined) {
+  <span class="main">{{ earnedValue | money }}</span>
+}

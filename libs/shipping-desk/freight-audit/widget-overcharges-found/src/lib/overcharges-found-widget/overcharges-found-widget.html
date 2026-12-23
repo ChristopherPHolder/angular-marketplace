@@ -1,0 +1,47 @@
+@if (invoices.hasValue()) {
+  @if (!invoices.value().items.length) {
+    <ds-empty-state [heading]="'No overcharges found' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Invoice' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Before tax' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of invoices.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'shipping-desk/freight-audit/carrier-invoice-check/' +
+                    item.id
+                  "
+                  >{{ item | invoiceTitle }}</a
+                >
+              </th>
+              <td><entity-invoice-label [invoice]="item" /></td>
+              <td>{{ item.net | money }}</td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (invoices.error()) {
+  <core-error-message
+    message="We couldn’t load the invoices"
+    (retry)="invoices.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

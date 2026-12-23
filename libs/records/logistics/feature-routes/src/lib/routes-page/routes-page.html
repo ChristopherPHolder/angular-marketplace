@@ -1,0 +1,80 @@
+<core-page-layout page="records/logistics/routes">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Rounds"
+      intro="Every record of this kind: rounds."
+    />
+    <nav [attr.aria-label]="'Other records' | text">
+      <a coreMarketLink="records/logistics/shipments">{{
+        'Deliveries' | text
+      }}</a>
+      <a coreMarketLink="records/logistics/vehicles">{{ 'Vehicles' | text }}</a>
+      <a coreMarketLink="records/logistics/delivery-areas">{{
+        'Delivery areas' | text
+      }}</a>
+      <a coreMarketLink="records/logistics/carriers">{{ 'Carriers' | text }}</a>
+      <a coreMarketLink="records/logistics/stores">{{ 'Stores' | text }}</a>
+      <a coreMarketLink="records/logistics/tills">{{ 'Tills' | text }}</a>
+      <a coreMarketLink="records/logistics/rentals">{{ 'Rentals' | text }}</a>
+      <a coreMarketLink="records/logistics/repairs">{{ 'Repairs' | text }}</a>
+    </nav>
+    <core-list-toolbar
+      searchLabel="Search in rounds"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-route-ways
+          [routes]="found.items"
+          link="records/logistics/routes"
+          [editable]="canManage()"
+          (moved)="move($event.ids, $event.status)"
+        >
+          <ul>
+            @for (one of found.items; track one.id) {
+              <li>
+                <entity-route-row
+                  [route]="one"
+                  [link]="'records/logistics/routes/' + one.id"
+                />
+              </li>
+            }
+          </ul>
+        </entity-route-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          heading="Nothing here yet"
+          hint="Records show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the records"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

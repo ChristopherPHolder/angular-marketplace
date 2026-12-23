@@ -1,0 +1,30 @@
+<core-page-layout page="records/sales/booking-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/sales/bookings">{{ 'Bookings' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | bookingTitle" intro="Booking" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-booking-inspector
+        [booking]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-booking-label [booking]="shown" />
+        <entity-booking-highlight [booking]="shown" />
+        <entity-booking-card [booking]="shown" />
+        <entity-booking-tile [booking]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

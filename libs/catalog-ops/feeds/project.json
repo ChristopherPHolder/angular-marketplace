@@ -1,0 +1,31 @@
+{
+  "name": "catalog-ops-feeds",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/catalog-ops/feeds",
+  "prefix": "catalog-ops",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:catalog-ops"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/catalog-ops/feeds/ng-package.json",
+        "tsConfig": "libs/catalog-ops/feeds/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/catalog-ops/feeds/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

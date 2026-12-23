@@ -1,0 +1,31 @@
+{
+  "name": "merchandising-synonyms",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/merchandising/synonyms",
+  "prefix": "merchandising",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:merchandising"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/merchandising/synonyms/ng-package.json",
+        "tsConfig": "libs/merchandising/synonyms/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/merchandising/synonyms/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

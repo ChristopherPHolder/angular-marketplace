@@ -78,7 +78,8 @@ export function demoEntityFiles(name) {
   const defaults = fields
     .filter(
       ({ system, optional, name: field }) =>
-        system && !optional && !missing.includes(field),
+        // One that may be missing still starts with what `begin` says.
+        system && (!optional || field in begin) && !missing.includes(field),
     )
     .map(({ name: field, kind }) => {
       const code = begin[field] ?? NOTHING[kind];

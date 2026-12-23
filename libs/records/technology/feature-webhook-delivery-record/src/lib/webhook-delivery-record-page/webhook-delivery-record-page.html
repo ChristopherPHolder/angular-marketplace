@@ -1,0 +1,28 @@
+<core-page-layout page="records/technology/webhook-delivery-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/technology/webhook-deliveries">{{
+      'Messages' | text
+    }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading
+        [heading]="shown | webhookDeliveryTitle"
+        intro="Message"
+      />
+
+      <entity-webhook-delivery-inspector [webhookDelivery]="shown" />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-webhook-delivery-label [webhookDelivery]="shown" />
+        <entity-webhook-delivery-highlight [webhookDelivery]="shown" />
+        <entity-webhook-delivery-card [webhookDelivery]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

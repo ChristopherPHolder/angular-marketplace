@@ -1,0 +1,25 @@
+@if (messageTemplates.hasValue()) {
+  @if (!messageTemplates.value().items.length) {
+    <ds-empty-state [heading]="'No replies are written' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="mail" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ messageTemplates.value().items[0] | messageTemplateTitle }}</h2>
+        <p>{{ messageTemplates.value().items[0].preview }}</p>
+
+        <a dsButton size="large" [coreMarketLink]="'helpdesk/macros'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (messageTemplates.error()) {
+  <core-error-message
+    message="We couldn’t load the messages"
+    (retry)="messageTemplates.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

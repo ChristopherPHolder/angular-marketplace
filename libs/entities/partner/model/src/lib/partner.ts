@@ -17,16 +17,16 @@ export interface Partner {
   readonly level: PartnerLevel;
   readonly userId: string;
   readonly userName: string;
-  readonly email: string;
+  readonly email?: string;
   readonly website?: string;
   readonly city: string;
   readonly country: string;
   readonly about: string;
   /** From 0 to 100. */
-  readonly commission: number;
-  readonly orders: number;
-  readonly earned: Money;
-  readonly paid: Money;
+  readonly commission?: number;
+  readonly orders?: number;
+  readonly earned?: Money;
+  readonly paid?: Money;
   readonly joinedAt: string;
 }
 

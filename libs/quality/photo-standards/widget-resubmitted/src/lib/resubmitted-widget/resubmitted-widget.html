@@ -1,0 +1,23 @@
+@if (mediaAssets.hasValue()) {
+  @if (!mediaAssets.value().items.length) {
+    <ds-empty-state [heading]="'No photo is waiting' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="carousel" [label]="options.title | text">
+      <entity-media-asset-card
+        *coreEach="let mediaAsset of mediaAssets.value().items"
+        [mediaAsset]="mediaAsset"
+        [link]="'quality/photo-standards/photo-review/' + mediaAsset.id"
+      />
+    </core-arrangement>
+  }
+} @else if (mediaAssets.error()) {
+  <core-error-message
+    message="We couldn’t load the files"
+    (retry)="mediaAssets.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

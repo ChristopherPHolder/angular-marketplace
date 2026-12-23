@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { PrintStore } from '@marketplace/content/print/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { DocumentRepository } from '@marketplace/entities/document/data-access';
 import {
   DocumentRepositoryFake,
@@ -10,9 +9,7 @@ import { providePrintFakes } from './provide-print-fakes';
 
 describe(providePrintFakes, () => {
   it('starts with a few documents', async () => {
-    TestBed.configureTestingModule({
-      providers: [providePrintFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [providePrintFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(PrintStore).list(),

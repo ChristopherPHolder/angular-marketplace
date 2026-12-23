@@ -1,0 +1,26 @@
+@if (assets.hasValue()) {
+  @if (!assets.value().items.length) {
+    <ds-empty-state
+      [heading]="'Nothing is standing around' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement even [label]="options.title | text">
+      <entity-asset-card
+        *coreEach="let asset of assets.value().items"
+        [asset]="asset"
+        [link]="'rentals/fleet-of-assets/rentable-asset/' + asset.id"
+      />
+    </core-arrangement>
+  }
+} @else if (assets.error()) {
+  <core-error-message
+    message="We couldn’t load the things to lend"
+    (retry)="assets.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

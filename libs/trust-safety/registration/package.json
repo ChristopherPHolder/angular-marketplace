@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/trust-safety/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/trust-safety/account-risk": "0.0.1",
+    "@marketplace/trust-safety/appeals": "0.0.1",
+    "@marketplace/trust-safety/counterfeits": "0.0.1",
+    "@marketplace/trust-safety/home": "0.0.1",
+    "@marketplace/trust-safety/listing-screening": "0.0.1",
+    "@marketplace/trust-safety/notices": "0.0.1",
+    "@marketplace/trust-safety/policy-lab": "0.0.1",
+    "@marketplace/trust-safety/product-recalls": "0.0.1",
+    "@marketplace/trust-safety/review-integrity": "0.0.1",
+    "@marketplace/trust-safety/statements-of-reasons": "0.0.1",
+    "@marketplace/trust-safety/trader-checks": "0.0.1",
+    "@marketplace/trust-safety/transparency": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

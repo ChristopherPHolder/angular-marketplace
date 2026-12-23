@@ -453,4 +453,109 @@ export const venues: Words = {
   '{price} each': '{price} cada una',
   '“{title}” is in this hall at that time, or the crew has no time in between.':
     '«{title}» está en esta sala a esa hora, o el equipo no tiene tiempo entre medias.',
+  'The place is free again.': 'La plaza vuelve a estar libre.',
+  'This ticket was used or given back already':
+    'Esta entrada ya se usó o se devolvió',
+  'Crew briefing': 'Reunión del equipo',
+  'Crew plan': 'Plan del equipo',
+  'Who stands where and when, and which place is still free.':
+    'Quién está dónde y cuándo, y qué puesto sigue libre.',
+  'Entry gates': 'Puertas de acceso',
+  'How quickly people get in, and where they wait.':
+    'Lo rápido que entra la gente y dónde espera.',
+  'People inside': 'Personas dentro',
+  'Scan or type a code. It works without a connection too.':
+    'Escanea o escribe un código. También funciona sin conexión.',
+  'Ticket check': 'Control de entradas',
+  Exhibitor: 'Expositor',
+  Exhibitors: 'Expositores',
+  'Put stands on the floor and give them to companies.':
+    'Coloca stands en el plano y asígnalos a empresas.',
+  'Stand planner': 'Planificador de stands',
+  'The floor plan is saved.': 'El plano está guardado.',
+  'Who has a stand, what they ordered, and what they still owe.':
+    'Quién tiene stand, qué ha pedido y qué debe aún.',
+  'Invite guests': 'Invitar asistentes',
+  'Invite them': 'Invitarlos',
+  'New events show up here by themselves.':
+    'Los eventos nuevos aparecen aquí solos.',
+  'No events yet': 'Aún no hay eventos',
+  'Paste names, one for each line, or add them one by one.':
+    'Pega nombres, uno por línea, o añádelos uno a uno.',
+  'Places: highest first': 'Plazas: de más a menos',
+  'Resale up to: highest first': 'Reventa hasta: de más a menos',
+  'They are invited.': 'Están invitados.',
+  'Tickets per person: highest first': 'Entradas por persona: de más a menos',
+  'Who is invited, who said yes, and who is here already.':
+    'Quién está invitado, quién ha confirmado y quién ya ha llegado.',
+  'Events today': 'Eventos de hoy',
+  'Nothing is on sale': 'No hay nada a la venta',
+  'Selling now': 'A la venta ahora',
+  'What happens today, hour by hour, and what still needs somebody.':
+    'Qué pasa hoy, hora a hora, y qué aún necesita a alguien.',
+  'Everything that happens, by day and by stage.':
+    'Todo lo que ocurre, por día y escenario.',
+  'Move talks and acts around until nothing overlaps.':
+    'Mueve charlas y actuaciones hasta que nada se solape.',
+  Program: 'Programa',
+  'Program editor': 'Editor de programa',
+  'The program is saved.': 'El programa está guardado.',
+  'Companies with a stand.': 'Empresas con stand.',
+  Crew: 'Equipo',
+  'Events from the first idea to the last guest.':
+    'Eventos desde la primera idea hasta el último asistente.',
+  'Guest lists': 'Listas de invitados',
+  'Letting people in, each ticket once.':
+    'Dejar entrar a la gente, cada entrada una sola vez.',
+  'One ticket for many evenings.': 'Una entrada para muchas noches.',
+  'People who come without paying.': 'Personas que vienen sin pagar.',
+  'Places nobody can buy yet.': 'Plazas que nadie puede comprar aún.',
+  'Program today': 'Programa de hoy',
+  Programs: 'Programas',
+  Resale: 'Reventa',
+  'Selling where people stand in front of you.':
+    'Vender donde la gente está delante de ti.',
+  'Tickets from one visitor to the next, at a fair price.':
+    'Entradas de un visitante a otro, a un precio justo.',
+  'Tickets sold': 'Entradas vendidas',
+  'What each place costs.': 'Lo que cuesta cada plaza.',
+  'What happens today, and what still needs somebody.':
+    'Qué pasa hoy y qué aún necesita a alguien.',
+  'What happens when, and on which stage.':
+    'Qué pasa cuándo y en qué escenario.',
+  'Who is on stage.': 'Quién está en el escenario.',
+  'Who works at an event.': 'Quién trabaja en un evento.',
+  'From people who can’t come. Never more than the limit of the event.':
+    'De quienes no pueden venir. Nunca más que el límite del evento.',
+  'It is on offer. We tell you when somebody buys it.':
+    'Está a la venta. Te avisaremos cuando alguien la compre.',
+  'New tickets show up here by themselves.':
+    'Las entradas nuevas aparecen aquí solas.',
+  'No tickets yet': 'Aún no hay entradas',
+  'Offer my ticket': 'Ofrecer mi entrada',
+  'Say what you want for it. The limit keeps it fair.':
+    'Di cuánto quieres por ella. El límite lo mantiene justo.',
+  'Tickets for resale': 'Entradas en reventa',
+  'Choose the evenings, and what somebody saves.':
+    'Elige las noches y cuánto se ahorra.',
+  'It is on sale.': 'Está a la venta.',
+  'Less than single tickets: highest first':
+    'Ahorro frente a entradas sueltas: de más a menos',
+  'More season tickets': 'Más abonos',
+  'New season tickets show up here by themselves.':
+    'Los abonos nuevos aparecen aquí solos.',
+  'No season tickets yet': 'Aún no hay abonos',
+  'Set up a season ticket': 'Crear un abono',
+  'Sold: highest first': 'Vendidas: de más a menos',
+  'What is on sale for the whole season, and who renewed.':
+    'Qué está a la venta para toda la temporada y quién renovó.',
+  'Call for talks': 'Convocatoria de charlas',
+  'Everybody who speaks or plays, and what they still need.':
+    'Todos los que hablan o actúan y lo que aún necesitan.',
+  'It is with the programme team.': 'Lo tiene el equipo de programación.',
+  'More events': 'Más eventos',
+  Speaker: 'Ponente',
+  Speakers: 'Ponentes',
+  'What people propose, and what others think of it.':
+    'Lo que se propone y qué opinan los demás.',
 };

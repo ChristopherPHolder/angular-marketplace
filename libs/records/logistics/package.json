@@ -1,0 +1,27 @@
+{
+  "name": "@marketplace/records/logistics",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/errors": "0.0.1",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/permissions": "0.0.1",
+    "@marketplace/core/seo": "0.0.1",
+    "@marketplace/core/tables": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/entities/carrier": "0.0.1",
+    "@marketplace/entities/delivery-area": "0.0.1",
+    "@marketplace/entities/rental": "0.0.1",
+    "@marketplace/entities/repair": "0.0.1",
+    "@marketplace/entities/route": "0.0.1",
+    "@marketplace/entities/shipment": "0.0.1",
+    "@marketplace/entities/store": "0.0.1",
+    "@marketplace/entities/till": "0.0.1",
+    "@marketplace/entities/vehicle": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

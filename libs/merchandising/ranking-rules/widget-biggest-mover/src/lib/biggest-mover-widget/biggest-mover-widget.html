@@ -1,0 +1,27 @@
+@if (listings.hasValue()) {
+  @if (!listings.value().items.length) {
+    <ds-empty-state [heading]="'Nothing moved yet' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="tag" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ listings.value().items[0] | listingTitle }}</h2>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'listing/details/' + listings.value().items[0].id"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (listings.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="listings.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

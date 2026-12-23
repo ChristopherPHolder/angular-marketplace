@@ -90,6 +90,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/applications/widget-new-applicants').then(
       (m) => m.NewApplicantsWidget,
     ),
+  'investors/share-price': () =>
+    import('@marketplace/company-site/investors/widget-share-price').then(
+      (m) => m.SharePriceWidget,
+    ),
   'responsibility/climate-progress': () =>
     import(
       '@marketplace/company-site/responsibility/widget-climate-progress'
@@ -106,6 +110,10 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/company-site/customers-stories/widget-story-of-the-week'
     ).then((m) => m.StoryOfTheWeekWidget),
+  'trust/service-status-now': () =>
+    import('@marketplace/company-site/trust/widget-service-status-now').then(
+      (m) => m.ServiceStatusNowWidget,
+    ),
   'contact/ways-to-reach-us': () =>
     import('@marketplace/company-site/contact/widget-ways-to-reach-us').then(
       (m) => m.WaysToReachUsWidget,

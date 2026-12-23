@@ -31,6 +31,7 @@
     "Contract": "contracts/feature-contract",
     "Contract editor": "contracts/feature-contract-editor",
     "Contracts": "contracts/feature-contracts",
+    "Contracts that end soon": "registration",
     "Data room": "data-rooms/feature-data-room",
     "Data rooms": "data-rooms/feature-data-rooms",
     "Date on them": "scanning/feature-scan-papers",
@@ -46,6 +47,7 @@
     "E-mail of each person, one for each line": "data-rooms/feature-set-up-a-data-room",
     "Every paper in one place.": "registration",
     "Everybody has to sign in this order": "signing/feature-signing-order",
+    "Everything is signed": "signing/widget-waiting-for-signature",
     "Expired": "home/feature-documents-home",
     "Extra line": "labels/feature-label-designer",
     "File": "contracts/feature-contract-editor",
@@ -86,8 +88,11 @@
     "Negotiation": "negotiation/feature-negotiation",
     "New documents show up here by themselves.": "clauses/feature-clauses",
     "Newest first": "clauses/feature-clauses",
+    "Next contract to end": "contracts/widget-contracts-that-end-soon",
+    "No contract ends soon": "contracts/widget-contracts-that-end-soon",
     "No documents yet": "clauses/feature-clauses",
     "Nothing here yet": "data-rooms/feature-data-rooms",
+    "Nothing waits for your signature": "home/widget-papers-to-sign",
     "Oldest first": "clauses/feature-clauses",
     "On it": "labels/feature-label-designer",
     "One part of a contract, written so anybody understands it.": "clauses/feature-clause-editor",
@@ -97,6 +102,7 @@
     "Papers": "data-rooms/feature-data-rooms",
     "Papers that matter, and what waits for you.": "registration",
     "Papers to fill in.": "registration",
+    "Papers to sign": "home/widget-papers-to-sign",
     "People": "data-rooms/feature-data-rooms",
     "Per sheet": "labels/feature-label-layouts",
     "Place": "signing/feature-sign",
@@ -161,6 +167,7 @@
     "Valid from": "contracts/feature-contract-editor",
     "Valid until": "contracts/feature-contract-editor",
     "Version: highest first": "clauses/feature-clauses",
+    "Waiting for signature": "registration",
     "We couldn’t keep that. Try it again.": "data-rooms/feature-data-rooms",
     "We couldn’t load the documents": "clauses/feature-clauses",
     "We couldn’t load this list": "data-rooms/feature-data-rooms",
@@ -186,7 +193,17 @@
     "Your signature": "signing/feature-sign",
     "Your suggestion is sent. The other side sees it next to the old words.": "negotiation/feature-suggest-a-change",
     "Your wording": "negotiation/feature-suggest-a-change",
+    "days": "contracts/widget-contracts-that-end-soon",
+    "hours": "contracts/widget-contracts-that-end-soon",
+    "minutes": "contracts/widget-contracts-that-end-soon",
+    "{days} days and {hours} hours left": "contracts/widget-contracts-that-end-soon",
+    "{hours} hours and {minutes} minutes left": "contracts/widget-contracts-that-end-soon",
     "“{name}” is gone.": "data-rooms/feature-data-rooms"
   },
-  "studio": {}
+  "studio": {
+    "Heading": "contracts/widget-contracts-that-end-soon",
+    "How many at most": "home/widget-papers-to-sign",
+    "Text of the link": "contracts/widget-contracts-that-end-soon",
+    "When there is nothing to show": "contracts/widget-contracts-that-end-soon"
+  }
 }

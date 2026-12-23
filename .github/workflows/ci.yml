@@ -28,8 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      # Per Node process, so less where four of them run at once.
-      NODE_OPTIONS: --max-old-space-size=${{ matrix.memory || 4096 }}
+      # Per Node process, so less where four of them run at once. The tests of the
+      # app compile nearly all of it, and they are in one of the parts.
+      NODE_OPTIONS: --max-old-space-size=${{ matrix.memory || (startsWith(matrix.name, 'Test') && 8192) || 4096 }}
     strategy:
       fail-fast: false
       matrix:
@@ -58,13 +59,23 @@ jobs:
           - name: Build, from source
             run: npx nx build marketplace --outputStyle=static
             then: npx nx run-many -t test-ssr test-browser -p marketplace --outputStyle=static
-            memory: 12288
+            memory: 20480
+            swap: true
           - name: Build, libraries first
             run: npx nx build-incremental marketplace --parallel=4 --outputStyle=static
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code
     steps:
+      # The whole app at once needs about as much memory as the machine has.
+      - name: More swap
+        if: matrix.swap
+        run: |
+          sudo fallocate -l 16G /mnt/more-swap
+          sudo chmod 600 /mnt/more-swap
+          sudo mkswap /mnt/more-swap
+          sudo swapon /mnt/more-swap
+          free -g
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:

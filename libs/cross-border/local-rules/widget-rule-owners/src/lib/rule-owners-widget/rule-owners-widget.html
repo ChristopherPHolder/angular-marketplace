@@ -1,0 +1,46 @@
+@if (markets.hasValue()) {
+  @if (!markets.value().items.length) {
+    <ds-empty-state [heading]="'No markets yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Market' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Last published' | text }}</th>
+            <th scope="col">{{ 'Listings' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of markets.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | marketTitle }}</th>
+              <td><entity-market-label [market]="item" /></td>
+              <td>
+                @if (item.publishedAt !== undefined) {
+                  <time [attr.datetime]="item.publishedAt">{{
+                    item.publishedAt | date
+                  }}</time>
+                } @else {
+                  –
+                }
+              </td>
+              <td>{{ item.listings | number }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (markets.error()) {
+  <core-error-message
+    message="We couldn’t load the markets"
+    (retry)="markets.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

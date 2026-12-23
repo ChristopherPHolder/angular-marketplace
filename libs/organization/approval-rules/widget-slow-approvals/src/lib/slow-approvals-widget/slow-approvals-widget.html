@@ -1,0 +1,26 @@
+@if (approvalRules.hasValue()) {
+  @if (!approvalRules.value().items.length) {
+    <ds-empty-state [heading]="'No rule is slow' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of approvalRules.value().items; track item.id) {
+        <li>
+          <entity-approval-rule-row
+            [approvalRule]="item"
+            [link]="'organization/approval-rules/approval-rule/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (approvalRules.error()) {
+  <core-error-message
+    message="We couldn’t load the approval rules"
+    (retry)="approvalRules.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

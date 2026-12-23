@@ -4608,6 +4608,7 @@
     },
     {
       "name": "procurement",
+      "split": true,
       "purpose": "Buy for a company under its rules",
       "core": [],
       "domains": [
@@ -4789,6 +4790,7 @@
     },
     {
       "name": "sourcing",
+      "split": true,
       "purpose": "Find suppliers and make them compete",
       "core": [],
       "domains": [
@@ -4982,6 +4984,7 @@
     },
     {
       "name": "organization",
+      "split": true,
       "purpose": "Run a buying company and its people",
       "core": [],
       "domains": [
@@ -5171,6 +5174,7 @@
     },
     {
       "name": "contract-pricing",
+      "split": true,
       "purpose": "Agree who pays what and keep the prices right",
       "core": [],
       "domains": [
@@ -5352,6 +5356,7 @@
     },
     {
       "name": "quoting",
+      "split": true,
       "purpose": "Configure an offer, price it and close it",
       "core": [],
       "domains": [
@@ -5529,6 +5534,7 @@
     },
     {
       "name": "recurring",
+      "split": true,
       "purpose": "Sell by subscription and keep subscribers",
       "core": [],
       "domains": [
@@ -5698,6 +5704,7 @@
     },
     {
       "name": "seller-success",
+      "split": true,
       "purpose": "Help sellers start well and stay in good standing",
       "core": [],
       "domains": [
@@ -5875,6 +5882,7 @@
     },
     {
       "name": "catalog-ops",
+      "split": true,
       "purpose": "Get many products listed, matched and kept complete",
       "core": [],
       "domains": [
@@ -6209,6 +6217,7 @@
     },
     {
       "name": "trust-safety",
+      "split": true,
       "purpose": "Keep the marketplace lawful and safe",
       "core": [],
       "domains": [
@@ -6382,6 +6391,7 @@
     },
     {
       "name": "commissions",
+      "split": true,
       "purpose": "Decide what the marketplace earns and collect it",
       "core": [],
       "domains": [
@@ -6547,6 +6557,7 @@
     },
     {
       "name": "seller-relations",
+      "split": true,
       "purpose": "Recruit sellers, bring them on and help them grow",
       "core": [],
       "domains": [
@@ -6716,6 +6727,7 @@
     },
     {
       "name": "integrations",
+      "split": true,
       "purpose": "Connect other systems and watch them work",
       "core": [],
       "domains": [
@@ -6881,6 +6893,7 @@
     },
     {
       "name": "identity",
+      "split": true,
       "purpose": "Say who may sign in and what they may do",
       "core": [],
       "domains": [
@@ -7054,6 +7067,7 @@
     },
     {
       "name": "reporting",
+      "split": true,
       "purpose": "Build reports and send them where they are needed",
       "core": [],
       "domains": [
@@ -7219,6 +7233,7 @@
     },
     {
       "name": "personalization",
+      "split": true,
       "purpose": "Show each person what fits them",
       "core": [],
       "domains": [
@@ -7388,6 +7403,7 @@
     },
     {
       "name": "merchandising",
+      "split": true,
       "purpose": "Arrange what shoppers see and in what order",
       "core": [],
       "domains": [
@@ -7553,6 +7569,7 @@
     },
     {
       "name": "rules-engine",
+      "split": true,
       "purpose": "Change how the marketplace behaves without a release",
       "core": [],
       "domains": [
@@ -7722,6 +7739,7 @@
     },
     {
       "name": "rewards",
+      "split": true,
       "purpose": "Reward people for coming back",
       "core": [],
       "domains": [
@@ -7891,6 +7909,7 @@
     },
     {
       "name": "fulfilment",
+      "split": true,
       "purpose": "Decide where each order ships from and see it arrive",
       "core": [],
       "domains": [
@@ -8064,6 +8083,7 @@
     },
     {
       "name": "returns-center",
+      "split": true,
       "purpose": "Take things back and recover their value",
       "core": [],
       "domains": [
@@ -8229,6 +8249,7 @@
     },
     {
       "name": "shipping-desk",
+      "split": true,
       "purpose": "Choose carriers, price postage and follow parcels",
       "core": [],
       "domains": [
@@ -8394,6 +8415,7 @@
     },
     {
       "name": "cross-border",
+      "split": true,
       "purpose": "Sell into other countries without surprises",
       "core": [],
       "domains": [
@@ -8559,6 +8581,7 @@
     },
     {
       "name": "insurance",
+      "split": true,
       "purpose": "Cover goods and transactions and handle what goes wrong",
       "core": [],
       "domains": [
@@ -8732,6 +8755,7 @@
     },
     {
       "name": "rentals",
+      "split": true,
       "purpose": "Rent things out by the day and get them back",
       "core": [],
       "domains": [
@@ -8897,6 +8921,7 @@
     },
     {
       "name": "helpdesk",
+      "split": true,
       "purpose": "Answer every question and keep the promise on time",
       "core": [],
       "domains": [
@@ -9062,6 +9087,7 @@
     },
     {
       "name": "projects",
+      "split": true,
       "purpose": "Plan work across teams and see it done",
       "core": [],
       "domains": [
@@ -9227,6 +9253,7 @@
     },
     {
       "name": "planning",
+      "split": true,
       "purpose": "Forecast demand and have the right stock",
       "core": [],
       "domains": [
@@ -9392,6 +9419,7 @@
     },
     {
       "name": "facilities",
+      "split": true,
       "purpose": "Keep buildings and equipment working",
       "core": [],
       "domains": [
@@ -9557,6 +9585,7 @@
     },
     {
       "name": "quality",
+      "split": true,
       "purpose": "Check what is sold and fix what goes wrong",
       "core": [],
       "domains": [
@@ -9730,6 +9759,7 @@
     },
     {
       "name": "sustainability",
+      "split": true,
       "purpose": "Measure the footprint and shrink it",
       "core": [],
       "domains": [
@@ -9895,6 +9925,7 @@
     },
     {
       "name": "treasury",
+      "split": true,
       "purpose": "Look after money, risk and credit",
       "core": [],
       "domains": [
@@ -10060,6 +10091,7 @@
     },
     {
       "name": "field-service",
+      "split": true,
       "purpose": "Send someone to install, fix or set up",
       "core": [],
       "domains": [
@@ -10222,6 +10254,449 @@
       ],
       "access": "signed-in",
       "group": "everyone"
+    },
+    {
+      "name": "records",
+      "purpose": "Look up any record of the market",
+      "core": [],
+      "records": true,
+      "split": true,
+      "domains": [
+        {
+          "name": "people",
+          "pages": [
+            "users",
+            "user record",
+            "addresses",
+            "address record",
+            "sellers",
+            "seller record",
+            "companies",
+            "company record",
+            "clients",
+            "client record",
+            "partners",
+            "partner record",
+            "roles",
+            "role record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "user",
+            "address",
+            "seller",
+            "company",
+            "client",
+            "partner",
+            "role"
+          ],
+          "asks": false
+        },
+        {
+          "name": "catalog",
+          "pages": [
+            "categories",
+            "category record",
+            "listings",
+            "listing record",
+            "collections",
+            "collection record",
+            "media assets",
+            "media asset record",
+            "guides",
+            "guide record",
+            "articles",
+            "article record",
+            "reviews",
+            "review record",
+            "questions",
+            "question record",
+            "catalogs",
+            "catalog record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "category",
+            "listing",
+            "collection",
+            "media-asset",
+            "guide",
+            "article",
+            "review",
+            "question",
+            "catalog"
+          ],
+          "asks": false
+        },
+        {
+          "name": "sales",
+          "pages": [
+            "offers",
+            "offer record",
+            "orders",
+            "order record",
+            "bookings",
+            "booking record",
+            "quotes",
+            "quote record",
+            "invoices",
+            "invoice record",
+            "claims",
+            "claim record",
+            "promotions",
+            "promotion record",
+            "subscriptions",
+            "subscription record",
+            "contracts",
+            "contract record",
+            "price lists",
+            "price list record",
+            "rate cards",
+            "rate card record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "offer",
+            "order",
+            "booking",
+            "quote",
+            "invoice",
+            "claim",
+            "promotion",
+            "subscription",
+            "contract",
+            "price-list",
+            "rate-card"
+          ],
+          "asks": false
+        },
+        {
+          "name": "money",
+          "pages": [
+            "payments",
+            "payment record",
+            "payouts",
+            "payout record",
+            "ledger accounts",
+            "ledger account record",
+            "ledger entries",
+            "ledger entry record",
+            "bank transactions",
+            "bank transaction record",
+            "budgets",
+            "budget record",
+            "covers",
+            "cover record",
+            "reports",
+            "report record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "payment",
+            "payout",
+            "ledger-account",
+            "ledger-entry",
+            "bank-transaction",
+            "budget",
+            "cover",
+            "report"
+          ],
+          "asks": false
+        },
+        {
+          "name": "stock",
+          "pages": [
+            "items",
+            "item record",
+            "stock items",
+            "stock item record",
+            "stock movements",
+            "stock movement record",
+            "storage places",
+            "storage place record",
+            "suppliers",
+            "supplier record",
+            "supplier prices",
+            "supplier price record",
+            "purchase orders",
+            "purchase order record",
+            "requisitions",
+            "requisition record",
+            "recalls",
+            "recall record",
+            "assets",
+            "asset record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "item",
+            "stock-item",
+            "stock-movement",
+            "storage-place",
+            "supplier",
+            "supplier-price",
+            "purchase-order",
+            "requisition",
+            "recall",
+            "asset"
+          ],
+          "asks": false
+        },
+        {
+          "name": "logistics",
+          "pages": [
+            "shipments",
+            "shipment record",
+            "vehicles",
+            "vehicle record",
+            "routes",
+            "route record",
+            "delivery areas",
+            "delivery area record",
+            "carriers",
+            "carrier record",
+            "stores",
+            "store record",
+            "tills",
+            "till record",
+            "rentals",
+            "rental record",
+            "repairs",
+            "repair record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "shipment",
+            "vehicle",
+            "route",
+            "delivery-area",
+            "carrier",
+            "store",
+            "till",
+            "rental",
+            "repair"
+          ],
+          "asks": false
+        },
+        {
+          "name": "auctions",
+          "pages": [
+            "auction sales",
+            "auction sale record",
+            "consignments",
+            "consignment record",
+            "lots",
+            "lot record",
+            "bidders",
+            "bidder record",
+            "bids",
+            "bid record",
+            "live shows",
+            "live show record",
+            "venues",
+            "venue record",
+            "venue events",
+            "venue event record",
+            "seasons",
+            "season record",
+            "tickets",
+            "ticket record",
+            "plans",
+            "plan record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "auction-sale",
+            "consignment",
+            "lot",
+            "bidder",
+            "bid",
+            "live-show",
+            "venue",
+            "venue-event",
+            "season",
+            "ticket",
+            "plan"
+          ],
+          "asks": false
+        },
+        {
+          "name": "outreach",
+          "pages": [
+            "campaigns",
+            "campaign record",
+            "marketing campaigns",
+            "marketing campaign record",
+            "message templates",
+            "message template record",
+            "notifications",
+            "notification record",
+            "conversations",
+            "conversation record",
+            "segments",
+            "segment record",
+            "experiments",
+            "experiment record",
+            "rewards",
+            "reward record",
+            "goals",
+            "goal record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "campaign",
+            "marketing-campaign",
+            "message-template",
+            "notification",
+            "conversation",
+            "segment",
+            "experiment",
+            "reward",
+            "goal"
+          ],
+          "asks": false
+        },
+        {
+          "name": "work",
+          "pages": [
+            "tasks",
+            "task record",
+            "shifts",
+            "shift record",
+            "time entries",
+            "time entry record",
+            "absences",
+            "absence record",
+            "trainings",
+            "training record",
+            "jobs",
+            "job record",
+            "job applications",
+            "job application record",
+            "courses",
+            "course record",
+            "course progresses",
+            "course progress record",
+            "projects",
+            "project record",
+            "documents",
+            "document record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "task",
+            "shift",
+            "time-entry",
+            "absence",
+            "training",
+            "job",
+            "job-application",
+            "course",
+            "course-progress",
+            "project",
+            "document"
+          ],
+          "asks": false
+        },
+        {
+          "name": "governance",
+          "pages": [
+            "abuse reports",
+            "abuse report record",
+            "cases",
+            "case record",
+            "approval rules",
+            "approval rule record",
+            "business rules",
+            "business rule record",
+            "policies",
+            "policy record",
+            "certificates",
+            "certificate record",
+            "incidents",
+            "incident record",
+            "forms",
+            "form record",
+            "form answers",
+            "form answer record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "abuse-report",
+            "case",
+            "approval-rule",
+            "business-rule",
+            "policy",
+            "certificate",
+            "incident",
+            "form",
+            "form-answer"
+          ],
+          "asks": false
+        },
+        {
+          "name": "technology",
+          "pages": [
+            "markets",
+            "market record",
+            "metrics",
+            "metric record",
+            "source connections",
+            "source connection record",
+            "apps",
+            "app record",
+            "installed apps",
+            "installed app record",
+            "api keys",
+            "api key record",
+            "webhooks",
+            "webhook record",
+            "webhook deliveries",
+            "webhook delivery record",
+            "api requests",
+            "api request record",
+            "workflows",
+            "workflow record",
+            "workflow runs",
+            "workflow run record",
+            "sync runs",
+            "sync run record",
+            "releases",
+            "release record"
+          ],
+          "widgets": [],
+          "uses": [],
+          "entities": [
+            "market",
+            "metric",
+            "source-connection",
+            "app",
+            "installed-app",
+            "api-key",
+            "webhook",
+            "webhook-delivery",
+            "api-request",
+            "workflow",
+            "workflow-run",
+            "sync-run",
+            "release"
+          ],
+          "asks": false
+        }
+      ],
+      "access": "permission",
+      "group": "market",
+      "alwaysOn": true
     }
   ],
   "entities": [

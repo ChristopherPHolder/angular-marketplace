@@ -1,0 +1,22 @@
+@if (quotes.hasValue()) {
+  @if (!quotes.value().items.length) {
+    <ds-empty-state [heading]="'Every load has a price' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-quote-row
+        *coreEach="let quote of quotes.value().items"
+        [quote]="quote"
+      />
+    </core-arrangement>
+  }
+} @else if (quotes.error()) {
+  <core-error-message
+    message="We couldn’t load the quotes"
+    (retry)="quotes.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

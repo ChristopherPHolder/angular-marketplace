@@ -23,11 +23,11 @@ describe('the views of a partner', () => {
   it.each<[string, Type<unknown>]>([
     ['row', PartnerRow],
     ['tile', PartnerTile],
-  ])('shows the amount in a %s, also without a link', async (_, view) => {
+  ])('shows its name in a %s, also without a link', async (_, view) => {
     mount(view);
 
     expect((await screen.findAllByText('Comet')).length).toBeGreaterThan(0);
-    expect(screen.getAllByText('€120').length).toBeGreaterThan(0);
+
     expect(screen.queryByRole('link')).toBeNull();
   });
 
@@ -42,7 +42,6 @@ function mount(view: Type<unknown>, link?: string) {
   const partner = partnerMother.build({
     ...{ id: 'demo:1', name: 'Comet', status: 'applied' },
 
-    earned: { amount: 120, currency: 'EUR' },
     joinedAt: '2026-03-09T12:00:00Z',
   });
   TestBed.configureTestingModule({

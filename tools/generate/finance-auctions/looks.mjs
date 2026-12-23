@@ -103,7 +103,9 @@ export const FINANCE_AUCTION_LOOKS = {
     highlight: {
       uses: ['owedTo'],
       code: 'protected readonly owed = computed(() => owedTo(this.partner()));',
-      template: `<span class="line muted">{{ 'Not paid yet' | text }}: {{ owed().amount }} {{ owed().currency }}</span>`,
+      template: `@if (owed(); as owed) {
+  <span class="line muted">{{ 'Not paid yet' | text }}: {{ owed.amount }} {{ owed.currency }}</span>
+}`,
     },
   },
 };

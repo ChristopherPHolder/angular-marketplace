@@ -1,0 +1,56 @@
+@if (sourceConnections.hasValue()) {
+  @if (!sourceConnections.value().items.length) {
+    <ds-empty-state [heading]="'Every connection works' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Connected source' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Asked' | text }}</th>
+            <th scope="col">{{ 'Last asked' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sourceConnections.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'procurement/punchout/punchout-session/' + item.id
+                  "
+                  >{{ item | sourceConnectionTitle }}</a
+                >
+              </th>
+              <td>
+                <entity-source-connection-label [sourceConnection]="item" />
+              </td>
+              <td>{{ item.schedule | choice: scheduleOptions }}</td>
+              <td>
+                @if (item.lastRunAt !== undefined) {
+                  <time [attr.datetime]="item.lastRunAt">{{
+                    item.lastRunAt | date
+                  }}</time>
+                } @else {
+                  –
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (sourceConnections.error()) {
+  <core-error-message
+    message="We couldn’t load the connected sources"
+    (retry)="sourceConnections.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

@@ -1,0 +1,26 @@
+@if (suppliers.hasValue()) {
+  @if (!suppliers.value().items.length) {
+    <ds-empty-state [heading]="'No review is due' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of suppliers.value().items; track item.id) {
+        <li>
+          <entity-supplier-row
+            [supplier]="item"
+            [link]="'sourcing/scorecards/supplier-scorecard/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (suppliers.error()) {
+  <core-error-message
+    message="We couldn’t load the suppliers"
+    (retry)="suppliers.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

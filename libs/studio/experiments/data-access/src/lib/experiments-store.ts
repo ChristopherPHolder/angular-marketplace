@@ -20,7 +20,6 @@ import {
 } from '@marketplace/entities/market/data-access';
 import { Market, MarketDraft } from '@marketplace/entities/market/model';
 import { AudienceRulesStore } from '@marketplace/studio/audience-rules/data-access';
-import { MarketsStore } from '@marketplace/studio/markets/data-access';
 
 /** Trying two versions. */
 @Service()
@@ -30,7 +29,6 @@ export class ExperimentsStore {
   private readonly api = inject(ApiClient);
   private readonly marketStore = inject(MarketStore);
   private readonly audienceRules = inject(AudienceRulesStore);
-  private readonly marketsStore = inject(MarketsStore);
   private readonly version = signal(0);
 
   /** Markets, a page at a time. Loads again when something changed here, and nothing while there is no request. */

@@ -23,10 +23,12 @@
         <th scope="row">{{ 'What people get' | text }}</th>
         <td>{{ words(RECALL_REMEDY_OPTIONS, recall().remedy) | text }}</td>
       </tr>
-      <tr>
-        <th scope="row">{{ 'Sold' | text }}</th>
-        <td>{{ recall().sold | number }}</td>
-      </tr>
+      @if (recall().sold !== undefined) {
+        <tr>
+          <th scope="row">{{ 'Sold' | text }}</th>
+          <td>{{ recall().sold | number }}</td>
+        </tr>
+      }
       <tr>
         <th scope="row">{{ 'Came back' | text }}</th>
         <td>{{ recall().returned | number }}</td>

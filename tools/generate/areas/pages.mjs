@@ -42,6 +42,10 @@ export function pageFiles(at) {
         ? ['entities/market/testing']
         : []),
       `${domain.path}/testing`,
+      // A domain without fakes of its own is tested with those of another.
+      ...(domain.planned.testedWith
+        ? [`${domain.areaName}/${domain.planned.testedWith}/testing`]
+        : []),
       // Its `marketMother` is about markets, unlike the one of the configuration.
       ...(domain.entities.some(({ name }) => name === 'market')
         ? ['entities/market/testing']

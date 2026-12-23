@@ -1,0 +1,24 @@
+@if (metrics.hasValue()) {
+  @if (!metrics.value().items.length) {
+    <ds-empty-state
+      [heading]="'Every search found something' | text"
+      [level]="3"
+    />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of metrics.value().items; track item.id) {
+        <li><entity-metric-row [metric]="item" /></li>
+      }
+    </ul>
+  }
+} @else if (metrics.error()) {
+  <core-error-message
+    message="We couldn’t load the numbers"
+    (retry)="metrics.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

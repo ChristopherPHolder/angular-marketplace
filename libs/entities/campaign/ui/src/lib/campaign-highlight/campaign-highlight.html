@@ -8,7 +8,11 @@
     }}</strong>
     <span class="muted">{{
       '{clicks} of {views} clicked'
-        | text: { clicks: campaign().clicks ?? 0, views: campaign().impressions ?? 0 }
+        | text
+          : {
+              clicks: campaign().clicks ?? 0,
+              views: campaign().impressions ?? 0,
+            }
     }}</span>
   </span>
 </div>

@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/returns-center/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/returns-center/abuse-screening": "0.0.1",
+    "@marketplace/returns-center/disposition": "0.0.1",
+    "@marketplace/returns-center/drop-off": "0.0.1",
+    "@marketplace/returns-center/exchanges": "0.0.1",
+    "@marketplace/returns-center/home": "0.0.1",
+    "@marketplace/returns-center/inspection": "0.0.1",
+    "@marketplace/returns-center/labels": "0.0.1",
+    "@marketplace/returns-center/policies": "0.0.1",
+    "@marketplace/returns-center/reasons": "0.0.1",
+    "@marketplace/returns-center/receiving": "0.0.1",
+    "@marketplace/returns-center/refund-decisions": "0.0.1",
+    "@marketplace/returns-center/vendor-returns": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

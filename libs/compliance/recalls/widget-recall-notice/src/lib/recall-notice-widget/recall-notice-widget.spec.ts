@@ -17,8 +17,12 @@ describe(RecallNoticeWidget, () => {
   it('shows no more than the market wants', async () => {
     mountRecallNotice({ options: { count: 2 } });
 
-    await screen.findAllByText(recallMother.list(1)[0].title);
-    expect(screen.queryByText(recallMother.list(3)[2].title)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = [...new Set(recallMother.list(4).map((one) => one.title))];
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

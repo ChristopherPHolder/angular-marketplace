@@ -1,0 +1,44 @@
+@if (payments.hasValue()) {
+  @if (!payments.value().items.length) {
+    <ds-empty-state [heading]="'No deposit waits' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Payment' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Amount' | text }}</th>
+            <th scope="col">{{ 'For' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of payments.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="'rentals/deposits/deposit/' + item.id"
+                  >{{ item | paymentTitle }}</a
+                >
+              </th>
+              <td><entity-payment-label [payment]="item" /></td>
+              <td>{{ item.amount | money }}</td>
+              <td>{{ item.purpose | choice: purposeOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (payments.error()) {
+  <core-error-message
+    message="We couldn’t load the payments"
+    (retry)="payments.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

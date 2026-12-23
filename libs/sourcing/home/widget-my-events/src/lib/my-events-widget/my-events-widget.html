@@ -1,0 +1,26 @@
+@if (quotes.hasValue()) {
+  @if (!quotes.value().items.length) {
+    <ds-empty-state [heading]="'You run no event yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of quotes.value().items; track item.id) {
+        <li>
+          <entity-quote-row
+            [quote]="item"
+            [link]="'sourcing/home/sourcing-event/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (quotes.error()) {
+  <core-error-message
+    message="We couldn’t load the quotes"
+    (retry)="quotes.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

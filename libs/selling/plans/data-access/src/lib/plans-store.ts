@@ -21,7 +21,6 @@ import {
   SellerRepository,
 } from '@marketplace/entities/seller/data-access';
 import { Seller, SellerDraft } from '@marketplace/entities/seller/model';
-import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
 /** What selling costs. */
 @Service()
@@ -31,7 +30,6 @@ export class PlansStore {
   private readonly repository = inject(SellerRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly inventory = inject(InventoryStore);
   private readonly version = signal(0);
 
   /** Sellers, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -74,7 +72,7 @@ export class PlansStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

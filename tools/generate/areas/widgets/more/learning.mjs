@@ -1,0 +1,66 @@
+/** What the widgets of learning show. */
+import { worklist, meter, countdown } from '../../families/company-work.mjs';
+import { spotlight } from '../../families/telling.mjs';
+
+export default {
+  'home/continue-learning': worklist({
+    entity: 'course-progress',
+    doc: 'The courses you are in the middle of.',
+    title: 'Continue learning',
+    empty: 'You have started nothing',
+    status: ['started'],
+    by: ['-seenAt'],
+    mine: ['userId'],
+    as: 'compact rows',
+  }),
+  'catalog/course-tip': spotlight({
+    entity: 'course',
+    doc: 'One course worth a look.',
+    title: 'A course for you',
+    empty: 'No course is offered',
+    filters: "status: 'published'",
+    with: "status: 'published'",
+    words: '{{ one().summary }}',
+    path: 'learning/catalog',
+    linkLabel: 'Open a course for you',
+  }),
+  'exercises/question-of-the-day': spotlight({
+    entity: 'course',
+    doc: 'A course to practise a little today.',
+    title: 'Practice today',
+    empty: 'Nothing to practise',
+    filters: "status: 'published'",
+    with: "status: 'published'",
+    sort: '-learners',
+    words: '{{ one().summary }}',
+    path: 'learning/exercises',
+    linkLabel: 'Open practice today',
+  }),
+  'paths/path-progress': meter({
+    entity: 'course-progress',
+    doc: 'How many courses of your path are done.',
+    title: 'Path progress',
+    empty: 'You have no path yet',
+    done: ['finished'],
+    reached: 'finished',
+    open: 'to go',
+  }),
+  'webinars/next-webinar': countdown({
+    entity: 'booking',
+    doc: 'The time until the next session.',
+    title: 'Next webinar',
+    empty: 'No webinar is planned',
+    when: ['startsAt'],
+    linkLabel: 'Have a look',
+    status: ['confirmed'],
+  }),
+  'groups/overdue-courses': worklist({
+    entity: 'course-progress',
+    doc: 'Courses started long ago and not finished.',
+    title: 'Overdue courses',
+    empty: 'Nobody is behind',
+    status: ['started'],
+    by: ['startedAt'],
+    as: 'table',
+  }),
+};

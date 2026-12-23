@@ -1,0 +1,48 @@
+@if (cases.hasValue()) {
+  @if (!cases.value().items.length) {
+    <ds-empty-state [heading]="'Your queue is empty' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Case' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Topic' | text }}</th>
+            <th scope="col">{{ 'Opened' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of cases.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="'helpdesk/home/ticket-file/' + item.id"
+                  >{{ item | caseTitle }}</a
+                >
+              </th>
+              <td><entity-case-label [case]="item" /></td>
+              <td>{{ item.topic | choice: topicOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.openedAt">{{
+                  item.openedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (cases.error()) {
+  <core-error-message
+    message="We couldn’t load the cases"
+    (retry)="cases.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

@@ -1,0 +1,55 @@
+@if (reports.hasValue()) {
+  @if (!reports.value().items.length) {
+    <ds-empty-state [heading]="'No review has actions' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Report' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Topic' | text }}</th>
+            <th scope="col">{{ 'Last made' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of reports.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'seller-relations/account-reviews/business-review/' +
+                    item.id
+                  "
+                  >{{ item | reportTitle }}</a
+                >
+              </th>
+              <td><entity-report-label [report]="item" /></td>
+              <td>{{ item.topic | choice: topicOptions }}</td>
+              <td>
+                @if (item.lastRunAt !== undefined) {
+                  <time [attr.datetime]="item.lastRunAt">{{
+                    item.lastRunAt | date
+                  }}</time>
+                } @else {
+                  –
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (reports.error()) {
+  <core-error-message
+    message="We couldn’t load the reports"
+    (retry)="reports.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

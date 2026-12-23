@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { EmailsStore } from '@marketplace/content/emails/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { MessageTemplateRepository } from '@marketplace/entities/message-template/data-access';
 import {
   MessageTemplateRepositoryFake,
@@ -10,9 +9,7 @@ import { provideEmailsFakes } from './provide-emails-fakes';
 
 describe(provideEmailsFakes, () => {
   it('starts with a few messages', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideEmailsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideEmailsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(EmailsStore).list(),

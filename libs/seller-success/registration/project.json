@@ -1,0 +1,25 @@
+{
+  "name": "seller-success-registration",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/seller-success/registration/src",
+  "prefix": "seller-success",
+  "projectType": "library",
+  "tags": ["layer:area", "type:registration", "scope:seller-success"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/seller-success/registration/ng-package.json",
+        "tsConfig": "libs/seller-success/registration/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/seller-success/registration/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

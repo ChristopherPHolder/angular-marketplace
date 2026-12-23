@@ -561,7 +561,7 @@ code { font-size: 1.125em; letter-spacing: 0.08em; }`,
 </ds-progress>
 <span class="line">
   <strong>{{ rate() / 100 | ${percent} }}</strong>
-  <span class="muted">{{ '{clicks} of {views} clicked' | text: { clicks: $.clicks, views: $.impressions } }}</span>
+  <span class="muted">{{ '{clicks} of {views} clicked' | text: { clicks: $.clicks ?? 0, views: $.impressions ?? 0 } }}</span>
 </span>`,
     },
   },

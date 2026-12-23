@@ -73,6 +73,7 @@ import { qualityArea } from '@marketplace/quality/registration';
 import { sustainabilityArea } from '@marketplace/sustainability/registration';
 import { treasuryArea } from '@marketplace/treasury/registration';
 import { fieldServiceArea } from '@marketplace/field-service/registration';
+import { recordsArea } from '@marketplace/records/registration';
 
 /** Every part of the business. What it has is up to itself. */
 export const areas: readonly AreaRegistration[] = [
@@ -149,4 +150,5 @@ export const areas: readonly AreaRegistration[] = [
   sustainabilityArea,
   treasuryArea,
   fieldServiceArea,
+  recordsArea,
 ];

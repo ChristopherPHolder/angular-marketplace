@@ -1,0 +1,31 @@
+{
+  "name": "fulfilment-nodes",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/fulfilment/nodes",
+  "prefix": "fulfilment",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:fulfilment"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/fulfilment/nodes/ng-package.json",
+        "tsConfig": "libs/fulfilment/nodes/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/fulfilment/nodes/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

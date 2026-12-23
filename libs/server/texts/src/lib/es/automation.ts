@@ -344,4 +344,183 @@ export const automation: Words = {
   'Search in runs': 'Buscar en las ejecuciones',
   'As soon as a workflow starts, it shows up here.':
     'En cuanto empiece un flujo, aparecerá aquí.',
+  'A new listing': 'Un anuncio nuevo',
+  'A price change': 'Un cambio de precio',
+  'A purchase': 'Una compra',
+  'A refund': 'Un reembolso',
+  'About which one': 'Sobre cuál',
+  'After how many days it moves on': 'Tras cuántos días pasa al siguiente',
+  'Approval chain editor': 'Editor de cadenas de aprobación',
+  'Approval chains': 'Cadenas de aprobación',
+  'Choose who decides here': 'Elige quién decide aquí',
+  'First to decide': 'Decide primero',
+  'From which amount': 'A partir de qué importe',
+  'Minutes one run saves: highest first':
+    'Minutos ahorrados por ejecución: de mayor a menor',
+  'Most runs in an hour: highest first':
+    'Máximo de ejecuciones por hora: de mayor a menor',
+  'My approvals': 'Mis aprobaciones',
+  'New workflows show up here by themselves.':
+    'Los flujos de trabajo nuevos aparecen aquí solos.',
+  'No tasks yet': 'Aún no hay tareas',
+  'No workflows yet': 'Aún no hay flujos de trabajo',
+  'Runs so far: highest first': 'Ejecuciones hasta ahora: de mayor a menor',
+  'Save the chain': 'Guardar la cadena',
+  'Say who decides, and what happens when nobody answers.':
+    'Indica quién decide y qué pasa cuando nadie responde.',
+  'Second to decide': 'Decide en segundo lugar',
+  'Somebody is asked twice': 'A alguien se le pregunta dos veces',
+  Task: 'Tarea',
+  'The chain is saved. It applies from the next request on.':
+    'La cadena se ha guardado. Se aplica a partir de la próxima solicitud.',
+  'This level never really stops anything':
+    'Este nivel nunca frena nada en realidad',
+  'Version: highest first': 'Versión: de mayor a menor',
+  'We couldn’t load the tasks': 'No hemos podido cargar las tareas',
+  'We couldn’t load the workflows':
+    'No hemos podido cargar los flujos de trabajo',
+  'Went well': 'Salió bien',
+  'What needs a yes?': '¿Qué necesita un sí?',
+  'What waits for your yes, the most urgent first.':
+    'Lo que espera tu sí, lo más urgente primero.',
+  'When this person asks for something, it is declined. Add a second one':
+    'Cuando esta persona pide algo, se rechaza. Añade una segunda',
+  'Which things need a yes, and from whom.':
+    'Qué cosas necesitan un sí y de quién.',
+  'Answers: highest first': 'Respuestas: de mayor a menor',
+  Connect: 'Conectar',
+  'Connect an account': 'Conectar una cuenta',
+  'Connect it': 'Conectarlo',
+  'Connected source': 'Fuente conectada',
+  Connector: 'Conector',
+  Connectors: 'Conectores',
+  'It is connected. The first run starts now.':
+    'Ya está conectado. La primera ejecución empieza ahora.',
+  'More connected sources': 'Más fuentes conectadas',
+  'No connected sources yet': 'Aún no hay fuentes conectadas',
+  'Nothing is connected': 'No hay nada conectado',
+  'Say which system, where it is, and how often to ask.':
+    'Indica qué sistema es, dónde está y cada cuánto consultarlo.',
+  'Switch off': 'Desactivar',
+  'Takes: highest first': 'Duración: de mayor a menor',
+  'Things: highest first': 'Elementos: de mayor a menor',
+  'We couldn’t load the connected sources':
+    'No hemos podido cargar las fuentes conectadas',
+  'What it brings in, when it last ran and what went wrong.':
+    'Qué aporta, cuándo se ejecutó por última vez y qué falló.',
+  'Which systems are connected, and whether they answer.':
+    'Qué sistemas están conectados y si responden.',
+  'Data flow editor': 'Editor de flujos de datos',
+  'Data flows': 'Flujos de datos',
+  'From one system to another, with what to change on the way.':
+    'De un sistema a otro, con lo que hay que cambiar por el camino.',
+  'Leave out rows without a price': 'Omitir las filas sin precio',
+  'Save the flow': 'Guardar el flujo',
+  'The flow is saved. It runs for the first time tonight.':
+    'El flujo se ha guardado. Se ejecutará por primera vez esta noche.',
+  'Turn prices into our currency': 'Convertir los precios a nuestra moneda',
+  'What comes from where, goes where, and how often.':
+    'Qué viene de dónde, adónde va y con qué frecuencia.',
+  'What to take': 'Qué tomar',
+  'Ask a person': 'Preguntar a una persona',
+  Decides: 'Decide',
+  'Decision table editor': 'Editor de tablas de decisión',
+  'Decision tables': 'Tablas de decisión',
+  'If no row fits': 'Si no encaja ninguna fila',
+  'Line {line} can never fit': 'La línea {line} nunca puede cumplirse',
+  'Line {line} doesn’t say “{column}”': 'La línea {line} no indica «{column}»',
+  'Line {line} never counts: the lines above it cover everything':
+    'La línea {line} nunca cuenta: las líneas anteriores lo cubren todo',
+  'One question, the cases, and what follows from each.':
+    'Una pregunta, los casos y lo que se deriva de cada uno.',
+  'Rows, one for each line: case then answer':
+    'Filas, una por línea: caso y después respuesta',
+  'Save the table': 'Guardar la tabla',
+  'Say what it answers': 'Indica qué responde',
+  'Say what it looks at': 'Indica qué observa',
+  'Tables that answer one question the same way every time.':
+    'Tablas que responden una pregunta siempre de la misma manera.',
+  'The table is saved. Try it with a case before you turn it on.':
+    'La tabla se ha guardado. Pruébala con un caso antes de activarla.',
+  'What does it decide?': '¿Qué decide?',
+  'Automation home': 'Inicio de automatización',
+  'No workflow is on yet': 'Aún no hay ningún flujo de trabajo activado',
+  'Time saved': 'Tiempo ahorrado',
+  'What ran today, what failed, and the time it saved.':
+    'Qué se ha ejecutado hoy, qué ha fallado y el tiempo ahorrado.',
+  'Assistants that answer and sort for you.':
+    'Asistentes que responden y clasifican por ti.',
+  'Connector health': 'Estado de los conectores',
+  'Let routine work happen by itself.':
+    'Deja que el trabajo rutinario se haga solo.',
+  'Moving data from one place to another.': 'Mover datos de un lugar a otro.',
+  'Next runs': 'Próximas ejecuciones',
+  'Other systems that workflows can use.':
+    'Otros sistemas que los flujos de trabajo pueden usar.',
+  Robots: 'Robots',
+  'Rules as rows, that anybody can read.':
+    'Reglas en filas que cualquiera puede leer.',
+  'Things that run at a time.': 'Cosas que se ejecutan a una hora.',
+  'What runs on its own, and what it saves.':
+    'Qué se ejecuta solo y qué ahorra.',
+  'Who has to say yes.': 'Quién tiene que decir que sí.',
+  'Workflow editor': 'Editor de flujos de trabajo',
+  'Workflow versions': 'Versiones de flujos de trabajo',
+  'Workflows ready to copy.': 'Flujos de trabajo listos para copiar.',
+  'Ask it': 'Pregúntale',
+  'Assistant setup': 'Configuración del asistente',
+  'Assistants at work': 'Asistentes trabajando',
+  'First time buyer': 'Comprador primerizo',
+  'Hand over when': 'Pasarlo a una persona cuando',
+  'It is saved. It starts when you turn it on.':
+    'Se ha guardado. Empieza cuando lo actives.',
+  'It is unsure': 'No está seguro',
+  'May answer buyers on its own': 'Puede responder solo a los compradores',
+  'Money is involved': 'Hay dinero de por medio',
+  'Most money it may give back': 'Importe máximo que puede devolver',
+  'Name of the assistant': 'Nombre del asistente',
+  'Save the assistant': 'Guardar el asistente',
+  'Somebody is upset': 'Alguien está molesto',
+  'Speak like a': 'Habla como',
+  'This is what it would answer. Nothing was sent.':
+    'Esto es lo que respondería. No se ha enviado nada.',
+  'Try the assistant': 'Probar el asistente',
+  'Unhappy buyer': 'Comprador descontento',
+  'What each assistant did today, and what it passed on to a person.':
+    'Qué ha hecho hoy cada asistente y qué ha pasado a una persona.',
+  'What it may do on its own, and when it asks you.':
+    'Qué puede hacer solo y cuándo te pregunta.',
+  'What should it do?': '¿Qué debe hacer?',
+  'What would you ask?': '¿Qué preguntarías?',
+  'Write what a buyer might write, and see what it says.':
+    'Escribe lo que podría escribir un comprador y mira qué contesta.',
+  'It is saved. The next run is shown in the list.':
+    'Se ha guardado. La próxima ejecución aparece en la lista.',
+  'No workflow is on': 'No hay ningún flujo de trabajo activado',
+  'Pick the workflow and the times it should run.':
+    'Elige el flujo de trabajo y las horas a las que debe ejecutarse.',
+  'Running workflows': 'Flujos de trabajo en ejecución',
+  'Save the schedule': 'Guardar la programación',
+  'Schedule editor': 'Editor de programación',
+  Schedules: 'Programaciones',
+  'Skip weekends': 'Omitir los fines de semana',
+  'What runs when, and what runs next.':
+    'Qué se ejecuta cuándo y qué se ejecuta después.',
+  'Which workflow?': '¿Qué flujo de trabajo?',
+  'Good starting points, for the jobs that come up every week.':
+    'Buenos puntos de partida para las tareas de cada semana.',
+  'Minutes one run saves': 'Minutos ahorrados por ejecución',
+  'More workflows': 'Más flujos de trabajo',
+  'Most runs in an hour': 'Máximo de ejecuciones por hora',
+  'Starts with': 'Empieza con',
+  'Workflow template': 'Plantilla de flujo de trabajo',
+  'Workflow templates': 'Plantillas de flujos de trabajo',
+  'Ada Field': 'Ada Field',
+  'Harbour Supply': 'Harbour Supply',
+  'It came late.': 'Llegó tarde.',
+  'Oak table': 'Mesa de roble',
+  'Please ring twice': 'Llama dos veces, por favor',
+  'The handle is broken': 'El asa está rota',
+  'Where is my parcel?': '¿Dónde está mi paquete?',
+  'Would you take less?': '¿Aceptarías menos?',
 };

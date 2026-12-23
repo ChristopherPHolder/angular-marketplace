@@ -7,7 +7,6 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { WorkflowsStore } from '@marketplace/automation/workflows/data-access';
 import {
   ApiClient,
   ListRequest,
@@ -38,7 +37,6 @@ export class DecisionTablesStore {
   private readonly repository = inject(WorkflowRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly workflowsStore = inject(WorkflowsStore);
   private readonly version = signal(0);
 
   /** Workflows, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -78,7 +76,7 @@ export class DecisionTablesStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

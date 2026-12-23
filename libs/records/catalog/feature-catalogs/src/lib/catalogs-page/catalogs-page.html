@@ -1,0 +1,80 @@
+<core-page-layout page="records/catalog/catalogs">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Catalogs"
+      intro="Every record of this kind: catalogs."
+    />
+    <nav [attr.aria-label]="'Other records' | text">
+      <a coreMarketLink="records/catalog/categories">{{
+        'Categories' | text
+      }}</a>
+      <a coreMarketLink="records/catalog/listings">{{ 'Listings' | text }}</a>
+      <a coreMarketLink="records/catalog/collections">{{
+        'Collections' | text
+      }}</a>
+      <a coreMarketLink="records/catalog/media-assets">{{ 'Files' | text }}</a>
+      <a coreMarketLink="records/catalog/guides">{{ 'Guides' | text }}</a>
+      <a coreMarketLink="records/catalog/articles">{{ 'Articles' | text }}</a>
+      <a coreMarketLink="records/catalog/reviews">{{ 'Reviews' | text }}</a>
+      <a coreMarketLink="records/catalog/questions">{{ 'Questions' | text }}</a>
+    </nav>
+    <core-list-toolbar
+      searchLabel="Search in catalogs"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <entity-catalog-ways
+          [catalogs]="found.items"
+          link="records/catalog/catalogs"
+          [editable]="canManage()"
+          (moved)="move($event.ids, $event.status)"
+        >
+          <ul>
+            @for (one of found.items; track one.id) {
+              <li>
+                <entity-catalog-row
+                  [catalog]="one"
+                  [link]="'records/catalog/catalogs/' + one.id"
+                />
+              </li>
+            }
+          </ul>
+        </entity-catalog-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          heading="Nothing here yet"
+          hint="Records show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the records"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

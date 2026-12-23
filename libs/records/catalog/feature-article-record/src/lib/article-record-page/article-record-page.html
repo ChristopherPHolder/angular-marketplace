@@ -1,0 +1,30 @@
+<core-page-layout page="records/catalog/article-record">
+  <ng-template coreSlot="main">
+    <a coreMarketLink="records/catalog/articles">{{ 'Articles' | text }}</a>
+    @if (record.hasValue() && record.value(); as shown) {
+      <core-page-heading [heading]="shown | articleTitle" intro="Article" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <entity-article-inspector
+        [article]="shown"
+        [editable]="canManage()"
+        (saved)="save($event)"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        <entity-article-label [article]="shown" />
+        <entity-article-highlight [article]="shown" />
+        <entity-article-card [article]="shown" />
+        <entity-article-tile [article]="shown" />
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

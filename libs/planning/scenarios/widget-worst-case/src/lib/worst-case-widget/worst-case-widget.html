@@ -1,0 +1,25 @@
+@if (experiments.hasValue()) {
+  @if (!experiments.value().items.length) {
+    <ds-empty-state [heading]="'No scenario was run' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"><ds-icon name="chart" [size]="40" /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ experiments.value().items[0] | experimentTitle }}</h2>
+        <p>{{ experiments.value().items[0].hypothesis }}</p>
+
+        <a dsButton size="large" [coreMarketLink]="'planning/scenarios'">{{
+          options.link | text
+        }}</a>
+      </div>
+    </div>
+  }
+} @else if (experiments.error()) {
+  <core-error-message
+    message="We couldn’t load the experiments"
+    (retry)="experiments.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

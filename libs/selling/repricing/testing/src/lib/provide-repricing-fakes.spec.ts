@@ -1,24 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ListingRepository } from '@marketplace/entities/listing/data-access';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
-import { RepricingStore } from '@marketplace/selling/repricing/data-access';
 import { provideRepricingFakes } from './provide-repricing-fakes';
 
 describe(provideRepricingFakes, () => {
   it('starts with a few listings', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideRepricingFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideRepricingFakes()] });
 
-    const page = TestBed.runInInjectionContext(() =>
-      TestBed.inject(RepricingStore).list(),
-    );
-
-    await expect.poll(() => page.value()?.total).toBe(5);
+    await expect(
+      TestBed.inject(ListingRepository).list(),
+    ).resolves.toMatchObject({ total: 5 });
   });
 
   it('knows only what the test told it', () => {

@@ -1,0 +1,50 @@
+@if (reviews.hasValue()) {
+  @if (!reviews.value().items.length) {
+    <ds-empty-state [heading]="'No rating is low' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Review' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Written' | text }}</th>
+            <th scope="col">{{ 'Rating' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of reviews.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'field-service/customer-ratings/visit-rating/' + item.id
+                  "
+                  >{{ item | reviewTitle }}</a
+                >
+              </th>
+              <td><entity-review-label [review]="item" /></td>
+              <td>
+                <time [attr.datetime]="item.writtenAt">{{
+                  item.writtenAt | date
+                }}</time>
+              </td>
+              <td>{{ item.rating | number }} / 5</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (reviews.error()) {
+  <core-error-message
+    message="We couldn’t load the reviews"
+    (retry)="reviews.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

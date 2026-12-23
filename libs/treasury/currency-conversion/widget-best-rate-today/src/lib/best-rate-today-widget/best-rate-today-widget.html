@@ -1,0 +1,30 @@
+@if (bankTransactions.hasValue()) {
+  @if (!bankTransactions.value().items.length) {
+    <ds-empty-state [heading]="'Nothing was converted' | text" [level]="3" />
+  } @else {
+    <div class="wide">
+      <span class="picture mark"
+        ><ds-icon name="credit-card" [size]="40"
+      /></span>
+      <div class="words">
+        <p class="over">{{ options.title | text }}</p>
+        <h2>{{ bankTransactions.value().items[0] | bankTransactionTitle }}</h2>
+        <p>{{ bankTransactions.value().items[0].amount?.amount }}</p>
+
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="'treasury/currency-conversion'"
+          >{{ options.link | text }}</a
+        >
+      </div>
+    </div>
+  }
+} @else if (bankTransactions.error()) {
+  <core-error-message
+    message="We couldn’t load the bank movements"
+    (retry)="bankTransactions.reload()"
+  />
+} @else {
+  <ds-loading-state like="card" [label]="'Loading' | text" />
+}

@@ -453,6 +453,20 @@ export const blocks: AreaBlocks = {
   ],
   widgets: [
     {
+      name: 'marketing/plan/running-campaigns',
+      label: 'Running campaigns',
+      module: 'marketing/plan',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'marketing/campaigns/campaign-result',
+      label: 'Campaign result',
+      module: 'marketing/campaigns',
+      designs: [],
+      isForStaff: false,
+    },
+    {
       name: 'marketing/newsletters/newsletter-result',
       label: 'Newsletter result',
       module: 'marketing/newsletters',
@@ -463,6 +477,27 @@ export const blocks: AreaBlocks = {
       name: 'marketing/coupons/coupons-used',
       label: 'Coupons used',
       module: 'marketing/coupons',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'marketing/contests/running-contest',
+      label: 'Running contest',
+      module: 'marketing/contests',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'marketing/launches/launch-countdown',
+      label: 'Launch countdown',
+      module: 'marketing/launches',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'marketing/partners/partner-link',
+      label: 'Partner link',
+      module: 'marketing/partners',
       designs: [],
       isForStaff: false,
     },

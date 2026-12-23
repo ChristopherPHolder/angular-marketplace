@@ -1,0 +1,23 @@
+{
+  "name": "@marketplace/identity/registration",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/router": "^22.3.0",
+    "@marketplace/core/areas": "0.0.1",
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/identity/access-requests": "0.0.1",
+    "@marketplace/identity/access-reviews": "0.0.1",
+    "@marketplace/identity/activity-trail": "0.0.1",
+    "@marketplace/identity/authentication-policy": "0.0.1",
+    "@marketplace/identity/delegated-admin": "0.0.1",
+    "@marketplace/identity/home": "0.0.1",
+    "@marketplace/identity/provisioning": "0.0.1",
+    "@marketplace/identity/role-catalog": "0.0.1",
+    "@marketplace/identity/separation-of-duties": "0.0.1",
+    "@marketplace/identity/service-accounts": "0.0.1",
+    "@marketplace/identity/sessions": "0.0.1",
+    "@marketplace/identity/single-sign-on": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

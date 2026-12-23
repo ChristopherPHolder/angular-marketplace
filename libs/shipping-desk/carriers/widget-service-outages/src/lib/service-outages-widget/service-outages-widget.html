@@ -1,0 +1,26 @@
+@if (carriers.hasValue()) {
+  @if (!carriers.value().items.length) {
+    <ds-empty-state [heading]="'All carriers work' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ul class="items" [attr.aria-label]="options.title | text">
+      @for (item of carriers.value().items; track item.id) {
+        <li>
+          <entity-carrier-row
+            [carrier]="item"
+            [link]="'shipping-desk/carriers/carrier-profile/' + item.id"
+          />
+        </li>
+      }
+    </ul>
+  }
+} @else if (carriers.error()) {
+  <core-error-message
+    message="We couldn’t load the carriers"
+    (retry)="carriers.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

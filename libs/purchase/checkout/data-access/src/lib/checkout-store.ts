@@ -30,7 +30,6 @@ import {
   nextOrderStatuses,
 } from '@marketplace/entities/order/model';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
-import { TaxesStore } from '@marketplace/purchase/taxes/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<OrderStatus>[] = [
@@ -59,7 +58,6 @@ export class CheckoutStore {
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
   private readonly paymentsStore = inject(PaymentsStore);
-  private readonly taxes = inject(TaxesStore);
   private readonly version = signal(0);
 
   /** Orders, a page at a time. Loads again when something changed here, and nothing while there is no request. */

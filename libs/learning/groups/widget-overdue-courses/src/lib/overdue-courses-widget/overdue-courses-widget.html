@@ -1,0 +1,57 @@
+@if (courseProgresses.hasValue()) {
+  @if (!courseProgresses.value().items.length) {
+    <ds-empty-state [heading]="'Nobody is behind' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Progress in a course' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Started' | text }}</th>
+            <th scope="col">{{ 'Quiz result' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of courseProgresses.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="'learning/groups/learning-group/' + item.id"
+                  >{{ item | courseProgressTitle }}</a
+                >
+              </th>
+              <td><entity-course-progress-label [courseProgress]="item" /></td>
+              <td>
+                <time [attr.datetime]="item.startedAt">{{
+                  item.startedAt | date
+                }}</time>
+              </td>
+              <td>
+                @if (item.score !== undefined) {
+                  {{
+                    item.score / 100
+                      | number: { style: 'percent', maximumFractionDigits: 1 }
+                  }}
+                } @else {
+                  –
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (courseProgresses.error()) {
+  <core-error-message
+    message="We couldn’t load the progress in courses"
+    (retry)="courseProgresses.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

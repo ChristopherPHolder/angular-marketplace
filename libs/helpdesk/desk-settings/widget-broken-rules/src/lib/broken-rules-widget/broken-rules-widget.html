@@ -1,0 +1,54 @@
+@if (businessRules.hasValue()) {
+  @if (!businessRules.value().items.length) {
+    <ds-empty-state [heading]="'Every rule works' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Rule' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Area' | text }}</th>
+            <th scope="col">{{ 'Valid from' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of businessRules.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'helpdesk/desk-settings/ticket-form/' + item.id
+                  "
+                  >{{ item | businessRuleTitle }}</a
+                >
+              </th>
+              <td><entity-business-rule-label [businessRule]="item" /></td>
+              <td>{{ item.area | choice: areaOptions }}</td>
+              <td>
+                @if (item.validFrom !== undefined) {
+                  <time [attr.datetime]="item.validFrom">{{
+                    item.validFrom | date
+                  }}</time>
+                } @else {
+                  –
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (businessRules.error()) {
+  <core-error-message
+    message="We couldn’t load the rules"
+    (retry)="businessRules.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

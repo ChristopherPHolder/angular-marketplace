@@ -1,0 +1,46 @@
+@if (payouts.hasValue()) {
+  @if (!payouts.value().items.length) {
+    <ds-empty-state [heading]="'Every transfer arrived' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Payout' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Sales' | text }}</th>
+            <th scope="col">{{ 'Speed' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of payouts.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'commissions/payout-runs/payout-run/' + item.id
+                  "
+                  >{{ item | payoutTitle }}</a
+                >
+              </th>
+              <td><entity-payout-label [payout]="item" /></td>
+              <td>{{ item.gross | money }}</td>
+              <td>{{ item.speed | choice: speedOptions }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (payouts.error()) {
+  <core-error-message
+    message="We couldn’t load the payouts"
+    (retry)="payouts.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

@@ -1,8 +1,47 @@
 /** `<area>/<domain>/testing`: everything a test of the domain's pages and widgets needs around it. */
+import { existsSync, globSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { pascal } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
-import { allEntities, hasApiAround, many, nameMany } from './stores.mjs';
+import {
+  allDomains,
+  allEntities,
+  hasApiAround,
+  many,
+  nameMany,
+} from './stores.mjs';
+import { symbolsOf } from './symbols.mjs';
+
+const libs = fileURLToPath(new URL('../../../libs', import.meta.url));
+
+/** Whether somebody wrote a library of this domain by hand. */
+const hasCodeByHand = ({ path }) =>
+  globSync(`${libs}/${path}/{data-access,feature-*,widget-*}/README.md`).some(
+    (readme) =>
+      // Every shell is by hand, and asks for nothing.
+      !readme.includes('/feature-shell/') &&
+      !readFileSync(readme, 'utf8').includes('origin:generated'),
+  );
+
+/**
+ * Whether a test of the fakes can ask the store for its list. A store by hand may
+ * have none, and where its own tests use these fakes, asking it would go in a circle.
+ */
+function canAskStore({ path, storeName }) {
+  const { code } = symbolsOf(`${path}/data-access`);
+  const store = code.split(`class ${storeName}`)[1];
+  if (!store || !/^  list\(/m.test(store)) return false;
+  const readme = `${libs}/${path}/data-access/README.md`;
+  if (
+    !existsSync(readme) ||
+    readFileSync(readme, 'utf8').includes('origin:generated')
+  )
+    return true;
+  return !globSync(`${libs}/${path}/data-access/src/**/*.spec.ts`).some(
+    (file) => readFileSync(file, 'utf8').includes(`${path}/testing'`),
+  );
+}
 
 /** Somebody who may do everything here. Pages for anyone are tested as anyone. */
 const signIn = ({ access, areaName, name }) =>
@@ -30,6 +69,15 @@ export function testingFiles(at) {
   const [first] = domain.main ? [domain.main] : own;
   const provide = `provide${typeName}Fakes`;
   const parts = [];
+  // What somebody wrote by hand may ask the server or run actions on its own.
+  const byHand = [...allDomains(domain).values()].some(hasCodeByHand);
+  const answering = [
+    byHand ? 'provideApiClientFake(),' : '',
+    byHand ? 'provideActionsFake(),' : '',
+  ]
+    .filter(Boolean)
+    .join('\n    ');
+  const asksStore = Boolean(domain.main) && canAskStore(domain);
   if (own.length) {
     parts.push(
       plain(
@@ -48,6 +96,7 @@ export function ${provide}(${own.length ? `seed: ${typeName}Seed = {}` : ''}): E
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     ${signIn(domain)}
+    ${answering}
     ${aroundPages(domain)}
     ${entities.map((entity) => `provide${entity.typeName}RepositoryFake(),`).join('\n    ')}
     provideEnvironmentInitializer(() => {
@@ -68,11 +117,15 @@ export function ${provide}(${own.length ? `seed: ${typeName}Seed = {}` : ''}): E
       domain.path,
     )
       ? `it('starts with a few ${nameMany(domain.main)}', async () => {
-    TestBed.configureTestingModule({ providers: [${provide}()${hasApiAround(domain) ? ', provideApiClientFake()' : ''}] });
+    TestBed.configureTestingModule({ providers: [${provide}()${hasApiAround(domain) && !byHand ? ', provideApiClientFake()' : ''}] });
 
-    const page = TestBed.runInInjectionContext(() => TestBed.inject(${storeName}).list());
+${
+  asksStore
+    ? `    const page = TestBed.runInInjectionContext(() => TestBed.inject(${storeName}).list());
 
-    await expect.poll(() => page.value()?.total).toBe(5);
+    await expect.poll(() => page.value()?.total).toBe(5);`
+    : `    await expect(TestBed.inject(${domain.main.typeName}Repository).list()).resolves.toMatchObject({ total: 5 });`
+}
   });
 
   `
@@ -104,6 +157,7 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels', ...market }),
     ${signIn(domain)}
+    ${answering}
     ${aroundPages(domain)}
     ${entities.map((entity) => `provide${entity.typeName}RepositoryFake(),`).join('\n    ')}
   ]);
@@ -137,6 +191,7 @@ export function ${provide}(market: ConfigurationLayer = {}): EnvironmentProvider
     testing: [
       'core/configuration/util',
       'core/api/testing',
+      'core/actions/testing',
       ...entities.map(({ name }) => `entities/${name}/data-access`),
     ],
   });

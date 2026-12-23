@@ -1,0 +1,22 @@
+@if (abuseReports.hasValue()) {
+  @if (!abuseReports.value().items.length) {
+    <ds-empty-state [heading]="'No high risk today' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-arrangement like="rows" [label]="options.title | text">
+      <entity-abuse-report-row
+        *coreEach="let abuseReport of abuseReports.value().items"
+        [abuseReport]="abuseReport"
+      />
+    </core-arrangement>
+  }
+} @else if (abuseReports.error()) {
+  <core-error-message
+    message="We couldn’t load the reports"
+    (retry)="abuseReports.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

@@ -1,0 +1,50 @@
+@if (syncRuns.hasValue()) {
+  @if (!syncRuns.value().items.length) {
+    <ds-empty-state [heading]="'Nothing has synced' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Sync run' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Direction' | text }}</th>
+            <th scope="col">{{ 'Started' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of syncRuns.value().items; track item.id) {
+            <tr>
+              <th scope="row">
+                <a
+                  dsLink
+                  [coreMarketLink]="
+                    'identity/provisioning/provisioning-run/' + item.id
+                  "
+                  >{{ item | syncRunTitle }}</a
+                >
+              </th>
+              <td><entity-sync-run-label [syncRun]="item" /></td>
+              <td>{{ item.direction | choice: directionOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.startedAt">{{
+                  item.startedAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (syncRuns.error()) {
+  <core-error-message
+    message="We couldn’t load the sync runs"
+    (retry)="syncRuns.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}

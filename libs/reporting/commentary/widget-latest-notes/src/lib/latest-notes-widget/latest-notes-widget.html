@@ -1,0 +1,42 @@
+@if (conversations.hasValue()) {
+  @if (!conversations.value().items.length) {
+    <ds-empty-state [heading]="'No notes yet' | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Conversation' | text }}</th>
+            <th scope="col">{{ 'Status' | text }}</th>
+            <th scope="col">{{ 'Kind' | text }}</th>
+            <th scope="col">{{ 'Last message' | text }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of conversations.value().items; track item.id) {
+            <tr>
+              <th scope="row">{{ item | conversationTitle }}</th>
+              <td><entity-conversation-label [conversation]="item" /></td>
+              <td>{{ item.kind | choice: kindOptions }}</td>
+              <td>
+                <time [attr.datetime]="item.lastMessageAt">{{
+                  item.lastMessageAt | date
+                }}</time>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+} @else if (conversations.error()) {
+  <core-error-message
+    message="We couldn’t load the conversations"
+    (retry)="conversations.reload()"
+  />
+} @else {
+  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+}
