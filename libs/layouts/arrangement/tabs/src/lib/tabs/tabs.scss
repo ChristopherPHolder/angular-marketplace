@@ -4,10 +4,13 @@
 }
 
 .bar {
-  display: flex;
-  gap: calc(var(--space) * 2);
   margin-block-end: calc(var(--space) * 5);
   border-block-end: 1px solid var(--color-border);
+}
+
+.list {
+  display: flex;
+  gap: calc(var(--space) * 2);
 }
 
 [role='tab'] {
@@ -51,16 +54,19 @@
   .bar {
     position: sticky;
     z-index: 1;
-    inset-block-start: 0;
+    inset-block-start: var(--frame-top, 0px);
+    background: var(--color-background);
+  }
+
+  .list {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    background: var(--color-background);
   }
 }
 
 @container (width >= 40rem) {
-  .bar {
+  .list {
     flex-wrap: wrap;
   }
 
@@ -70,11 +76,14 @@
     gap: calc(var(--space) * 5);
 
     .bar {
-      flex-direction: column;
       align-self: start;
       margin: 0;
       border: 0;
       border-inline-end: 1px solid var(--color-border);
+    }
+
+    .list {
+      flex-direction: column;
     }
 
     [aria-selected='true']::after {

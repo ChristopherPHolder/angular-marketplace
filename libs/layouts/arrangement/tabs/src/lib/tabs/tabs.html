@@ -3,23 +3,30 @@
   [class]="['tabs', options().look, 'at-' + options().position]"
   [coreOpenItem]="items()"
 >
-  <div class="bar" dsTabKeys [vertical]="options().position === 'side'">
-    @for (item of items(); track item.id) {
-      <button
-        #tab
-        type="button"
-        role="tab"
-        [coreOnly]="item.only"
-        [id]="item.id + '-tab'"
-        [attr.aria-controls]="item.id + '-panel'"
-        [attr.aria-selected]="item === open.current()"
-        [tabindex]="item === open.current() ? 0 : -1"
-        (click)="show(item)"
-        (focus)="options().activate === 'automatic' && show(item)"
-      >
-        {{ item.label }}
-      </button>
-    }
+  <div class="bar">
+    <div
+      class="list"
+      dsTabKeys
+      dsFadingEdges
+      [vertical]="options().position === 'side'"
+    >
+      @for (item of items(); track item.id) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [coreOnly]="item.only"
+          [id]="item.id + '-tab'"
+          [attr.aria-controls]="item.id + '-panel'"
+          [attr.aria-selected]="item === open.current()"
+          [tabindex]="item === open.current() ? 0 : -1"
+          (click)="show(item)"
+          (focus)="options().activate === 'automatic' && show(item)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
   </div>
   <div class="panels">
     @for (item of items(); track item.id) {

@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { OpenItem } from '@marketplace/core/layout/ui';
 import { LayoutItem, Only } from '@marketplace/core/layout/util';
+import { FadingEdges } from '@marketplace/design-system/scroll-area';
 import { TabKeys } from '@marketplace/design-system/tabs';
 import { TABS_OPTIONS } from '../tabs-options';
 
@@ -18,7 +19,7 @@ import { TABS_OPTIONS } from '../tabs-options';
  */
 @Component({
   selector: 'layout-tabs',
-  imports: [NgTemplateOutlet, Only, OpenItem, TabKeys],
+  imports: [FadingEdges, NgTemplateOutlet, Only, OpenItem, TabKeys],
   templateUrl: './tabs.html',
   styleUrl: './tabs.scss',
 })
@@ -29,12 +30,11 @@ export class Tabs {
   });
 
   private readonly opened = viewChild.required<OpenItem<LayoutItem>>(OpenItem);
+  private readonly edges = viewChild.required(FadingEdges);
   private readonly tabs = viewChildren<ElementRef<HTMLElement>>('tab');
 
   protected show(item: LayoutItem): void {
     this.opened().open(item);
-    // Missing in tests, which have no layout.
-    const tab = this.tabs()[this.items().indexOf(item)]?.nativeElement;
-    tab?.scrollIntoView?.({ inline: 'center', block: 'nearest' });
+    this.edges().show(this.tabs()[this.items().indexOf(item)]?.nativeElement);
   }
 }

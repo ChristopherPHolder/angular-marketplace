@@ -6,6 +6,7 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/layout/ui": "0.0.1",
     "@marketplace/core/layout/util": "0.0.1",
+    "@marketplace/design-system/scroll-area": "0.0.1",
     "@marketplace/design-system/tabs": "0.0.1"
   },
   "sideEffects": false,
