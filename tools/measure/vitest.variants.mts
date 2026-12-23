@@ -26,9 +26,9 @@ const variants = {
 
 interface Variant {
   externalLibraries?: boolean;
-  environment?: 'node';
+  environment?: 'jsdom' | 'node';
   init?: string;
-  pool?: 'vmForks' | 'vmThreads';
+  pool?: 'forks' | 'vmForks' | 'vmThreads';
 }
 
 if (!project || !(variant in variants))
