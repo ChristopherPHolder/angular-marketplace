@@ -1,0 +1,131 @@
+<core-page-layout page="venues/holds/hold-places">
+  <ng-template coreSlot="main">
+    @if (event.hasValue() && hall.hasValue()) {
+      @let one = event.value();
+      <core-page-heading
+        [heading]="one.title"
+        intro="Choose places, and say for whom and until when."
+      >
+        <a
+          dsButton
+          variant="ghost"
+          [coreMarketLink]="'venues/events/event-page/' + one.id"
+          >{{ 'Back to the event' | text }}</a
+        >
+      </core-page-heading>
+      <p class="when">
+        {{ one.startsAt | time: 'with-day' }} · {{ one.venueName }}
+      </p>
+      @if (!canManage()) {
+        <ds-alert>{{
+          'You can look around here. Changing it takes another role.' | text
+        }}</ds-alert>
+      }
+      @if (working.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      } @else if (done()) {
+        <ds-alert tone="success" role="status">{{ done() | text }}</ds-alert>
+      }
+      <div class="desk">
+        <venues-place-chooser
+          label="The hall and its held places"
+          [plan]="plan()"
+          [colors]="colors()"
+          [states]="states()"
+          [textOf]="textOf()"
+          [(chosen)]="chosen"
+        >
+          @if (canManage() && chosen().length) {
+            <button
+              dsButton
+              type="button"
+              size="small"
+              [disabled]="working.isBusy()"
+              (click)="isNaming.set(true)"
+            >
+              {{ 'Hold them' | text }}
+            </button>
+            @for (hold of holds(); track hold.id) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                size="small"
+                [disabled]="working.isBusy()"
+                (click)="grow(hold)"
+              >
+                {{ 'For {name}' | text: { name: hold.name } }}
+              </button>
+            }
+            @if (hasHeldOnes()) {
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                size="small"
+                [disabled]="working.isBusy()"
+                (click)="releaseChosen()"
+              >
+                {{ 'Release' | text }}
+              </button>
+            }
+          }
+        </venues-place-chooser>
+        <section>
+          <h2>{{ 'Held for' | text }}</h2>
+          <venues-hold-list
+            [event]="one"
+            [plan]="plan()"
+            [colorOf]="colorOf()"
+            [currency]="currency()"
+            [canManage]="canManage()"
+            [busy]="working.isBusy()"
+            (shown)="show($event)"
+            (changing)="changed.set($event)"
+            (released)="release($event)"
+          />
+        </section>
+      </div>
+      @defer (when isNaming()) {
+        <ds-dialog
+          [(open)]="isNaming"
+          [heading]="'Who are they for?' | text"
+          [closeLabel]="'Close' | text"
+        >
+          @if (isNaming()) {
+            <venues-hold-form
+              [submitLabel]="'Hold them' | text"
+              [busy]="working.isBusy()"
+              (submitted)="hold($event)"
+            />
+          }
+        </ds-dialog>
+      }
+      @defer (when changed()) {
+        <ds-dialog
+          [open]="!!changed()"
+          [heading]="changed()?.name ?? ''"
+          [closeLabel]="'Close' | text"
+          (openChange)="$event || changed.set(undefined)"
+        >
+          @if (changed(); as hold) {
+            <venues-hold-form
+              [hold]="hold"
+              [submitLabel]="'Save' | text"
+              [busy]="working.isBusy()"
+              (submitted)="keep($event)"
+            />
+          }
+        </ds-dialog>
+      }
+    } @else if (event.error() ?? hall.error(); as error) {
+      <core-load-failure
+        [error]="error"
+        (retry)="event.reload(); hall.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="2.5rem" width="50%" />
+      <ds-skeleton shape="block" height="60vh" />
+    }
+  </ng-template>
+</core-page-layout>

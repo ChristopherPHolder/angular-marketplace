@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.when {
+  margin: 0 0 calc(var(--space) * 4);
+  color: var(--color-text-muted);
+}
+
+ds-alert {
+  display: block;
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font-size: 1.125rem;
+}
+
+@media (width >= 64rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  }
+}
