@@ -1,0 +1,120 @@
+<core-page-layout page="studio/themes/style-guide"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Style guide"
+      intro="The parts of every page in the colors, corners and letters of the draft."
+    />
+    @if (store.isLoaded()) {
+      <p class="ways">
+        @if (store.hasNight()) {
+          <studio-day-or-night
+            [time]="store.time()"
+            (timeChange)="store.time.set($any($event))"
+          />
+        }
+        <a coreMarketLink="studio/themes">{{ 'Change the theme' | text }}</a>
+      </p>
+      <div class="guide" [studioThemed]="theme()">
+        <section>
+          <h2>{{ 'Colors' | text }}</h2>
+          <ul role="list">
+            @for (one of colors(); track one.name) {
+              <li [style.background]="one.color" [style.color]="one.ink">
+                <strong>{{ one.label | text }}</strong
+                ><code>{{ one.color }}</code>
+              </li>
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{{ 'Letters' | text }}</h2>
+          <h3 class="title">{{ 'A title people read from afar' | text }}</h3>
+          <h3>{{ 'A smaller one' | text }}</h3>
+          <p>
+            {{
+              'A text of a few lines, the way a seller writes one. It has to be easy to read on a phone in the sun, and late at night on a sofa.'
+                | text
+            }}
+          </p>
+          <p class="quiet">{{ 'Something that matters less' | text }}</p>
+        </section>
+        <section>
+          <h2>{{ 'Buttons' | text }}</h2>
+          <div class="row">
+            <button dsButton type="button">
+              {{ 'The main thing' | text }}
+            </button>
+            <button dsButton type="button" variant="secondary">
+              {{ 'Something else' | text }}
+            </button>
+            <button dsButton type="button" variant="ghost">
+              {{ 'Rarely' | text }}
+            </button>
+            <button dsButton type="button" disabled>
+              {{ 'Not now' | text }}
+            </button>
+            <button dsButton type="button" loading>
+              {{ 'One moment' | text }}
+            </button>
+          </div>
+        </section>
+        <section>
+          <h2>{{ 'Forms' | text }}</h2>
+          <div class="fields">
+            <ds-form-field [label]="'Name' | text"
+              ><input dsInput [placeholder]="'Something' | text"
+            /></ds-form-field>
+            <ds-form-field
+              [label]="'With a mistake' | text"
+              [error]="'This has to be a number' | text"
+              ><input dsInput [value]="'Twelve' | text"
+            /></ds-form-field>
+            <ds-form-field [label]="'One of a few' | text"
+              ><select dsSelect>
+                <option>{{ 'The first' | text }}</option>
+              </select></ds-form-field
+            >
+            <ds-checkbox [checked]="true">{{ 'Chosen' | text }}</ds-checkbox>
+            <ds-switch [checked]="true" [label]="'On' | text">{{
+              'On' | text
+            }}</ds-switch>
+          </div>
+        </section>
+        <section>
+          <h2>{{ 'Messages' | text }}</h2>
+          <div class="fields">
+            <ds-alert>{{ 'Good to know' | text }}</ds-alert>
+            <ds-alert tone="success">{{ 'It worked' | text }}</ds-alert>
+            <ds-alert tone="warning">{{
+              'Better look at this' | text
+            }}</ds-alert>
+            <ds-alert tone="danger">{{ 'It didn’t work' | text }}</ds-alert>
+          </div>
+          <div class="row">
+            <ds-badge>{{ 'Plain' | text }}</ds-badge
+            ><ds-badge tone="primary">{{ 'New' | text }}</ds-badge
+            ><ds-badge tone="success">{{ 'Sold' | text }}</ds-badge
+            ><ds-badge tone="warning">{{ 'Last one' | text }}</ds-badge
+            ><ds-badge tone="danger">{{ 'Gone' | text }}</ds-badge>
+          </div>
+        </section>
+        <section>
+          <h2>{{ 'Cards' | text }}</h2>
+          <div class="fields">
+            <ds-card
+              ><h3>{{ 'A card' | text }}</h3>
+              <p class="quiet">
+                {{ 'With its corners and its shadow.' | text }}
+              </p></ds-card
+            >
+            <ds-card
+              ><h3>{{ 'Another card' | text }}</h3>
+              <ds-meter [value]="0.6" [label]="'How far' | text"
+            /></ds-card>
+          </div>
+        </section>
+      </div>
+    } @else {
+      <ds-skeleton shape="block" height="480px" />
+    }</ng-template
+></core-page-layout>

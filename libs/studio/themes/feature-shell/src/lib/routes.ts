@@ -28,6 +28,14 @@ export const routes: Routes = [
           (await import('@marketplace/studio/themes/feature-theme-gallery'))
             .ThemeGalleryPage,
       },
+      {
+        path: 'style-guide',
+        title: 'Style guide',
+        resolve: { page: pageLayout('studio/themes/style-guide') },
+        loadComponent: async () =>
+          (await import('@marketplace/studio/themes/feature-style-guide'))
+            .StyleGuidePage,
+      },
     ],
   },
 ];

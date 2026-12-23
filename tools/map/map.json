@@ -3665,11 +3665,17 @@
         },
         {
           "name": "themes",
-          "pages": ["theme editor", "theme gallery"],
+          "pages": ["theme editor", "theme gallery", "style guide"],
           "widgets": ["theme preview"],
-          "parts": ["contrast list", "theme sample"],
+          "parts": ["contrast list", "day or night", "theme sample", "themed"],
           "uses": ["markets"],
-          "needs": ["configuration", "theming", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "theming",
+            "layout",
+            "localization",
+            "reporting"
+          ],
           "shows": ["markets"],
           "entities": ["market"]
         },
