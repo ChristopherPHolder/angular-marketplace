@@ -1,5 +1,5 @@
 /** Pages that need no id: a home, a report, a bag. Figures on top, then what matters, then where to go on. */
-import { arranged } from './arranged.mjs';
+import { arranged, hasView } from './arranged.mjs';
 import { entityOf, viewOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
