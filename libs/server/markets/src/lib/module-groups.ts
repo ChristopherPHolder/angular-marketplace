@@ -44,6 +44,7 @@ export const COMPANY = [
   'company-site/home',
   'company-site/about',
   'company-site/press',
+  'company-site/careers',
 ] as const;
 
 /** Everything for people who sell. */
