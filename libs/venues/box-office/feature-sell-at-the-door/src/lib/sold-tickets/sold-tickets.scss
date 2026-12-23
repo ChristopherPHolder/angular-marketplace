@@ -1,0 +1,26 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: calc(var(--space) * 4);
+}
+
+core-ticket {
+  min-inline-size: 0;
+}

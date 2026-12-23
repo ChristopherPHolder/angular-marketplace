@@ -54,6 +54,12 @@
           [disabled]="!editing.canManage()"
           (changed)="draft.edit({ consent: $event })"
         />
+        @if (program(); as program) {
+          <studio-point-rules
+            [rules]="program"
+            (changed)="draft.edit({ loyalty: $event })"
+          />
+        }
         <p>
           <a [routerLink]="['/', draft.market()]">{{
             'Look at the market' | text

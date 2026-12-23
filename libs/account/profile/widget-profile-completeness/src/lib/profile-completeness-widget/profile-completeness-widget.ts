@@ -22,7 +22,7 @@ interface Step {
   readonly link: string;
 }
 
-const PROFILE = 'account/profile/profile';
+const PROFILE = 'account/profile';
 
 const PARTS: Readonly<Record<ProfilePart, Step>> = {
   picture: {
@@ -39,11 +39,6 @@ const PARTS: Readonly<Record<ProfilePart, Step>> = {
     done: { label: 'Where you are' },
     text: 'Say where you are',
     link: PROFILE,
-  },
-  verified: {
-    done: { label: 'We know that you are you' },
-    text: 'Show us that you are you',
-    link: 'account/verification/identity-check',
   },
 };
 

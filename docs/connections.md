@@ -141,16 +141,16 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `booking`           | listing, purchase, services                                                                                    |
 | `offer`             | purchase, selling                                                                                              |
 | `bid`               | purchase                                                                                                       |
-| `order`             | purchase, orders, selling, insights, account, studio, analytics, operations                                    |
+| `order`             | purchase, orders, selling, insights, studio, analytics, operations                                             |
 | `shipment`          | orders, selling                                                                                                |
-| `payment`           | purchase, orders, venues, operations                                                                           |
+| `payment`           | purchase, orders, operations                                                                                   |
 | `payout`            |                                                                                                                |
 | `invoice`           | orders                                                                                                         |
 | `claim`             | orders, selling, analytics, operations                                                                         |
-| `promotion`         | discovery, purchase, selling, account, blocks                                                                  |
+| `promotion`         | discovery, purchase, selling, blocks                                                                           |
 | `campaign`          | insights                                                                                                       |
 | `conversation`      | search                                                                                                         |
-| `notification`      | search, insights, account, studio                                                                              |
+| `notification`      | search, insights, studio                                                                                       |
 | `abuse-report`      | operations                                                                                                     |
 | `case`              |                                                                                                                |
 | `source-connection` |                                                                                                                |
@@ -180,15 +180,15 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,737 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,743 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            810 |
-| `core/session/data-access`              |            721 |
-| `entities/listing/ui`                   |            449 |
-| `core/reporting/ui`                     |             83 |
-| `entities/order/data-access`            |            154 |
+| `core/api/data-access`                  |            815 |
+| `core/session/data-access`              |            727 |
+| `entities/listing/ui`                   |            441 |
+| `core/reporting/ui`                     |             89 |
+| `entities/order/data-access`            |            147 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/data-access`           |              7 |
 | `listing/reviews/widget-rating-summary` |              0 |

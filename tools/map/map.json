@@ -1137,12 +1137,12 @@
         {
           "name": "profile",
           "pages": ["profile"],
-          "widgets": ["profile completeness"],
+          "widgets": ["profile completeness", "account menu"],
           "uses": [],
           "entities": ["user"],
           "alwaysOn": true,
           "core": ["session"],
-          "needs": ["media", "localization"]
+          "needs": ["media", "localization", "modules"]
         },
         {
           "name": "addresses",
@@ -1168,29 +1168,49 @@
           "name": "privacy",
           "pages": ["data and consent", "download my data", "delete account"],
           "widgets": ["consent banner"],
-          "uses": [],
-          "entities": ["user"],
+          "uses": ["access"],
+          "entities": [],
           "access": "anyone",
-          "alwaysOn": true
+          "alwaysOn": true,
+          "core": ["consent", "session"],
+          "util": true,
+          "parts": ["purpose choices"],
+          "shows": ["access"],
+          "needs": [
+            "documents",
+            "reporting",
+            "authentication",
+            "localization",
+            "consent"
+          ]
         },
         {
           "name": "preferences",
           "pages": ["notification settings", "reading and display"],
           "widgets": [],
           "uses": [],
-          "entities": ["notification"],
+          "entities": [],
           "access": "anyone",
-          "alwaysOn": true
+          "alwaysOn": true,
+          "core": ["notifications", "theming"],
+          "needs": ["localization", "storage", "notifications", "theming"],
+          "signedInPages": ["notification settings"],
+          "asks": false
         },
         {
           "name": "loyalty",
           "pages": ["membership", "rewards"],
           "widgets": ["points balance", "reward offer"],
           "uses": [],
-          "entities": ["promotion", "order"]
+          "entities": [],
+          "core": ["session", "configuration"],
+          "util": true,
+          "parts": ["level progress", "reward card"],
+          "needs": ["localization", "configuration"]
         },
         {
           "name": "verification",
+          "later": true,
           "pages": ["identity check", "business check"],
           "widgets": [],
           "uses": ["profile"],
@@ -1199,6 +1219,7 @@
         },
         {
           "name": "organizations",
+          "later": true,
           "pages": ["company account", "company members", "approvals"],
           "widgets": ["company switcher"],
           "uses": ["access"],
@@ -1208,6 +1229,7 @@
         },
         {
           "name": "referrals",
+          "later": true,
           "pages": ["invite friends"],
           "widgets": ["referral banner"],
           "uses": ["loyalty"],
@@ -1216,7 +1238,11 @@
         }
       ],
       "access": "signed-in",
-      "group": "everyone"
+      "group": "everyone",
+      "server": {
+        "entities": ["order", "booking", "bid", "claim"],
+        "core": ["configuration"]
+      }
     },
     {
       "name": "communication",
@@ -1409,6 +1435,7 @@
           "pages": [],
           "uses": [],
           "entities": ["campaign", "listing"],
+          "needs": ["storage"],
           "parts": ["ad label"],
           "widgets": [
             "display ad",
@@ -3154,8 +3181,7 @@
           "widgets": ["new applicants"],
           "uses": ["careers", "home"],
           "entities": ["job-application", "job", "user"],
-          "access": "permission",
-          "later": true
+          "access": "permission"
         },
         {
           "name": "investors",
@@ -3187,8 +3213,7 @@
           "pages": ["pricing", "price calculator"],
           "widgets": ["plan advice"],
           "uses": ["home"],
-          "entities": ["price"],
-          "later": true
+          "entities": ["price"]
         },
         {
           "name": "customers-stories",
@@ -3228,8 +3253,7 @@
           "pages": ["contact", "talk to sales", "book a demo"],
           "widgets": [],
           "uses": ["home"],
-          "entities": ["booking"],
-          "later": true
+          "entities": ["booking"]
         }
       ],
       "access": "anyone",
@@ -4294,22 +4318,37 @@
           "uses": ["moderation"],
           "entities": ["abuse-report", "listing", "user"],
           "util": true,
+          "shows": ["moderation"],
           "needs": [
             "activity",
             "localization",
             "notifications",
             "permissions",
             "processes",
+            "session",
             "tables"
           ]
         },
         {
           "name": "disputes",
-          "pages": ["disputes", "dispute"],
+          "pages": ["disputes", "dispute", "dispute rules"],
           "widgets": ["open disputes"],
           "uses": [],
-          "entities": ["claim", "order"],
-          "core": ["processes"]
+          "entities": ["claim", "order", "payment", "shipment"],
+          "util": true,
+          "core": ["processes"],
+          "needs": [
+            "activity",
+            "configuration",
+            "forms",
+            "localization",
+            "media",
+            "navigation",
+            "notifications",
+            "permissions",
+            "processes",
+            "tables"
+          ]
         },
         {
           "name": "fraud",
@@ -4935,7 +4974,7 @@
       "group": "market",
       "purpose": "Turns theme values into CSS variables",
       "libraries": ["data-access", "util"],
-      "uses": ["configuration"]
+      "uses": ["configuration", "storage"]
     },
     {
       "name": "localization",
@@ -4975,7 +5014,8 @@
         "next steps",
         "status way",
         "moments",
-        "decision form"
+        "decision form",
+        "taken by"
       ],
       "interactions": ["confirming"],
       "uses": ["configuration", "permissions", "api"]
@@ -5066,7 +5106,7 @@
       "group": "page",
       "purpose": "Form fields and validation, drawn from a schema",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["storage", "errors"]
+      "uses": ["storage", "errors", "localization", "notifications"]
     },
     {
       "name": "search",
@@ -5175,10 +5215,11 @@
         "list empty",
         "bulk actions",
         "list filters",
-        "range filter"
+        "range filter",
+        "record table"
       ],
       "interactions": ["applying-filters", "confirming"],
-      "uses": []
+      "uses": ["api", "errors", "localization"]
     },
     {
       "name": "editor",
@@ -5231,7 +5272,7 @@
       "purpose": "Takes messages from anywhere and delivers them where they belong",
       "libraries": ["contract", "ui", "data-access", "util", "testing"],
       "interactions": ["showing-feedback"],
-      "uses": ["realtime", "session", "configuration", "interactions"]
+      "uses": ["realtime", "session", "configuration", "interactions", "api"]
     },
     {
       "name": "realtime",
@@ -5334,6 +5375,7 @@
     "color-picker",
     "combobox",
     "command-menu",
+    "copy-button",
     "countdown",
     "data-grid",
     "date-picker",
@@ -5376,8 +5418,8 @@
     "resizable-panel",
     "rule-builder",
     "scale",
-    "scheduler",
     "scan-code",
+    "scheduler",
     "scroll-area",
     "search-field",
     "segmented-control",

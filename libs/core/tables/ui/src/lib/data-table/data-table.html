@@ -86,7 +86,7 @@
             <span class="card-label" aria-hidden="true">{{
               column.label | text
             }}</span>
-            @if (templates().get(column.key); as template) {
+            @if (drawn().get(column.key); as template) {
               <ng-container
                 [ngTemplateOutlet]="template"
                 [ngTemplateOutletContext]="{ $implicit: entry.row }"

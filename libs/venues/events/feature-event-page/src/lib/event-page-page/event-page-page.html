@@ -50,7 +50,7 @@
       <venues-event-sales
         [event]="one"
         [plan]="plan()"
-        [tickets]="tickets.hasValue() ? tickets.value().items : []"
+        [tickets]="tickets.hasValue() ? tickets.value() : []"
       />
       @if (one.description) {
         <p class="description">{{ one.description }}</p>

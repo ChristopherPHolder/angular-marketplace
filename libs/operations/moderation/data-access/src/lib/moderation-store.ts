@@ -8,12 +8,8 @@ import {
   signal,
 } from '@angular/core';
 import { RecordHistories } from '@marketplace/core/activity/util';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
+import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { SavedSettings } from '@marketplace/core/configuration/data-access';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { AbuseReportRepository } from '@marketplace/entities/abuse-report/data-access';
 import { AbuseReport } from '@marketplace/entities/abuse-report/model';
@@ -36,6 +32,8 @@ export interface ListingDecision {
   readonly words?: string;
 }
 
+const RULES = 'operations/moderation/house-rules';
+
 /** So many tell what is usual, and are quick to compare. */
 const TO_COMPARE = 60;
 
@@ -47,7 +45,7 @@ export class ModerationStore {
   private readonly sellers = inject(SellerRepository);
   private readonly abuseReports = inject(AbuseReportRepository);
   private readonly histories = inject(RecordHistories);
-  private readonly api = inject(ApiClient);
+  private readonly settings = inject(SavedSettings);
   private readonly market = inject(MarketStore);
   private readonly version = signal(0);
 
@@ -138,13 +136,13 @@ export class ModerationStore {
   rules(): ResourceRef<HouseRules | undefined> {
     return resource({
       id: `house-rules:${this.market.configuration().market}`,
-      loader: async () => readHouseRules(await this.api.get(this.rulesPath())),
+      loader: async () => readHouseRules(await this.settings.read(RULES)),
     });
   }
 
   async saveRules(rules: HouseRules): Promise<HouseRules> {
     return readHouseRules(
-      await this.api.put(this.rulesPath(), toHouseRulesForm(rules)),
+      await this.settings.save(RULES, toHouseRulesForm(rules)),
     );
   }
 
@@ -162,10 +160,5 @@ export class ModerationStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
-  }
-
-  private rulesPath(): string {
-    const { market } = this.market.configuration();
-    return `markets/${market}/settings/operations/moderation/house-rules`;
   }
 }

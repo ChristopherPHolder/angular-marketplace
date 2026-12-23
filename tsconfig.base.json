@@ -63,6 +63,69 @@
       "@marketplace/account/addresses/widget-address-picker": [
         "./libs/account/addresses/widget-address-picker/src/index.ts"
       ],
+      "@marketplace/account/loyalty/data-access": [
+        "./libs/account/loyalty/data-access/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/feature-membership": [
+        "./libs/account/loyalty/feature-membership/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/feature-rewards": [
+        "./libs/account/loyalty/feature-rewards/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/feature-shell": [
+        "./libs/account/loyalty/feature-shell/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/testing": [
+        "./libs/account/loyalty/testing/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/ui": [
+        "./libs/account/loyalty/ui/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/util": [
+        "./libs/account/loyalty/util/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/widget-points-balance": [
+        "./libs/account/loyalty/widget-points-balance/src/index.ts"
+      ],
+      "@marketplace/account/loyalty/widget-reward-offer": [
+        "./libs/account/loyalty/widget-reward-offer/src/index.ts"
+      ],
+      "@marketplace/account/preferences/feature-notification-settings": [
+        "./libs/account/preferences/feature-notification-settings/src/index.ts"
+      ],
+      "@marketplace/account/preferences/feature-reading-and-display": [
+        "./libs/account/preferences/feature-reading-and-display/src/index.ts"
+      ],
+      "@marketplace/account/preferences/feature-shell": [
+        "./libs/account/preferences/feature-shell/src/index.ts"
+      ],
+      "@marketplace/account/privacy/data-access": [
+        "./libs/account/privacy/data-access/src/index.ts"
+      ],
+      "@marketplace/account/privacy/feature-data-and-consent": [
+        "./libs/account/privacy/feature-data-and-consent/src/index.ts"
+      ],
+      "@marketplace/account/privacy/feature-delete-account": [
+        "./libs/account/privacy/feature-delete-account/src/index.ts"
+      ],
+      "@marketplace/account/privacy/feature-download-my-data": [
+        "./libs/account/privacy/feature-download-my-data/src/index.ts"
+      ],
+      "@marketplace/account/privacy/feature-shell": [
+        "./libs/account/privacy/feature-shell/src/index.ts"
+      ],
+      "@marketplace/account/privacy/testing": [
+        "./libs/account/privacy/testing/src/index.ts"
+      ],
+      "@marketplace/account/privacy/ui": [
+        "./libs/account/privacy/ui/src/index.ts"
+      ],
+      "@marketplace/account/privacy/util": [
+        "./libs/account/privacy/util/src/index.ts"
+      ],
+      "@marketplace/account/privacy/widget-consent-banner": [
+        "./libs/account/privacy/widget-consent-banner/src/index.ts"
+      ],
       "@marketplace/account/profile/data-access": [
         "./libs/account/profile/data-access/src/index.ts"
       ],
@@ -74,6 +137,9 @@
       ],
       "@marketplace/account/profile/testing": [
         "./libs/account/profile/testing/src/index.ts"
+      ],
+      "@marketplace/account/profile/widget-account-menu": [
+        "./libs/account/profile/widget-account-menu/src/index.ts"
       ],
       "@marketplace/account/profile/widget-profile-completeness": [
         "./libs/account/profile/widget-profile-completeness/src/index.ts"
@@ -99,6 +165,7 @@
       "@marketplace/account/security/widget-security-check": [
         "./libs/account/security/widget-security-check/src/index.ts"
       ],
+      "@marketplace/account/server": ["./libs/account/server/src/index.ts"],
       "@marketplace/analytics/acquisition/feature-shell": [
         "./libs/analytics/acquisition/feature-shell/src/index.ts"
       ],
@@ -173,6 +240,28 @@
       ],
       "@marketplace/automation/workflows/util": [
         "./libs/automation/workflows/util/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/data-access": [
+        "./libs/blocks/ads/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/testing": [
+        "./libs/blocks/ads/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/ui": ["./libs/blocks/ads/ui/src/index.ts"],
+      "@marketplace/blocks/ads/widget-display-ad": [
+        "./libs/blocks/ads/widget-display-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-interstitial": [
+        "./libs/blocks/ads/widget-interstitial/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-native-ad": [
+        "./libs/blocks/ads/widget-native-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-shoppable-ad": [
+        "./libs/blocks/ads/widget-shoppable-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-video-ad": [
+        "./libs/blocks/ads/widget-video-ad/src/index.ts"
       ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
@@ -872,6 +961,9 @@
       ],
       "@marketplace/design-system/command-menu": [
         "./libs/design-system/command-menu/src/index.ts"
+      ],
+      "@marketplace/design-system/copy-button": [
+        "./libs/design-system/copy-button/src/index.ts"
       ],
       "@marketplace/design-system/countdown": [
         "./libs/design-system/countdown/src/index.ts"
@@ -4634,6 +4726,21 @@
       "@marketplace/toolkit/urls": ["./libs/toolkit/urls/src/index.ts"],
       "@marketplace/toolkit/validation": [
         "./libs/toolkit/validation/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/data-access": [
+        "./libs/venues/box-office/data-access/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-box-office": [
+        "./libs/venues/box-office/feature-box-office/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-sell-at-the-door": [
+        "./libs/venues/box-office/feature-sell-at-the-door/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/feature-shell": [
+        "./libs/venues/box-office/feature-shell/src/index.ts"
+      ],
+      "@marketplace/venues/box-office/util": [
+        "./libs/venues/box-office/util/src/index.ts"
       ],
       "@marketplace/venues/events/data-access": [
         "./libs/venues/events/data-access/src/index.ts"

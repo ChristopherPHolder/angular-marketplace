@@ -18,6 +18,7 @@ import { injectRemembered } from '@marketplace/core/storage/util';
 import { ListEmpty } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Icon, IconName } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Select } from '@marketplace/design-system/select';
 import {
@@ -45,6 +46,14 @@ import {
 } from '../waiting';
 import { WaitingList } from '../waiting-list/waiting-list';
 
+/** What a key does, as a button for people without keys. */
+interface Move {
+  readonly label: string;
+  readonly icon: IconName;
+  readonly isOff: boolean;
+  readonly run: () => void;
+}
+
 /** Enough for hours. The next ones come when these are done. */
 const AT_ONCE = 100;
 
@@ -57,6 +66,7 @@ const AT_ONCE = 100;
   imports: [
     Button,
     EmptyState,
+    Icon,
     LastDecision,
     Link,
     ListEmpty,
@@ -126,6 +136,12 @@ export class ReviewQueuePage {
     const isDone = (loaded?.items.length ?? 0) - this.all().length;
     return Math.max(0, (loaded?.total ?? 0) - isDone);
   });
+  /** In what is shown. -1 for one that isn't. */
+  private readonly position = computed(() =>
+    this.waiting().findIndex(
+      ({ listing }) => listing.id === this.view().listing,
+    ),
+  );
   protected readonly doneCount = computed(() => this.held.done().length);
 
   private readonly fromQueue = computed(
@@ -169,6 +185,37 @@ export class ReviewQueuePage {
     }));
   });
 
+  protected readonly moves = computed((): readonly Move[] => {
+    const at = this.position();
+    const undo: Move = {
+      label: 'Take it back',
+      icon: 'returns',
+      isOff: !this.held.latest(),
+      run: () => this.undo(),
+    };
+    return [
+      {
+        label: 'Previous',
+        icon: 'chevron-left',
+        isOff: at <= 0,
+        run: () => this.move(-1),
+      },
+      {
+        label: 'Large pictures',
+        icon: 'zoom-in',
+        isOff: !this.open()?.pictures.length,
+        run: () => this.check()?.enlarge(),
+      },
+      ...(this.canDecide() ? [undo] : []),
+      {
+        label: 'Next',
+        icon: 'chevron-right',
+        isOff: at >= this.waiting().length - 1,
+        run: () => this.move(1),
+      },
+    ];
+  });
+
   constructor() {
     // Others only have to know about it while there is something to decide.
     this.desk.follow(
@@ -188,11 +235,8 @@ export class ReviewQueuePage {
   }
 
   protected move(by: number): void {
-    const all = this.waiting();
-    const at = all.findIndex(
-      ({ listing }) => listing.id === this.view().listing,
-    );
-    const next = all[at < 0 ? 0 : at + by];
+    const at = this.position();
+    const next = this.waiting()[at < 0 ? 0 : at + by];
     if (!next) return;
     this.show(next.listing.id);
     this.bringIntoView(next.listing.id);

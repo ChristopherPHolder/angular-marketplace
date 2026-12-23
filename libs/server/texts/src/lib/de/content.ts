@@ -78,7 +78,6 @@ export const content: Words = {
   Computer: 'Computer',
   'Content type': 'Inhaltstyp',
   Contrast: 'Kontrast',
-  Copy: 'Kopieren',
   'Copy of {title}': 'Kopie von {title}',
   'Copy the address': 'Adresse kopieren',
   'Copy {title}': '{title} kopieren',
@@ -138,7 +137,6 @@ export const content: Words = {
   'Keep working': 'Weiterarbeiten',
   'Kind of file': 'Dateiformat',
   'Kind of notice': 'Art des Hinweises',
-  Large: 'Groß',
   'Largest first': 'Größte zuerst',
   'Leads to another page': 'Führt auf eine andere Seite',
   Leave: 'Verlassen',
@@ -256,7 +254,6 @@ export const content: Words = {
   'Several pictures side by side': 'Mehrere Bilder nebeneinander',
   'Show all of it': 'Alles zeigen',
   'Show {what} large': '{what} groß zeigen',
-  Small: 'Klein',
   'Small letters, numbers and dashes.':
     'Kleinbuchstaben, Zahlen und Bindestriche.',
   'Social post': 'Beitrag für soziale Netze',

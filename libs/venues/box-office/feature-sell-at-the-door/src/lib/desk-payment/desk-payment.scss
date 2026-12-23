@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+p {
+  margin: 0;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+
+  strong {
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.kept {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  color: var(--color-text-muted);
+}
+
+.offers,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+[aria-pressed='true'] {
+  outline: 2px solid var(--color-primary);
+}

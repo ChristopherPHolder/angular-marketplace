@@ -91,7 +91,6 @@ export const search: Words = {
   'Nothing new has come in': 'Es ist nichts Neues dazugekommen',
   'Nothing was found for “{what}”.': 'Für „{what}“ wurde nichts gefunden.',
   'Now and then': 'Ab und zu',
-  'On this device': 'Auf diesem Gerät',
   'Once a day': 'Einmal am Tag',
   'Once a week': 'Einmal in der Woche',
   'Only below this price': 'Nur unter diesem Preis',

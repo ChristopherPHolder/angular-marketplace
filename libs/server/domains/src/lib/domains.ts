@@ -875,7 +875,7 @@ export const domains: readonly Domain[] = [
     view: 'account.privacy.view',
     manage: 'account.privacy.manage',
     isAlwaysOn: true,
-    uses: [],
+    uses: ['account/access'],
     pages: ['data-and-consent', 'download-my-data', 'delete-account'],
   },
   {
@@ -1181,7 +1181,7 @@ export const domains: readonly Domain[] = [
     view: 'venues.box-office.view',
     manage: 'venues.box-office.manage',
     isAlwaysOn: false,
-    uses: ['venues/events'],
+    uses: ['venues/halls', 'venues/events'],
     pages: ['box-office', 'sell-at-the-door'],
   },
   {

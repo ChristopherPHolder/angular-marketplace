@@ -18,6 +18,7 @@ import {
   labelled,
   section,
 } from './page-parts';
+import { POINTS_PAGES } from './personal-pages';
 import { tradeCounter } from './presets';
 
 /** Food by the pallet, for shops and kitchens. */
@@ -84,6 +85,7 @@ export const stockroom: MarketDefinition = {
       },
     ],
     pages: {
+      ...POINTS_PAGES,
       [LANDING]: greeting({
         title: 'Fill the shelves',
         text: 'Groceries by the case and the pallet, at prices for shops and kitchens.',

@@ -1,0 +1,17 @@
+.balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+  margin: 0 0 calc(var(--space) * 4);
+
+  strong {
+    font-size: 1.5rem;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: calc(var(--space) * 4);
+}

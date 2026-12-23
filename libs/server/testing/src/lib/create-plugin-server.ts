@@ -92,22 +92,30 @@ export async function createPluginServer(
   await app.ready();
 
   const visitor = () => new Client(app, {}, '/areas/area');
+  const open = (name: Name, permissions: readonly string[]) => {
+    const client = visitor();
+    const person: Person = people[name];
+    const session = sessions.open(
+      {
+        ...person,
+        permissions: [...(person.permissions ?? []), ...permissions],
+      },
+      market.configuration.market,
+    );
+    client.cookies[SESSION_COOKIE] = session.id;
+    // The server only compares it with what the page sends back.
+    client.cookies['XSRF-TOKEN'] = 'token';
+    return { client, session };
+  };
   return {
     visitor,
     /** As one of the `people`, and with more permissions if a test needs them. */
-    signedIn: (name: Name, ...permissions: readonly string[]) => {
-      const client = visitor();
-      const person: Person = people[name];
-      const { id } = sessions.open(
-        {
-          ...person,
-          permissions: [...(person.permissions ?? []), ...permissions],
-        },
-        market.configuration.market,
-      );
-      client.cookies[SESSION_COOKIE] = id;
-      // The server only compares it with what the page sends back.
-      client.cookies['XSRF-TOKEN'] = 'token';
+    signedIn: (name: Name, ...permissions: readonly string[]) =>
+      open(name, permissions).client,
+    /** The same, a moment after they said once more that it is them. */
+    confirmed: (name: Name, ...permissions: readonly string[]) => {
+      const { client, session } = open(name, permissions);
+      session.confirmedUntil = session.until;
       return client;
     },
     /** What staff did, as the audit log has it. */

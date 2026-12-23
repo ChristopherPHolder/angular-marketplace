@@ -2,6 +2,9 @@
   "name": "@marketplace/operations/server",
   "version": "0.0.1",
   "peerDependencies": {
+    "@marketplace/entities/claim/model": "0.0.1",
+    "@marketplace/entities/payment/model": "0.0.1",
+    "@marketplace/operations/disputes/util": "0.0.1",
     "@marketplace/operations/moderation/util": "0.0.1",
     "@marketplace/server/http": "0.0.1",
     "@marketplace/server/plugins": "0.0.1",

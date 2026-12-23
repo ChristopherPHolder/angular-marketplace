@@ -1,5 +1,10 @@
 <core-notification-outlet (action)="actions.run($event)" />
 <core-offline-banner />
+@if (asksVisitors()) {
+  <core-widget-host
+    [placement]="{ widget: 'account/privacy/consent-banner' }"
+  />
+}
 <core-frame-layout [class]="'mkt-frame mkt-frame-' + frame()">
   <ng-template coreSlot="header"><mkt-market-header /></ng-template>
   <ng-template coreSlot="navigation">

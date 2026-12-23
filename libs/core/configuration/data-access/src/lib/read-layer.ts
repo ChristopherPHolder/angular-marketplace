@@ -23,6 +23,17 @@ const isLanguage = (value: unknown) => {
 const isConsent = (value: unknown) =>
   isObject(value) &&
   (value['purposes'] === undefined || isList(value['purposes']));
+/** Everybody has a level, so there has to be one without any points. */
+const isLoyalty = (value: unknown) =>
+  isObject(value) &&
+  isMissingOr(value['levels'], (levels) =>
+    levels.some((level) => isObject(level) && level['from'] === 0),
+  ) &&
+  isMissingOr(value['rewards'], (rewards) => rewards.every(isObject));
+const isMissingOr = (
+  value: unknown,
+  isRight: (list: readonly unknown[]) => boolean,
+) => value === undefined || (Array.isArray(value) && isRight(value));
 const isListingType = (value: unknown): value is ListingType =>
   isObject(value) && isText(value['label']) && isList(value['attributes']);
 
@@ -95,6 +106,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   addresses: isObject,
   audiences: isList,
   tests: isList,
+  loyalty: isLoyalty,
 };
 
 /**

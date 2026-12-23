@@ -1,0 +1,42 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  justify-items: start;
+}
+
+h2,
+ul {
+  margin: 0;
+}
+
+h2 {
+  font: 600 1rem / 1.3 var(--font-heading);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  inline-size: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 calc(var(--space) * 3);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.until {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.urgent {
+  color: var(--color-danger);
+}

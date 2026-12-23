@@ -1,13 +1,21 @@
 // @vitest-environment node
 import { HttpError } from '@marketplace/server/http';
 import { AreaPlugin } from '@marketplace/server/plugins';
-import { requirePermission, signedInOnly } from '@marketplace/server/session';
+import {
+  requireConfirmed,
+  requirePermission,
+  signedInOnly,
+} from '@marketplace/server/session';
 import { createPluginServer } from './create-plugin-server';
 
 const plugin: AreaPlugin = async (app, { marketOf }) => {
   app.get<{ Params: { id: string } }>('/orders/:id', async (request) =>
     marketOf(request).data.findOne('order', request.params.id),
   );
+  app.delete('/account', async ({ visitor }) => {
+    requireConfirmed(visitor);
+    return { closed: true };
+  });
   app.post('/closing', { onRequest: signedInOnly }, async (request) => {
     requirePermission(request.visitor, 'finance.closing.manage');
     marketOf(request).audit.add(request.visitor, 'Closed', 'March');
@@ -97,5 +105,15 @@ describe(createPluginServer, () => {
     expect(server.audited).toEqual([
       { who: 'Gita', did: 'Closed', toWhat: 'March' },
     ]);
+  });
+
+  it('knows who said a moment ago that it is them', async () => {
+    const server = await createPluginServer(plugin);
+
+    const refused = await server.signedIn('ada').delete('/account');
+    const done = await server.confirmed('ada').delete('/account');
+
+    expect(refused.statusCode).toBe(403);
+    expect(done.statusCode).toBe(200);
   });
 });

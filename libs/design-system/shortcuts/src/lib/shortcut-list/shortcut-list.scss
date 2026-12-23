@@ -6,8 +6,8 @@
   color: var(--color-text-muted);
   font-size: 0.875rem;
 
-  /* Nobody has these keys on a phone. */
-  @media (hover: none) and (pointer: coarse) {
+  /* Keys need a keyboard. `Shortcuts` asks the same before it listens. */
+  @media not ((hover: hover) and (pointer: fine)) {
     display: none;
   }
 }

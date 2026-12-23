@@ -171,7 +171,6 @@ export const services: Words = {
   'How soon?': 'Wie bald?',
   'How thoroughly?': 'Wie gründlich?',
   'How you pay it back': 'So zahlen Sie zurück',
-  'I don’t need it any more': 'Ich brauche es nicht mehr',
   'I want to sell it within two weeks':
     'Ich will es innerhalb von zwei Wochen verkaufen',
   'If the repair costs less, you get the rest as well.':
@@ -225,7 +224,6 @@ export const services: Words = {
   'Leave the forms to us': 'Überlass uns die Formulare',
   'Less every month': 'Jeden Monat weniger',
   'Let us do it': 'Überlass es uns',
-  'Like new': 'Wie neu',
   'Little now, a lot at the end': 'Jetzt wenig, am Ende viel',
   'Loading and unloading': 'Auf- und Abladen',
   'Loan over {months} months': 'Kredit über {months} Monate',

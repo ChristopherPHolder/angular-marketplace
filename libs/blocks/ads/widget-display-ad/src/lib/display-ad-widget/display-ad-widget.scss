@@ -1,0 +1,114 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+aside {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  margin-inline: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+h3 {
+  margin: 0;
+}
+h3 {
+  font: 700 1.25rem / 1.2 var(--font-heading);
+  text-wrap: balance;
+}
+.picture {
+  position: relative;
+  min-block-size: 10rem;
+  background: var(--color-border);
+}
+core-media-image {
+  position: absolute;
+  inset: 0;
+}
+.words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(var(--space) * 2.5);
+  padding: calc(var(--space) * 4);
+}
+h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+h3 a::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+}
+aside:has(a:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+a:focus-visible {
+  outline: 0;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  font: 600 0.9375rem var(--font-body);
+}
+.go ds-icon {
+  transition: translate var(--motion);
+}
+.go ds-icon:dir(rtl) {
+  scale: -1 1;
+}
+@media (hover: hover) {
+  aside:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  aside:hover .go ds-icon {
+    translate: calc(var(--space) * 1);
+  }
+}
+[data-size='box'] {
+  inline-size: min(100%, 21rem);
+}
+[data-size='tall'] {
+  inline-size: min(100%, 19rem);
+  min-block-size: 36rem;
+  color: var(--color-background);
+}
+[data-size='tall'] > * {
+  grid-area: 1 / 1;
+}
+[data-size='tall'] .words {
+  position: relative;
+  align-content: end;
+  background: linear-gradient(
+    transparent 30%,
+    color-mix(in srgb, var(--color-text) 78%, transparent) 65%
+  );
+  --color-text-muted: currentcolor;
+}
+[data-size='tall'] h3 {
+  font-size: 1.75rem;
+}
+@container (width >= 40rem) {
+  [data-size='wide'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    min-block-size: 12rem;
+  }
+  [data-size='wide'] .picture {
+    order: 1;
+  }
+  [data-size='wide'] .words {
+    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+  }
+  [data-size='wide'] h3 {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,34 @@
+<div class="starts" role="group" [attr.aria-label]="'Start with' | text">
+  @for (start of starts; track start.label) {
+    <button
+      dsButton
+      variant="secondary"
+      size="small"
+      type="button"
+      (click)="channels.set(start.channels)"
+    >
+      {{ start.label | text }}
+    </button>
+  }
+</div>
+@for (topic of topics(); track topic.name) {
+  <fieldset [disabled]="topic.isAlwaysOn">
+    <legend>{{ topic.label | text }}</legend>
+    <p>
+      {{ topic.help | text }}
+      @if (topic.isAlwaysOn) {
+        {{ 'You always hear about this, because it protects you.' | text }}
+      }
+    </p>
+    <div class="ways">
+      @for (way of ways; track way.value) {
+        <ds-checkbox
+          [checked]="topic.channels.includes(way.value)"
+          [disabled]="!!topic.isAlwaysOn"
+          (checkedChange)="choose(topic.name, way.value, $event)"
+          >{{ way.label | text }}</ds-checkbox
+        >
+      }
+    </div>
+  </fieldset>
+}

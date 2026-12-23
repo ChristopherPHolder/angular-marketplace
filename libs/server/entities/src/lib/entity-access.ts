@@ -184,8 +184,9 @@ export class EntityAccess {
   }
 
   private checkApproval(status: string, changes: Body): void {
-    const { approvals = {} } = this.rules;
-    if (approvals[status]?.includes(String(changes['status']))) {
+    const { approvals = {}, staffStatuses = [] } = this.rules;
+    const next = String(changes['status']);
+    if (approvals[status]?.includes(next) || staffStatuses.includes(next)) {
       throw new HttpError(403, 'Somebody from the market has to approve this');
     }
   }

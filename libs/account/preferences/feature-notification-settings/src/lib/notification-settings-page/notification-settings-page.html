@@ -1,0 +1,50 @@
+<core-page-layout page="account/preferences/notification-settings">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="What we write to you"
+      intro="Everything is in your inbox. Here you choose what reaches you elsewhere, and when. Changes count at once."
+    />
+    @switch (preferences.status()) {
+      @case ('ready') {
+        <div class="problem" aria-live="assertive">
+          @if (saving.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        </div>
+        @let mine = wishes();
+        <core-page-sections>
+          <core-page-section name="topics" heading="About what, and where">
+            <account-topic-choices
+              [channels]="mine.channels"
+              (channelsChange)="change({ channels: $event })"
+            />
+          </core-page-section>
+          <core-page-section name="times" heading="When">
+            <account-delivery-times
+              [preferences]="mine"
+              (chosen)="change($event)"
+            />
+          </core-page-section>
+          <core-page-section name="break" heading="A break">
+            <account-pause-choice
+              [until]="mine.pausedUntil"
+              (chosen)="change({ pausedUntil: $event })"
+            />
+          </core-page-section>
+          <core-page-section name="try" heading="Try it">
+            <account-delivery-preview [preferences]="mine" />
+          </core-page-section>
+        </core-page-sections>
+      }
+      @case ('failed') {
+        <core-error-message
+          message="We couldn’t load what you chose"
+          (retry)="preferences.reload()"
+        />
+      }
+      @default {
+        <ds-loading-state like="form" [count]="6" [label]="'Loading' | text" />
+      }
+    }
+  </ng-template>
+</core-page-layout>

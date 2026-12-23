@@ -84,9 +84,11 @@ const GRAINS: readonly {
       [(selected)]="chosen"
     />
     <div class="actions">
-      <span role="status">{{
-        '{count} chosen' | text: { count: (count() | number) }
-      }}</span>
+      @if (!hidesCount()) {
+        <span role="status">{{
+          '{count} chosen' | text: { count: (count() | number) }
+        }}</span>
+      }
       <ng-content />
     </div>
   `,
@@ -99,6 +101,8 @@ export class PlaceChooser {
   readonly colors = input<readonly PlaceColor[]>([]);
   readonly states = input<ReadonlyMap<string, PlaceState>>();
   readonly choosesTaken = input(false, { transform: booleanAttribute });
+  /** Where the page itself says how many people it is for. */
+  readonly hidesCount = input(false, { transform: booleanAttribute });
   /** Without it, a place only says where it is. */
   readonly textOf = input<(placeId: string) => string>();
   /** What one press takes at first. */

@@ -17,6 +17,7 @@ import {
   section,
   sections,
 } from './page-parts';
+import { POINTS_PAGES } from './personal-pages';
 import { cleanShop } from './presets';
 
 /** Sneakers, new and worn once. */
@@ -88,6 +89,7 @@ export const solestead: MarketDefinition = {
       },
     ],
     pages: {
+      ...POINTS_PAGES,
       [LANDING]: {
         slots: {
           ...greeting({

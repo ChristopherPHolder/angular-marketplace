@@ -1,0 +1,60 @@
+<core-page-layout page="operations/disputes/disputes">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Disputes"
+      intro="Buyers and sellers who don’t agree. We decide when they can’t."
+    >
+      @if (canDecide()) {
+        <a dsLink coreMarketLink="operations/disputes/dispute-rules">{{
+          'Rules' | text
+        }}</a>
+      }
+    </core-page-heading>
+    <core-record-table
+      label="Disputes"
+      searchLabel="Search in disputes"
+      emptyHeading="Nobody argues"
+      emptyHint="When a buyer and a seller don’t agree, it appears here."
+      emptyIcon="check"
+      [fields]="fields"
+      [columns]="columns"
+      [id]="idOf"
+      [state]="address"
+      [page]="claims.hasValue() ? claims.value() : undefined"
+      [error]="claims.error()"
+      (retry)="claims.reload()"
+    >
+      <ng-template coreTableCell="subject" [coreTableCellOf]="rows()" let-claim>
+        <span class="what">
+          <a
+            dsLink
+            [coreMarketLink]="'operations/disputes/dispute/' + claim.id"
+            >{{ claim.subject }}</a
+          >
+          <span
+            >{{ claim.reason | choice: reasons }} · {{ claim.orderName }}</span
+          >
+        </span>
+      </ng-template>
+      <ng-template
+        coreTableCell="amount"
+        [coreTableCellOf]="rows()"
+        let-claim
+        >{{ claim.amount | money }}</ng-template
+      >
+      <ng-template
+        coreTableCell="answerBy"
+        [coreTableCellOf]="rows()"
+        let-claim
+      >
+        {{ claim.answerBy | date }}
+        @if (isUrgent(claim)) {
+          <ds-badge size="small" tone="danger">{{ 'Urgent' | text }}</ds-badge>
+        }
+      </ng-template>
+      <ng-template coreTableCell="status" [coreTableCellOf]="rows()" let-claim
+        ><entity-claim-label [claim]="claim"
+      /></ng-template>
+    </core-record-table>
+  </ng-template>
+</core-page-layout>

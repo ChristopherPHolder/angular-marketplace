@@ -45,13 +45,13 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`selling`](#selling)                                       | Selling             |      13 |      27 |      17 |        93 |        146 |
 | [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        67 |         60 |
 | [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        64 |         94 |
-| [`account`](#account)                                       | For everyone        |       7 |      18 |       6 |        47 |         88 |
+| [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        51 |         89 |
 | [`blocks`](#blocks)                                         | For everyone        |      10 |       0 |      38 |        58 |         64 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        57 |         73 |
 | [`content`](#content)                                       | Running the company |       3 |      10 |       1 |        25 |         46 |
 | [`company-site`](#company-site)                             | For everyone        |       4 |      10 |      20 |        33 |         26 |
 | [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        18 |         29 |
-| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        35 |         57 |
+| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        36 |         57 |
 | [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        89 |        207 |
 | [`analytics`](#analytics)                                   | Running a market    |       7 |       8 |       0 |         7 |          0 |
 | [`operations`](#operations)                                 | Running a market    |       4 |       8 |       3 |        27 |         44 |
@@ -61,23 +61,23 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Fields](components.md#fields)                              |                     |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                     |       8 |         |         |        61 |        119 |
 | [Interactions](layouts.md#interactions)                     |                     |         |         |         |        18 |            |
-| Design system                                               |                     |         |         |         |        93 |        279 |
+| Design system                                               |                     |         |         |         |        94 |        282 |
 | Toolkit                                                     |                     |         |         |         |        13 |            |
-| Server                                                      |                     |         |         |         |        29 |            |
-| **Total**                                                   |                     | **302** | **260** | **275** | **1,737** |  **2,410** |
+| Server                                                      |                     |         |         |         |        30 |            |
+| **Total**                                                   |                     | **302** | **260** | **276** | **1,743** |  **2,414** |
 
-These libraries import each other 21,294 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 21,543 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       232 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       275 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       320 | Presentational components                                                        |
-| `data-access` |       222 | State and API calls                                                              |
-| `testing`     |       205 | Fakes and sample data for the tests of other libraries                           |
+| `widget`      |       276 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       323 | Presentational components                                                        |
+| `data-access` |       221 | State and API calls                                                              |
+| `testing`     |       204 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       136 | A domain's routes                                                                |
-| `util`        |       147 | Types and plain functions                                                        |
-| `server`      |       142 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`        |       150 | Types and plain functions                                                        |
+| `server`      |       143 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        58 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -479,7 +479,7 @@ flowchart LR
   account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm identity<br/>choose a company"]:::pages
   account --- account_profile["<b>profile</b>"]
   account_profile --- account_profile_pages["profile"]:::pages
-  account_profile_pages --- account_profile_widgets["profile completeness"]:::widgets
+  account_profile_pages --- account_profile_widgets["profile completeness<br/>account menu"]:::widgets
   account --- account_addresses["<b>addresses</b>"]
   account_addresses --- account_addresses_pages["addresses"]:::pages
   account_addresses_pages --- account_addresses_widgets["address picker"]:::widgets

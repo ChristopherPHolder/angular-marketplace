@@ -7,7 +7,6 @@ describe(profilePoints, () => {
       picture: undefined,
       about: 'Hi there',
       city: 'Port Alder',
-      verified: true,
     });
 
     expect(

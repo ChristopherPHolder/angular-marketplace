@@ -215,7 +215,6 @@ export const companySite: Words = {
   'Packs along where it is busy': 'Packt mit, wo viel los ist',
   'Part-time': 'Teilzeit',
   'Payment provider': 'Zahlungsdienst',
-  Payments: 'Zahlungen',
   'People and places': 'Menschen und Orte',
   'people and shops sell here': 'Menschen und Läden verkaufen hier',
   'People who help': 'Menschen, die helfen',

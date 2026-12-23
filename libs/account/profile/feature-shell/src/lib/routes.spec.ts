@@ -10,8 +10,16 @@ import { routes } from './routes';
 describe('routes of account/profile', () => {
   it('has a page behind every address', async () => {
     await expect(pagesBehind(routes)).resolves.toEqual({
-      ':id': 'account-profile-page',
+      '': 'account-profile-page',
     });
+  });
+
+  it('lets visitors sign in first, and brings them back', async () => {
+    const router = await open('/wheels/account/profile', undefined);
+
+    expect(router.url).toBe(
+      '/wheels/sign-in?returnTo=%2Fwheels%2Faccount%2Fprofile',
+    );
   });
 
   it('leaves addresses it does not know to others', async () => {

@@ -12,7 +12,8 @@ export const routes: Routes = [
     canMatch: [signedInGuard],
     children: [
       {
-        path: ':id',
+        path: '',
+        pathMatch: 'full',
         title: 'Profile',
         resolve: { page: pageLayout('account/profile/profile') },
         loadComponent: async () =>

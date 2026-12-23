@@ -1,0 +1,57 @@
+@if (ad(); as shown) {
+  @let campaign = shown.campaign;
+  <aside
+    [attr.aria-label]="
+      'Ad from {name}' | text: { name: campaign.advertiserName }
+    "
+  >
+    <div class="picture">
+      @if (campaign.picture ?? shown.listings[0].pictures[0]; as picture) {
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '100vw', desktop: '50vw' }"
+        />
+      }
+      <div class="words">
+        <blocks-ads-ad-label [campaign]="campaign" />
+        <h3>{{ campaign.name }}</h3>
+      </div>
+    </div>
+    <ul>
+      @for (one of shown.listings; track one.id) {
+        <li>
+          <span class="small" #small>
+            @if (one.pictures[0]; as picture) {
+              <core-media-image
+                [picture]="picture"
+                [sizes]="{ phone: '5rem', desktop: '5rem' }"
+                ratio="1"
+              />
+            }
+          </span>
+          <span class="about"
+            ><a [coreMarketLink]="'listing/details/' + one.id">{{
+              one | listingTitle
+            }}</a>
+            <b>{{ one.price | money }}</b></span
+          >
+          @if (hasBag()) {
+            <button
+              type="button"
+              interactionAdding
+              #adding="interactionAdding"
+              [picture]="small"
+              [attr.aria-label]="
+                'Add {name} to the bag' | text: { name: (one | listingTitle) }
+              "
+              (click)="add(one.id); adding.celebrate()"
+            >
+              <ds-icon name="bag" />
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  </aside>
+}

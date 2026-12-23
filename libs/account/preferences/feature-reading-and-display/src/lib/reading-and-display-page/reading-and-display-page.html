@@ -1,0 +1,67 @@
+<core-page-layout page="account/preferences/reading-and-display">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reading and display"
+      intro="Choose your language, and make everything easier to read."
+    />
+    <core-page-sections>
+      <core-page-section name="language" heading="Language">
+        @if (loading.problem(); as problem) {
+          <ds-alert tone="danger" role="alert">{{ problem | text }}</ds-alert>
+        }
+        <ds-radio
+          [label]="'We speak' | text"
+          [value]="language()"
+          [disabled]="loading.isBusy()"
+          (valueChange)="speak($event)"
+        >
+          @for (one of languages.all; track one.code) {
+            <ds-radio-option [value]="one.code">
+              <span [lang]="one.code">{{ one.name }}</span>
+            </ds-radio-option>
+          }
+        </ds-radio>
+      </core-page-section>
+      <core-page-section name="display" heading="On this device">
+        <div class="display">
+          <div class="choices">
+            <div>
+              <h3>{{ 'Size of the text' | text }}</h3>
+              <ds-segmented-control
+                [label]="'Size of the text' | text"
+                [value]="reading().textSize"
+                (valueChange)="resize($event)"
+              >
+                @for (size of sizes; track size.value) {
+                  <ds-segmented-option [value]="size.value">{{
+                    size.label | text
+                  }}</ds-segmented-option>
+                }
+              </ds-segmented-control>
+            </div>
+            @for (one of switches; track one.name) {
+              <div>
+                <ds-switch
+                  labelFirst
+                  [checked]="reading()[one.name]"
+                  (checkedChange)="turn(one.name, $event)"
+                  >{{ one.label | text }}</ds-switch
+                >
+                <p>{{ one.help | text }}</p>
+              </div>
+            }
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              (click)="reset()"
+            >
+              {{ 'Back to the usual look' | text }}
+            </button>
+          </div>
+          <account-reading-sample />
+        </div>
+      </core-page-section>
+    </core-page-sections>
+  </ng-template>
+</core-page-layout>

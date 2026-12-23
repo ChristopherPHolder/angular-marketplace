@@ -1,0 +1,55 @@
+<core-page-layout page="account/loyalty/rewards">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Rewards"
+      intro="Take something for your points. You get a code, and use it when you pay."
+    />
+    @if (points.current(); as mine) {
+      <p class="balance">
+        <strong>{{ mine.ledger.balance | number }}</strong>
+        {{ 'points to spend' | text }}
+        <a dsLink coreMarketLink="account/loyalty">{{
+          'Where they come from' | text
+        }}</a>
+      </p>
+      <div role="status">
+        @if (wasTaken()) {
+          <ds-alert tone="success">{{
+            'It’s yours. Your code is with the others, further down.' | text
+          }}</ds-alert>
+        }
+      </div>
+      @if (taking.problem(); as problem) {
+        <ds-alert tone="danger" role="alert">{{ problem | text }}</ds-alert>
+      }
+      <core-page-sections>
+        <core-page-section name="rewards" heading="What you can take">
+          <div class="cards">
+            @for (one of mine.rules.rewards; track one.id) {
+              <account-reward-card
+                [reward]="one"
+                [balance]="mine.ledger.balance"
+                [isAsking]="asking() === one.id"
+                [isBusy]="taking.isBusy()"
+                (asked)="ask(one.id, $event)"
+                (taken)="take(one.id)"
+              />
+            }
+          </div>
+        </core-page-section>
+        @if (mine.vouchers.length) {
+          <core-page-section name="codes" heading="Your codes">
+            <account-reward-vouchers [vouchers]="mine.vouchers" />
+          </core-page-section>
+        }
+      </core-page-sections>
+    } @else if (points.answer.error()) {
+      <core-error-message
+        message="We couldn’t count your points"
+        (retry)="points.answer.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,148 @@
+<core-page-layout page="venues/box-office/box-office">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Box office"
+      intro="What was sold at each desk today, and what is still to have."
+    />
+    @if (done()) {
+      <ds-alert tone="success" role="status">{{ done() | text }}</ds-alert>
+    }
+    <div class="office">
+      <section>
+        <h2>{{ 'Still to have' | text }}</h2>
+        @if (coming.hasValue()) {
+          <venues-desk-events
+            [events]="coming.value().items"
+            [canSell]="canManage()"
+          />
+        } @else if (coming.error()) {
+          <core-error-message
+            message="We couldn’t load the events"
+            (retry)="coming.reload()"
+          />
+        } @else {
+          <ds-skeleton shape="block" height="12rem" />
+        }
+        <ds-form-field
+          [label]="'What this desk is called' | text"
+          [help]="
+            'It is written on every ticket that is sold on this device.' | text
+          "
+        >
+          <input
+            dsInput
+            maxlength="80"
+            [value]="desk()"
+            (valueChange)="desk.set($event)"
+          />
+        </ds-form-field>
+      </section>
+      <section>
+        <h2>
+          {{
+            isToday()
+              ? ('Sold today' | text)
+              : ('Sold on {day}' | text: { day: (day() | date) })
+          }}
+        </h2>
+        <ds-form-field [label]="'Day' | text">
+          <input
+            dsInput
+            type="date"
+            [value]="day()"
+            (valueChange)="goTo($event)"
+          />
+        </ds-form-field>
+        @if (sales.hasValue()) {
+          <div class="stats">
+            <ds-stat
+              [label]="'Tickets' | text"
+              [value]="total().tickets | number"
+            />
+            <ds-stat [label]="'Cash' | text" [value]="total().cash | money" />
+            <ds-stat [label]="'Card' | text" [value]="total().card | money" />
+          </div>
+          @if (desks().length > 1) {
+            <ul class="desks">
+              @for (one of desks(); track one.desk) {
+                <li>
+                  <strong>{{ one.desk ?? ('Without a desk' | text) }}</strong>
+                  <span>{{
+                    '{count} tickets' | text: { count: (one.tickets | number) }
+                  }}</span>
+                  <span>{{
+                    '{amount} in the till'
+                      | text: { amount: (one.cash | money) }
+                  }}</span>
+                  <strong>{{ one.total | money }}</strong>
+                </li>
+              }
+            </ul>
+          }
+        } @else if (sales.error()) {
+          <core-error-message
+            message="We couldn’t load the tickets"
+            (retry)="sales.reload()"
+          />
+        } @else {
+          <ds-skeleton shape="block" height="6rem" />
+        }
+      </section>
+    </div>
+    @if (sales.hasValue()) {
+      <h2>{{ 'Tickets' | text }}</h2>
+      <core-list-toolbar
+        live
+        searchLabel="Search by number, place or event"
+        [text]="address.text()"
+        [total]="found().length"
+        (textChange)="address.show({ text: $event })"
+      />
+      <venues-sold-list
+        [tickets]="found()"
+        [canManage]="canManage()"
+        (taken)="returned.set($event)"
+      />
+      @if (!found().length) {
+        <core-list-empty
+          icon="receipt"
+          heading="Nothing here"
+          hint="What a desk sells shows up here."
+          [isNarrowed]="address.text() !== ''"
+          (cleared)="address.clear()"
+        />
+      }
+    }
+    @defer (when returned()) {
+      <ds-dialog
+        size="small"
+        [open]="!!returned()"
+        [heading]="'Take back this ticket?' | text"
+        [closeLabel]="'Close' | text"
+        (openChange)="$event || returned.set(undefined)"
+      >
+        @if (returned(); as ticket) {
+          <p>{{ ticket.eventName }} · {{ ticket.placeName }}</p>
+          <p>
+            {{
+              'It no longer opens the door, and somebody else can buy the place.'
+                | text
+            }}
+          </p>
+          @if (working.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          <button
+            dsButton
+            type="button"
+            variant="danger"
+            [disabled]="working.isBusy()"
+            (click)="takeBack()"
+          >
+            {{ 'Give back {price}' | text: { price: (ticket.price | money) } }}
+          </button>
+        }
+      </ds-dialog>
+    }
+  </ng-template>
+</core-page-layout>

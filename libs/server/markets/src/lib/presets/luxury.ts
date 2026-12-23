@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import { CHECKOUT, DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
 export const luxury: Preset = {
@@ -10,6 +11,7 @@ export const luxury: Preset = {
     theme: { motion: '600ms' },
     pages: {
       ...WORK_PAGES,
+      ...personalPages('personal/tabs', 'row'),
       [LANDING]: {
         template: 'shop-window',
         options: { heroHeight: 'full' },

@@ -1,4 +1,4 @@
-import { pageAt } from './paging';
+import { pageAt, pageOf } from './paging';
 import { selectionState, toggle, toggleAll, toggleRange } from './selection';
 import { nextSort, sortRows, sortedBy } from './sorting';
 
@@ -87,6 +87,21 @@ describe(pageAt, () => {
 
   it('has one empty page when there is nothing', () => {
     expect(pageAt(1, 20, 0)).toMatchObject({ pages: 1, first: 0, last: 0 });
+  });
+});
+
+describe(pageOf, () => {
+  it('takes one page of rows that are here already', () => {
+    expect(pageOf(['a', 'b', 'c'], { page: 2, pageSize: 2 })).toEqual({
+      items: ['c'],
+      total: 3,
+      page: 2,
+      pageSize: 2,
+    });
+  });
+
+  it('is empty when there is nothing', () => {
+    expect(pageOf([], {})).toMatchObject({ items: [], total: 0, page: 1 });
   });
 });
 

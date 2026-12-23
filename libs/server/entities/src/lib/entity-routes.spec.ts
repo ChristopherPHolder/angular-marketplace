@@ -568,6 +568,25 @@ describe('entityRoutes', () => {
     expect((await approve(dora)).statusCode).toBe(200);
   });
 
+  it('lets only the market take down what is live', async () => {
+    const live = listingMother.build({
+      id: 'demo:1',
+      status: 'live',
+      sellerId: 'demo:kicks',
+    });
+    const server = await setup({ listing: [live] });
+    const [ben, dora] = [
+      await server.signedIn('ben'),
+      await server.signedIn('dora'),
+    ];
+    const reject = async (client: Client) =>
+      (await client.put(`${MARKET}/listings/demo:1`, { status: 'rejected' }))
+        .statusCode;
+
+    expect(await reject(ben)).toBe(403);
+    expect(await reject(dora)).toBe(200);
+  });
+
   it("doesn't let anybody put words in somebody else's mouth", async () => {
     const conversation = conversationMother.build({
       id: 'demo:1',

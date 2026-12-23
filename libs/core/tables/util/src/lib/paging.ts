@@ -1,3 +1,5 @@
+import { ListRequest, Page } from '@marketplace/core/api/util';
+
 export interface TablePage {
   /** Starts at 1, and never leads past the last page. */
   readonly page: number;
@@ -18,5 +20,20 @@ export function pageAt(page: number, size: number, total: number): TablePage {
     first: total ? (current - 1) * size + 1 : 0,
     last,
     total,
+  };
+}
+
+/** One page of rows that are all here already, as a backend would send it. */
+export function pageOf<T>(
+  rows: readonly T[],
+  { page = 1, pageSize = 20 }: ListRequest,
+): Page<T> {
+  const { page: current, total } = pageAt(page, pageSize, rows.length);
+  const from = (current - 1) * pageSize;
+  return {
+    items: rows.slice(from, from + pageSize),
+    total,
+    page: current,
+    pageSize,
   };
 }

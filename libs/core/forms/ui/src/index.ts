@@ -8,3 +8,4 @@ export * from './lib/quick-check/quick-check';
 export * from './lib/number-play/number-play';
 export * from './lib/draft-notice/draft-notice';
 export * from './lib/group-control/group-control';
+export * from './lib/settings-form/settings-form';

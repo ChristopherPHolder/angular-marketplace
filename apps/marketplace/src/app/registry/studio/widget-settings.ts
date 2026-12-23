@@ -93,6 +93,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/account/profile/widget-profile-completeness').then(
       (m) => m.profileCompletenessSettings,
     ),
+  'account/profile/account-menu': () =>
+    import('@marketplace/account/profile/widget-account-menu').then(
+      (m) => m.accountMenuSettings,
+    ),
   'account/addresses/address-picker': () =>
     import('@marketplace/account/addresses/widget-address-picker').then(
       (m) => m.addressPickerSettings,
@@ -100,6 +104,18 @@ export const widgetSettings: Readonly<
   'account/security/security-check': () =>
     import('@marketplace/account/security/widget-security-check').then(
       (m) => m.securityCheckSettings,
+    ),
+  'account/privacy/consent-banner': () =>
+    import('@marketplace/account/privacy/widget-consent-banner').then(
+      (m) => m.consentBannerSettings,
+    ),
+  'account/loyalty/points-balance': () =>
+    import('@marketplace/account/loyalty/widget-points-balance').then(
+      (m) => m.pointsBalanceSettings,
+    ),
+  'account/loyalty/reward-offer': () =>
+    import('@marketplace/account/loyalty/widget-reward-offer').then(
+      (m) => m.rewardOfferSettings,
     ),
   'blocks/showcases/lookbook': () =>
     import('@marketplace/blocks/showcases/widget-lookbook').then(

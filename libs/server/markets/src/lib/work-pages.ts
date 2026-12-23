@@ -10,12 +10,22 @@ export const WORK_PAGES = {
   'orders/overview/my-purchases': {
     template: 'tabs',
     slots: {
+      navigation: [
+        section('stack', [
+          widget('account/profile/account-menu', { look: 'row' }),
+        ]),
+      ],
       main: [section('stack', ['orders/overview/spending-summary'])],
     },
   },
   'orders/history/orders': {
     template: 'tabs',
     slots: {
+      navigation: [
+        section('stack', [
+          widget('account/profile/account-menu', { look: 'row' }),
+        ]),
+      ],
       header: [section('stack', ['orders/overview/waiting-for-you'])],
     },
   },

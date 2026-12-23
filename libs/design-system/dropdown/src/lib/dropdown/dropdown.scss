@@ -1,11 +1,14 @@
 :host {
   position: relative;
   display: inline-block;
+  max-inline-size: 100%;
   anchor-scope: --ds-dropdown;
 }
 
 button {
   anchor-name: --ds-dropdown;
+  /* A trigger with a long name shortens it, and covers nothing next to it. */
+  max-inline-size: 100%;
   padding: 0;
   border: 0;
   border-radius: var(--radius);

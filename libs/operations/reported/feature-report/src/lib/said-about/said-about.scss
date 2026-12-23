@@ -1,0 +1,36 @@
+ol {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  gap: var(--space);
+  padding-inline-start: calc(var(--space) * 4);
+  border-inline-start: 3px solid var(--color-warning);
+}
+
+.over {
+  border-color: var(--color-border);
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+}
+
+time,
+.record {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

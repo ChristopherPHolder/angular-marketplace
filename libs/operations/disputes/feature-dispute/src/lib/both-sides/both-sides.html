@@ -1,0 +1,58 @@
+@let one = claim();
+<div class="sides">
+  <section>
+    <h3>{{ 'The buyer' | text }} · {{ one.openedByName }}</h3>
+    <p class="words">{{ one.description }}</p>
+    <p>
+      <strong>{{ 'Wants:' | text }}</strong> {{ one.wish | choice: wishes }}
+    </p>
+    @if (one.evidence.length) {
+      <core-media-gallery
+        [label]="'Pictures from the buyer' | text"
+        [pictures]="one.evidence"
+        (opened)="enlarge($event)"
+      />
+      @if (isLarge()) {
+        @defer {
+          <ds-lightbox
+            [pictures]="one.evidence"
+            [label]="'Pictures from the buyer' | text"
+            [closeLabel]="'Close' | text"
+            [previousLabel]="'Previous picture' | text"
+            [nextLabel]="'Next picture' | text"
+            [(open)]="isLarge"
+            [(index)]="picture"
+          />
+        }
+      }
+    }
+    @for (entry of buyerSaid(); track entry.id) {
+      <p class="words">
+        <time [attr.datetime]="entry.at">{{ entry.at | date }}</time>
+        {{ entry.text }}
+      </p>
+    }
+  </section>
+  <section>
+    <h3>{{ 'The seller' | text }} · {{ sellerName() ?? '–' }}</h3>
+    @for (entry of sellerSaid(); track entry.id) {
+      <p class="words">
+        <time [attr.datetime]="entry.at">{{ entry.at | date }}</time>
+        {{ entry.text }}
+      </p>
+    } @empty {
+      <p class="nothing">{{ 'They said nothing so far.' | text }}</p>
+    }
+  </section>
+</div>
+@if (weSaid().length) {
+  <section>
+    <h3>{{ 'What we wrote to both' | text }}</h3>
+    @for (entry of weSaid(); track entry.id) {
+      <p class="words">
+        <time [attr.datetime]="entry.at">{{ entry.at | date }}</time>
+        {{ entry.text }}
+      </p>
+    }
+  </section>
+}

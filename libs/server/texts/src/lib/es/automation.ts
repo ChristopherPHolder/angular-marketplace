@@ -264,7 +264,6 @@ export const automation: Words = {
   'Switch it on': 'Activarlo',
   'Look at the run': 'Ver la ejecución',
   'Tidy up': 'Ordenar',
-  Settings: 'Ajustes',
   Runs: 'Ejecuciones',
   'Not saved': 'No guardado',
   'Saved as a draft': 'Guardado como borrador',

@@ -16,21 +16,26 @@ const STATUS = {
   cancelled: 'cancelled',
 } as const;
 const SHOWN = {
-  card: 'Card ending in 4207',
   wallet: 'Wallet',
   'bank-transfer': 'Account ending in 0119',
   installments: 'Four payments',
   'gift-card': 'Gift card',
 };
 
+/** Three buyers with one card. Somebody at the fraud desk should find them. */
+const SHARED_CARD = [6, 7, 8];
+
 /** Payments on the first day, the same ones every time the server starts. */
 export function makePayments(
   demo: DemoStart,
   chance: Chance,
 ): readonly PaymentRecord[] {
-  return demo.world.orders
-    .slice(0, 110)
-    .map(({ id, number, buyerId, status, total, placedAt }, index) => {
+  const orders = demo.world.orders.slice(0, 110);
+  const buyers = [...new Set(orders.map(({ buyerId }) => buyerId))];
+  const cardOf = (buyer: number) =>
+    SHARED_CARD.includes(buyer) ? 4207 : 1000 + ((buyer * 739) % 9000);
+  return orders.map(
+    ({ id, number, buyerId, status, total, placedAt }, index) => {
       const method = chance.weighted({
         card: 6,
         wallet: 3,
@@ -38,7 +43,14 @@ export function makePayments(
         installments: 1,
         'gift-card': 1,
       });
-      const state = STATUS[status];
+      const buyer = buyers.indexOf(buyerId);
+      const usesSharedCard = method === 'card' && SHARED_CARD.includes(buyer);
+      const wasFine = STATUS[status];
+      // Whoever the card belongs to had some of it taken back.
+      const state =
+        wasFine === 'paid' && (usesSharedCard || index % 29 === 11)
+          ? ('disputed' as const)
+          : wasFine;
       const isPartly = state === 'paid' && index % 17 === 0;
       return {
         id: `demo:${index + 1}`,
@@ -55,11 +67,13 @@ export function makePayments(
               ? demo.money(total.amount / 4)
               : undefined,
         method,
-        methodText: SHOWN[method],
-        risk: Math.round(chance.mostlyLow(0, 95)),
+        methodText:
+          method === 'card' ? `Card ending in ${cardOf(buyer)}` : SHOWN[method],
+        risk: usesSharedCard ? 88 : Math.round(chance.mostlyLow(0, 95)),
         createdAt: placedAt,
         settledAt:
           state === 'pending' || state === 'cancelled' ? undefined : placedAt,
       };
-    });
+    },
+  );
 }

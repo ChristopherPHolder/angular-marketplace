@@ -132,6 +132,7 @@ button ds-icon { display: none; }
 
 /** What only one group of blocks needs, by its name in the plan. */
 const PARTS = {
+  'ad label': adLabelParts,
   offer: offerParts,
   code: codeParts,
   day: dayParts,
@@ -143,6 +144,35 @@ const PARTS = {
 export function blockUiParts({ typeName, planned }) {
   if (planned.parts.some((part) => !PARTS[part])) return undefined;
   return planned.parts.flatMap((part) => PARTS[part](typeName));
+}
+
+/** What tells an ad apart from everything else on a page. */
+function adLabelParts(typeName) {
+  return [
+    component({
+      name: `${typeName}AdLabel`,
+      doc: 'Says that something is an ad, and who paid for it. Every ad has it.',
+      template: `<b>{{ 'Ad' | text }}</b>
+<span>{{ 'Paid for by {seller}' | text: { seller: campaign().advertiserName } }}</span>`,
+      styles: `:host { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 1) calc(var(--space) * 2); color: var(--color-text-muted); font: 400 0.8125rem / 1.3 var(--font-body); }
+b { padding: 1px calc(var(--space) * 1.5); border: 1px solid currentcolor; border-radius: calc(var(--radius) / 2); font-weight: 600; }`,
+      members: '  readonly campaign = input.required<Campaign>();',
+    }),
+    spec(
+      `${typeName}AdLabel`,
+      `describe(${typeName}AdLabel, () => {
+  it('says who paid', async () => {
+    TestBed.createComponent(${typeName}AdLabel, {
+      bindings: [inputBinding('campaign', () => campaignMother.build({ advertiserName: 'Harbour Supply' }))],
+    });
+
+    expect(await screen.findByText('Ad')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('Paid for by Harbour Supply')).toBeInstanceOf(HTMLElement);
+  });
+});
+`,
+    ),
+  ];
 }
 
 /** What a promotion gives, in words. */

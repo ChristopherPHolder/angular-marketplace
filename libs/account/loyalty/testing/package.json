@@ -1,0 +1,17 @@
+{
+  "name": "@marketplace/account/loyalty/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@marketplace/account/loyalty/util": "0.0.1",
+    "@marketplace/core/api/testing": "0.0.1",
+    "@marketplace/core/configuration/testing": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/layout/testing": "0.0.1",
+    "@marketplace/core/session/testing": "0.0.1",
+    "@marketplace/core/widgets/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

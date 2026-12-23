@@ -1,0 +1,11 @@
+{
+  "name": "@marketplace/design-system/copy-button",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

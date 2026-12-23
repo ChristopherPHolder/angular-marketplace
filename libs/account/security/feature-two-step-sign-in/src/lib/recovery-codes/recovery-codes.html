@@ -16,10 +16,12 @@
   <button dsButton variant="secondary" type="button" (click)="save()">
     <ds-icon name="download" /> {{ 'Save as a file' | text }}
   </button>
-  <button dsButton variant="secondary" type="button" (click)="copy()">
-    <ds-icon [name]="isCopied() ? 'check' : 'copy'" />
-    {{ (isCopied() ? 'Copied' : 'Copy them') | text }}
-  </button>
+  <ds-copy-button
+    [text]="all()"
+    [label]="'Copy' | text"
+    [copiedLabel]="'Copied' | text"
+    [failedLabel]="'Copy it by hand' | text"
+  />
 </div>
 <ds-checkbox [(checked)]="areKept">{{
   'I keep them somewhere safe' | text

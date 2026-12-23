@@ -1,0 +1,83 @@
+<p class="total">
+  <span>{{
+    '{count} tickets' | text: { count: (counter().tickets.length | number) }
+  }}</span>
+  <strong>{{ total() | money }}</strong>
+</p>
+<p class="kept">
+  {{ 'Kept for' | text }}
+  <ds-countdown
+    [until]="counter().until"
+    [label]="'Kept for' | text"
+    [labels]="labels()"
+    [urgentMinutes]="2"
+    (finished)="expired.emit()"
+  />
+</p>
+@if (toProve(); as count) {
+  <ds-alert tone="warning">{{
+    'Reduced tickets: {count}. Ask for proof.'
+      | text: { count: (count | number) }
+  }}</ds-alert>
+}
+@if (!isFree()) {
+  <ds-segmented-control
+    [label]="'Paid with' | text"
+    [value]="way()"
+    (valueChange)="choose($event)"
+  >
+    @for (one of ways; track one.value) {
+      <ds-segmented-option [value]="one.value">{{
+        one.label | text
+      }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+  @if (way() === 'cash') {
+    <div class="offers">
+      @for (offer of offers(); track offer.amount) {
+        <button
+          dsButton
+          type="button"
+          variant="secondary"
+          [attr.aria-pressed]="given() === offer.amount"
+          (click)="given.set(offer.amount)"
+        >
+          {{ offer | money }}
+        </button>
+      }
+    </div>
+    <venues-number-field
+      label="They give you"
+      [unit]="currency()"
+      [min]="0"
+      [(value)]="given"
+    />
+    <p class="total" role="status">
+      @if (change(); as back) {
+        <span>{{ 'Give back' | text }}</span>
+        <strong>{{ back | money }}</strong>
+      } @else {
+        <span>{{ 'That is not enough yet.' | text }}</span>
+      }
+    </p>
+  }
+}
+<div class="actions">
+  <button
+    dsButton
+    type="button"
+    [disabled]="busy() || !canFinish()"
+    (click)="paid.emit(isFree() ? undefined : way())"
+  >
+    {{ (isFree() ? 'Hand them over' : 'It is paid') | text }}
+  </button>
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    [disabled]="busy()"
+    (click)="dropped.emit()"
+  >
+    {{ 'Let them go' | text }}
+  </button>
+</div>

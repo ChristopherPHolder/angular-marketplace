@@ -40,6 +40,25 @@ describe(ReviewQueuePage, () => {
     await opened(/^Orrin ?replica$/);
   });
 
+  it('goes through the queue with buttons, for people without keys', async () => {
+    const { listings } = await openQueue('?listing=demo:1');
+    await opened('Comet 3');
+    expect(move('Previous').disabled).toBe(true);
+    expect(move('Take it back').disabled).toBe(true);
+
+    await userEvent.click(move('Next'));
+    await opened(/^Orrin ?replica$/);
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Let it go live' }),
+    );
+    await opened('Fennel field kit');
+    expect(move('Next').disabled).toBe(true);
+
+    await userEvent.click(move('Take it back'));
+    await opened(/^Orrin ?replica$/);
+    expect(statusOf(listings, 'demo:2')).toBe('review');
+  });
+
   it('sends one back with the reason a hint points to', async () => {
     const { listings, histories } = await openQueue('?listing=demo:2');
     await userEvent.click(
@@ -139,6 +158,11 @@ describe(ReviewQueuePage, () => {
       router: TestBed.inject(Router),
     };
   }
+
+  const move = (name: string) =>
+    within(
+      screen.getByRole('group', { name: 'Go through the queue' }),
+    ).getByRole<HTMLButtonElement>('button', { name });
 
   /**
    * Its title is the heading on the right. The testing library drops spaces

@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
 export const cleanShop: Preset = {
@@ -16,6 +17,7 @@ export const cleanShop: Preset = {
     frame: 'header-and-footer',
     pages: {
       ...WORK_PAGES,
+      ...personalPages('personal/side-menu', 'groups'),
       [LANDING]: {
         template: 'shop-window',
         slots: {

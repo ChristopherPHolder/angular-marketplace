@@ -31,7 +31,6 @@ export const product: Words = {
   'Better ask the seller about this':
     'Fragen Sie dazu lieber die Verkäuferseite',
   'By your measures': 'Nach Ihren Maßen',
-  Carbohydrates: 'Kohlenhydrate',
   'Change what you have': 'Ändern, was Sie haben',
   'Cheaper if you take more': 'Mehr nehmen, weniger zahlen',
   Choose: 'Auswählen',
@@ -47,7 +46,6 @@ export const product: Words = {
   'Earned minus paid': 'Einnahmen minus Kosten',
   'Earned minus paid after each year': 'Einnahmen minus Kosten nach jedem Jahr',
   'Easy for you': 'Leicht für Sie',
-  Energy: 'Energie',
   'Enough for you, with {amount} to spare':
     'Reicht für Sie, es bleiben noch {amount}',
   'Even the largest size is too small for you':
@@ -59,7 +57,6 @@ export const product: Words = {
   'Everything is done': 'Alles ist erledigt',
   'Everything it fits': 'Wozu es überall passt',
   'Family tree': 'Stammbaum',
-  Fat: 'Fett',
   Features: 'Merkmale',
   'Find my size': 'Meine Größe finden',
   'Find one': 'Suchen',
@@ -168,10 +165,8 @@ export const product: Words = {
   'Price for each': 'Preis pro Stück',
   Print: 'Drucken',
   Programme: 'Programm',
-  Protein: 'Eiweiß',
   'Remove the list for {name}': 'Liste für {name} entfernen',
   'Replace it soon': 'Bald ersetzen',
-  Salt: 'Salz',
   'Save as a table': 'Als Tabelle speichern',
   'Save {name} as a table': '{name} als Tabelle speichern',
   'Say what you have, and every listing tells you whether it fits':
@@ -220,7 +215,6 @@ export const product: Words = {
     'Haken Sie auf der Seite einer Anzeige ab, was Sie haben, und finden Sie alles hier',
   'True to size': 'Normal',
   'Up to {to}': 'Bis {to}',
-  Usual: 'Üblich',
   'Value it loses every year': 'Wertverlust im Jahr',
   'We compare listings with what you have here. It stays in this browser.':
     'Damit vergleichen wir Anzeigen. Es bleibt in diesem Browser.',
