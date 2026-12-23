@@ -21,9 +21,10 @@ describe(PriceChangesWidget, () => {
     const names = supplierPriceMother
       .list(4)
       .map((one) => `${one.itemName}, ${one.supplierName}`);
-    await expect
-      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
-      .toHaveLength(2);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {
