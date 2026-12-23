@@ -1,0 +1,36 @@
+{
+  "name": "orders-delivery-data-access",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/orders/delivery/data-access/src",
+  "prefix": "orders",
+  "projectType": "library",
+  "tags": [
+    "layer:area",
+    "type:data-access",
+    "scope:orders",
+    "origin:generated"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/orders/delivery/data-access/ng-package.json",
+        "tsConfig": "libs/orders/delivery/data-access/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/orders/delivery/data-access/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
