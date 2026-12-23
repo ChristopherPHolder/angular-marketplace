@@ -10,7 +10,7 @@ export const insights: Words = {
   'Answer quickly': 'Schnell antworten',
   'Answers in time': 'Rechtzeitig beantwortet',
   'At 100 you ask what others ask for the same thing. Above it you are dearer, below it cheaper.':
-    'Bei 100 verlangst du, was andere für dasselbe verlangen. Darüber bist du teurer, darunter günstiger.',
+    'Bei 100 verlangen Sie, was andere für dasselbe verlangen. Darüber sind Sie teurer, darunter günstiger.',
   'At the price': 'Beim Preis',
   'Average place': 'Platz im Schnitt',
   'Average place in results': 'Durchschnittlicher Platz in den Ergebnissen',
@@ -62,7 +62,7 @@ export const insights: Words = {
   'How often your listings turn up, and where.':
     'Wie oft Ihre Angebote auftauchen, und wo.',
   'How sure we are': 'Wie sicher wir sind',
-  'How to read it': 'So liest du es',
+  'How to read it': 'So lesen Sie es',
   'How your shop did, and what changed most.':
     'Wie es lief, und was sich am meisten verändert hat.',
   'How your shop is doing': 'So läuft Ihr Geschäft',

@@ -33,7 +33,7 @@ export const venues: Words = {
   'Aside, m': 'Versatz, m',
   'Ask for it in the currency it was bought in':
     'Verlangen Sie den Preis in der Währung des Kaufs',
-  'Ask for proof.': 'Lass dir den Nachweis zeigen.',
+  'Ask for proof.': 'Lassen Sie sich den Nachweis zeigen.',
   'At the back': 'Hinten',
   'At the door': 'An der Abendkasse',
   'At the front': 'Vorne',
@@ -56,19 +56,19 @@ export const venues: Words = {
   'Change these words': 'Texte ändern',
   'Changed last': 'Zuletzt geändert',
   'Choose places on the plan and give them a price.':
-    'Wähle Plätze auf dem Plan und gib ihnen einen Preis.',
+    'Wählen Sie Plätze auf dem Plan und geben Sie ihnen einen Preis.',
   'Choose places, and say for whom and until when.':
-    'Wähle Plätze und sag, für wen und bis wann.',
+    'Wählen Sie Plätze und sagen Sie, für wen und bis wann.',
   'Choose places, take the money, hand over the tickets.':
     'Plätze wählen, kassieren, Tickets übergeben.',
   'Choose something on the plan to change it. With Shift you choose several.':
-    'Wähle etwas auf dem Plan aus, um es zu ändern. Mit der Umschalttaste wählst du mehrere.',
+    'Wählen Sie etwas auf dem Plan aus, um es zu ändern. Mit der Umschalttaste wählen Sie mehrere.',
   'Choose the places of {name}': 'Plätze von {name} auswählen',
   'Choose them': 'Auswählen',
   'Close it': 'Schließen',
   'Close this hall?': 'Diesen Saal schließen?',
   'Closer to the stage costs more. Change it afterwards.':
-    'Näher an der Bühne kostet mehr. Danach kannst du alles ändern.',
+    'Näher an der Bühne kostet mehr. Danach können Sie alles ändern.',
   'Club night': 'Clubabend',
   Concert: 'Konzert',
   'Concert hall': 'Konzerthaus',
@@ -86,7 +86,7 @@ export const venues: Words = {
   'Doors open at {time}': 'Einlass um {time}',
   Down: 'Längs',
   Drafts: 'Entwürfe',
-  'Draw a frame around them': 'Ziehe einen Rahmen darum',
+  'Draw a frame around them': 'Ziehen Sie einen Rahmen darum',
   'Draw rows, tables and areas the way they stand in the hall.':
     'Zeichne Reihen, Tische und Flächen so, wie sie im Saal stehen.',
   'Draw the first one, or start with one of ours.':
@@ -129,7 +129,7 @@ export const venues: Words = {
   'Give back': 'Rückgeld',
   'Give back {price}': '{price} zurückgeben',
   'Give every place a price, and see what a full house brings.':
-    'Gib jedem Platz einen Preis und sieh, was ein volles Haus bringt.',
+    'Geben Sie jedem Platz einen Preis und sehen Sie, was ein volles Haus bringt.',
   'Given back': 'Zurückgegeben',
   'Go on with the plan': 'Weiter mit dem Plan',
   'Ground floor': 'Erdgeschoss',
@@ -236,7 +236,7 @@ export const venues: Words = {
     'Nur wenn es mehrere gibt, zum Beispiel einen Balkon',
   'Open air': 'Open Air',
   'Open an event to keep places for somebody.':
-    'Öffne eine Veranstaltung, um Plätze für jemanden freizuhalten.',
+    'Öffnen Sie eine Veranstaltung, um Plätze für jemanden freizuhalten.',
   'Open it for events': 'Für Veranstaltungen öffnen',
   'Other rooms': 'Weitere Räume',
   Over: 'Vorbei',
@@ -254,12 +254,12 @@ export const venues: Words = {
   'Plan another evening': 'Weiteren Abend planen',
   'Plan it': 'Planen',
   'Planning an event takes another role.':
-    'Zum Planen brauchst du eine andere Rolle.',
+    'Zum Planen brauchen Sie eine andere Rolle.',
   Press: 'Presse',
   'Press a seat to see what people see from there.':
-    'Tippe auf einen Platz, um die Sicht von dort zu sehen.',
+    'Tippen Sie auf einen Platz, um die Sicht von dort zu sehen.',
   'Press places on the plan, or let us find the best ones.':
-    'Drücke auf Plätze im Plan, oder lass die besten finden.',
+    'Drücken Sie auf Plätze im Plan, oder lassen Sie die besten finden.',
   'Price plan editor': 'Preisplan bearbeiten',
   'Price plans': 'Preispläne',
   'Price {number}': 'Preis {number}',
@@ -268,7 +268,7 @@ export const venues: Words = {
   'Put them in one line': 'In eine Linie bringen',
   Reduced: 'Ermäßigt',
   'Reduced tickets: {count}. Ask for proof.':
-    'Ermäßigte Tickets: {count}. Lass dir den Nachweis zeigen.',
+    'Ermäßigte Tickets: {count}. Lassen Sie sich den Nachweis zeigen.',
   Release: 'Freigeben',
   'Release {name}': '{name} freigeben',
   'Resale up to': 'Weiterverkauf bis',
@@ -304,7 +304,7 @@ export const venues: Words = {
   'Sell tickets': 'Karten verkaufen',
   'Sell: {name}': 'Verkaufen: {name}',
   'Set the prices. Nothing can be sold without them.':
-    'Lege die Preise fest. Ohne sie lässt sich nichts verkaufen.',
+    'Legen Sie die Preise fest. Ohne sie lässt sich nichts verkaufen.',
   'Show all of it': 'Alles zeigen',
   'Single rows': 'Einzelne Reihen',
   'Size and floors': 'Größe und Etagen',
@@ -370,7 +370,7 @@ export const venues: Words = {
   'These places were kept for too long. Everybody can buy them again.':
     'Diese Plätze waren zu lange reserviert. Alle können sie wieder kaufen.',
   'They are held.': 'Sie sind freigehalten.',
-  'They give you': 'Du bekommst',
+  'They give you': 'Sie bekommen',
   'This hall has no places yet. Draw it first.':
     'Dieser Saal hat noch keine Plätze. Zeichne ihn zuerst.',
   Tickets: 'Tickets',
@@ -415,7 +415,7 @@ export const venues: Words = {
   'What to show': 'Was zu sehen ist',
   'What was sold at each desk today, and what is still to have.':
     'Was heute an jeder Kasse verkauft wurde, und was noch zu haben ist.',
-  'What you plan shows up here.': 'Was du planst, erscheint hier.',
+  'What you plan shows up here.': 'Was Sie planen, erscheint hier.',
   'What you see from {seat}': 'Die Sicht von {seat}',
   'When {share} is sold': 'Wenn {share} verkauft sind',
   'Where people sit and stand.': 'Wo die Leute sitzen und stehen.',
@@ -427,9 +427,9 @@ export const venues: Words = {
   'Without barriers': 'Barrierefrei',
   'Work on this event': 'An dieser Veranstaltung arbeiten',
   'You already hold as many places as one may':
-    'Du hältst schon so viele Plätze, wie erlaubt sind',
+    'Sie halten schon so viele Plätze, wie erlaubt sind',
   'You can look around here. Changing it takes another role.':
-    'Du kannst dich hier umsehen. Zum Ändern brauchst du eine andere Rolle.',
+    'Sie können sich hier umsehen. Zum Ändern brauchen Sie eine andere Rolle.',
   '{amount} in the till': '{amount} in der Kasse',
   '{area} m², so {people} people on each':
     '{area} m², also {people} Personen auf jedem',

@@ -95,7 +95,7 @@ export const services: Words = {
   'Comfort cover': 'Komfort-Schutz',
   'Compare banks': 'Banken vergleichen',
   'Compare banks and ways to pay back':
-    'Vergleiche Banken und Rückzahlungsarten',
+    'Vergleichen Sie Banken und Rückzahlungsarten',
   'Costs least': 'Am günstigsten',
   'Costs the least': 'Am günstigsten',
   'Covered up to': 'Versichert bis',
@@ -357,7 +357,7 @@ export const services: Words = {
   'Something is missing': 'Etwas fehlt',
   'Something precious': 'Etwas Wertvolles',
   'Something the bank should know': 'Was die Bank wissen sollte',
-  'Start with its name': 'Fang mit dem Namen an',
+  'Start with its name': 'Fangen Sie mit dem Namen an',
   'Starts high, and costs the least interest.':
     'Beginnt hoch und kostet am wenigsten Zinsen.',
   'Storm and hail': 'Sturm und Hagel',
@@ -365,9 +365,9 @@ export const services: Words = {
   Surface: 'Oberfläche',
   'Take it off the register': 'Abmelden',
   'Take pictures before it goes. They help if something breaks.':
-    'Mach vorher Fotos. Sie helfen, wenn etwas kaputtgeht.',
+    'Machen Sie vorher Fotos. Sie helfen, wenn etwas kaputtgeht.',
   'Take pictures first, and throw nothing away before we answered.':
-    'Mach zuerst Fotos und wirf nichts weg, bevor wir geantwortet haben.',
+    'Machen Sie zuerst Fotos und werfen Sie nichts weg, bevor wir geantwortet haben.',
   'Takes about two weeks': 'Dauert etwa zwei Wochen',
   'Tallowmere Home Loans': 'Tallowmere Home Loans',
   'Tarnwick Institute': 'Tarnwick Institute',
