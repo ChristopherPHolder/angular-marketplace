@@ -1,37 +1,17 @@
 import { inject } from '@angular/core';
-import {
-  CanActivateFn,
-  RedirectFunction,
-  Router,
-  Routes,
-} from '@angular/router';
+import { CanActivateFn, Routes } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { frameLayout } from '@marketplace/core/layout/data-access';
-import { Permissions } from '@marketplace/core/permissions/util';
-import { Area, hasPages, mountArea } from '../areas/mount-area';
-import { areas } from '../registry/areas';
-import { isStaffArea } from './staff-areas';
-import { staffConfiguration } from './staff-configuration';
-import { StaffFrame } from './staff-frame/staff-frame';
-import { StaffLook } from './staff-look';
+import { hasPages, mountArea } from '@marketplace/shell/areas';
+import { StaffFrame, staffConfiguration } from '@marketplace/shell/staff';
+import { StaffLook } from '@marketplace/shell/staff-look';
+import { areas } from './registry/areas';
 
 const enter: CanActivateFn = () => {
   const { configuration } = inject(MarketStore);
-  inject(StaffLook).enter(staffConfiguration(configuration()));
+  inject(StaffLook).enter(staffConfiguration(configuration(), areas));
   return true;
 };
-
-/** `/market/studio` leads to the first part of it this person can open. */
-const firstOf =
-  ({ path, domains }: Area): RedirectFunction =>
-  () => {
-    const permissions = inject(Permissions);
-    const { market } = inject(MarketStore).configuration();
-    const open =
-      domains.find((domain) => permissions.can(`${path}.${domain}.view`)) ??
-      domains[0];
-    return inject(Router).createUrlTree(['/', market, path, open]);
-  };
 
 /** Where the people who run a market work. None of it is downloaded by its visitors. */
 export const staffRoutes: Routes = [
@@ -41,10 +21,7 @@ export const staffRoutes: Routes = [
     canActivate: [enter],
     resolve: { frame: frameLayout },
     children: areas
-      .filter((area) => hasPages(area) && isStaffArea(area.path))
-      .flatMap((area) => [
-        { path: area.path, pathMatch: 'full', redirectTo: firstOf(area) },
-        mountArea(area),
-      ]),
+      .filter((area) => area.isForStaff && hasPages(area))
+      .map(mountArea),
   },
 ];

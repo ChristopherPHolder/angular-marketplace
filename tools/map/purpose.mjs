@@ -36,6 +36,8 @@ export function purposeOf(path) {
       return `${find(map.core, name).purpose}. ${LIBRARY[library]}`;
     case 'entities':
       return `${words(name)[0].toUpperCase()}${words(name).slice(1)}. ${LIBRARY[library]}`;
+    case 'shell':
+      return `${find(map.shell, name).purpose}. Part of the app, around the pages of the areas.`;
     case 'server':
       return `${find(map.server, name).purpose}. Runs on the server only.`;
     case 'sources':

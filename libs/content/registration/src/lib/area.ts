@@ -3,6 +3,8 @@ import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 
 export const contentArea: AreaRegistration = {
   path: 'content',
+  isForStaff: true,
+  forVisitors: ['pages'],
   domains: ['articles', 'page-builder', 'pages', 'media'],
   load: () => import('./routes').then((m) => m.domains),
   widgets: widgetsOf('content', { media: ['media-picker'] }, () =>

@@ -3,6 +3,7 @@ import { AreaRegistration } from '@marketplace/core/areas/util';
 
 export const analyticsArea: AreaRegistration = {
   path: 'analytics',
+  isForStaff: true,
   domains: [
     'health',
     'sales',

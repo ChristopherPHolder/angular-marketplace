@@ -8,11 +8,11 @@ import {
 } from '@marketplace/core/layout/util';
 import { WidgetSettings } from '@marketplace/core/widgets/util';
 import { loadLayoutOptions } from '@marketplace/layouts/registration';
+import { LANGUAGES } from '@marketplace/shell/backend';
 import {
   Blocks,
   BuildingBlocks,
 } from '@marketplace/studio/markets/data-access';
-import { LANGUAGES } from '../backend/api-text-source';
 
 /** Reads from the registry what this app can be made of, each part once it is needed. */
 @Service({ autoProvided: false })

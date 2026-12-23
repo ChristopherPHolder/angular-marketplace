@@ -29,6 +29,16 @@ const LAYOUTS = registrationOf('layouts');
 const FIELDS = registrationOf('fields');
 /** Read by the parts of the server that ask what a domain is. */
 const DOMAINS = 'libs/server/domains/src/lib/domains.ts';
+/** Those who run the markets, or the company behind them. Sellers work in the market itself. */
+const isForStaff = ({ group, access }) =>
+  ['company', 'market', 'platform'].includes(group) && access === 'permission';
+/** What somebody made in an area for staff, for everybody to see. */
+function forVisitors(area, open) {
+  const names = open
+    .filter((domain) => accessTo(area, domain) !== 'permission')
+    .map(({ name }) => `'${name}'`);
+  return isForStaff(area) && names.length ? `\n  forVisitors: [${names}],` : '';
+}
 const HEADER =
   '// Written by `npm run libraries` from the plan. Changes are overwritten.\n';
 
@@ -111,6 +121,7 @@ export const loads: WidgetLoads = {${loads.join(',\n')}};
 
 export const ${areaName(area)}: AreaRegistration = {
   path: '${area.name}',
+  isForStaff: ${isForStaff(area)},${forVisitors(area, open)}
   domains: [${open.map(({ name }) => `'${name}'`)}],
   load: ${open.length ? "() => import('./routes').then((m) => m.domains)" : 'async () => []'},
   widgets: ${loads.length ? `widgetsOf('${area.name}', {${widgets}}, () => import('./widgets').then((m) => m.loads))` : '[]'},

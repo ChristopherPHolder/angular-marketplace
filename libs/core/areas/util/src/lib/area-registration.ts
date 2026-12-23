@@ -9,6 +9,10 @@ import { WidgetDefinition } from '@marketplace/core/widgets/util';
 export interface AreaRegistration {
   /** Its name, which is also its address in every market. */
   readonly path: string;
+  /** Has the app's own look instead of the market's, and a menu of its own. */
+  readonly isForStaff: boolean;
+  /** Its domains for everybody all the same. They look like the rest of the market. */
+  readonly forVisitors?: readonly string[];
   /** Its domains with pages, such as `details`. None if it only has widgets. */
   readonly domains: readonly string[];
   /** The routes of those domains, for somebody who goes there. */

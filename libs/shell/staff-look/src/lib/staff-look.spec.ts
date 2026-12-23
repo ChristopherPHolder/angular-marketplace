@@ -10,24 +10,19 @@ import {
   useMarket,
 } from '@marketplace/core/configuration/testing';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { staffConfiguration } from './staff-configuration';
 import { StaffLook } from './staff-look';
 
 const homes = marketMother.homes();
 
 describe(StaffLook, () => {
-  it('looks the same for the staff of every market', () => {
+  it('lays the look for staff over the market', () => {
     const { store } = startWork();
 
     expect(store.configuration()).toMatchObject({
       market: homes.market,
-      name: homes.name,
-      currency: homes.currency,
-      language: 'en',
-      texts: {},
       frame: 'dashboard',
+      language: 'en',
     });
-    expect(store.configuration().theme).not.toEqual(homes.theme);
   });
 
   it('comes back to the market as it is by now', async () => {
@@ -64,7 +59,7 @@ describe(StaffLook, () => {
       { ...homes, ...changes },
     );
     const look = TestBed.inject(StaffLook);
-    look.enter(staffConfiguration(homes));
+    look.enter({ ...homes, frame: 'dashboard', language: 'en' });
     return { api, look, store: TestBed.inject(MarketStore) };
   }
 });

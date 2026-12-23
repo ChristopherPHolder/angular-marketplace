@@ -3,7 +3,7 @@ import { ApplicationConfig, mergeApplicationConfig } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
-import { noBackendWhileBuilding } from './backend/no-backend-while-building';
+import { noBackendWhileBuilding } from '@marketplace/shell/backend';
 
 const serverConfig: ApplicationConfig = {
   providers: [

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, Routes, provideRouter } from '@angular/router';
+import { Route, Router, Routes, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
 import { marketMother } from '@marketplace/core/configuration/testing';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { Session } from '@marketplace/core/session/util';
 import { Area, mountArea, mountAt } from './mount-area';
 
@@ -76,6 +77,20 @@ describe('the address of an area itself', () => {
     }
   });
 
+  it('tells somebody who may open none of it', async () => {
+    const modules = ['orders/desk'];
+
+    expect(await urlOf('/homes/orders', { modules, permissions: [] })).toBe(
+      '/homes/orders/desk',
+    );
+  });
+
+  const domain = (path: string, routes: Routes): Route => ({
+    path,
+    canMatch: [moduleGuard(`orders/${path}`)],
+    loadChildren: async () => routes,
+  });
+
   /** Where somebody ends up. */
   async function urlOf(
     url: string,
@@ -87,20 +102,16 @@ describe('the address of an area itself', () => {
       permissions?: readonly string[];
     } = {},
   ) {
-    const page = [{ path: '', component: Landing }];
-    const domains: Routes = [
+    const start: Routes = [{ path: '', component: Landing }];
+    const domains = [
+      domain('parcel', [{ path: ':id', component: Landing }]),
       {
-        path: 'parcel',
-        loadChildren: async () => [{ path: ':id', component: Landing }],
-      },
-      {
-        path: 'desk',
+        ...domain('desk', start),
         data: { domainPermission: 'orders.desk.view' },
-        loadChildren: async () => page,
       },
-      { path: 'history', loadChildren: async () => page },
-      { path: 'returns', loadChildren: async () => page },
-      { path: 'overview', loadChildren: async () => page },
+      domain('history', start),
+      domain('returns', start),
+      domain('overview', start),
     ];
     TestBed.resetTestingModule().configureTestingModule({
       providers: [

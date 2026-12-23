@@ -3,6 +3,7 @@ import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 
 export const blocksArea: AreaRegistration = {
   path: 'blocks',
+  isForStaff: false,
   domains: [],
   load: async () => [],
   widgets: widgetsOf(

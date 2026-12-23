@@ -8,7 +8,7 @@
         <span>{{ market().name }}</span>
       </a>
       <mkt-staff-menu />
-      <mkt-account-menu />
+      <mkt-account-menu (signOut)="signOut.run()" />
     </div>
   </ng-template>
   <ng-template coreSlot="navigation"

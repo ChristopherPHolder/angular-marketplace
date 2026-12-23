@@ -20,7 +20,7 @@ import {
   PreviewOpened,
   ShowDraft,
   isPreviewMessage,
-} from '../preview-messages';
+} from '@marketplace/core/preview/util';
 
 /** What a page is made for, and what it is drawn at before it is made to fit. */
 const PHONE = 390;

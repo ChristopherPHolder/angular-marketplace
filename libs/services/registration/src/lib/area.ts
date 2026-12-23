@@ -3,6 +3,7 @@ import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 
 export const servicesArea: AreaRegistration = {
   path: 'services',
+  isForStaff: false,
   domains: [
     'overview',
     'finance',

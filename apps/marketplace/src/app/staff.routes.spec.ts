@@ -9,7 +9,9 @@ import {
 import { marketMother } from '@marketplace/core/configuration/testing';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { signIn } from '@marketplace/core/session/testing';
-import { appConfig } from '../app.config';
+import { staffConfiguration } from '@marketplace/shell/staff';
+import { appConfig } from './app.config';
+import { areas } from './registry/areas';
 
 const homes = marketMother.homes({ frame: 'header-and-footer' });
 
@@ -53,6 +55,15 @@ describe('staffRoutes', () => {
       language: homes.language,
     });
     expect(TestBed.inject(Router).url).toContain('content/pages');
+  });
+
+  it('has every page for staff in its menu', () => {
+    const { navigation } = staffConfiguration(homes, areas);
+    const pages = areas
+      .filter(({ isForStaff }) => isForStaff)
+      .flatMap(({ path, domains }) => domains.map((one) => `${path}/${one}`));
+
+    expect(navigation.map(({ path }) => path).sort()).toEqual(pages.sort());
   });
 
   const configuration = () => TestBed.inject(MarketStore).configuration();

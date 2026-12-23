@@ -267,6 +267,7 @@ const ACCESS = ['anyone', 'signed-in', 'permission'];
 /** Until a client connects the real system, every source answers from here. */
 const MADE_UP_WORLD = 'sources/made-up/world';
 const LAYERS = [
+  'shell',
   'area',
   'server',
   'sources',
@@ -275,6 +276,8 @@ const LAYERS = [
   'design-system',
   'toolkit',
 ];
+/** What stands around the pages knows no area: the app tells it which there are. */
+const BELOW_SHELL = ['shell', 'core', 'design-system', 'toolkit'];
 const ENTITY_LIBRARIES = ['model', 'contract', 'data-access', 'ui', 'testing'];
 
 /** Every planned library, with the ones it imports. */
@@ -537,6 +540,25 @@ export function planLibraries() {
         ...translating,
       ]);
     }
+  }
+
+  for (const entry of map.shell) {
+    const { name, type, uses, core: needed, components = [] } = entry;
+    add(
+      `shell/${name}`,
+      'shell',
+      type,
+      [
+        ...uses.map((used) => `shell/${used}`),
+        ...needed.flatMap((used) =>
+          find(map.core, used)
+            .libraries.filter((one) => ALLOWED_TYPES[type].includes(one))
+            .map((one) => core(used, one)),
+        ),
+        ...(entry.interactions ?? []).map((one) => `interactions/${slug(one)}`),
+      ],
+      components,
+    );
   }
 
   const coreForServer = (names) =>
@@ -1185,6 +1207,9 @@ export function findProblems(libraries) {
         )
       ) {
         problems.push(`${path} may not import ${target}`);
+      }
+      if (layer === 'shell' && !BELOW_SHELL.includes(other.layer)) {
+        problems.push(`${path} imports ${target}, but knows no area`);
       }
       if (layer === 'area' && other.layer === 'area') {
         if (path.split('/')[0] !== target.split('/')[0]) {

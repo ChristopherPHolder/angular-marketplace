@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { CanMatchFn, Route, Routes } from '@angular/router';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { Session } from '@marketplace/core/session/util';
-import { NotFoundPage } from '../not-found/not-found-page/not-found-page';
+import { NotFoundPage } from '@marketplace/shell/not-found';
 
 /**
  * Gives a domain an end of its own. Once its routes are loaded, the router
@@ -20,9 +20,7 @@ export function mountDomain({ loadChildren, ...domain }: Route): Route {
           path: '**',
           canMatch: [mayNotEnter(domain.data?.['domainPermission'])],
           loadComponent: () =>
-            import('../no-access/no-access-page/no-access-page').then(
-              (m) => m.NoAccessPage,
-            ),
+            import('@marketplace/shell/no-access').then((m) => m.NoAccessPage),
         },
         { path: '**', component: NotFoundPage },
       ];

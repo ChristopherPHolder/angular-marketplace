@@ -2,16 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
-import {
-  ApiClientFake,
-  provideApiClientFake,
-} from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { ErrorReporter } from '@marketplace/core/errors/util';
-import { Notifications } from '@marketplace/core/notifications/util';
-import { provideSession } from '@marketplace/core/session/data-access';
-import { signIn, userMother } from '@marketplace/core/session/testing';
-import { Session, SessionUser } from '@marketplace/core/session/util';
+import {
+  provideSignedInUser,
+  userMother,
+} from '@marketplace/core/session/testing';
+import { SessionUser } from '@marketplace/core/session/util';
 import { AccountMenu } from './account-menu';
 
 describe(AccountMenu, () => {
@@ -35,32 +31,20 @@ describe(AccountMenu, () => {
     expect(await places()).toContain('Sell');
   });
 
-  it('signs out', async () => {
-    const api = mount(userMother.buyer());
-    api.onDelete('session', undefined);
+  it('says when somebody wants to leave', async () => {
+    const leave = vi.fn();
+    mount(userMother.buyer()).componentInstance.signOut.subscribe(leave);
 
-    await leave();
+    await open();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
 
-    await expect.poll(() => TestBed.inject(Session).isSignedIn()).toBe(false);
+    expect(leave).toHaveBeenCalledOnce();
   });
 
-  it("says so when somebody is still signed in after that didn't work", async () => {
-    mount(userMother.buyer()).fail('DELETE', 'session', 503, 'Busy');
-
-    await leave();
-
-    await expect
-      .poll(() => TestBed.inject(Notifications).open())
-      .toMatchObject([{ topic: 'session.not-ended' }]);
-    expect(TestBed.inject(Session).isSignedIn()).toBe(true);
-  });
-
-  function mount(user?: SessionUser): ApiClientFake {
+  function mount(user?: SessionUser) {
     TestBed.configureTestingModule({
       providers: [
-        provideApiClientFake(),
-        { provide: ErrorReporter, useValue: { report: vi.fn() } },
-        provideSession(),
+        user ? provideSignedInUser(user) : [],
         provideMarket({
           market: 'shoes',
           modules: ['orders/overview', 'account/profile', 'selling/overview'],
@@ -68,11 +52,9 @@ describe(AccountMenu, () => {
         provideRouter([]),
       ],
     });
-    const api = TestBed.inject(ApiClientFake).onGet('session', null);
-    if (user) signIn(user);
     const fixture = TestBed.createComponent(AccountMenu);
     fixture.autoDetectChanges();
-    return api;
+    return fixture;
   }
 
   async function places(): Promise<(string | undefined)[]> {
@@ -81,11 +63,6 @@ describe(AccountMenu, () => {
       .getAllByRole('menuitem')
       .filter((item) => item.matches('a'))
       .map((item) => item.textContent?.trim());
-  }
-
-  async function leave(): Promise<void> {
-    await open();
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Sign out' }));
   }
 
   const open = () => userEvent.click(screen.getAllByRole('button')[0]);

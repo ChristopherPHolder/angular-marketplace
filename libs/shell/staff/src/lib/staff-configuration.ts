@@ -3,7 +3,7 @@ import {
   NavigationItem,
 } from '@marketplace/core/configuration/util';
 import { toWords } from '@marketplace/core/layout/util';
-import { areas } from '../registry/areas';
+import { AreaRegistration } from '@marketplace/core/areas/util';
 import { STAFF_AREAS } from './staff-areas';
 import { STAFF_PAGES } from './staff-pages';
 
@@ -23,20 +23,24 @@ const THEME = {
   'font-heading': 'system-ui, sans-serif',
 };
 
+type Areas = readonly Pick<AreaRegistration, 'path' | 'domains'>[];
+
 /** Everything staff can open, by the permission it takes. */
-const NAVIGATION: readonly NavigationItem[] = STAFF_AREAS.flatMap((area) =>
-  (areas.find(({ path }) => path === area.path)?.domains ?? []).map(
-    (domain) => ({
-      label: toWords(domain),
-      path: `${area.path}/${domain}`,
-      permission: `${area.path}.${domain}.view`,
-    }),
-  ),
-);
+const navigationTo = (areas: Areas): readonly NavigationItem[] =>
+  STAFF_AREAS.flatMap((area) =>
+    (areas.find(({ path }) => path === area.path)?.domains ?? []).map(
+      (domain) => ({
+        label: toWords(domain),
+        path: `${area.path}/${domain}`,
+        permission: `${area.path}.${domain}.view`,
+      }),
+    ),
+  );
 
 /** What a market is about stays. How it looks and reacts doesn't concern its staff. */
 export const staffConfiguration = (
   market: MarketConfiguration,
+  areas: Areas,
 ): MarketConfiguration => ({
   ...market,
   language: 'en',
@@ -44,7 +48,7 @@ export const staffConfiguration = (
   theme: THEME,
   frame: 'dashboard',
   frameOptions: {},
-  navigation: NAVIGATION,
+  navigation: navigationTo(areas),
   pages: STAFF_PAGES,
   interactions: {},
   notifications: [],

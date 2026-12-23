@@ -3957,7 +3957,8 @@
             "widgets",
             "errors",
             "permissions",
-            "consent"
+            "consent",
+            "preview"
           ],
           "entities": ["market"]
         },
@@ -5152,6 +5153,13 @@
       ]
     },
     {
+      "name": "preview",
+      "group": "page",
+      "purpose": "What the studio and the market in its frame tell each other",
+      "libraries": ["util"],
+      "uses": ["configuration", "layout"]
+    },
+    {
       "name": "page-state",
       "group": "page",
       "purpose": "Holds what several widgets of one page share, such as the chosen variant",
@@ -5374,7 +5382,7 @@
       "purpose": "Signs people in and out, and confirms it's them before something sensitive",
       "libraries": ["contract", "data-access", "util", "testing"],
       "uses": ["api", "session"],
-      "onlyUsedBy": ["account"]
+      "onlyUsedBy": ["account", "shell"]
     },
     {
       "name": "session",
@@ -6566,6 +6574,132 @@
       "name": "papers to sign",
       "from": "documents/home",
       "to": "account/profile"
+    }
+  ],
+  "shell": [
+    {
+      "name": "not-found",
+      "type": "feature",
+      "purpose": "What stands where nothing is",
+      "uses": [],
+      "core": ["configuration", "localization", "navigation", "seo"],
+      "components": ["not found page"]
+    },
+    {
+      "name": "no-access",
+      "type": "feature",
+      "purpose": "What somebody sees who may not open a page",
+      "uses": [],
+      "core": ["localization", "navigation", "seo", "session"],
+      "components": ["no access page"]
+    },
+    {
+      "name": "areas",
+      "type": "shell",
+      "purpose": "Gives every area and its domains an address in a market",
+      "uses": ["not-found", "no-access"],
+      "core": ["areas", "configuration", "modules", "permissions", "session"]
+    },
+    {
+      "name": "backend",
+      "type": "data-access",
+      "purpose": "How the app asks our server, and what it does when that says no",
+      "uses": [],
+      "core": [
+        "api",
+        "authentication",
+        "configuration",
+        "errors",
+        "localization",
+        "navigation",
+        "notifications",
+        "session"
+      ]
+    },
+    {
+      "name": "account-menu",
+      "type": "ui",
+      "purpose": "Signing in, or the places that belong to whoever is signed in",
+      "uses": [],
+      "core": [
+        "localization",
+        "modules",
+        "navigation",
+        "permissions",
+        "session"
+      ],
+      "components": ["account menu"]
+    },
+    {
+      "name": "market",
+      "type": "feature",
+      "purpose": "Stands around every page of a market: header, menu and footer",
+      "uses": ["account-menu", "backend"],
+      "core": [
+        "actions",
+        "configuration",
+        "consent",
+        "layout",
+        "localization",
+        "modules",
+        "navigation",
+        "notifications",
+        "offline",
+        "widgets"
+      ],
+      "interactions": ["adding to the bag", "scrolling"],
+      "components": [
+        "market frame",
+        "market header",
+        "market footer",
+        "language switch"
+      ]
+    },
+    {
+      "name": "staff",
+      "type": "feature",
+      "purpose": "Stands around every page for the people who run a market",
+      "uses": ["account-menu", "backend"],
+      "core": [
+        "actions",
+        "areas",
+        "configuration",
+        "layout",
+        "navigation",
+        "notifications",
+        "offline"
+      ],
+      "components": ["staff frame", "staff menu"]
+    },
+    {
+      "name": "staff-look",
+      "type": "data-access",
+      "purpose": "Puts the look for staff on, and gives the market its own back",
+      "uses": [],
+      "core": ["configuration", "localization"]
+    },
+    {
+      "name": "start",
+      "type": "feature",
+      "purpose": "The list of every market, and people to try them as",
+      "uses": [],
+      "core": [
+        "api",
+        "authentication",
+        "errors",
+        "localization",
+        "seo",
+        "session",
+        "theming"
+      ],
+      "components": ["start page", "demo people"]
+    },
+    {
+      "name": "preview",
+      "type": "data-access",
+      "purpose": "Shows a draft of the studio on top of what is published",
+      "uses": [],
+      "core": ["api", "configuration", "layout", "notifications", "preview"]
     }
   ],
   "server": [

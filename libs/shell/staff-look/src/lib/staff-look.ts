@@ -1,9 +1,16 @@
-import { Service, inject } from '@angular/core';
+import {
+  EnvironmentInjector,
+  Service,
+  inject,
+  runInInjectionContext,
+} from '@angular/core';
+import { CanActivateFn } from '@angular/router';
 import { ConfigurationLoader } from '@marketplace/core/configuration/data-access';
 import {
   MarketConfiguration,
   MarketStore,
 } from '@marketplace/core/configuration/util';
+import { restoreLanguage } from '@marketplace/core/localization/data-access';
 
 /**
  * Whoever runs a market works in the app's own look and in English, whatever
@@ -32,3 +39,12 @@ export class StaffLook {
     this.store.use(await this.loader.load(market));
   }
 }
+
+/** Whoever comes back from working on a market sees it like everybody else. */
+export const leaveStaffLook: CanActivateFn = async (...route) => {
+  const look = inject(StaffLook);
+  const injector = inject(EnvironmentInjector);
+  await look.leave();
+  await runInInjectionContext(injector, () => restoreLanguage(...route));
+  return true;
+};

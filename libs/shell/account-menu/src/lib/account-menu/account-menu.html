@@ -14,7 +14,7 @@
         place.label | text
       }}</a>
     }
-    <button dsMenuItem icon="logout" (click)="leave()">
+    <button dsMenuItem icon="logout" (click)="signOut.emit()">
       {{ 'Sign out' | text }}
     </button>
   </ds-dropdown>

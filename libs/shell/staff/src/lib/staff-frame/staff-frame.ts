@@ -7,7 +7,8 @@ import { MarketLink, SectionMenu } from '@marketplace/core/navigation/ui';
 import { NotificationOutlet } from '@marketplace/core/notifications/ui';
 import { OfflineBanner } from '@marketplace/core/offline/ui';
 import { Icon } from '@marketplace/design-system/icon';
-import { AccountMenu } from '../../market/account-menu/account-menu';
+import { AccountMenu } from '@marketplace/shell/account-menu';
+import { SignOut } from '@marketplace/shell/backend';
 import { StaffMenu } from '../staff-menu/staff-menu';
 import { StaffPlace } from '../staff-place';
 
@@ -31,6 +32,7 @@ import { StaffPlace } from '../staff-place';
 })
 export class StaffFrame {
   protected readonly place = inject(StaffPlace);
+  protected readonly signOut = inject(SignOut);
   protected readonly actions = inject(Actions);
   protected readonly market = inject(MarketStore).configuration;
 }

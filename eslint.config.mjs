@@ -55,6 +55,16 @@ const depConstraints = [
     sourceTag: 'layer:app',
     onlyDependOnLibsWithTags: ['layer:*'],
   },
+  {
+    // Around the pages of the areas. It knows none of them: the app tells it.
+    sourceTag: 'layer:shell',
+    onlyDependOnLibsWithTags: tags('layer', [
+      'shell',
+      'core',
+      'design-system',
+      'toolkit',
+    ]),
+  },
   ...LAYERS.map((layer, index) => ({
     sourceTag: `layer:${layer}`,
     onlyDependOnLibsWithTags: tags('layer', LAYERS.slice(index)),

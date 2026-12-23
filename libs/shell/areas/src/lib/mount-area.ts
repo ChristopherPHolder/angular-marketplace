@@ -1,6 +1,6 @@
 import { Route, Routes } from '@angular/router';
 import { AreaRegistration } from '@marketplace/core/areas/util';
-import { NotFoundPage } from '../not-found/not-found-page/not-found-page';
+import { NotFoundPage } from '@marketplace/shell/not-found';
 import { leadToFirstDomain } from './first-domain';
 import { mountDomain } from './mount-domain';
 

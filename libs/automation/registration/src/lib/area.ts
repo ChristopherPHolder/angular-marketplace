@@ -3,6 +3,7 @@ import { AreaRegistration, widgetsOf } from '@marketplace/core/areas/util';
 
 export const automationArea: AreaRegistration = {
   path: 'automation',
+  isForStaff: true,
   domains: ['workflows', 'runs'],
   load: () => import('./routes').then((m) => m.domains),
   widgets: widgetsOf('automation', { runs: ['failed-runs'] }, () =>

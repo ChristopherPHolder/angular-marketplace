@@ -7,12 +7,13 @@ import { Permissions } from '@marketplace/core/permissions/util';
 import { Session } from '@marketplace/core/session/util';
 
 /** Domains that were made to begin with, whatever comes first in the plan. */
-const BEGINNINGS = ['overview', 'home'];
+const BEGINS = ({ path = '' }: Route) => ['overview', 'home'].includes(path);
 
 /**
  * The address of an area itself, such as `/market/orders`, leads to the first of
- * its domains that this market has and this person may open. Without one it
- * stays an address that doesn't exist.
+ * its domains that this market has and this person may open. Whoever may open
+ * none of them is told so by the first one. Without any, it stays an address
+ * that doesn't exist.
  */
 export const leadToFirstDomain =
   (
@@ -22,13 +23,13 @@ export const leadToFirstDomain =
   async () => {
     const router = inject(Router);
     const { market } = inject(MarketStore).configuration();
-    const modules = inject(Modules);
-    const isRefused = refusals();
-    const open = inFrontFirst(domains).filter(
-      (domain) => modules.isOn(`${area}/${domain.path}`) && !isRefused(domain),
-    );
     const { queryParams } = router.currentNavigation()?.extractedUrl ?? {};
-    for (const { path, loadChildren } of open) {
+    const modules = inject(Modules);
+    const isAllowed = allowances();
+    const open = first(BEGINS, domains).filter(
+      ({ path, canMatch }) => !canMatch || modules.isOn(`${area}/${path}`),
+    );
+    for (const { path, loadChildren } of first(isAllowed, open)) {
       if (hasStart(((await loadChildren?.()) ?? []) as Routes)) {
         return router.createUrlTree(['/', market, area, path], { queryParams });
       }
@@ -37,18 +38,19 @@ export const leadToFirstDomain =
   };
 
 /** A visitor may still sign in, so only somebody we know is refused. */
-function refusals(): (domain: Route) => boolean {
+function allowances(): (domain: Route) => boolean {
   const permissions = inject(Permissions);
   const isSignedIn = inject(Session).isSignedIn();
   return ({ data }) => {
     const needed: string | undefined = data?.['domainPermission'];
-    return isSignedIn && needed !== undefined && !permissions.can(needed);
+    return !isSignedIn || !needed || permissions.can(needed);
   };
 }
 
-const inFrontFirst = (domains: Routes): Routes => [
-  ...domains.filter(({ path = '' }) => BEGINNINGS.includes(path)),
-  ...domains.filter(({ path = '' }) => !BEGINNINGS.includes(path)),
+/** Those that are like this come first. The others keep their order. */
+const first = (isLikeThis: (domain: Route) => boolean, domains: Routes) => [
+  ...domains.filter(isLikeThis),
+  ...domains.filter((domain) => !isLikeThis(domain)),
 ];
 
 /** Some domains only have pages about one thing, with its id in the address. */

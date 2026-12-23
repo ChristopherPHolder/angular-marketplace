@@ -4,7 +4,7 @@ import { ErrorReporter } from '@marketplace/core/errors/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Session } from '@marketplace/core/session/util';
 import { Button } from '@marketplace/design-system/button';
-import { DemoPerson, Markets } from '../../backend/markets';
+import { DemoPerson, Markets } from '../markets';
 
 /** What each of them is there for, by their role. */
 const PURPOSE: Readonly<Record<string, string>> = {

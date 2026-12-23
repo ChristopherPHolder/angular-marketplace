@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -11,7 +11,6 @@ import { Dropdown } from '@marketplace/design-system/dropdown';
 import { Icon, IconName } from '@marketplace/design-system/icon';
 import { MenuItem } from '@marketplace/design-system/menu';
 import { filter, map } from 'rxjs';
-import { SignOut } from '../sign-out';
 
 interface Place {
   readonly label: string;
@@ -72,9 +71,9 @@ const PLACES: readonly Place[] = [
 export class AccountMenu {
   private readonly modules = inject(Modules);
   private readonly permissions = inject(Permissions);
-  private readonly signOut = inject(SignOut);
   private readonly router = inject(Router);
   protected readonly user = inject(Session).user;
+  readonly signOut = output<void>();
   /** Where to come back to after signing in. */
   protected readonly returnTo = toSignal(
     this.router.events.pipe(
@@ -91,8 +90,4 @@ export class AccountMenu {
         (!permission || this.permissions.can(permission)),
     ),
   );
-
-  protected leave(): void {
-    void this.signOut.run();
-  }
 }

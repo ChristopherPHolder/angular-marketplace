@@ -129,6 +129,7 @@ ${map.areas
 | [Interactions](layouts.md#interactions) | | | | | ${under('interactions')} | |
 | Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
 | Toolkit | | | | | ${under('toolkit')} | |
+| Shell | | | | | ${under('shell')} | ${componentsUnder('shell')} |
 | Server | | | | | ${count(({ layer }) => layer === 'server')} | |
 | **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
@@ -142,7 +143,7 @@ ${[
   ['ui', 'Presentational components'],
   ['data-access', 'State and API calls'],
   ['testing', 'Fakes and sample data for the tests of other libraries'],
-  ['shell', "A domain's routes"],
+  ['shell', "A domain's routes, and how the app gives them an address"],
   ['registration', 'The names of what an area has, and where to load it'],
   ['util', 'Types and plain functions'],
   [

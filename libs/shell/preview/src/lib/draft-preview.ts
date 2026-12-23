@@ -19,7 +19,7 @@ import {
   PreviewOpened,
   ShowDraft,
   isPreviewMessage,
-} from '@marketplace/studio/markets/ui';
+} from '@marketplace/core/preview/util';
 import { keepSame } from '@marketplace/toolkit/collections';
 import { filter } from 'rxjs';
 
