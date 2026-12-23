@@ -4534,6 +4534,5623 @@
       "access": "permission",
       "group": "platform",
       "alwaysOn": true
+    },
+    {
+      "name": "procurement",
+      "purpose": "Buy for a company under its rules",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "my buying",
+            "buying task",
+            "start a purchase",
+            "buying today",
+            "hand over my tasks"
+          ],
+          "widgets": [
+            "waiting for me",
+            "my open purchases",
+            "buying shortcuts"
+          ],
+          "uses": [],
+          "entities": ["requisition", "order"]
+        },
+        {
+          "name": "guided-buying",
+          "pages": [
+            "buying guides",
+            "buying guide",
+            "ask for something new",
+            "where to buy it",
+            "suggest a guide"
+          ],
+          "widgets": [
+            "preferred choice",
+            "off-contract warning",
+            "guide finder"
+          ],
+          "uses": [],
+          "entities": ["catalog", "listing"]
+        },
+        {
+          "name": "punchout",
+          "pages": [
+            "punchout sessions",
+            "punchout session",
+            "connect a buying system",
+            "punchout health",
+            "map buyer fields"
+          ],
+          "widgets": ["failed transfers", "connected buyers", "last session"],
+          "uses": [],
+          "entities": ["source-connection", "order"]
+        },
+        {
+          "name": "hosted-catalogs",
+          "pages": [
+            "hosted catalogs",
+            "hosted catalog",
+            "upload a catalog",
+            "catalog coverage",
+            "map catalog columns"
+          ],
+          "widgets": ["catalogs to renew", "price changes", "upload state"],
+          "uses": [],
+          "entities": ["catalog", "item"]
+        },
+        {
+          "name": "purchase-lists",
+          "pages": [
+            "shared purchase lists",
+            "purchase list",
+            "build a purchase list",
+            "list usage",
+            "share a purchase list"
+          ],
+          "widgets": ["my usual items", "list total", "unavailable entries"],
+          "uses": [],
+          "entities": ["item", "listing"]
+        },
+        {
+          "name": "blanket-orders",
+          "pages": [
+            "blanket orders",
+            "blanket order",
+            "set up a blanket order",
+            "blanket consumption",
+            "call off a quantity"
+          ],
+          "widgets": ["quantity left", "next call-off", "expiring blankets"],
+          "uses": [],
+          "entities": ["order", "contract"]
+        },
+        {
+          "name": "goods-receipt",
+          "pages": [
+            "expected receipts",
+            "goods receipt",
+            "record a receipt",
+            "receiving accuracy",
+            "report a short delivery"
+          ],
+          "widgets": [
+            "arriving today",
+            "unconfirmed receipts",
+            "damaged goods"
+          ],
+          "uses": [],
+          "entities": ["shipment", "purchase-order"]
+        },
+        {
+          "name": "invoice-matching",
+          "pages": [
+            "invoices to match",
+            "match result",
+            "resolve a mismatch",
+            "matching rate",
+            "set tolerances"
+          ],
+          "widgets": ["mismatch count", "discount deadlines", "blocked value"],
+          "uses": [],
+          "entities": ["invoice", "purchase-order"]
+        },
+        {
+          "name": "purchase-cards",
+          "pages": [
+            "purchase cards",
+            "purchase card",
+            "request a card",
+            "card spending",
+            "change a card limit"
+          ],
+          "widgets": ["card balance", "missing receipts", "declined payments"],
+          "uses": [],
+          "entities": ["payment", "user"]
+        },
+        {
+          "name": "delivery-points",
+          "pages": [
+            "delivery points",
+            "delivery point",
+            "add a delivery point",
+            "delivery point usage",
+            "book a delivery slot"
+          ],
+          "widgets": [
+            "my delivery point",
+            "gate instructions",
+            "next arrivals"
+          ],
+          "uses": [],
+          "entities": ["address", "company"]
+        },
+        {
+          "name": "buyer-intake",
+          "pages": [
+            "intake requests",
+            "intake request",
+            "new intake request",
+            "intake turnaround",
+            "route an intake request"
+          ],
+          "widgets": ["request status", "stuck requests", "request types"],
+          "uses": [],
+          "entities": ["requisition", "form"]
+        },
+        {
+          "name": "savings",
+          "pages": [
+            "savings projects",
+            "savings project",
+            "log a saving",
+            "savings pipeline",
+            "validate a saving"
+          ],
+          "widgets": ["savings this year", "target gap", "top categories"],
+          "uses": [],
+          "entities": ["metric", "contract"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "buying"
+    },
+    {
+      "name": "sourcing",
+      "purpose": "Find suppliers and make them compete",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "sourcing events",
+            "sourcing event",
+            "start a sourcing event",
+            "sourcing overview",
+            "clone a sourcing event"
+          ],
+          "widgets": [
+            "events closing soon",
+            "unanswered suppliers",
+            "my events"
+          ],
+          "uses": [],
+          "entities": ["quote", "supplier"]
+        },
+        {
+          "name": "requests-for-information",
+          "pages": [
+            "information requests",
+            "information request",
+            "write an information request",
+            "response rate",
+            "score the answers"
+          ],
+          "widgets": ["answers pending", "top respondents", "closing date"],
+          "uses": [],
+          "entities": ["form", "supplier"]
+        },
+        {
+          "name": "requests-for-proposal",
+          "pages": [
+            "proposal requests",
+            "proposal request",
+            "write a proposal request",
+            "proposal comparison",
+            "evaluate a proposal"
+          ],
+          "widgets": [
+            "weighted ranking",
+            "evaluator progress",
+            "clarification queue"
+          ],
+          "uses": [],
+          "entities": ["quote", "document"]
+        },
+        {
+          "name": "reverse-auctions",
+          "pages": [
+            "reverse auctions",
+            "reverse auction",
+            "set up a reverse auction",
+            "auction savings",
+            "invite bidders to compete"
+          ],
+          "widgets": [
+            "live lowest bid",
+            "auction clock",
+            "participants online"
+          ],
+          "uses": [],
+          "entities": ["auction-sale", "bid"]
+        },
+        {
+          "name": "supplier-discovery",
+          "pages": [
+            "supplier search results",
+            "supplier candidate",
+            "describe what you need",
+            "market coverage",
+            "invite a candidate"
+          ],
+          "widgets": ["new candidates", "shortlist size", "regional spread"],
+          "uses": [],
+          "entities": ["supplier", "company"]
+        },
+        {
+          "name": "qualification",
+          "pages": [
+            "qualification queue",
+            "qualification file",
+            "send a qualification questionnaire",
+            "qualification status",
+            "approve a supplier for spend"
+          ],
+          "widgets": [
+            "expiring certificates",
+            "files to review",
+            "approved share"
+          ],
+          "uses": [],
+          "entities": ["supplier", "certificate"]
+        },
+        {
+          "name": "scorecards",
+          "pages": [
+            "supplier scorecards",
+            "supplier scorecard",
+            "rate a supplier",
+            "scorecard trends",
+            "plan an improvement"
+          ],
+          "widgets": ["lowest scores", "score movement", "reviews due"],
+          "uses": [],
+          "entities": ["supplier", "metric"]
+        },
+        {
+          "name": "awards",
+          "pages": [
+            "award decisions",
+            "award decision",
+            "propose an award",
+            "award savings",
+            "split an award"
+          ],
+          "widgets": [
+            "awaiting sign-off",
+            "awarded value",
+            "unsuccessful bidders"
+          ],
+          "uses": [],
+          "entities": ["quote", "contract"]
+        },
+        {
+          "name": "category-plans",
+          "pages": [
+            "category plans",
+            "category plan",
+            "draft a category plan",
+            "spend by category",
+            "review a category plan"
+          ],
+          "widgets": ["plans due", "category spend", "supplier concentration"],
+          "uses": [],
+          "entities": ["category", "goal"]
+        },
+        {
+          "name": "supplier-portal",
+          "pages": [
+            "orders from buyers",
+            "buyer order",
+            "confirm a buyer order",
+            "supplier overview",
+            "announce a shipment"
+          ],
+          "widgets": [
+            "unconfirmed orders",
+            "payment status",
+            "document requests"
+          ],
+          "uses": [],
+          "entities": ["supplier", "purchase-order"]
+        },
+        {
+          "name": "supplier-changes",
+          "pages": [
+            "change requests",
+            "change request",
+            "request a data change",
+            "change volume",
+            "verify a bank change"
+          ],
+          "widgets": [
+            "risky changes",
+            "pending verification",
+            "turnaround time"
+          ],
+          "uses": [],
+          "entities": ["supplier", "task"]
+        },
+        {
+          "name": "spend-analysis",
+          "pages": [
+            "spend records",
+            "spend breakdown",
+            "upload spend data",
+            "spend cube",
+            "classify spend"
+          ],
+          "widgets": ["maverick spend", "top suppliers", "classified share"],
+          "uses": [],
+          "entities": ["metric", "supplier"]
+        }
+      ],
+      "access": "permission",
+      "group": "buying"
+    },
+    {
+      "name": "organization",
+      "purpose": "Run a buying company and its people",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "company accounts",
+            "company account",
+            "register a subsidiary",
+            "organization overview",
+            "merge two accounts"
+          ],
+          "widgets": ["members joining", "account health", "setup steps"],
+          "uses": [],
+          "entities": ["company", "user"]
+        },
+        {
+          "name": "units",
+          "pages": [
+            "business units",
+            "business unit",
+            "add a business unit",
+            "organization chart",
+            "move a unit"
+          ],
+          "widgets": [
+            "unit switcher",
+            "units without approver",
+            "unit spending"
+          ],
+          "uses": [],
+          "entities": ["company", "address"]
+        },
+        {
+          "name": "members",
+          "pages": [
+            "company members",
+            "company member",
+            "invite a member",
+            "member activity",
+            "change member access"
+          ],
+          "widgets": ["my colleagues", "inactive members", "invite status"],
+          "uses": [],
+          "entities": ["user", "role"]
+        },
+        {
+          "name": "roles",
+          "pages": [
+            "company roles",
+            "company role",
+            "create a company role",
+            "permission coverage",
+            "assign a role in bulk"
+          ],
+          "widgets": [
+            "my permissions",
+            "roles without holders",
+            "risky combinations"
+          ],
+          "uses": [],
+          "entities": ["role", "user"]
+        },
+        {
+          "name": "approval-rules",
+          "pages": [
+            "approval rules",
+            "approval rule",
+            "write an approval rule",
+            "approval paths",
+            "test an approval rule"
+          ],
+          "widgets": ["who approves this", "rule conflicts", "slow approvals"],
+          "uses": [],
+          "entities": ["approval-rule", "user"]
+        },
+        {
+          "name": "spending-limits",
+          "pages": [
+            "spending limits",
+            "spending limit",
+            "set a spending limit",
+            "limit usage",
+            "request a higher limit"
+          ],
+          "widgets": ["my remaining limit", "near the limit", "raise requests"],
+          "uses": [],
+          "entities": ["budget", "user"]
+        },
+        {
+          "name": "delegations",
+          "pages": [
+            "delegations",
+            "delegation",
+            "hand over approvals",
+            "delegation calendar",
+            "end a delegation"
+          ],
+          "widgets": ["who covers for whom", "starting soon", "my delegation"],
+          "uses": [],
+          "entities": ["user", "approval-rule"]
+        },
+        {
+          "name": "payment-terms",
+          "pages": [
+            "payment terms",
+            "payment term",
+            "request payment terms",
+            "credit overview",
+            "submit credit documents"
+          ],
+          "widgets": ["credit left", "overdue total", "next due date"],
+          "uses": [],
+          "entities": ["company", "invoice"]
+        },
+        {
+          "name": "tax-exemptions",
+          "pages": [
+            "exemption certificates",
+            "exemption certificate",
+            "upload a certificate",
+            "exemption coverage",
+            "renew a certificate"
+          ],
+          "widgets": [
+            "certificates expiring",
+            "covered regions",
+            "review state"
+          ],
+          "uses": [],
+          "entities": ["certificate", "company"]
+        },
+        {
+          "name": "account-contacts",
+          "pages": [
+            "account contacts",
+            "account contact",
+            "add a contact",
+            "relationship overview",
+            "message an account team"
+          ],
+          "widgets": [
+            "my account manager",
+            "escalation contact",
+            "open conversations"
+          ],
+          "uses": [],
+          "entities": ["user", "conversation"]
+        },
+        {
+          "name": "standing-instructions",
+          "pages": [
+            "standing instructions",
+            "standing instruction",
+            "add an instruction",
+            "instruction coverage",
+            "change packing rules"
+          ],
+          "widgets": [
+            "active instructions",
+            "unread changes",
+            "unit exceptions"
+          ],
+          "uses": [],
+          "entities": ["company", "document"]
+        },
+        {
+          "name": "account-documents",
+          "pages": [
+            "company documents",
+            "company document",
+            "file a company document",
+            "document completeness",
+            "request a document"
+          ],
+          "widgets": [
+            "missing documents",
+            "recently filed",
+            "signature requests"
+          ],
+          "uses": [],
+          "entities": ["document", "company"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "buying"
+    },
+    {
+      "name": "contract-pricing",
+      "purpose": "Agree who pays what and keep the prices right",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "price lists",
+            "price list",
+            "create a price list",
+            "pricing overview",
+            "copy a price list"
+          ],
+          "widgets": [
+            "lists going live",
+            "margin warnings",
+            "price list reach"
+          ],
+          "uses": [],
+          "entities": ["price-list", "contract"]
+        },
+        {
+          "name": "tiers",
+          "pages": [
+            "volume tiers",
+            "tier table",
+            "define volume tiers",
+            "tier uptake",
+            "simulate a tier change"
+          ],
+          "widgets": ["next tier", "tier revenue", "unused tiers"],
+          "uses": [],
+          "entities": ["price-list", "item"]
+        },
+        {
+          "name": "customer-prices",
+          "pages": [
+            "customer prices",
+            "customer price sheet",
+            "add a customer price",
+            "customer margin",
+            "import customer prices"
+          ],
+          "widgets": ["prices expiring", "below floor", "recent overrides"],
+          "uses": [],
+          "entities": ["price-list", "company"]
+        },
+        {
+          "name": "catalogs",
+          "pages": [
+            "assigned catalogs",
+            "assigned catalog",
+            "build an assigned catalog",
+            "catalog visibility",
+            "assign a catalog to accounts"
+          ],
+          "widgets": [
+            "catalog preview",
+            "accounts without catalog",
+            "new items"
+          ],
+          "uses": [],
+          "entities": ["catalog", "company"]
+        },
+        {
+          "name": "discount-agreements",
+          "pages": [
+            "discount agreements",
+            "discount agreement",
+            "draft a discount agreement",
+            "discount leakage",
+            "amend a discount"
+          ],
+          "widgets": [
+            "agreements ending",
+            "discount earned",
+            "pending amendments"
+          ],
+          "uses": [],
+          "entities": ["contract", "promotion"]
+        },
+        {
+          "name": "rebates",
+          "pages": [
+            "rebate programs",
+            "rebate program",
+            "set up a rebate",
+            "rebate accruals",
+            "settle a rebate"
+          ],
+          "widgets": ["rebate progress", "accrued total", "due settlements"],
+          "uses": [],
+          "entities": ["contract", "payout"]
+        },
+        {
+          "name": "price-floors",
+          "pages": [
+            "price floors",
+            "price floor",
+            "set a price floor",
+            "floor breaches",
+            "request a floor exception"
+          ],
+          "widgets": ["blocked quotes", "exceptions waiting", "floor coverage"],
+          "uses": [],
+          "entities": ["business-rule", "item"]
+        },
+        {
+          "name": "price-changes",
+          "pages": [
+            "planned price changes",
+            "price change",
+            "schedule a price change",
+            "change impact",
+            "approve a price change"
+          ],
+          "widgets": [
+            "changes this week",
+            "affected accounts",
+            "rollback ready"
+          ],
+          "uses": [],
+          "entities": ["price-list", "task"]
+        },
+        {
+          "name": "currencies",
+          "pages": [
+            "currency price books",
+            "currency price book",
+            "add a currency price book",
+            "exchange exposure",
+            "set rounding rules"
+          ],
+          "widgets": ["rate movement", "unpriced currencies", "next refresh"],
+          "uses": [],
+          "entities": ["price-list", "market"]
+        },
+        {
+          "name": "cost-inputs",
+          "pages": [
+            "cost records",
+            "cost record",
+            "update costs",
+            "margin by item",
+            "upload a cost file"
+          ],
+          "widgets": ["margin at risk", "stale costs", "largest increases"],
+          "uses": [],
+          "entities": ["item", "supplier-price"]
+        },
+        {
+          "name": "competitor-watch",
+          "pages": [
+            "tracked competitor prices",
+            "competitor offer",
+            "track a competitor price",
+            "price position",
+            "set a matching rule"
+          ],
+          "widgets": ["cheaper elsewhere", "position shift", "watch coverage"],
+          "uses": [],
+          "entities": ["price", "listing"]
+        },
+        {
+          "name": "promotion-budgets",
+          "pages": [
+            "promotion budgets",
+            "promotion budget",
+            "open a promotion budget",
+            "budget burn",
+            "move promotion money"
+          ],
+          "widgets": ["budget remaining", "overspend risk", "campaign split"],
+          "uses": [],
+          "entities": ["budget", "promotion"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "quoting",
+      "purpose": "Configure an offer, price it and close it",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "quote pipeline",
+            "quote file",
+            "start a quote",
+            "quoting overview",
+            "duplicate a quote"
+          ],
+          "widgets": ["quotes expiring", "my quotes", "win rate"],
+          "uses": [],
+          "entities": ["quote", "company"]
+        },
+        {
+          "name": "configurator",
+          "pages": [
+            "configurable offers",
+            "configurable offer",
+            "model a configurable offer",
+            "option popularity",
+            "add a compatibility rule"
+          ],
+          "widgets": ["configuration check", "popular options", "broken rules"],
+          "uses": [],
+          "entities": ["item", "business-rule"]
+        },
+        {
+          "name": "templates",
+          "pages": [
+            "quote templates",
+            "quote template",
+            "design a quote template",
+            "template usage",
+            "add a legal block"
+          ],
+          "widgets": ["default template", "outdated clauses", "top templates"],
+          "uses": [],
+          "entities": ["document", "quote"]
+        },
+        {
+          "name": "negotiations",
+          "pages": [
+            "negotiations",
+            "negotiation thread",
+            "send a counter offer",
+            "negotiation outcomes",
+            "set walk-away terms"
+          ],
+          "widgets": [
+            "awaiting our reply",
+            "discount asked",
+            "deal temperature"
+          ],
+          "uses": [],
+          "entities": ["quote", "conversation"]
+        },
+        {
+          "name": "deal-desk",
+          "pages": [
+            "deal requests",
+            "deal request",
+            "submit a deal",
+            "deal desk load",
+            "decide on a deal"
+          ],
+          "widgets": ["deals waiting", "approval time", "largest deals"],
+          "uses": [],
+          "entities": ["quote", "approval-rule"]
+        },
+        {
+          "name": "bundles",
+          "pages": [
+            "quote bundles",
+            "quote bundle",
+            "compose a bundle",
+            "bundle margin",
+            "retire a bundle"
+          ],
+          "widgets": ["best bundle", "bundle savings", "missing stock"],
+          "uses": [],
+          "entities": ["item", "price-list"]
+        },
+        {
+          "name": "opportunities",
+          "pages": [
+            "sales opportunities",
+            "sales opportunity",
+            "log an opportunity",
+            "sales forecast",
+            "plan next steps"
+          ],
+          "widgets": [
+            "closing this month",
+            "stalled opportunities",
+            "forecast value"
+          ],
+          "uses": [],
+          "entities": ["company", "quote"]
+        },
+        {
+          "name": "territories",
+          "pages": [
+            "sales territories",
+            "sales territory",
+            "draw a territory",
+            "territory balance",
+            "reassign accounts"
+          ],
+          "widgets": ["my territory", "coverage gaps", "account count"],
+          "uses": [],
+          "entities": ["user", "company"]
+        },
+        {
+          "name": "quotas",
+          "pages": [
+            "sales quotas",
+            "sales quota",
+            "set a quota",
+            "quota attainment",
+            "adjust a quota"
+          ],
+          "widgets": ["my attainment", "team leaders", "days remaining"],
+          "uses": [],
+          "entities": ["goal", "user"]
+        },
+        {
+          "name": "incentives",
+          "pages": [
+            "sales incentives",
+            "incentive plan",
+            "create an incentive plan",
+            "incentive forecast",
+            "dispute an incentive"
+          ],
+          "widgets": ["earned so far", "next threshold", "open disputes"],
+          "uses": [],
+          "entities": ["payout", "goal"]
+        },
+        {
+          "name": "renewals",
+          "pages": [
+            "upcoming renewals",
+            "renewal file",
+            "prepare a renewal",
+            "renewal rate",
+            "record a churn reason"
+          ],
+          "widgets": ["renewals at risk", "renewal value", "owner workload"],
+          "uses": [],
+          "entities": ["contract", "quote"]
+        },
+        {
+          "name": "order-conversion",
+          "pages": [
+            "accepted quotes",
+            "conversion check",
+            "convert to an order",
+            "conversion funnel",
+            "fix conversion errors"
+          ],
+          "widgets": [
+            "ready to convert",
+            "blocked conversions",
+            "converted today"
+          ],
+          "uses": [],
+          "entities": ["quote", "order"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "recurring",
+      "purpose": "Sell by subscription and keep subscribers",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "subscriptions",
+            "subscription file",
+            "start a subscription",
+            "recurring overview",
+            "change a subscription in bulk"
+          ],
+          "widgets": ["recurring revenue", "new this week", "churn today"],
+          "uses": [],
+          "entities": ["subscription", "plan"]
+        },
+        {
+          "name": "plans",
+          "pages": [
+            "subscription plans",
+            "subscription plan",
+            "design a plan",
+            "plan mix",
+            "compare plan changes"
+          ],
+          "widgets": ["popular plan", "trial conversion", "plan margin"],
+          "uses": [],
+          "entities": ["plan", "price"]
+        },
+        {
+          "name": "usage",
+          "pages": [
+            "usage meters",
+            "usage meter",
+            "define a meter",
+            "usage trends",
+            "correct usage records"
+          ],
+          "widgets": ["usage spikes", "unbilled usage", "meter status"],
+          "uses": [],
+          "entities": ["subscription", "metric"]
+        },
+        {
+          "name": "billing-runs",
+          "pages": [
+            "billing runs",
+            "billing run",
+            "schedule a billing run",
+            "billing calendar",
+            "rerun failed invoices"
+          ],
+          "widgets": ["next run", "invoices held", "run duration"],
+          "uses": [],
+          "entities": ["invoice", "subscription"]
+        },
+        {
+          "name": "dunning",
+          "pages": [
+            "failed renewals",
+            "recovery case",
+            "write a dunning schedule",
+            "recovery rate",
+            "offer a payment pause"
+          ],
+          "widgets": ["at-risk revenue", "retry queue", "expiring cards"],
+          "uses": [],
+          "entities": ["payment", "subscription"]
+        },
+        {
+          "name": "delivery-schedules",
+          "pages": [
+            "delivery schedules",
+            "delivery schedule",
+            "change a schedule",
+            "upcoming volume",
+            "skip a delivery"
+          ],
+          "widgets": ["next boxes", "packing demand", "paused schedules"],
+          "uses": [],
+          "entities": ["subscription", "shipment"]
+        },
+        {
+          "name": "boxes",
+          "pages": [
+            "subscription boxes",
+            "box edition",
+            "plan a box edition",
+            "box satisfaction",
+            "choose box contents"
+          ],
+          "widgets": ["this month's box", "swap deadline", "stock for boxes"],
+          "uses": [],
+          "entities": ["subscription", "item"]
+        },
+        {
+          "name": "retention",
+          "pages": [
+            "cancellation requests",
+            "cancellation case",
+            "build a save offer",
+            "retention results",
+            "record why they left"
+          ],
+          "widgets": ["save rate", "cancel reasons", "offers running"],
+          "uses": [],
+          "entities": ["subscription", "segment"]
+        },
+        {
+          "name": "entitlements",
+          "pages": [
+            "entitlements",
+            "entitlement",
+            "grant an entitlement",
+            "entitlement usage",
+            "revoke access"
+          ],
+          "widgets": ["seats in use", "expiring access", "over-used"],
+          "uses": [],
+          "entities": ["subscription", "user"]
+        },
+        {
+          "name": "trials",
+          "pages": [
+            "free trials",
+            "free trial",
+            "set up a trial",
+            "trial funnel",
+            "extend a trial"
+          ],
+          "widgets": ["trials ending", "activation rate", "extension requests"],
+          "uses": [],
+          "entities": ["subscription", "user"]
+        },
+        {
+          "name": "memberships",
+          "pages": [
+            "member tiers",
+            "member tier",
+            "create a member tier",
+            "membership value",
+            "move members between tiers"
+          ],
+          "widgets": ["member count", "benefit use", "renewals due"],
+          "uses": [],
+          "entities": ["plan", "user"]
+        },
+        {
+          "name": "revenue-schedules",
+          "pages": [
+            "revenue schedules",
+            "revenue schedule",
+            "adjust a schedule",
+            "deferred revenue",
+            "close a revenue month"
+          ],
+          "widgets": [
+            "recognised this month",
+            "deferred balance",
+            "unposted lines"
+          ],
+          "uses": [],
+          "entities": ["ledger-entry", "subscription"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "seller-success",
+      "purpose": "Help sellers start well and stay in good standing",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "seller tasks",
+            "seller task",
+            "ask for help with a task",
+            "seller today",
+            "set selling goals"
+          ],
+          "widgets": ["health score", "next best action", "policy news"],
+          "uses": [],
+          "entities": ["seller", "task"]
+        },
+        {
+          "name": "account-health",
+          "pages": [
+            "health issues",
+            "health issue",
+            "appeal a health issue",
+            "account health",
+            "write an action plan"
+          ],
+          "widgets": ["standing", "metric at risk", "appeal status"],
+          "uses": [],
+          "entities": ["seller", "metric"]
+        },
+        {
+          "name": "service-levels",
+          "pages": [
+            "late orders report",
+            "order breach",
+            "explain a late order",
+            "service levels",
+            "set handling times"
+          ],
+          "widgets": ["ship on time", "response time", "cancellation rate"],
+          "uses": [],
+          "entities": ["metric", "order"]
+        },
+        {
+          "name": "policy-center",
+          "pages": [
+            "selling policies",
+            "selling policy",
+            "acknowledge a policy",
+            "policy compliance",
+            "ask about a policy"
+          ],
+          "widgets": [
+            "unread policies",
+            "upcoming changes",
+            "my acknowledgements"
+          ],
+          "uses": [],
+          "entities": ["policy", "seller"]
+        },
+        {
+          "name": "verification",
+          "pages": [
+            "verification steps",
+            "verification step",
+            "submit business proof",
+            "verification progress",
+            "update ownership details"
+          ],
+          "widgets": ["what is missing", "review time", "payout hold"],
+          "uses": [],
+          "entities": ["certificate", "seller"]
+        },
+        {
+          "name": "permits",
+          "pages": [
+            "category permits",
+            "category permit",
+            "apply to sell a category",
+            "permit coverage",
+            "renew a permit"
+          ],
+          "widgets": [
+            "open categories",
+            "permits expiring",
+            "application state"
+          ],
+          "uses": [],
+          "entities": ["certificate", "category"]
+        },
+        {
+          "name": "listing-quality",
+          "pages": [
+            "listings to improve",
+            "listing diagnosis",
+            "fix a listing",
+            "quality score",
+            "rewrite titles in bulk"
+          ],
+          "widgets": ["worst listings", "score trend", "quick fixes"],
+          "uses": [],
+          "entities": ["listing", "metric"]
+        },
+        {
+          "name": "growth-advisor",
+          "pages": [
+            "growth opportunities",
+            "growth opportunity",
+            "accept a suggestion",
+            "growth potential",
+            "dismiss suggestions"
+          ],
+          "widgets": ["missed sales", "demand near you", "price advice"],
+          "uses": [],
+          "entities": ["listing", "goal"]
+        },
+        {
+          "name": "academy",
+          "pages": [
+            "seller lessons",
+            "seller lesson",
+            "book a coaching call",
+            "learning progress",
+            "rate a lesson"
+          ],
+          "widgets": [
+            "recommended lesson",
+            "certificate progress",
+            "next webinar"
+          ],
+          "uses": [],
+          "entities": ["course", "seller"]
+        },
+        {
+          "name": "holidays",
+          "pages": [
+            "closures",
+            "closure",
+            "plan a closure",
+            "selling calendar",
+            "set an away message"
+          ],
+          "widgets": ["shop closed soon", "peak dates", "affected orders"],
+          "uses": [],
+          "entities": ["seller", "listing"]
+        },
+        {
+          "name": "seller-support",
+          "pages": [
+            "my support cases",
+            "my support case",
+            "open a support case",
+            "support response",
+            "escalate a case"
+          ],
+          "widgets": ["open cases", "suggested answers", "callback slot"],
+          "uses": [],
+          "entities": ["case", "seller"]
+        },
+        {
+          "name": "fee-estimator",
+          "pages": [
+            "fee schedules",
+            "fee schedule",
+            "estimate my fees",
+            "fee breakdown",
+            "compare selling plans"
+          ],
+          "widgets": ["fee preview", "take rate", "upcoming fee changes"],
+          "uses": [],
+          "entities": ["price", "category"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "selling"
+    },
+    {
+      "name": "catalog-ops",
+      "purpose": "Get many products listed, matched and kept complete",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "catalog batches",
+            "catalog batch",
+            "upload products",
+            "catalog health",
+            "retry a batch"
+          ],
+          "widgets": ["batches running", "error rate", "products live"],
+          "uses": [],
+          "entities": ["item", "listing"]
+        },
+        {
+          "name": "feeds",
+          "pages": [
+            "product feeds",
+            "product feed",
+            "add a product feed",
+            "feed freshness",
+            "map feed fields"
+          ],
+          "widgets": ["stale feeds", "last import", "rows rejected"],
+          "uses": [],
+          "entities": ["source-connection", "sync-run"]
+        },
+        {
+          "name": "matching",
+          "pages": [
+            "match candidates",
+            "match candidate",
+            "confirm a match",
+            "match rate",
+            "propose a new product"
+          ],
+          "widgets": ["to review", "confident matches", "unmatched offers"],
+          "uses": [],
+          "entities": ["item", "listing"]
+        },
+        {
+          "name": "offers",
+          "pages": [
+            "offers",
+            "offer",
+            "add an offer",
+            "offer competitiveness",
+            "update offers in bulk"
+          ],
+          "widgets": ["winning offers", "out of stock offers", "price gaps"],
+          "uses": [],
+          "entities": ["listing", "price"]
+        },
+        {
+          "name": "variants",
+          "pages": [
+            "variant families",
+            "variant family",
+            "group variants",
+            "family completeness",
+            "split a family"
+          ],
+          "widgets": ["broken families", "missing sizes", "merge suggestions"],
+          "uses": [],
+          "entities": ["item", "category"]
+        },
+        {
+          "name": "attribute-mapping",
+          "pages": [
+            "attribute maps",
+            "attribute map",
+            "map an attribute",
+            "mapping coverage",
+            "test a mapping"
+          ],
+          "widgets": ["unmapped count", "new source values", "auto mapped"],
+          "uses": [],
+          "entities": ["category", "business-rule"]
+        },
+        {
+          "name": "media-intake",
+          "pages": [
+            "image batches",
+            "image review",
+            "upload product images",
+            "image coverage",
+            "crop and tag images"
+          ],
+          "widgets": [
+            "missing images",
+            "low resolution",
+            "background problems"
+          ],
+          "uses": [],
+          "entities": ["media-asset", "item"]
+        },
+        {
+          "name": "content-enrichment",
+          "pages": [
+            "enrichment jobs",
+            "enrichment job",
+            "request better content",
+            "content lift",
+            "review suggested text"
+          ],
+          "widgets": ["drafts to check", "language gaps", "lift estimate"],
+          "uses": [],
+          "entities": ["item", "task"]
+        },
+        {
+          "name": "identifiers",
+          "pages": [
+            "product identifiers",
+            "identifier record",
+            "claim an identifier range",
+            "identifier conflicts",
+            "request an exemption"
+          ],
+          "widgets": ["duplicates found", "invalid codes", "free numbers"],
+          "uses": [],
+          "entities": ["item", "certificate"]
+        },
+        {
+          "name": "brand-registry",
+          "pages": [
+            "registered brands",
+            "registered brand",
+            "register a brand",
+            "brand usage",
+            "report a brand misuse"
+          ],
+          "widgets": ["my brands", "unauthorised sellers", "claim status"],
+          "uses": [],
+          "entities": ["company", "item"]
+        },
+        {
+          "name": "lifecycle",
+          "pages": [
+            "product lifecycle",
+            "product record",
+            "retire a product",
+            "lifecycle stages",
+            "announce a successor"
+          ],
+          "widgets": ["ending soon", "stock of retiring", "successor gaps"],
+          "uses": [],
+          "entities": ["item", "task"]
+        },
+        {
+          "name": "validation-rules",
+          "pages": [
+            "validation rules",
+            "validation rule",
+            "write a validation rule",
+            "rule hit rate",
+            "try a rule on samples"
+          ],
+          "widgets": ["noisiest rule", "blocked rows", "draft rules"],
+          "uses": [],
+          "entities": ["business-rule", "category"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "wholesale",
+      "purpose": "Sell in quantity to dealers and resellers",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "wholesale orders",
+            "wholesale order",
+            "key in a wholesale order",
+            "wholesale today",
+            "release held orders"
+          ],
+          "widgets": ["order intake", "credit holds", "fill rate"],
+          "uses": [],
+          "entities": ["order", "company"]
+        },
+        {
+          "name": "dealers",
+          "pages": [
+            "dealers",
+            "dealer profile",
+            "appoint a dealer",
+            "dealer network",
+            "change a dealer level"
+          ],
+          "widgets": ["new dealers", "dealer ranking", "inactive dealers"],
+          "uses": [],
+          "entities": ["company", "contract"]
+        },
+        {
+          "name": "applications",
+          "pages": [
+            "dealer applications",
+            "dealer application",
+            "apply as a dealer",
+            "application funnel",
+            "ask for more proof"
+          ],
+          "widgets": ["to review", "time to approve", "regions wanted"],
+          "uses": [],
+          "entities": ["form", "company"]
+        },
+        {
+          "name": "line-sheets",
+          "pages": [
+            "line sheets",
+            "line sheet",
+            "compose a line sheet",
+            "line sheet reach",
+            "schedule a release"
+          ],
+          "widgets": ["latest collection", "opened by", "order by date"],
+          "uses": [],
+          "entities": ["catalog", "item"]
+        },
+        {
+          "name": "order-grids",
+          "pages": [
+            "order grids",
+            "order grid",
+            "build an order grid",
+            "grid ordering",
+            "paste an order"
+          ],
+          "widgets": ["matrix totals", "minimum check", "cut sizes"],
+          "uses": [],
+          "entities": ["item", "order"]
+        },
+        {
+          "name": "allocations",
+          "pages": [
+            "allocations",
+            "allocation",
+            "allocate scarce stock",
+            "allocation fairness",
+            "release unused stock"
+          ],
+          "widgets": ["unallocated", "unused share", "next drop"],
+          "uses": [],
+          "entities": ["stock-item", "company"]
+        },
+        {
+          "name": "pre-season",
+          "pages": [
+            "season orders",
+            "season order",
+            "book a season order",
+            "booking progress",
+            "amend before cut-off"
+          ],
+          "widgets": ["booked value", "amendment window", "delivery drops"],
+          "uses": [],
+          "entities": ["order", "season"]
+        },
+        {
+          "name": "stock-orders",
+          "pages": [
+            "replenishment orders",
+            "replenishment order",
+            "set auto replenishment",
+            "dealer stock levels",
+            "upload dealer stock"
+          ],
+          "widgets": ["dealers running low", "suggested order", "sell through"],
+          "uses": [],
+          "entities": ["order", "stock-item"]
+        },
+        {
+          "name": "consigned-stock",
+          "pages": [
+            "stock at dealers",
+            "dealer consignment",
+            "place consigned stock",
+            "consignment turnover",
+            "report consigned sales"
+          ],
+          "widgets": ["unsold at dealers", "to invoice", "counting due"],
+          "uses": [],
+          "entities": ["consignment", "company"]
+        },
+        {
+          "name": "territory-rules",
+          "pages": [
+            "dealer territories",
+            "dealer territory",
+            "grant a territory",
+            "territory overlap",
+            "request an exclusive area"
+          ],
+          "widgets": ["overlaps", "uncovered demand", "expiring grants"],
+          "uses": [],
+          "entities": ["business-rule", "delivery-area"]
+        },
+        {
+          "name": "marketing-support",
+          "pages": [
+            "co-marketing funds",
+            "co-marketing request",
+            "claim marketing funds",
+            "fund usage",
+            "share dealer materials"
+          ],
+          "widgets": ["funds left", "claims waiting", "top assets"],
+          "uses": [],
+          "entities": ["budget", "media-asset"]
+        },
+        {
+          "name": "dealer-finance",
+          "pages": [
+            "dealer accounts",
+            "dealer statement",
+            "request a credit extension",
+            "receivable ageing",
+            "record a dealer payment"
+          ],
+          "widgets": ["overdue dealers", "limit usage", "cash expected"],
+          "uses": [],
+          "entities": ["invoice", "payment"]
+        }
+      ],
+      "access": "permission",
+      "group": "selling"
+    },
+    {
+      "name": "trust-safety",
+      "purpose": "Keep the marketplace lawful and safe",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "safety queue",
+            "safety case",
+            "open a safety case",
+            "safety overview",
+            "bulk decide reports"
+          ],
+          "widgets": ["urgent cases", "queue age", "repeat offenders"],
+          "uses": [],
+          "entities": ["abuse-report", "task"]
+        },
+        {
+          "name": "notices",
+          "pages": [
+            "legal notices",
+            "legal notice",
+            "submit a legal notice",
+            "notice volume",
+            "answer a notifier"
+          ],
+          "widgets": ["deadlines", "trusted flaggers", "pending replies"],
+          "uses": [],
+          "entities": ["abuse-report", "document"]
+        },
+        {
+          "name": "statements-of-reasons",
+          "pages": [
+            "statements of reasons",
+            "statement of reasons",
+            "write a statement",
+            "restriction mix",
+            "template a statement"
+          ],
+          "widgets": ["unsent statements", "automated share", "appeal rate"],
+          "uses": [],
+          "entities": ["document", "policy"]
+        },
+        {
+          "name": "appeals",
+          "pages": [
+            "appeals",
+            "appeal",
+            "file an appeal",
+            "appeal outcomes",
+            "decide an appeal"
+          ],
+          "widgets": ["appeals waiting", "overturned share", "oldest appeal"],
+          "uses": [],
+          "entities": ["case", "user"]
+        },
+        {
+          "name": "trader-checks",
+          "pages": [
+            "trader records",
+            "trader record",
+            "request trader details",
+            "traceability gaps",
+            "suspend a trader"
+          ],
+          "widgets": ["incomplete traders", "expiring proof", "checks today"],
+          "uses": [],
+          "entities": ["seller", "certificate"]
+        },
+        {
+          "name": "listing-screening",
+          "pages": [
+            "screened listings",
+            "screening hit",
+            "write a screening rule",
+            "screening accuracy",
+            "add a banned term"
+          ],
+          "widgets": ["held listings", "false alarms", "new terms"],
+          "uses": [],
+          "entities": ["listing", "business-rule"]
+        },
+        {
+          "name": "counterfeits",
+          "pages": [
+            "counterfeit reports",
+            "counterfeit case",
+            "report a fake",
+            "brand protection",
+            "submit rights proof"
+          ],
+          "widgets": ["fakes removed", "rights to verify", "hot brands"],
+          "uses": [],
+          "entities": ["listing", "company"]
+        },
+        {
+          "name": "product-recalls",
+          "pages": [
+            "recall notices",
+            "recall match",
+            "publish a recall warning",
+            "recall reach",
+            "notify affected buyers"
+          ],
+          "widgets": ["buyers to tell", "listings pulled", "new recalls"],
+          "uses": [],
+          "entities": ["recall", "listing"]
+        },
+        {
+          "name": "account-risk",
+          "pages": [
+            "risky accounts",
+            "account risk file",
+            "restrict an account",
+            "risk signals",
+            "set a risk rule"
+          ],
+          "widgets": ["risk spikes", "linked accounts", "blocked logins"],
+          "uses": [],
+          "entities": ["user", "metric"]
+        },
+        {
+          "name": "review-integrity",
+          "pages": [
+            "suspect reviews",
+            "suspect review",
+            "remove a review",
+            "review manipulation",
+            "explain a removal"
+          ],
+          "widgets": [
+            "bursts detected",
+            "incentivised share",
+            "waiting reviews"
+          ],
+          "uses": [],
+          "entities": ["review", "abuse-report"]
+        },
+        {
+          "name": "transparency",
+          "pages": [
+            "transparency reports",
+            "transparency report",
+            "compile a transparency report",
+            "moderation figures",
+            "respond to an authority"
+          ],
+          "widgets": ["next report", "requests open", "median action time"],
+          "uses": [],
+          "entities": ["report", "metric"]
+        },
+        {
+          "name": "policy-lab",
+          "pages": [
+            "community rules",
+            "community rule",
+            "draft a community rule",
+            "rule enforcement",
+            "consult on a change"
+          ],
+          "widgets": [
+            "rules changing",
+            "violations by rule",
+            "comments received"
+          ],
+          "uses": [],
+          "entities": ["policy", "experiment"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "commissions",
+      "purpose": "Decide what the marketplace earns and collect it",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "commission lines",
+            "commission line",
+            "adjust a commission",
+            "take rate overview",
+            "correct commissions in bulk"
+          ],
+          "widgets": ["earned today", "effective rate", "disputes open"],
+          "uses": [],
+          "entities": ["business-rule", "ledger-entry"]
+        },
+        {
+          "name": "schedules",
+          "pages": [
+            "commission schedules",
+            "commission schedule",
+            "create a commission schedule",
+            "rate coverage",
+            "simulate a schedule"
+          ],
+          "widgets": ["unrated categories", "upcoming change", "average rate"],
+          "uses": [],
+          "entities": ["rate-card", "category"]
+        },
+        {
+          "name": "seller-plans",
+          "pages": [
+            "seller plans",
+            "seller plan",
+            "design a seller plan",
+            "plan adoption",
+            "move sellers to a plan"
+          ],
+          "widgets": ["upgrades", "downgrade risk", "plan revenue"],
+          "uses": [],
+          "entities": ["plan", "seller"]
+        },
+        {
+          "name": "listing-fees",
+          "pages": [
+            "listing fees",
+            "listing fee",
+            "set a listing fee",
+            "fee revenue",
+            "refund a fee"
+          ],
+          "widgets": ["fees today", "free allowance", "unpaid fees"],
+          "uses": [],
+          "entities": ["invoice", "listing"]
+        },
+        {
+          "name": "incentive-offers",
+          "pages": [
+            "fee waivers",
+            "fee waiver",
+            "grant a fee waiver",
+            "waiver cost",
+            "target new sellers"
+          ],
+          "widgets": ["cost this month", "expiring waivers", "activation"],
+          "uses": [],
+          "entities": ["promotion", "seller"]
+        },
+        {
+          "name": "seller-invoices",
+          "pages": [
+            "seller invoices",
+            "seller invoice",
+            "issue a manual invoice",
+            "invoicing cycle",
+            "credit a seller"
+          ],
+          "widgets": ["cycle status", "unpaid invoices", "disputed lines"],
+          "uses": [],
+          "entities": ["invoice", "seller"]
+        },
+        {
+          "name": "payout-runs",
+          "pages": [
+            "payout runs",
+            "payout run",
+            "schedule a payout run",
+            "cash flow",
+            "hold a payout"
+          ],
+          "widgets": ["next payout", "held amount", "failed transfers"],
+          "uses": [],
+          "entities": ["payout", "seller"]
+        },
+        {
+          "name": "reserves-holds",
+          "pages": [
+            "rolling reserves",
+            "rolling reserve",
+            "set a reserve",
+            "reserve exposure",
+            "release a reserve"
+          ],
+          "widgets": ["negative balances", "release queue", "exposure"],
+          "uses": [],
+          "entities": ["payment", "seller"]
+        },
+        {
+          "name": "reconciliation",
+          "pages": [
+            "provider transactions",
+            "transaction match",
+            "match by hand",
+            "unmatched money",
+            "import a settlement file"
+          ],
+          "widgets": ["difference today", "unmatched lines", "last file"],
+          "uses": [],
+          "entities": ["bank-transaction", "payment"]
+        },
+        {
+          "name": "tax-collection",
+          "pages": [
+            "marketplace tax lines",
+            "tax line",
+            "set a tax responsibility",
+            "collected tax",
+            "file a marketplace return"
+          ],
+          "widgets": ["due to authorities", "missing tax ids", "next filing"],
+          "uses": [],
+          "entities": ["ledger-entry", "market"]
+        },
+        {
+          "name": "negotiated-terms",
+          "pages": [
+            "seller agreements",
+            "seller agreement",
+            "negotiate seller terms",
+            "special rate impact",
+            "renew seller terms"
+          ],
+          "widgets": ["terms expiring", "rate exceptions", "approval queue"],
+          "uses": [],
+          "entities": ["contract", "seller"]
+        },
+        {
+          "name": "revenue-planning",
+          "pages": [
+            "revenue scenarios",
+            "revenue scenario",
+            "model a scenario",
+            "revenue forecast",
+            "set revenue targets"
+          ],
+          "widgets": ["forecast gap", "best scenario", "driver changes"],
+          "uses": [],
+          "entities": ["goal", "metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "seller-relations",
+      "purpose": "Recruit sellers, bring them on and help them grow",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "seller portfolio",
+            "seller account file",
+            "add a seller lead",
+            "seller base",
+            "assign account managers"
+          ],
+          "widgets": ["my sellers", "at-risk sellers", "new this month"],
+          "uses": [],
+          "entities": ["seller", "partner"]
+        },
+        {
+          "name": "recruitment",
+          "pages": [
+            "seller prospects",
+            "seller prospect",
+            "record a prospect",
+            "recruitment funnel",
+            "send an invitation batch"
+          ],
+          "widgets": ["response rate", "hot prospects", "category gaps"],
+          "uses": [],
+          "entities": ["company", "campaign"]
+        },
+        {
+          "name": "onboarding-program",
+          "pages": [
+            "sellers onboarding",
+            "onboarding file",
+            "build an onboarding checklist",
+            "onboarding speed",
+            "unblock a seller"
+          ],
+          "widgets": ["stuck sellers", "days to first sale", "steps failing"],
+          "uses": [],
+          "entities": ["seller", "task"]
+        },
+        {
+          "name": "applications-review",
+          "pages": [
+            "seller applications",
+            "seller application",
+            "decide an application",
+            "application mix",
+            "design the application"
+          ],
+          "widgets": ["awaiting review", "approval rate", "missing answers"],
+          "uses": [],
+          "entities": ["form", "seller"]
+        },
+        {
+          "name": "account-reviews",
+          "pages": [
+            "business reviews",
+            "business review",
+            "plan a business review",
+            "review coverage",
+            "agree actions"
+          ],
+          "widgets": ["reviews due", "open actions", "growth versus plan"],
+          "uses": [],
+          "entities": ["report", "seller"]
+        },
+        {
+          "name": "assortment-gaps",
+          "pages": [
+            "assortment gaps",
+            "assortment gap",
+            "request sellers for a gap",
+            "demand without supply",
+            "assign a gap"
+          ],
+          "widgets": ["unmet searches", "biggest gap", "gaps closed"],
+          "uses": [],
+          "entities": ["category", "goal"]
+        },
+        {
+          "name": "announcements-desk",
+          "pages": [
+            "seller bulletins",
+            "seller bulletin",
+            "write a seller bulletin",
+            "bulletin reach",
+            "target sellers"
+          ],
+          "widgets": ["unread bulletins", "next send", "feedback received"],
+          "uses": [],
+          "entities": ["message-template", "segment"]
+        },
+        {
+          "name": "seller-tiers",
+          "pages": [
+            "seller levels",
+            "seller level",
+            "define a seller level",
+            "level distribution",
+            "grant a level exception"
+          ],
+          "widgets": ["promoted sellers", "about to drop", "benefit cost"],
+          "uses": [],
+          "entities": ["plan", "metric"]
+        },
+        {
+          "name": "interventions",
+          "pages": [
+            "seller warnings",
+            "seller warning",
+            "warn a seller",
+            "intervention results",
+            "lift a suspension"
+          ],
+          "widgets": ["follow-ups due", "improved sellers", "repeat warnings"],
+          "uses": [],
+          "entities": ["case", "seller"]
+        },
+        {
+          "name": "seller-surveys",
+          "pages": [
+            "seller surveys",
+            "seller survey",
+            "ask sellers",
+            "seller sentiment",
+            "answer seller ideas"
+          ],
+          "widgets": ["sentiment score", "top requests", "ideas planned"],
+          "uses": [],
+          "entities": ["form", "seller"]
+        },
+        {
+          "name": "managed-services",
+          "pages": [
+            "service providers for sellers",
+            "seller service provider",
+            "list a service provider",
+            "service uptake",
+            "match a seller to help"
+          ],
+          "widgets": [
+            "popular services",
+            "provider ratings",
+            "requests waiting"
+          ],
+          "uses": [],
+          "entities": ["partner", "quote"]
+        },
+        {
+          "name": "expansion",
+          "pages": [
+            "cross-market invitations",
+            "expansion case",
+            "invite a seller to a market",
+            "expansion results",
+            "copy listings to a market"
+          ],
+          "widgets": ["ready sellers", "blocked expansions", "new revenue"],
+          "uses": [],
+          "entities": ["market", "seller"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "integrations",
+      "purpose": "Connect other systems and watch them work",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "connections",
+            "connection detail",
+            "set up a connection",
+            "integration health",
+            "rotate credentials"
+          ],
+          "widgets": ["failing now", "sync volume", "expiring credentials"],
+          "uses": [],
+          "entities": ["source-connection", "sync-run"]
+        },
+        {
+          "name": "connector-catalog",
+          "pages": [
+            "available connectors",
+            "connector profile",
+            "request a connector",
+            "connector adoption",
+            "publish a connector"
+          ],
+          "widgets": ["new connectors", "most used", "deprecated"],
+          "uses": [],
+          "entities": ["app", "source-connection"]
+        },
+        {
+          "name": "sync-jobs",
+          "pages": [
+            "sync runs",
+            "sync run",
+            "schedule a sync",
+            "throughput",
+            "replay a run"
+          ],
+          "widgets": ["running now", "next run", "slowest job"],
+          "uses": [],
+          "entities": ["sync-run", "task"]
+        },
+        {
+          "name": "field-mappings",
+          "pages": [
+            "field mappings",
+            "field mapping",
+            "map two systems",
+            "mapping coverage",
+            "add a value translation"
+          ],
+          "widgets": ["unmapped fields", "broken mappings", "last change"],
+          "uses": [],
+          "entities": ["business-rule", "source-connection"]
+        },
+        {
+          "name": "error-queue",
+          "pages": [
+            "failed messages",
+            "failed message",
+            "repair a message",
+            "error patterns",
+            "set retry rules"
+          ],
+          "widgets": ["queue depth", "oldest error", "error spike"],
+          "uses": [],
+          "entities": ["case", "sync-run"]
+        },
+        {
+          "name": "erp",
+          "pages": [
+            "ledger sync records",
+            "ledger sync record",
+            "configure order posting",
+            "posting status",
+            "map accounts for posting"
+          ],
+          "widgets": ["unposted orders", "last posting", "mismatched totals"],
+          "uses": [],
+          "entities": ["source-connection", "order"]
+        },
+        {
+          "name": "edi",
+          "pages": [
+            "electronic documents",
+            "electronic document",
+            "onboard a trading partner",
+            "message traffic",
+            "map a document type"
+          ],
+          "widgets": ["unacknowledged", "rejected messages", "partner status"],
+          "uses": [],
+          "entities": ["document", "company"]
+        },
+        {
+          "name": "files",
+          "pages": [
+            "file exchanges",
+            "file exchange",
+            "schedule a file drop",
+            "file arrivals",
+            "upload a sample file"
+          ],
+          "widgets": ["missing file", "late arrivals", "file size alert"],
+          "uses": [],
+          "entities": ["document", "sync-run"]
+        },
+        {
+          "name": "events-stream",
+          "pages": [
+            "event types",
+            "event type",
+            "subscribe to events",
+            "delivery lag",
+            "filter a subscription"
+          ],
+          "widgets": ["lagging consumers", "events per minute", "dead letters"],
+          "uses": [],
+          "entities": ["webhook", "notification"]
+        },
+        {
+          "name": "api-usage",
+          "pages": [
+            "consumers",
+            "consumer usage",
+            "set a quota for a consumer",
+            "traffic",
+            "block a consumer"
+          ],
+          "widgets": ["top consumer", "near quota", "error share"],
+          "uses": [],
+          "entities": ["api-request", "api-key"]
+        },
+        {
+          "name": "environments",
+          "pages": [
+            "integration environments",
+            "integration environment",
+            "clone an environment",
+            "promotion status",
+            "promote a configuration"
+          ],
+          "widgets": ["drift found", "pending promotion", "last release"],
+          "uses": [],
+          "entities": ["release", "source-connection"]
+        },
+        {
+          "name": "monitoring",
+          "pages": [
+            "integration alerts",
+            "integration alert",
+            "create an alert",
+            "uptime",
+            "silence an alert"
+          ],
+          "widgets": ["open alerts", "uptime today", "on call"],
+          "uses": [],
+          "entities": ["incident", "metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "platform"
+    },
+    {
+      "name": "identity",
+      "purpose": "Say who may sign in and what they may do",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "accounts",
+            "account detail",
+            "provision an account",
+            "identity overview",
+            "deactivate in bulk"
+          ],
+          "widgets": ["sign-ins today", "locked accounts", "dormant accounts"],
+          "uses": [],
+          "entities": ["user", "role"]
+        },
+        {
+          "name": "single-sign-on",
+          "pages": [
+            "identity providers",
+            "identity provider",
+            "add an identity provider",
+            "sign-on success",
+            "map sign-on claims"
+          ],
+          "widgets": ["failing provider", "certificate expiry", "fallback use"],
+          "uses": [],
+          "entities": ["source-connection", "company"]
+        },
+        {
+          "name": "provisioning",
+          "pages": [
+            "provisioning runs",
+            "provisioning run",
+            "set up provisioning",
+            "provisioning coverage",
+            "map a group to a role"
+          ],
+          "widgets": ["pending changes", "orphan accounts", "last sync"],
+          "uses": [],
+          "entities": ["sync-run", "user"]
+        },
+        {
+          "name": "role-catalog",
+          "pages": [
+            "platform roles",
+            "platform role",
+            "create a platform role",
+            "permission matrix",
+            "compare two roles"
+          ],
+          "widgets": ["unused permissions", "wide roles", "recent changes"],
+          "uses": [],
+          "entities": ["role", "policy"]
+        },
+        {
+          "name": "access-requests",
+          "pages": [
+            "access requests",
+            "access request",
+            "ask for access",
+            "request turnaround",
+            "approve access"
+          ],
+          "widgets": ["waiting on me", "expiring grants", "my access"],
+          "uses": [],
+          "entities": ["task", "role"]
+        },
+        {
+          "name": "access-reviews",
+          "pages": [
+            "review campaigns",
+            "review campaign",
+            "start an access review",
+            "certification progress",
+            "revoke in a review"
+          ],
+          "widgets": ["reviews overdue", "items left", "risky grants"],
+          "uses": [],
+          "entities": ["report", "role"]
+        },
+        {
+          "name": "separation-of-duties",
+          "pages": [
+            "conflict rules",
+            "conflict rule",
+            "define a conflict",
+            "conflicts found",
+            "grant an exception"
+          ],
+          "widgets": ["open conflicts", "exceptions ending", "top conflict"],
+          "uses": [],
+          "entities": ["business-rule", "role"]
+        },
+        {
+          "name": "sessions",
+          "pages": [
+            "active sessions",
+            "session detail",
+            "set session rules",
+            "session map",
+            "end sessions in bulk"
+          ],
+          "widgets": ["concurrent now", "odd locations", "long sessions"],
+          "uses": [],
+          "entities": ["user", "metric"]
+        },
+        {
+          "name": "authentication-policy",
+          "pages": [
+            "sign-in policies",
+            "sign-in policy",
+            "write a sign-in policy",
+            "second factor adoption",
+            "reset a second factor"
+          ],
+          "widgets": [
+            "without second factor",
+            "blocked attempts",
+            "policy exceptions"
+          ],
+          "uses": [],
+          "entities": ["policy", "user"]
+        },
+        {
+          "name": "service-accounts",
+          "pages": [
+            "service accounts",
+            "service account",
+            "create a service account",
+            "machine access",
+            "rotate a secret"
+          ],
+          "widgets": ["secrets ageing", "unowned accounts", "last used"],
+          "uses": [],
+          "entities": ["api-key", "user"]
+        },
+        {
+          "name": "delegated-admin",
+          "pages": [
+            "delegated administrators",
+            "delegated administrator",
+            "appoint an administrator",
+            "delegation coverage",
+            "limit an administrator"
+          ],
+          "widgets": [
+            "companies without admin",
+            "recent appointments",
+            "admin actions"
+          ],
+          "uses": [],
+          "entities": ["company", "role"]
+        },
+        {
+          "name": "activity-trail",
+          "pages": [
+            "audit events",
+            "audit event",
+            "export the trail",
+            "activity overview",
+            "set a retention period"
+          ],
+          "widgets": ["sensitive actions", "after hours", "export status"],
+          "uses": [],
+          "entities": ["report", "user"]
+        }
+      ],
+      "access": "permission",
+      "group": "platform"
+    },
+    {
+      "name": "reporting",
+      "purpose": "Build reports and send them where they are needed",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "report library",
+            "report view",
+            "create a report",
+            "reporting overview",
+            "organise folders"
+          ],
+          "widgets": ["favourite reports", "shared with me", "broken reports"],
+          "uses": [],
+          "entities": ["report", "user"]
+        },
+        {
+          "name": "builder",
+          "pages": [
+            "report drafts",
+            "report draft",
+            "pick columns and filters",
+            "column usage",
+            "add a calculated field"
+          ],
+          "widgets": ["preview rows", "query cost", "field suggestions"],
+          "uses": [],
+          "entities": ["report", "metric"]
+        },
+        {
+          "name": "dashboards-studio",
+          "pages": [
+            "custom dashboards",
+            "custom dashboard",
+            "design a dashboard",
+            "dashboard adoption",
+            "share a dashboard"
+          ],
+          "widgets": ["my dashboard", "stale tiles", "most viewed"],
+          "uses": [],
+          "entities": ["report", "role"]
+        },
+        {
+          "name": "schedules",
+          "pages": [
+            "scheduled reports",
+            "scheduled report",
+            "schedule a report",
+            "delivery success",
+            "add recipients"
+          ],
+          "widgets": ["next delivery", "failed deliveries", "recipient count"],
+          "uses": [],
+          "entities": ["report", "notification"]
+        },
+        {
+          "name": "data-exports",
+          "pages": [
+            "exports",
+            "export job",
+            "request an export",
+            "export volume",
+            "choose an export format"
+          ],
+          "widgets": ["ready downloads", "running exports", "large exports"],
+          "uses": [],
+          "entities": ["document", "report"]
+        },
+        {
+          "name": "data-sources",
+          "pages": [
+            "report datasets",
+            "report dataset",
+            "add a dataset",
+            "dataset freshness",
+            "join two datasets"
+          ],
+          "widgets": ["out of date", "row counts", "sensitive columns"],
+          "uses": [],
+          "entities": ["source-connection", "report"]
+        },
+        {
+          "name": "metric-definitions",
+          "pages": [
+            "defined figures",
+            "defined figure",
+            "define a figure",
+            "figure usage",
+            "propose a change to a figure"
+          ],
+          "widgets": ["disputed figures", "owners missing", "new figures"],
+          "uses": [],
+          "entities": ["metric", "policy"]
+        },
+        {
+          "name": "targets",
+          "pages": [
+            "targets",
+            "target",
+            "set a target",
+            "target progress",
+            "revise a target"
+          ],
+          "widgets": ["off track", "nearly there", "owner list"],
+          "uses": [],
+          "entities": ["goal", "metric"]
+        },
+        {
+          "name": "alerts-on-data",
+          "pages": [
+            "data alerts",
+            "data alert",
+            "watch a figure",
+            "alert activity",
+            "tune a threshold"
+          ],
+          "widgets": ["fired today", "noisy alerts", "muted"],
+          "uses": [],
+          "entities": ["metric", "notification"]
+        },
+        {
+          "name": "commentary",
+          "pages": [
+            "report notes",
+            "report note",
+            "annotate a report",
+            "discussion activity",
+            "ask about a figure"
+          ],
+          "widgets": ["unanswered", "latest notes", "mentions of me"],
+          "uses": [],
+          "entities": ["report", "conversation"]
+        },
+        {
+          "name": "statements-pack",
+          "pages": [
+            "board packs",
+            "board pack",
+            "assemble a board pack",
+            "pack readiness",
+            "add commentary"
+          ],
+          "widgets": ["missing sections", "due date", "reviewers"],
+          "uses": [],
+          "entities": ["document", "report"]
+        },
+        {
+          "name": "access-to-data",
+          "pages": [
+            "report permissions",
+            "report permission",
+            "grant report access",
+            "sensitive data reach",
+            "mask a column"
+          ],
+          "widgets": ["who can see", "external shares", "access changes"],
+          "uses": [],
+          "entities": ["role", "report"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "personalization",
+      "purpose": "Show each person what fits them",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "personalized placements",
+            "placement",
+            "create a placement",
+            "personalization lift",
+            "pause placements"
+          ],
+          "widgets": ["lift today", "traffic covered", "conflicts"],
+          "uses": [],
+          "entities": ["segment", "experiment"]
+        },
+        {
+          "name": "audiences",
+          "pages": [
+            "audiences",
+            "audience",
+            "define an audience",
+            "audience sizes",
+            "combine audiences"
+          ],
+          "widgets": ["growing audiences", "overlap", "empty audiences"],
+          "uses": [],
+          "entities": ["segment", "user"]
+        },
+        {
+          "name": "signals",
+          "pages": [
+            "behavior signals",
+            "behavior signal",
+            "add a signal",
+            "signal coverage",
+            "weigh signals"
+          ],
+          "widgets": ["strongest signal", "missing data", "consent share"],
+          "uses": [],
+          "entities": ["metric", "user"]
+        },
+        {
+          "name": "content-targeting",
+          "pages": [
+            "targeted content",
+            "content variant",
+            "target a content block",
+            "variant reach",
+            "set a fallback"
+          ],
+          "widgets": ["winning variant", "unseen variants", "expiring targets"],
+          "uses": [],
+          "entities": ["article", "segment"]
+        },
+        {
+          "name": "recommendation-models",
+          "pages": [
+            "recommendation strategies",
+            "recommendation strategy",
+            "configure a strategy",
+            "recommendation revenue",
+            "exclude items"
+          ],
+          "widgets": ["click rate", "cold items", "strategy mix"],
+          "uses": [],
+          "entities": ["business-rule", "listing"]
+        },
+        {
+          "name": "affinities",
+          "pages": [
+            "affinity profiles",
+            "affinity profile",
+            "tune an affinity",
+            "affinity map",
+            "merge affinities"
+          ],
+          "widgets": ["rising interests", "fading interests", "cross sell"],
+          "uses": [],
+          "entities": ["category", "segment"]
+        },
+        {
+          "name": "journeys-onsite",
+          "pages": [
+            "onsite journeys",
+            "onsite journey",
+            "design a journey",
+            "journey completion",
+            "add a journey step"
+          ],
+          "widgets": ["drop-off step", "people inside", "journey revenue"],
+          "uses": [],
+          "entities": ["campaign", "segment"]
+        },
+        {
+          "name": "triggered-messages",
+          "pages": [
+            "triggered messages",
+            "triggered message",
+            "set up a trigger",
+            "trigger performance",
+            "set sending limits"
+          ],
+          "widgets": ["sent today", "fatigue risk", "top trigger"],
+          "uses": [],
+          "entities": ["message-template", "segment"]
+        },
+        {
+          "name": "consent-preferences",
+          "pages": [
+            "consent records",
+            "consent record",
+            "design a consent choice",
+            "consent rates",
+            "honor a withdrawal"
+          ],
+          "widgets": ["opt-in trend", "purposes missing", "expiring consent"],
+          "uses": [],
+          "entities": ["policy", "user"]
+        },
+        {
+          "name": "a-b-tests",
+          "pages": [
+            "tests",
+            "test result",
+            "plan a test",
+            "test calendar",
+            "stop a test early"
+          ],
+          "widgets": [
+            "significant results",
+            "running tests",
+            "sample progress"
+          ],
+          "uses": [],
+          "entities": ["experiment", "metric"]
+        },
+        {
+          "name": "personal-offers",
+          "pages": [
+            "personal offers",
+            "personal offer",
+            "create a personal offer",
+            "offer redemption",
+            "cap offer spend"
+          ],
+          "widgets": ["redeemed today", "spend left", "best segment"],
+          "uses": [],
+          "entities": ["promotion", "segment"]
+        },
+        {
+          "name": "profiles",
+          "pages": [
+            "visitor profiles",
+            "visitor profile",
+            "merge two profiles",
+            "identity resolution",
+            "forget a visitor"
+          ],
+          "widgets": ["known share", "duplicate profiles", "recent merges"],
+          "uses": [],
+          "entities": ["user", "segment"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "merchandising",
+      "purpose": "Arrange what shoppers see and in what order",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "merchandising tasks",
+            "merchandising task",
+            "create a merchandising task",
+            "storefront overview",
+            "plan the week"
+          ],
+          "widgets": ["slots empty", "today's launches", "underperformers"],
+          "uses": [],
+          "entities": ["listing", "category"]
+        },
+        {
+          "name": "category-curation",
+          "pages": [
+            "curated categories",
+            "curated category",
+            "pin listings",
+            "category performance",
+            "bury listings"
+          ],
+          "widgets": ["pinned items", "dead ends", "conversion by rank"],
+          "uses": [],
+          "entities": ["category", "listing"]
+        },
+        {
+          "name": "ranking-rules",
+          "pages": [
+            "ranking rules",
+            "ranking rule",
+            "write a boost rule",
+            "ranking effect",
+            "preview a ranking"
+          ],
+          "widgets": ["active boosts", "clashing rules", "biggest mover"],
+          "uses": [],
+          "entities": ["business-rule", "listing"]
+        },
+        {
+          "name": "synonyms",
+          "pages": [
+            "synonym groups",
+            "synonym group",
+            "add synonyms",
+            "zero result searches",
+            "redirect a search term"
+          ],
+          "widgets": ["no results today", "new terms", "helpful synonyms"],
+          "uses": [],
+          "entities": ["business-rule", "metric"]
+        },
+        {
+          "name": "collections-planning",
+          "pages": [
+            "planned collections",
+            "planned collection",
+            "plan a collection",
+            "seasonal calendar",
+            "fill a collection by rules"
+          ],
+          "widgets": ["going live", "thin collections", "sold-out share"],
+          "uses": [],
+          "entities": ["collection", "season"]
+        },
+        {
+          "name": "assortment",
+          "pages": [
+            "assortment plans",
+            "assortment plan",
+            "build an assortment",
+            "assortment breadth",
+            "drop a range"
+          ],
+          "widgets": ["range health", "gaps", "long tail"],
+          "uses": [],
+          "entities": ["item", "plan"]
+        },
+        {
+          "name": "visual",
+          "pages": [
+            "lookbooks",
+            "lookbook",
+            "compose a lookbook",
+            "image engagement",
+            "tag shoppable spots"
+          ],
+          "widgets": ["top image", "spots missing", "fresh looks"],
+          "uses": [],
+          "entities": ["media-asset", "collection"]
+        },
+        {
+          "name": "slots",
+          "pages": [
+            "promotional slots",
+            "promotional slot",
+            "book a slot",
+            "slot yield",
+            "price a slot"
+          ],
+          "widgets": ["unsold slots", "next change", "yield today"],
+          "uses": [],
+          "entities": ["promotion", "plan"]
+        },
+        {
+          "name": "cross-sell",
+          "pages": [
+            "product pairings",
+            "product pairing",
+            "pair products",
+            "basket affinity",
+            "import pairings"
+          ],
+          "widgets": ["suggested pairs", "attach rate", "stale pairs"],
+          "uses": [],
+          "entities": ["item", "business-rule"]
+        },
+        {
+          "name": "labels-badges",
+          "pages": [
+            "badges",
+            "badge",
+            "design a badge",
+            "badge effect",
+            "assign badges by rule"
+          ],
+          "widgets": ["over-badged", "expiring badges", "click uplift"],
+          "uses": [],
+          "entities": ["business-rule", "listing"]
+        },
+        {
+          "name": "brand-stores",
+          "pages": [
+            "brand stores",
+            "brand store",
+            "open a brand store",
+            "brand traffic",
+            "arrange brand modules"
+          ],
+          "widgets": ["brand visits", "followers gained", "stale stores"],
+          "uses": [],
+          "entities": ["company", "collection"]
+        },
+        {
+          "name": "launch-control",
+          "pages": [
+            "timed launches",
+            "timed launch",
+            "schedule a launch",
+            "launch readiness",
+            "set a queue for demand"
+          ],
+          "widgets": ["countdown", "waiting visitors", "stock for launch"],
+          "uses": [],
+          "entities": ["release", "listing"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "rules-engine",
+      "purpose": "Change how the marketplace behaves without a release",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "rule sets",
+            "rule set",
+            "create a rule set",
+            "rules overview",
+            "clone a rule set"
+          ],
+          "widgets": [
+            "recently changed",
+            "errors in rules",
+            "evaluations today"
+          ],
+          "uses": [],
+          "entities": ["business-rule", "release"]
+        },
+        {
+          "name": "fact-models",
+          "pages": [
+            "fact types",
+            "fact type",
+            "define a fact type",
+            "fact usage",
+            "import fact samples"
+          ],
+          "widgets": ["unused facts", "missing values", "schema changes"],
+          "uses": [],
+          "entities": ["business-rule", "document"]
+        },
+        {
+          "name": "simulation",
+          "pages": [
+            "simulations",
+            "simulation result",
+            "run a simulation",
+            "simulation accuracy",
+            "replay past traffic"
+          ],
+          "widgets": ["changed outcomes", "run time", "coverage"],
+          "uses": [],
+          "entities": ["experiment", "business-rule"]
+        },
+        {
+          "name": "rule-approvals",
+          "pages": [
+            "rules awaiting approval",
+            "change review",
+            "submit a rule change",
+            "review throughput",
+            "comment on a rule"
+          ],
+          "widgets": ["waiting for me", "stale reviews", "rejected changes"],
+          "uses": [],
+          "entities": ["approval-rule", "business-rule"]
+        },
+        {
+          "name": "rule-releases",
+          "pages": [
+            "rule releases",
+            "rule release",
+            "schedule a rule release",
+            "release outcomes",
+            "roll back a release"
+          ],
+          "widgets": ["next release", "live version", "failed checks"],
+          "uses": [],
+          "entities": ["release", "business-rule"]
+        },
+        {
+          "name": "eligibility",
+          "pages": [
+            "eligibility rules",
+            "eligibility rule",
+            "define who qualifies",
+            "eligibility hit rate",
+            "check one customer"
+          ],
+          "widgets": ["refused today", "borderline cases", "rule reach"],
+          "uses": [],
+          "entities": ["business-rule", "user"]
+        },
+        {
+          "name": "fees-rules",
+          "pages": [
+            "surcharge rules",
+            "surcharge rule",
+            "add a surcharge",
+            "surcharge income",
+            "exempt a group"
+          ],
+          "widgets": ["applied today", "complaints", "stacked charges"],
+          "uses": [],
+          "entities": ["business-rule", "price"]
+        },
+        {
+          "name": "limits",
+          "pages": [
+            "purchase limits",
+            "purchase limit",
+            "set a purchase limit",
+            "limit effect",
+            "unblock a shopper"
+          ],
+          "widgets": ["limits hit", "bot suspicion", "top item"],
+          "uses": [],
+          "entities": ["business-rule", "order"]
+        },
+        {
+          "name": "routing-rules",
+          "pages": [
+            "routing rules",
+            "routing rule",
+            "write a routing rule",
+            "routing balance",
+            "set a fallback queue"
+          ],
+          "widgets": ["misrouted", "rule order", "queue share"],
+          "uses": [],
+          "entities": ["business-rule", "case"]
+        },
+        {
+          "name": "notifications-logic",
+          "pages": [
+            "sending conditions",
+            "sending condition",
+            "define when to notify",
+            "suppression figures",
+            "test a condition"
+          ],
+          "widgets": ["muted by rule", "duplicate risk", "channel mix"],
+          "uses": [],
+          "entities": ["business-rule", "notification"]
+        },
+        {
+          "name": "rule-library",
+          "pages": [
+            "rule templates",
+            "rule template",
+            "publish a rule template",
+            "template adoption",
+            "use a template"
+          ],
+          "widgets": ["popular templates", "new this month", "outdated copies"],
+          "uses": [],
+          "entities": ["business-rule", "app"]
+        },
+        {
+          "name": "decision-log",
+          "pages": [
+            "decisions",
+            "decision trace",
+            "flag a wrong decision",
+            "decision volume",
+            "set trace retention"
+          ],
+          "widgets": ["unexpected results", "slow rules", "traces stored"],
+          "uses": [],
+          "entities": ["report", "business-rule"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "rewards",
+      "purpose": "Reward people for coming back",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "reward members",
+            "reward account",
+            "credit points by hand",
+            "program overview",
+            "expire points in bulk"
+          ],
+          "widgets": [
+            "points liability",
+            "active members",
+            "redemptions today"
+          ],
+          "uses": [],
+          "entities": ["reward", "user"]
+        },
+        {
+          "name": "earning-rules",
+          "pages": [
+            "earning rules",
+            "earning rule",
+            "create an earning rule",
+            "points issued",
+            "run a double points day"
+          ],
+          "widgets": ["cost of points", "top action", "upcoming bonus"],
+          "uses": [],
+          "entities": ["business-rule", "reward"]
+        },
+        {
+          "name": "catalog-of-rewards",
+          "pages": [
+            "rewards",
+            "reward detail",
+            "add a reward",
+            "reward popularity",
+            "restock a reward"
+          ],
+          "widgets": ["most wanted", "stock of rewards", "new rewards"],
+          "uses": [],
+          "entities": ["reward", "item"]
+        },
+        {
+          "name": "redemptions",
+          "pages": [
+            "redemptions",
+            "redemption",
+            "reverse a redemption",
+            "redemption patterns",
+            "set redemption limits"
+          ],
+          "widgets": ["pending", "unusual activity", "average value"],
+          "uses": [],
+          "entities": ["reward", "order"]
+        },
+        {
+          "name": "tiers-program",
+          "pages": [
+            "loyalty levels",
+            "loyalty level",
+            "design a loyalty level",
+            "level movement",
+            "grant a level"
+          ],
+          "widgets": ["near next level", "downgrades", "perk use"],
+          "uses": [],
+          "entities": ["plan", "user"]
+        },
+        {
+          "name": "challenges",
+          "pages": [
+            "challenges",
+            "challenge",
+            "launch a challenge",
+            "participation",
+            "award a badge"
+          ],
+          "widgets": ["joined today", "completions", "ending soon"],
+          "uses": [],
+          "entities": ["campaign", "reward"]
+        },
+        {
+          "name": "referral-program",
+          "pages": [
+            "referrals",
+            "referral",
+            "set referral terms",
+            "referral growth",
+            "reject a referral"
+          ],
+          "widgets": ["top advocates", "pending rewards", "fraud flags"],
+          "uses": [],
+          "entities": ["campaign", "user"]
+        },
+        {
+          "name": "partner-rewards",
+          "pages": [
+            "reward partners",
+            "reward partner",
+            "add a reward partner",
+            "partner exchange",
+            "settle with a partner"
+          ],
+          "widgets": ["points in", "points out", "due amount"],
+          "uses": [],
+          "entities": ["partner", "reward"]
+        },
+        {
+          "name": "store-credit",
+          "pages": [
+            "credit balances",
+            "credit account",
+            "issue store credit",
+            "credit liability",
+            "merge balances"
+          ],
+          "widgets": ["unused credit", "issued today", "breakage"],
+          "uses": [],
+          "entities": ["ledger-entry", "user"]
+        },
+        {
+          "name": "gift-programs",
+          "pages": [
+            "corporate gift programs",
+            "gift program",
+            "set up a gift program",
+            "gift spend",
+            "send gifts in bulk"
+          ],
+          "widgets": ["unopened gifts", "budget used", "popular choice"],
+          "uses": [],
+          "entities": ["reward", "company"]
+        },
+        {
+          "name": "birthdays",
+          "pages": [
+            "milestone rewards",
+            "milestone reward",
+            "create a milestone reward",
+            "milestone uptake",
+            "exclude members"
+          ],
+          "widgets": ["celebrating today", "redeemed", "cost"],
+          "uses": [],
+          "entities": ["campaign", "user"]
+        },
+        {
+          "name": "program-terms",
+          "pages": [
+            "program terms",
+            "program term",
+            "publish new terms",
+            "acceptance rate",
+            "notify members of a change"
+          ],
+          "widgets": ["unaccepted", "next change", "complaints"],
+          "uses": [],
+          "entities": ["policy", "reward"]
+        }
+      ],
+      "access": "permission",
+      "group": "market"
+    },
+    {
+      "name": "fulfilment",
+      "purpose": "Decide where each order ships from and see it arrive",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "orders to fulfil",
+            "fulfilment order",
+            "create a manual order",
+            "fulfilment control",
+            "reassign orders in bulk"
+          ],
+          "widgets": ["at-risk orders", "backlog", "cut-off clock"],
+          "uses": [],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "sourcing-rules",
+          "pages": [
+            "sourcing rules",
+            "sourcing rule",
+            "write a sourcing rule",
+            "rule outcomes",
+            "simulate sourcing"
+          ],
+          "widgets": ["split rate", "top source", "fallbacks today"],
+          "uses": [],
+          "entities": ["business-rule", "store"]
+        },
+        {
+          "name": "nodes",
+          "pages": [
+            "fulfilment locations",
+            "fulfilment location",
+            "add a location",
+            "location capacity",
+            "pause a location"
+          ],
+          "widgets": ["capacity today", "full locations", "opening hours"],
+          "uses": [],
+          "entities": ["store", "stock-item"]
+        },
+        {
+          "name": "availability-promise",
+          "pages": [
+            "availability pools",
+            "availability pool",
+            "set safety stock",
+            "promise accuracy",
+            "block stock for a channel"
+          ],
+          "widgets": [
+            "low availability",
+            "broken promises",
+            "next replenishment"
+          ],
+          "uses": [],
+          "entities": ["stock-item", "order"]
+        },
+        {
+          "name": "splits",
+          "pages": [
+            "split orders",
+            "split plan",
+            "split an order",
+            "split cost",
+            "merge parcels"
+          ],
+          "widgets": ["parcels per order", "avoidable splits", "waiting lines"],
+          "uses": [],
+          "entities": ["order", "shipment"]
+        },
+        {
+          "name": "backorders",
+          "pages": [
+            "backorders",
+            "backorder",
+            "offer a substitute",
+            "backorder ageing",
+            "move a promise date"
+          ],
+          "widgets": [
+            "oldest backorder",
+            "incoming stock",
+            "customers to tell"
+          ],
+          "uses": [],
+          "entities": ["order", "purchase-order"]
+        },
+        {
+          "name": "preorders",
+          "pages": [
+            "preorder campaigns",
+            "preorder campaign",
+            "open a preorder",
+            "preorder demand",
+            "allocate arriving stock"
+          ],
+          "widgets": ["units reserved", "launch countdown", "allocation gap"],
+          "uses": [],
+          "entities": ["order", "item"]
+        },
+        {
+          "name": "store-fulfilment",
+          "pages": [
+            "store orders",
+            "store order",
+            "reject a store order",
+            "store performance",
+            "hand over to a courier"
+          ],
+          "widgets": ["waiting in store", "pick time", "rejected share"],
+          "uses": [],
+          "entities": ["order", "store"]
+        },
+        {
+          "name": "dropship",
+          "pages": [
+            "direct shipments",
+            "direct shipment",
+            "send an order to a supplier",
+            "supplier speed",
+            "chase a shipment"
+          ],
+          "widgets": ["unacknowledged", "supplier delay", "tracking gaps"],
+          "uses": [],
+          "entities": ["supplier", "order"]
+        },
+        {
+          "name": "exceptions",
+          "pages": [
+            "order exceptions",
+            "order exception",
+            "resolve an exception",
+            "exception causes",
+            "reassign exceptions"
+          ],
+          "widgets": ["new exceptions", "oldest open", "cause of the day"],
+          "uses": [],
+          "entities": ["case", "order"]
+        },
+        {
+          "name": "pickup-network",
+          "pages": [
+            "pickup points",
+            "pickup point",
+            "register a pickup point",
+            "pickup usage",
+            "change pickup hours"
+          ],
+          "widgets": ["nearest point", "shelf space", "expiring holds"],
+          "uses": [],
+          "entities": ["store", "address"]
+        },
+        {
+          "name": "peak-readiness",
+          "pages": [
+            "peak plans",
+            "peak plan",
+            "draft a peak plan",
+            "peak readiness",
+            "book extra capacity"
+          ],
+          "widgets": ["forecast load", "open actions", "capacity gap"],
+          "uses": [],
+          "entities": ["plan", "task"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "returns-center",
+      "purpose": "Take things back and recover their value",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "return requests",
+            "return request",
+            "open a return for a customer",
+            "returns overview",
+            "decide returns in bulk"
+          ],
+          "widgets": ["returns today", "awaiting decision", "refund backlog"],
+          "uses": [],
+          "entities": ["order", "claim"]
+        },
+        {
+          "name": "policies",
+          "pages": [
+            "return policies",
+            "return policy",
+            "write a return policy",
+            "policy effect",
+            "preview a policy"
+          ],
+          "widgets": ["exceptions made", "window length", "policy gaps"],
+          "uses": [],
+          "entities": ["policy", "category"]
+        },
+        {
+          "name": "reasons",
+          "pages": [
+            "return reasons",
+            "return reason",
+            "add a return reason",
+            "reason trends",
+            "merge reasons"
+          ],
+          "widgets": ["top reason", "rising reason", "product hotspots"],
+          "uses": [],
+          "entities": ["metric", "item"]
+        },
+        {
+          "name": "labels",
+          "pages": [
+            "return labels",
+            "return label",
+            "issue a return label",
+            "label cost",
+            "set label rules"
+          ],
+          "widgets": ["labels this week", "cost per return", "unused spend"],
+          "uses": [],
+          "entities": ["shipment", "carrier"]
+        },
+        {
+          "name": "receiving",
+          "pages": [
+            "inbound returns",
+            "inbound return",
+            "receive a return",
+            "inbound volume",
+            "flag a wrong item"
+          ],
+          "widgets": ["arriving today", "unmatched parcels", "dock queue"],
+          "uses": [],
+          "entities": ["shipment", "task"]
+        },
+        {
+          "name": "inspection",
+          "pages": [
+            "inspection queue",
+            "inspection result",
+            "grade a returned item",
+            "grade mix",
+            "set grading criteria"
+          ],
+          "widgets": ["to inspect", "disposal share", "inspector pace"],
+          "uses": [],
+          "entities": ["task", "item"]
+        },
+        {
+          "name": "refund-decisions",
+          "pages": [
+            "pending refunds",
+            "refund decision",
+            "approve a partial refund",
+            "refund cost",
+            "set automatic refunds"
+          ],
+          "widgets": ["refunds waiting", "auto refund share", "large refunds"],
+          "uses": [],
+          "entities": ["payment", "claim"]
+        },
+        {
+          "name": "exchanges",
+          "pages": [
+            "exchanges",
+            "exchange",
+            "offer an exchange",
+            "exchange rate",
+            "ship a replacement"
+          ],
+          "widgets": ["kept revenue", "popular swaps", "stock for swaps"],
+          "uses": [],
+          "entities": ["order", "item"]
+        },
+        {
+          "name": "disposition",
+          "pages": [
+            "disposition lots",
+            "disposition lot",
+            "choose a disposition",
+            "recovered value",
+            "send to a liquidator"
+          ],
+          "widgets": ["recovery rate", "lots waiting", "write-off total"],
+          "uses": [],
+          "entities": ["stock-item", "task"]
+        },
+        {
+          "name": "vendor-returns",
+          "pages": [
+            "vendor returns",
+            "vendor return",
+            "request a vendor return",
+            "vendor credits",
+            "record a credit note"
+          ],
+          "widgets": ["credits due", "vendor disputes", "aging returns"],
+          "uses": [],
+          "entities": ["supplier", "shipment"]
+        },
+        {
+          "name": "abuse-screening",
+          "pages": [
+            "flagged returners",
+            "return risk case",
+            "review a flagged return",
+            "abuse patterns",
+            "set return limits"
+          ],
+          "widgets": ["high risk today", "pattern alerts", "blocked returns"],
+          "uses": [],
+          "entities": ["abuse-report", "user"]
+        },
+        {
+          "name": "drop-off",
+          "pages": [
+            "drop-off locations",
+            "drop-off location",
+            "add a drop-off location",
+            "drop-off volume",
+            "schedule a collection"
+          ],
+          "widgets": ["nearest drop-off", "bins full", "next collection"],
+          "uses": [],
+          "entities": ["store", "address"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "shipping-desk",
+      "purpose": "Choose carriers, price postage and follow parcels",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "parcels",
+            "parcel record",
+            "create a shipment",
+            "shipping today",
+            "print labels in bulk"
+          ],
+          "widgets": ["in transit", "delivery problems", "labels to print"],
+          "uses": [],
+          "entities": ["shipment", "carrier"]
+        },
+        {
+          "name": "carriers",
+          "pages": [
+            "carriers",
+            "carrier profile",
+            "add a carrier",
+            "carrier mix",
+            "connect a carrier account"
+          ],
+          "widgets": ["best carrier", "contract end", "service outages"],
+          "uses": [],
+          "entities": ["carrier", "contract"]
+        },
+        {
+          "name": "rate-cards",
+          "pages": [
+            "rate cards",
+            "rate card",
+            "upload a rate card",
+            "rate comparison",
+            "simulate new rates"
+          ],
+          "widgets": ["cheapest lane", "rate increase", "surcharges"],
+          "uses": [],
+          "entities": ["rate-card", "carrier"]
+        },
+        {
+          "name": "checkout-options",
+          "pages": [
+            "delivery options",
+            "delivery option",
+            "create a delivery option",
+            "option uptake",
+            "order options at checkout"
+          ],
+          "widgets": ["chosen option", "promise hit rate", "free shipping gap"],
+          "uses": [],
+          "entities": ["business-rule", "carrier"]
+        },
+        {
+          "name": "zones",
+          "pages": [
+            "shipping zones",
+            "shipping zone",
+            "define a zone",
+            "zone coverage",
+            "exclude an address"
+          ],
+          "widgets": ["uncovered regions", "zone demand", "island surcharges"],
+          "uses": [],
+          "entities": ["delivery-area", "rate-card"]
+        },
+        {
+          "name": "packaging",
+          "pages": [
+            "package types",
+            "package type",
+            "add a package type",
+            "packing efficiency",
+            "assign packaging rules"
+          ],
+          "widgets": ["void space", "box stock", "dimension gaps"],
+          "uses": [],
+          "entities": ["item", "shipment"]
+        },
+        {
+          "name": "tracking",
+          "pages": [
+            "tracking events",
+            "tracking timeline",
+            "report a tracking fault",
+            "tracking coverage",
+            "design tracking messages"
+          ],
+          "widgets": ["stuck parcels", "message opens", "exception feed"],
+          "uses": [],
+          "entities": ["shipment", "notification"]
+        },
+        {
+          "name": "carrier-claims",
+          "pages": [
+            "carrier claims",
+            "carrier claim",
+            "file a carrier claim",
+            "claim recovery",
+            "add claim evidence"
+          ],
+          "widgets": ["claim deadline", "recovered money", "open claims"],
+          "uses": [],
+          "entities": ["claim", "carrier"]
+        },
+        {
+          "name": "freight",
+          "pages": [
+            "freight bookings",
+            "freight booking",
+            "request a freight quote",
+            "freight spend",
+            "book a freight slot"
+          ],
+          "widgets": ["awaiting quotes", "next loading", "lane cost"],
+          "uses": [],
+          "entities": ["shipment", "quote"]
+        },
+        {
+          "name": "freight-audit",
+          "pages": [
+            "carrier invoices",
+            "carrier invoice check",
+            "dispute a surcharge",
+            "billing accuracy",
+            "set audit rules"
+          ],
+          "widgets": ["overcharges found", "credits pending", "audit coverage"],
+          "uses": [],
+          "entities": ["invoice", "carrier"]
+        },
+        {
+          "name": "pickups",
+          "pages": [
+            "carrier pickups",
+            "carrier pickup",
+            "book a pickup",
+            "pickup reliability",
+            "change a pickup window"
+          ],
+          "widgets": ["next pickup", "parcels staged", "missed today"],
+          "uses": [],
+          "entities": ["shipment", "task"]
+        },
+        {
+          "name": "customs-papers",
+          "pages": [
+            "customs documents",
+            "customs declaration",
+            "prepare a declaration",
+            "clearance time",
+            "add commodity codes"
+          ],
+          "widgets": ["held at border", "missing codes", "duty estimate"],
+          "uses": [],
+          "entities": ["document", "shipment"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "cross-border",
+      "purpose": "Sell into other countries without surprises",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "destination countries",
+            "country file",
+            "open a destination",
+            "cross-border overview",
+            "pause a destination"
+          ],
+          "widgets": ["top destinations", "readiness", "new restrictions"],
+          "uses": [],
+          "entities": ["market", "shipment"]
+        },
+        {
+          "name": "duties",
+          "pages": [
+            "duty rates",
+            "duty rate",
+            "add a duty rate",
+            "landed cost",
+            "simulate a landed cost"
+          ],
+          "widgets": ["duty share", "changed rates", "unclassified goods"],
+          "uses": [],
+          "entities": ["business-rule", "category"]
+        },
+        {
+          "name": "commodity-codes",
+          "pages": [
+            "classified products",
+            "classification record",
+            "classify a product",
+            "classification coverage",
+            "review a suggestion"
+          ],
+          "widgets": ["to classify", "confidence", "code changes"],
+          "uses": [],
+          "entities": ["item", "category"]
+        },
+        {
+          "name": "restrictions",
+          "pages": [
+            "trade restrictions",
+            "trade restriction",
+            "add a restriction",
+            "blocked demand",
+            "request a license check"
+          ],
+          "widgets": ["blocked orders", "new bans", "affected listings"],
+          "uses": [],
+          "entities": ["policy", "category"]
+        },
+        {
+          "name": "import-taxes",
+          "pages": [
+            "import tax returns",
+            "import tax return",
+            "file an import tax return",
+            "tax by country",
+            "register for a tax"
+          ],
+          "widgets": ["next filing", "thresholds near", "unpaid tax"],
+          "uses": [],
+          "entities": ["ledger-entry", "market"]
+        },
+        {
+          "name": "translations",
+          "pages": [
+            "listing translations",
+            "listing translation",
+            "order a translation",
+            "language coverage",
+            "edit a glossary term"
+          ],
+          "widgets": ["missing languages", "review queue", "word budget"],
+          "uses": [],
+          "entities": ["listing", "task"]
+        },
+        {
+          "name": "local-payments",
+          "pages": [
+            "payment methods by country",
+            "local payment method",
+            "enable a payment method",
+            "method acceptance",
+            "set method order"
+          ],
+          "widgets": ["preferred method", "declines abroad", "fee per method"],
+          "uses": [],
+          "entities": ["payment", "market"]
+        },
+        {
+          "name": "brokers",
+          "pages": [
+            "customs brokers",
+            "customs broker",
+            "appoint a broker",
+            "broker performance",
+            "send broker instructions"
+          ],
+          "widgets": ["shipments with broker", "broker response", "fee total"],
+          "uses": [],
+          "entities": ["partner", "contract"]
+        },
+        {
+          "name": "trade-agreements",
+          "pages": [
+            "origin declarations",
+            "origin declaration",
+            "request an origin proof",
+            "preference usage",
+            "upload an agreement"
+          ],
+          "widgets": ["missing proofs", "saved duty", "expiring proofs"],
+          "uses": [],
+          "entities": ["document", "supplier"]
+        },
+        {
+          "name": "sizing-localization",
+          "pages": [
+            "size conversions",
+            "size conversion table",
+            "add a conversion",
+            "fit complaints by country",
+            "test a conversion"
+          ],
+          "widgets": ["wrong size returns", "table gaps", "unit mismatch"],
+          "uses": [],
+          "entities": ["business-rule", "category"]
+        },
+        {
+          "name": "local-rules",
+          "pages": [
+            "local selling rules",
+            "local selling rule",
+            "record a local rule",
+            "compliance by country",
+            "assess a new market"
+          ],
+          "widgets": ["deadlines ahead", "open gaps", "rule owners"],
+          "uses": [],
+          "entities": ["policy", "market"]
+        },
+        {
+          "name": "exchange-risk",
+          "pages": [
+            "currency positions",
+            "currency position",
+            "record a hedge",
+            "exposure overview",
+            "set a settlement currency"
+          ],
+          "widgets": ["exposure today", "rate alert", "hedged share"],
+          "uses": [],
+          "entities": ["bank-transaction", "metric"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "insurance",
+      "purpose": "Cover goods and transactions and handle what goes wrong",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "policies sold",
+            "cover record",
+            "issue a cover",
+            "insurance overview",
+            "cancel covers in bulk"
+          ],
+          "widgets": ["covers active", "premium today", "claims open"],
+          "uses": [],
+          "entities": ["cover", "claim"]
+        },
+        {
+          "name": "products",
+          "pages": [
+            "cover products",
+            "cover product",
+            "design a cover product",
+            "product performance",
+            "set exclusions"
+          ],
+          "widgets": ["best seller", "loss ratio", "attach rate"],
+          "uses": [],
+          "entities": ["cover", "plan"]
+        },
+        {
+          "name": "quotes",
+          "pages": [
+            "cover quotes",
+            "cover quote",
+            "quote a cover",
+            "quote conversion",
+            "adjust a premium"
+          ],
+          "widgets": ["quotes open", "conversion today", "referrals"],
+          "uses": [],
+          "entities": ["quote", "cover"]
+        },
+        {
+          "name": "underwriting",
+          "pages": [
+            "referred risks",
+            "referred risk",
+            "decide on a risk",
+            "underwriting load",
+            "write an underwriting rule"
+          ],
+          "widgets": ["waiting risks", "decision time", "declined share"],
+          "uses": [],
+          "entities": ["business-rule", "task"]
+        },
+        {
+          "name": "claims-handling",
+          "pages": [
+            "cover claims",
+            "cover claim file",
+            "report a loss",
+            "claim pipeline",
+            "record a settlement"
+          ],
+          "widgets": ["new losses", "reserve total", "oldest claim"],
+          "uses": [],
+          "entities": ["claim", "cover"]
+        },
+        {
+          "name": "assessors",
+          "pages": [
+            "loss assessors",
+            "loss assessor",
+            "assign an assessor",
+            "assessor turnaround",
+            "submit an assessment"
+          ],
+          "widgets": [
+            "assessments due",
+            "available assessors",
+            "average estimate"
+          ],
+          "uses": [],
+          "entities": ["partner", "task"]
+        },
+        {
+          "name": "premiums",
+          "pages": [
+            "premium invoices",
+            "premium invoice",
+            "charge a premium",
+            "premium collection",
+            "arrange instalments"
+          ],
+          "widgets": ["overdue premiums", "collected share", "refunds due"],
+          "uses": [],
+          "entities": ["payment", "cover"]
+        },
+        {
+          "name": "renewals-desk",
+          "pages": [
+            "covers due",
+            "renewal offer",
+            "send a renewal offer",
+            "renewal outcomes",
+            "change renewal terms"
+          ],
+          "widgets": ["due this week", "retention", "price complaints"],
+          "uses": [],
+          "entities": ["cover", "notification"]
+        },
+        {
+          "name": "insurer-partners",
+          "pages": [
+            "insurers",
+            "insurer",
+            "add an insurer",
+            "insurer comparison",
+            "agree a commission"
+          ],
+          "widgets": ["capacity left", "commission due", "contract renewals"],
+          "uses": [],
+          "entities": ["partner", "contract"]
+        },
+        {
+          "name": "fraud-screening",
+          "pages": [
+            "suspicious claims",
+            "suspicion file",
+            "investigate a claim",
+            "fraud signals",
+            "tune a signal"
+          ],
+          "widgets": ["alerts today", "saved amount", "linked claims"],
+          "uses": [],
+          "entities": ["abuse-report", "claim"]
+        },
+        {
+          "name": "certificates-of-cover",
+          "pages": [
+            "cover certificates",
+            "cover certificate",
+            "issue a certificate",
+            "certificate delivery",
+            "reissue certificates"
+          ],
+          "widgets": [
+            "unsent certificates",
+            "downloads",
+            "verification checks"
+          ],
+          "uses": [],
+          "entities": ["certificate", "cover"]
+        },
+        {
+          "name": "reserves",
+          "pages": [
+            "claim reserves",
+            "claim reserve",
+            "adjust a reserve",
+            "reserve development",
+            "close a reserve period"
+          ],
+          "widgets": ["reserve change", "shortfall risk", "large losses"],
+          "uses": [],
+          "entities": ["ledger-entry", "claim"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "rentals",
+      "purpose": "Rent things out by the day and get them back",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "my rentals",
+            "rental record",
+            "start a rental",
+            "rental desk",
+            "extend a rental"
+          ],
+          "widgets": ["out now", "due back", "overdue rentals"],
+          "uses": [],
+          "entities": ["rental", "asset"]
+        },
+        {
+          "name": "fleet-of-assets",
+          "pages": [
+            "rentable assets",
+            "rentable asset",
+            "add a rentable asset",
+            "utilisation",
+            "set maintenance buffers"
+          ],
+          "widgets": ["idle assets", "most rented", "in repair"],
+          "uses": [],
+          "entities": ["asset", "item"]
+        },
+        {
+          "name": "rate-plans",
+          "pages": [
+            "rental rates",
+            "rental rate",
+            "create a rental rate",
+            "rate performance",
+            "add seasonal prices"
+          ],
+          "widgets": ["weekend uplift", "average day rate", "rate gaps"],
+          "uses": [],
+          "entities": ["rate-card", "asset"]
+        },
+        {
+          "name": "availability-calendar",
+          "pages": [
+            "reservations ahead",
+            "reservation",
+            "reserve an asset",
+            "occupancy",
+            "block dates"
+          ],
+          "widgets": ["free this week", "conflicts", "next handover"],
+          "uses": [],
+          "entities": ["booking", "asset"]
+        },
+        {
+          "name": "handovers",
+          "pages": [
+            "handovers today",
+            "handover record",
+            "record a handover",
+            "handover punctuality",
+            "report missing parts"
+          ],
+          "widgets": ["next pickup", "unsigned handovers", "photos missing"],
+          "uses": [],
+          "entities": ["rental", "task"]
+        },
+        {
+          "name": "damage",
+          "pages": [
+            "damage reports",
+            "damage report",
+            "report damage",
+            "damage cost",
+            "charge for damage"
+          ],
+          "widgets": ["open damage", "repair time", "charges disputed"],
+          "uses": [],
+          "entities": ["claim", "asset"]
+        },
+        {
+          "name": "deposits",
+          "pages": [
+            "deposits held",
+            "deposit",
+            "take a deposit",
+            "deposit overview",
+            "release a deposit"
+          ],
+          "widgets": ["to release", "held total", "disputed deposits"],
+          "uses": [],
+          "entities": ["payment", "rental"]
+        },
+        {
+          "name": "late-returns",
+          "pages": [
+            "late rentals",
+            "late case",
+            "send a late reminder",
+            "lateness trends",
+            "waive a late fee"
+          ],
+          "widgets": ["overdue today", "fees earned", "repeat latecomers"],
+          "uses": [],
+          "entities": ["rental", "notification"]
+        },
+        {
+          "name": "renter-checks",
+          "pages": [
+            "renter checks",
+            "renter check",
+            "submit renter documents",
+            "approval rates",
+            "set renter requirements"
+          ],
+          "widgets": ["checks waiting", "licences expiring", "trusted renters"],
+          "uses": [],
+          "entities": ["user", "certificate"]
+        },
+        {
+          "name": "delivery-runs",
+          "pages": [
+            "rental deliveries",
+            "rental delivery",
+            "schedule a delivery run",
+            "delivery load",
+            "assign a driver"
+          ],
+          "widgets": ["runs today", "unassigned", "distance today"],
+          "uses": [],
+          "entities": ["route", "rental"]
+        },
+        {
+          "name": "long-term",
+          "pages": [
+            "rental agreements",
+            "rental agreement",
+            "draft a long rental",
+            "agreement value",
+            "swap an asset"
+          ],
+          "widgets": ["renewals due", "monthly billing", "mileage limits"],
+          "uses": [],
+          "entities": ["contract", "rental"]
+        },
+        {
+          "name": "asset-returns",
+          "pages": [
+            "assets to check in",
+            "check-in record",
+            "check in an asset",
+            "turnaround time",
+            "schedule cleaning"
+          ],
+          "widgets": ["arriving back", "ready to rent", "cleaning queue"],
+          "uses": [],
+          "entities": ["rental", "asset"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "everyone"
+    },
+    {
+      "name": "helpdesk",
+      "purpose": "Answer every question and keep the promise on time",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "ticket queue",
+            "ticket file",
+            "log a ticket",
+            "desk today",
+            "change tickets in bulk"
+          ],
+          "widgets": ["breaching soon", "unassigned", "my queue"],
+          "uses": [],
+          "entities": ["case", "user"]
+        },
+        {
+          "name": "queues",
+          "pages": [
+            "support queues",
+            "support queue",
+            "create a queue",
+            "queue balance",
+            "route by skill"
+          ],
+          "widgets": ["longest wait", "agents free", "overflow"],
+          "uses": [],
+          "entities": ["case", "role"]
+        },
+        {
+          "name": "agents",
+          "pages": [
+            "support agents",
+            "support agent",
+            "invite an agent",
+            "agent workload",
+            "set agent skills"
+          ],
+          "widgets": ["on duty", "resolved today", "skill gaps"],
+          "uses": [],
+          "entities": ["user", "metric"]
+        },
+        {
+          "name": "sla",
+          "pages": [
+            "service promises",
+            "service promise",
+            "define a service promise",
+            "promise attainment",
+            "set business hours"
+          ],
+          "widgets": ["clock running", "attainment today", "paused clocks"],
+          "uses": [],
+          "entities": ["policy", "case"]
+        },
+        {
+          "name": "macros",
+          "pages": [
+            "saved replies",
+            "saved reply",
+            "write a saved reply",
+            "reply usage",
+            "organise reply folders"
+          ],
+          "widgets": ["suggested reply", "top replies", "stale replies"],
+          "uses": [],
+          "entities": ["message-template", "case"]
+        },
+        {
+          "name": "knowledge",
+          "pages": [
+            "knowledge articles",
+            "knowledge article",
+            "draft an article",
+            "deflection",
+            "flag an outdated article"
+          ],
+          "widgets": ["top searches", "gaps found", "due for review"],
+          "uses": [],
+          "entities": ["article", "case"]
+        },
+        {
+          "name": "calls",
+          "pages": [
+            "call log",
+            "call record",
+            "log a call",
+            "call volume",
+            "schedule a callback"
+          ],
+          "widgets": ["waiting callers", "callback due", "average talk"],
+          "uses": [],
+          "entities": ["conversation", "case"]
+        },
+        {
+          "name": "live-chat",
+          "pages": [
+            "chat sessions",
+            "chat transcript",
+            "configure chat hours",
+            "chat load",
+            "write a greeting"
+          ],
+          "widgets": ["visitors waiting", "chats active", "offline messages"],
+          "uses": [],
+          "entities": ["conversation", "user"]
+        },
+        {
+          "name": "satisfaction",
+          "pages": [
+            "survey answers",
+            "survey answer",
+            "design a satisfaction survey",
+            "satisfaction trend",
+            "follow up a bad score"
+          ],
+          "widgets": ["score today", "unhappy customers", "comment themes"],
+          "uses": [],
+          "entities": ["form", "metric"]
+        },
+        {
+          "name": "escalations",
+          "pages": [
+            "escalations",
+            "escalation",
+            "escalate a ticket",
+            "escalation causes",
+            "assign an owner"
+          ],
+          "widgets": ["open escalations", "executive cases", "time open"],
+          "uses": [],
+          "entities": ["case", "task"]
+        },
+        {
+          "name": "problem-records",
+          "pages": [
+            "known problems",
+            "known problem",
+            "record a known problem",
+            "problem impact",
+            "link tickets to a problem"
+          ],
+          "widgets": ["affected customers", "workaround", "fix status"],
+          "uses": [],
+          "entities": ["incident", "case"]
+        },
+        {
+          "name": "desk-settings",
+          "pages": [
+            "ticket forms",
+            "ticket form",
+            "build a ticket form",
+            "field completion",
+            "add a ticket rule"
+          ],
+          "widgets": ["broken rules", "unused fields", "form drop-off"],
+          "uses": [],
+          "entities": ["business-rule", "form"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "projects",
+      "purpose": "Plan work across teams and see it done",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "projects",
+            "project page",
+            "start a project",
+            "project portfolio",
+            "archive projects"
+          ],
+          "widgets": ["my projects", "at risk", "due this week"],
+          "uses": [],
+          "entities": ["project", "task"]
+        },
+        {
+          "name": "boards",
+          "pages": [
+            "work boards",
+            "work board",
+            "create a board",
+            "flow overview",
+            "set work limits"
+          ],
+          "widgets": ["in progress", "blocked cards", "cycle time"],
+          "uses": [],
+          "entities": ["task", "project"]
+        },
+        {
+          "name": "milestones",
+          "pages": [
+            "milestones",
+            "milestone",
+            "plan a milestone",
+            "roadmap",
+            "move a milestone"
+          ],
+          "widgets": ["next milestone", "slipping", "completed"],
+          "uses": [],
+          "entities": ["goal", "project"]
+        },
+        {
+          "name": "resources",
+          "pages": [
+            "team capacity",
+            "person's allocation",
+            "book a person",
+            "utilisation",
+            "request a skill"
+          ],
+          "widgets": ["overbooked", "free capacity", "upcoming leave"],
+          "uses": [],
+          "entities": ["user", "project"]
+        },
+        {
+          "name": "time-on-projects",
+          "pages": [
+            "project hours",
+            "hour record",
+            "log project hours",
+            "hours by project",
+            "approve project hours"
+          ],
+          "widgets": ["unlogged days", "budget of hours", "top projects"],
+          "uses": [],
+          "entities": ["time-entry", "project"]
+        },
+        {
+          "name": "risks",
+          "pages": [
+            "risk register",
+            "risk",
+            "raise a risk",
+            "risk heatmap",
+            "plan a mitigation"
+          ],
+          "widgets": ["high risks", "overdue actions", "new risks"],
+          "uses": [],
+          "entities": ["case", "project"]
+        },
+        {
+          "name": "change-requests",
+          "pages": [
+            "project changes",
+            "project change",
+            "request a change",
+            "change impact",
+            "decide on a change"
+          ],
+          "widgets": ["waiting decision", "cost added", "time added"],
+          "uses": [],
+          "entities": ["form", "project"]
+        },
+        {
+          "name": "project-budgets",
+          "pages": [
+            "project budgets",
+            "project budget",
+            "set a project budget",
+            "burn rate",
+            "reforecast a project"
+          ],
+          "widgets": ["over budget", "remaining", "commitments"],
+          "uses": [],
+          "entities": ["budget", "project"]
+        },
+        {
+          "name": "meetings",
+          "pages": [
+            "meetings",
+            "meeting record",
+            "plan a meeting",
+            "meeting load",
+            "record decisions"
+          ],
+          "widgets": ["next meeting", "open actions", "missing minutes"],
+          "uses": [],
+          "entities": ["document", "task"]
+        },
+        {
+          "name": "templates",
+          "pages": [
+            "project templates",
+            "project template",
+            "make a project template",
+            "template results",
+            "start from a template"
+          ],
+          "widgets": ["popular template", "average duration", "checklists"],
+          "uses": [],
+          "entities": ["project", "task"]
+        },
+        {
+          "name": "vendors-on-projects",
+          "pages": [
+            "project vendors",
+            "project vendor",
+            "engage a vendor",
+            "vendor spend",
+            "accept a deliverable"
+          ],
+          "widgets": ["deliverables due", "unpaid work", "vendor rating"],
+          "uses": [],
+          "entities": ["supplier", "contract"]
+        },
+        {
+          "name": "lessons",
+          "pages": [
+            "lessons learned",
+            "lesson",
+            "record a lesson",
+            "recurring themes",
+            "propose an improvement"
+          ],
+          "widgets": ["recent lessons", "themes", "unreviewed"],
+          "uses": [],
+          "entities": ["article", "project"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "planning",
+      "purpose": "Forecast demand and have the right stock",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "planning cycles",
+            "planning cycle",
+            "open a planning cycle",
+            "planning overview",
+            "lock a cycle"
+          ],
+          "widgets": ["cycle deadline", "inputs missing", "forecast headline"],
+          "uses": [],
+          "entities": ["plan", "metric"]
+        },
+        {
+          "name": "demand",
+          "pages": [
+            "demand forecasts",
+            "item forecast",
+            "override a forecast",
+            "forecast accuracy",
+            "add an event effect"
+          ],
+          "widgets": ["biggest error", "spiking items", "overrides"],
+          "uses": [],
+          "entities": ["metric", "item"]
+        },
+        {
+          "name": "supply",
+          "pages": [
+            "supply plans",
+            "supply plan",
+            "propose purchases",
+            "inbound coverage",
+            "expedite supply"
+          ],
+          "widgets": ["shortfall ahead", "late inbound", "cover in weeks"],
+          "uses": [],
+          "entities": ["purchase-order", "plan"]
+        },
+        {
+          "name": "inventory-targets",
+          "pages": [
+            "stock targets",
+            "stock target",
+            "set a stock target",
+            "target adherence",
+            "apply targets in bulk"
+          ],
+          "widgets": ["overstock", "understock", "target changes"],
+          "uses": [],
+          "entities": ["stock-item", "goal"]
+        },
+        {
+          "name": "open-to-buy",
+          "pages": [
+            "buying budgets",
+            "buying budget",
+            "allocate buying budget",
+            "open to buy",
+            "move budget between categories"
+          ],
+          "widgets": ["left to spend", "committed", "overbought"],
+          "uses": [],
+          "entities": ["budget", "category"]
+        },
+        {
+          "name": "markdowns",
+          "pages": [
+            "markdown plans",
+            "markdown plan",
+            "plan a markdown",
+            "sell-through",
+            "approve a markdown"
+          ],
+          "widgets": ["aging stock", "next wave", "margin given"],
+          "uses": [],
+          "entities": ["price-list", "plan"]
+        },
+        {
+          "name": "new-products",
+          "pages": [
+            "product introductions",
+            "product introduction",
+            "forecast a new product",
+            "launch accuracy",
+            "pick a comparable item"
+          ],
+          "widgets": ["launches ahead", "early sales", "forecast gap"],
+          "uses": [],
+          "entities": ["item", "plan"]
+        },
+        {
+          "name": "capacity",
+          "pages": [
+            "capacity plans",
+            "capacity plan",
+            "plan warehouse capacity",
+            "space outlook",
+            "reserve overflow space"
+          ],
+          "widgets": ["space left", "peak week", "labour need"],
+          "uses": [],
+          "entities": ["store", "plan"]
+        },
+        {
+          "name": "scenarios",
+          "pages": [
+            "what-if scenarios",
+            "what-if scenario",
+            "build a scenario",
+            "scenario comparison",
+            "adopt a scenario"
+          ],
+          "widgets": ["best case", "worst case", "key assumption"],
+          "uses": [],
+          "entities": ["experiment", "plan"]
+        },
+        {
+          "name": "supplier-collaboration",
+          "pages": [
+            "shared forecasts",
+            "shared forecast",
+            "share a forecast",
+            "commitment coverage",
+            "record a supplier commitment"
+          ],
+          "widgets": ["unconfirmed", "capacity warnings", "lead time shifts"],
+          "uses": [],
+          "entities": ["supplier", "plan"]
+        },
+        {
+          "name": "lead-times",
+          "pages": [
+            "lead times",
+            "lead time record",
+            "adjust a lead time",
+            "lead time trends",
+            "flag a disruption"
+          ],
+          "widgets": ["longest lead", "getting worse", "disruption news"],
+          "uses": [],
+          "entities": ["metric", "supplier"]
+        },
+        {
+          "name": "allocation-planning",
+          "pages": [
+            "store allocations",
+            "store allocation",
+            "plan a store allocation",
+            "allocation balance",
+            "transfer between stores"
+          ],
+          "widgets": ["starved stores", "surplus stores", "transfers due"],
+          "uses": [],
+          "entities": ["stock-item", "store"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "facilities",
+      "purpose": "Keep buildings and equipment working",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "work orders",
+            "work order",
+            "raise a work order",
+            "facilities today",
+            "assign work orders"
+          ],
+          "widgets": ["urgent jobs", "waiting parts", "technicians out"],
+          "uses": [],
+          "entities": ["asset", "task"]
+        },
+        {
+          "name": "equipment",
+          "pages": [
+            "equipment",
+            "equipment record",
+            "register equipment",
+            "equipment age",
+            "transfer equipment"
+          ],
+          "widgets": ["warranty ending", "frequent failures", "downtime"],
+          "uses": [],
+          "entities": ["asset"]
+        },
+        {
+          "name": "preventive",
+          "pages": [
+            "maintenance schedules",
+            "maintenance schedule",
+            "create a maintenance schedule",
+            "schedule compliance",
+            "skip a service"
+          ],
+          "widgets": ["due service", "overdue", "next month load"],
+          "uses": [],
+          "entities": ["plan", "asset"]
+        },
+        {
+          "name": "contractors",
+          "pages": [
+            "contractors",
+            "contractor profile",
+            "approve a contractor",
+            "contractor performance",
+            "book a contractor"
+          ],
+          "widgets": ["on site now", "expiring insurance", "response time"],
+          "uses": [],
+          "entities": ["supplier", "contract"]
+        },
+        {
+          "name": "spaces",
+          "pages": [
+            "rooms and spaces",
+            "space",
+            "book a room",
+            "space usage",
+            "report a space problem"
+          ],
+          "widgets": ["free now", "my booking", "crowded floors"],
+          "uses": [],
+          "entities": ["asset", "booking"]
+        },
+        {
+          "name": "energy",
+          "pages": [
+            "meter readings",
+            "meter",
+            "record a reading",
+            "energy use",
+            "set a saving goal"
+          ],
+          "widgets": ["use today", "unusual use", "cost forecast"],
+          "uses": [],
+          "entities": ["metric", "store"]
+        },
+        {
+          "name": "safety-walks",
+          "pages": [
+            "safety inspections",
+            "safety inspection",
+            "run a safety inspection",
+            "findings overview",
+            "close a finding"
+          ],
+          "widgets": ["open findings", "next inspection", "repeat issues"],
+          "uses": [],
+          "entities": ["task", "document"]
+        },
+        {
+          "name": "keys-and-badges",
+          "pages": [
+            "access badges",
+            "access badge",
+            "issue a badge",
+            "badge holdings",
+            "report a lost badge"
+          ],
+          "widgets": ["unreturned", "expiring", "visitors today"],
+          "uses": [],
+          "entities": ["asset", "user"]
+        },
+        {
+          "name": "visitors-log",
+          "pages": [
+            "visitor passes",
+            "visitor pass",
+            "register a visitor",
+            "visitor traffic",
+            "sign a visitor out"
+          ],
+          "widgets": ["expected today", "still inside", "hosts to tell"],
+          "uses": [],
+          "entities": ["user", "booking"]
+        },
+        {
+          "name": "cleaning",
+          "pages": [
+            "cleaning rounds",
+            "cleaning round",
+            "plan a cleaning round",
+            "round completion",
+            "report a spill"
+          ],
+          "widgets": ["next round", "missed areas", "supplies low"],
+          "uses": [],
+          "entities": ["task", "plan"]
+        },
+        {
+          "name": "spare-supplies",
+          "pages": [
+            "facility supplies",
+            "supply item",
+            "request supplies",
+            "supply consumption",
+            "reorder supplies"
+          ],
+          "widgets": ["running out", "pending requests", "monthly spend"],
+          "uses": [],
+          "entities": ["stock-item", "requisition"]
+        },
+        {
+          "name": "building-incidents",
+          "pages": [
+            "building incidents",
+            "building incident",
+            "report an incident",
+            "incident trends",
+            "record a follow-up"
+          ],
+          "widgets": ["open incidents", "days since", "near misses"],
+          "uses": [],
+          "entities": ["incident", "document"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "quality",
+      "purpose": "Check what is sold and fix what goes wrong",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "quality findings",
+            "quality finding",
+            "record a finding",
+            "quality overview",
+            "assign findings"
+          ],
+          "widgets": ["open findings", "severity mix", "actions overdue"],
+          "uses": [],
+          "entities": ["task", "incident"]
+        },
+        {
+          "name": "inspection-plans",
+          "pages": [
+            "inspection plans",
+            "inspection plan",
+            "write an inspection plan",
+            "inspection coverage",
+            "sample size rules"
+          ],
+          "widgets": [
+            "uncovered categories",
+            "due inspections",
+            "new versions"
+          ],
+          "uses": [],
+          "entities": ["plan", "category"]
+        },
+        {
+          "name": "incoming",
+          "pages": [
+            "incoming inspections",
+            "incoming inspection",
+            "inspect a delivery",
+            "acceptance rate",
+            "reject a batch"
+          ],
+          "widgets": ["batches waiting", "failing supplier", "hold area"],
+          "uses": [],
+          "entities": ["shipment", "supplier"]
+        },
+        {
+          "name": "nonconformities",
+          "pages": [
+            "nonconformities",
+            "nonconformity",
+            "report a nonconformity",
+            "defect pareto",
+            "decide what to do with stock"
+          ],
+          "widgets": ["cost of quality", "top defect", "repeat defects"],
+          "uses": [],
+          "entities": ["incident", "item"]
+        },
+        {
+          "name": "corrective-actions",
+          "pages": [
+            "corrective actions",
+            "corrective action",
+            "open a corrective action",
+            "action effectiveness",
+            "verify an action"
+          ],
+          "widgets": ["overdue actions", "awaiting verification", "owners"],
+          "uses": [],
+          "entities": ["task", "incident"]
+        },
+        {
+          "name": "audits-supplier",
+          "pages": [
+            "supplier audits",
+            "supplier audit",
+            "plan a supplier audit",
+            "audit results",
+            "record audit findings"
+          ],
+          "widgets": ["next audit", "low scores", "open findings"],
+          "uses": [],
+          "entities": ["report", "supplier"]
+        },
+        {
+          "name": "lab-tests",
+          "pages": [
+            "test reports",
+            "test report",
+            "request a lab test",
+            "test pass rate",
+            "upload a test result"
+          ],
+          "widgets": ["failed tests", "expiring reports", "lab turnaround"],
+          "uses": [],
+          "entities": ["certificate", "item"]
+        },
+        {
+          "name": "standards",
+          "pages": [
+            "product standards",
+            "product standard",
+            "adopt a standard",
+            "standard coverage",
+            "assess a gap"
+          ],
+          "widgets": ["changes ahead", "non-covered", "owners"],
+          "uses": [],
+          "entities": ["policy", "category"]
+        },
+        {
+          "name": "complaint-analysis",
+          "pages": [
+            "quality complaints",
+            "quality complaint",
+            "link a complaint to a product",
+            "complaint rate",
+            "start an investigation"
+          ],
+          "widgets": [
+            "rising complaints",
+            "worst product",
+            "open investigations"
+          ],
+          "uses": [],
+          "entities": ["case", "item"]
+        },
+        {
+          "name": "batch-tracing",
+          "pages": [
+            "batches",
+            "batch record",
+            "register a batch",
+            "batch spread",
+            "quarantine a batch"
+          ],
+          "widgets": ["expiring batches", "traced units", "quarantine"],
+          "uses": [],
+          "entities": ["stock-movement", "item"]
+        },
+        {
+          "name": "authentication-lab",
+          "pages": [
+            "items to authenticate",
+            "authentication result",
+            "record an authentication",
+            "authenticity rate",
+            "issue an authenticity card"
+          ],
+          "widgets": ["in the queue", "fakes found", "turnaround"],
+          "uses": [],
+          "entities": ["item", "certificate"]
+        },
+        {
+          "name": "photo-standards",
+          "pages": [
+            "photo reviews",
+            "photo review",
+            "set photo guidelines",
+            "photo compliance",
+            "ask for new photos"
+          ],
+          "widgets": ["failing photos", "guideline views", "resubmitted"],
+          "uses": [],
+          "entities": ["media-asset", "policy"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "sustainability",
+      "purpose": "Measure the footprint and shrink it",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "sustainability initiatives",
+            "initiative",
+            "start an initiative",
+            "footprint overview",
+            "report progress"
+          ],
+          "widgets": ["emissions trend", "goal gap", "next report"],
+          "uses": [],
+          "entities": ["metric", "goal"]
+        },
+        {
+          "name": "emissions",
+          "pages": [
+            "emission records",
+            "emission record",
+            "add activity data",
+            "emissions by source",
+            "upload a utility bill"
+          ],
+          "widgets": ["largest source", "data gaps", "year to date"],
+          "uses": [],
+          "entities": ["metric", "shipment"]
+        },
+        {
+          "name": "product-footprint",
+          "pages": [
+            "product footprints",
+            "product footprint",
+            "declare a footprint",
+            "footprint coverage",
+            "compare materials"
+          ],
+          "widgets": ["missing data", "best in class", "claims to check"],
+          "uses": [],
+          "entities": ["item", "certificate"]
+        },
+        {
+          "name": "green-claims",
+          "pages": [
+            "environmental claims",
+            "environmental claim",
+            "substantiate a claim",
+            "claim compliance",
+            "withdraw a claim"
+          ],
+          "widgets": ["unproven claims", "expiring proof", "flagged listings"],
+          "uses": [],
+          "entities": ["certificate", "listing"]
+        },
+        {
+          "name": "packaging-footprint",
+          "pages": [
+            "packaging materials",
+            "packaging material",
+            "record packaging weights",
+            "recycled content",
+            "file a packaging return"
+          ],
+          "widgets": ["fees due", "recyclable share", "overpacked"],
+          "uses": [],
+          "entities": ["item", "report"]
+        },
+        {
+          "name": "circular",
+          "pages": [
+            "trade-in offers",
+            "trade-in offer",
+            "make a trade-in offer",
+            "circular revenue",
+            "accept a traded item"
+          ],
+          "widgets": ["waiting valuation", "resale value", "items diverted"],
+          "uses": [],
+          "entities": ["item", "order"]
+        },
+        {
+          "name": "supplier-footprint",
+          "pages": [
+            "supplier disclosures",
+            "supplier disclosure",
+            "request a disclosure",
+            "disclosure rate",
+            "score a disclosure"
+          ],
+          "widgets": ["overdue suppliers", "highest impact", "improved"],
+          "uses": [],
+          "entities": ["supplier", "form"]
+        },
+        {
+          "name": "offsets",
+          "pages": [
+            "offset purchases",
+            "offset purchase",
+            "buy offsets",
+            "offset balance",
+            "retire offsets"
+          ],
+          "widgets": ["balance left", "project mix", "customer contributions"],
+          "uses": [],
+          "entities": ["payment", "certificate"]
+        },
+        {
+          "name": "low-impact-delivery",
+          "pages": [
+            "green delivery options",
+            "green delivery option",
+            "add a green option",
+            "green option uptake",
+            "reward slower delivery"
+          ],
+          "widgets": ["chosen green", "saved emissions", "eligible lanes"],
+          "uses": [],
+          "entities": ["carrier", "business-rule"]
+        },
+        {
+          "name": "repairability",
+          "pages": [
+            "repair information",
+            "repair sheet",
+            "publish repair information",
+            "repairability scores",
+            "add spare part links"
+          ],
+          "widgets": ["parts available", "low scores", "requests"],
+          "uses": [],
+          "entities": ["item", "document"]
+        },
+        {
+          "name": "waste",
+          "pages": [
+            "waste records",
+            "waste record",
+            "log waste",
+            "diversion rate",
+            "book a waste collection"
+          ],
+          "widgets": ["sorting errors", "next collection", "cost of waste"],
+          "uses": [],
+          "entities": ["metric", "store"]
+        },
+        {
+          "name": "disclosures",
+          "pages": [
+            "sustainability disclosures",
+            "disclosure",
+            "draft a disclosure",
+            "disclosure readiness",
+            "assign a data point"
+          ],
+          "widgets": ["missing data points", "due date", "assurance state"],
+          "uses": [],
+          "entities": ["report", "document"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "treasury",
+      "purpose": "Look after money, risk and credit",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "bank accounts",
+            "bank account",
+            "open a bank account",
+            "cash position",
+            "move money"
+          ],
+          "widgets": ["cash today", "low balances", "pending moves"],
+          "uses": [],
+          "entities": ["bank-transaction", "metric"]
+        },
+        {
+          "name": "cash-forecast",
+          "pages": [
+            "cash forecasts",
+            "cash forecast",
+            "adjust a forecast",
+            "runway",
+            "add an expected payment"
+          ],
+          "widgets": ["next shortfall", "inflows", "outflows"],
+          "uses": [],
+          "entities": ["plan", "ledger-entry"]
+        },
+        {
+          "name": "payment-approvals",
+          "pages": [
+            "payments to release",
+            "payment release",
+            "create a payment batch",
+            "release overview",
+            "reject a payment"
+          ],
+          "widgets": ["awaiting two signatures", "cut-off time", "batch total"],
+          "uses": [],
+          "entities": ["payment", "approval-rule"]
+        },
+        {
+          "name": "credit-risk",
+          "pages": [
+            "credit files",
+            "credit file",
+            "assess credit",
+            "exposure by customer",
+            "change a credit limit"
+          ],
+          "widgets": ["watch list", "overdue exposure", "reviews due"],
+          "uses": [],
+          "entities": ["company", "metric"]
+        },
+        {
+          "name": "collections-agency",
+          "pages": [
+            "collection cases",
+            "collection case",
+            "hand over a debt",
+            "recovery figures",
+            "record a repayment plan"
+          ],
+          "widgets": ["promises due", "recovered", "write-offs"],
+          "uses": [],
+          "entities": ["invoice", "partner"]
+        },
+        {
+          "name": "chargebacks",
+          "pages": [
+            "chargebacks",
+            "chargeback file",
+            "answer a chargeback",
+            "chargeback ratio",
+            "add evidence"
+          ],
+          "widgets": ["respond by", "at-risk amount", "ratio alert"],
+          "uses": [],
+          "entities": ["payment", "claim"]
+        },
+        {
+          "name": "payment-providers",
+          "pages": [
+            "payment providers",
+            "payment provider",
+            "add a payment provider",
+            "provider costs",
+            "change payment routing"
+          ],
+          "widgets": ["cheapest route", "decline rate", "outages"],
+          "uses": [],
+          "entities": ["partner", "rate-card"]
+        },
+        {
+          "name": "loans",
+          "pages": [
+            "credit facilities",
+            "credit facility",
+            "record a facility",
+            "debt overview",
+            "draw on a facility"
+          ],
+          "widgets": ["headroom", "next interest", "covenants"],
+          "uses": [],
+          "entities": ["contract", "ledger-entry"]
+        },
+        {
+          "name": "guarantees",
+          "pages": [
+            "bank guarantees",
+            "bank guarantee",
+            "request a guarantee",
+            "guarantee exposure",
+            "release a guarantee"
+          ],
+          "widgets": ["expiring", "committed amount", "claims"],
+          "uses": [],
+          "entities": ["document", "company"]
+        },
+        {
+          "name": "currency-conversion",
+          "pages": [
+            "conversions",
+            "conversion record",
+            "convert currency",
+            "conversion cost",
+            "set auto conversion"
+          ],
+          "widgets": ["best rate today", "spread paid", "scheduled"],
+          "uses": [],
+          "entities": ["bank-transaction", "market"]
+        },
+        {
+          "name": "fraud-payments",
+          "pages": [
+            "flagged payments",
+            "flagged payment",
+            "review a payment",
+            "fraud losses",
+            "write a payment rule"
+          ],
+          "widgets": ["held payments", "false declines", "loss rate"],
+          "uses": [],
+          "entities": ["abuse-report", "payment"]
+        },
+        {
+          "name": "period-close",
+          "pages": [
+            "close checklists",
+            "close task",
+            "add a close task",
+            "close progress",
+            "sign off a period"
+          ],
+          "widgets": ["days to close", "blockers", "my tasks"],
+          "uses": [],
+          "entities": ["task", "ledger-account"]
+        }
+      ],
+      "access": "permission",
+      "group": "company"
+    },
+    {
+      "name": "field-service",
+      "purpose": "Send someone to install, fix or set up",
+      "core": [],
+      "domains": [
+        {
+          "name": "home",
+          "pages": [
+            "service visits",
+            "service visit",
+            "request a visit",
+            "visits overview",
+            "reschedule visits"
+          ],
+          "widgets": ["next visit", "technician on the way", "visit history"],
+          "uses": [],
+          "entities": ["booking", "task"]
+        },
+        {
+          "name": "dispatch",
+          "pages": [
+            "dispatch board",
+            "dispatch slot",
+            "assign a visit",
+            "dispatch load",
+            "swap technicians"
+          ],
+          "widgets": ["gaps today", "running late", "travel time"],
+          "uses": [],
+          "entities": ["route", "booking"]
+        },
+        {
+          "name": "technicians",
+          "pages": [
+            "technicians",
+            "technician profile",
+            "add a technician",
+            "skill coverage",
+            "record a certification"
+          ],
+          "widgets": ["available now", "expiring skills", "ratings"],
+          "uses": [],
+          "entities": ["user", "certificate"]
+        },
+        {
+          "name": "service-catalog",
+          "pages": [
+            "service packages",
+            "service package",
+            "create a service package",
+            "package sales",
+            "set visit durations"
+          ],
+          "widgets": ["popular service", "duration accuracy", "add-ons"],
+          "uses": [],
+          "entities": ["plan", "price"]
+        },
+        {
+          "name": "site-surveys",
+          "pages": [
+            "site surveys",
+            "site survey",
+            "fill in a site survey",
+            "survey outcomes",
+            "attach site photos"
+          ],
+          "widgets": ["surveys pending", "access notes", "hazards"],
+          "uses": [],
+          "entities": ["form", "address"]
+        },
+        {
+          "name": "installation-jobs",
+          "pages": [
+            "installations",
+            "installation job",
+            "plan an installation",
+            "first-time fix rate",
+            "sign off an installation"
+          ],
+          "widgets": ["today's installs", "missing parts", "sign-off pending"],
+          "uses": [],
+          "entities": ["task", "order"]
+        },
+        {
+          "name": "parts-on-van",
+          "pages": [
+            "van stock",
+            "van stock record",
+            "restock a van",
+            "parts usage",
+            "transfer parts"
+          ],
+          "widgets": ["low on van", "parts used", "reorder"],
+          "uses": [],
+          "entities": ["stock-item", "vehicle"]
+        },
+        {
+          "name": "service-contracts",
+          "pages": [
+            "service contracts",
+            "service contract",
+            "sell a service contract",
+            "contract renewals",
+            "log an entitlement visit"
+          ],
+          "widgets": ["visits left", "renewing soon", "response target"],
+          "uses": [],
+          "entities": ["contract", "plan"]
+        },
+        {
+          "name": "quotes-on-site",
+          "pages": [
+            "on-site quotes",
+            "on-site quote",
+            "quote on site",
+            "upsell value",
+            "collect a signature"
+          ],
+          "widgets": ["quotes today", "acceptance", "follow-ups"],
+          "uses": [],
+          "entities": ["quote", "task"]
+        },
+        {
+          "name": "visit-payments",
+          "pages": [
+            "visit invoices",
+            "visit invoice",
+            "take payment on site",
+            "collection rate",
+            "apply a call-out fee"
+          ],
+          "widgets": ["unpaid visits", "taken today", "disputes"],
+          "uses": [],
+          "entities": ["payment", "invoice"]
+        },
+        {
+          "name": "customer-ratings",
+          "pages": [
+            "visit ratings",
+            "visit rating",
+            "rate a visit",
+            "rating trends",
+            "answer a rating"
+          ],
+          "widgets": ["average score", "low ratings", "praise"],
+          "uses": [],
+          "entities": ["review", "booking"]
+        },
+        {
+          "name": "remote-help",
+          "pages": [
+            "remote sessions",
+            "remote session",
+            "start a remote session",
+            "remote fix rate",
+            "send setup instructions"
+          ],
+          "widgets": ["waiting customers", "saved visits", "session length"],
+          "uses": [],
+          "entities": ["conversation", "booking"]
+        }
+      ],
+      "access": "signed-in",
+      "group": "everyone"
     }
   ],
   "entities": [
@@ -4956,6 +10573,121 @@
     {
       "name": "ticket",
       "uses": ["venue-event", "season", "user", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "plan",
+      "uses": ["price"],
+      "views": ["row"]
+    },
+    {
+      "name": "asset",
+      "uses": ["store", "media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "carrier",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "approval-rule",
+      "uses": ["user", "company"],
+      "views": ["row"]
+    },
+    {
+      "name": "business-rule",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "catalog",
+      "uses": ["listing", "company"],
+      "views": ["row"]
+    },
+    {
+      "name": "certificate",
+      "uses": ["company", "document"],
+      "views": ["row"]
+    },
+    {
+      "name": "contract",
+      "uses": ["company", "document"],
+      "views": ["row"]
+    },
+    {
+      "name": "cover",
+      "uses": ["user", "listing", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "experiment",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "goal",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "incident",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "policy",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "price-list",
+      "uses": ["company", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "project",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "rate-card",
+      "uses": ["carrier", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "release",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "rental",
+      "uses": ["asset", "user", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "report",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "reward",
+      "uses": ["user", "media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "role",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "subscription",
+      "uses": ["user", "plan", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "sync-run",
+      "uses": ["source-connection"],
       "views": ["row"]
     }
   ],
@@ -6909,7 +12641,30 @@
         "entities/venue",
         "entities/venue-event",
         "entities/season",
-        "entities/ticket"
+        "entities/ticket",
+        "entities/plan",
+        "entities/asset",
+        "entities/carrier",
+        "entities/approval-rule",
+        "entities/business-rule",
+        "entities/catalog",
+        "entities/certificate",
+        "entities/contract",
+        "entities/cover",
+        "entities/experiment",
+        "entities/goal",
+        "entities/incident",
+        "entities/policy",
+        "entities/price-list",
+        "entities/project",
+        "entities/rate-card",
+        "entities/release",
+        "entities/rental",
+        "entities/report",
+        "entities/reward",
+        "entities/role",
+        "entities/subscription",
+        "entities/sync-run"
       ]
     },
     {
