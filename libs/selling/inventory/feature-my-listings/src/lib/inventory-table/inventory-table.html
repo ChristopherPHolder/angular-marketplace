@@ -1,0 +1,129 @@
+<ds-table-container [label]="'My listings' | text">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        @if (canManage()) {
+          <th scope="col">
+            <ds-checkbox
+              [checked]="state() === 'all'"
+              [indeterminate]="state() === 'some'"
+              [label]="'Choose all on this page' | text"
+              (checkedChange)="chooseAll()"
+            />
+          </th>
+        }
+        <th dsSortHeader="title">{{ 'Listing' | text }}</th>
+        <th scope="col">{{ 'Status' | text }}</th>
+        <th dsSortHeader="price" data-numeric>{{ 'Price' | text }}</th>
+        <th dsSortHeader="quantity" data-numeric>{{ 'In stock' | text }}</th>
+        <th dsSortHeader="views" data-numeric>{{ 'Views' | text }}</th>
+        <th dsSortHeader="favorites" data-numeric>{{ 'Saved' | text }}</th>
+        @if (canManage()) {
+          <th scope="col">{{ 'What to do' | text }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.listing.id) {
+        @let listing = row.listing;
+        <tr>
+          @if (canManage()) {
+            <td>
+              <ds-checkbox
+                [checked]="chosen().has(listing.id)"
+                [label]="listing.title"
+                (checkedChange)="choose(listing.id)"
+              />
+            </td>
+          }
+          <th scope="row">
+            <div class="listing">
+              <entity-listing-picture
+                plain
+                ratio="1"
+                aria-hidden="true"
+                [listing]="listing"
+              />
+              <div>
+                <a
+                  [coreMarketLink]="
+                    'listing/details/listing-details/' + listing.id
+                  "
+                  >{{ listing.title }}</a
+                >
+                <small>{{ listing.categoryName }}</small>
+              </div>
+            </div>
+          </th>
+          <td [attr.data-label]="'Status' | text">
+            <entity-listing-label [listing]="listing" />
+          </td>
+          <td data-numeric [attr.data-label]="'Price' | text">
+            {{ listing.price | money }}
+            @if (listing.bids) {
+              <small>{{
+                'Bids: {count}' | text: { count: listing.bids }
+              }}</small>
+            }
+          </td>
+          <td data-numeric [attr.data-label]="'In stock' | text">
+            @if (listing.quantity) {
+              {{ listing.quantity | number }}
+            } @else {
+              <ds-badge tone="danger">{{ 'None left' | text }}</ds-badge>
+            }
+          </td>
+          <td data-numeric [attr.data-label]="'Views' | text">
+            {{ listing.views | number }}
+          </td>
+          <td data-numeric [attr.data-label]="'Saved' | text">
+            {{ listing.favorites | number }}
+          </td>
+          @if (canManage()) {
+            <td [attr.data-label]="'What to do' | text">
+              <div class="steps">
+                <button
+                  dsButton
+                  variant="secondary"
+                  size="small"
+                  type="button"
+                  [attr.aria-expanded]="edited() === listing.id"
+                  [attr.aria-label]="
+                    'Price and stock of {listing}'
+                      | text: { listing: listing.title }
+                  "
+                  (click)="
+                    edited.set(edited() === listing.id ? undefined : listing.id)
+                  "
+                >
+                  {{ 'Price and stock' | text }}
+                </button>
+                @for (step of row.steps; track step.value) {
+                  <button
+                    dsButton
+                    variant="ghost"
+                    size="small"
+                    type="button"
+                    (click)="moved.emit({ listing, status: step.value })"
+                  >
+                    {{ step.label | text }}
+                  </button>
+                }
+              </div>
+            </td>
+          }
+        </tr>
+        @if (edited() === listing.id) {
+          <tr>
+            <td colspan="8">
+              <selling-quick-edit
+                [listing]="listing"
+                (closed)="edited.set(undefined)"
+              />
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</ds-table-container>

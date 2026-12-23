@@ -1,0 +1,8 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+.together {
+  margin-block: calc(var(--space) * 3);
+}

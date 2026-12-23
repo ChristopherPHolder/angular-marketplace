@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+th[scope='row'] {
+  font-weight: inherit;
+}
+.listing {
+  display: grid;
+  grid-template-columns: calc(var(--space) * 14) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  min-inline-size: 14rem;
+  text-align: start;
+}
+a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+small {
+  display: block;
+  color: var(--color-text-muted);
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 1);
+}

@@ -1,0 +1,49 @@
+<form (submit)="save($event)">
+  <label>
+    {{ 'Price' | text }} ({{ listing().price.currency }})
+    <ds-number-input
+      [(value)]="price"
+      [min]="0"
+      [disabled]="isPriceFixed()"
+      [label]="'Price' | text"
+      [decreaseLabel]="'Less' | text"
+      [increaseLabel]="'More' | text"
+    />
+  </label>
+  <label>
+    {{ 'In stock' | text }}
+    <ds-number-input
+      [(value)]="quantity"
+      [min]="0"
+      [label]="'In stock' | text"
+      [decreaseLabel]="'One less' | text"
+      [increaseLabel]="'One more' | text"
+    />
+  </label>
+  <div class="buttons">
+    <button
+      dsButton
+      size="small"
+      type="submit"
+      [disabled]="!isFine()"
+      [loading]="saving.isBusy()"
+    >
+      {{ 'Save' | text }}
+    </button>
+    <button
+      dsButton
+      variant="ghost"
+      size="small"
+      type="button"
+      (click)="closed.emit()"
+    >
+      {{ 'Cancel' | text }}
+    </button>
+  </div>
+</form>
+@if (isPriceFixed()) {
+  <p>{{ 'Somebody has bid on it, so the price stays.' | text }}</p>
+}
+@if (saving.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
