@@ -1,0 +1,78 @@
+<ul>
+  @for (row of rows(); track row.zone.id) {
+    <li [style.--zone]="row.color">
+      <div class="head">
+        <strong>{{ row.zone.name || ('No name yet' | text) }}</strong>
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          size="small"
+          (click)="shown.emit(row.zone.id)"
+        >
+          {{ '{count} places' | text: { count: (row.places | number) } }}
+        </button>
+        <span>{{ row.fullPrice | money }}</span>
+      </div>
+      @if (row.problem) {
+        <p role="alert">
+          <ds-icon name="warning" [size]="16" /> {{ row.problem | text }}
+        </p>
+      }
+      @if (readonly()) {
+        <p>
+          {{ row.zone.price | money }}
+          @if (row.zone.reduced) {
+            · {{ 'Reduced' | text }} {{ row.zone.reduced | money }}
+          }
+        </p>
+      } @else {
+        <div class="fields">
+          <ds-form-field [label]="'Name' | text">
+            <input
+              dsInput
+              maxlength="60"
+              [value]="row.zone.name"
+              (valueChange)="rename(row.zone, $event)"
+            />
+          </ds-form-field>
+          <venues-number-field
+            label="Price"
+            [unit]="row.zone.price.currency"
+            [min]="0"
+            [max]="99999"
+            [value]="row.zone.price.amount"
+            (valueChange)="charge(row.zone, $event)"
+          />
+          <venues-number-field
+            label="Reduced"
+            help="0 means there is none."
+            [unit]="row.zone.price.currency"
+            [min]="0"
+            [max]="99999"
+            [value]="row.zone.reduced?.amount ?? 0"
+            (valueChange)="reduce(row.zone, $event)"
+          />
+          <ds-form-field [label]="'What comes with it' | text">
+            <input
+              dsInput
+              maxlength="120"
+              [value]="row.zone.includes ?? ''"
+              (valueChange)="include(row.zone, $event)"
+            />
+          </ds-form-field>
+        </div>
+        <button
+          dsButton
+          type="button"
+          variant="ghost"
+          size="small"
+          [attr.aria-label]="row.removeLabel"
+          (click)="draft.remove(row.zone.id)"
+        >
+          <ds-icon name="trash" [size]="16" /> {{ 'Remove' | text }}
+        </button>
+      }
+    </li>
+  }
+</ul>
