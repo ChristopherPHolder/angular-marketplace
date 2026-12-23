@@ -1,0 +1,64 @@
+<h2>
+  {{ 'What we think' | text }}
+  @if (!isHidden() && average(); as average) {
+    <span>{{ average }} / 5</span>
+  }
+</h2>
+@if (isHidden()) {
+  <p>
+    {{ 'Others have said what they think. You see it after you have.' | text }}
+  </p>
+} @else if (people().length) {
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        @for (question of questions(); track question) {
+          <th scope="col">{{ question | text }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (person of people(); track person.id) {
+        <tr>
+          <th scope="row">{{ person.name }}</th>
+          @for (question of questions(); track question) {
+            <td>
+              @for (one of person.scores; track one.about) {
+                @if (one.about === question) {
+                  {{ one.score }}
+                }
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>{{ 'Nobody has said what they think yet.' | text }}</p>
+}
+@if (!readonly()) {
+  <form (submit)="$event.preventDefault(); give()">
+    @for (question of questions(); track question) {
+      <div>
+        <span>{{ question | text }}</span>
+        <ds-rating-input
+          [label]="question | text"
+          [optionLabels]="stars()"
+          [value]="draft()[question] ?? 0"
+          (valueChange)="rate(question, $event)"
+        />
+      </div>
+    }
+    <button
+      type="submit"
+      dsButton
+      variant="secondary"
+      [disabled]="!isComplete()"
+      [loading]="busy()"
+    >
+      {{ 'Save what I think' | text }}
+    </button>
+  </form>
+}

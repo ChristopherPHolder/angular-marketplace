@@ -1,0 +1,43 @@
+@if (!label && options.title) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (applicants.hasValue()) {
+  @let found = applicants.value();
+  <ul>
+    @for (one of found.items; track one.id) {
+      <li>
+        <ds-avatar [name]="one.name" size="small" />
+        <div>
+          <a
+            dsLink
+            look="quiet"
+            [coreMarketLink]="'company-site/applications/applicant/' + one.id"
+            >{{ one.name }}</a
+          >
+          <span>{{ one.jobName }}</span>
+        </div>
+        <time [attr.datetime]="one.appliedAt" [class.late]="isLate(one)">{{
+          one.appliedAt | date
+        }}</time>
+      </li>
+    } @empty {
+      <li>{{ 'Everybody who applied has been read.' | text }}</li>
+    }
+  </ul>
+  @if (found.total > found.items.length) {
+    <a dsLink coreMarketLink="company-site/applications/hiring-board">{{
+      'All {count} of them' | text: { count: found.total }
+    }}</a>
+  }
+} @else if (applicants.error()) {
+  <core-error-message
+    message="We couldn’t load the applicants"
+    (retry)="applicants.reload()"
+  />
+} @else {
+  <ds-loading-state
+    like="row"
+    [count]="options.count"
+    [label]="'Loading' | text"
+  />
+}

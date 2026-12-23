@@ -1,0 +1,20 @@
+.late {
+  color: var(--color-danger);
+}
+p {
+  margin: 0 0 calc(var(--space) * 4);
+}
+ds-kanban {
+  display: block;
+  margin-block-start: calc(var(--space) * 4);
+}
+ds-kanban a {
+  font-weight: 600;
+}
+ds-kanban span {
+  display: block;
+  font-size: 0.875rem;
+}
+ds-kanban span:not(.late) {
+  color: var(--color-text-muted);
+}

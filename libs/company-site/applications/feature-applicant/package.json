@@ -1,0 +1,30 @@
+{
+  "name": "@marketplace/company-site/applications/feature-applicant",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/company-site/applications/data-access": "0.0.1",
+    "@marketplace/company-site/applications/util": "0.0.1",
+    "@marketplace/core/activity/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/rating-input": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/job-application/model": "0.0.1",
+    "@marketplace/entities/job-application/ui": "0.0.1",
+    "@marketplace/toolkit/collections": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
