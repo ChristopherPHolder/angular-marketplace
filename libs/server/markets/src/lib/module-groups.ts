@@ -49,4 +49,9 @@ export const TALKING = ['communication/*'] as const;
 export const MEMBERS = ['account/addresses', 'account/verification'] as const;
 
 /** What the people who run a market work with. */
-export const RUNNING = ['studio/*', 'analytics/*', 'operations/*'] as const;
+export const RUNNING = [
+  'studio/*',
+  'content/*',
+  'analytics/*',
+  'operations/*',
+] as const;
