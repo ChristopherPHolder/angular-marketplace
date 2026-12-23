@@ -5,6 +5,7 @@
  */
 
 /** Designs that are nothing but an arrangement, with the view of an entity that fits it. */
+import { viewOf } from './views.mjs';
 const USUAL = {
   grid: { like: 'grid', view: 'card' },
   equal: { like: 'grid', view: 'tile', isSmall: true },
@@ -74,7 +75,10 @@ export function arranged(
     return `<entity-listing-collection${about}${card}${link ? ` link="${link}"` : ''} [listings]="${items}" />`;
   }
   const small = usual.isSmall || name === 'listing' ? ' small' : '';
-  const shown = view ?? (name === 'listing' ? 'minimal-card' : usual.view);
+  const shown = viewOf(
+    name,
+    view ?? (name === 'listing' ? 'minimal-card' : usual.view),
+  );
   const one = `<entity-${name}-${shown}${below ? '' : ` *coreEach="let ${variable} of ${items}"`} [${propertyName}]="${variable}"${link ? ` [link]="'${link}/' + ${variable}.id"` : ''} />`;
   return `<core-arrangement${about}${small}>
   ${

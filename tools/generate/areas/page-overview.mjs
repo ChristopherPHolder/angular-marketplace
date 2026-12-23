@@ -15,6 +15,7 @@ import {
 } from './pages.mjs';
 import { SPECIAL_PAGES } from './special-pages.mjs';
 import { many, nameMany } from './stores.mjs';
+import { viewOf } from './views.mjs';
 
 export function overviewParts({ domain, page }) {
   const special = SPECIAL_PAGES[page.configName];
@@ -93,7 +94,7 @@ ${
           })
         : `<ul>
       @for (${entity.variable} of ${call}.value().items; track ${entity.variable}.id) {
-        <li><entity-${entity.name}-row [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
+        <li><entity-${entity.name}-${viewOf(entity.name, 'row')} [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
       }
     </ul>`
     }
