@@ -17,8 +17,11 @@ describe(BidHistoryWidget, () => {
   it('shows no more than the market wants', async () => {
     mountBidHistory({ options: { count: 2 } });
 
-    await screen.findAllByText(bidMother.list(1)[0].listingName);
-    expect(screen.queryByText(bidMother.list(3)[2].listingName)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = bidMother.list(4).map((one) => one.listingName);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

@@ -18,10 +18,11 @@ describe(PurchasesToApproveWidget, () => {
   it('shows no more than the market wants', async () => {
     mountPurchasesToApprove({ options: { count: 2 } });
 
-    await screen.findAllByText(purchaseOrderMother.list(1)[0].number);
-    expect(
-      screen.queryByText(purchaseOrderMother.list(3)[2].number),
-    ).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = purchaseOrderMother.list(4).map((one) => one.number);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

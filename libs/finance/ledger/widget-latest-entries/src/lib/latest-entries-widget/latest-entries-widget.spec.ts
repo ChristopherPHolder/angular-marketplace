@@ -17,8 +17,11 @@ describe(LatestEntriesWidget, () => {
   it('shows no more than the market wants', async () => {
     mountLatestEntries({ options: { count: 2 } });
 
-    await screen.findAllByText(ledgerEntryMother.list(1)[0].text);
-    expect(screen.queryByText(ledgerEntryMother.list(3)[2].text)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = ledgerEntryMother.list(4).map((one) => one.text);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

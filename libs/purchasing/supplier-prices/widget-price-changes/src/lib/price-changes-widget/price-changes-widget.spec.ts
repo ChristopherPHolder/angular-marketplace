@@ -17,14 +17,13 @@ describe(PriceChangesWidget, () => {
   it('shows no more than the market wants', async () => {
     mountPriceChanges({ options: { count: 2 } });
 
-    await screen.findAllByText(
-      `${supplierPriceMother.list(1)[0].itemName}, ${supplierPriceMother.list(1)[0].supplierName}`,
-    );
-    expect(
-      screen.queryByText(
-        `${supplierPriceMother.list(3)[2].itemName}, ${supplierPriceMother.list(3)[2].supplierName}`,
-      ),
-    ).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = supplierPriceMother
+      .list(4)
+      .map((one) => `${one.itemName}, ${one.supplierName}`);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

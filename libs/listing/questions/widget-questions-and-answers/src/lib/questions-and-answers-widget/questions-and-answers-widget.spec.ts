@@ -18,8 +18,11 @@ describe(QuestionsAndAnswersWidget, () => {
   it('shows no more than the market wants', async () => {
     mountQuestionsAndAnswers({ options: { count: 2 } });
 
-    await screen.findAllByText(questionMother.list(1)[0].text);
-    expect(screen.queryByText(questionMother.list(3)[2].text)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = questionMother.list(4).map((one) => one.text);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

@@ -17,8 +17,11 @@ describe(FormAnswersTodayWidget, () => {
   it('shows no more than the market wants', async () => {
     mountFormAnswersToday({ options: { count: 2 } });
 
-    await screen.findAllByText(formAnswerMother.list(1)[0].from);
-    expect(screen.queryByText(formAnswerMother.list(3)[2].from)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = formAnswerMother.list(4).map((one) => one.from);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

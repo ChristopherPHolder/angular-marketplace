@@ -18,10 +18,11 @@ describe(FailedTodayWidget, () => {
   it('shows no more than the market wants', async () => {
     mountFailedToday({ options: { count: 2 } });
 
-    await screen.findAllByText(shipmentMother.list(1)[0].trackingNumber);
-    expect(
-      screen.queryByText(shipmentMother.list(3)[2].trackingNumber),
-    ).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = shipmentMother.list(4).map((one) => one.trackingNumber);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

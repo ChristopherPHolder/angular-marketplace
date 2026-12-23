@@ -17,8 +17,11 @@ describe(RequestsTodayWidget, () => {
   it('shows no more than the market wants', async () => {
     mountRequestsToday({ options: { count: 2 } });
 
-    await screen.findAllByText(apiRequestMother.list(1)[0].path);
-    expect(screen.queryByText(apiRequestMother.list(3)[2].path)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = apiRequestMother.list(4).map((one) => one.path);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

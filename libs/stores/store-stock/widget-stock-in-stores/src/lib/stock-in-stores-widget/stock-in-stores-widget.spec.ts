@@ -18,8 +18,11 @@ describe(StockInStoresWidget, () => {
   it('shows no more than the market wants', async () => {
     mountStockInStores({ options: { count: 2 } });
 
-    await screen.findAllByText(stockItemMother.list(1)[0].itemName);
-    expect(screen.queryByText(stockItemMother.list(3)[2].itemName)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = stockItemMother.list(4).map((one) => one.itemName);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

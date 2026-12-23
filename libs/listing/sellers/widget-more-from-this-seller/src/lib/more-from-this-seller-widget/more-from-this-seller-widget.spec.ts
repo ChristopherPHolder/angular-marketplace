@@ -18,8 +18,11 @@ describe(MoreFromThisSellerWidget, () => {
   it('shows no more than the market wants', async () => {
     mountMoreFromThisSeller({ options: { count: 2 } });
 
-    await screen.findAllByText(listingMother.list(1)[0].title);
-    expect(screen.queryByText(listingMother.list(3)[2].title)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = listingMother.list(4).map((one) => one.title);
+    await expect
+      .poll(() => names.filter((name) => screen.queryAllByText(name).length))
+      .toHaveLength(2);
   });
 
   it('leaves the heading to a tab around it', async () => {
