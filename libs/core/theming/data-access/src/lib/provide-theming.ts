@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { readTheme, toCss } from '@marketplace/core/theming/util';
+import { OwnReading } from './own-reading';
 
 /** The server's stylesheet and the browser's are the same element. */
 const ID = 'market-theme';
@@ -25,6 +26,7 @@ const ID = 'market-theme';
 export function provideTheming(): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideEnvironmentInitializer(() => {
+      inject(OwnReading);
       const market = inject(MarketStore);
       const element = findOrCreateStylesheet();
       const reading = computed(() => readTheme(market.configuration().theme));
