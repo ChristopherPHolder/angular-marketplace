@@ -4,12 +4,7 @@
   "sourceRoot": "libs/listing/sellers/data-access/src",
   "prefix": "listing",
   "projectType": "library",
-  "tags": [
-    "layer:area",
-    "type:data-access",
-    "scope:listing",
-    "origin:generated"
-  ],
+  "tags": ["layer:area", "type:data-access", "scope:listing"],
   "targets": {
     "build": {
       "executor": "@nx/angular:ng-packagr-lite",

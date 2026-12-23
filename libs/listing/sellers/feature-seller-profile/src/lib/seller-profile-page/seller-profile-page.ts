@@ -5,6 +5,7 @@ import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { sellerTitle } from '@marketplace/entities/seller/model';
@@ -31,6 +32,7 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-seller-profile-page',
   imports: [
     ActionsMenu,
+    Image,
     ListingCollection,
     LoadFailure,
     LoadingState,
@@ -46,6 +48,14 @@ const ACTIONS: readonly MenuAction[] = [
   ],
   templateUrl: './seller-profile-page.html',
   styles: `
+    .cover {
+      margin-block-end: calc(var(--space) * 4);
+      border-radius: var(--radius);
+      overflow: clip;
+    }
+    entity-listing-collection:not(:last-child) {
+      margin-block-end: calc(var(--space) * 8);
+    }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font: 600 1.25rem / 1.3 var(--font-heading);
@@ -57,16 +67,37 @@ export class SellerProfilePage {
 
   protected readonly id = injectRouteId();
   protected readonly seller = this.store.one(this.id);
-  private readonly around = this.store.listings(() => ({ pageSize: 4 }));
-  protected readonly others = computed(() =>
-    this.around.hasValue() ? this.around.value().items : [],
+  private readonly found = computed(() =>
+    this.seller.hasValue() ? this.seller.value() : undefined,
   );
+  private readonly chosen = this.store.listingsWith(
+    () => this.found()?.featuredIds ?? [],
+  );
+  /** What is sold since then is gone, and nobody puts things of others there. */
+  protected readonly featured = computed(() =>
+    this.chosen.hasValue()
+      ? (this.chosen.value() ?? []).filter(
+          ({ sellerId, status }) => sellerId === this.id() && status === 'live',
+        )
+      : [],
+  );
+  private readonly forSale = this.store.listings(() => {
+    const sellerId = this.id();
+    return sellerId
+      ? { filters: { sellerId, status: 'live' }, pageSize: 12 }
+      : undefined;
+  });
+  protected readonly others = computed(() => {
+    const featured = new Set(this.featured().map(({ id }) => id));
+    const all = this.forSale.hasValue() ? this.forSale.value().items : [];
+    return all.filter(({ id }) => !featured.has(id));
+  });
 
   protected readonly actions = ACTIONS;
 
   constructor() {
     describePage(() => {
-      const seller = this.seller.hasValue() ? this.seller.value() : undefined;
+      const seller = this.found();
       return {
         title: seller ? sellerTitle(seller) : 'Seller profile',
         description: seller?.about,
