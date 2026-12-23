@@ -58,6 +58,8 @@ export class DecisionForm<Value extends string = string> {
   readonly choices = input.required<readonly DecisionChoice<Value>[]>();
   readonly busy = input(false, { transform: booleanAttribute });
   readonly problem = input<string>();
+  readonly wordsLabel = input('What they will read');
+  readonly wordsHelp = input('Say what they can do about it.');
   /** Which one needs a reason right now. Set it to open it, such as with a key. */
   readonly asking = model<Value>();
   readonly decided = output<Decision<Value>>();

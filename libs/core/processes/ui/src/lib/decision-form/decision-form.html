@@ -11,10 +11,7 @@
       }
     </ds-radio>
     @if (reason()) {
-      <ds-form-field
-        [label]="'What they will read' | text"
-        [help]="'Say what they can do about it.' | text"
-      >
+      <ds-form-field [label]="wordsLabel() | text" [help]="wordsHelp() | text">
         <textarea dsTextarea rows="4" required [(value)]="words"></textarea>
       </ds-form-field>
     }
