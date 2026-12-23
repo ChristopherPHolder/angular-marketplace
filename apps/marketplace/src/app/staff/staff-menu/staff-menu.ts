@@ -18,6 +18,9 @@ import { StaffPlace } from '../staff-place';
       gap: var(--space);
       min-inline-size: 0;
     }
+    core-place-finder {
+      flex: none;
+    }
   `,
 })
 export class StaffMenu {

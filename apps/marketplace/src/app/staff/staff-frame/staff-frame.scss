@@ -22,6 +22,25 @@
   }
 }
 
+/* The way back is clear from the arrow. The name of the area needs the room. */
+@media (width < 30rem) {
+  .bar {
+    gap: calc(var(--space) * 2);
+  }
+
+  .market {
+    min-block-size: 44px;
+    min-inline-size: 32px;
+
+    span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+    }
+  }
+}
+
 /* What belongs to the person stays at the end. */
 mkt-staff-menu {
   flex: 1;

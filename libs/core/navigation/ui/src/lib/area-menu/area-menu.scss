@@ -20,4 +20,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  /* The icons stay whole when the name gets shorter. */
+  ds-icon {
+    flex: none;
+  }
 }
