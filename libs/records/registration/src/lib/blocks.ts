@@ -1806,6 +1806,30 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgets: [],
-  widgetSettings: {},
+  widgets: [
+    {
+      name: 'records/explorer/record-list',
+      label: 'Record list',
+      module: 'records/explorer',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'records/explorer/record-breakdown',
+      label: 'Record breakdown',
+      module: 'records/explorer',
+      designs: [],
+      isForStaff: false,
+    },
+  ],
+  widgetSettings: {
+    'records/explorer/record-list': () =>
+      import('@marketplace/records/explorer/widget-record-list').then(
+        (m) => m.recordListSettings,
+      ),
+    'records/explorer/record-breakdown': () =>
+      import('@marketplace/records/explorer/widget-record-breakdown').then(
+        (m) => m.recordBreakdownSettings,
+      ),
+  },
 };

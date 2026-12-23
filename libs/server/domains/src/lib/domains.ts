@@ -10324,4 +10324,13 @@ export const domains: readonly Domain[] = [
       'release-record',
     ],
   },
+  {
+    module: 'records/explorer',
+    access: 'permission',
+    view: 'records.explorer.view',
+    manage: 'records.explorer.manage',
+    isAlwaysOn: true,
+    uses: [],
+    pages: [],
+  },
 ];
