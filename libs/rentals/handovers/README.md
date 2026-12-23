@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-handover-punctuality](feature-handover-punctuality/README.md): Rent things out by the day and get them back (handovers). The "handover punctuality" page.
 - [feature-report-missing-parts](feature-report-missing-parts/README.md): Rent things out by the day and get them back (handovers). The "report missing parts" page.
 - [widget-next-pickup](widget-next-pickup/README.md): Rent things out by the day and get them back (handovers). The "next pickup" widget.
-- [widget-unsigned-handovers](widget-unsigned-handovers/README.md): Rent things out by the day and get them back (handovers). The "unsigned handovers" widget.
 - [widget-photos-missing](widget-photos-missing/README.md): Rent things out by the day and get them back (handovers). The "photos missing" widget.
 - [data-access](data-access/README.md): Rent things out by the day and get them back (handovers). Loads, keeps and changes it.
 - [testing](testing/README.md): Rent things out by the day and get them back (handovers). Fakes and sample data for tests.
