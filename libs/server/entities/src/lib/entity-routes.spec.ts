@@ -78,6 +78,24 @@ describe('entityRoutes', () => {
     expect(await listingsFor(await server.signedIn('ben'))).toBe(2);
   });
 
+  it('refuses what the market doesn’t sell, but not somebody’s draft', async () => {
+    const server = await setup({ listing });
+    const versions = server.markets.get('sneakers')?.versions;
+    versions?.save(1, { selling: { limits: { lowestPrice: 5000 } } }, 'Elif');
+    versions?.publish(2, undefined, 'Elif');
+    const ben = await server.signedIn('ben');
+    const change = (id: string, body: object) =>
+      ben.put(`${MARKET}/listings/${id}`, body);
+    const cheap = { price: { amount: 9, currency: 'EUR' } };
+
+    const refused = await change('demo:1', cheap);
+
+    expect(refused.statusCode).toBe(422);
+    expect(refused.json().message).toBe('At least 5000');
+    expect((await change('demo:1', { title: 'Fixed' })).statusCode).toBe(200);
+    expect((await change('demo:2', cheap)).statusCode).toBe(200);
+  });
+
   it('keeps a hidden category out of lists, but not from its listings', async () => {
     const hidden = { id: 'demo:1', status: 'hidden', marketId: 'demo:1' };
     const client = (await setup({ category: [hidden], listing })).visitor();

@@ -20,6 +20,7 @@ import { Visitor, requireSignedIn } from '@marketplace/server/session';
 import { EntityAccess, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
 import { withOwnMessages } from './own-messages';
+import { checkSelling } from './selling-checks';
 
 const PAGE_SIZE = 24;
 const IDS_AT_ONCE = 100;
@@ -136,6 +137,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
         openEntity(request);
       const seller = await sellerOf(data, listingIn(request.body));
       const draft = withOwnMessages(access.sign(request.body, seller), visitor);
+      if (kind === 'listing') await checkSelling(market, draft);
       const category = await data.catalogNameOf(draft['categoryId']);
       const item = await data.create(kind, draft, { ...facts, category });
       market.history.created({
@@ -169,6 +171,7 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
         visitor,
         before,
       );
+      if (kind === 'listing') await checkSelling(market, changes, before);
       const item = await data.change(kind, before.id, changes);
       market.history.changed(
         { kind, item, visitor, side: await access.sideOf(before) },

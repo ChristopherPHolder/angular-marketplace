@@ -6358,8 +6358,8 @@
       "name": "entities",
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
-      "core": ["api", "editor"],
-      "entities": ["article", "guide", "order", "payment"]
+      "core": ["api", "editor", "configuration", "selling"],
+      "entities": ["article", "guide", "listing", "order", "payment"]
     },
     {
       "name": "publishing",

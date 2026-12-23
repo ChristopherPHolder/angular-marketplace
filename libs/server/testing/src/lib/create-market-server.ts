@@ -97,6 +97,8 @@ export async function createMarketServer(
   };
   return {
     app,
+    /** They run on it, to publish something or to look inside. */
+    markets,
     visitor,
     signedIn: async (name: Name) => {
       const client = visitor();
