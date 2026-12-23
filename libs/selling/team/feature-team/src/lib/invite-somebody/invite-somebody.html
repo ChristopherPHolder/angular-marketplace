@@ -1,0 +1,60 @@
+<form (submit)="$event.preventDefault(); invite()">
+  <ds-form-field [label]="'Name' | text">
+    <input
+      dsInput
+      type="text"
+      autocomplete="off"
+      maxlength="80"
+      [(value)]="name"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Email' | text">
+    <input
+      dsInput
+      type="email"
+      autocomplete="off"
+      maxlength="254"
+      [(value)]="email"
+    />
+  </ds-form-field>
+  <ds-form-field [label]="'Role' | text">
+    <select dsSelect [(value)]="roleId">
+      @for (role of roles(); track role.id) {
+        <option [value]="role.id" [selected]="role.id === roleId()">
+          {{ role.name | text }}
+        </option>
+      }
+    </select>
+  </ds-form-field>
+  <button
+    dsButton
+    type="submit"
+    [disabled]="!isReady()"
+    [loading]="work.isBusy()"
+  >
+    {{ 'Invite' | text }}
+  </button>
+</form>
+@if (jobs().length) {
+  <ul>
+    @for (one of jobs(); track one.job.id) {
+      <li>
+        {{ one.job.label | text }}
+        @if (one.level !== 'change') {
+          <span>({{ 'only looks' | text }})</span>
+        }
+      </li>
+    }
+  </ul>
+}
+@if (work.problem(); as problem) {
+  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+}
+<div role="status">
+  @if (invited(); as email) {
+    <ds-alert tone="success">{{
+      'Done. They sign in with {email}, and choose your shop there.'
+        | text: { email }
+    }}</ds-alert>
+  }
+</div>

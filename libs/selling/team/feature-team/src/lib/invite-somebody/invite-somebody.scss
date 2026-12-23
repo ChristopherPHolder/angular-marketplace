@@ -1,0 +1,25 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: end;
+  gap: calc(var(--space) * 4);
+}
+
+button {
+  justify-self: start;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  list-style: none;
+}
