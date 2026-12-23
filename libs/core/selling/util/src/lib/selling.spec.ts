@@ -1,4 +1,4 @@
-import { arrangeSteps } from './checkout-steps';
+import { checkoutFor, paymentsFor } from './checkout-steps';
 import { feeFor, hiddenFees } from './fees';
 import { problemsWithListing } from './listing-limits';
 import { endOf, waysFor } from './ways-to-sell';
@@ -96,34 +96,53 @@ describe(problemsWithListing, () => {
   });
 });
 
-describe(arrangeSteps, () => {
-  const field = (name: string, required = false) => ({ name, required });
-  const known = [
-    { name: 'You', schema: { fields: [field('eMail', true), field('phone')] } },
-    { name: 'Payment', schema: { fields: [field('pay', true)] } },
-  ];
+describe(checkoutFor, () => {
+  const member = { isGuest: false };
+  const guest = { isGuest: true };
+  const asked = (...[rules, buyer]: Parameters<typeof checkoutFor>) =>
+    checkoutFor(rules, buyer).map(({ name, schema }) => [
+      name,
+      ...schema.fields.map((field) => field.name),
+    ]);
 
-  it('leaves the steps of the app alone until a market wants others', () => {
-    expect(arrangeSteps({}, known)).toBe(known);
+  it('asks what it usually takes, until a market wants something else', () => {
+    expect(asked({}, member).map(([name]) => name)).toEqual([
+      'Address',
+      'Delivery',
+      'Payment',
+    ]);
+    expect(asked({}, guest).at(0)).toEqual([
+      'You',
+      'eMail',
+      'fullName',
+      'phone',
+    ]);
   });
 
   it('asks in the order of the market, and never without what it takes to buy', () => {
     const steps = [
-      { name: 'Everything', asks: [{ name: 'phone', required: true }] },
+      { name: 'Pay', asks: [{ name: 'wantPay' }, { name: 'gone' }] },
       { name: 'Empty', asks: [] },
+      { name: 'You', asks: [{ name: 'phone', required: true }] },
     ];
 
-    expect(arrangeSteps({ steps }, known, ['eMail', 'pay'])).toEqual([
-      {
-        name: 'Everything',
-        schema: {
-          fields: [
-            field('phone', true),
-            field('eMail', true),
-            field('pay', true),
-          ],
-        },
-      },
+    expect(asked({ steps }, member)).toEqual([
+      ['Pay', 'wantPay'],
+      ['You', 'phone', 'fullName', 'iAgreeTerms'],
     ]);
+    expect(asked({ steps }, guest).at(1)).toContain('eMail');
+    const [pay, you] = checkoutFor({ steps }, member);
+    expect(pay.schema.fields[0].required).toBe(true);
+    expect(you.schema.fields[0].required).toBe(true);
+  });
+
+  it('lets people pay in the ways of the market', () => {
+    const rules = { payments: ['Wallet', 'Installments'] };
+
+    expect(paymentsFor(rules, member)).toHaveLength(2);
+    const [pay] = checkoutFor(rules, guest)
+      .flatMap(({ schema }) => schema.fields)
+      .filter(({ name }) => name === 'wantPay');
+    expect(pay.options).toEqual([{ value: 'Wallet', label: 'Wallet' }]);
   });
 });

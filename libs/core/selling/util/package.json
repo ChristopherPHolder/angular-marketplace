@@ -2,7 +2,8 @@
   "name": "@marketplace/core/selling/util",
   "version": "0.0.1",
   "peerDependencies": {
-    "@marketplace/core/configuration/util": "0.0.1"
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1"
   },
   "sideEffects": false,
   "private": true

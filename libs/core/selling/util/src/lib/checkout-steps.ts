@@ -1,59 +1,75 @@
+import { CheckoutRules } from '@marketplace/core/configuration/util';
+import { FormStep } from '@marketplace/core/forms/util';
 import {
-  CheckoutRules,
-  CheckoutStep,
-} from '@marketplace/core/configuration/util';
+  CHECKOUT_QUESTIONS,
+  CheckoutField,
+  PAYMENT_WAYS,
+  PaymentWay,
+  USUAL_GUEST_STEPS,
+  USUAL_STEPS,
+} from './checkout-questions';
 
-/** A question, as whoever draws the form knows it. */
-export interface KnownQuestion {
-  readonly name: string;
-  readonly required?: boolean;
+export interface Buyer {
+  /** Somebody without an account. */
+  readonly isGuest: boolean;
 }
 
-/** A step of a form, such as a `FormStep` of the core. */
-export interface KnownStep<Question extends KnownQuestion> {
-  readonly name: string;
-  readonly schema: { readonly fields: readonly Question[] };
-}
+/** How somebody can pay. A market that names none of them takes them all. */
+export const paymentsFor = (
+  { payments }: CheckoutRules,
+  { isGuest }: Buyer,
+): readonly PaymentWay[] =>
+  PAYMENT_WAYS.filter(
+    ({ value, needsAccount }) =>
+      (!payments?.length || payments.includes(value)) &&
+      !(isGuest && needsAccount),
+  );
 
 /**
- * The steps in the order of the market, with the questions it asks. Those the
- * app can't do without stay, wherever a market forgot them: in the last step.
- *
- * @param needed the names of questions without which nobody can buy
+ * The steps somebody goes through to buy, in the order of the market. What
+ * nobody can buy without stays, wherever a market forgot it: in the last step.
  */
-export function arrangeSteps<
-  Question extends KnownQuestion,
-  Step extends KnownStep<Question>,
->(
-  { steps }: Pick<CheckoutRules, 'steps'>,
-  known: readonly Step[],
-  needed: readonly string[] = [],
-): readonly Step[] {
-  const chosen = steps?.filter(({ asks }) => asks.length);
-  if (!chosen?.length) return known;
-  const questions = new Map(
-    known.flatMap(({ schema }) =>
-      schema.fields.map((field) => [field.name, field] as const),
-    ),
+export function checkoutFor(
+  rules: CheckoutRules = {},
+  buyer: Buyer,
+): readonly FormStep[] {
+  const chosen = rules.steps?.filter(({ asks }) => asks.length);
+  const usual = buyer.isGuest ? USUAL_GUEST_STEPS : USUAL_STEPS;
+  const steps = chosen?.length ? chosen : usual;
+  const asked = new Set(steps.flatMap(({ asks }) => asks.map(nameOf)));
+  const forgotten = CHECKOUT_QUESTIONS.filter(
+    ({ name, isNeeded }) => isNeeded && !asked.has(name),
   );
-  const asked = new Set(chosen.flatMap(namesIn));
-  const forgotten = needed.filter((name) => !asked.has(name));
-  return chosen
-    .map((step, index) => {
-      const isLast = index === chosen.length - 1;
-      const asks = isLast
-        ? [...step.asks, ...forgotten.map((name) => ({ name, required: true }))]
-        : step.asks;
-      const fields = asks.flatMap(({ name, required = false }) => {
-        const question = questions.get(name);
-        const isNeeded = needed.includes(name);
-        return question
-          ? [{ ...question, required: required || isNeeded }]
+  return steps
+    .map(({ name, asks }, index) => {
+      const all = index === steps.length - 1 ? [...asks, ...forgotten] : asks;
+      const fields = all.flatMap(({ name, required = false }) => {
+        const question = CHECKOUT_QUESTIONS.find((one) => one.name === name);
+        return question && (buyer.isGuest || !question.onlyGuests)
+          ? [toField(question, required, rules, buyer)]
           : [];
       });
-      return { ...known[0], name: step.name, schema: { fields } } as Step;
+      return { name, schema: { fields } };
     })
     .filter(({ schema }) => schema.fields.length);
 }
 
-const namesIn = ({ asks }: CheckoutStep) => asks.map(({ name }) => name);
+function toField(
+  { isNeeded = false, onlyGuests: _, ...field }: CheckoutField,
+  required: boolean,
+  rules: CheckoutRules,
+  buyer: Buyer,
+) {
+  return {
+    ...field,
+    required: required || isNeeded,
+    ...(field.name === 'wantPay' && {
+      options: paymentsFor(rules, buyer).map(({ value, label }) => ({
+        value,
+        label,
+      })),
+    }),
+  };
+}
+
+const nameOf = ({ name }: { readonly name: string }) => name;
