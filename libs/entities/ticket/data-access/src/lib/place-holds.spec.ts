@@ -25,7 +25,7 @@ const ticket = {
 describe(PlaceHolds, () => {
   it('asks for places and says which are gone', async () => {
     const { holds, api } = setup();
-    api.onPost('markets/orbit/place-holds', {
+    api.onPost('markets/orbit/areas/venues/place-holds', {
       holdCode: 'abc',
       tickets: [ticket, { id: 'broken' }],
       gone: ['A/1/2'],
@@ -49,7 +49,7 @@ describe(PlaceHolds, () => {
 
   it('pays for them or lets them go by their code', async () => {
     const { holds, api } = setup();
-    api.onPost('markets/orbit/place-holds/a%2Fb/tickets', {
+    api.onPost('markets/orbit/areas/venues/place-holds/a%2Fb/tickets', {
       items: [{ ...ticket, status: 'valid' }],
     });
 
@@ -60,7 +60,7 @@ describe(PlaceHolds, () => {
 
     expect(api.writes.at(-1)).toMatchObject({
       method: 'DELETE',
-      path: 'markets/orbit/place-holds/a%2Fb',
+      path: 'markets/orbit/areas/venues/place-holds/a%2Fb',
     });
   });
 });
