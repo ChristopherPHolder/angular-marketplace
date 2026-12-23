@@ -3716,7 +3716,8 @@
       "@marketplace/venues/halls/ui": ["./libs/venues/halls/ui/src/index.ts"],
       "@marketplace/venues/halls/util": [
         "./libs/venues/halls/util/src/index.ts"
-      ]
+      ],
+      "@marketplace/venues/server": ["./libs/venues/server/src/index.ts"]
     },
     "isolatedModules": true,
     "noImplicitOverride": true,

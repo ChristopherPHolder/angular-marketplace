@@ -57,7 +57,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
-| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        47 |         90 |
+| [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        48 |         90 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      51 |      19 |       141 |        256 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
@@ -70,10 +70,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        89 |        267 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |        15 |            |
-| **Total**                                                   |                      | **404** | **471** | **414** | **2,322** |  **3,481** |
+| Server                                                      |                      |         |         |         |        16 |            |
+| **Total**                                                   |                      | **404** | **471** | **414** | **2,323** |  **3,481** |
 
-These libraries import each other 28,813 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 28,830 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
@@ -84,7 +84,7 @@ These libraries import each other 28,813 times, before counting the design syste
 | `testing`     |       309 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
 | `util`        |       120 | Types and plain functions                                                        |
-| `server`      |       123 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `server`      |       124 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
