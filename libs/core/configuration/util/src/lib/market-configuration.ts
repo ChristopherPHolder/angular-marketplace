@@ -24,7 +24,7 @@ export interface MarketConfiguration {
    * What people here own and buy for, such as their bike or their garden, and
    * what they can say about it. Parts and care are compared with that.
    */
-  readonly things?: Readonly<Record<string, ListingType>>;
+  readonly things?: Readonly<Record<string, OwnedKind>>;
   readonly navigation: readonly NavigationItem[];
   readonly frame: string;
   /** Those of the frame above. What it doesn't know is left out. */
@@ -96,6 +96,15 @@ export interface ListingType {
   readonly attributes: readonly AttributeDefinition[];
   /** What only listings of this kind show on their page, next to what the market put there. */
   readonly slots?: Slots;
+}
+
+/** Something people own and buy for, such as their bike. */
+export interface OwnedKind extends Omit<ListingType, 'slots'> {
+  /**
+   * The kinds of listing it is compared with, such as `tyre`. Missing means all
+   * of them. Both are compared by the questions that have the same name.
+   */
+  readonly goesWith?: readonly string[];
 }
 
 export interface AttributeDefinition {
