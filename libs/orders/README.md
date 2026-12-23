@@ -1,0 +1,82 @@
+# orders
+
+One library with these parts. Import each by its own path, such as `@marketplace/orders/overview/util`.
+
+- [overview/util](overview/util/README.md): Everything after paying (overview). Types and plain functions.
+- [overview/feature-shell](overview/feature-shell/README.md): Everything after paying (overview). The routes.
+- [overview/feature-my-purchases](overview/feature-my-purchases/README.md): Everything after paying (overview). The "my purchases" page.
+- [overview/widget-waiting-for-you](overview/widget-waiting-for-you/README.md): Everything after paying (overview). The "waiting for you" widget.
+- [overview/widget-spending-summary](overview/widget-spending-summary/README.md): Everything after paying (overview). The "spending summary" widget.
+- [overview/ui](overview/ui/README.md): Everything after paying (overview). How it looks.
+- [overview/data-access](overview/data-access/README.md): Everything after paying (overview). Loads, keeps and changes it.
+- [overview/testing](overview/testing/README.md): Everything after paying (overview). Fakes and sample data for tests.
+- [protection/feature-shell](protection/feature-shell/README.md): Everything after paying (protection). The routes.
+- [protection/feature-buyer-protection](protection/feature-buyer-protection/README.md): Everything after paying (protection). The "buyer protection" page.
+- [protection/widget-protection-badge](protection/widget-protection-badge/README.md): Everything after paying (protection). The "protection badge" widget.
+- [protection/data-access](protection/data-access/README.md): Everything after paying (protection). Loads, keeps and changes it.
+- [protection/testing](protection/testing/README.md): Everything after paying (protection). Fakes and sample data for tests.
+- [history/util](history/util/README.md): Everything after paying (history). Types and plain functions.
+- [history/feature-shell](history/feature-shell/README.md): Everything after paying (history). The routes.
+- [history/feature-orders](history/feature-orders/README.md): Everything after paying (history). The "orders" page.
+- [history/feature-order](history/feature-order/README.md): Everything after paying (history). The "order" page.
+- [history/feature-buy-again](history/feature-buy-again/README.md): Everything after paying (history). The "buy again" page.
+- [history/widget-latest-order](history/widget-latest-order/README.md): Everything after paying (history). The "latest order" widget.
+- [history/ui](history/ui/README.md): Everything after paying (history). How it looks.
+- [history/data-access](history/data-access/README.md): Everything after paying (history). Loads, keeps and changes it.
+- [history/testing](history/testing/README.md): Everything after paying (history). Fakes and sample data for tests.
+- [delivery/util](delivery/util/README.md): Everything after paying (delivery). Types and plain functions.
+- [delivery/feature-shell](delivery/feature-shell/README.md): Everything after paying (delivery). The routes.
+- [delivery/feature-track-delivery](delivery/feature-track-delivery/README.md): Everything after paying (delivery). The "track delivery" page.
+- [delivery/feature-delivery-preferences](delivery/feature-delivery-preferences/README.md): Everything after paying (delivery). The "delivery preferences" page.
+- [delivery/widget-delivery-estimate](delivery/widget-delivery-estimate/README.md): Everything after paying (delivery). The "delivery estimate" widget.
+- [delivery/widget-pickup-points](delivery/widget-pickup-points/README.md): Everything after paying (delivery). The "pickup points" widget.
+- [delivery/data-access](delivery/data-access/README.md): Everything after paying (delivery). Loads, keeps and changes it.
+- [delivery/testing](delivery/testing/README.md): Everything after paying (delivery). Fakes and sample data for tests.
+- [returns/util](returns/util/README.md): Everything after paying (returns). Types and plain functions.
+- [returns/feature-shell](returns/feature-shell/README.md): Everything after paying (returns). The routes.
+- [returns/feature-start-a-return](returns/feature-start-a-return/README.md): Everything after paying (returns). The "start a return" page.
+- [returns/feature-return-label](returns/feature-return-label/README.md): Everything after paying (returns). The "return label" page.
+- [returns/widget-return-eligibility](returns/widget-return-eligibility/README.md): Everything after paying (returns). The "return eligibility" widget.
+- [returns/data-access](returns/data-access/README.md): Everything after paying (returns). Loads, keeps and changes it.
+- [returns/testing](returns/testing/README.md): Everything after paying (returns). Fakes and sample data for tests.
+- [refunds/util](refunds/util/README.md): Everything after paying (refunds). Types and plain functions.
+- [refunds/feature-shell](refunds/feature-shell/README.md): Everything after paying (refunds). The routes.
+- [refunds/feature-refunds](refunds/feature-refunds/README.md): Everything after paying (refunds). The "refunds" page.
+- [refunds/feature-refund](refunds/feature-refund/README.md): Everything after paying (refunds). The "refund" page.
+- [refunds/widget-refund-status](refunds/widget-refund-status/README.md): Everything after paying (refunds). The "refund status" widget.
+- [refunds/data-access](refunds/data-access/README.md): Everything after paying (refunds). Loads, keeps and changes it.
+- [refunds/testing](refunds/testing/README.md): Everything after paying (refunds). Fakes and sample data for tests.
+- [claims/util](claims/util/README.md): Everything after paying (claims). Types and plain functions.
+- [claims/feature-shell](claims/feature-shell/README.md): Everything after paying (claims). The routes.
+- [claims/feature-claims](claims/feature-claims/README.md): Everything after paying (claims). The "claims" page.
+- [claims/feature-open-a-claim](claims/feature-open-a-claim/README.md): Everything after paying (claims). The "open a claim" page.
+- [claims/feature-claim](claims/feature-claim/README.md): Everything after paying (claims). The "claim" page.
+- [claims/widget-claim-status](claims/widget-claim-status/README.md): Everything after paying (claims). The "claim status" widget.
+- [claims/ui](claims/ui/README.md): Everything after paying (claims). How it looks.
+- [claims/data-access](claims/data-access/README.md): Everything after paying (claims). Loads, keeps and changes it.
+- [claims/testing](claims/testing/README.md): Everything after paying (claims). Fakes and sample data for tests.
+- [cancellations/feature-shell](cancellations/feature-shell/README.md): Everything after paying (cancellations). The routes.
+- [cancellations/feature-cancel-an-order](cancellations/feature-cancel-an-order/README.md): Everything after paying (cancellations). The "cancel an order" page.
+- [cancellations/widget-cancel-button](cancellations/widget-cancel-button/README.md): Everything after paying (cancellations). The "cancel button" widget.
+- [cancellations/data-access](cancellations/data-access/README.md): Everything after paying (cancellations). Loads, keeps and changes it.
+- [cancellations/testing](cancellations/testing/README.md): Everything after paying (cancellations). Fakes and sample data for tests.
+- [invoices/util](invoices/util/README.md): Everything after paying (invoices). Types and plain functions.
+- [invoices/feature-shell](invoices/feature-shell/README.md): Everything after paying (invoices). The routes.
+- [invoices/feature-invoices](invoices/feature-invoices/README.md): Everything after paying (invoices). The "invoices" page.
+- [invoices/feature-invoice](invoices/feature-invoice/README.md): Everything after paying (invoices). The "invoice" page.
+- [invoices/data-access](invoices/data-access/README.md): Everything after paying (invoices). Loads, keeps and changes it.
+- [invoices/testing](invoices/testing/README.md): Everything after paying (invoices). Fakes and sample data for tests.
+- [handover/util](handover/util/README.md): Everything after paying (handover). Types and plain functions.
+- [handover/feature-shell](handover/feature-shell/README.md): Everything after paying (handover). The routes.
+- [handover/feature-handover-checklist](handover/feature-handover-checklist/README.md): Everything after paying (handover). The "handover checklist" page.
+- [handover/feature-transfer-of-ownership](handover/feature-transfer-of-ownership/README.md): Everything after paying (handover). The "transfer of ownership" page.
+- [handover/widget-handover-status](handover/widget-handover-status/README.md): Everything after paying (handover). The "handover status" widget.
+- [handover/data-access](handover/data-access/README.md): Everything after paying (handover). Loads, keeps and changes it.
+- [handover/testing](handover/testing/README.md): Everything after paying (handover). Fakes and sample data for tests.
+- [warranties/util](warranties/util/README.md): Everything after paying (warranties). Types and plain functions.
+- [warranties/feature-shell](warranties/feature-shell/README.md): Everything after paying (warranties). The routes.
+- [warranties/feature-warranties](warranties/feature-warranties/README.md): Everything after paying (warranties). The "warranties" page.
+- [warranties/widget-warranty-status](warranties/widget-warranty-status/README.md): Everything after paying (warranties). The "warranty status" widget.
+- [warranties/data-access](warranties/data-access/README.md): Everything after paying (warranties). Loads, keeps and changes it.
+- [warranties/testing](warranties/testing/README.md): Everything after paying (warranties). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -8,6 +8,7 @@ import {
   findProblems,
   isAlwaysOn,
   map,
+  packageOf,
   planLibraries,
   wholeMap,
 } from './libraries.mjs';
@@ -22,6 +23,11 @@ if (problems.length) {
 const all = [...libraries.values()];
 const count = (test) => all.filter(test).length;
 const under = (folder) => count(({ path }) => path.startsWith(`${folder}/`));
+/** In how many projects of Nx these parts are. */
+const projectsOf = (parts) =>
+  new Set(parts.map(({ path }) => packageOf(path))).size;
+const projectsUnder = (folder) =>
+  projectsOf(all.filter(({ path }) => path.startsWith(`${folder}/`)));
 const number = (value) => value.toLocaleString('en');
 const sum = (list, value) => list.reduce((total, x) => total + value(x), 0);
 const title = (name) => name[0].toUpperCase() + name.slice(1);
@@ -75,7 +81,7 @@ await write(
   `
 # The map
 
-This is the plan the libraries are generated from. A library whose folder is missing in \`libs\` isn't built yet. What we thought of but don't build for now is in [Later](later.md).
+This is the plan the libraries are generated from. An area is one library with many [parts](architecture.md#libraries-and-their-parts), and the plan describes every part. One whose folder is missing in \`libs\` isn't built yet. What we thought of but don't build for now is in [Later](later.md).
 
 One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 
@@ -113,36 +119,36 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece | Part of | Domains | Pages | Widgets | Libraries | Components |
-| --- | --- | --: | --: | --: | --: | --: |
+| Piece | Part of | Domains | Pages | Widgets | Libraries | Parts | Components |
+| --- | --- | --: | --: | --: | --: | --: | --: |
 ${map.areas
   .map(
     ({ name, group, domains: own }) =>
-      `| [\`${name}\`](#${name}) | ${ACTIVITIES[group]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${under(name)} | ${number(componentsUnder(name))} |`,
+      `| [\`${name}\`](#${name}) | ${ACTIVITIES[group]} | ${own.length} | ${sum(own, (d) => d.pages.length)} | ${sum(own, (d) => d.widgets.length)} | ${projectsUnder(name)} | ${under(name)} | ${number(componentsUnder(name))} |`,
   )
   .join('\n')}
-| [Entities](connections.md#entities) | | ${map.entities.length} | | | ${under('entities')} | ${componentsUnder('entities')} |
-| [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${under('sources')} | |
-| [Core](core.md) | | ${map.core.length} | | | ${under('core')} | ${componentsUnder('core')} |
-| [Fields](components.md#fields) | | ${map.fields.types.length} | | | ${under('fields')} | ${componentsUnder('fields')} |
-| [Layouts](layouts.md) | | ${map.layouts.length} | | | ${under('layouts')} | ${componentsUnder('layouts')} |
-| [Interactions](layouts.md#interactions) | | | | | ${under('interactions')} | |
-| Design system | | | | | ${under('design-system')} | ${componentsUnder('design-system')} |
-| Toolkit | | | | | ${under('toolkit')} | |
-| Shell | | | | | ${under('shell')} | ${componentsUnder('shell')} |
-| Server | | | | | ${count(({ layer }) => layer === 'server')} | |
-| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
+| [Entities](connections.md#entities) | | ${map.entities.length} | | | ${projectsUnder('entities')} | ${under('entities')} | ${componentsUnder('entities')} |
+| [Sources](white-label.md#sources-where-the-data-comes-from) | | ${map.sources.length} | | | ${projectsUnder('sources')} | ${under('sources')} | |
+| [Core](core.md) | | ${map.core.length} | | | ${projectsUnder('core')} | ${under('core')} | ${componentsUnder('core')} |
+| [Fields](components.md#fields) | | ${map.fields.types.length} | | | ${projectsUnder('fields')} | ${under('fields')} | ${componentsUnder('fields')} |
+| [Layouts](layouts.md) | | ${map.layouts.length} | | | ${projectsUnder('layouts')} | ${under('layouts')} | ${componentsUnder('layouts')} |
+| [Interactions](layouts.md#interactions) | | | | | ${projectsUnder('interactions')} | ${under('interactions')} | |
+| Design system | | | | | ${projectsUnder('design-system')} | ${under('design-system')} | ${componentsUnder('design-system')} |
+| Toolkit | | | | | ${projectsUnder('toolkit')} | ${under('toolkit')} | |
+| Shell | | | | | ${projectsUnder('shell')} | ${under('shell')} | ${componentsUnder('shell')} |
+| Server | | | | | ${projectsUnder('server')} | ${under('server')} | |
+| **Total** | | **${domains + map.entities.length + map.sources.length + map.core.length + map.fields.types.length + map.layouts.length}** | **${pages}** | **${widgets}** | **${projectsOf(all)}** | **${number(libraries.size)}** | **${number(componentsIn(all))}** |
 
-These libraries import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+The parts import each other ${number(imports)} times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
-| Type | Libraries | Holds |
+| Type | Parts | Holds |
 | --- | --: | --- |
 ${[
   ['feature', 'A page opened by a route, or a few that always change together'],
   ['widget', 'A self-contained piece that a layout can place on any page'],
   ['ui', 'Presentational components'],
   ['data-access', 'State and API calls'],
-  ['testing', 'Fakes and sample data for the tests of other libraries'],
+  ['testing', 'Fakes and sample data for the tests of other parts'],
   ['shell', "A domain's routes, and how the app gives them an address"],
   ['registration', 'The names of what an area has, and where to load it'],
   ['util', 'Types and plain functions'],
@@ -160,7 +166,7 @@ ${[
 
 ## Inside a domain
 
-Folders follow \`libs/<area>/<domain>/<library>\`:
+Folders follow \`libs/<area>/<domain>/<part>\`:
 
 ${chart(`
 flowchart TB
@@ -390,7 +396,7 @@ ${map.entities
 
 ## What a change reaches
 
-How many of the ${number(libraries.size)} libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what \`nx affected\` would rebuild and retest.
+How many of the ${number(libraries.size)} parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. \`nx affected\` goes by whole libraries, so it tests more than that.
 
 | Library | Depended on by |
 | --- | --: |
@@ -651,7 +657,7 @@ ${map.presets.map(({ name, like }) => `| ${title(name)} | ${title(like)} |`).joi
 );
 
 console.log(
-  `${number(libraries.size)} libraries, ${number(componentsIn(all))} components, ${number(imports)} imports, no problems.`,
+  `${projectsOf(all)} libraries with ${number(libraries.size)} parts, ${number(componentsIn(all))} components, ${number(imports)} imports, no problems.`,
 );
 
 function describeArea(area) {

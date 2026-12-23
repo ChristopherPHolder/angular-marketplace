@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/sources/media-host",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/media": "0.0.1",
+    "@marketplace/entities/media-asset": "0.0.1",
+    "@marketplace/sources/made-up": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

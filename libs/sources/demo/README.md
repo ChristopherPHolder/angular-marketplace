@@ -1,0 +1,63 @@
+# sources-demo
+
+One library with these parts. Import each by its own path, such as `@marketplace/sources/demo/connection`.
+
+- [connection](connection/README.md): Talks to: Made-up data, so everything runs without an account anywhere.
+- [user](user/README.md): Provides user from demo. Runs on the server only.
+- [address](address/README.md): Provides address from demo. Runs on the server only.
+- [metric](metric/README.md): Provides metric from demo. Runs on the server only.
+- [media-asset](media-asset/README.md): Provides media asset from demo. Runs on the server only.
+- [client](client/README.md): Provides client from demo. Runs on the server only.
+- [market](market/README.md): Provides market from demo. Runs on the server only.
+- [category](category/README.md): Provides category from demo. Runs on the server only.
+- [seller](seller/README.md): Provides seller from demo. Runs on the server only.
+- [listing](listing/README.md): Provides listing from demo. Runs on the server only.
+- [collection](collection/README.md): Provides collection from demo. Runs on the server only.
+- [guide](guide/README.md): Provides guide from demo. Runs on the server only.
+- [review](review/README.md): Provides review from demo. Runs on the server only.
+- [question](question/README.md): Provides question from demo. Runs on the server only.
+- [booking](booking/README.md): Provides booking from demo. Runs on the server only.
+- [offer](offer/README.md): Provides offer from demo. Runs on the server only.
+- [bid](bid/README.md): Provides bid from demo. Runs on the server only.
+- [order](order/README.md): Provides order from demo. Runs on the server only.
+- [shipment](shipment/README.md): Provides shipment from demo. Runs on the server only.
+- [payment](payment/README.md): Provides payment from demo. Runs on the server only.
+- [payout](payout/README.md): Provides payout from demo. Runs on the server only.
+- [invoice](invoice/README.md): Provides invoice from demo. Runs on the server only.
+- [claim](claim/README.md): Provides claim from demo. Runs on the server only.
+- [promotion](promotion/README.md): Provides promotion from demo. Runs on the server only.
+- [campaign](campaign/README.md): Provides campaign from demo. Runs on the server only.
+- [conversation](conversation/README.md): Provides conversation from demo. Runs on the server only.
+- [notification](notification/README.md): Provides notification from demo. Runs on the server only.
+- [abuse-report](abuse-report/README.md): Provides abuse report from demo. Runs on the server only.
+- [case](case/README.md): Provides case from demo. Runs on the server only.
+- [source-connection](source-connection/README.md): Provides source connection from demo. Runs on the server only.
+- [quote](quote/README.md): Provides quote from demo. Runs on the server only.
+- [localization](localization/README.md): Provides localization from demo. Runs on the server only.
+- [search](search/README.md): Provides search from demo. Runs on the server only.
+- [media](media/README.md): Provides media from demo. Runs on the server only.
+- [maps](maps/README.md): Provides maps from demo. Runs on the server only.
+- [notifications](notifications/README.md): Provides notifications from demo. Runs on the server only.
+- [authentication](authentication/README.md): Provides authentication from demo. Runs on the server only.
+- [task](task/README.md): Provides task from demo. Runs on the server only.
+- [item](item/README.md): Provides item from demo. Runs on the server only.
+- [segment](segment/README.md): Provides segment from demo. Runs on the server only.
+- [store](store/README.md): Provides store from demo. Runs on the server only.
+- [article](article/README.md): Provides article from demo. Runs on the server only.
+- [message-template](message-template/README.md): Provides message template from demo. Runs on the server only.
+- [form](form/README.md): Provides form from demo. Runs on the server only.
+- [form-answer](form-answer/README.md): Provides form answer from demo. Runs on the server only.
+- [job](job/README.md): Provides job from demo. Runs on the server only.
+- [job-application](job-application/README.md): Provides job application from demo. Runs on the server only.
+- [app](app/README.md): Provides app from demo. Runs on the server only.
+- [workflow](workflow/README.md): Provides workflow from demo. Runs on the server only.
+- [workflow-run](workflow-run/README.md): Provides workflow run from demo. Runs on the server only.
+- [installed-app](installed-app/README.md): Provides installed app from demo. Runs on the server only.
+- [api-key](api-key/README.md): Provides api key from demo. Runs on the server only.
+- [webhook](webhook/README.md): Provides webhook from demo. Runs on the server only.
+- [webhook-delivery](webhook-delivery/README.md): Provides webhook delivery from demo. Runs on the server only.
+- [api-request](api-request/README.md): Provides api request from demo. Runs on the server only.
+- [venue](venue/README.md): Provides venue from demo. Runs on the server only.
+- [venue-event](venue-event/README.md): Provides venue event from demo. Runs on the server only.
+- [season](season/README.md): Provides season from demo. Runs on the server only.
+- [ticket](ticket/README.md): Provides ticket from demo. Runs on the server only.

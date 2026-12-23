@@ -4,7 +4,7 @@
  *   npm run measure                          everything, once
  *   npm run measure -- build serve           only these
  *   npm run measure -- --parallel=8 --runs=3
- *   npm run measure -- build --edits=button,kanban   only the edits with these words
+ *   npm run measure -- incremental --edits=button    only the edits with these words
  *
  * It empties every cache and edits files (and puts them back), so run it in a
  * clone of its own, with nothing else running. The results go to `tmp/measure`.
@@ -86,34 +86,34 @@ const scenarios = {
   lint: () => coldThenCached('lint'),
   test: () => coldThenCached('test'),
   async build() {
-    await coldThenCached('build');
-    for (const [name, file] of Object.entries(EDITS)) {
-      if (editsWith && !editsWith.some((word) => name.includes(word))) continue;
-      const time = await edited(
-        file,
-        (code) => `${code}\n// measured\n`,
-        () => runMany('build'),
+    const build = () => nx('build', 'marketplace', '--outputStyle=static');
+    reset();
+    nx('show', 'projects');
+    record('build', 'nothing cached', build());
+    record('build', 'everything cached', build());
+    record('build', 'after editing a button', await edited('a button', build));
+  },
+  async incremental() {
+    const build = () =>
+      nx(
+        'build-incremental',
+        'marketplace',
+        `--parallel=${parallel}`,
+        '--outputStyle=static',
       );
-      record('build', `after editing ${name}`, time);
+    reset();
+    nx('show', 'projects');
+    record('incremental', 'nothing cached', build());
+    record('incremental', 'everything cached', build());
+    for (const name of Object.keys(EDITS)) {
+      if (editsWith && !editsWith.some((word) => name.includes(word))) continue;
+      record('incremental', `after editing ${name}`, await edited(name, build));
     }
   },
-  source() {
-    const app = (...rest) =>
-      nx(
-        'build',
-        'marketplace',
-        '--excludeTaskDependencies',
-        '--skipNxCache',
-        ...rest,
-      );
-    nx('run-many', '-t', 'build', `--parallel=${parallel}`);
-    record('app only', 'against built libraries', app());
-    record('app only', 'from source', app('--buildLibsFromSource=true'));
-  },
   async serve() {
+    await serve('source', 'serve');
     nx('run-many', '-t', 'build', `--parallel=${parallel}`);
-    await serve('built libraries', []);
-    await serve('source', ['--configuration=source']);
+    await serve('built libraries', 'serve-incremental');
   },
 };
 
@@ -157,13 +157,11 @@ function reset() {
   }
 }
 
-/** Changes a file, does something and puts the file back, whatever happens. */
-async function edited(file, change, action) {
-  const path = join(root, file);
+/** Makes one of the edits, does something and puts the file back, whatever happens. */
+async function edited(name, action) {
+  const path = join(root, EDITS[name]);
   const original = readFileSync(path, 'utf8');
-  const changed = change(original);
-  if (changed === original) fail(`The edit doesn't change ${file} any more.`);
-  writeFileSync(path, changed);
+  writeFileSync(path, `${original}\n// measured\n`);
   try {
     return await action();
   } finally {
@@ -171,9 +169,9 @@ async function edited(file, change, action) {
   }
 }
 
-async function serve(from, options) {
+async function serve(from, target) {
   const start = performance.now();
-  const server = spawn('npx', ['nx', 'serve', 'marketplace', ...options], {
+  const server = spawn('npx', ['nx', target, 'marketplace'], {
     cwd: root,
     env,
     stdio: 'ignore',
@@ -260,7 +258,9 @@ function run(command, options) {
 }
 
 function record(what, when, { seconds, output = '' }) {
-  const [, cached, tasks] = /Cache:\s+(\d+)\/(\d+) hit/.exec(output) ?? [];
+  // Nx can run inside Nx. The last summary is about everything.
+  const [, cached, tasks] =
+    [...output.matchAll(/Cache:\s+(\d+)\/(\d+) hit/g)].at(-1) ?? [];
   const result = {
     what,
     when,

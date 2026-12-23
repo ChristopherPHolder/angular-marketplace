@@ -1,0 +1,15 @@
+{
+  "name": "@marketplace/layouts",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/layout": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/motion": "0.0.1",
+    "@marketplace/design-system": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

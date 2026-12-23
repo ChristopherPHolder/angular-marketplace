@@ -32,8 +32,16 @@ Arrows are imports. A layer may import itself and every layer below it, never on
 | `core`          | `libs/fields`, `libs/layouts`, `libs/interactions` | Pieces a market picks from: kinds of input, [layouts and behavior](layouts.md)                        |
 | `design-system` | `libs/design-system/<component>`                   | How things look. No markets, no translations: it takes every text as an input                         |
 | `toolkit`       | `libs/toolkit/<name>`                              | Small helpers without any look: money, dates, ids                                                     |
-| `server`        | `libs/server/<name>`, `libs/<area>/server`         | What only the server may know or decide. The browser asks it over HTTP and never imports it           |
+| `server`        | `libs/server/<name>`, `libs/server/areas/<area>`   | What only the server may know or decide. The browser asks it over HTTP and never imports it           |
 | `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits                   |
+
+## Libraries and their parts
+
+**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is built, tested and linted in one go.
+
+**A library has parts**, in folders by domain and then by type, page or widget. Each part has an entry point of its own and is imported by its own path: `@marketplace/purchase/bag/data-access`. So a widget still loads on its own, and a part's `src/index.ts` is all the others see of it. [Decision 28](decisions/0028-one-library-per-area.md) has the reasons and the numbers.
+
+The rules below are about parts, wherever they are.
 
 ## The app and its shell
 
@@ -69,7 +77,7 @@ An order page shows a review form, but `orders` can't import `listing`. There ar
 
 ## Server code of an area
 
-Most areas need none: the server already reads and writes every entity, with [rules](access.md) for who may. An area gets a library `libs/<area>/server` when something has to be decided where nobody can change it, such as running a workflow, checking a key or selling a seat only once.
+Most areas need none: the server already reads and writes every entity, with [rules](access.md) for who may. An area gets a part `libs/server/areas/<area>` when something has to be decided where nobody can change it, such as running a workflow, checking a key or selling a seat only once.
 
 It holds one Fastify plugin, named after the area:
 
@@ -89,7 +97,7 @@ export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
 };
 ```
 
-- **To add one**, write `"server": {}` next to the area's name in [`map.json`](../tools/map/map.json) and run `npm run libraries -- <area>/server`. That creates the files and adds the plugin to the list the server registers. More of the core goes into `"server": { "core": ["documents"] }`.
+- **To add one**, write `"server": {}` next to the area's name in [`map.json`](../tools/map/map.json) and run `npm run libraries -- server/areas/<area>`. That creates the files and adds the plugin to the list the server registers. More of the core goes into `"server": { "core": ["documents"] }`.
 - **Its address** is `/api/markets/<market>/areas/<area>/…`.
 - **`request.visitor`** is who is asking, from their session. `requireSignedIn`, `requirePermission` and `can` come from `server/session`. Check in `onRequest`, before the body is read.
 - **`marketOf(request)`** has the market's configuration, its data and its audit log. The data comes unchecked: the route decides what this person may see of it. The same goes for writing: `data.create` and `data.change` ask who did it, for the history and the messages to others, and not whether they may.
@@ -101,11 +109,11 @@ export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
 - **Rules that both sides need** go into `<area>/<domain>/util` as plain functions.
 - **Tests** ask it over HTTP: `createPluginServer(plugin, { items })` from `server/testing`.
 
-[`insights/server`](../libs/insights/server/src/lib/insights-server.ts) is a small example with all of it.
+[`server/areas/insights`](../libs/server/areas/insights/src/lib/insights-server.ts) is a small example with all of it.
 
 ## The server's own parts
 
-What every area needs from the server is in `libs/server/<name>`, one library for each job. The [map](map.md) lists them with their purpose. They build on each other in this order:
+What every area needs from the server is in `libs/server/<name>`, one part for each job. The [map](map.md) lists them with their purpose. They build on each other in this order:
 
 1. `http`, `session` and `sources`: how requests are answered, who sends them, and where data comes from.
 2. `open-market`: a market that is running, with its data, its history and its audit log. Every request below `/markets/<market>` has it as `request.market`.
@@ -157,13 +165,12 @@ Each area says what it has in `libs/<area>/registration`: its pages, widgets and
 
 Every library carries tags in its `project.json`, and ESLint checks each import against all of them:
 
-| Tag          | Example            | Checks                                                                                            |
-| ------------ | ------------------ | ------------------------------------------------------------------------------------------------- |
-| `layer:`     | `layer:area`       | Only downward                                                                                     |
-| `scope:`     | `scope:listing`    | Areas don't import each other. `scope:server` are the server's own parts, which know no area      |
-| `type:`      | `type:feature`     | The table above                                                                                   |
-| `mechanism:` | `mechanism:media`  | The part of the core. Only `account` and the server's own parts may use `authentication`          |
-| `origin:`    | `origin:generated` | Nothing. It says [the generator](../tools/generate/README.md) wrote the code and may overwrite it |
+| Tag          | Example           | Checks                                                                                       |
+| ------------ | ----------------- | -------------------------------------------------------------------------------------------- |
+| `layer:`     | `layer:area`      | Only downward                                                                                |
+| `scope:`     | `scope:listing`   | Areas don't import each other. `scope:server` are the server's own parts, which know no area |
+| `type:`      | `type:feature`    | The table above                                                                              |
+| `mechanism:` | `mechanism:media` | The part of the core. Only `account` and the server's own parts may use `authentication`     |
 
 The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs). `nx lint` also fails on:
 
@@ -177,33 +184,44 @@ That no code of the server ends up in what visitors download is also checked aft
 
 `npm run libraries -- --check` is stricter: the import also has to be [in the plan](map.md). It is how we know that the plan and the code still agree.
 
-A library's public API is its `src/index.ts`. Everything else is private to it.
+**ESLint only sees libraries.** What the parts of one library use of each other is checked by `npm run libraries`, with the same rules and the plan. CI runs both.
 
-## Adding a library
+## Adding something
 
-Add it to [`tools/map/map.json`](../tools/map/map.json), then run:
+Almost everything new is a part of a library that exists. Describe it in [`tools/map/map.json`](../tools/map/map.json), then run:
 
 ```sh
 npm run map                               # check the plan and rewrite its docs
 npm run libraries -- listing/questions    # create the files around the code
 ```
 
-Don't use Nx's own generator here: it doesn't know the tags or the plan. [Building a library](building.md) covers what goes inside.
+| What is new                                           | Where it goes                      | A new library?                          |
+| ----------------------------------------------------- | ---------------------------------- | --------------------------------------- |
+| A page, a widget, a store, a helper                   | A part of its domain               | No                                      |
+| A domain, such as gift cards                          | A folder in its area               | No. Yes in an area with `"split": true` |
+| What an area decides on the server                    | `server/areas/<area>`              | No                                      |
+| A design system component, a kind of field, a layout  | A part of that library             | No                                      |
+| An area                                               | `libs/<area>`                      | **Yes**                                 |
+| An entity, a mechanism of the core, an outside system | `libs/entities/<entity>` and so on | **Yes**                                 |
 
-## When to split a library
+The scripts know this rule from the plan and create the right files. Don't use Nx's own generator here: it doesn't know the tags or the plan. [Building a library](building.md) covers what goes inside.
 
-There is no right number of libraries. Split when different people own the parts, when unrelated tests keep running, or when visitors shouldn't download both at once. Keep together what always changes together: a list and its detail page can share a feature library, with [one line in the plan](decisions/0026-the-app-is-a-shell.md#pages-that-change-together).
+## When to split
 
-Don't prepare a library for later. `npm run libraries -- --check` fails for one that nobody uses.
+**A library**, when it is too large for one team or takes too long to build and test: `"split": true` makes an area one library per domain. `npm run libraries` says when, at 20,000 lines, and CI fails until it is done. More libraries aren't faster by themselves, because each one starts all the tools again.
+
+**A part**, when visitors shouldn't download both halves at once, or when one half is for others and the rest is private. Keep together what always changes together: a list and its detail page can share a feature, with [one line in the plan](decisions/0026-the-app-is-a-shell.md#pages-that-change-together).
+
+Don't prepare anything for later. `npm run libraries -- --check` fails for a part that nobody uses.
 
 ## What Nx advises, and where we differ
 
 We follow it in most things: folders by business domain and not by type, a shell per domain, thin apps, tags for scope and type, and [a tag of its own for server code](https://nx.dev/docs/guides/enforce-module-boundaries/tag-multiple-dimensions).
 
-| Nx says                                                                                                                                                                                          | What we do                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | **We differ.** The design system has a library per component, because this repo measures what incremental builds do with many small libraries                   |
-| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | **We test it.** Every library can be built on its own, and the app can also be [built from source](builds.md#building-from-source), so that we can compare both |
-| "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)         |
-| "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                      |
-| "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it since pages can share a library. We still split [finer than most teams would](decisions/0013-size.md)                                              |
+| Nx says                                                                                                                                                                                          | What we do                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | We follow it since we measured what it costs: [decision 28](decisions/0028-one-library-per-area.md). The whole design system is one library, and so is an area |
+| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | They are right, so building from source is [our default](builds.md).                                                                                           |
+| "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)        |
+| "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                     |
+| "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it: an area is one library                                                                                                                           |

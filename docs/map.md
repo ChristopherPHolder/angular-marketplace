@@ -1,6 +1,6 @@
 # The map
 
-This is the plan the libraries are generated from. A library whose folder is missing in `libs` isn't built yet. What we thought of but don't build for now is in [Later](later.md).
+This is the plan the libraries are generated from. An area is one library with many [parts](architecture.md#libraries-and-their-parts), and the plan describes every part. One whose folder is missing in `libs` isn't built yet. What we thought of but don't build for now is in [Later](later.md).
 
 One app that can become any marketplace and sell anything: sneakers, homes, concert tickets, groceries, tractors, or all of them at once. The backend sends a configuration that says what is sold, how it looks, which features exist and where the data comes from. Such a configuration is called a **market**.
 
@@ -35,56 +35,56 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 ## How big it is
 
-| Piece                                                       | Part of             | Domains |   Pages | Widgets | Libraries | Components |
-| ----------------------------------------------------------- | ------------------- | ------: | ------: | ------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying              |      10 |      16 |      20 |        67 |        109 |
-| [`search`](#search)                                         | Buying              |      11 |      13 |      28 |        74 |         96 |
-| [`listing`](#listing)                                       | Buying              |      12 |      14 |      30 |        79 |        116 |
-| [`purchase`](#purchase)                                     | Buying              |      12 |      20 |      22 |        81 |        116 |
-| [`orders`](#orders)                                         | Buying              |      11 |      20 |      12 |        79 |        104 |
-| [`selling`](#selling)                                       | Selling             |      13 |      27 |      16 |       101 |        148 |
-| [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        68 |         60 |
-| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        65 |         94 |
-| [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        52 |         89 |
-| [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |        67 |         70 |
-| [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        58 |         73 |
-| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |        31 |         54 |
-| [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |        54 |         55 |
-| [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |        19 |         29 |
-| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |        36 |         57 |
-| [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        90 |        207 |
-| [`analytics`](#analytics)                                   | Running a market    |       7 |       8 |       0 |         8 |          0 |
-| [`operations`](#operations)                                 | Running a market    |       4 |      10 |       3 |        32 |         58 |
-| [Entities](connections.md#entities)                         |                     |      53 |         |         |       263 |        155 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                     |      16 |         |         |       114 |            |
-| [Core](core.md)                                             |                     |      40 |         |         |       127 |        128 |
-| [Fields](components.md#fields)                              |                     |      34 |         |         |        35 |        238 |
-| [Layouts](layouts.md)                                       |                     |       8 |         |         |        62 |        119 |
-| [Interactions](layouts.md#interactions)                     |                     |         |         |         |        18 |            |
-| Design system                                               |                     |         |         |         |        94 |        282 |
-| Toolkit                                                     |                     |         |         |         |        13 |            |
-| Shell                                                       |                     |         |         |         |        10 |         11 |
-| Server                                                      |                     |         |         |         |        32 |            |
-| **Total**                                                   |                     | **309** | **273** | **286** | **1,819** |  **2,486** |
+| Piece                                                       | Part of             | Domains |   Pages | Widgets | Libraries |     Parts | Components |
+| ----------------------------------------------------------- | ------------------- | ------: | ------: | ------: | --------: | --------: | ---------: |
+| [`discovery`](#discovery)                                   | Buying              |      10 |      16 |      20 |         1 |        67 |        109 |
+| [`search`](#search)                                         | Buying              |      11 |      13 |      28 |         1 |        74 |         96 |
+| [`listing`](#listing)                                       | Buying              |      12 |      14 |      30 |         1 |        79 |        116 |
+| [`purchase`](#purchase)                                     | Buying              |      12 |      20 |      22 |         1 |        80 |        116 |
+| [`orders`](#orders)                                         | Buying              |      11 |      20 |      12 |         1 |        78 |        104 |
+| [`selling`](#selling)                                       | Selling             |      13 |      27 |      16 |        15 |       100 |        148 |
+| [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |         1 |        67 |         60 |
+| [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |         1 |        64 |         94 |
+| [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |         1 |        51 |         89 |
+| [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |         1 |        67 |         70 |
+| [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |         1 |        58 |         73 |
+| [`content`](#content)                                       | Running the company |       4 |      11 |       1 |         1 |        30 |         54 |
+| [`company-site`](#company-site)                             | For everyone        |       7 |      20 |      26 |         1 |        54 |         55 |
+| [`automation`](#automation)                                 | Running the company |       2 |       5 |       1 |         1 |        18 |         29 |
+| [`venues`](#venues)                                         | Running the company |       5 |      12 |       1 |         1 |        35 |         57 |
+| [`studio`](#studio)                                         | Running a market    |      13 |      35 |      17 |        14 |        90 |        207 |
+| [`analytics`](#analytics)                                   | Running a market    |       7 |       8 |       0 |         1 |         8 |          0 |
+| [`operations`](#operations)                                 | Running a market    |       4 |      10 |       3 |         1 |        31 |         58 |
+| [Entities](connections.md#entities)                         |                     |      53 |         |         |        53 |       263 |        155 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                     |      16 |         |         |        17 |       114 |            |
+| [Core](core.md)                                             |                     |      40 |         |         |        40 |       127 |        128 |
+| [Fields](components.md#fields)                              |                     |      34 |         |         |         1 |        35 |        238 |
+| [Layouts](layouts.md)                                       |                     |       8 |         |         |         1 |        62 |        119 |
+| [Interactions](layouts.md#interactions)                     |                     |         |         |         |         1 |        18 |            |
+| Design system                                               |                     |         |         |         |         1 |        94 |        282 |
+| Toolkit                                                     |                     |         |         |         |         1 |        13 |            |
+| Shell                                                       |                     |         |         |         |         1 |        10 |         11 |
+| Server                                                      |                     |         |         |         |         1 |        32 |            |
+| **Total**                                                   |                     | **309** | **273** | **286** |   **162** | **1,819** |  **2,486** |
 
-These libraries import each other 24,041 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+The parts import each other 24,041 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
-| Type           | Libraries | Holds                                                                            |
-| -------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`      |       245 | A page opened by a route, or a few that always change together                   |
-| `widget`       |       286 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |       328 | Presentational components                                                        |
-| `data-access`  |       228 | State and API calls                                                              |
-| `testing`      |       205 | Fakes and sample data for the tests of other libraries                           |
-| `shell`        |       141 | A domain's routes, and how the app gives them an address                         |
-| `registration` |        20 | The names of what an area has, and where to load it                              |
-| `util`         |       163 | Types and plain functions                                                        |
-| `server`       |       145 | Runs on the server only: its own parts, what an area does there, and the sources |
-| `contract`     |        58 | What the app needs from a source, as an interface                                |
+| Type           | Parts | Holds                                                                            |
+| -------------- | ----: | -------------------------------------------------------------------------------- |
+| `feature`      |   245 | A page opened by a route, or a few that always change together                   |
+| `widget`       |   286 | A self-contained piece that a layout can place on any page                       |
+| `ui`           |   328 | Presentational components                                                        |
+| `data-access`  |   228 | State and API calls                                                              |
+| `testing`      |   205 | Fakes and sample data for the tests of other parts                               |
+| `shell`        |   141 | A domain's routes, and how the app gives them an address                         |
+| `registration` |    20 | The names of what an area has, and where to load it                              |
+| `util`         |   163 | Types and plain functions                                                        |
+| `server`       |   145 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`     |    58 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 
-Folders follow `libs/<area>/<domain>/<library>`:
+Folders follow `libs/<area>/<domain>/<part>`:
 
 ```mermaid
 flowchart TB

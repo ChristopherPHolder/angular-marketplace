@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/sources/content-system",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/localization": "0.0.1",
+    "@marketplace/core/media": "0.0.1",
+    "@marketplace/entities/collection": "0.0.1",
+    "@marketplace/entities/guide": "0.0.1",
+    "@marketplace/sources/made-up": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

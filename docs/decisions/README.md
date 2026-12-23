@@ -16,7 +16,7 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [10](0010-pages-are-built-from-widgets.md)      | Pages are built from widgets                                   | Accepted |
 | [11](0011-one-notification-mechanism.md)        | One notification mechanism                                     | Accepted |
 | [12](0012-areas-domains-and-core.md)            | Areas, domains and a core                                      | Accepted |
-| [13](0013-size.md)                              | Aim for well over 1,000 libraries                              | Accepted |
+| [13](0013-size.md)                              | Aim for well over 1,000 libraries                              | Replaced |
 | [14](0014-sign-in-and-permissions.md)           | The backend decides access, the core asks                      | Accepted |
 | [15](0015-pluggable-sources.md)                 | Every kind of data has a contract, and sources plug into it    | Accepted |
 | [16](0016-modules-and-limits.md)                | Features are modules, and not everything is configurable       | Accepted |
@@ -24,8 +24,10 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Accepted |
 | [19](0019-one-html-for-every-screen.md)         | One HTML for every screen                                      | Accepted |
 | [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |
+| [21](0021-rebuild-only-when-types-change.md)    | Rebuild a library only when the types it uses change           | Accepted |
 | [22](0022-by-what-it-does.md)                   | Name product widgets by what they do                           | Accepted |
 | [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
 | [25](0025-the-most-complete-platform.md)        | The most complete platform we can build                        | Accepted |
 | [26](0026-the-app-is-a-shell.md)                | The app is a shell                                             | Accepted |
 | [27](0027-widgets-share-through-the-page.md)    | Widgets share what somebody chose through their page           | Accepted |
+| [28](0028-one-library-per-area.md)              | One library per area                                           | Accepted |

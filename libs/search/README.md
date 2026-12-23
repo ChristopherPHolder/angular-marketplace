@@ -1,0 +1,78 @@
+# search
+
+One library with these parts. Import each by its own path, such as `@marketplace/search/results/feature-shell`.
+
+- [results/feature-shell](results/feature-shell/README.md): Look for something specific, in whichever way suits (results). The routes.
+- [results/feature-results](results/feature-results/README.md): Look for something specific, in whichever way suits (results). The "results" page.
+- [results/widget-result-list](results/widget-result-list/README.md): Look for something specific, in whichever way suits (results). The "result list" widget.
+- [results/widget-result-map](results/widget-result-map/README.md): Look for something specific, in whichever way suits (results). The "result map" widget.
+- [results/widget-result-gallery](results/widget-result-gallery/README.md): Look for something specific, in whichever way suits (results). The "result gallery" widget.
+- [results/widget-sort-menu](results/widget-sort-menu/README.md): Look for something specific, in whichever way suits (results). The "sort menu" widget.
+- [results/widget-result-grid](results/widget-result-grid/README.md): Look for something specific, in whichever way suits (results). The "result grid" widget.
+- [results/widget-result-calendar](results/widget-result-calendar/README.md): Look for something specific, in whichever way suits (results). The "result calendar" widget.
+- [results/widget-result-comparison](results/widget-result-comparison/README.md): Look for something specific, in whichever way suits (results). The "result comparison" widget.
+- [results/widget-grouped-results](results/widget-grouped-results/README.md): Look for something specific, in whichever way suits (results). The "grouped results" widget.
+- [results/widget-no-results](results/widget-no-results/README.md): Look for something specific, in whichever way suits (results). The "no results" widget.
+- [results/data-access](results/data-access/README.md): Look for something specific, in whichever way suits (results). Loads, keeps and changes it.
+- [results/testing](results/testing/README.md): Look for something specific, in whichever way suits (results). Fakes and sample data for tests.
+- [query/feature-shell](query/feature-shell/README.md): Look for something specific, in whichever way suits (query). The routes.
+- [query/feature-advanced-search](query/feature-advanced-search/README.md): Look for something specific, in whichever way suits (query). The "advanced search" page.
+- [query/widget-search-bar](query/widget-search-bar/README.md): Look for something specific, in whichever way suits (query). The "search bar" widget.
+- [query/widget-suggestions](query/widget-suggestions/README.md): Look for something specific, in whichever way suits (query). The "suggestions" widget.
+- [query/widget-recent-searches](query/widget-recent-searches/README.md): Look for something specific, in whichever way suits (query). The "recent searches" widget.
+- [query/widget-spelling-correction](query/widget-spelling-correction/README.md): Look for something specific, in whichever way suits (query). The "spelling correction" widget.
+- [query/data-access](query/data-access/README.md): Look for something specific, in whichever way suits (query). Loads, keeps and changes it.
+- [query/testing](query/testing/README.md): Look for something specific, in whichever way suits (query). Fakes and sample data for tests.
+- [filters/feature-shell](filters/feature-shell/README.md): Look for something specific, in whichever way suits (filters). The routes.
+- [filters/feature-all-filters](filters/feature-all-filters/README.md): Look for something specific, in whichever way suits (filters). The "all filters" page.
+- [filters/widget-filter-panel](filters/widget-filter-panel/README.md): Look for something specific, in whichever way suits (filters). The "filter panel" widget.
+- [filters/widget-active-filters](filters/widget-active-filters/README.md): Look for something specific, in whichever way suits (filters). The "active filters" widget.
+- [filters/widget-quick-filters](filters/widget-quick-filters/README.md): Look for something specific, in whichever way suits (filters). The "quick filters" widget.
+- [filters/widget-price-histogram](filters/widget-price-histogram/README.md): Look for something specific, in whichever way suits (filters). The "price histogram" widget.
+- [filters/data-access](filters/data-access/README.md): Look for something specific, in whichever way suits (filters). Loads, keeps and changes it.
+- [filters/testing](filters/testing/README.md): Look for something specific, in whichever way suits (filters). Fakes and sample data for tests.
+- [map-search/feature-shell](map-search/feature-shell/README.md): Look for something specific, in whichever way suits (map search). The routes.
+- [map-search/feature-search-on-a-map](map-search/feature-search-on-a-map/README.md): Look for something specific, in whichever way suits (map search). The "search on a map" page.
+- [map-search/widget-draw-an-area](map-search/widget-draw-an-area/README.md): Look for something specific, in whichever way suits (map search). The "draw an area" widget.
+- [map-search/widget-nearby-listings](map-search/widget-nearby-listings/README.md): Look for something specific, in whichever way suits (map search). The "nearby listings" widget.
+- [map-search/widget-location-picker](map-search/widget-location-picker/README.md): Look for something specific, in whichever way suits (map search). The "location picker" widget.
+- [map-search/data-access](map-search/data-access/README.md): Look for something specific, in whichever way suits (map search). Loads, keeps and changes it.
+- [map-search/testing](map-search/testing/README.md): Look for something specific, in whichever way suits (map search). Fakes and sample data for tests.
+- [photo-search/feature-shell](photo-search/feature-shell/README.md): Look for something specific, in whichever way suits (photo search). The routes.
+- [photo-search/feature-search-by-photo](photo-search/feature-search-by-photo/README.md): Look for something specific, in whichever way suits (photo search). The "search by photo" page.
+- [photo-search/widget-photo-search-button](photo-search/widget-photo-search-button/README.md): Look for something specific, in whichever way suits (photo search). The "photo search button" widget.
+- [photo-search/data-access](photo-search/data-access/README.md): Look for something specific, in whichever way suits (photo search). Loads, keeps and changes it.
+- [photo-search/testing](photo-search/testing/README.md): Look for something specific, in whichever way suits (photo search). Fakes and sample data for tests.
+- [voice-search/widget-voice-search-button](voice-search/widget-voice-search-button/README.md): Look for something specific, in whichever way suits (voice search). The "voice search button" widget.
+- [voice-search/data-access](voice-search/data-access/README.md): Look for something specific, in whichever way suits (voice search). Loads, keeps and changes it.
+- [voice-search/testing](voice-search/testing/README.md): Look for something specific, in whichever way suits (voice search). Fakes and sample data for tests.
+- [chat-search/feature-shell](chat-search/feature-shell/README.md): Look for something specific, in whichever way suits (chat search). The routes.
+- [chat-search/feature-describe-what-you-want](chat-search/feature-describe-what-you-want/README.md): Look for something specific, in whichever way suits (chat search). The "describe what you want" page.
+- [chat-search/widget-search-chat](chat-search/widget-search-chat/README.md): Look for something specific, in whichever way suits (chat search). The "search chat" widget.
+- [chat-search/data-access](chat-search/data-access/README.md): Look for something specific, in whichever way suits (chat search). Loads, keeps and changes it.
+- [chat-search/testing](chat-search/testing/README.md): Look for something specific, in whichever way suits (chat search). Fakes and sample data for tests.
+- [guided-search/feature-shell](guided-search/feature-shell/README.md): Look for something specific, in whichever way suits (guided search). The routes.
+- [guided-search/feature-help-me-choose](guided-search/feature-help-me-choose/README.md): Look for something specific, in whichever way suits (guided search). The "help me choose" page.
+- [guided-search/widget-finder-teaser](guided-search/widget-finder-teaser/README.md): Look for something specific, in whichever way suits (guided search). The "finder teaser" widget.
+- [guided-search/data-access](guided-search/data-access/README.md): Look for something specific, in whichever way suits (guided search). Loads, keeps and changes it.
+- [guided-search/testing](guided-search/testing/README.md): Look for something specific, in whichever way suits (guided search). Fakes and sample data for tests.
+- [number-search/feature-shell](number-search/feature-shell/README.md): Look for something specific, in whichever way suits (number search). The routes.
+- [number-search/feature-look-up-by-number](number-search/feature-look-up-by-number/README.md): Look for something specific, in whichever way suits (number search). The "look up by number" page.
+- [number-search/widget-number-field](number-search/widget-number-field/README.md): Look for something specific, in whichever way suits (number search). The "number field" widget.
+- [number-search/data-access](number-search/data-access/README.md): Look for something specific, in whichever way suits (number search). Loads, keeps and changes it.
+- [number-search/testing](number-search/testing/README.md): Look for something specific, in whichever way suits (number search). Fakes and sample data for tests.
+- [saved-searches/feature-shell](saved-searches/feature-shell/README.md): Look for something specific, in whichever way suits (saved searches). The routes.
+- [saved-searches/feature-saved-searches](saved-searches/feature-saved-searches/README.md): Look for something specific, in whichever way suits (saved searches). The "saved searches" page.
+- [saved-searches/feature-search-alert](saved-searches/feature-search-alert/README.md): Look for something specific, in whichever way suits (saved searches). The "search alert" page.
+- [saved-searches/widget-save-this-search](saved-searches/widget-save-this-search/README.md): Look for something specific, in whichever way suits (saved searches). The "save this search" widget.
+- [saved-searches/widget-new-matches](saved-searches/widget-new-matches/README.md): Look for something specific, in whichever way suits (saved searches). The "new matches" widget.
+- [saved-searches/data-access](saved-searches/data-access/README.md): Look for something specific, in whichever way suits (saved searches). Loads, keeps and changes it.
+- [saved-searches/testing](saved-searches/testing/README.md): Look for something specific, in whichever way suits (saved searches). Fakes and sample data for tests.
+- [wanted/feature-shell](wanted/feature-shell/README.md): Look for something specific, in whichever way suits (wanted). The routes.
+- [wanted/feature-wanted-ads](wanted/feature-wanted-ads/README.md): Look for something specific, in whichever way suits (wanted). The "wanted ads" page.
+- [wanted/feature-wanted-ad](wanted/feature-wanted-ad/README.md): Look for something specific, in whichever way suits (wanted). The "wanted ad" page.
+- [wanted/feature-post-a-wanted-ad](wanted/feature-post-a-wanted-ad/README.md): Look for something specific, in whichever way suits (wanted). The "post a wanted ad" page.
+- [wanted/widget-wanted-card](wanted/widget-wanted-card/README.md): Look for something specific, in whichever way suits (wanted). The "wanted card" widget.
+- [wanted/data-access](wanted/data-access/README.md): Look for something specific, in whichever way suits (wanted). Loads, keeps and changes it.
+- [wanted/testing](wanted/testing/README.md): Look for something specific, in whichever way suits (wanted). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

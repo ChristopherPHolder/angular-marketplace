@@ -1,0 +1,55 @@
+# account
+
+One library with these parts. Import each by its own path, such as `@marketplace/account/access/feature-shell`.
+
+- [access/feature-shell](access/feature-shell/README.md): Who you are and what you prefer (access). The routes.
+- [access/feature-sign-in](access/feature-sign-in/README.md): Who you are and what you prefer (access). The "sign in" page.
+- [access/feature-register](access/feature-register/README.md): Who you are and what you prefer (access). The "register" page.
+- [access/feature-reset-password](access/feature-reset-password/README.md): Who you are and what you prefer (access). The "reset password" page.
+- [access/feature-sign-in-with-a-code](access/feature-sign-in-with-a-code/README.md): Who you are and what you prefer (access). The "sign in with a code" page.
+- [access/feature-confirm-identity](access/feature-confirm-identity/README.md): Who you are and what you prefer (access). The "confirm identity" page.
+- [access/feature-choose-a-company](access/feature-choose-a-company/README.md): Who you are and what you prefer (access). The "choose a company" page.
+- [access/ui](access/ui/README.md): Who you are and what you prefer (access). How it looks.
+- [access/data-access](access/data-access/README.md): Who you are and what you prefer (access). Loads, keeps and changes it.
+- [access/testing](access/testing/README.md): Who you are and what you prefer (access). Fakes and sample data for tests.
+- [profile/feature-shell](profile/feature-shell/README.md): Who you are and what you prefer (profile). The routes.
+- [profile/feature-profile](profile/feature-profile/README.md): Who you are and what you prefer (profile). The "profile" page.
+- [profile/widget-profile-completeness](profile/widget-profile-completeness/README.md): Who you are and what you prefer (profile). The "profile completeness" widget.
+- [profile/widget-account-menu](profile/widget-account-menu/README.md): Who you are and what you prefer (profile). The "account menu" widget.
+- [profile/data-access](profile/data-access/README.md): Who you are and what you prefer (profile). Loads, keeps and changes it.
+- [profile/testing](profile/testing/README.md): Who you are and what you prefer (profile). Fakes and sample data for tests.
+- [addresses/feature-shell](addresses/feature-shell/README.md): Who you are and what you prefer (addresses). The routes.
+- [addresses/feature-addresses](addresses/feature-addresses/README.md): Who you are and what you prefer (addresses). The "addresses" page.
+- [addresses/widget-address-picker](addresses/widget-address-picker/README.md): Who you are and what you prefer (addresses). The "address picker" widget.
+- [addresses/ui](addresses/ui/README.md): Who you are and what you prefer (addresses). How it looks.
+- [addresses/data-access](addresses/data-access/README.md): Who you are and what you prefer (addresses). Loads, keeps and changes it.
+- [addresses/testing](addresses/testing/README.md): Who you are and what you prefer (addresses). Fakes and sample data for tests.
+- [security/feature-shell](security/feature-shell/README.md): Who you are and what you prefer (security). The routes.
+- [security/feature-password](security/feature-password/README.md): Who you are and what you prefer (security). The "password" page.
+- [security/feature-two-step-sign-in](security/feature-two-step-sign-in/README.md): Who you are and what you prefer (security). The "two step sign in" page.
+- [security/feature-sessions](security/feature-sessions/README.md): Who you are and what you prefer (security). The "sessions" page.
+- [security/widget-security-check](security/widget-security-check/README.md): Who you are and what you prefer (security). The "security check" widget.
+- [security/data-access](security/data-access/README.md): Who you are and what you prefer (security). Loads, keeps and changes it.
+- [security/testing](security/testing/README.md): Who you are and what you prefer (security). Fakes and sample data for tests.
+- [privacy/util](privacy/util/README.md): Who you are and what you prefer (privacy). Types and plain functions.
+- [privacy/feature-shell](privacy/feature-shell/README.md): Who you are and what you prefer (privacy). The routes.
+- [privacy/feature-data-and-consent](privacy/feature-data-and-consent/README.md): Who you are and what you prefer (privacy). The "data and consent" page.
+- [privacy/feature-download-my-data](privacy/feature-download-my-data/README.md): Who you are and what you prefer (privacy). The "download my data" page.
+- [privacy/feature-delete-account](privacy/feature-delete-account/README.md): Who you are and what you prefer (privacy). The "delete account" page.
+- [privacy/widget-consent-banner](privacy/widget-consent-banner/README.md): Who you are and what you prefer (privacy). The "consent banner" widget.
+- [privacy/ui](privacy/ui/README.md): Who you are and what you prefer (privacy). How it looks.
+- [privacy/data-access](privacy/data-access/README.md): Who you are and what you prefer (privacy). Loads, keeps and changes it.
+- [privacy/testing](privacy/testing/README.md): Who you are and what you prefer (privacy). Fakes and sample data for tests.
+- [preferences/feature-shell](preferences/feature-shell/README.md): Who you are and what you prefer (preferences). The routes.
+- [preferences/feature-notification-settings](preferences/feature-notification-settings/README.md): Who you are and what you prefer (preferences). The "notification settings" page.
+- [preferences/feature-reading-and-display](preferences/feature-reading-and-display/README.md): Who you are and what you prefer (preferences). The "reading and display" page.
+- [loyalty/util](loyalty/util/README.md): Who you are and what you prefer (loyalty). Types and plain functions.
+- [loyalty/feature-shell](loyalty/feature-shell/README.md): Who you are and what you prefer (loyalty). The routes.
+- [loyalty/feature-membership](loyalty/feature-membership/README.md): Who you are and what you prefer (loyalty). The "membership" page.
+- [loyalty/feature-rewards](loyalty/feature-rewards/README.md): Who you are and what you prefer (loyalty). The "rewards" page.
+- [loyalty/widget-points-balance](loyalty/widget-points-balance/README.md): Who you are and what you prefer (loyalty). The "points balance" widget.
+- [loyalty/widget-reward-offer](loyalty/widget-reward-offer/README.md): Who you are and what you prefer (loyalty). The "reward offer" widget.
+- [loyalty/ui](loyalty/ui/README.md): Who you are and what you prefer (loyalty). How it looks.
+- [loyalty/data-access](loyalty/data-access/README.md): Who you are and what you prefer (loyalty). Loads, keeps and changes it.
+- [loyalty/testing](loyalty/testing/README.md): Who you are and what you prefer (loyalty). Fakes and sample data for tests.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/sources/search-engine",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/api": "0.0.1",
+    "@marketplace/core/catalog": "0.0.1",
+    "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/search": "0.0.1",
+    "@marketplace/sources/made-up": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

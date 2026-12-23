@@ -4,7 +4,7 @@
  *   npm run generate -- entities/ listing/details/   everything planned that starts like this
  *   npm run generate                                 again for all that were generated before
  *
- * It only touches libraries that don't exist yet or are tagged `origin:generated`.
+ * It only touches libraries that don't exist yet or say `origin:generated` in their README.
  * The same plan always gives the same code. The texts in it are listed in `texts/`.
  */
 import {
@@ -61,11 +61,8 @@ for (const library of plan.values()) {
     writeFileSync(file, await tidy(file, code));
   }
   if (state === 'new') {
-    // `npm run libraries` fills in the rest and keeps the tag.
-    writeFileSync(
-      join(folder, 'project.json'),
-      JSON.stringify({ tags: ['origin:generated'] }),
-    );
+    // `npm run libraries` fills in the rest and keeps the line.
+    writeFileSync(join(folder, 'README.md'), '<!-- origin:generated -->\n');
   }
   written++;
   touched.add(library.path.split('/')[0]);
@@ -86,8 +83,8 @@ function stateOf(folder) {
   const index = join(folder, 'src/index.ts');
   if (!existsSync(index)) return 'new';
   if (readFileSync(index, 'utf8').trim() === 'export {};') return 'new';
-  const project = readFileSync(join(folder, 'project.json'), 'utf8');
-  return project.includes('origin:generated') ? 'generated' : 'handwritten';
+  const readme = readFileSync(join(folder, 'README.md'), 'utf8');
+  return readme.includes('origin:generated') ? 'generated' : 'handwritten';
 }
 
 async function tidy(file, code) {

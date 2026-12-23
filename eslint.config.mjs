@@ -1,4 +1,5 @@
 import nx from '@nx/eslint-plugin';
+import { MAY_USE } from './tools/libraries/type-rules.mjs';
 
 /** The parts of the business. `npm run map` checks this list against the plan. */
 export const AREAS = [
@@ -79,7 +80,7 @@ const depConstraints = [
     ]),
   },
   {
-    // What it may use of an area is narrowed below: only the rules of its own.
+    // `npm run libraries` checks that the server code of an area only uses the rules of its own.
     sourceTag: 'layer:server',
     onlyDependOnLibsWithTags: tags('layer', [
       'server',
@@ -97,99 +98,22 @@ const depConstraints = [
     onlyDependOnLibsWithTags: [
       `scope:${area}`,
       ...tags('layer', LAYERS.slice(1)),
-      // Only for `<area>/server`. The layers above keep it from everybody else.
-      'scope:server',
-      'layer:sources',
     ],
   })),
-  {
-    // The server's own parts don't know the areas that plug into it.
-    sourceTag: 'scope:server',
-    onlyDependOnLibsWithTags: [
-      'scope:server',
-      ...tags('layer', ['sources', 'entities', 'core', 'toolkit']),
-    ],
-  },
 
   // What it is for.
   { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['type:*'] },
-  {
-    // Lists what there is. Only the app may use it, which has every type.
-    sourceTag: 'type:registration',
-    onlyDependOnLibsWithTags: tags('type', [
-      'shell',
-      'widget',
-      'ui',
-      'data-access',
-      'util',
-    ]),
-  },
-  {
-    sourceTag: 'type:shell',
-    onlyDependOnLibsWithTags: tags('type', [
-      'feature',
-      'data-access',
-      'util',
-      'testing',
-    ]),
-  },
-  ...['feature', 'widget'].map((type) => ({
+  // A domain is a library with parts of several types. `npm run libraries`
+  // checks what those parts use.
+  { sourceTag: 'type:domain', onlyDependOnLibsWithTags: ['type:*'] },
+  ...Object.entries(MAY_USE).map(([type, types]) => ({
     sourceTag: `type:${type}`,
-    onlyDependOnLibsWithTags: tags('type', [
-      'ui',
-      'data-access',
-      'util',
-      'testing',
-    ]),
+    onlyDependOnLibsWithTags: tags('type', [...types, 'domain']),
+    ...(type === 'ui'
+      ? { bannedExternalImports: ['@angular/common/http'] }
+      : {}),
   })),
-  {
-    sourceTag: 'type:ui',
-    onlyDependOnLibsWithTags: tags('type', ['ui', 'util', 'testing']),
-    bannedExternalImports: ['@angular/common/http'],
-  },
-  {
-    sourceTag: 'type:data-access',
-    onlyDependOnLibsWithTags: tags('type', [
-      'data-access',
-      'contract',
-      'util',
-      'testing',
-    ]),
-  },
-  {
-    // Sources too. That they know nothing of the rest is up to their layer.
-    sourceTag: 'type:server',
-    onlyDependOnLibsWithTags: tags('type', [
-      'server',
-      'contract',
-      'util',
-      'testing',
-    ]),
-  },
-  {
-    sourceTag: 'type:testing',
-    onlyDependOnLibsWithTags: tags('type', [
-      'testing',
-      'server',
-      'data-access',
-      'contract',
-      'util',
-    ]),
-  },
-  { sourceTag: 'type:contract', onlyDependOnLibsWithTags: ['type:util'] },
-  { sourceTag: 'type:util', onlyDependOnLibsWithTags: ['type:util'] },
   // Only `account` signs people in; everyone else asks `session` and `permissions`.
-  // On the server, `server/session` is built on it. There the areas may use that,
-  // and only what they import themselves counts.
-  ...AREAS.filter((area) => area !== 'account').map((area) => ({
-    allSourceTags: ['layer:server', `scope:${area}`],
-    onlyDependOnLibsWithTags: [
-      `scope:${area}`,
-      'scope:server',
-      ...tags('layer', ['sources', 'entities', 'toolkit']),
-      '/^mechanism:(?!authentication$)/',
-    ],
-  })),
   ...AREAS.filter((area) => area !== 'account').map((area) => ({
     allSourceTags: ['layer:area', `scope:${area}`],
     notDependOnLibsWithTags: ['mechanism:authentication'],
@@ -221,6 +145,8 @@ const eslintConfig = [
           enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           banTransitiveDependencies: true,
+          // A domain has parts that load later and parts that don't.
+          checkDynamicDependenciesExceptions: ['.*'],
           depConstraints,
         },
       ],
@@ -276,7 +202,7 @@ export const libraryConfig = async (prefix) => [
         {
           ignoredFiles: [
             '{projectRoot}/eslint.config.mjs',
-            '{projectRoot}/src/**/*.spec.ts',
+            '{projectRoot}/**/*.spec.ts',
           ],
         },
       ],

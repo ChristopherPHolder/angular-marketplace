@@ -8,6 +8,7 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:application",
+      "dependsOn": [],
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
@@ -22,7 +23,6 @@
           }
         ],
         "styles": ["apps/marketplace/src/styles.scss"],
-        "buildLibsFromSource": false,
         "server": "apps/marketplace/src/main.server.ts",
         "ssr": {
           "entry": "apps/marketplace/src/server.ts"
@@ -58,6 +58,13 @@
         }
       }
     },
+    "build-incremental": {
+      "dependsOn": ["^build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx build marketplace --buildLibsFromSource=false --outputStyle=static"
+      }
+    },
     "serve": {
       "continuous": true,
       "readyWhen": {
@@ -70,13 +77,20 @@
           "buildTarget": "marketplace:build:production"
         },
         "development": {
-          "buildTarget": "marketplace:build:development,incremental"
-        },
-        "source": {
           "buildTarget": "marketplace:build:development"
         }
+      }
+    },
+    "serve-incremental": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
       },
-      "dependsOn": ["^build", "watch-libs"]
+      "dependsOn": ["^build", "watch-libs"],
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "buildTarget": "marketplace:build:development,incremental"
+      }
     },
     "test": {
       "executor": "@nx/angular:unit-test",
@@ -104,7 +118,7 @@
       "continuous": true,
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx watch --projects=marketplace --includeDependencies -- nx run-many -t build --exclude=marketplace --outputStyle=static"
+        "command": "nx watch --projects=marketplace --includeDependencies -- node tools/serve/rebuild-libraries.mjs"
       }
     },
     "serve-ssr": {

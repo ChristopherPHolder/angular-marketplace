@@ -1,0 +1,58 @@
+# company-site
+
+One library with these parts. Import each by its own path, such as `@marketplace/company-site/parts/ui`.
+
+- [parts/ui](parts/ui/README.md): Tell the world who the company is (parts). How it looks.
+- [parts/util](parts/util/README.md): Tell the world who the company is (parts). Types and plain functions.
+- [parts/feature-page](parts/feature-page/README.md): Tell the world who the company is (parts). The "page" page.
+- [home/feature-shell](home/feature-shell/README.md): Tell the world who the company is (home). The routes.
+- [home/widget-opening](home/widget-opening/README.md): Tell the world who the company is (home). The "opening" widget.
+- [home/widget-what-we-do](home/widget-what-we-do/README.md): Tell the world who the company is (home). The "what we do" widget.
+- [home/widget-company-in-numbers](home/widget-company-in-numbers/README.md): Tell the world who the company is (home). The "company in numbers" widget.
+- [home/widget-ways-on](home/widget-ways-on/README.md): Tell the world who the company is (home). The "ways on" widget.
+- [about/util](about/util/README.md): Tell the world who the company is (about). Types and plain functions.
+- [about/feature-shell](about/feature-shell/README.md): Tell the world who the company is (about). The routes.
+- [about/widget-principles](about/widget-principles/README.md): Tell the world who the company is (about). The "principles" widget.
+- [about/widget-where-the-money-goes](about/widget-where-the-money-goes/README.md): Tell the world who the company is (about). The "where the money goes" widget.
+- [about/widget-milestones](about/widget-milestones/README.md): Tell the world who the company is (about). The "milestones" widget.
+- [about/widget-leadership-team](about/widget-leadership-team/README.md): Tell the world who the company is (about). The "leadership team" widget.
+- [about/widget-who-decides-what](about/widget-who-decides-what/README.md): Tell the world who the company is (about). The "who decides what" widget.
+- [press/feature-shell](press/feature-shell/README.md): Tell the world who the company is (press). The routes.
+- [press/widget-latest-press-releases](press/widget-latest-press-releases/README.md): Tell the world who the company is (press). The "latest press releases" widget.
+- [press/widget-press-releases](press/widget-press-releases/README.md): Tell the world who the company is (press). The "press releases" widget.
+- [press/widget-press-release-text](press/widget-press-release-text/README.md): Tell the world who the company is (press). The "press release text" widget.
+- [press/widget-press-pictures](press/widget-press-pictures/README.md): Tell the world who the company is (press). The "press pictures" widget.
+- [press/widget-press-contact](press/widget-press-contact/README.md): Tell the world who the company is (press). The "press contact" widget.
+- [press/data-access](press/data-access/README.md): Tell the world who the company is (press). Loads, keeps and changes it.
+- [press/testing](press/testing/README.md): Tell the world who the company is (press). Fakes and sample data for tests.
+- [careers/util](careers/util/README.md): Tell the world who the company is (careers). Types and plain functions.
+- [careers/feature-shell](careers/feature-shell/README.md): Tell the world who the company is (careers). The routes.
+- [careers/widget-open-jobs](careers/widget-open-jobs/README.md): Tell the world who the company is (careers). The "open jobs" widget.
+- [careers/widget-job-description](careers/widget-job-description/README.md): Tell the world who the company is (careers). The "job description" widget.
+- [careers/widget-application-form](careers/widget-application-form/README.md): Tell the world who the company is (careers). The "application form" widget.
+- [careers/widget-how-we-hire](careers/widget-how-we-hire/README.md): Tell the world who the company is (careers). The "how we hire" widget.
+- [careers/widget-what-you-get](careers/widget-what-you-get/README.md): Tell the world who the company is (careers). The "what you get" widget.
+- [careers/widget-a-week-here](careers/widget-a-week-here/README.md): Tell the world who the company is (careers). The "a week here" widget.
+- [careers/widget-jobs-like-this](careers/widget-jobs-like-this/README.md): Tell the world who the company is (careers). The "jobs like this" widget.
+- [careers/data-access](careers/data-access/README.md): Tell the world who the company is (careers). Loads, keeps and changes it.
+- [careers/testing](careers/testing/README.md): Tell the world who the company is (careers). Fakes and sample data for tests.
+- [applications/util](applications/util/README.md): Tell the world who the company is (applications). Types and plain functions.
+- [applications/feature-shell](applications/feature-shell/README.md): Tell the world who the company is (applications). The routes.
+- [applications/feature-applicants](applications/feature-applicants/README.md): Tell the world who the company is (applications). The "applicants" page.
+- [applications/feature-applicant](applications/feature-applicant/README.md): Tell the world who the company is (applications). The "applicant" page.
+- [applications/feature-hiring-board](applications/feature-hiring-board/README.md): Tell the world who the company is (applications). The "hiring board" page.
+- [applications/feature-vacancies](applications/feature-vacancies/README.md): Tell the world who the company is (applications). The "vacancies" page.
+- [applications/feature-vacancy](applications/feature-vacancy/README.md): Tell the world who the company is (applications). The "vacancy" page.
+- [applications/widget-new-applicants](applications/widget-new-applicants/README.md): Tell the world who the company is (applications). The "new applicants" widget.
+- [applications/data-access](applications/data-access/README.md): Tell the world who the company is (applications). Loads, keeps and changes it.
+- [applications/testing](applications/testing/README.md): Tell the world who the company is (applications). Fakes and sample data for tests.
+- [pricing/util](pricing/util/README.md): Tell the world who the company is (pricing). Types and plain functions.
+- [pricing/feature-shell](pricing/feature-shell/README.md): Tell the world who the company is (pricing). The routes.
+- [pricing/widget-plans](pricing/widget-plans/README.md): Tell the world who the company is (pricing). The "plans" widget.
+- [contact/util](contact/util/README.md): Tell the world who the company is (contact). Types and plain functions.
+- [contact/feature-shell](contact/feature-shell/README.md): Tell the world who the company is (contact). The routes.
+- [contact/widget-ways-to-reach-us](contact/widget-ways-to-reach-us/README.md): Tell the world who the company is (contact). The "ways to reach us" widget.
+- [contact/widget-talk-to-sales](contact/widget-talk-to-sales/README.md): Tell the world who the company is (contact). The "talk to sales" widget.
+- [contact/widget-book-a-demo](contact/widget-book-a-demo/README.md): Tell the world who the company is (contact). The "book a demo" widget.
+- [contact/data-access](contact/data-access/README.md): Tell the world who the company is (contact). Loads, keeps and changes it.
+- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

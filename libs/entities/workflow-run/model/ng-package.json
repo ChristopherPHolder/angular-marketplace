@@ -1,7 +1,5 @@
 {
   "$schema": "../../../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../../../dist/libs/entities/workflow-run/model",
-  "deleteDestPath": false,
   "lib": {
     "entryFile": "src/index.ts"
   }
