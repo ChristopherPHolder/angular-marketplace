@@ -4,6 +4,8 @@
  * so a page or a widget only says what they are and how they stand.
  */
 
+import { map } from '../../map/libraries.mjs';
+
 /** Designs that are nothing but an arrangement, with the view of an entity that fits it. */
 const USUAL = {
   grid: { like: 'grid', view: 'card' },
@@ -42,6 +44,13 @@ const USUAL_CARDS = {
   rows: 'row',
   carousel: 'card',
 };
+
+/** Every entity has a card. Other views only where the map plans them. */
+export const hasView = ({ name }, view) =>
+  view === 'card' ||
+  map.entities.some(
+    (one) => one.name === name && (one.views ?? []).includes(view),
+  );
 
 export const isArrangement = (look) => look in USUAL;
 
