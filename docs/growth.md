@@ -1,8 +1,8 @@
 # Growth
 
-**Goal:** `nx build marketplace` takes at least 3 minutes on CI with nothing cached, in two runs in a row. On December 23, 2026 it took 43 seconds.
+**Goal:** `nx build marketplace` takes more than 4 minutes on CI with nothing cached, ideally 5, in two runs in a row. On December 23, 2026 it took 43 seconds.
 
-That is about 4 times the work, so roughly 8,000 components if build time grows with size. Each round measures that again.
+That is about 6 to 7 times the work. Each push measures it again.
 
 ## Rules
 

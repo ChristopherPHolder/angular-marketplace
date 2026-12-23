@@ -23,7 +23,10 @@ export const toCents = ({ amount, currency }: Money): Cents => ({
   amount_cents: Math.round(amount * 100),
   currency_code: currency,
 });`,
-    sample: ({ amount, currency }) => ({ amount_cents: cents(amount), currency_code: currency }),
+    sample: ({ amount, currency }) => ({
+      amount_cents: cents(amount),
+      currency_code: currency,
+    }),
   },
   minor: {
     type: 'Minor',
@@ -42,7 +45,10 @@ export const toMinor = ({ amount, currency }: Money): Minor => ({
   value: Math.round(amount * 100),
   currency: currency.toLowerCase(),
 });`,
-    sample: ({ amount, currency }) => ({ value: cents(amount), currency: currency.toLowerCase() }),
+    sample: ({ amount, currency }) => ({
+      value: cents(amount),
+      currency: currency.toLowerCase(),
+    }),
   },
   decimal: {
     type: 'Decimal',
@@ -74,7 +80,8 @@ export const fromComma = (text: string): Money => {
 };
 export const toComma = ({ amount, currency }: Money): string =>
   \`\${amount.toFixed(2).replace('.', ',')} \${currency}\`;`,
-    sample: ({ amount, currency }) => `${amount.toFixed(2).replace('.', ',')} ${currency}`,
+    sample: ({ amount, currency }) =>
+      `${amount.toFixed(2).replace('.', ',')} ${currency}`,
   },
   // Dates. Ours is always the time in UTC, as text
   iso: { type: 'string', sample: (moment) => moment },
@@ -177,7 +184,11 @@ export const toImage = ({ src, alt, width, height }: Picture): Image => ({
   alt_text: alt || null,
   dimensions: [width, height],
 });`,
-    sample: ({ src, alt, width, height }) => ({ url: src, alt_text: alt, dimensions: [width, height] }),
+    sample: ({ src, alt, width, height }) => ({
+      url: src,
+      alt_text: alt,
+      dimensions: [width, height],
+    }),
   },
   address: {
     type: 'string',
@@ -202,7 +213,11 @@ export const fromSpecs = (specs: readonly Spec[]): AttributeValues =>
   Object.fromEntries(specs.map(({ key, value }) => [key, JSON.parse(value)]));
 export const toSpecs = (values: AttributeValues): readonly Spec[] =>
   Object.entries(values).map(([key, value]) => ({ key, value: JSON.stringify(value) }));`,
-    sample: (values) => Object.entries(values).map(([key, value]) => ({ key, value: JSON.stringify(value) })),
+    sample: (values) =>
+      Object.entries(values).map(([key, value]) => ({
+        key,
+        value: JSON.stringify(value),
+      })),
   },
   json: {
     type: 'string',
@@ -280,8 +295,14 @@ export const toTen = (stars: number): number => Math.round(stars * 2);`,
 const USES = [
   ['Money', "import type { Money } from '@marketplace/toolkit/money';"],
   ['Picture', "import type { Picture } from '@marketplace/core/media/util';"],
-  ['AttributeValues', "import type { AttributeValues } from '@marketplace/core/catalog/util';"],
-  ['Coordinates', "import type { Coordinates } from '@marketplace/toolkit/geometry';"],
+  [
+    'AttributeValues',
+    "import type { AttributeValues } from '@marketplace/core/catalog/util';",
+  ],
+  [
+    'Coordinates',
+    "import type { Coordinates } from '@marketplace/toolkit/geometry';",
+  ],
 ];
 
 /** `formats.ts` of a connection, with only what that system needs. */

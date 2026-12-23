@@ -49,11 +49,14 @@ const MUTED = `.muted { color: var(--color-text-muted); }`;
 const ACTION_STYLE = `.actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); }
 .actions:empty { display: none; }`;
 const TEXT_STYLE = `.text { display: -webkit-box; overflow: hidden; margin: 0; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }`;
-const USUAL = [BOX, BODY, TITLE_STYLE, PRICE_STYLE, MUTED, ACTION_STYLE].join('\n');
+const USUAL = [BOX, BODY, TITLE_STYLE, PRICE_STYLE, MUTED, ACTION_STYLE].join(
+  '\n',
+);
 
 const VIEWS = {
   'overlay card': {
-    about: 'The picture is the card, with the name and the price written on it.',
+    about:
+      'The picture is the card, with the name and the price written on it.',
     parts: [PRICE],
     own: ['picture'],
     shows: '€120',
@@ -68,7 +71,8 @@ const VIEWS = {
 .body { z-index: 1; align-self: end; padding-block-start: calc(var(--space) * 14); background: linear-gradient(transparent, color-mix(in srgb, var(--color-surface) 92%, transparent) 55%); }`,
   },
   'horizontal card': {
-    about: 'The picture beside the text, also on a phone, for lists people read.',
+    about:
+      'The picture beside the text, also on a phone, for lists people read.',
     parts: [PRICE],
     own: ['picture'],
     shows: 'Fennel & Finch',
@@ -155,7 +159,8 @@ ${PICTURE('ratio="2 / 1" plain')}
 .notice { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 2) calc(var(--space) * 4); font-size: 0.8125rem; }`,
   },
   'comparison card': {
-    about: 'A column of a comparison: the same facts in the same order as its neighbors, also when one is missing.',
+    about:
+      'A column of a comparison: the same facts in the same order as its neighbors, also when one is missing.',
     parts: [
       PRICE,
       {
@@ -199,7 +204,8 @@ dd { margin: 0; }`,
 
 /** Not in the plan: the picture every card shares, with what is written on it. */
 const PICTURE_VIEW = {
-  about: 'The first picture, with what people have to know before they open it.',
+  about:
+    'The first picture, with what people have to know before they open it.',
   code: `readonly ratio = input('4 / 3');
   /** Without anything written on it. */
   readonly plain = input(false, { transform: booleanAttribute });`,
@@ -236,7 +242,11 @@ export function listingViews({ titleLink }) {
     // Some designs read a price or type without drawing it the usual way.
     const imported = all('from')
       .flatMap((lines) => lines.split('\n'))
-      .filter((line) => Object.keys(DRAWN_BY).every((one) => !line.includes(`{ ${one} }`) || isDrawn(one)));
+      .filter((line) =>
+        Object.keys(DRAWN_BY).every(
+          (one) => !line.includes(`{ ${one} }`) || isDrawn(one),
+        ),
+      );
     return [
       name,
       {
@@ -246,7 +256,10 @@ export function listingViews({ titleLink }) {
         uses: all('uses'),
         extra: [...new Set(imported)].join('\n'),
         declares: all('declares').filter(isDrawn),
-        template: view.template.replace('TITLE', () => `<div class="title">${titleLink}</div>`),
+        template: view.template.replace(
+          'TITLE',
+          () => `<div class="title">${titleLink}</div>`,
+        ),
       },
     ];
   });
@@ -254,4 +267,7 @@ export function listingViews({ titleLink }) {
 }
 
 /** What the specs look for on each. */
-export const LISTING_CARDS = Object.entries(VIEWS).map(([name, { shows }]) => [name, shows]);
+export const LISTING_CARDS = Object.entries(VIEWS).map(([name, { shows }]) => [
+  name,
+  shows,
+]);

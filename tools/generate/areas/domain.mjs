@@ -68,6 +68,7 @@ function readDomain(path) {
   const planned = area.domains.find((one) => one.name === name);
   const content = DOMAINS.get(path) ?? { verbs: [], pages: new Map() };
   // Prices come with listings: nobody keeps them on their own.
+  if (!planned) throw new Error(`No domain ${path} in the plan`);
   const entities = planned.entities
     .filter((one) => one !== 'price')
     .map(entityOf);

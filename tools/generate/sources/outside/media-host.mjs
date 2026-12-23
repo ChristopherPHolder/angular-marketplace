@@ -5,9 +5,11 @@ export default {
   about: 'Stores what people upload, and shows it in every size.',
   style: { names: 'snake', words: 'snake', date: 'millis', picture: 'image' },
   dialect: {
-    about: 'Hands out a cursor as long as there is more, and counts time in milliseconds. A file never\n * comes through here: whoever has a ticket sends it to the address on it.',
+    about:
+      'Hands out a cursor as long as there is more, and counts time in milliseconds. A file never\n * comes through here: whoever has a ticket sends it to the address on it.',
     address: 'https://media.invalid/api/v1',
-    headers: 'Authorization: `Basic ${btoa(`${this.market}:${this.reach.key}`)}`',
+    headers:
+      'Authorization: `Basic ${btoa(`${this.market}:${this.reach.key}`)}`',
     sentHeaders: "{ authorization: `Basic ${btoa('harbour:secret')}` }",
     pageSize: 40,
     change: 'PATCH',
@@ -21,7 +23,8 @@ export default {
       cursor = answer.next_cursor;
     }
     return found;`,
-    imports: "import type { FileAnnouncement, UploadState, UploadTicketRecord } from './uploads';",
+    imports:
+      "import type { FileAnnouncement, UploadState, UploadTicketRecord } from './uploads';",
     members: `
   /** Reserves a place for one file, for a quarter of an hour. */
   async announce(file: FileAnnouncement): Promise<UploadTicketRecord> {
@@ -49,7 +52,8 @@ export default {
     waited: '1500',
     problemType: '{ error?: { message?: string } }',
     problem: 'answer.error?.message',
-    allowed: "request.headers.get('Authorization') === `Basic ${btoa(`${market}:${DEMO_KEY}`)}`",
+    allowed:
+      "request.headers.get('Authorization') === `Basic ${btoa(`${market}:${DEMO_KEY}`)}`",
     refusal: '{ error: { message } }',
     standInImports: "import { UploadDesk } from './upload-desk';",
     standInFields: 'private readonly desks = new Map<string, UploadDesk>();',
@@ -79,7 +83,8 @@ export default {
   });
 `,
   extra: {
-    index: "export type { FileAnnouncement, UploadState, UploadTicketRecord } from './lib/uploads';",
+    index:
+      "export type { FileAnnouncement, UploadState, UploadTicketRecord } from './lib/uploads';",
     files: {
       'lib/uploads.ts': `import type { Image } from './formats';
 
@@ -153,11 +158,51 @@ export class UploadDesk {
   },
   resources: [
     {
-      entity: 'media-asset', path: 'assets', record: 'Asset', prefix: 'as_', about: 'A file they store.', big: true,
-      renames: { name: 'filename', kind: 'resource_type', picture: 'preview', address: 'secure_url', alt: 'alt_text', credit: 'credit_line', seconds: 'duration', ownerId: 'uploader_ref', ownerName: 'uploader_name', uploadedAt: 'created_ms' },
-      values: { status: { processing: 'pending', ready: 'active', rejected: 'blocked', archived: 'hidden' }, kind: { document: 'raw', audio: 'sound', model: '3d' } },
-      over: 'world.listings.slice(0, 120)', item: 'listing', idOf: '`as_${index + 1}`', weights: { status: { ready: 9, processing: 1, archived: 1 }, kind: { image: 1 } },
-      seed: { name: '`${listing.type}-${ownNumber(listing.id)}.svg`', picture: 'listing.pictures[0]', address: 'listing.pictures[0].src', alt: 'listing.title', folder: "'Products'", bytes: 'listing.pictures[0].src.length', seconds: 'undefined', ownerId: "world.sellers.find(({ id }) => id === listing.sellerId)?.userId ?? 'demo:2'" },
+      entity: 'media-asset',
+      path: 'assets',
+      record: 'Asset',
+      prefix: 'as_',
+      about: 'A file they store.',
+      big: true,
+      renames: {
+        name: 'filename',
+        kind: 'resource_type',
+        picture: 'preview',
+        address: 'secure_url',
+        alt: 'alt_text',
+        credit: 'credit_line',
+        seconds: 'duration',
+        ownerId: 'uploader_ref',
+        ownerName: 'uploader_name',
+        uploadedAt: 'created_ms',
+      },
+      values: {
+        status: {
+          processing: 'pending',
+          ready: 'active',
+          rejected: 'blocked',
+          archived: 'hidden',
+        },
+        kind: { document: 'raw', audio: 'sound', model: '3d' },
+      },
+      over: 'world.listings.slice(0, 120)',
+      item: 'listing',
+      idOf: '`as_${index + 1}`',
+      weights: {
+        status: { ready: 9, processing: 1, archived: 1 },
+        kind: { image: 1 },
+      },
+      seed: {
+        name: '`${listing.type}-${ownNumber(listing.id)}.svg`',
+        picture: 'listing.pictures[0]',
+        address: 'listing.pictures[0].src',
+        alt: 'listing.title',
+        folder: "'Products'",
+        bytes: 'listing.pictures[0].src.length',
+        seconds: 'undefined',
+        ownerId:
+          "world.sellers.find(({ id }) => id === listing.sellerId)?.userId ?? 'demo:2'",
+      },
       fresh: { address: "input.preview?.url ?? ''" },
     },
   ],

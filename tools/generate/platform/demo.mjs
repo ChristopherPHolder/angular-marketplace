@@ -33,7 +33,15 @@ export const PLATFORM_DEMO_ENTITIES = {
     from: ['WORLD_WORKFLOWS', 'runDays'],
     uses: ['workflowProblem'],
     problem: 'workflowProblem(after)',
-    draft: { name: 'Say hello', kind: 'flow', team: 'customers', ownerId: 'demo:3', definition: { steps: [], links: [] }, limitPerHour: 30, minutesSaved: 2 },
+    draft: {
+      name: 'Say hello',
+      kind: 'flow',
+      team: 'customers',
+      ownerId: 'demo:3',
+      definition: { steps: [], links: [] },
+      limitPerHour: 30,
+      minutesSaved: 2,
+    },
     expects: { version: 0, runs: 0 },
     tests: `
   it('is only switched on once it was published', async () => {
@@ -67,7 +75,10 @@ export const PLATFORM_DEMO_ENTITIES = {
       .sort((one, other) => one.startedAt.localeCompare(other.startedAt))
       .map((run, index) => ({ ...run, id: \`demo:\${index + 1}\`, number: \`R-\${5_001 + index}\` }));`,
     from: ['WORLD_WORKFLOWS', 'runDays'],
-    types: [`import { walk } from './walk';`, `import { whatHappened } from './what-happened';`],
+    types: [
+      `import { walk } from './walk';`,
+      `import { whatHappened } from './what-happened';`,
+    ],
     begin: { number: '`R-${5_000 + number}`' },
     draft: { workflowId: 'demo:1', startedBy: 'order.placed', isTest: false },
     tests: `
@@ -126,7 +137,18 @@ export const PLATFORM_DEMO_ENTITIES = {
     from: ['WORLD_APPS', 'draw', 'drawLogo'],
     uses: ['appProblem'],
     problem: 'appProblem(after)',
-    draft: { name: 'Tide Table', summary: 'Knows when the boat can leave', description: 'It asks the harbour.', category: 'shipping', developerId: 'demo:2', permissions: ['orders.read'], pricing: 'free', supportEmail: 'help@tide-table.invalid', places: ['order'], pictures: [] },
+    draft: {
+      name: 'Tide Table',
+      summary: 'Knows when the boat can leave',
+      description: 'It asks the harbour.',
+      category: 'shipping',
+      developerId: 'demo:2',
+      permissions: ['orders.read'],
+      pricing: 'free',
+      supportEmail: 'help@tide-table.invalid',
+      places: ['order'],
+      pictures: [],
+    },
     expects: { version: 0, installs: 0 },
   },
 
@@ -152,7 +174,12 @@ export const PLATFORM_DEMO_ENTITIES = {
     before: `/** The number of the app and how it is doing. */
     const INSTALLED = [[1, 'active'], [2, 'active'], [4, 'asks'], [3, 'active'], [7, 'paused'], [13, 'active'], [6, 'removed']] as const;`,
     from: ['WORLD_APPS'],
-    draft: { appId: 'demo:8', installedById: 'demo:3', permissions: ['orders.read'], settings: {} },
+    draft: {
+      appId: 'demo:8',
+      installedById: 'demo:3',
+      permissions: ['orders.read'],
+      settings: {},
+    },
     expects: { askedFor: [], requests: 0 },
   },
 
@@ -178,7 +205,14 @@ export const PLATFORM_DEMO_ENTITIES = {
     begin: { hint: '`mk_${draft.mode}_…`' },
     uses: ['apiKeyProblem'],
     problem: 'apiKeyProblem(after, demo.now())',
-    draft: { name: 'A first try', ownerId: 'demo:2', mode: 'test', scopes: ['listings.read'], addresses: [], requestsPerMinute: 60 },
+    draft: {
+      name: 'A first try',
+      ownerId: 'demo:2',
+      mode: 'test',
+      scopes: ['listings.read'],
+      addresses: [],
+      requestsPerMinute: 60,
+    },
     expects: { requests: 0 },
   },
 
@@ -197,7 +231,12 @@ export const PLATFORM_DEMO_ENTITIES = {
     begin: { secretHint: "'whs_…'", successRate: '100' },
     uses: ['webhookProblem'],
     problem: 'webhookProblem(after)',
-    draft: { name: 'Ring the bell', address: 'https://bell.invalid/ring', ownerId: 'demo:3', topics: ['order.placed'] },
+    draft: {
+      name: 'Ring the bell',
+      address: 'https://bell.invalid/ring',
+      ownerId: 'demo:3',
+      topics: ['order.placed'],
+    },
     expects: { failuresInARow: 0 },
     tests: `
   it('never sends anything to our own network', async () => {
@@ -234,7 +273,11 @@ export const PLATFORM_DEMO_ENTITIES = {
     before: `/** How many minutes after the first attempt each of them is. */
     const WAITS = [0, 1, 6, 36, 156, 876];`,
     from: ['WORLD_WEBHOOKS'],
-    draft: { webhookId: 'demo:1', topic: 'order.placed', body: { topic: 'order.placed' } },
+    draft: {
+      webhookId: 'demo:1',
+      topic: 'order.placed',
+      body: { topic: 'order.placed' },
+    },
     expects: { attempts: [] },
   },
 
@@ -278,6 +321,14 @@ export const PLATFORM_DEMO_ENTITIES = {
       500: 'Something went wrong on our side',
     };`,
     from: ['WORLD_KEYS'],
-    draft: { method: 'GET', path: '/v1/listings', keyId: 'demo:2', ownerId: 'demo:2', statusCode: 200, milliseconds: 40, at: '2026-03-09T12:00:00Z' },
+    draft: {
+      method: 'GET',
+      path: '/v1/listings',
+      keyId: 'demo:2',
+      ownerId: 'demo:2',
+      statusCode: 200,
+      milliseconds: 40,
+      at: '2026-03-09T12:00:00Z',
+    },
   },
 };

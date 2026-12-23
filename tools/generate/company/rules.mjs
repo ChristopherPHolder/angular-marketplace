@@ -48,7 +48,12 @@ export function taskProblem({ status, assigneeId, steps }: Task): string | undef
   },
 
   item: {
-    exports: ['isBarcodeValid', 'itemCompleteness', 'itemProblem', 'missingItemDetails'],
+    exports: [
+      'isBarcodeValid',
+      'itemCompleteness',
+      'itemProblem',
+      'missingItemDetails',
+    ],
     code: `
 type Described = Pick<Item, 'description' | 'pictures' | 'barcode' | 'brand' | 'weight'>;
 
@@ -175,7 +180,13 @@ export function storeProblem({ hours, closures, status }: Store): string | undef
 
   segment: {
     types: ['SegmentCondition'],
-    exports: ['isInSegment', 'SEGMENT_COMPARISONS', 'SEGMENT_FACTS', 'segmentGrowth', 'segmentProblem'],
+    exports: [
+      'isInSegment',
+      'SEGMENT_COMPARISONS',
+      'SEGMENT_FACTS',
+      'segmentGrowth',
+      'segmentProblem',
+    ],
     code: `
 /** What we know about somebody, for deciding whether they belong to it. */
 export interface SegmentFacts {

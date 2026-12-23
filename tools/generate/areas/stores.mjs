@@ -286,7 +286,8 @@ export interface SentForm {
     return sent;
   }`);
   }
-  if (keeps) {
+  // A domain with nothing else to do still keeps what somebody chose.
+  if (keeps || (!methods.length && !asks)) {
     methods.push(`/** What was kept for a page. An empty object when nobody changed anything. */
   settings(page: string): ResourceRef<Readonly<Record<string, unknown>> | undefined> {
     const path = this.settingsPath(page);

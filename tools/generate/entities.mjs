@@ -57,6 +57,7 @@ import {
   system,
   text,
 } from './describe.mjs';
+import { readdirSync } from 'node:fs';
 import { camel, pascal } from './names.mjs';
 
 const DESCRIPTIONS = {
@@ -1724,6 +1725,12 @@ const DESCRIPTIONS = {
 };
 
 /** By name. In the order of the plan, so each one only needs those before it. */
+/** Further kinds of things, one file per group: `export default { '<entity>': { … } }`. */
+const more = new URL('./entities-more/', import.meta.url);
+for (const file of readdirSync(more).filter((name) => name.endsWith('.mjs'))) {
+  Object.assign(DESCRIPTIONS, (await import(new URL(file, more))).default);
+}
+
 export const ENTITIES = Object.fromEntries(
   Object.entries(DESCRIPTIONS).map(([name, description]) => [
     name,

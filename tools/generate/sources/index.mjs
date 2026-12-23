@@ -29,15 +29,22 @@ export async function filesFor({ path }, { map }) {
 
 /** The code somebody wrote down for this library, if any. */
 function written(source, thing) {
-  const folder = fileURLToPath(new URL(`./code/${source}/${thing}`, import.meta.url));
+  const folder = fileURLToPath(
+    new URL(`./code/${source}/${thing}`, import.meta.url),
+  );
   if (!existsSync(folder)) return {};
   return Object.fromEntries(
     textsBelow(folder).map((file) => {
       const name = file.replace(/\.txt$/, '');
-      return [name === 'index.ts' ? name : `lib/${name}`, readFileSync(`${folder}/${file}`, 'utf8')];
+      return [
+        name === 'index.ts' ? name : `lib/${name}`,
+        readFileSync(`${folder}/${file}`, 'utf8'),
+      ];
     }),
   );
 }
 
 const textsBelow = (folder) =>
-  readdirSync(folder, { recursive: true }).filter((file) => file.endsWith('.txt'));
+  readdirSync(folder, { recursive: true }).filter((file) =>
+    file.endsWith('.txt'),
+  );

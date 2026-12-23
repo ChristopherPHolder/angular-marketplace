@@ -7,10 +7,22 @@ const literal = (value) => JSON.stringify(value);
 const lower = (name) => name[0].toLowerCase() + name.slice(1);
 
 export function adapterFiles(system, resource) {
-  const { entity, fields, missing, unknown } = describeResource(system, resource);
+  const { entity, fields, missing, unknown } = describeResource(
+    system,
+    resource,
+  );
   const { name: source } = system;
   const { path, record, cannot = [] } = resource;
-  const { name, typeName, propertyName, variable = propertyName, plural, statuses, label, labelMany } = entity;
+  const {
+    name,
+    typeName,
+    propertyName,
+    variable = propertyName,
+    plural,
+    statuses,
+    label,
+    labelMany,
+  } = entity;
   const canMake = !cannot.includes('create');
   const canChange = !cannot.includes('change');
   const writes = canMake || canChange;
@@ -25,7 +37,8 @@ export function adapterFiles(system, resource) {
   for (const one of fields) {
     const all = [...new Set(one.uses ?? [])];
     for (const name of all) {
-      if (/^to/.test(name) ? writes && written.includes(one) : true) uses.add(name);
+      if (/^to/.test(name) ? writes && written.includes(one) : true)
+        uses.add(name);
     }
   }
   const fixed = missing.map(({ ours }) => `${ours}: ${unknown[ours]}`);
@@ -34,7 +47,9 @@ export function adapterFiles(system, resource) {
       `const ${constant}: Readonly<Record<${typeName}['${ours}'], string>> = ${literal(theirs)};`,
   );
   const writeOne = (one) =>
-    one === status ? `${one.theirs}: ${one.constant}[${variable}.status ?? '${statuses[0].value}']` : `${one.theirs}: ${writing(one, variable)}`;
+    one === status
+      ? `${one.theirs}: ${one.constant}[${variable}.status ?? '${statuses[0].value}']`
+      : `${one.theirs}: ${writing(one, variable)}`;
   const translate = `import { ${[record, ...(writes ? [`${record}Input`] : []), ...uses].join(', ')} } from '${connection}';
 import type { ${typeName}${writes ? `, ${typeName}Draft` : ''} } from '${model}';
 
@@ -62,7 +77,11 @@ export function from${typeName}(${variable}: ${typeName}Draft): ${record}Input {
 
   const make = `create${pascal(source)}${typeName}Source`;
   const canBecome = `can${typeName}Become`;
-  const refused = [['create', !canMake], ['change', !canChange], ['remove', cannot.includes('remove')]].filter(([, is]) => is);
+  const refused = [
+    ['create', !canMake],
+    ['change', !canChange],
+    ['remove', cannot.includes('remove')],
+  ].filter(([, is]) => is);
   const verbs = { create: 'make', change: 'change', remove: 'remove' };
   const refusal = (verb) => `${verb}: () => refuse('${verbs[verb]}')`;
   const create = `import { ${refused.length || canChange ? 'ApiError' : ''} } from '@marketplace/core/api/util';
@@ -87,7 +106,9 @@ export function ${make}(
       return found.filter((one) => one !== undefined).map(to${typeName});
     },
     ${[
-      canMake ? `create: async (draft) => to${typeName}(await account.create('${path}', from${typeName}(draft)))` : refusal('create'),
+      canMake
+        ? `create: async (draft) => to${typeName}(await account.create('${path}', from${typeName}(draft)))`
+        : refusal('create'),
       canChange
         ? `async change(id, changes) {
       const theirs = await account.one('${path}', toOwnId(id));
@@ -103,7 +124,9 @@ export function ${make}(
       return to${typeName}(await account.change('${path}', theirs.id, from${typeName}({ ...before, ...changes })));
     }`
         : refusal('change'),
-      cannot.includes('remove') ? refusal('remove') : `remove: (id) => account.remove('${path}', toOwnId(id))`,
+      cannot.includes('remove')
+        ? refusal('remove')
+        : `remove: (id) => account.remove('${path}', toOwnId(id))`,
     ].join(',\n    ')},
   };
 }
@@ -117,22 +140,45 @@ async function refuse(what: string): Promise<never> {
     : ''
 }`;
 
-  const sample = Object.fromEntries([['id', '7'], ...fields.map((one) => [one.theirs, one.foreign])]);
-  const ours = Object.fromEntries([['id', `${source}:7`], ...fields.map((one) => [one.ours, one.sample])]);
-  const back = Object.fromEntries(written.map((one) => [one.theirs, one.foreign]));
-  const start = canMake && canChange && statuses?.find(({ value }) => value === ours.status);
-  const impossible = start && statuses.find((one) => one !== start && !start.next.includes(one.value));
+  const sample = Object.fromEntries([
+    ['id', '7'],
+    ...fields.map((one) => [one.theirs, one.foreign]),
+  ]);
+  const ours = Object.fromEntries([
+    ['id', `${source}:7`],
+    ...fields.map((one) => [one.ours, one.sample]),
+  ]);
+  const back = Object.fromEntries(
+    written.map((one) => [one.theirs, one.foreign]),
+  );
+  const start =
+    canMake &&
+    canChange &&
+    statuses?.find(({ value }) => value === ours.status);
+  const impossible =
+    start &&
+    statuses.find((one) => one !== start && !start.next.includes(one.value));
   const change = Object.entries(ours).find(([key, value]) => {
     const field = written.find((one) => one.ours === key);
-    return field && ['text', 'long-text'].includes(field.kind) && typeof value === 'string';
+    return (
+      field &&
+      ['text', 'long-text'].includes(field.kind) &&
+      typeof value === 'string'
+    );
   });
   /** What they fill in themselves with the moment somebody makes one. */
   const dated = fields.find(
     ({ ours: name, kind, system: isTheirs, optional }) =>
-      kind === 'date' && isTheirs && !optional && (resource.fresh?.[name] ?? 'at(0)') === 'at(0)',
+      kind === 'date' &&
+      isTheirs &&
+      !optional &&
+      (resource.fresh?.[name] ?? 'at(0)') === 'at(0)',
   );
   /** What our own test data needs besides, where they don't know it. */
-  const added = (all) => (all.length ? `{ ...ours, ${all.map(({ ours: key }) => `${key}: ${unknown[key]}`).join(', ')} }` : 'ours');
+  const added = (all) =>
+    all.length
+      ? `{ ...ours, ${all.map(({ ours: key }) => `${key}: ${unknown[key]}`).join(', ')} }`
+      : 'ours';
   const spec = `import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { create${pascal(source)}Connection } from '${connection}';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -196,8 +242,8 @@ ${
 `
     : ''
 }${
-  canMake && dated
-    ? `
+    canMake && dated
+      ? `
   it('dates a new one today, however long the server runs already', async () => {
     const clock = fixedClock();
     const source = setup(clock.now);
@@ -208,10 +254,10 @@ ${
     expect(${dated.ours}).toBe('2026-03-12T${['day', 'dotted'].includes(dated.format) ? '00' : '12'}:00:00.000Z');
   });
 `
-    : ''
-}${
-  canChange && change
-    ? `
+      : ''
+  }${
+    canChange && change
+      ? `
   it('changes one thing and keeps the rest', async () => {
     const source = setup();
     const { items: [before] } = await source.list();
@@ -221,10 +267,10 @@ ${
     expect(await source.find([before.id])).toEqual([{ ...before, ${change[0]}: 'Something else' }]);
   });
 `
-    : ''
-}${
-  impossible
-    ? `
+      : ''
+  }${
+    impossible
+      ? `
   it('refuses a step that makes no sense', async () => {
     const source = setup();
     const { id } = await source.create(${literal(draftOf(ours, written, missing, unknown))});
@@ -232,10 +278,10 @@ ${
     await expect(source.change(id, { status: '${impossible.value}' })).rejects.toMatchObject({ status: 409 });
   });
 `
-    : ''
-}${
-  refused.length
-    ? `
+      : ''
+  }${
+    refused.length
+      ? `
   it('says what it can’t do, and refuses it', async () => {
     const source = setup();
 
@@ -243,8 +289,8 @@ ${
     await expect(source.${refused[0][0]}(${refused[0][0] === 'create' ? `${literal(draftOf(ours, written, missing, unknown, true))}` : refused[0][0] === 'change' ? `'${source}:1', {}` : `'${source}:1'`})).rejects.toMatchObject({ status: 405 });
   });
 `
-    : ''
-}});
+      : ''
+  }});
 
 function setup(${canMake && dated ? 'now = fixedClock().now' : ''}) {
   const harbour = mergeConfiguration({
@@ -259,12 +305,17 @@ function setup(${canMake && dated ? 'now = fixedClock().now' : ''}) {
   return {
     'index.ts': `export * from './lib/create-${source}-${name}-source';\n`,
     [`lib/to-${name}.ts`]: translate,
-    [`lib/create-${source}-${name}-source.ts`]: create.replace("import {  } from '@marketplace/core/api/util';\n", ''),
+    [`lib/create-${source}-${name}-source.ts`]: create.replace(
+      "import {  } from '@marketplace/core/api/util';\n",
+      '',
+    ),
     [`lib/create-${source}-${name}-source.spec.ts`]: spec,
   };
 
   function draftOf(all, writable, notThere, known) {
-    const draft = Object.fromEntries(writable.map((one) => [one.ours, all[one.ours]]));
+    const draft = Object.fromEntries(
+      writable.map((one) => [one.ours, all[one.ours]]),
+    );
     for (const one of notThere) {
       if (one.system || one.nameOf) continue;
       draft[one.ours] = evaluate(known[one.ours]);

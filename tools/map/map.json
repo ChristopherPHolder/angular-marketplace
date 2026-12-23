@@ -843,8 +843,7 @@
           "widgets": ["plan usage"],
           "uses": ["inventory"],
           "entities": ["seller", "listing"],
-          "util": true,
-          "later": true
+          "util": true
         }
       ],
       "access": "permission",
@@ -1004,8 +1003,7 @@
         }
       ],
       "access": "permission",
-      "group": "selling",
-      "later": true
+      "group": "selling"
     },
     {
       "name": "advertising",
@@ -1053,8 +1051,7 @@
         }
       ],
       "access": "permission",
-      "group": "selling",
-      "later": true
+      "group": "selling"
     },
     {
       "name": "services",
@@ -1211,14 +1208,13 @@
             "confirm identity",
             "choose a company"
           ],
-          "widgets": [],
+          "widgets": ["sign in prompt"],
           "uses": [],
           "entities": ["user"],
           "access": "anyone",
           "core": ["authentication", "session", "forms"],
           "parts": ["access card", "code step", "confirm first"],
-          "alwaysOn": true,
-          "laterWidgets": ["sign in prompt"]
+          "alwaysOn": true
         },
         {
           "name": "profile",
@@ -1296,7 +1292,6 @@
         },
         {
           "name": "verification",
-          "later": true,
           "pages": ["identity check", "business check"],
           "widgets": [],
           "uses": ["profile"],
@@ -1304,7 +1299,6 @@
         },
         {
           "name": "organizations",
-          "later": true,
           "pages": ["company account", "company members", "approvals"],
           "widgets": ["company switcher"],
           "uses": ["access"],
@@ -1313,7 +1307,6 @@
         },
         {
           "name": "referrals",
-          "later": true,
           "pages": ["invite friends"],
           "widgets": ["referral banner"],
           "uses": ["loyalty"],
@@ -1399,8 +1392,7 @@
         }
       ],
       "access": "signed-in",
-      "group": "everyone",
-      "later": true
+      "group": "everyone"
     },
     {
       "name": "community",
@@ -1450,8 +1442,7 @@
         }
       ],
       "access": "anyone",
-      "group": "everyone",
-      "later": true
+      "group": "everyone"
     },
     {
       "name": "blocks",
@@ -1586,8 +1577,7 @@
           "uses": [],
           "entities": [],
           "asks": true,
-          "widgets": ["survey", "poll", "enquiry"],
-          "later": true
+          "widgets": ["survey", "poll", "enquiry"]
         },
         {
           "name": "places",
@@ -1605,8 +1595,7 @@
           "widgets": ["activity feed", "social feed", "live stream"],
           "designs": {
             "social feed": ["grid", "slider"]
-          },
-          "later": true
+          }
         },
         {
           "name": "numbers",
@@ -1616,8 +1605,7 @@
           "widgets": ["figure row", "chart block"],
           "designs": {
             "chart block": ["line", "bars", "donut"]
-          },
-          "later": true
+          }
         },
         {
           "name": "shopfronts",
@@ -1632,8 +1620,7 @@
           ],
           "designs": {
             "shop header": ["cover photo", "video", "logo only"]
-          },
-          "later": true
+          }
         },
         {
           "name": "notices",
@@ -1779,8 +1766,7 @@
           "pages": ["find what suits me", "my result"],
           "widgets": ["needs quiz", "match score"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "configurator",
@@ -1794,16 +1780,14 @@
           ],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my builds"],
-          "later": true
+          "signedInPages": ["my builds"]
         },
         {
           "name": "plans",
           "pages": ["compare plans"],
           "widgets": ["plan comparison", "licence picker", "hire or buy"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "bookings",
@@ -1811,8 +1795,7 @@
           "widgets": ["time slots", "stay calendar", "timetable", "group size"],
           "uses": [],
           "entities": ["listing", "booking"],
-          "signedInPages": ["my bookings", "booking"],
-          "later": true
+          "signedInPages": ["my bookings", "booking"]
         },
         {
           "name": "requests",
@@ -1830,24 +1813,21 @@
           ],
           "uses": [],
           "entities": ["listing", "quote"],
-          "signedInPages": ["compare quotes", "my requests", "request"],
-          "later": true
+          "signedInPages": ["compare quotes", "my requests", "request"]
         },
         {
           "name": "drawings",
           "pages": ["drawing viewer"],
           "widgets": ["marked drawing", "dimensions", "floor plan"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "seating",
           "pages": ["choose your places"],
           "widgets": ["seat map", "view from the seat", "price zones"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "previews",
@@ -1859,8 +1839,7 @@
             "before and after"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "samples",
@@ -1872,8 +1851,7 @@
             "example gallery"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "places",
@@ -1885,16 +1863,14 @@
             "where it comes from"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "measurements",
           "pages": [],
           "widgets": ["measured curve", "benchmark", "what it saves"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "proof",
@@ -1906,24 +1882,21 @@
             "licence check"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "people",
           "pages": ["person behind it"],
           "widgets": ["person card", "team list", "qualifications"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "seasons",
           "pages": [],
           "widgets": ["month calendar", "best period", "due dates"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "guidance",
@@ -1935,16 +1908,14 @@
             "warning"
           ],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "progress",
           "pages": ["follow it"],
           "widgets": ["goal progress", "stage tracker", "lead time"],
           "uses": [],
-          "entities": ["listing"],
-          "later": true
+          "entities": ["listing"]
         },
         {
           "name": "sets",
@@ -1952,14 +1923,12 @@
           "widgets": ["goes well with", "substitutes", "missing from my set"],
           "uses": [],
           "entities": ["listing"],
-          "signedInPages": ["my collection"],
-          "later": true
+          "signedInPages": ["my collection"]
         }
       ]
     },
     {
       "name": "warehouse",
-      "later": true,
       "purpose": "Keep goods and get them out of the door",
       "core": [],
       "domains": [
@@ -2039,7 +2008,6 @@
     },
     {
       "name": "fleet",
-      "later": true,
       "purpose": "Bring it to the customer with vehicles of your own",
       "core": [],
       "domains": [
@@ -2119,7 +2087,6 @@
     },
     {
       "name": "stores",
-      "later": true,
       "purpose": "Sell across the counter",
       "core": [],
       "domains": [
@@ -2199,7 +2166,6 @@
     },
     {
       "name": "purchasing",
-      "later": true,
       "purpose": "Buy what gets sold",
       "core": [],
       "domains": [
@@ -2283,7 +2249,6 @@
     },
     {
       "name": "product-data",
-      "later": true,
       "purpose": "Say the right thing about every product",
       "core": [],
       "domains": [
@@ -2363,7 +2328,6 @@
     },
     {
       "name": "customers",
-      "later": true,
       "purpose": "Know customers and look after them",
       "core": [],
       "domains": [
@@ -2443,7 +2407,6 @@
     },
     {
       "name": "finance",
-      "later": true,
       "purpose": "Know what is owed, paid and left",
       "core": [],
       "domains": [
@@ -2523,7 +2486,6 @@
     },
     {
       "name": "business",
-      "later": true,
       "purpose": "Buy for a company",
       "core": [],
       "domains": [
@@ -2600,7 +2562,6 @@
     },
     {
       "name": "compliance",
-      "later": true,
       "purpose": "Keep the rules, and be able to prove it",
       "core": [],
       "domains": [
@@ -2684,7 +2645,6 @@
     },
     {
       "name": "staff",
-      "later": true,
       "purpose": "Plan the work and look after the team",
       "core": [],
       "domains": [
@@ -2764,7 +2724,6 @@
     },
     {
       "name": "repairs",
-      "later": true,
       "purpose": "Fix it, grade it and sell it again",
       "core": [],
       "domains": [
@@ -2845,7 +2804,6 @@
     },
     {
       "name": "saleroom",
-      "later": true,
       "purpose": "Run auctions in a room and online",
       "core": [],
       "domains": [
@@ -2937,8 +2895,7 @@
           "pages": ["content home"],
           "widgets": ["waiting for me"],
           "uses": [],
-          "entities": ["article", "task"],
-          "later": true
+          "entities": ["article", "task"]
         },
         {
           "name": "articles",
@@ -2998,20 +2955,17 @@
           "pages": ["email templates", "email editor", "test an email"],
           "widgets": [],
           "uses": ["media"],
-          "entities": ["message-template"],
-          "later": true
+          "entities": ["message-template"]
         },
         {
           "name": "forms",
           "pages": ["forms", "form builder", "form answers"],
           "widgets": ["form answers today"],
           "uses": [],
-          "entities": ["form", "form-answer"],
-          "later": true
+          "entities": ["form", "form-answer"]
         },
         {
           "name": "surveys",
-          "later": true,
           "pages": ["surveys", "survey builder", "survey results"],
           "widgets": [],
           "uses": ["forms"],
@@ -3035,7 +2989,6 @@
         },
         {
           "name": "social-posts",
-          "later": true,
           "pages": ["social posts", "write a social post"],
           "widgets": ["next posts"],
           "uses": ["media"],
@@ -3046,19 +2999,14 @@
           "pages": ["content calendar"],
           "widgets": ["published this week"],
           "uses": [],
-          "entities": ["article"],
-          "later": true
+          "entities": ["article"]
         },
         {
           "name": "approvals",
-          "pages": [],
-          "laterPages": ["content to approve", "review content"],
-          "widgets": [],
-          "laterWidgets": ["content to approve"],
+          "pages": ["content to approve", "review content"],
+          "widgets": ["content to approve"],
           "uses": ["articles"],
-          "entities": ["article", "task"],
-          "later": true,
-          "onServer": true
+          "entities": ["article", "task"]
         },
         {
           "name": "translation-desk",
@@ -3069,20 +3017,17 @@
           ],
           "widgets": [],
           "uses": ["articles"],
-          "entities": ["article"],
-          "later": true
+          "entities": ["article"]
         },
         {
           "name": "search-engines",
           "pages": ["search engine check", "page titles", "redirects"],
           "widgets": ["search engine score"],
           "uses": ["articles"],
-          "entities": ["article"],
-          "later": true
+          "entities": ["article"]
         },
         {
           "name": "content-types",
-          "later": true,
           "pages": ["content types", "content type editor"],
           "widgets": [],
           "uses": ["forms"],
@@ -3090,7 +3035,6 @@
         },
         {
           "name": "print",
-          "later": true,
           "pages": ["print layouts", "print editor"],
           "widgets": [],
           "uses": ["media"],
@@ -3107,7 +3051,6 @@
       "domains": [
         {
           "name": "plan",
-          "later": true,
           "pages": ["marketing calendar", "marketing budget"],
           "widgets": ["running campaigns"],
           "uses": [],
@@ -3122,7 +3065,6 @@
         },
         {
           "name": "landing-pages",
-          "later": true,
           "pages": ["landing pages", "landing page", "landing page editor"],
           "widgets": [],
           "uses": ["campaigns"],
@@ -3130,7 +3072,6 @@
         },
         {
           "name": "newsletters",
-          "later": true,
           "pages": ["newsletters", "newsletter", "write a newsletter"],
           "widgets": ["newsletter result"],
           "uses": ["campaigns"],
@@ -3138,7 +3079,6 @@
         },
         {
           "name": "customer-journeys",
-          "later": true,
           "pages": ["customer journeys", "journey canvas", "journey result"],
           "widgets": [],
           "uses": ["campaigns"],
@@ -3146,7 +3086,6 @@
         },
         {
           "name": "coupons",
-          "later": true,
           "pages": ["coupon codes", "coupon", "create coupons"],
           "widgets": ["coupons used"],
           "uses": [],
@@ -3162,7 +3101,6 @@
         },
         {
           "name": "launches",
-          "later": true,
           "pages": ["product launches", "launch room", "plan a launch"],
           "widgets": ["launch countdown"],
           "uses": [],
@@ -3190,7 +3128,6 @@
         },
         {
           "name": "recommendations",
-          "later": true,
           "pages": ["recommendation rules", "recommendation editor"],
           "widgets": [],
           "uses": [],
@@ -3219,8 +3156,7 @@
         }
       ],
       "access": "permission",
-      "group": "company",
-      "later": true
+      "group": "company"
     },
     {
       "name": "company-site",
@@ -3313,7 +3249,6 @@
         },
         {
           "name": "investors",
-          "later": true,
           "pages": ["investors", "financial reports", "share price"],
           "widgets": ["share price"],
           "uses": ["home"],
@@ -3321,7 +3256,6 @@
         },
         {
           "name": "responsibility",
-          "later": true,
           "pages": ["responsibility", "footprint calculator"],
           "widgets": ["climate progress"],
           "uses": ["home"],
@@ -3329,7 +3263,6 @@
         },
         {
           "name": "product-tour",
-          "later": true,
           "pages": ["product tour", "features", "feature"],
           "widgets": ["feature finder"],
           "uses": ["home"],
@@ -3346,7 +3279,6 @@
         },
         {
           "name": "customers-stories",
-          "later": true,
           "pages": ["customer stories", "customer story"],
           "widgets": ["story of the week"],
           "uses": ["home"],
@@ -3354,7 +3286,6 @@
         },
         {
           "name": "partners",
-          "later": true,
           "pages": ["find a partner", "partner profile"],
           "widgets": [],
           "uses": ["home"],
@@ -3362,7 +3293,6 @@
         },
         {
           "name": "trust",
-          "later": true,
           "pages": ["trust center", "security questions"],
           "widgets": ["service status now"],
           "uses": ["home"],
@@ -3370,7 +3300,6 @@
         },
         {
           "name": "locations",
-          "later": true,
           "pages": ["offices", "office"],
           "widgets": [],
           "uses": ["home"],
@@ -3486,8 +3415,7 @@
         }
       ],
       "access": "signed-in",
-      "group": "platform",
-      "later": true
+      "group": "platform"
     },
     {
       "name": "automation",
@@ -3502,8 +3430,7 @@
           "pages": ["automation home"],
           "widgets": ["time saved"],
           "uses": ["workflows"],
-          "entities": ["workflow"],
-          "later": true
+          "entities": ["workflow"]
         },
         {
           "name": "workflows",
@@ -3529,8 +3456,7 @@
           "pages": ["workflow templates", "workflow template"],
           "widgets": [],
           "uses": ["workflows"],
-          "entities": ["workflow"],
-          "later": true
+          "entities": ["workflow"]
         },
         {
           "name": "runs",
@@ -3549,12 +3475,10 @@
           "uses": ["workflows"],
           "entities": ["workflow", "task"],
           "util": true,
-          "needs": ["localization"],
-          "later": true
+          "needs": ["localization"]
         },
         {
           "name": "schedules",
-          "later": true,
           "pages": ["schedules", "schedule editor"],
           "widgets": ["next runs"],
           "uses": ["workflows"],
@@ -3564,7 +3488,6 @@
         },
         {
           "name": "decision-tables",
-          "later": true,
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
           "uses": ["workflows"],
@@ -3577,12 +3500,10 @@
           "pages": ["connectors", "connector", "connect an account"],
           "widgets": ["connector health"],
           "uses": [],
-          "entities": ["source-connection"],
-          "later": true
+          "entities": ["source-connection"]
         },
         {
           "name": "data-flows",
-          "later": true,
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
           "uses": ["connectors", "workflows"],
@@ -3592,7 +3513,6 @@
         },
         {
           "name": "robots",
-          "later": true,
           "pages": [
             "assistants at work",
             "assistant setup",
@@ -3610,7 +3530,6 @@
     },
     {
       "name": "learning",
-      "later": true,
       "purpose": "Teach sellers, staff and customers",
       "core": [],
       "domains": [
@@ -3692,7 +3611,6 @@
     },
     {
       "name": "documents",
-      "later": true,
       "purpose": "Write, sign and keep contracts and papers",
       "core": [],
       "domains": [
@@ -3776,7 +3694,6 @@
     },
     {
       "name": "live",
-      "later": true,
       "purpose": "Sell and entertain in live shows",
       "core": [],
       "domains": [
@@ -3869,8 +3786,7 @@
           "pages": ["events today"],
           "widgets": ["tickets sold"],
           "uses": [],
-          "entities": ["venue-event"],
-          "later": true
+          "entities": ["venue-event"]
         },
         {
           "name": "events",
@@ -3921,7 +3837,6 @@
         },
         {
           "name": "guest-lists",
-          "later": true,
           "pages": ["guest list", "invite guests"],
           "widgets": [],
           "uses": ["events"],
@@ -3951,12 +3866,10 @@
           "pages": ["ticket check", "entry gates"],
           "widgets": ["people inside"],
           "uses": ["events"],
-          "entities": ["ticket"],
-          "later": true
+          "entities": ["ticket"]
         },
         {
           "name": "programs",
-          "later": true,
           "pages": ["program", "program editor"],
           "widgets": ["program today"],
           "uses": ["events"],
@@ -3964,7 +3877,6 @@
         },
         {
           "name": "speakers",
-          "later": true,
           "pages": ["speakers", "speaker", "call for talks"],
           "widgets": [],
           "uses": ["events"],
@@ -3972,7 +3884,6 @@
         },
         {
           "name": "crew",
-          "later": true,
           "pages": ["crew plan", "crew briefing"],
           "widgets": [],
           "uses": ["events"],
@@ -3980,7 +3891,6 @@
         },
         {
           "name": "exhibitors",
-          "later": true,
           "pages": ["exhibitors", "exhibitor", "stand planner"],
           "widgets": [],
           "uses": ["halls"],
@@ -3995,12 +3905,10 @@
           ],
           "widgets": [],
           "uses": ["events"],
-          "entities": ["season", "ticket"],
-          "later": true
+          "entities": ["season", "ticket"]
         },
         {
           "name": "resale",
-          "later": true,
           "pages": ["tickets for resale", "offer my ticket"],
           "widgets": [],
           "uses": ["events"],
@@ -4167,13 +4075,11 @@
           "pages": ["broadcasts", "create a broadcast"],
           "widgets": ["broadcast status"],
           "uses": ["audience-rules"],
-          "entities": ["notification"],
-          "later": true
+          "entities": ["notification"]
         },
         {
           "name": "notification-rules",
-          "pages": ["notification rules"],
-          "laterPages": ["rule editor"],
+          "pages": ["notification rules", "rule editor"],
           "widgets": [],
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
@@ -4186,8 +4092,7 @@
           "pages": ["audience rules", "audience rule"],
           "widgets": [],
           "uses": [],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         },
         {
           "name": "experiments",
@@ -4196,8 +4101,7 @@
           "uses": ["audience-rules", "markets"],
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
-          "entities": ["market"],
-          "later": true
+          "entities": ["market"]
         },
         {
           "name": "selling-rules",
@@ -4225,8 +4129,7 @@
           "pages": ["ranking", "synonyms"],
           "widgets": ["ranking preview"],
           "uses": ["catalog"],
-          "entities": ["listing", "category"],
-          "later": true
+          "entities": ["listing", "category"]
         },
         {
           "name": "publishing",
@@ -4255,16 +4158,14 @@
           ],
           "widgets": ["source health"],
           "uses": ["markets"],
-          "entities": ["source-connection"],
-          "later": true
+          "entities": ["source-connection"]
         },
         {
           "name": "imports",
           "pages": ["import runs", "import run"],
           "widgets": ["import status"],
           "uses": ["sources"],
-          "entities": ["source-connection"],
-          "later": true
+          "entities": ["source-connection"]
         },
         {
           "name": "modules",
@@ -4284,8 +4185,7 @@
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
-          "entities": ["market"],
-          "later": true
+          "entities": ["market"]
         },
         {
           "name": "web-addresses",
@@ -4294,13 +4194,11 @@
           "uses": ["markets"],
           "needs": ["configuration", "layout", "localization"],
           "shows": ["markets"],
-          "entities": ["market"],
-          "later": true
+          "entities": ["market"]
         },
         {
           "name": "presets",
-          "pages": ["presets"],
-          "laterPages": ["preset editor"],
+          "pages": ["presets", "preset editor"],
           "widgets": ["preset preview"],
           "uses": ["markets"],
           "needs": ["configuration", "theming", "layout", "localization"],
@@ -4331,28 +4229,25 @@
         {
           "name": "health",
           "pages": ["market health"],
-          "widgets": [],
+          "widgets": ["metric tile", "live activity"],
           "uses": ["sales", "supply"],
           "entities": ["metric", "market"],
-          "laterWidgets": ["metric tile", "live activity"],
           "asks": false
         },
         {
           "name": "sales",
           "pages": ["market sales"],
-          "widgets": [],
+          "widgets": ["market sales chart"],
           "uses": [],
           "entities": ["metric", "order"],
-          "laterWidgets": ["market sales chart"],
           "asks": false
         },
         {
           "name": "acquisition",
           "pages": ["acquisition", "acquisition channel"],
-          "widgets": [],
+          "widgets": ["channel chart"],
           "uses": [],
           "entities": ["metric"],
-          "laterWidgets": ["channel chart"],
           "asks": false
         },
         {
@@ -4360,24 +4255,21 @@
           "pages": ["funnels", "funnel"],
           "widgets": ["funnel chart"],
           "uses": [],
-          "entities": ["metric"],
-          "later": true
+          "entities": ["metric"]
         },
         {
           "name": "search-quality",
           "pages": ["search quality", "searches without results"],
           "widgets": ["zero-result rate"],
           "uses": [],
-          "entities": ["metric", "category"],
-          "later": true
+          "entities": ["metric", "category"]
         },
         {
           "name": "supply",
           "pages": ["supply and demand"],
-          "widgets": [],
+          "widgets": ["supply gauge"],
           "uses": [],
           "entities": ["metric", "category"],
-          "laterWidgets": ["supply gauge"],
           "asks": false
         },
         {
@@ -4385,34 +4277,30 @@
           "pages": ["cohorts"],
           "widgets": ["retention grid"],
           "uses": [],
-          "entities": ["metric", "user"],
-          "later": true
+          "entities": ["metric", "user"]
         },
         {
           "name": "seller-performance",
           "pages": ["seller performance"],
-          "widgets": [],
+          "widgets": ["top sellers"],
           "uses": ["sales"],
           "entities": ["metric", "seller"],
-          "laterWidgets": ["top sellers"],
           "asks": false
         },
         {
           "name": "widget-performance",
           "pages": ["widget performance"],
-          "widgets": [],
+          "widgets": ["widget score"],
           "uses": ["funnels"],
           "entities": ["metric", "market"],
-          "laterWidgets": ["widget score"],
           "asks": false
         },
         {
           "name": "service-quality",
           "pages": ["quality of service"],
-          "widgets": [],
+          "widgets": ["complaint rate"],
           "uses": [],
           "entities": ["metric", "claim"],
-          "laterWidgets": ["complaint rate"],
           "asks": false
         },
         {
@@ -4420,8 +4308,7 @@
           "pages": ["dashboards", "dashboard", "dashboard editor"],
           "widgets": ["dashboard card"],
           "uses": [],
-          "entities": ["metric"],
-          "later": true
+          "entities": ["metric"]
         }
       ],
       "access": "permission",
@@ -4526,83 +4413,70 @@
           "pages": ["case queue", "case", "reply templates"],
           "widgets": ["open cases"],
           "uses": ["people"],
-          "entities": ["case", "conversation"],
-          "later": true,
-          "onServer": true
+          "entities": ["case", "conversation"]
         },
         {
           "name": "people",
           "pages": ["people", "person"],
           "widgets": ["person summary"],
           "uses": [],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         },
         {
           "name": "roles",
           "pages": ["roles", "role"],
           "widgets": [],
           "uses": ["people"],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         },
         {
           "name": "support-access",
           "pages": ["request access to an account", "access log"],
           "widgets": ["support access banner"],
           "uses": ["people"],
-          "entities": ["user", "case"],
-          "later": true,
-          "onServer": true
+          "entities": ["user", "case"]
         },
         {
           "name": "seller-admin",
           "pages": ["sellers", "seller review"],
           "widgets": [],
           "uses": ["people"],
-          "entities": ["seller"],
-          "later": true
+          "entities": ["seller"]
         },
         {
           "name": "order-admin",
           "pages": ["order lookup", "order record"],
           "widgets": [],
           "uses": [],
-          "entities": ["order", "shipment"],
-          "later": true
+          "entities": ["order", "shipment"]
         },
         {
           "name": "payment-admin",
           "pages": ["payment lookup"],
           "widgets": [],
           "uses": ["order-admin"],
-          "entities": ["payment", "payout"],
-          "later": true
+          "entities": ["payment", "payout"]
         },
         {
           "name": "verification-queue",
           "pages": ["identity queue", "identity review"],
           "widgets": [],
           "uses": ["people"],
-          "entities": ["user"],
-          "later": true
+          "entities": ["user"]
         },
         {
           "name": "audit",
           "pages": ["audit log"],
           "widgets": [],
           "uses": ["people"],
-          "entities": ["user"],
-          "later": true,
-          "onServer": true
+          "entities": ["user"]
         },
         {
           "name": "system",
           "pages": ["service status", "background jobs"],
           "widgets": ["health light"],
           "uses": [],
-          "entities": ["market"],
-          "later": true
+          "entities": ["market"]
         }
       ],
       "access": "permission",
@@ -4659,8 +4533,7 @@
       ],
       "access": "permission",
       "group": "platform",
-      "alwaysOn": true,
-      "later": true
+      "alwaysOn": true
     }
   ],
   "entities": [
@@ -4818,19 +4691,16 @@
     },
     {
       "name": "document",
-      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "company",
-      "later": true,
       "uses": ["address"],
       "views": ["row"]
     },
     {
       "name": "budget",
-      "later": true,
       "uses": ["company", "price"],
       "views": ["row"]
     },
@@ -4846,55 +4716,46 @@
     },
     {
       "name": "supplier",
-      "later": true,
       "uses": ["address"],
       "views": ["row"]
     },
     {
       "name": "supplier-price",
-      "later": true,
       "uses": ["supplier", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "purchase-order",
-      "later": true,
       "uses": ["supplier", "price"],
       "views": ["row"]
     },
     {
       "name": "storage-place",
-      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "stock-item",
-      "later": true,
       "uses": ["item", "storage-place"],
       "views": ["row"]
     },
     {
       "name": "stock-movement",
-      "later": true,
       "uses": ["stock-item", "user"],
       "views": ["row"]
     },
     {
       "name": "vehicle",
-      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "route",
-      "later": true,
       "uses": ["vehicle", "user"],
       "views": ["row"]
     },
     {
       "name": "delivery-area",
-      "later": true,
       "uses": [],
       "views": ["row"]
     },
@@ -4905,91 +4766,76 @@
     },
     {
       "name": "till",
-      "later": true,
       "uses": ["store", "user"],
       "views": ["row"]
     },
     {
       "name": "shift",
-      "later": true,
       "uses": ["user", "store"],
       "views": ["row"]
     },
     {
       "name": "time-entry",
-      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "absence",
-      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
     {
       "name": "training",
-      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "ledger-account",
-      "later": true,
       "uses": [],
       "views": ["row"]
     },
     {
       "name": "ledger-entry",
-      "later": true,
       "uses": ["ledger-account", "price"],
       "views": ["row"]
     },
     {
       "name": "bank-transaction",
-      "later": true,
       "uses": ["price"],
       "views": ["row"]
     },
     {
       "name": "requisition",
-      "later": true,
       "uses": ["user", "company", "listing", "price"],
       "views": ["row"]
     },
     {
       "name": "recall",
-      "later": true,
       "uses": ["item"],
       "views": ["row"]
     },
     {
       "name": "repair",
-      "later": true,
       "uses": ["user", "item", "price"],
       "views": ["row"]
     },
     {
       "name": "auction-sale",
-      "later": true,
       "uses": ["media-asset"],
       "views": ["row"]
     },
     {
       "name": "consignment",
-      "later": true,
       "uses": ["user", "price"],
       "views": ["row"]
     },
     {
       "name": "lot",
-      "later": true,
       "uses": ["auction-sale", "listing", "price"],
       "views": ["row", "tile"]
     },
     {
       "name": "bidder",
-      "later": true,
       "uses": ["user", "auction-sale"],
       "views": ["row"]
     },
@@ -5020,12 +4866,10 @@
     {
       "name": "marketing-campaign",
       "uses": ["segment", "media-asset"],
-      "views": ["row"],
-      "later": true
+      "views": ["row"]
     },
     {
       "name": "partner",
-      "later": true,
       "uses": ["user"],
       "views": ["row"]
     },
@@ -5081,19 +4925,16 @@
     },
     {
       "name": "course",
-      "later": true,
       "uses": ["user", "media-asset"],
       "views": ["row", "tile"]
     },
     {
       "name": "course-progress",
-      "later": true,
       "uses": ["course", "user"],
       "views": ["row"]
     },
     {
       "name": "live-show",
-      "later": true,
       "uses": ["user", "media-asset"],
       "views": ["row", "tile"]
     },

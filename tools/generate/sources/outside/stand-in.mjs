@@ -5,7 +5,11 @@ export const DEMO_KEY = 'demo-key';
 
 /** How a stand-in answers when the system has lists, single things and changes. */
 function usualAnswer({ dialect, canWrite, canRemove }) {
-  const { wrapOne = 'row', unwrap = 'body', readBody = '(await request.json()) as unknown' } = dialect;
+  const {
+    wrapOne = 'row',
+    unwrap = 'body',
+    readBody = '(await request.json()) as unknown',
+  } = dialect;
   const only = `return refuse(405, 'This can only be read');`;
   const make = `if (!kind.fresh) ${only}
       const body = ${readBody};
@@ -42,21 +46,47 @@ function usualAnswer({ dialect, canWrite, canRemove }) {
  * `dialect.beforeSignIn` and `dialect.routes` answer what isn't a list,
  * `dialect.answer` replaces the usual answers altogether.
  */
-export function standInFile({ name, what, dialect, resources }, records, importsOf) {
-  const { address, allowed, refusal, page, beforeSignIn = '', routes = '', helpers = '', standInImports = '', standInFields = '', standInMembers = '', status = 'status', parts } = dialect;
+export function standInFile(
+  { name, what, dialect, resources },
+  records,
+  importsOf,
+) {
+  const {
+    address,
+    allowed,
+    refusal,
+    page,
+    beforeSignIn = '',
+    routes = '',
+    helpers = '',
+    standInImports = '',
+    standInFields = '',
+    standInMembers = '',
+    status = 'status',
+    parts,
+  } = dialect;
   const Name = pascal(name);
   const base = new URL(address).pathname.replace(/\/$/, '');
   const canWrite = records.some(({ cannotMake }) => !cannotMake);
-  const canRemove = resources.some(({ cannot = [] }) => !cannot.includes('remove'));
-  const answer = dialect.answer ?? usualAnswer({ dialect, canWrite, canRemove });
-  const cases = records.map(({ resource: { path, record, prefix = '' }, cannotMake, readsBook }) => {
-    const book = readsBook ? ', book' : '';
-    const fresh = cannotMake ? '' : `, fresh: (input, id${book}) => new${record}(input as ${record}Input, id${book})`;
-    return `'${path}': { ${canWrite ? `prefix: '${prefix}', ` : ''}first: first${pascal(path)}${fresh} }`;
-  });
+  const canRemove = resources.some(
+    ({ cannot = [] }) => !cannot.includes('remove'),
+  );
+  const answer =
+    dialect.answer ?? usualAnswer({ dialect, canWrite, canRemove });
+  const cases = records.map(
+    ({ resource: { path, record, prefix = '' }, cannotMake, readsBook }) => {
+      const book = readsBook ? ', book' : '';
+      const fresh = cannotMake
+        ? ''
+        : `, fresh: (input, id${book}) => new${record}(input as ${record}Input, id${book})`;
+      return `'${path}': { ${canWrite ? `prefix: '${prefix}', ` : ''}first: first${pascal(path)}${fresh} }`;
+    },
+  );
   const imports = importsOf(({ resource, cannotMake }) => [
     `first${pascal(resource.path)}`,
-    ...(cannotMake ? [] : [`type ${resource.record}Input`, `new${resource.record}`]),
+    ...(cannotMake
+      ? []
+      : [`type ${resource.record}Input`, `new${resource.record}`]),
   ]);
   return `import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { Book, Books, openBooks } from './book';

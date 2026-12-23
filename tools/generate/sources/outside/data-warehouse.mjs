@@ -23,10 +23,12 @@ const POLL = `private async query<R extends DataWarehouseResource>(
 export default {
   name: 'data-warehouse',
   what: 'the data warehouse',
-  about: 'Counts what happened, over years and across everything a client runs.',
+  about:
+    'Counts what happened, over years and across everything a client runs.',
   style: { names: 'snake', words: 'snake', date: 'iso' },
   dialect: {
-    about: 'Doesn’t answer at once. We hand in a question, look again a little later each time,\n * and get a table: the names of the columns, and rows without names.',
+    about:
+      'Doesn’t answer at once. We hand in a question, look again a little later each time,\n * and get a table: the names of the columns, and rows without names.',
     address: 'https://warehouse.invalid/v1',
     top: `const FIRST_LOOK = 50;
 /** Together about thirteen seconds. */
@@ -41,7 +43,7 @@ interface Job {
     headers: 'Authorization: `Bearer ${this.reach.key}`',
     sentHeaders: "{ authorization: 'Bearer secret' }",
     all: 'return this.query<R>(`select * from ${resource}`);',
-    one: "const [found] = await this.query<R>(`select * from ${resource} where id = :id`, { id });\n    return found;",
+    one: 'const [found] = await this.query<R>(`select * from ${resource} where id = :id`, { id });\n    return found;',
     pathMethod: false,
     members: POLL,
     waitFor: "Number(response.headers.get('Retry-After') ?? 1) * 1000",
@@ -59,7 +61,8 @@ interface Question {
   readonly statement: string;
   readonly parameters: Readonly<Record<string, string>>;
 }`,
-    standInFields: '/** What was asked, until somebody fetches the answer. */\n  private readonly jobs = new Map<string, Question>();\n  private last = 0;',
+    standInFields:
+      '/** What was asked, until somebody fetches the answer. */\n  private readonly jobs = new Map<string, Question>();\n  private last = 0;',
     answer: `if (!shelf || resource !== 'jobs') return refuse(404, 'There is nothing here');
     if (!id) {
       const question = (await request.json()) as Question;
@@ -82,7 +85,8 @@ interface Question {
       columns,
       rows: rows.map((row) => columns.map((column) => (row as unknown as Record<string, unknown>)[column])),
     });`,
-    emptyPage: "Response.json({ id: 'job-1', state: 'DONE', columns: [], rows: [] })",
+    emptyPage:
+      "Response.json({ id: 'job-1', state: 'DONE', columns: [], rows: [] })",
   },
   tests: `
   it('looks again, a little later each time, until the answer is there', async () => {
@@ -108,10 +112,31 @@ interface Question {
 `,
   resources: [
     {
-      entity: 'metric', path: 'metrics', record: 'MetricRow', prefix: 'm', about: 'A number, and how it got there.', cannot: ['create', 'change', 'remove'],
+      entity: 'metric',
+      path: 'metrics',
+      record: 'MetricRow',
+      prefix: 'm',
+      about: 'A number, and how it got there.',
+      cannot: ['create', 'change', 'remove'],
       note: 'What was counted can only be read.',
-      renames: { name: 'metric', label: 'metric_label', group: 'subject', explanation: 'definition', unit: 'unit_type', value: 'current_value', before: 'previous_value', target: 'target_value', period: 'grain', goodWhen: 'good_direction', points: 'series', measuredAt: 'computed_at', 'points.at': 'bucket' },
-      over: 'METRICS.flatMap((metric) => PERIODS.map((period) => ({ metric, period })))', item: '{ metric, period }', idOf: '`m${index + 1}`',
+      renames: {
+        name: 'metric',
+        label: 'metric_label',
+        group: 'subject',
+        explanation: 'definition',
+        unit: 'unit_type',
+        value: 'current_value',
+        before: 'previous_value',
+        target: 'target_value',
+        period: 'grain',
+        goodWhen: 'good_direction',
+        points: 'series',
+        measuredAt: 'computed_at',
+        'points.at': 'bucket',
+      },
+      over: 'METRICS.flatMap((metric) => PERIODS.map((period) => ({ metric, period })))',
+      item: '{ metric, period }',
+      idOf: '`m${index + 1}`',
       before: `const [name, label, group, unit, low, high, goodWhen] = metric;
     let value = chance.between(low, high);
     const points = Array.from({ length: 12 }, (_, step) => {
@@ -136,7 +161,21 @@ interface Question {
 ] as const;
 const PERIODS = ['day', 'week', 'month', 'quarter'] as const;
 const DAYS = { day: 1, week: 7, month: 30, quarter: 91 };`,
-      seed: { name: '`${name}-per-${period}`', label: 'label', group: 'group', explanation: '`${label}, counted once per ${period}. Cancelled ones don’t count.`', unit: 'unit', value: 'points[11].value', before: 'points[10].value', target: 'chance.happens(0.5) ? Math.round(high * 1.1) : undefined', period: 'period', goodWhen: 'goodWhen', points: 'points', measuredAt: 'at(0)' },
+      seed: {
+        name: '`${name}-per-${period}`',
+        label: 'label',
+        group: 'group',
+        explanation:
+          '`${label}, counted once per ${period}. Cancelled ones don’t count.`',
+        unit: 'unit',
+        value: 'points[11].value',
+        before: 'points[10].value',
+        target: 'chance.happens(0.5) ? Math.round(high * 1.1) : undefined',
+        period: 'period',
+        goodWhen: 'goodWhen',
+        points: 'points',
+        measuredAt: 'at(0)',
+      },
     },
   ],
 };

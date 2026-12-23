@@ -20,7 +20,9 @@ export const nestedChoices = (fields) =>
   everyField(fields)
     .filter(({ fields: own }) => own)
     .flatMap(({ type, fields: own }) =>
-      own.filter(({ kind }) => kind === 'choice').map((field) => ({ owner: type, field })),
+      own
+        .filter(({ kind }) => kind === 'choice')
+        .map((field) => ({ owner: type, field })),
     );
 
 /** The type of a field of the interface called `owner`. */

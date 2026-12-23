@@ -1,4 +1,5 @@
 /** Writes the libraries of the areas: what a market shows, sells and runs. */
+import { map } from '../../map/libraries.mjs';
 import { pascal } from '../names.mjs';
 import { pageFiles } from './pages.mjs';
 import { shellFiles } from './shells.mjs';
@@ -49,8 +50,13 @@ function write(path) {
   return written.get(path);
 }
 
-const AREAS =
-  /^(discovery|search|listing|purchase|orders|selling|insights|earnings|advertising|services|account|communication|community|blocks|product|studio|analytics|operations|platform)\//;
+const AREAS = new RegExp(
+  `^(${map.areas.map((area) => area.name).join('|')})/(?!basics/)`,
+);
 
 // A page needs to know what its store is called before anybody wrote it down.
-readGeneratedWith((path) => (AREAS.test(path) ? write(path) : undefined));
+readGeneratedWith((path) =>
+  current && AREAS.test(path) && current.plan.has(path)
+    ? write(path)
+    : undefined,
+);

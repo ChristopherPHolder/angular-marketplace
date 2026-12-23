@@ -315,7 +315,12 @@ export function isSellerNew({ reviews, sales }: Seller): boolean {
   },
 
   listing: {
-    exports: ['isAuctionRunning', 'isListingAvailable', 'isListingNew', 'listingPrice'],
+    exports: [
+      'isAuctionRunning',
+      'isListingAvailable',
+      'isListingNew',
+      'listingPrice',
+    ],
     imports: `import type { Price } from '@marketplace/entities/price/model';`,
     code: `
 const NEW_FOR = 3 * 86_400_000;
@@ -615,7 +620,12 @@ export function lowestNextBid(current: Money): Money {
   order: {
     types: ['OrderLine'],
     imports: `import { Money, sumMoney } from '@marketplace/toolkit/money';`,
-    exports: ['canCancelOrder', 'canReturnOrder', 'orderItemCount', 'orderSubtotal'],
+    exports: [
+      'canCancelOrder',
+      'canReturnOrder',
+      'orderItemCount',
+      'orderSubtotal',
+    ],
     code: `
 const RETURN_DAYS = 30;
 

@@ -42,7 +42,11 @@ export function modelFiles(entity) {
     [`lib/${entity.name}-rules.spec.ts`]: rulesSpec(entity),
     [`lib/read-${entity.name}.spec.ts`]: readSpec(entity),
   };
-  if (!choices(entity).length && !nestedChoices(entity.fields).length && !entity.statuses)
+  if (
+    !choices(entity).length &&
+    !nestedChoices(entity.fields).length &&
+    !entity.statuses
+  )
     delete files[`lib/${entity.name}-options.ts`];
   const index = Object.keys(files)
     .filter((name) => !/readers\.ts|spec\.ts/.test(name))
@@ -62,7 +66,9 @@ function interfaceFile({ name, typeName, label, fields, statuses }) {
   const nested = everyField(fields).filter(({ fields: own }) => own);
   const chosen = [
     ...choices({ fields }).map((one) => choiceType(typeName, one)),
-    ...nestedChoices(fields).map(({ owner, field }) => choiceType(owner, field)),
+    ...nestedChoices(fields).map(({ owner, field }) =>
+      choiceType(owner, field),
+    ),
     ...(statuses ? [`${typeName}Status`] : []),
   ];
   const system = [
@@ -103,11 +109,23 @@ function optionsFile(entity) {
   const option = ({ value, label, tone }) =>
     `{ value: ${quote(value)}, label: ${quote(label)}, tone: ${quote(tone)} }`;
   const all = [
-    ...choices(entity).map((field) => ({ field, type: choiceType(typeName, field), name: optionsName(entity, field) })),
-    ...nestedChoices(entity.fields).map(({ owner, field }) => ({ field, type: choiceType(owner, field), name: nestedOptionsName(owner, field) })),
+    ...choices(entity).map((field) => ({
+      field,
+      type: choiceType(typeName, field),
+      name: optionsName(entity, field),
+    })),
+    ...nestedChoices(entity.fields).map(({ owner, field }) => ({
+      field,
+      type: choiceType(owner, field),
+      name: nestedOptionsName(owner, field),
+    })),
   ];
   const blocks = all.map(
-    ({ field, type, name }) => `export type ${type} = ${field.options.map(({ value }) => quote(value)).join(' | ')};
+    ({
+      field,
+      type,
+      name,
+    }) => `export type ${type} = ${field.options.map(({ value }) => quote(value)).join(' | ')};
 
 export const ${name}: readonly ${typeName}Option<${type}>[] = [
 ${field.options.map(option).join(',\n')}
@@ -226,7 +244,9 @@ function readerOf(entity, field, owner) {
     return `oneOf(${owner === entity.typeName ? optionsName(entity, field) : nestedOptionsName(owner, field)})`;
   if (field.kind === 'format') {
     // Several of them read as none when they are missing, which isn't the same.
-    return field.many ? `(value) => (Array.isArray(value) ? ${field.read}(value) : undefined)` : field.read;
+    return field.many
+      ? `(value) => (Array.isArray(value) ? ${field.read}(value) : undefined)`
+      : field.read;
   }
   if (field.kind === 'list') return 'listOf(text)';
   if (field.kind === 'pictures') return 'listOf(picture)';

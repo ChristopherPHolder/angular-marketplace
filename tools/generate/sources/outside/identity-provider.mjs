@@ -5,9 +5,11 @@ export default {
   about: 'Keeps accounts and passwords, and says who somebody is.',
   style: { names: 'camel', words: 'upper', date: 'iso', picture: 'address' },
   dialect: {
-    about: 'Lists count from 1 and say how many there are in all. Signing in is a form, as\n * everywhere, and answers with tokens.',
+    about:
+      'Lists count from 1 and say how many there are in all. Signing in is a form, as\n * everywhere, and answers with tokens.',
     address: 'https://identity.invalid/tenants',
-    headers: "Authorization: `Bearer ${this.reach.key}`, ...(isForm || body === undefined ? {} : { 'Content-Type': 'application/scim+json' })",
+    headers:
+      "Authorization: `Bearer ${this.reach.key}`, ...(isForm || body === undefined ? {} : { 'Content-Type': 'application/scim+json' })",
     beforeAsk: 'const isForm = body instanceof URLSearchParams;',
     contentType: '',
     body: 'isForm ? body : JSON.stringify(body)',
@@ -64,7 +66,8 @@ export interface Tokens {
     problem: 'answer.detail ?? answer.error',
     allowed: "request.headers.get('Authorization') === `Bearer ${DEMO_KEY}`",
     refusal: '{ detail: message }',
-    standInImports: "import { ACCOUNTS } from '@marketplace/sources/made-up/world';\nimport { writeClaims } from './claims';\nimport type { Account } from './users';",
+    standInImports:
+      "import { ACCOUNTS } from '@marketplace/sources/made-up/world';\nimport { writeClaims } from './claims';\nimport type { Account } from './users';",
     standInFields: `/** Who is signed in, by the token that keeps them there. */
   private readonly tokens = new Set<string>();
   private handedOut = 0;`,
@@ -139,7 +142,8 @@ export interface Tokens {
 `,
   testImports: "import { readClaims } from './claims';",
   extra: {
-    index: "export { readClaims } from './lib/claims';\nexport type { Claims } from './lib/claims';\nexport type { Tokens } from './lib/identity-provider-account';",
+    index:
+      "export { readClaims } from './lib/claims';\nexport type { Claims } from './lib/claims';\nexport type { Tokens } from './lib/identity-provider-account';",
     files: {
       'lib/claims.ts': `/** What the identity provider says about somebody who just signed in. */
 export interface Claims {
@@ -188,14 +192,51 @@ describe(readClaims, () => {
   },
   resources: [
     {
-      entity: 'user', path: 'users', record: 'Account', about: 'Somebody with an account there.', big: true, cannot: ['remove'],
+      entity: 'user',
+      path: 'users',
+      record: 'Account',
+      about: 'Somebody with an account there.',
+      big: true,
+      cannot: ['remove'],
       note: 'Whoever leaves is closed, never deleted.',
-      renames: { name: 'displayName', email: 'userName', phone: 'phoneNumber', picture: 'photo', role: 'userType', city: 'locality', language: 'preferredLanguage', about: 'bio', verified: 'emailVerified', joinedAt: 'created', lastSeenAt: 'lastLogin' },
-      values: { status: { invited: 'STAGED', blocked: 'SUSPENDED', closed: 'DEPROVISIONED' }, role: { member: 'CUSTOMER', seller: 'PARTNER', staff: 'EMPLOYEE' } },
+      renames: {
+        name: 'displayName',
+        email: 'userName',
+        phone: 'phoneNumber',
+        picture: 'photo',
+        role: 'userType',
+        city: 'locality',
+        language: 'preferredLanguage',
+        about: 'bio',
+        verified: 'emailVerified',
+        joinedAt: 'created',
+        lastSeenAt: 'lastLogin',
+      },
+      values: {
+        status: {
+          invited: 'STAGED',
+          blocked: 'SUSPENDED',
+          closed: 'DEPROVISIONED',
+        },
+        role: { member: 'CUSTOMER', seller: 'PARTNER', staff: 'EMPLOYEE' },
+      },
       unknown: { purchases: '0' },
-      over: 'world.people', item: 'person', idOf: 'ownNumber(person.id)',
-      constants: "const TYPES = { member: 'CUSTOMER', seller: 'PARTNER', staff: 'EMPLOYEE' } as const;",
-      seed: { status: "index < 3 ? 'ACTIVE' : chance.weighted({ ACTIVE: 12, STAGED: 1, SUSPENDED: 1 })", name: 'person.name', email: 'person.email', role: 'TYPES[person.role]', city: 'person.city.name', language: "'en'", verified: 'index < 3 || chance.happens(0.8)', picture: 'undefined' },
+      over: 'world.people',
+      item: 'person',
+      idOf: 'ownNumber(person.id)',
+      constants:
+        "const TYPES = { member: 'CUSTOMER', seller: 'PARTNER', staff: 'EMPLOYEE' } as const;",
+      seed: {
+        status:
+          "index < 3 ? 'ACTIVE' : chance.weighted({ ACTIVE: 12, STAGED: 1, SUSPENDED: 1 })",
+        name: 'person.name',
+        email: 'person.email',
+        role: 'TYPES[person.role]',
+        city: 'person.city.name',
+        language: "'en'",
+        verified: 'index < 3 || chance.happens(0.8)',
+        picture: 'undefined',
+      },
     },
   ],
 };

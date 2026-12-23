@@ -7,12 +7,17 @@ import { standInFile } from './stand-in.mjs';
 export function connectionFiles(system) {
   const { name, what, resources, extra = {} } = system;
   const Name = pascal(name);
-  const records = resources.map((resource) => ({ resource, ...recordsFile(system, resource) }));
+  const records = resources.map((resource) => ({
+    resource,
+    ...recordsFile(system, resource),
+  }));
   const writable = records.filter(({ cannotMake }) => !cannotMake);
   const names = new Set();
   for (const { fields } of records) {
     for (const field of fields.flatMap((one) => [one, ...(one.inner ?? [])])) {
-      for (const format of field.formats ?? (field.format ? [field.format] : [])) names.add(format);
+      for (const format of field.formats ??
+        (field.format ? [field.format] : []))
+        names.add(format);
     }
   }
   names.delete('iso');
@@ -20,13 +25,18 @@ export function connectionFiles(system) {
     'lib/formats.ts': formatsFile({ source: name, what, names, ownIds: true }),
     'lib/book.ts': bookFile(system),
   };
-  for (const { resource, code } of records) files[`lib/${resource.path}.ts`] = code;
+  for (const { resource, code } of records)
+    files[`lib/${resource.path}.ts`] = code;
 
   const importsOf = (pick) =>
-    records.map((one) => [one.resource.path, pick(one)]).filter(([, all]) => all.length)
-      .map(([path, all]) => `import { ${all.join(', ')} } from './${path}';`).join('\n');
+    records
+      .map((one) => [one.resource.path, pick(one)])
+      .filter(([, all]) => all.length)
+      .map(([path, all]) => `import { ${all.join(', ')} } from './${path}';`)
+      .join('\n');
 
-  files[`lib/${name}-records.ts`] = `${importsOf(({ resource, cannotMake }) => [resource.record, ...(cannotMake ? [] : [`${resource.record}Input`])]).replaceAll('import {', 'import type {')}
+  files[`lib/${name}-records.ts`] =
+    `${importsOf(({ resource, cannotMake }) => [resource.record, ...(cannotMake ? [] : [`${resource.record}Input`])]).replaceAll('import {', 'import type {')}
 
 /** What can be asked for, by its name in their addresses. */
 export interface ${Name}Records {
@@ -43,10 +53,18 @@ ${writable.map(({ resource: { path, record } }) => `  readonly ${/^\w+$/.test(pa
     : ''
 }
 `;
-  files[`lib/${name}-account.ts`] = accountFile(system, Name, writable.length > 0);
+  files[`lib/${name}-account.ts`] = accountFile(
+    system,
+    Name,
+    writable.length > 0,
+  );
   files[`lib/${name}-in-memory.ts`] = standInFile(system, records, importsOf);
   files[`lib/create-${name}-connection.ts`] = createFile(system, Name);
-  files[`lib/create-${name}-connection.spec.ts`] = specFile(system, Name, records);
+  files[`lib/create-${name}-connection.spec.ts`] = specFile(
+    system,
+    Name,
+    records,
+  );
   files['index.ts'] = `export * from './lib/create-${name}-connection';
 export { ${Name}Account } from './lib/${name}-account';
 export * from './lib/${name}-records';
@@ -54,7 +72,9 @@ export * from './lib/formats';
 ${records
   .map(({ resource: { path, record }, fields, cannotMake }) => {
     // Somebody has to read what is packed into one cell.
-    const packed = fields.filter(({ innerType, type }) => innerType && type === 'string').map(({ innerType }) => innerType);
+    const packed = fields
+      .filter(({ innerType, type }) => innerType && type === 'string')
+      .map(({ innerType }) => innerType);
     return `export type { ${[record, ...(cannotMake ? [] : [`${record}Input`]), ...packed].join(', ')} } from './lib/${path}';`;
   })
   .join('\n')}
@@ -71,8 +91,37 @@ const refused = (code) =>
     .replace(/([{,]\s*)status(?=\s*[,}])/, '$1status: 400');
 
 function accountFile({ name, what, dialect, resources = [] }, Name, canWrite) {
-  const { address, headers, all, oneType = 'T', onePath = '', wrap = 'input', change = 'PUT', waitFor, problemType, problem, members = '', top = '', fields = '', path = '`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : \'\'}`', beforeAsk = '', body = 'JSON.stringify(body)', contentType = 'application/json', retry = '', checkOk = 'response.ok', imports = '', once = false, one, pathMethod = true, writes, send, askMethod = true } = dialect;
-  const canRemove = resources.some(({ cannot = [] }) => !cannot.includes('remove'));
+  const {
+    address,
+    headers,
+    all,
+    oneType = 'T',
+    onePath = '',
+    wrap = 'input',
+    change = 'PUT',
+    waitFor,
+    problemType,
+    problem,
+    members = '',
+    top = '',
+    fields = '',
+    path = "`/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : ''}`",
+    beforeAsk = '',
+    body = 'JSON.stringify(body)',
+    contentType = 'application/json',
+    retry = '',
+    checkOk = 'response.ok',
+    imports = '',
+    once = false,
+    one,
+    pathMethod = true,
+    writes,
+    send,
+    askMethod = true,
+  } = dialect;
+  const canRemove = resources.some(
+    ({ cannot = [] }) => !cannot.includes('remove'),
+  );
   const typeOne = (type) => oneType.replace(/\bT\b/, type);
   return `import { ApiError } from '@marketplace/core/api/util';
 import type { ${canWrite ? `${Name}Inputs, ` : ''}${Name}Records, ${Name}Resource } from './${name}-records';
@@ -130,20 +179,24 @@ ${
   }
 
 ${
-        canRemove
-          ? `  async remove(resource: keyof ${Name}Inputs, id: string): Promise<void> {
+  canRemove
+    ? `  async remove(resource: keyof ${Name}Inputs, id: string): Promise<void> {
     await this.send('DELETE', this.path(resource, id));
   }
 `
-          : ''
-      }`
+    : ''
+}`
     : '')
 }
   ${members}
 
-${pathMethod ? `  private path(resource: ${Name}Resource${one ? '' : ', id?: string'}): string {
+${
+  pathMethod
+    ? `  private path(resource: ${Name}Resource${one ? '' : ', id?: string'}): string {
     return ${path};
-  }` : ''}
+  }`
+    : ''
+}
 ${
   one
     ? ''
@@ -155,11 +208,15 @@ ${
 `
 }
 ${
-    send ??
-    `  /** Waits when they ask for it, and tells what went wrong in our terms. */
+  send ??
+  `  /** Waits when they ask for it, and tells what went wrong in our terms. */
   private async send(method: string, path: string, body?: unknown): Promise<Response> {
-    ${once ? `// The same for every attempt, so nobody pays twice.
-    const once = crypto.randomUUID();` : ''}
+    ${
+      once
+        ? `// The same for every attempt, so nobody pays twice.
+    const once = crypto.randomUUID();`
+        : ''
+    }
     for (let attempt = 1; ; attempt++) {
       const response = await this.ask(method, path, body${once ? ', once' : ''});
       if (${checkOk}) return response;
@@ -173,11 +230,11 @@ ${
     }
   }
 `
-  }
+}
 
 ${
-    askMethod
-      ? `  private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {
+  askMethod
+    ? `  private async ask(method: string, path: string, body${once ? ': unknown, once: string' : '?: unknown'}): Promise<Response> {
     ${beforeAsk}
     return this.reachOut(path, {
       method,
@@ -186,8 +243,8 @@ ${
     });
   }
 `
-      : ''
-  }
+    : ''
+}
   private async reachOut(path: string, init: RequestInit): Promise<Response> {
     try {
       return await this.reach.fetch(ADDRESS + path, init);
@@ -266,8 +323,22 @@ const mentions = (records) =>
       ]),
   );
 
-function specFile({ name, dialect, resources, tests = '', testImports = '' }, Name, records) {
-  const { emptyPage, sentHeaders, busyHeaders = '{}', busy, waited, refusalSample, refused: refusedAnswer, before = '', testAnswer = '' } = dialect;
+function specFile(
+  { name, dialect, resources, tests = '', testImports = '' },
+  Name,
+  records,
+) {
+  const {
+    emptyPage,
+    sentHeaders,
+    busyHeaders = '{}',
+    busy,
+    waited,
+    refusalSample,
+    refused: refusedAnswer,
+    before = '',
+    testAnswer = '',
+  } = dialect;
   const [first] = resources;
   const biggest = resources.find(({ big }) => big) ?? first;
   return `import { mergeConfiguration } from '@marketplace/core/configuration/util';
@@ -319,9 +390,13 @@ describe(create${Name}Connection, () => {
   });
 
 ${mentions(records)
-    .slice(0, 4)
-    .map(
-      ([path, field, target]) => `  it('knows every one of ${target} that ${path} mention', async () => {
+  .slice(0, 4)
+  .map(
+    ([
+      path,
+      field,
+      target,
+    ]) => `  it('knows every one of ${target} that ${path} mention', async () => {
     const account = create${Name}Connection({ now }).account(harbour);
     const known = new Set((await account.all('${target}')).map(({ id }) => id));
 
@@ -331,8 +406,8 @@ ${mentions(records)
   });
 
 `,
-    )
-    .join('')}  it('says so when nobody answers', async () => {
+  )
+  .join('')}  it('says so when nobody answers', async () => {
     const account = create${Name}Connection({
       fetch: () => Promise.reject(new TypeError('failed')),
     }).account(harbour);

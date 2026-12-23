@@ -18,7 +18,8 @@ import { CONTENT_LOOKS } from '../content/looks.mjs';
 import { PLATFORM_LOOKS } from '../platform/looks.mjs';
 
 const percent = `number: { style: 'percent', maximumFractionDigits: 1 }`;
-const unit = (name) => `number: { style: 'unit', unit: '${name}', unitDisplay: 'long' }`;
+const unit = (name) =>
+  `number: { style: 'unit', unit: '${name}', unitDisplay: 'long' }`;
 
 export const LOOKS = {
   user: {
