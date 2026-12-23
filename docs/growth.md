@@ -44,3 +44,4 @@ Server rendering must keep what is personal out of anything cached for everyone.
 | 2026-12-23 | start              |      1,938 |                    43 s |
 | 2026-12-23 | 1 to 3, partly     |      8,818 |               3 min 2 s |
 | 2026-12-23 | 2 to 3, almost all |     10,205 |              7 min 40 s |
+| 2026-12-23 | the same, again    |     10,205 |               4 min 8 s |

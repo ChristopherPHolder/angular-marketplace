@@ -19,7 +19,7 @@ describe(ConvertedTodayWidget, () => {
     mountConvertedToday({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = orderMother.list(4).map((one) => one.number);
+    const names = [...new Set(orderMother.list(4).map((one) => one.number))];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);

@@ -18,7 +18,7 @@ describe(CollectionCarouselWidget, () => {
     mountCollectionCarousel({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = collectionMother.list(4).map((one) => one.name);
+    const names = [...new Set(collectionMother.list(4).map((one) => one.name))];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);

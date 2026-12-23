@@ -18,7 +18,9 @@ describe(LatestEntriesWidget, () => {
     mountLatestEntries({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = ledgerEntryMother.list(4).map((one) => one.text);
+    const names = [
+      ...new Set(ledgerEntryMother.list(4).map((one) => one.text)),
+    ];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);
