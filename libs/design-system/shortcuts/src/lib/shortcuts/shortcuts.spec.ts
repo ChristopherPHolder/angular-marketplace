@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { fakeMediaQueries } from '@marketplace/toolkit/testing';
 import { Shortcuts } from './shortcuts';
 
 describe(Shortcuts, () => {
@@ -44,6 +45,15 @@ describe(Shortcuts, () => {
     dialog.remove();
     await userEvent.keyboard('a');
     expect(approve).toHaveBeenCalledOnce();
+  });
+
+  it('does nothing on a phone, where nobody sees which keys there are', async () => {
+    onTestFinished(fakeMediaQueries('(pointer: coarse)'));
+    const { approve } = mountDesk();
+
+    await userEvent.keyboard('a');
+
+    expect(approve).not.toHaveBeenCalled();
   });
 
   it('can be switched off', async () => {
