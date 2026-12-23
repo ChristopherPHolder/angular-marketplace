@@ -331,4 +331,28 @@ export const automation: Words = {
   'What to do with the workflow': 'Was du mit dem Ablauf tun kannst',
   'Try it with something else': 'Mit etwas anderem ausprobieren',
   'Fill in “{name}”': '„{name}“ ausfüllen',
+  'Try the step again': 'Den Schritt noch einmal versuchen',
+  Because: 'Weil',
+  Finished: 'Fertig',
+  'Goes on': 'Geht weiter',
+  'The way it took': 'Der Weg, den er nahm',
+  'We can’t show this run right now.':
+    'Diesen Durchlauf können wir gerade nicht zeigen.',
+  'Show the runs of every workflow': 'Die Durchläufe aller Abläufe zeigen',
+  'What happened by itself, and how it went.':
+    'Was von selbst passiert ist, und wie es lief.',
+  'Nothing has run yet': 'Es ist noch nichts gelaufen',
+  'We can’t show the runs right now.':
+    'Die Durchläufe können wir gerade nicht zeigen.',
+  Run: 'Durchlauf',
+  Test: 'Test',
+  '{count} tries': '{count} Versuche',
+  '{count} ms': '{count} ms',
+  'What it worked with': 'Womit er gearbeitet hat',
+  'Runs that failed': 'Durchläufe, die gescheitert sind',
+  'Nothing failed. Everything runs by itself.':
+    'Nichts ist gescheitert. Alles läuft von selbst.',
+  'Search in runs': 'In Durchläufen suchen',
+  'As soon as a workflow starts, it shows up here.':
+    'Sobald ein Ablauf startet, erscheint er hier.',
 };

@@ -321,4 +321,28 @@ export const automation: Words = {
   'What to do with the workflow': 'Qué hacer con el flujo',
   'Try it with something else': 'Probarlo con otra cosa',
   'Fill in “{name}”': 'Rellena «{name}»',
+  'Try the step again': 'Volver a intentar el paso',
+  Because: 'Porque',
+  Finished: 'Terminado',
+  'Goes on': 'Continúa',
+  'The way it took': 'El camino que tomó',
+  'We can’t show this run right now.':
+    'Ahora no podemos mostrar esta ejecución.',
+  'Show the runs of every workflow':
+    'Mostrar las ejecuciones de todos los flujos',
+  'What happened by itself, and how it went.': 'Qué pasó solo y cómo fue.',
+  'Nothing has run yet': 'Aún no se ha ejecutado nada',
+  'We can’t show the runs right now.':
+    'Ahora no podemos mostrar las ejecuciones.',
+  Run: 'Ejecución',
+  Test: 'Prueba',
+  '{count} tries': '{count} intentos',
+  '{count} ms': '{count} ms',
+  'What it worked with': 'Con qué trabajó',
+  'Runs that failed': 'Ejecuciones que fallaron',
+  'Nothing failed. Everything runs by itself.':
+    'Nada ha fallado. Todo funciona solo.',
+  'Search in runs': 'Buscar en las ejecuciones',
+  'As soon as a workflow starts, it shows up here.':
+    'En cuanto empiece un flujo, aparecerá aquí.',
 };
