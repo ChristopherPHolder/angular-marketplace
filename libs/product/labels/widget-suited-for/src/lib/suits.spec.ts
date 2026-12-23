@@ -1,4 +1,4 @@
-import { keepsRule } from './suits';
+import { keepsRule, whatDecides } from './suits';
 
 describe(keepsRule, () => {
   it.each([
@@ -14,5 +14,15 @@ describe(keepsRule, () => {
     [undefined, 'none-of', 'Dry', undefined],
   ] as const)('%j is %s %s: %s', (value, is, than, keeps) => {
     expect(keepsRule(value, { is, than })).toBe(keeps);
+  });
+});
+
+describe(whatDecides, () => {
+  it.each([
+    [['Waterproof', 'Warm'], 'Waterproof, Windproof', ['Waterproof']],
+    [['Warm'], 'Waterproof', ['Warm']],
+    [71, '80', 71],
+  ])('of %j and %j is %j', (value, than, decides) => {
+    expect(whatDecides(value, { than })).toEqual(decides);
   });
 });
