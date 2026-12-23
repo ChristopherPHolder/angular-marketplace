@@ -17,9 +17,7 @@
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/invoice/model": "0.0.1",
-    "@marketplace/entities/invoice/ui": "0.0.1",
     "@marketplace/orders/invoices/data-access": "0.0.1",
-    "@marketplace/orders/invoices/ui": "0.0.1",
     "@marketplace/orders/invoices/util": "0.0.1"
   },
   "sideEffects": false,
