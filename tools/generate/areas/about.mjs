@@ -6,7 +6,12 @@ const known = new Map();
 export function entityOf(name) {
   if (!known.has(name)) {
     const entity = described(name);
-    known.set(name, { ...entity, statuses: entity.statuses ?? [] });
+    known.set(name, {
+      ...entity,
+      statuses: entity.statuses ?? [],
+      // Pages and stores call their own store `store`.
+      ...(name === 'store' ? { variable: 'branch' } : {}),
+    });
   }
   return known.get(name);
 }
