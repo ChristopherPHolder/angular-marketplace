@@ -5,6 +5,7 @@ export const procurement: Words = {
   'Agree the total once and take it in parts.':
     'Die Gesamtmenge einmal vereinbaren und in Teilen abrufen.',
   'Agreed unit price': 'Vereinbarter Stückpreis',
+  Bills: 'Rechnungen',
   'Blanket consumption': 'Rahmenabrufstand',
   'Blanket order': 'Rahmenbestellung',
   'Blanket order number': 'Nummer der Rahmenbestellung',

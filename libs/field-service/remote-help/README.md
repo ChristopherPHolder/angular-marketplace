@@ -8,8 +8,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-start-a-remote-session](feature-start-a-remote-session/README.md): Send someone to install, fix or set up (remote help). The "start a remote session" page.
 - [feature-remote-fix-rate](feature-remote-fix-rate/README.md): Send someone to install, fix or set up (remote help). The "remote fix rate" page.
 - [feature-send-setup-instructions](feature-send-setup-instructions/README.md): Send someone to install, fix or set up (remote help). The "send setup instructions" page.
-- [widget-waiting-customers](widget-waiting-customers/README.md): Send someone to install, fix or set up (remote help). The "waiting customers" widget.
-- [widget-saved-visits](widget-saved-visits/README.md): Send someone to install, fix or set up (remote help). The "saved visits" widget.
-- [widget-session-length](widget-session-length/README.md): Send someone to install, fix or set up (remote help). The "session length" widget.
 - [data-access](data-access/README.md): Send someone to install, fix or set up (remote help). Loads, keeps and changes it.
 - [testing](testing/README.md): Send someone to install, fix or set up (remote help). Fakes and sample data for tests.

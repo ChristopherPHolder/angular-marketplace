@@ -6,7 +6,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [forums/feature-forums](forums/feature-forums/README.md): Meet others with the same interest (forums). The "forums" page.
 - [forums/feature-thread](forums/feature-thread/README.md): Meet others with the same interest (forums). The "thread" page.
 - [forums/feature-start-a-thread](forums/feature-start-a-thread/README.md): Meet others with the same interest (forums). The "start a thread" page.
-- [forums/widget-latest-threads](forums/widget-latest-threads/README.md): Meet others with the same interest (forums). The "latest threads" widget.
 - [forums/data-access](forums/data-access/README.md): Meet others with the same interest (forums). Loads, keeps and changes it.
 - [forums/testing](forums/testing/README.md): Meet others with the same interest (forums). Fakes and sample data for tests.
 - [groups/feature-shell](groups/feature-shell/README.md): Meet others with the same interest (groups). The routes.

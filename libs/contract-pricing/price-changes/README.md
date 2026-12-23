@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-schedule-a-price-change](feature-schedule-a-price-change/README.md): Agree who pays what and keep the prices right (price changes). The "schedule a price change" page.
 - [feature-change-impact](feature-change-impact/README.md): Agree who pays what and keep the prices right (price changes). The "change impact" page.
 - [feature-approve-a-price-change](feature-approve-a-price-change/README.md): Agree who pays what and keep the prices right (price changes). The "approve a price change" page.
-- [widget-changes-this-week](widget-changes-this-week/README.md): Agree who pays what and keep the prices right (price changes). The "changes this week" widget.
 - [widget-affected-accounts](widget-affected-accounts/README.md): Agree who pays what and keep the prices right (price changes). The "affected accounts" widget.
 - [widget-rollback-ready](widget-rollback-ready/README.md): Agree who pays what and keep the prices right (price changes). The "rollback ready" widget.
 - [data-access](data-access/README.md): Agree who pays what and keep the prices right (price changes). Loads, keeps and changes it.

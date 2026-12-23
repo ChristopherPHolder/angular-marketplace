@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-plan-adoption](feature-plan-adoption/README.md): Decide what the marketplace earns and collect it (seller plans). The "plan adoption" page.
 - [feature-move-sellers-to-a-plan](feature-move-sellers-to-a-plan/README.md): Decide what the marketplace earns and collect it (seller plans). The "move sellers to a plan" page.
 - [widget-upgrades](widget-upgrades/README.md): Decide what the marketplace earns and collect it (seller plans). The "upgrades" widget.
-- [widget-downgrade-risk](widget-downgrade-risk/README.md): Decide what the marketplace earns and collect it (seller plans). The "downgrade risk" widget.
-- [widget-plan-revenue](widget-plan-revenue/README.md): Decide what the marketplace earns and collect it (seller plans). The "plan revenue" widget.
 - [data-access](data-access/README.md): Decide what the marketplace earns and collect it (seller plans). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide what the marketplace earns and collect it (seller plans). Fakes and sample data for tests.

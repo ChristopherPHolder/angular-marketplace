@@ -290,6 +290,7 @@ export const blocks: AreaBlocks = {
       module: 'documents/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'documents/contracts/contracts-that-end-soon',
@@ -304,6 +305,7 @@ export const blocks: AreaBlocks = {
       module: 'documents/signing',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

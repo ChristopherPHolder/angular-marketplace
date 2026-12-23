@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/home/due-this-week',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/boards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/boards/blocked-cards',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/boards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/boards/cycle-time',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/boards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/milestones/next-milestone',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/milestones',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/milestones/completed',
@@ -664,6 +669,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/resources',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/resources/free-capacity',
@@ -671,6 +677,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/resources',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/resources/upcoming-leave',
@@ -678,6 +685,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/resources',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/time-on-projects/unlogged-days',
@@ -685,6 +693,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/time-on-projects',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/time-on-projects/budget-of-hours',
@@ -699,6 +708,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/time-on-projects',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/risks/high-risks',
@@ -706,6 +716,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/risks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/risks/overdue-actions',
@@ -713,6 +724,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/risks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/risks/new-risks',
@@ -727,6 +739,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/change-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/change-requests/cost-added',
@@ -734,6 +747,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/change-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/change-requests/time-added',
@@ -741,6 +755,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/change-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/project-budgets/over-budget',
@@ -748,6 +763,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/project-budgets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/project-budgets/remaining',
@@ -762,6 +778,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/project-budgets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/meetings/next-meeting',
@@ -776,6 +793,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/meetings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/meetings/missing-minutes',
@@ -783,6 +801,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/meetings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/templates/popular-template',
@@ -797,6 +816,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/templates',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/templates/checklists',
@@ -818,6 +838,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/vendors-on-projects',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/vendors-on-projects/vendor-rating',
@@ -825,6 +846,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/vendors-on-projects',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'projects/lessons/recent-lessons',
@@ -839,6 +861,7 @@ export const blocks: AreaBlocks = {
       module: 'projects/lessons',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'projects/lessons/unreviewed',
@@ -846,40 +869,21 @@ export const blocks: AreaBlocks = {
       module: 'projects/lessons',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
-    'projects/milestones/slipping': () =>
-      import('@marketplace/projects/milestones/widget-slipping').then(
-        (m) => m.slippingSettings,
-      ),
     'projects/milestones/completed': () =>
       import('@marketplace/projects/milestones/widget-completed').then(
         (m) => m.completedSettings,
-      ),
-    'projects/resources/overbooked': () =>
-      import('@marketplace/projects/resources/widget-overbooked').then(
-        (m) => m.overbookedSettings,
       ),
     'projects/project-budgets/remaining': () =>
       import('@marketplace/projects/project-budgets/widget-remaining').then(
         (m) => m.remainingSettings,
       ),
-    'projects/project-budgets/commitments': () =>
-      import('@marketplace/projects/project-budgets/widget-commitments').then(
-        (m) => m.commitmentsSettings,
-      ),
     'projects/templates/checklists': () =>
       import('@marketplace/projects/templates/widget-checklists').then(
         (m) => m.checklistsSettings,
-      ),
-    'projects/lessons/themes': () =>
-      import('@marketplace/projects/lessons/widget-themes').then(
-        (m) => m.themesSettings,
-      ),
-    'projects/lessons/unreviewed': () =>
-      import('@marketplace/projects/lessons/widget-unreviewed').then(
-        (m) => m.unreviewedSettings,
       ),
   },
 };

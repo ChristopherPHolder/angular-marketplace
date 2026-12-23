@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-propose-a-change-to-a-figure](feature-propose-a-change-to-a-figure/README.md): Build reports and send them where they are needed (metric definitions). The "propose a change to a figure" page.
 - [widget-disputed-figures](widget-disputed-figures/README.md): Build reports and send them where they are needed (metric definitions). The "disputed figures" widget.
 - [widget-owners-missing](widget-owners-missing/README.md): Build reports and send them where they are needed (metric definitions). The "owners missing" widget.
-- [widget-new-figures](widget-new-figures/README.md): Build reports and send them where they are needed (metric definitions). The "new figures" widget.
 - [data-access](data-access/README.md): Build reports and send them where they are needed (metric definitions). Loads, keeps and changes it.
 - [testing](testing/README.md): Build reports and send them where they are needed (metric definitions). Fakes and sample data for tests.

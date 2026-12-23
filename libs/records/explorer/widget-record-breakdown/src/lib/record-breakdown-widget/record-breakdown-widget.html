@@ -1,0 +1,27 @@
+@if (items(); as items) {
+  @if (!items.length) {
+    <ds-empty-state [heading]="options.empty | text" [level]="3" />
+  } @else {
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    <core-breakdown-table
+      hideLabel
+      hideShares
+      [label]="options.title"
+      [partLabel]="options.partLabel"
+      [valueLabel]="options.valueLabel"
+      [parts]="entries()"
+      [format]="format()"
+    />
+  }
+} @else if (data.error()) {
+  <core-error-message (retry)="data.reload()" />
+} @else if (data.hasValue() && records()?.error()) {
+  <core-error-message
+    [message]="data.value().failed"
+    (retry)="records()?.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [label]="'Loading' | text" />
+}

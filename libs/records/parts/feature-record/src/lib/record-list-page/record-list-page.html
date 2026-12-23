@@ -1,0 +1,64 @@
+<core-page-layout [page]="page">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="entry.labelMany" [intro]="about" />
+    <nav [attr.aria-label]="'Other records' | text">
+      @for (other of others; track other.link) {
+        <a [coreMarketLink]="other.link">{{ other.label | text }}</a>
+      }
+    </nav>
+    <core-list-toolbar
+      searchLabel="Search in these records"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value()?.total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    @if (fields) {
+      <core-list-filters
+        [fields]="fields"
+        [filters]="address.filters()"
+        (filtersChange)="address.show($event)"
+      />
+    }
+    @if (list.hasValue() && list.value(); as found) {
+      @if (found.items.length) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <ng-template #usual>
+          <ul>
+            @for (one of found.items; track one.id) {
+              <li>
+                <records-view [view]="views.row" [values]="lineOf(one)" />
+              </li>
+            }
+          </ul>
+        </ng-template>
+        <records-view
+          [view]="views.ways"
+          [values]="values()"
+          [handlers]="handlers"
+          [content]="usual"
+        />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          heading="Nothing here yet"
+          hint="Records show up here by themselves."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message [message]="data.failed" (retry)="list.reload()" />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

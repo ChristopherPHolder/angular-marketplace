@@ -37,6 +37,7 @@ export const trustSafety: Words = {
   Threshold: 'Schwellenwert',
   'Turn a pattern you keep seeing into a rule.':
     'Machen Sie aus einem wiederkehrenden Muster eine Regel.',
+  'Units sold': 'Verkaufte Stück',
   'Which signals fire and how often they are right.':
     'Welche Signale anschlagen und wie oft sie richtig liegen.',
   'Why and how long': 'Warum und wie lange',

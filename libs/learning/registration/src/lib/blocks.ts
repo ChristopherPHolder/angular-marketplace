@@ -304,6 +304,7 @@ export const blocks: AreaBlocks = {
       module: 'learning/groups',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

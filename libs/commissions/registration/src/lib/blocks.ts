@@ -615,6 +615,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/schedules/unrated-categories',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/schedules/upcoming-change',
@@ -650,6 +652,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/seller-plans/plan-revenue',
@@ -657,6 +660,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/listing-fees/fees-today',
@@ -664,6 +668,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/listing-fees/free-allowance',
@@ -678,6 +683,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/incentive-offers/cost-this-month',
@@ -685,6 +691,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/incentive-offers/expiring-waivers',
@@ -692,6 +699,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/incentive-offers/activation',
@@ -713,6 +721,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-invoices',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/seller-invoices/disputed-lines',
@@ -734,6 +743,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/payout-runs/failed-transfers',
@@ -741,6 +751,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/negative-balances',
@@ -748,6 +759,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/release-queue',
@@ -755,6 +767,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/exposure',
@@ -776,6 +789,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reconciliation/last-file',
@@ -783,6 +797,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/tax-collection/due-to-authorities',
@@ -790,6 +805,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/tax-collection',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/tax-collection/missing-tax-ids',
@@ -811,6 +827,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/negotiated-terms/rate-exceptions',
@@ -825,6 +842,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/revenue-planning/forecast-gap',
@@ -832,6 +850,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/revenue-planning/best-scenario',
@@ -846,6 +865,7 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {

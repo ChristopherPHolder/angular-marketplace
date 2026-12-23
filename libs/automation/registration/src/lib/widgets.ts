@@ -1,11 +1,17 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
-  'home/time-saved': () =>
-    import('@marketplace/automation/home/widget-time-saved').then(
-      (m) => m.TimeSavedWidget,
-    ),
+  'home/time-saved': preset('records/explorer/record-list', {
+    kind: 'workflow',
+    title: 'Time saved',
+    empty: 'No workflow is on yet',
+    as: 'grid',
+    sort: '-minutesSaved',
+    filters: [{ name: 'status', value: 'on' }],
+    whenEmpty: 'say',
+  }),
   'runs/failed-runs': () =>
     import('@marketplace/automation/runs/widget-failed-runs').then(
       (m) => m.FailedRunsWidget,
@@ -14,12 +20,21 @@ export const loads: WidgetLoads = {
     import('@marketplace/automation/approvals/widget-my-approvals').then(
       (m) => m.MyApprovalsWidget,
     ),
-  'schedules/next-runs': () =>
-    import('@marketplace/automation/schedules/widget-next-runs').then(
-      (m) => m.NextRunsWidget,
-    ),
-  'connectors/connector-health': () =>
-    import('@marketplace/automation/connectors/widget-connector-health').then(
-      (m) => m.ConnectorHealthWidget,
-    ),
+  'schedules/next-runs': preset('records/explorer/record-list', {
+    kind: 'workflow',
+    title: 'Running workflows',
+    empty: 'No workflow is on',
+    as: 'grid',
+    filters: [{ name: 'status', value: 'on' }],
+    whenEmpty: 'say',
+  }),
+  'connectors/connector-health': preset('records/explorer/record-list', {
+    kind: 'source-connection',
+    title: 'Connectors',
+    empty: 'Nothing is connected',
+    as: 'grid',
+    filters: [],
+    link: 'automation/connectors/connector',
+    whenEmpty: 'say',
+  }),
 };

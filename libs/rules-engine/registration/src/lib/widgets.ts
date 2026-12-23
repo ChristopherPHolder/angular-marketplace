@@ -1,31 +1,54 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'home/recently-changed': () =>
     import('@marketplace/rules-engine/home/widget-recently-changed').then(
       (m) => m.RecentlyChangedWidget,
     ),
-  'home/errors-in-rules': () =>
-    import('@marketplace/rules-engine/home/widget-errors-in-rules').then(
-      (m) => m.ErrorsInRulesWidget,
-    ),
+  'home/errors-in-rules': preset('records/explorer/record-list', {
+    kind: 'release',
+    title: 'Rules that failed',
+    empty: 'No rules are failing',
+    as: 'rows',
+    sort: '-plannedAt',
+    filters: [{ name: 'status', value: 'rolled-back' }],
+    whenEmpty: 'say',
+  }),
   'home/evaluations-today': () =>
     import('@marketplace/rules-engine/home/widget-evaluations-today').then(
       (m) => m.EvaluationsTodayWidget,
     ),
-  'fact-models/unused-facts': () =>
-    import('@marketplace/rules-engine/fact-models/widget-unused-facts').then(
-      (m) => m.UnusedFactsWidget,
-    ),
-  'fact-models/missing-values': () =>
-    import('@marketplace/rules-engine/fact-models/widget-missing-values').then(
-      (m) => m.MissingValuesWidget,
-    ),
-  'fact-models/schema-changes': () =>
-    import('@marketplace/rules-engine/fact-models/widget-schema-changes').then(
-      (m) => m.SchemaChangesWidget,
-    ),
+  'fact-models/unused-facts': preset('records/explorer/record-list', {
+    kind: 'document',
+    title: 'Unused facts',
+    empty: 'Every fact is used',
+    as: 'table',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'archived' }],
+    link: 'rules-engine/fact-models/fact-type',
+    whenEmpty: 'say',
+  }),
+  'fact-models/missing-values': preset('records/explorer/record-breakdown', {
+    kind: 'document',
+    title: 'Where values are missing',
+    empty: 'No facts are described',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Models',
+    whenEmpty: 'say',
+  }),
+  'fact-models/schema-changes': preset('records/explorer/record-list', {
+    kind: 'document',
+    title: 'Changed models',
+    empty: 'No model has changed',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [],
+    link: 'rules-engine/fact-models/fact-type',
+    whenEmpty: 'say',
+  }),
   'simulation/changed-outcomes': () =>
     import('@marketplace/rules-engine/simulation/widget-changed-outcomes').then(
       (m) => m.ChangedOutcomesWidget,
@@ -38,14 +61,26 @@ export const loads: WidgetLoads = {
     import('@marketplace/rules-engine/simulation/widget-coverage').then(
       (m) => m.CoverageWidget,
     ),
-  'rule-approvals/waiting-for-me': () =>
-    import(
-      '@marketplace/rules-engine/rule-approvals/widget-waiting-for-me'
-    ).then((m) => m.WaitingForMeWidget),
-  'rule-approvals/stale-reviews': () =>
-    import(
-      '@marketplace/rules-engine/rule-approvals/widget-stale-reviews'
-    ).then((m) => m.StaleReviewsWidget),
+  'rule-approvals/waiting-for-me': preset('records/explorer/record-list', {
+    kind: 'approval-rule',
+    title: 'Waiting for your approval',
+    empty: 'Nothing waits for you',
+    as: 'rows',
+    sort: 'steps',
+    filters: [{ name: 'status', value: 'active' }],
+    mine: 'approverId',
+    whenEmpty: 'say',
+  }),
+  'rule-approvals/stale-reviews': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Reviews gone stale',
+    empty: 'No review is stale',
+    as: 'rows',
+    sort: 'validFrom',
+    filters: [{ name: 'status', value: 'testing' }],
+    link: 'rules-engine/rule-approvals/change-review',
+    whenEmpty: 'say',
+  }),
   'rule-approvals/rejected-changes': () =>
     import(
       '@marketplace/rules-engine/rule-approvals/widget-rejected-changes'
@@ -58,14 +93,24 @@ export const loads: WidgetLoads = {
     import('@marketplace/rules-engine/rule-releases/widget-live-version').then(
       (m) => m.LiveVersionWidget,
     ),
-  'rule-releases/failed-checks': () =>
-    import('@marketplace/rules-engine/rule-releases/widget-failed-checks').then(
-      (m) => m.FailedChecksWidget,
-    ),
-  'eligibility/refused-today': () =>
-    import('@marketplace/rules-engine/eligibility/widget-refused-today').then(
-      (m) => m.RefusedTodayWidget,
-    ),
+  'rule-releases/failed-checks': preset('records/explorer/record-breakdown', {
+    kind: 'release',
+    title: 'Releases by state',
+    empty: 'No releases yet',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Releases',
+    whenEmpty: 'say',
+  }),
+  'eligibility/refused-today': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'Refused recently',
+    empty: 'Nobody was refused',
+    as: 'table',
+    sort: '-lastSeenAt',
+    filters: [{ name: 'status', value: 'blocked' }],
+    whenEmpty: 'say',
+  }),
   'eligibility/borderline-cases': () =>
     import(
       '@marketplace/rules-engine/eligibility/widget-borderline-cases'
@@ -74,18 +119,30 @@ export const loads: WidgetLoads = {
     import('@marketplace/rules-engine/eligibility/widget-rule-reach').then(
       (m) => m.RuleReachWidget,
     ),
-  'fees-rules/applied-today': () =>
-    import('@marketplace/rules-engine/fees-rules/widget-applied-today').then(
-      (m) => m.AppliedTodayWidget,
-    ),
+  'fees-rules/applied-today': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Fees in use',
+    empty: 'No fees are applied',
+    as: 'rows',
+    sort: '-matches',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'rules-engine/fees-rules/surcharge-rule',
+    whenEmpty: 'say',
+  }),
   'fees-rules/complaints': () =>
     import('@marketplace/rules-engine/fees-rules/widget-complaints').then(
       (m) => m.ComplaintsWidget,
     ),
-  'fees-rules/stacked-charges': () =>
-    import('@marketplace/rules-engine/fees-rules/widget-stacked-charges').then(
-      (m) => m.StackedChargesWidget,
-    ),
+  'fees-rules/stacked-charges': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Stacked charges',
+    empty: 'No charges pile up',
+    as: 'table',
+    sort: 'priority',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'rules-engine/fees-rules/surcharge-rule',
+    whenEmpty: 'say',
+  }),
   'limits/limits-hit': () =>
     import('@marketplace/rules-engine/limits/widget-limits-hit').then(
       (m) => m.LimitsHitWidget,
@@ -98,46 +155,101 @@ export const loads: WidgetLoads = {
     import('@marketplace/rules-engine/limits/widget-top-item').then(
       (m) => m.TopItemWidget,
     ),
-  'routing-rules/misrouted': () =>
-    import('@marketplace/rules-engine/routing-rules/widget-misrouted').then(
-      (m) => m.MisroutedWidget,
-    ),
-  'routing-rules/rule-order': () =>
-    import('@marketplace/rules-engine/routing-rules/widget-rule-order').then(
-      (m) => m.RuleOrderWidget,
-    ),
-  'routing-rules/queue-share': () =>
-    import('@marketplace/rules-engine/routing-rules/widget-queue-share').then(
-      (m) => m.QueueShareWidget,
-    ),
-  'notifications-logic/muted-by-rule': () =>
-    import(
-      '@marketplace/rules-engine/notifications-logic/widget-muted-by-rule'
-    ).then((m) => m.MutedByRuleWidget),
-  'notifications-logic/duplicate-risk': () =>
-    import(
-      '@marketplace/rules-engine/notifications-logic/widget-duplicate-risk'
-    ).then((m) => m.DuplicateRiskWidget),
-  'notifications-logic/channel-mix': () =>
-    import(
-      '@marketplace/rules-engine/notifications-logic/widget-channel-mix'
-    ).then((m) => m.ChannelMixWidget),
+  'routing-rules/misrouted': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Sent to the wrong place',
+    empty: 'Every case found its way',
+    as: 'rows',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    whenEmpty: 'say',
+  }),
+  'routing-rules/rule-order': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Order of the rules',
+    empty: 'No routing rules yet',
+    as: 'table',
+    sort: 'priority',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'rules-engine/routing-rules/routing-rule',
+    whenEmpty: 'say',
+  }),
+  'routing-rules/queue-share': preset('records/explorer/record-breakdown', {
+    kind: 'case',
+    title: 'Share of the queues',
+    empty: 'No cases are waiting',
+    by: 'topic',
+    partLabel: 'Queue',
+    valueLabel: 'Cases',
+    whenEmpty: 'say',
+  }),
+  'notifications-logic/muted-by-rule': preset('records/explorer/record-list', {
+    kind: 'notification',
+    title: 'Held back messages',
+    empty: 'Nothing was muted',
+    as: 'grid',
+    sort: '-sentAt',
+    filters: [{ name: 'status', value: 'archived' }],
+    whenEmpty: 'say',
+  }),
+  'notifications-logic/duplicate-risk': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'notification',
+      title: 'Risk of doubles',
+      empty: 'No messages yet',
+      by: 'topic',
+      partLabel: 'Topic',
+      valueLabel: 'Messages',
+      whenEmpty: 'say',
+    },
+  ),
+  'notifications-logic/channel-mix': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'notification',
+      title: 'Mix of channels',
+      empty: 'No messages yet',
+      by: 'channel',
+      partLabel: 'Channel',
+      valueLabel: 'Messages',
+      whenEmpty: 'say',
+    },
+  ),
   'rule-library/popular-templates': () =>
     import(
       '@marketplace/rules-engine/rule-library/widget-popular-templates'
     ).then((m) => m.PopularTemplatesWidget),
-  'rule-library/new-this-month': () =>
-    import('@marketplace/rules-engine/rule-library/widget-new-this-month').then(
-      (m) => m.NewThisMonthWidget,
-    ),
-  'rule-library/outdated-copies': () =>
-    import(
-      '@marketplace/rules-engine/rule-library/widget-outdated-copies'
-    ).then((m) => m.OutdatedCopiesWidget),
-  'decision-log/unexpected-results': () =>
-    import(
-      '@marketplace/rules-engine/decision-log/widget-unexpected-results'
-    ).then((m) => m.UnexpectedResultsWidget),
+  'rule-library/new-this-month': preset('records/explorer/record-list', {
+    kind: 'app',
+    title: 'New in the library',
+    empty: 'Nothing new this month',
+    as: 'carousel',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'rules-engine/rule-library/rule-template',
+    whenEmpty: 'say',
+  }),
+  'rule-library/outdated-copies': preset('records/explorer/record-list', {
+    kind: 'app',
+    title: 'Outdated copies',
+    empty: 'Every copy is current',
+    as: 'rows',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'paused' }],
+    link: 'rules-engine/rule-library/rule-template',
+    whenEmpty: 'say',
+  }),
+  'decision-log/unexpected-results': preset('records/explorer/record-list', {
+    kind: 'report',
+    title: 'Results to look at',
+    empty: 'Nothing unexpected',
+    as: 'rows',
+    sort: '-lastRunAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'rules-engine/decision-log/decision-trace',
+    whenEmpty: 'say',
+  }),
   'decision-log/slow-rules': () =>
     import('@marketplace/rules-engine/decision-log/widget-slow-rules').then(
       (m) => m.SlowRulesWidget,

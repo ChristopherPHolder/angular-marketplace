@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-reassign-exceptions](feature-reassign-exceptions/README.md): Decide where each order ships from and see it arrive (exceptions). The "reassign exceptions" page.
 - [widget-new-exceptions](widget-new-exceptions/README.md): Decide where each order ships from and see it arrive (exceptions). The "new exceptions" widget.
 - [widget-oldest-open](widget-oldest-open/README.md): Decide where each order ships from and see it arrive (exceptions). The "oldest open" widget.
-- [widget-cause-of-the-day](widget-cause-of-the-day/README.md): Decide where each order ships from and see it arrive (exceptions). The "cause of the day" widget.
 - [data-access](data-access/README.md): Decide where each order ships from and see it arrive (exceptions). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide where each order ships from and see it arrive (exceptions). Fakes and sample data for tests.

@@ -1,43 +1,91 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'home/breaching-soon': () =>
     import('@marketplace/helpdesk/home/widget-breaching-soon').then(
       (m) => m.BreachingSoonWidget,
     ),
-  'home/unassigned': () =>
-    import('@marketplace/helpdesk/home/widget-unassigned').then(
-      (m) => m.UnassignedWidget,
-    ),
-  'home/my-queue': () =>
-    import('@marketplace/helpdesk/home/widget-my-queue').then(
-      (m) => m.MyQueueWidget,
-    ),
-  'queues/longest-wait': () =>
-    import('@marketplace/helpdesk/queues/widget-longest-wait').then(
-      (m) => m.LongestWaitWidget,
-    ),
-  'queues/agents-free': () =>
-    import('@marketplace/helpdesk/queues/widget-agents-free').then(
-      (m) => m.AgentsFreeWidget,
-    ),
-  'queues/overflow': () =>
-    import('@marketplace/helpdesk/queues/widget-overflow').then(
-      (m) => m.OverflowWidget,
-    ),
-  'agents/on-duty': () =>
-    import('@marketplace/helpdesk/agents/widget-on-duty').then(
-      (m) => m.OnDutyWidget,
-    ),
-  'agents/resolved-today': () =>
-    import('@marketplace/helpdesk/agents/widget-resolved-today').then(
-      (m) => m.ResolvedTodayWidget,
-    ),
-  'agents/skill-gaps': () =>
-    import('@marketplace/helpdesk/agents/widget-skill-gaps').then(
-      (m) => m.SkillGapsWidget,
-    ),
+  'home/unassigned': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Nobody has these',
+    empty: 'Every case has somebody',
+    as: 'rows',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'new' }],
+    link: 'helpdesk/home/ticket-file',
+    whenEmpty: 'say',
+  }),
+  'home/my-queue': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'My queue',
+    empty: 'Your queue is empty',
+    as: 'table',
+    sort: 'answerBy',
+    filters: [{ name: 'status', value: 'open' }],
+    mine: 'assigneeId',
+    link: 'helpdesk/home/ticket-file',
+    whenEmpty: 'say',
+  }),
+  'queues/longest-wait': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Waiting longest',
+    empty: 'Nobody is waiting',
+    as: 'rows',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'waiting' }],
+    whenEmpty: 'say',
+  }),
+  'queues/agents-free': preset('records/explorer/record-list', {
+    kind: 'role',
+    title: 'Teams that can help',
+    empty: 'There are no teams',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'helpdesk/queues/support-queue',
+    whenEmpty: 'say',
+  }),
+  'queues/overflow': preset('records/explorer/record-breakdown', {
+    kind: 'case',
+    title: 'Where cases pile up',
+    empty: 'No case is open',
+    by: 'topic',
+    partLabel: 'Topic',
+    valueLabel: 'Cases',
+    whenEmpty: 'say',
+  }),
+  'agents/on-duty': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'On duty',
+    empty: 'Nobody is on duty',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'helpdesk/agents/support-agent',
+    whenEmpty: 'say',
+  }),
+  'agents/resolved-today': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Answers in numbers',
+    empty: 'Nothing was measured',
+    by: 'group',
+    sum: 'value',
+    partLabel: 'Group',
+    valueLabel: 'Sum',
+    whenEmpty: 'say',
+  }),
+  'agents/skill-gaps': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'Invited, not yet started',
+    empty: 'Everybody has started',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'invited' }],
+    link: 'helpdesk/agents/support-agent',
+    whenEmpty: 'say',
+  }),
   'sla/clock-running': () =>
     import('@marketplace/helpdesk/sla/widget-clock-running').then(
       (m) => m.ClockRunningWidget,
@@ -46,50 +94,100 @@ export const loads: WidgetLoads = {
     import('@marketplace/helpdesk/sla/widget-attainment-today').then(
       (m) => m.AttainmentTodayWidget,
     ),
-  'sla/paused-clocks': () =>
-    import('@marketplace/helpdesk/sla/widget-paused-clocks').then(
-      (m) => m.PausedClocksWidget,
-    ),
+  'sla/paused-clocks': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Paused clocks',
+    empty: 'No clock is paused',
+    as: 'table',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'waiting' }],
+    whenEmpty: 'say',
+  }),
   'macros/suggested-reply': () =>
     import('@marketplace/helpdesk/macros/widget-suggested-reply').then(
       (m) => m.SuggestedReplyWidget,
     ),
-  'macros/top-replies': () =>
-    import('@marketplace/helpdesk/macros/widget-top-replies').then(
-      (m) => m.TopRepliesWidget,
-    ),
+  'macros/top-replies': preset('records/explorer/record-list', {
+    kind: 'message-template',
+    title: 'Replies in use',
+    empty: 'No replies are in use',
+    as: 'rows',
+    sort: '-sent',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'helpdesk/macros/saved-reply',
+    whenEmpty: 'say',
+  }),
   'macros/stale-replies': () =>
     import('@marketplace/helpdesk/macros/widget-stale-replies').then(
       (m) => m.StaleRepliesWidget,
     ),
-  'knowledge/top-searches': () =>
-    import('@marketplace/helpdesk/knowledge/widget-top-searches').then(
-      (m) => m.TopSearchesWidget,
-    ),
-  'knowledge/gaps-found': () =>
-    import('@marketplace/helpdesk/knowledge/widget-gaps-found').then(
-      (m) => m.GapsFoundWidget,
-    ),
-  'knowledge/due-for-review': () =>
-    import('@marketplace/helpdesk/knowledge/widget-due-for-review').then(
-      (m) => m.DueForReviewWidget,
-    ),
-  'calls/waiting-callers': () =>
-    import('@marketplace/helpdesk/calls/widget-waiting-callers').then(
-      (m) => m.WaitingCallersWidget,
-    ),
-  'calls/callback-due': () =>
-    import('@marketplace/helpdesk/calls/widget-callback-due').then(
-      (m) => m.CallbackDueWidget,
-    ),
-  'calls/average-talk': () =>
-    import('@marketplace/helpdesk/calls/widget-average-talk').then(
-      (m) => m.AverageTalkWidget,
-    ),
-  'live-chat/visitors-waiting': () =>
-    import('@marketplace/helpdesk/live-chat/widget-visitors-waiting').then(
-      (m) => m.VisitorsWaitingWidget,
-    ),
+  'knowledge/top-searches': preset('records/explorer/record-breakdown', {
+    kind: 'article',
+    title: 'What people read about',
+    empty: 'Nothing was written',
+    by: 'topic',
+    partLabel: 'Topic',
+    valueLabel: 'Articles',
+    whenEmpty: 'say',
+  }),
+  'knowledge/gaps-found': preset('records/explorer/record-list', {
+    kind: 'article',
+    title: 'Articles still to write',
+    empty: 'Nothing is missing',
+    as: 'rows',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'helpdesk/knowledge/knowledge-article',
+    whenEmpty: 'say',
+  }),
+  'knowledge/due-for-review': preset('records/explorer/record-list', {
+    kind: 'article',
+    title: 'Due for review',
+    empty: 'Nothing needs a look',
+    as: 'table',
+    sort: 'updatedAt',
+    filters: [{ name: 'status', value: 'published' }],
+    link: 'helpdesk/knowledge/knowledge-article',
+    whenEmpty: 'say',
+  }),
+  'calls/waiting-callers': preset('records/explorer/record-list', {
+    kind: 'conversation',
+    title: 'Callers waiting',
+    empty: 'Nobody is on hold',
+    as: 'rows',
+    sort: 'lastMessageAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'helpdesk/calls/call-record',
+    whenEmpty: 'say',
+  }),
+  'calls/callback-due': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Call back',
+    empty: 'Nobody waits for a call',
+    as: 'rows',
+    sort: 'answerBy',
+    filters: [{ name: 'status', value: 'waiting' }],
+    whenEmpty: 'say',
+  }),
+  'calls/average-talk': preset('records/explorer/record-breakdown', {
+    kind: 'conversation',
+    title: 'Calls by kind',
+    empty: 'There were no calls',
+    by: 'kind',
+    partLabel: 'Kind',
+    valueLabel: 'Calls',
+    whenEmpty: 'say',
+  }),
+  'live-chat/visitors-waiting': preset('records/explorer/record-list', {
+    kind: 'conversation',
+    title: 'Visitors waiting',
+    empty: 'No visitor is waiting',
+    as: 'rows',
+    sort: '-lastMessageAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'helpdesk/live-chat/chat-transcript',
+    whenEmpty: 'say',
+  }),
   'live-chat/chats-active': () =>
     import('@marketplace/helpdesk/live-chat/widget-chats-active').then(
       (m) => m.ChatsActiveWidget,
@@ -98,34 +196,67 @@ export const loads: WidgetLoads = {
     import('@marketplace/helpdesk/live-chat/widget-offline-messages').then(
       (m) => m.OfflineMessagesWidget,
     ),
-  'satisfaction/score-today': () =>
-    import('@marketplace/helpdesk/satisfaction/widget-score-today').then(
-      (m) => m.ScoreTodayWidget,
-    ),
-  'satisfaction/unhappy-customers': () =>
-    import('@marketplace/helpdesk/satisfaction/widget-unhappy-customers').then(
-      (m) => m.UnhappyCustomersWidget,
-    ),
-  'satisfaction/comment-themes': () =>
-    import('@marketplace/helpdesk/satisfaction/widget-comment-themes').then(
-      (m) => m.CommentThemesWidget,
-    ),
-  'escalations/open-escalations': () =>
-    import('@marketplace/helpdesk/escalations/widget-open-escalations').then(
-      (m) => m.OpenEscalationsWidget,
-    ),
+  'satisfaction/score-today': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Scores',
+    empty: 'No score was measured',
+    by: 'group',
+    sum: 'value',
+    partLabel: 'Group',
+    valueLabel: 'Score',
+    whenEmpty: 'say',
+  }),
+  'satisfaction/unhappy-customers': preset('records/explorer/record-list', {
+    kind: 'form',
+    title: 'Surveys still open',
+    empty: 'No survey is open',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'helpdesk/satisfaction/survey-answer',
+    whenEmpty: 'say',
+  }),
+  'satisfaction/comment-themes': preset('records/explorer/record-breakdown', {
+    kind: 'form',
+    title: 'Surveys by kind',
+    empty: 'There are no surveys',
+    by: 'kind',
+    partLabel: 'Kind',
+    valueLabel: 'Surveys',
+    whenEmpty: 'say',
+  }),
+  'escalations/open-escalations': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Open escalations',
+    empty: 'Nothing is escalated',
+    as: 'table',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'helpdesk/escalations/escalation',
+    whenEmpty: 'say',
+  }),
   'escalations/executive-cases': () =>
     import('@marketplace/helpdesk/escalations/widget-executive-cases').then(
       (m) => m.ExecutiveCasesWidget,
     ),
-  'escalations/time-open': () =>
-    import('@marketplace/helpdesk/escalations/widget-time-open').then(
-      (m) => m.TimeOpenWidget,
-    ),
-  'problem-records/affected-customers': () =>
-    import(
-      '@marketplace/helpdesk/problem-records/widget-affected-customers'
-    ).then((m) => m.AffectedCustomersWidget),
+  'escalations/time-open': preset('records/explorer/record-breakdown', {
+    kind: 'task',
+    title: 'Follow-ups by state',
+    empty: 'Nothing was followed up',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Tasks',
+    whenEmpty: 'say',
+  }),
+  'problem-records/affected-customers': preset('records/explorer/record-list', {
+    kind: 'case',
+    title: 'Affected customers',
+    empty: 'Nobody is affected',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    whenEmpty: 'say',
+  }),
   'problem-records/workaround': () =>
     import('@marketplace/helpdesk/problem-records/widget-workaround').then(
       (m) => m.WorkaroundWidget,
@@ -134,16 +265,32 @@ export const loads: WidgetLoads = {
     import('@marketplace/helpdesk/problem-records/widget-fix-status').then(
       (m) => m.FixStatusWidget,
     ),
-  'desk-settings/broken-rules': () =>
-    import('@marketplace/helpdesk/desk-settings/widget-broken-rules').then(
-      (m) => m.BrokenRulesWidget,
-    ),
-  'desk-settings/unused-fields': () =>
-    import('@marketplace/helpdesk/desk-settings/widget-unused-fields').then(
-      (m) => m.UnusedFieldsWidget,
-    ),
-  'desk-settings/form-drop-off': () =>
-    import('@marketplace/helpdesk/desk-settings/widget-form-drop-off').then(
-      (m) => m.FormDropOffWidget,
-    ),
+  'desk-settings/broken-rules': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Rules to check',
+    empty: 'Every rule works',
+    as: 'table',
+    sort: '-priority',
+    filters: [{ name: 'status', value: 'testing' }],
+    link: 'helpdesk/desk-settings/ticket-form',
+    whenEmpty: 'say',
+  }),
+  'desk-settings/unused-fields': preset('records/explorer/record-list', {
+    kind: 'form',
+    title: 'Forms not in use',
+    empty: 'Every form is used',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'closed' }],
+    whenEmpty: 'say',
+  }),
+  'desk-settings/form-drop-off': preset('records/explorer/record-breakdown', {
+    kind: 'form',
+    title: 'Forms by state',
+    empty: 'There are no forms',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Forms',
+    whenEmpty: 'say',
+  }),
 };

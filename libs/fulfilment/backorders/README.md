@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-backorder-ageing](feature-backorder-ageing/README.md): Decide where each order ships from and see it arrive (backorders). The "backorder ageing" page.
 - [feature-move-a-promise-date](feature-move-a-promise-date/README.md): Decide where each order ships from and see it arrive (backorders). The "move a promise date" page.
 - [widget-oldest-backorder](widget-oldest-backorder/README.md): Decide where each order ships from and see it arrive (backorders). The "oldest backorder" widget.
-- [widget-incoming-stock](widget-incoming-stock/README.md): Decide where each order ships from and see it arrive (backorders). The "incoming stock" widget.
 - [widget-customers-to-tell](widget-customers-to-tell/README.md): Decide where each order ships from and see it arrive (backorders). The "customers to tell" widget.
 - [data-access](data-access/README.md): Decide where each order ships from and see it arrive (backorders). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide where each order ships from and see it arrive (backorders). Fakes and sample data for tests.

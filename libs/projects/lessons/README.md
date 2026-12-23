@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-recurring-themes](feature-recurring-themes/README.md): Plan work across teams and see it done (lessons). The "recurring themes" page.
 - [feature-propose-an-improvement](feature-propose-an-improvement/README.md): Plan work across teams and see it done (lessons). The "propose an improvement" page.
 - [widget-recent-lessons](widget-recent-lessons/README.md): Plan work across teams and see it done (lessons). The "recent lessons" widget.
-- [widget-themes](widget-themes/README.md): Plan work across teams and see it done (lessons). The "themes" widget.
-- [widget-unreviewed](widget-unreviewed/README.md): Plan work across teams and see it done (lessons). The "unreviewed" widget.
 - [data-access](data-access/README.md): Plan work across teams and see it done (lessons). Loads, keeps and changes it.
 - [testing](testing/README.md): Plan work across teams and see it done (lessons). Fakes and sample data for tests.

@@ -36,18 +36,29 @@ export function widgetFiles({ plan, path, prefix, area, domain, name }) {
   const [, domainName] = domain.split('/');
   const make = AREAS[area]?.[`${domainName}/${name}`];
   if (!make) return undefined;
+  const at = { plan, path, prefix, ...placeOf(area, domainName, name) };
+  return widgetLibrary(at, make(at));
+}
+
+function placeOf(area, domainName, name) {
   const inPlan = map.areas.find((one) => one.name === area);
   const planned = inPlan.domains.find((one) => one.name === domainName);
   const widget = planned.widgets.find((one) => slug(one) === name);
-  const at = {
-    plan,
-    path,
-    prefix,
+  return {
     area,
-    domain,
+    domain: `${area}/${domainName}`,
     widget,
     name: pascal(name),
     designs: designsOf(inPlan, planned, widget),
   };
-  return widgetLibrary(at, make(at));
+}
+
+/**
+ * A widget that is only another one with options of its own: `{ like, options }`.
+ * Nothing when it does something no other widget can do.
+ */
+export function presetOf(area, domainName, widget) {
+  const name = slug(widget);
+  const make = AREAS[area]?.[`${domainName}/${name}`];
+  return make?.preset?.(placeOf(area, domainName, name));
 }

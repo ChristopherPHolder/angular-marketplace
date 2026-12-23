@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-call-off-a-quantity](feature-call-off-a-quantity/README.md): Buy for a company under its rules (blanket orders). The "call off a quantity" page.
 - [widget-quantity-left](widget-quantity-left/README.md): Buy for a company under its rules (blanket orders). The "quantity left" widget.
 - [widget-next-call-off](widget-next-call-off/README.md): Buy for a company under its rules (blanket orders). The "next call off" widget.
-- [widget-expiring-blankets](widget-expiring-blankets/README.md): Buy for a company under its rules (blanket orders). The "expiring blankets" widget.
 - [data-access](data-access/README.md): Buy for a company under its rules (blanket orders). Loads, keeps and changes it.
 - [testing](testing/README.md): Buy for a company under its rules (blanket orders). Fakes and sample data for tests.

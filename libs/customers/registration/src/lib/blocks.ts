@@ -294,6 +294,7 @@ export const blocks: AreaBlocks = {
       module: 'customers/follow-ups',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'customers/win-back/customers-at-risk',
@@ -308,6 +309,7 @@ export const blocks: AreaBlocks = {
       module: 'customers/key-accounts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'customers/goodwill/goodwill-this-month',

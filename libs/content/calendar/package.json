@@ -7,7 +7,6 @@
     "@marketplace/core/api": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",
     "@marketplace/core/errors": "0.0.1",
-    "@marketplace/core/forms": "0.0.1",
     "@marketplace/core/layout": "0.0.1",
     "@marketplace/core/localization": "0.0.1",
     "@marketplace/core/modules": "0.0.1",

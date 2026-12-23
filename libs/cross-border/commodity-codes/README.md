@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-classify-a-product](feature-classify-a-product/README.md): Sell into other countries without surprises (commodity codes). The "classify a product" page.
 - [feature-classification-coverage](feature-classification-coverage/README.md): Sell into other countries without surprises (commodity codes). The "classification coverage" page.
 - [feature-review-a-suggestion](feature-review-a-suggestion/README.md): Sell into other countries without surprises (commodity codes). The "review a suggestion" page.
-- [widget-to-classify](widget-to-classify/README.md): Sell into other countries without surprises (commodity codes). The "to classify" widget.
 - [widget-confidence](widget-confidence/README.md): Sell into other countries without surprises (commodity codes). The "confidence" widget.
 - [widget-code-changes](widget-code-changes/README.md): Sell into other countries without surprises (commodity codes). The "code changes" widget.
 - [data-access](data-access/README.md): Sell into other countries without surprises (commodity codes). Loads, keeps and changes it.

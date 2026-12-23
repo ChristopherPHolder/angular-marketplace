@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-change-volume](feature-change-volume/README.md): Find suppliers and make them compete (supplier changes). The "change volume" page.
 - [feature-verify-a-bank-change](feature-verify-a-bank-change/README.md): Find suppliers and make them compete (supplier changes). The "verify a bank change" page.
 - [widget-risky-changes](widget-risky-changes/README.md): Find suppliers and make them compete (supplier changes). The "risky changes" widget.
-- [widget-pending-verification](widget-pending-verification/README.md): Find suppliers and make them compete (supplier changes). The "pending verification" widget.
 - [widget-turnaround-time](widget-turnaround-time/README.md): Find suppliers and make them compete (supplier changes). The "turnaround time" widget.
 - [data-access](data-access/README.md): Find suppliers and make them compete (supplier changes). Loads, keeps and changes it.
 - [testing](testing/README.md): Find suppliers and make them compete (supplier changes). Fakes and sample data for tests.

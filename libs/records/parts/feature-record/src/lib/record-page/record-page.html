@@ -1,0 +1,29 @@
+<core-page-layout [page]="page">
+  <ng-template coreSlot="main">
+    <a [coreMarketLink]="listLink">{{ entry.labelMany | text }}</a>
+    @if (record.hasValue() && record.value(); as one) {
+      <core-page-heading [heading]="data.titleOf(one)" [intro]="entry.label" />
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <records-view
+        [view]="views.inspector"
+        [values]="inspected()"
+        [handlers]="handlers"
+      />
+      <h2>{{ 'How it appears' | text }}</h2>
+      <div>
+        @for (look of views.looks; track look) {
+          <records-view [view]="look" [values]="shown()" />
+        }
+      </div>
+    } @else if (record.error()) {
+      <core-error-message
+        message="We couldn’t load this record"
+        (retry)="record.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -4,7 +4,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [today/feature-shell](today/feature-shell/README.md): Bring it to the customer with vehicles of your own (today). The routes.
 - [today/feature-deliveries-today](today/feature-deliveries-today/README.md): Bring it to the customer with vehicles of your own (today). The "deliveries today" page.
-- [today/widget-drivers-on-the-road](today/widget-drivers-on-the-road/README.md): Bring it to the customer with vehicles of your own (today). The "drivers on the road" widget.
 - [today/data-access](today/data-access/README.md): Bring it to the customer with vehicles of your own (today). Loads, keeps and changes it.
 - [today/testing](today/testing/README.md): Bring it to the customer with vehicles of your own (today). Fakes and sample data for tests.
 - [routes/feature-shell](routes/feature-shell/README.md): Bring it to the customer with vehicles of your own (routes). The routes.
@@ -36,7 +35,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [maintenance/feature-shell](maintenance/feature-shell/README.md): Bring it to the customer with vehicles of your own (maintenance). The routes.
 - [maintenance/feature-maintenance-plan](maintenance/feature-maintenance-plan/README.md): Bring it to the customer with vehicles of your own (maintenance). The "maintenance plan" page.
 - [maintenance/feature-report-a-defect](maintenance/feature-report-a-defect/README.md): Bring it to the customer with vehicles of your own (maintenance). The "report a defect" page.
-- [maintenance/widget-next-inspections](maintenance/widget-next-inspections/README.md): Bring it to the customer with vehicles of your own (maintenance). The "next inspections" widget.
 - [maintenance/data-access](maintenance/data-access/README.md): Bring it to the customer with vehicles of your own (maintenance). Loads, keeps and changes it.
 - [maintenance/testing](maintenance/testing/README.md): Bring it to the customer with vehicles of your own (maintenance). Fakes and sample data for tests.
 - [delivery-areas/feature-shell](delivery-areas/feature-shell/README.md): Bring it to the customer with vehicles of your own (delivery areas). The routes.
@@ -54,7 +52,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [failed-deliveries/feature-shell](failed-deliveries/feature-shell/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The routes.
 - [failed-deliveries/feature-failed-deliveries](failed-deliveries/feature-failed-deliveries/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The "failed deliveries" page.
 - [failed-deliveries/feature-try-again](failed-deliveries/feature-try-again/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The "try again" page.
-- [failed-deliveries/widget-failed-today](failed-deliveries/widget-failed-today/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The "failed today" widget.
 - [failed-deliveries/data-access](failed-deliveries/data-access/README.md): Bring it to the customer with vehicles of your own (failed deliveries). Loads, keeps and changes it.
 - [failed-deliveries/testing](failed-deliveries/testing/README.md): Bring it to the customer with vehicles of your own (failed deliveries). Fakes and sample data for tests.
 - [costs/feature-shell](costs/feature-shell/README.md): Bring it to the customer with vehicles of your own (costs). The routes.

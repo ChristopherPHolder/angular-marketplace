@@ -11,7 +11,7 @@
     "Agree": "supplier-prices/data-access",
     "Agreed": "supplier-prices/feature-compare-suppliers",
     "Agreements": "registration",
-    "Agreements that end soon": "agreements/widget-agreements-that-end-soon",
+    "Agreements that end soon": "registration",
     "Amount": "agreements/feature-add-an-agreement",
     "Amount on the bill": "supplier-bills/feature-check-a-supplier-bill",
     "Answer until": "complaints/feature-complaint",
@@ -58,7 +58,7 @@
     "Draft": "today/feature-purchasing-today",
     "Email": "suppliers/feature-add-a-supplier",
     "End it": "supplier-prices/data-access",
-    "Every bill is checked": "supplier-bills/widget-bills-to-check",
+    "Every bill is checked": "registration",
     "Every offer, with minimum amounts and delivery times.": "supplier-prices/feature-compare-suppliers",
     "Every supplier, how punctual and how reliable.": "suppliers/feature-suppliers",
     "Expected": "approvals/feature-approve-a-purchase",
@@ -110,7 +110,7 @@
     "New supplier prices show up here by themselves.": "supplier-prices/feature-supplier-prices",
     "New suppliers show up here by themselves.": "suppliers/feature-suppliers",
     "Newest first": "agreements/feature-supply-agreements",
-    "No agreement is about to end": "agreements/widget-agreements-that-end-soon",
+    "No agreement is about to end": "registration",
     "No cases yet": "complaints/feature-complaints-to-suppliers",
     "No documents yet": "agreements/feature-supply-agreements",
     "No invoices yet": "supplier-bills/feature-supplier-bills",
@@ -247,9 +247,9 @@
     "Worth reordering": "reordering/widget-reorder-suggestions"
   },
   "studio": {
-    "Heading": "agreements/widget-agreements-that-end-soon",
-    "How many at most": "agreements/widget-agreements-that-end-soon",
+    "Heading": "approvals/widget-purchases-to-approve",
+    "How many at most": "approvals/widget-purchases-to-approve",
     "Text of the link": "suppliers/widget-supplier-card",
-    "When there is nothing to show": "agreements/widget-agreements-that-end-soon"
+    "When there is nothing to show": "approvals/widget-purchases-to-approve"
   }
 }

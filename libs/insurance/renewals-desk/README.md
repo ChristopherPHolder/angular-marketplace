@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-change-renewal-terms](feature-change-renewal-terms/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "change renewal terms" page.
 - [widget-due-this-week](widget-due-this-week/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "due this week" widget.
 - [widget-retention](widget-retention/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "retention" widget.
-- [widget-price-complaints](widget-price-complaints/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). The "price complaints" widget.
 - [data-access](data-access/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Loads, keeps and changes it.
 - [testing](testing/README.md): Cover goods and transactions and handle what goes wrong (renewals desk). Fakes and sample data for tests.

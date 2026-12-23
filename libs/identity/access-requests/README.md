@@ -8,8 +8,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-ask-for-access](feature-ask-for-access/README.md): Say who may sign in and what they may do (access requests). The "ask for access" page.
 - [feature-request-turnaround](feature-request-turnaround/README.md): Say who may sign in and what they may do (access requests). The "request turnaround" page.
 - [feature-approve-access](feature-approve-access/README.md): Say who may sign in and what they may do (access requests). The "approve access" page.
-- [widget-waiting-on-me](widget-waiting-on-me/README.md): Say who may sign in and what they may do (access requests). The "waiting on me" widget.
-- [widget-expiring-grants](widget-expiring-grants/README.md): Say who may sign in and what they may do (access requests). The "expiring grants" widget.
-- [widget-my-access](widget-my-access/README.md): Say who may sign in and what they may do (access requests). The "my access" widget.
 - [data-access](data-access/README.md): Say who may sign in and what they may do (access requests). Loads, keeps and changes it.
 - [testing](testing/README.md): Say who may sign in and what they may do (access requests). Fakes and sample data for tests.

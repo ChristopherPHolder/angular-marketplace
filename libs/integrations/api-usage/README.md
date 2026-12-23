@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-block-a-consumer](feature-block-a-consumer/README.md): Connect other systems and watch them work (api usage). The "block a consumer" page.
 - [widget-top-consumer](widget-top-consumer/README.md): Connect other systems and watch them work (api usage). The "top consumer" widget.
 - [widget-near-quota](widget-near-quota/README.md): Connect other systems and watch them work (api usage). The "near quota" widget.
-- [widget-error-share](widget-error-share/README.md): Connect other systems and watch them work (api usage). The "error share" widget.
 - [data-access](data-access/README.md): Connect other systems and watch them work (api usage). Loads, keeps and changes it.
 - [testing](testing/README.md): Connect other systems and watch them work (api usage). Fakes and sample data for tests.

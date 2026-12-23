@@ -42,7 +42,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [supplier-bills/feature-shell](supplier-bills/feature-shell/README.md): Buy what gets sold (supplier bills). The routes.
 - [supplier-bills/feature-supplier-bills](supplier-bills/feature-supplier-bills/README.md): Buy what gets sold (supplier bills). The "supplier bills" page.
 - [supplier-bills/feature-check-a-supplier-bill](supplier-bills/feature-check-a-supplier-bill/README.md): Buy what gets sold (supplier bills). The "check a supplier bill" page.
-- [supplier-bills/widget-bills-to-check](supplier-bills/widget-bills-to-check/README.md): Buy what gets sold (supplier bills). The "bills to check" widget.
 - [supplier-bills/data-access](supplier-bills/data-access/README.md): Buy what gets sold (supplier bills). Loads, keeps and changes it.
 - [supplier-bills/testing](supplier-bills/testing/README.md): Buy what gets sold (supplier bills). Fakes and sample data for tests.
 - [complaints/feature-shell](complaints/feature-shell/README.md): Buy what gets sold (complaints). The routes.
@@ -55,7 +54,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [agreements/feature-supply-agreements](agreements/feature-supply-agreements/README.md): Buy what gets sold (agreements). The "supply agreements" page.
 - [agreements/feature-supply-agreement](agreements/feature-supply-agreement/README.md): Buy what gets sold (agreements). The "supply agreement" page.
 - [agreements/feature-add-an-agreement](agreements/feature-add-an-agreement/README.md): Buy what gets sold (agreements). The "add an agreement" page.
-- [agreements/widget-agreements-that-end-soon](agreements/widget-agreements-that-end-soon/README.md): Buy what gets sold (agreements). The "agreements that end soon" widget.
 - [agreements/data-access](agreements/data-access/README.md): Buy what gets sold (agreements). Loads, keeps and changes it.
 - [agreements/testing](agreements/testing/README.md): Buy what gets sold (agreements). Fakes and sample data for tests.
 - [supplier-quality/feature-shell](supplier-quality/feature-shell/README.md): Buy what gets sold (supplier quality). The routes.

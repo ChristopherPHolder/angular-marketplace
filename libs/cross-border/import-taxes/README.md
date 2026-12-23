@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-register-for-a-tax](feature-register-for-a-tax/README.md): Sell into other countries without surprises (import taxes). The "register for a tax" page.
 - [widget-next-filing](widget-next-filing/README.md): Sell into other countries without surprises (import taxes). The "next filing" widget.
 - [widget-thresholds-near](widget-thresholds-near/README.md): Sell into other countries without surprises (import taxes). The "thresholds near" widget.
-- [widget-unpaid-tax](widget-unpaid-tax/README.md): Sell into other countries without surprises (import taxes). The "unpaid tax" widget.
 - [data-access](data-access/README.md): Sell into other countries without surprises (import taxes). Loads, keeps and changes it.
 - [testing](testing/README.md): Sell into other countries without surprises (import taxes). Fakes and sample data for tests.

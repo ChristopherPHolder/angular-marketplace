@@ -14,7 +14,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [inbox/feature-shell](inbox/feature-shell/README.md): Talk to people and get help (inbox). The routes.
 - [inbox/feature-notifications](inbox/feature-notifications/README.md): Talk to people and get help (inbox). The "notifications" page.
 - [inbox/widget-notification-bell](inbox/widget-notification-bell/README.md): Talk to people and get help (inbox). The "notification bell" widget.
-- [inbox/widget-latest-notifications](inbox/widget-latest-notifications/README.md): Talk to people and get help (inbox). The "latest notifications" widget.
 - [inbox/data-access](inbox/data-access/README.md): Talk to people and get help (inbox). Loads, keeps and changes it.
 - [inbox/testing](inbox/testing/README.md): Talk to people and get help (inbox). Fakes and sample data for tests.
 - [announcements/feature-shell](announcements/feature-shell/README.md): Talk to people and get help (announcements). The routes.
@@ -27,7 +26,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [help/feature-help-topic](help/feature-help-topic/README.md): Talk to people and get help (help). The "help topic" page.
 - [help/feature-help-article](help/feature-help-article/README.md): Talk to people and get help (help). The "help article" page.
 - [help/widget-help-search](help/widget-help-search/README.md): Talk to people and get help (help). The "help search" widget.
-- [help/widget-suggested-articles](help/widget-suggested-articles/README.md): Talk to people and get help (help). The "suggested articles" widget.
 - [help/data-access](help/data-access/README.md): Talk to people and get help (help). Loads, keeps and changes it.
 - [help/testing](help/testing/README.md): Talk to people and get help (help). Fakes and sample data for tests.
 - [cases/feature-shell](cases/feature-shell/README.md): Talk to people and get help (cases). The routes.

@@ -66,7 +66,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [places/ui](places/ui/README.md): Fill any page with ready-made sections (places). How it looks.
 - [places/data-access](places/data-access/README.md): Fill any page with ready-made sections (places). Loads, keeps and changes it.
 - [places/testing](places/testing/README.md): Fill any page with ready-made sections (places). Fakes and sample data for tests.
-- [feeds/widget-activity-feed](feeds/widget-activity-feed/README.md): Fill any page with ready-made sections (feeds). The "activity feed" widget.
 - [feeds/widget-social-feed](feeds/widget-social-feed/README.md): Fill any page with ready-made sections (feeds). The "social feed" widget.
 - [feeds/widget-live-stream](feeds/widget-live-stream/README.md): Fill any page with ready-made sections (feeds). The "live stream" widget.
 - [feeds/data-access](feeds/data-access/README.md): Fill any page with ready-made sections (feeds). Loads, keeps and changes it.

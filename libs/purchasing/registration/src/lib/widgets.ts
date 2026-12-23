@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'today/open-purchase-orders': () =>
@@ -26,14 +27,34 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/purchasing/approvals/widget-purchases-to-approve'
     ).then((m) => m.PurchasesToApproveWidget),
-  'supplier-bills/bills-to-check': () =>
-    import('@marketplace/purchasing/supplier-bills/widget-bills-to-check').then(
-      (m) => m.BillsToCheckWidget,
-    ),
-  'agreements/agreements-that-end-soon': () =>
-    import(
-      '@marketplace/purchasing/agreements/widget-agreements-that-end-soon'
-    ).then((m) => m.AgreementsThatEndSoonWidget),
+  'supplier-bills/bills-to-check': preset('records/explorer/record-list', {
+    kind: 'invoice',
+    title: 'Bills to check',
+    empty: 'Every bill is checked',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [
+      { name: 'kind', value: 'purchase' },
+      { name: 'status', value: 'open' },
+    ],
+    whenEmpty: 'say',
+  }),
+  'agreements/agreements-that-end-soon': preset(
+    'records/explorer/record-list',
+    {
+      kind: 'document',
+      title: 'Agreements that end soon',
+      empty: 'No agreement is about to end',
+      as: 'rows',
+      sort: 'endsAt',
+      filters: [
+        { name: 'kind', value: 'contract' },
+        { name: 'status', value: 'final' },
+      ],
+      link: 'purchasing/agreements/supply-agreement',
+      whenEmpty: 'say',
+    },
+  ),
   'supplier-quality/supplier-score': () =>
     import(
       '@marketplace/purchasing/supplier-quality/widget-supplier-score'

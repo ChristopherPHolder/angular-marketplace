@@ -1,11 +1,17 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
-  'home/emissions-trend': () =>
-    import('@marketplace/sustainability/home/widget-emissions-trend').then(
-      (m) => m.EmissionsTrendWidget,
-    ),
+  'home/emissions-trend': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Emissions measured',
+    empty: 'Nothing was measured',
+    as: 'table',
+    sort: '-measuredAt',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'home/goal-gap': () =>
     import('@marketplace/sustainability/home/widget-goal-gap').then(
       (m) => m.GoalGapWidget,
@@ -14,34 +20,73 @@ export const loads: WidgetLoads = {
     import('@marketplace/sustainability/home/widget-next-report').then(
       (m) => m.NextReportWidget,
     ),
-  'emissions/largest-source': () =>
-    import('@marketplace/sustainability/emissions/widget-largest-source').then(
-      (m) => m.LargestSourceWidget,
-    ),
-  'emissions/data-gaps': () =>
-    import('@marketplace/sustainability/emissions/widget-data-gaps').then(
-      (m) => m.DataGapsWidget,
-    ),
-  'emissions/year-to-date': () =>
-    import('@marketplace/sustainability/emissions/widget-year-to-date').then(
-      (m) => m.YearToDateWidget,
-    ),
-  'product-footprint/missing-data': () =>
-    import(
-      '@marketplace/sustainability/product-footprint/widget-missing-data'
-    ).then((m) => m.MissingDataWidget),
-  'product-footprint/best-in-class': () =>
-    import(
-      '@marketplace/sustainability/product-footprint/widget-best-in-class'
-    ).then((m) => m.BestInClassWidget),
-  'product-footprint/claims-to-check': () =>
-    import(
-      '@marketplace/sustainability/product-footprint/widget-claims-to-check'
-    ).then((m) => m.ClaimsToCheckWidget),
-  'green-claims/unproven-claims': () =>
-    import(
-      '@marketplace/sustainability/green-claims/widget-unproven-claims'
-    ).then((m) => m.UnprovenClaimsWidget),
+  'emissions/largest-source': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Largest sources',
+    empty: 'Nothing was measured',
+    by: 'group',
+    sum: 'value',
+    partLabel: 'Group',
+    valueLabel: 'Emissions',
+    whenEmpty: 'say',
+  }),
+  'emissions/data-gaps': preset('records/explorer/record-list', {
+    kind: 'shipment',
+    title: 'Deliveries to measure',
+    empty: 'No data is missing',
+    as: 'rows',
+    sort: '-sentAt',
+    filters: [{ name: 'status', value: 'preparing' }],
+    whenEmpty: 'say',
+  }),
+  'emissions/year-to-date': preset('records/explorer/record-breakdown', {
+    kind: 'shipment',
+    title: 'Weight shipped',
+    empty: 'Nothing was shipped',
+    by: 'status',
+    sum: 'weight',
+    partLabel: 'State',
+    valueLabel: 'Weight',
+    whenEmpty: 'say',
+  }),
+  'product-footprint/missing-data': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Missing data',
+    empty: 'Every item is complete',
+    as: 'table',
+    sort: 'completeness',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'product-footprint/best-in-class': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Best in class',
+    empty: 'No item is rated',
+    as: 'grid',
+    sort: '-completeness',
+    filters: [{ name: 'status', value: 'approved' }],
+    whenEmpty: 'say',
+  }),
+  'product-footprint/claims-to-check': preset('records/explorer/record-list', {
+    kind: 'certificate',
+    title: 'Claims to check',
+    empty: 'No claim waits',
+    as: 'rows',
+    sort: 'expiresAt',
+    filters: [{ name: 'status', value: 'pending' }],
+    link: 'sustainability/product-footprint/product-footprint',
+    whenEmpty: 'say',
+  }),
+  'green-claims/unproven-claims': preset('records/explorer/record-list', {
+    kind: 'certificate',
+    title: 'Unproven claims',
+    empty: 'Every claim has proof',
+    as: 'table',
+    sort: 'expiresAt',
+    filters: [{ name: 'status', value: 'rejected' }],
+    link: 'sustainability/green-claims/environmental-claim',
+    whenEmpty: 'say',
+  }),
   'green-claims/expiring-proof': () =>
     import(
       '@marketplace/sustainability/green-claims/widget-expiring-proof'
@@ -50,100 +95,214 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/sustainability/green-claims/widget-flagged-listings'
     ).then((m) => m.FlaggedListingsWidget),
-  'packaging-footprint/fees-due': () =>
-    import(
-      '@marketplace/sustainability/packaging-footprint/widget-fees-due'
-    ).then((m) => m.FeesDueWidget),
-  'packaging-footprint/recyclable-share': () =>
-    import(
-      '@marketplace/sustainability/packaging-footprint/widget-recyclable-share'
-    ).then((m) => m.RecyclableShareWidget),
-  'packaging-footprint/overpacked': () =>
-    import(
-      '@marketplace/sustainability/packaging-footprint/widget-overpacked'
-    ).then((m) => m.OverpackedWidget),
-  'circular/waiting-valuation': () =>
-    import(
-      '@marketplace/sustainability/circular/widget-waiting-valuation'
-    ).then((m) => m.WaitingValuationWidget),
-  'circular/resale-value': () =>
-    import('@marketplace/sustainability/circular/widget-resale-value').then(
-      (m) => m.ResaleValueWidget,
-    ),
+  'packaging-footprint/fees-due': preset('records/explorer/record-list', {
+    kind: 'report',
+    title: 'Packaging reports due',
+    empty: 'No report is due',
+    as: 'rows',
+    sort: 'title',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'sustainability/packaging-footprint/packaging-material',
+    whenEmpty: 'say',
+  }),
+  'packaging-footprint/recyclable-share': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'item',
+      title: 'Items by kind',
+      empty: 'There are no items',
+      by: 'kind',
+      partLabel: 'Kind',
+      valueLabel: 'Items',
+      whenEmpty: 'say',
+    },
+  ),
+  'packaging-footprint/overpacked': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Heavy for what they are',
+    empty: 'Nothing is overpacked',
+    as: 'rows',
+    sort: '-weight',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'circular/waiting-valuation': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Waiting for a value',
+    empty: 'Every item is valued',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'review' }],
+    whenEmpty: 'say',
+  }),
+  'circular/resale-value': preset('records/explorer/record-breakdown', {
+    kind: 'order',
+    title: 'Resale by state',
+    empty: 'Nothing was resold',
+    by: 'status',
+    sum: 'total',
+    partLabel: 'State',
+    valueLabel: 'Value',
+    whenEmpty: 'say',
+  }),
   'circular/items-diverted': () =>
     import('@marketplace/sustainability/circular/widget-items-diverted').then(
       (m) => m.ItemsDivertedWidget,
     ),
-  'supplier-footprint/overdue-suppliers': () =>
-    import(
-      '@marketplace/sustainability/supplier-footprint/widget-overdue-suppliers'
-    ).then((m) => m.OverdueSuppliersWidget),
-  'supplier-footprint/highest-impact': () =>
-    import(
-      '@marketplace/sustainability/supplier-footprint/widget-highest-impact'
-    ).then((m) => m.HighestImpactWidget),
+  'supplier-footprint/overdue-suppliers': preset(
+    'records/explorer/record-list',
+    {
+      kind: 'form',
+      title: 'Suppliers to chase',
+      empty: 'Every answer is in',
+      as: 'table',
+      sort: 'closesAt',
+      filters: [{ name: 'status', value: 'open' }],
+      link: 'sustainability/supplier-footprint/supplier-disclosure',
+      whenEmpty: 'say',
+    },
+  ),
+  'supplier-footprint/highest-impact': preset('records/explorer/record-list', {
+    kind: 'supplier',
+    title: 'Suppliers to look at first',
+    empty: 'There are no suppliers',
+    as: 'rows',
+    sort: '-deliveryDays',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'supplier-footprint/improved': () =>
     import(
       '@marketplace/sustainability/supplier-footprint/widget-improved'
     ).then((m) => m.ImprovedWidget),
-  'offsets/balance-left': () =>
-    import('@marketplace/sustainability/offsets/widget-balance-left').then(
-      (m) => m.BalanceLeftWidget,
-    ),
-  'offsets/project-mix': () =>
-    import('@marketplace/sustainability/offsets/widget-project-mix').then(
-      (m) => m.ProjectMixWidget,
-    ),
-  'offsets/customer-contributions': () =>
-    import(
-      '@marketplace/sustainability/offsets/widget-customer-contributions'
-    ).then((m) => m.CustomerContributionsWidget),
-  'low-impact-delivery/chosen-green': () =>
-    import(
-      '@marketplace/sustainability/low-impact-delivery/widget-chosen-green'
-    ).then((m) => m.ChosenGreenWidget),
-  'low-impact-delivery/saved-emissions': () =>
-    import(
-      '@marketplace/sustainability/low-impact-delivery/widget-saved-emissions'
-    ).then((m) => m.SavedEmissionsWidget),
-  'low-impact-delivery/eligible-lanes': () =>
-    import(
-      '@marketplace/sustainability/low-impact-delivery/widget-eligible-lanes'
-    ).then((m) => m.EligibleLanesWidget),
+  'offsets/balance-left': preset('records/explorer/record-breakdown', {
+    kind: 'payment',
+    title: 'Offset money by state',
+    empty: 'Nothing was paid',
+    by: 'status',
+    sum: 'amount',
+    partLabel: 'State',
+    valueLabel: 'Amount',
+    whenEmpty: 'say',
+  }),
+  'offsets/project-mix': preset('records/explorer/record-breakdown', {
+    kind: 'certificate',
+    title: 'Certificates by kind',
+    empty: 'No certificate yet',
+    by: 'kind',
+    partLabel: 'Kind',
+    valueLabel: 'Certificates',
+    whenEmpty: 'say',
+  }),
+  'offsets/customer-contributions': preset('records/explorer/record-list', {
+    kind: 'payment',
+    title: 'Customer contributions',
+    empty: 'No customer has given',
+    as: 'rows',
+    sort: '-settledAt',
+    filters: [{ name: 'status', value: 'paid' }],
+    link: 'sustainability/offsets/offset-purchase',
+    whenEmpty: 'say',
+  }),
+  'low-impact-delivery/chosen-green': preset('records/explorer/record-list', {
+    kind: 'carrier',
+    title: 'Carriers in use',
+    empty: 'No carrier is active',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'active' }],
+    whenEmpty: 'say',
+  }),
+  'low-impact-delivery/saved-emissions': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'carrier',
+      title: 'Carriers by state',
+      empty: 'There are no carriers',
+      by: 'status',
+      partLabel: 'State',
+      valueLabel: 'Carriers',
+      whenEmpty: 'say',
+    },
+  ),
+  'low-impact-delivery/eligible-lanes': preset('records/explorer/record-list', {
+    kind: 'business-rule',
+    title: 'Green lane rules',
+    empty: 'No rule applies',
+    as: 'table',
+    sort: 'priority',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'sustainability/low-impact-delivery/green-delivery-option',
+    whenEmpty: 'say',
+  }),
   'repairability/parts-available': () =>
     import(
       '@marketplace/sustainability/repairability/widget-parts-available'
     ).then((m) => m.PartsAvailableWidget),
-  'repairability/low-scores': () =>
-    import('@marketplace/sustainability/repairability/widget-low-scores').then(
-      (m) => m.LowScoresWidget,
-    ),
-  'repairability/requests': () =>
-    import('@marketplace/sustainability/repairability/widget-requests').then(
-      (m) => m.RequestsWidget,
-    ),
-  'waste/sorting-errors': () =>
-    import('@marketplace/sustainability/waste/widget-sorting-errors').then(
-      (m) => m.SortingErrorsWidget,
-    ),
+  'repairability/low-scores': preset('records/explorer/record-list', {
+    kind: 'item',
+    title: 'Hard to repair',
+    empty: 'Everything can be repaired',
+    as: 'rows',
+    sort: 'completeness',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'repairability/requests': preset('records/explorer/record-list', {
+    kind: 'document',
+    title: 'Repair guides requested',
+    empty: 'Nothing was asked for',
+    as: 'rows',
+    sort: '-updatedAt',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'sustainability/repairability/repair-sheet',
+    whenEmpty: 'say',
+  }),
+  'waste/sorting-errors': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Sorting errors',
+    empty: 'Sorting goes well',
+    as: 'table',
+    sort: '-value',
+    filters: [],
+    link: 'sustainability/waste/waste-record',
+    whenEmpty: 'say',
+  }),
   'waste/next-collection': () =>
     import('@marketplace/sustainability/waste/widget-next-collection').then(
       (m) => m.NextCollectionWidget,
     ),
-  'waste/cost-of-waste': () =>
-    import('@marketplace/sustainability/waste/widget-cost-of-waste').then(
-      (m) => m.CostOfWasteWidget,
-    ),
-  'disclosures/missing-data-points': () =>
-    import(
-      '@marketplace/sustainability/disclosures/widget-missing-data-points'
-    ).then((m) => m.MissingDataPointsWidget),
+  'waste/cost-of-waste': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Waste by group',
+    empty: 'Nothing was measured',
+    by: 'group',
+    sum: 'value',
+    partLabel: 'Group',
+    valueLabel: 'Sum',
+    whenEmpty: 'say',
+  }),
+  'disclosures/missing-data-points': preset('records/explorer/record-list', {
+    kind: 'report',
+    title: 'Data points missing',
+    empty: 'Nothing is missing',
+    as: 'table',
+    sort: 'title',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'sustainability/disclosures/disclosure',
+    whenEmpty: 'say',
+  }),
   'disclosures/due-date': () =>
     import('@marketplace/sustainability/disclosures/widget-due-date').then(
       (m) => m.DueDateWidget,
     ),
-  'disclosures/assurance-state': () =>
-    import(
-      '@marketplace/sustainability/disclosures/widget-assurance-state'
-    ).then((m) => m.AssuranceStateWidget),
+  'disclosures/assurance-state': preset('records/explorer/record-breakdown', {
+    kind: 'document',
+    title: 'Disclosures by state',
+    empty: 'There are no documents',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Documents',
+    whenEmpty: 'say',
+  }),
 };

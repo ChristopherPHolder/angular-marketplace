@@ -5,6 +5,7 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/areas": "0.0.1",
     "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
     "@marketplace/personalization/a-b-tests": "0.0.1",
     "@marketplace/personalization/affinities": "0.0.1",
     "@marketplace/personalization/audiences": "0.0.1",

@@ -5,6 +5,7 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/areas": "0.0.1",
     "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
     "@marketplace/fulfilment/availability-promise": "0.0.1",
     "@marketplace/fulfilment/backorders": "0.0.1",
     "@marketplace/fulfilment/dropship": "0.0.1",

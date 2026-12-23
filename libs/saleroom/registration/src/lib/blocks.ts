@@ -298,6 +298,7 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/consignments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/lots/lots-without-pictures',
@@ -312,6 +313,7 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/bidders/bidders-to-approve',
@@ -319,6 +321,7 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/bidders',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/live/live-sale',
@@ -333,6 +336,7 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/settlement',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},

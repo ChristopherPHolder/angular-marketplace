@@ -615,6 +615,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/audiences/growing-audiences',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/audiences',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/audiences/overlap',
@@ -664,6 +666,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/content-targeting',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/content-targeting/unseen-variants',
@@ -678,6 +681,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/content-targeting',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/recommendation-models/click-rate',
@@ -699,6 +703,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/recommendation-models',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'personalization/affinities/rising-interests',
@@ -706,6 +711,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/affinities',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/affinities/fading-interests',
@@ -734,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/journeys-onsite',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/journeys-onsite/journey-revenue',
@@ -741,6 +748,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/journeys-onsite',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'personalization/triggered-messages/sent-today',
@@ -748,6 +756,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/triggered-messages',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'personalization/triggered-messages/fatigue-risk',
@@ -755,6 +764,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/triggered-messages',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/triggered-messages/top-trigger',
@@ -762,6 +772,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/triggered-messages',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/consent-preferences/opt-in-trend',
@@ -797,6 +808,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/a-b-tests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/a-b-tests/sample-progress',
@@ -811,6 +823,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/personal-offers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'personalization/personal-offers/spend-left',
@@ -825,6 +838,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/personal-offers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/profiles/known-share',
@@ -839,6 +853,7 @@ export const blocks: AreaBlocks = {
       module: 'personalization/profiles',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'personalization/profiles/recent-merges',
@@ -846,13 +861,10 @@ export const blocks: AreaBlocks = {
       module: 'personalization/profiles',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
-    'personalization/home/conflicts': () =>
-      import('@marketplace/personalization/home/widget-conflicts').then(
-        (m) => m.conflictsSettings,
-      ),
     'personalization/audiences/overlap': () =>
       import('@marketplace/personalization/audiences/widget-overlap').then(
         (m) => m.overlapSettings,

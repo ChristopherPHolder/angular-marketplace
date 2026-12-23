@@ -1,4 +1,4 @@
-import { widgetSettings } from './widget-settings';
+import { widgetSettings, withPreset } from './widget-settings';
 
 interface PlanOptions {
   readonly title: string;
@@ -57,6 +57,16 @@ describe(widgetSettings, () => {
     const needed = settings.schema.fields.filter(({ required }) => required);
 
     expect(needed.map(({ name }) => name)).toEqual(['most']);
+  });
+
+  it('starts a preset with its own options, and keeps what somebody chose', () => {
+    const { toAnswers } = withPreset(settings, { title: 'For teams', most: 5 });
+
+    expect(toAnswers({ most: 9 })).toMatchObject({
+      title: 'For teams',
+      most: 9,
+      words: 'Fast\nSafe',
+    });
   });
 
   const settings = widgetSettings<PlanOptions>(

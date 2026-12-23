@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-reset-a-second-factor](feature-reset-a-second-factor/README.md): Say who may sign in and what they may do (authentication policy). The "reset a second factor" page.
 - [widget-without-second-factor](widget-without-second-factor/README.md): Say who may sign in and what they may do (authentication policy). The "without second factor" widget.
 - [widget-blocked-attempts](widget-blocked-attempts/README.md): Say who may sign in and what they may do (authentication policy). The "blocked attempts" widget.
-- [widget-policy-exceptions](widget-policy-exceptions/README.md): Say who may sign in and what they may do (authentication policy). The "policy exceptions" widget.
 - [data-access](data-access/README.md): Say who may sign in and what they may do (authentication policy). Loads, keeps and changes it.
 - [testing](testing/README.md): Say who may sign in and what they may do (authentication policy). Fakes and sample data for tests.

@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/home/goal-gap',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/emissions/data-gaps',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/emissions/year-to-date',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/product-footprint/missing-data',
@@ -643,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/product-footprint/best-in-class',
@@ -650,6 +655,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/product-footprint/claims-to-check',
@@ -657,6 +663,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/green-claims/unproven-claims',
@@ -664,6 +671,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/green-claims',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/green-claims/expiring-proof',
@@ -685,6 +693,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/packaging-footprint/recyclable-share',
@@ -692,6 +701,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/packaging-footprint/overpacked',
@@ -699,6 +709,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/circular/waiting-valuation',
@@ -706,6 +717,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/circular/resale-value',
@@ -713,6 +725,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/circular/items-diverted',
@@ -727,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/supplier-footprint/highest-impact',
@@ -734,6 +748,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/supplier-footprint/improved',
@@ -748,6 +763,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/offsets/project-mix',
@@ -755,6 +771,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/offsets/customer-contributions',
@@ -762,6 +779,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/low-impact-delivery/chosen-green',
@@ -769,6 +787,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/low-impact-delivery/saved-emissions',
@@ -776,6 +795,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/low-impact-delivery/eligible-lanes',
@@ -783,6 +803,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/repairability/parts-available',
@@ -797,6 +818,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/repairability/requests',
@@ -804,6 +826,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/waste/sorting-errors',
@@ -811,6 +834,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/waste/next-collection',
@@ -825,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/disclosures/missing-data-points',
@@ -832,6 +857,7 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/disclosures/due-date',
@@ -846,20 +872,13 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {
-    'sustainability/packaging-footprint/overpacked': () =>
-      import(
-        '@marketplace/sustainability/packaging-footprint/widget-overpacked'
-      ).then((m) => m.overpackedSettings),
     'sustainability/supplier-footprint/improved': () =>
       import(
         '@marketplace/sustainability/supplier-footprint/widget-improved'
       ).then((m) => m.improvedSettings),
-    'sustainability/repairability/requests': () =>
-      import('@marketplace/sustainability/repairability/widget-requests').then(
-        (m) => m.requestsSettings,
-      ),
   },
 };

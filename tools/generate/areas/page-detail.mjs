@@ -362,15 +362,15 @@ ${
   }`
     : ''
 }${
-  edits
-    ? `
+      edits
+        ? `
   protected async save(changes: Partial<${Type}>): Promise<void> {
     const ${variable} = this.${variable}.value();
     if (!${variable}) return;
     await this.saving.run(async () => this.${variable}.set(await this.store.change(${variable}.id, changes)));
   }`
-    : ''
-}`,
+        : ''
+    }`,
   });
 }
 

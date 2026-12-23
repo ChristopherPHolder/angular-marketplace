@@ -279,6 +279,7 @@ export const blocks: AreaBlocks = {
       module: 'automation/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'automation/runs/failed-runs',
@@ -300,6 +301,7 @@ export const blocks: AreaBlocks = {
       module: 'automation/schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'automation/connectors/connector-health',
@@ -307,6 +309,7 @@ export const blocks: AreaBlocks = {
       module: 'automation/connectors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

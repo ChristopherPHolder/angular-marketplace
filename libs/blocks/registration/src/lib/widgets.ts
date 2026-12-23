@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'banners/image-banner': () =>
@@ -162,10 +163,15 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/places/widget-branch-card').then(
       (m) => m.BranchCardWidget,
     ),
-  'feeds/activity-feed': () =>
-    import('@marketplace/blocks/feeds/widget-activity-feed').then(
-      (m) => m.ActivityFeedWidget,
-    ),
+  'feeds/activity-feed': preset('records/explorer/record-list', {
+    kind: 'review',
+    title: 'What is happening',
+    empty: 'It is quiet so far',
+    as: 'grid',
+    sort: '-createdAt',
+    filters: [],
+    whenEmpty: 'hide',
+  }),
   'feeds/social-feed': () =>
     import('@marketplace/blocks/feeds/widget-social-feed').then(
       (m) => m.SocialFeedWidget,

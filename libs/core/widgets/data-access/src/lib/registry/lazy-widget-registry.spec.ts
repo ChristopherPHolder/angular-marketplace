@@ -5,7 +5,7 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import { WidgetRegistry } from '@marketplace/core/widgets/util';
+import { WidgetRegistry, preset } from '@marketplace/core/widgets/util';
 import { provideWidgets } from './provide-widgets';
 
 describe(provideWidgets, () => {
@@ -59,6 +59,28 @@ describe(provideWidgets, () => {
     expect(downloads).toEqual(['gallery']);
   });
 
+  it('finds another widget behind a preset, and what it starts with', async () => {
+    const { widgets } = createRegistry();
+
+    await widgets.preload([
+      'listing/details/buy-box',
+      'listing/details/gallery',
+    ]);
+
+    expect(widgets.find('listing/details/buy-box')).toBe(Gallery);
+    expect(widgets.optionsOf('listing/details/buy-box')).toEqual({ count: 3 });
+    expect(widgets.optionsOf('listing/details/gallery')).toEqual({});
+  });
+
+  it('reports a preset of a widget that does not exist', async () => {
+    const { widgets, reported } = createRegistry();
+
+    await widgets.preload(['listing/details/orphan']);
+
+    expect(widgets.find('listing/details/orphan')).toBeUndefined();
+    expect(reported).toEqual(['widget listing/details/orphan']);
+  });
+
   function createRegistry() {
     const reported: string[] = [];
     const downloads: string[] = [];
@@ -89,6 +111,15 @@ describe(provideWidgets, () => {
           },
         ]),
         provideWidgets([
+          {
+            name: 'listing/details/buy-box',
+            // Of a domain that is switched off.
+            load: preset('purchase/bag/buy-box', { count: 3 }),
+          },
+          {
+            name: 'listing/details/orphan',
+            load: preset('listing/details/gone', {}),
+          },
           { name: 'purchase/bag/buy-box', load: async () => Gallery },
         ]),
       ],

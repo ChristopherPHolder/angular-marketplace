@@ -30,6 +30,7 @@ export const contractPricing: Words = {
   'Give accounts their range of products.':
     'Da a las cuentas su surtido de productos.',
   'Hide products without stock': 'Ocultar productos sin existencias',
+  Lists: 'Listas',
   'Made for': 'Hecho para',
   'More catalogs': 'Más catálogos',
   'No catalog is published': 'No hay ningún catálogo publicado',

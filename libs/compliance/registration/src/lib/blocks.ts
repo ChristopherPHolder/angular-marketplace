@@ -292,6 +292,7 @@ export const blocks: AreaBlocks = {
       module: 'compliance/today',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/recalls/recall-notice',
@@ -299,6 +300,7 @@ export const blocks: AreaBlocks = {
       module: 'compliance/recalls',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/privacy-requests/privacy-requests-due',
@@ -306,6 +308,7 @@ export const blocks: AreaBlocks = {
       module: 'compliance/privacy-requests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/retention/records-to-delete',
@@ -313,6 +316,7 @@ export const blocks: AreaBlocks = {
       module: 'compliance/retention',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/product-safety/missing-certificates',
@@ -327,6 +331,7 @@ export const blocks: AreaBlocks = {
       module: 'compliance/name-checks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/policies/policies-to-confirm',

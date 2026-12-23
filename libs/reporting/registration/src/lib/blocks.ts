@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/home/shared-with-me',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/home/broken-reports',
@@ -636,6 +638,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/builder',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/dashboards-studio/my-dashboard',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/dashboards-studio',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/dashboards-studio/stale-tiles',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/dashboards-studio',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/dashboards-studio/most-viewed',
@@ -671,6 +676,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/schedules/recipient-count',
@@ -678,6 +684,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'reporting/data-exports/ready-downloads',
@@ -685,6 +692,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/data-exports',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/data-exports/running-exports',
@@ -692,6 +700,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/data-exports',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/data-exports/large-exports',
@@ -706,6 +715,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/data-sources',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/data-sources/row-counts',
@@ -713,6 +723,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/data-sources',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'reporting/data-sources/sensitive-columns',
@@ -741,6 +752,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/metric-definitions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/targets/off-track',
@@ -748,6 +760,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/targets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/targets/nearly-there',
@@ -762,6 +775,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/targets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'reporting/alerts-on-data/fired-today',
@@ -769,6 +783,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/alerts-on-data',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/alerts-on-data/noisy-alerts',
@@ -783,6 +798,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/alerts-on-data',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/commentary/unanswered',
@@ -790,6 +806,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/commentary',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/commentary/latest-notes',
@@ -797,6 +814,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/commentary',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/commentary/mentions-of-me',
@@ -832,6 +850,7 @@ export const blocks: AreaBlocks = {
       module: 'reporting/access-to-data',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'reporting/access-to-data/external-shares',
@@ -846,17 +865,10 @@ export const blocks: AreaBlocks = {
       module: 'reporting/access-to-data',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
-    'reporting/alerts-on-data/muted': () =>
-      import('@marketplace/reporting/alerts-on-data/widget-muted').then(
-        (m) => m.mutedSettings,
-      ),
-    'reporting/commentary/unanswered': () =>
-      import('@marketplace/reporting/commentary/widget-unanswered').then(
-        (m) => m.unansweredSettings,
-      ),
     'reporting/statements-pack/reviewers': () =>
       import('@marketplace/reporting/statements-pack/widget-reviewers').then(
         (m) => m.reviewersSettings,

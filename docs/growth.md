@@ -39,9 +39,12 @@ Server rendering must keep what is personal out of anything cached for everyone.
 
 ## Log
 
-| Date       | Batch              | Components | Build from source on CI |
-| ---------- | ------------------ | ---------: | ----------------------: |
-| 2026-12-23 | start              |      1,938 |                    43 s |
-| 2026-12-23 | 1 to 3, partly     |      8,818 |               3 min 2 s |
-| 2026-12-23 | 2 to 3, almost all |     10,205 |              7 min 40 s |
-| 2026-12-23 | the same, again    |     10,205 |               4 min 8 s |
+| Date       | Batch               | Components | Build from source on CI |
+| ---------- | ------------------- | ---------: | ----------------------: |
+| 2026-12-23 | start               |      1,938 |                    43 s |
+| 2026-12-23 | 1 to 3, partly      |      8,818 |               3 min 2 s |
+| 2026-12-23 | 2 to 3, almost all  |     10,205 |              7 min 40 s |
+| 2026-12-23 | the same, again     |     10,205 |               4 min 8 s |
+| 2026-12-23 | presets, not copies |      9,211 |              5 min 23 s |
+
+CI hands out different machines, so one build says little: the last row is the median of 10, from 3 min 35 s to 6 min 31 s. The median of 6 builds before it was 6 min 42 s. The build should stay at 5 minutes or more, so no more widgets become presets for now. To measure it again: `gh workflow run ci.yml --ref <branch> -f builds='[1,2,3,4,5,6,7,8,9,10]'`.

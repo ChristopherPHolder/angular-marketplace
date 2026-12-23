@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-compare-two-roles](feature-compare-two-roles/README.md): Say who may sign in and what they may do (role catalog). The "compare two roles" page.
 - [widget-unused-permissions](widget-unused-permissions/README.md): Say who may sign in and what they may do (role catalog). The "unused permissions" widget.
 - [widget-wide-roles](widget-wide-roles/README.md): Say who may sign in and what they may do (role catalog). The "wide roles" widget.
-- [widget-recent-changes](widget-recent-changes/README.md): Say who may sign in and what they may do (role catalog). The "recent changes" widget.
 - [data-access](data-access/README.md): Say who may sign in and what they may do (role catalog). Loads, keeps and changes it.
 - [testing](testing/README.md): Say who may sign in and what they may do (role catalog). Fakes and sample data for tests.

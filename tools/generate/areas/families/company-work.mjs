@@ -11,6 +11,7 @@ import { detailPathFor, domainOf } from '../domain.mjs';
 import { number, quote, text } from '../options.mjs';
 import { namesOf, several } from './about.mjs';
 import { collection } from './collection.mjs';
+import { breakdownPreset, listPreset } from './presets.mjs';
 import { MUTED, dress, family } from './dress.mjs';
 import {
   timeBoxes,
@@ -62,17 +63,35 @@ const withSession = (make, mine) =>
  * @param say.mine fields that name the one signed in
  * @param say.by fields to order by, the first of them the entity has. `-` turns it around.
  */
-export const worklist = (say) => (at) => {
+export const worklist = (say) =>
+  Object.assign((at) => worklistOf(at, say), {
+    preset: (at) => {
+      const { status, by, mine, ...others } = say;
+      const entity = entityOf(say.entity);
+      return listPreset(at, {
+        ...others,
+        sort: orderOf(entity, by),
+        ...(status && { filters: `status: '${statusOf(entity, status)}'` }),
+        mine: mine && ownerOf(entity, mine)?.name,
+      });
+    },
+  });
+
+/** The first of the named orders the entity can have, or else its usual one. */
+const orderOf = (entity, names = []) =>
+  names.find((name) =>
+    entity.fields.some((one) => one.name === name.replace('-', '')),
+  ) ?? entity.sort;
+
+function worklistOf(at, say) {
   const entity = entityOf(say.entity);
   const status = say.status && statusOf(entity, say.status);
   const mine = mineOf(entity, say.mine);
-  const by = say.by
-    ?.map((name) => ({ name, field: name.replace('-', '') }))
-    .find(({ field }) => entity.fields.some((one) => one.name === field));
+  const sort = orderOf(entity, say.by);
   const title = entity.title ?? 'title';
   const [, firstOfPattern] = /^\{(\w+)\}/.exec(title) ?? [];
   // A test can't say which come first when they are ordered by words.
-  const sortedBy = (by?.name ?? entity.sort)?.replace('-', '');
+  const sortedBy = sort?.replace('-', '');
   const isOrderKnown = [
     'date',
     'number',
@@ -83,7 +102,7 @@ export const worklist = (say) => (at) => {
   const make = collection({
     ...say,
     ...(!isOrderKnown && { tests: [] }),
-    sort: by?.name ?? entity.sort,
+    sort,
     filters:
       [status && `status: '${status}'`, mine?.filter]
         .filter(Boolean)
@@ -99,7 +118,7 @@ export const worklist = (say) => (at) => {
     }),
   })(at);
   return withSession(make, mine);
-};
+}
 
 const itemsOf = (plural) =>
   `(this.${plural}.hasValue() ? (this.${plural}.value()?.items ?? []) : [])`;
@@ -116,8 +135,8 @@ const formatOf = (field) =>
     ? "{ style: 'currency' as const, currency: this.currency(), maximumFractionDigits: 0 }"
     : '{ maximumFractionDigits: 1 }';
 
-/** What the groups are called: the words of a choice or a status, or what stands there. */
-function groupsOf(at, entity, names) {
+/** The field that makes the groups, with its options when it is a choice or the status. */
+function groupedBy(entity, names) {
   const named = names
     .map((name) =>
       name === 'status' && entity.statuses
@@ -125,11 +144,21 @@ function groupsOf(at, entity, names) {
         : entity.fields.find((one) => one.name === name),
     )
     .find(Boolean);
-  const field =
+  return (
     named ??
     (entity.statuses
       ? { name: 'status', options: entity.statuses }
-      : fieldOf(entity, [], ['choice', 'text']));
+      : fieldOf(entity, [], ['choice', 'text']))
+  );
+}
+
+/** What stands in a field for people to read: the name of what it refers to. */
+const readable = (field) =>
+  field.kind === 'reference' ? (field.nameField ?? field.name) : field.name;
+
+/** What the groups are called: the words of a choice or a status, or what stands there. */
+function groupsOf(at, entity, names) {
+  const field = groupedBy(entity, names);
   if (field.options) {
     const constant = `${at.name.replace(/([a-z\d])([A-Z])/g, '$1_$2').toUpperCase()}_GROUPS`;
     return {
@@ -142,9 +171,7 @@ const ${constant}: Readonly<Record<string, string>> = {
       injects: '  private readonly texts = inject(Texts);',
     };
   }
-  const shown =
-    field.kind === 'reference' ? (field.nameField ?? field.name) : field.name;
-  return { key: `one.${shown} ?? '–'`, label: 'key' };
+  return { key: `one.${readable(field)} ?? '–'`, label: 'key' };
 }
 
 /**
@@ -156,7 +183,23 @@ const ${constant}: Readonly<Record<string, string>> = {
  * @param say.sum fields that are added up, the first the entity has. Otherwise they are counted.
  * @param say.part, say.value what the two columns are called
  */
-export const tally = family((at, say) => {
+export const tally = (say) =>
+  Object.assign(tallied(say), {
+    preset: (at) => {
+      const { by, sum, ...others } = say;
+      const entity = entityOf(say.entity);
+      return (
+        by &&
+        breakdownPreset(at, {
+          ...others,
+          by: readable(groupedBy(entity, by)),
+          sum: sum && fieldOf(entity, sum, ['money', 'number'])?.name,
+        })
+      );
+    },
+  });
+
+const tallied = family((at, say) => {
   const entity = entityOf(say.entity);
   const { plural, variable } = namesOf(entity);
   const sum = say.sum && fieldOf(entity, say.sum, ['money', 'number']);

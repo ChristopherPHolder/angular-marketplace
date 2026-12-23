@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/home/due-back',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/fleet-of-assets/idle-assets',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/fleet-of-assets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/fleet-of-assets/most-rented',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/fleet-of-assets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/fleet-of-assets/in-repair',
@@ -643,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/rate-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/rate-plans/average-day-rate',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/rate-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/availability-calendar/free-this-week',
@@ -664,6 +670,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/availability-calendar',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/availability-calendar/conflicts',
@@ -671,6 +678,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/availability-calendar',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/availability-calendar/next-handover',
@@ -692,6 +700,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/handovers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/handovers/photos-missing',
@@ -706,6 +715,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/damage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/damage/repair-time',
@@ -713,6 +723,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/damage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/damage/charges-disputed',
@@ -720,6 +731,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/damage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/deposits/to-release',
@@ -727,6 +739,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/deposits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/deposits/held-total',
@@ -734,6 +747,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/deposits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/deposits/disputed-deposits',
@@ -741,6 +755,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/deposits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/late-returns/overdue-today',
@@ -748,6 +763,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/late-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/late-returns/fees-earned',
@@ -755,6 +771,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/late-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/late-returns/repeat-latecomers',
@@ -762,6 +779,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/late-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/renter-checks/checks-waiting',
@@ -769,6 +787,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/renter-checks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/renter-checks/licences-expiring',
@@ -783,6 +802,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/renter-checks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/delivery-runs/runs-today',
@@ -790,6 +810,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/delivery-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/delivery-runs/unassigned',
@@ -797,6 +818,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/delivery-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/delivery-runs/distance-today',
@@ -804,6 +826,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/delivery-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/long-term/renewals-due',
@@ -818,6 +841,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/long-term',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rentals/long-term/mileage-limits',
@@ -825,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/long-term',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/asset-returns/arriving-back',
@@ -832,6 +857,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/asset-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/asset-returns/ready-to-rent',
@@ -839,6 +865,7 @@ export const blocks: AreaBlocks = {
       module: 'rentals/asset-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rentals/asset-returns/cleaning-queue',
@@ -846,16 +873,8 @@ export const blocks: AreaBlocks = {
       module: 'rentals/asset-returns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'rentals/availability-calendar/conflicts': () =>
-      import(
-        '@marketplace/rentals/availability-calendar/widget-conflicts'
-      ).then((m) => m.conflictsSettings),
-    'rentals/delivery-runs/unassigned': () =>
-      import('@marketplace/rentals/delivery-runs/widget-unassigned').then(
-        (m) => m.unassignedSettings,
-      ),
-  },
+  widgetSettings: {},
 };

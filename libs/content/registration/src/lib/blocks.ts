@@ -426,6 +426,7 @@ export const blocks: AreaBlocks = {
       module: 'content/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'content/forms/form-answers-today',
@@ -433,6 +434,7 @@ export const blocks: AreaBlocks = {
       module: 'content/forms',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'content/media/media-picker',
@@ -447,6 +449,7 @@ export const blocks: AreaBlocks = {
       module: 'content/social-posts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'content/calendar/published-this-week',
@@ -454,6 +457,7 @@ export const blocks: AreaBlocks = {
       module: 'content/calendar',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'content/approvals/content-to-approve',
