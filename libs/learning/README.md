@@ -56,7 +56,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [groups/feature-learning-groups](groups/feature-learning-groups/README.md): Teach sellers, staff and customers (groups). The "learning groups" page.
 - [groups/feature-learning-group](groups/feature-learning-group/README.md): Teach sellers, staff and customers (groups). The "learning group" page.
 - [groups/feature-assign-a-course](groups/feature-assign-a-course/README.md): Teach sellers, staff and customers (groups). The "assign a course" page.
-- [groups/widget-overdue-courses](groups/widget-overdue-courses/README.md): Teach sellers, staff and customers (groups). The "overdue courses" widget.
 - [groups/data-access](groups/data-access/README.md): Teach sellers, staff and customers (groups). Loads, keeps and changes it.
 - [groups/testing](groups/testing/README.md): Teach sellers, staff and customers (groups). Fakes and sample data for tests.
 - [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
