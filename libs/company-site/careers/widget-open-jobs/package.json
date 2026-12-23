@@ -1,0 +1,24 @@
+{
+  "name": "@marketplace/company-site/careers/widget-open-jobs",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/company-site/careers/data-access": "0.0.1",
+    "@marketplace/company-site/parts/ui": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/chip": "0.0.1",
+    "@marketplace/design-system/search-field": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/job/model": "0.0.1",
+    "@marketplace/toolkit/text": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
