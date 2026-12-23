@@ -19,7 +19,9 @@ describe(HighRiskTodayWidget, () => {
     mountHighRiskToday({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = abuseReportMother.list(4).map((one) => one.subjectText);
+    const names = [
+      ...new Set(abuseReportMother.list(4).map((one) => one.subjectText)),
+    ];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);

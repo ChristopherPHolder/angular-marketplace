@@ -19,7 +19,7 @@ describe(RiskSpikesWidget, () => {
     mountRiskSpikes({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = metricMother.list(4).map((one) => one.label);
+    const names = [...new Set(metricMother.list(4).map((one) => one.label))];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);

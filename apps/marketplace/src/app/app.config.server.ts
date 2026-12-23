@@ -8,7 +8,12 @@ import { askOwnServer } from '../server/own-address';
 
 const serverConfig: ApplicationConfig = {
   providers: [
-    provideServerRendering(withRoutes(serverRoutes)),
+    // A market's configuration comes with every text of its language, which in
+    // German and Spanish is more than the 1 MB Angular accepts by default.
+    provideServerRendering(
+      { maxResponseBodySize: 4 * 1024 * 1024 },
+      withRoutes(serverRoutes),
+    ),
     provideHttpClient(withInterceptors([noBackendWhileBuilding, askOwnServer])),
   ],
 };

@@ -19,9 +19,11 @@ describe(LastSyncWidget, () => {
     mountLastSync({ options: { count: 2 } });
 
     // The list has an order of its own, so any two of them may be the ones shown.
-    const names = syncRunMother
-      .list(4)
-      .map((one) => `${one.connectionName}: ${one.job}`);
+    const names = [
+      ...new Set(
+        syncRunMother.list(4).map((one) => `${one.connectionName}: ${one.job}`),
+      ),
+    ];
     const shown = () =>
       names.filter((name) => screen.queryAllByText(name).length).length;
     await expect.poll(shown).toBeGreaterThan(0);
