@@ -1,0 +1,40 @@
+.beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 8);
+}
+
+section {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+
+  > button {
+    justify-self: start;
+  }
+}
+
+h2 {
+  margin: 0;
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+@media (width >= 64rem) {
+  .beside {
+    grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+  }
+
+  /* What a change does stays in sight while somebody makes it. */
+  .test {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + var(--space) * 4);
+    align-self: start;
+  }
+}
