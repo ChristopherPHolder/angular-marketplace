@@ -35,7 +35,7 @@ On CI, with 4 cores, 16 GB and nothing cached, this is what the Angular CLI (`bu
 | After editing a template         | 253 s, 14.5 GB  | 0.1 s, 6.5 GB  |
 | All tests, on one machine        | 30 min, 14.5 GB | 22 min, 3.8 GB |
 
-The CLI needs nearly all the memory these machines have, which makes it slower than on a laptop. The tests with the CLI are one complete run. Measure again with `npm run compare`.
+The CLI needs nearly all the memory these machines have, which makes it slower than on a laptop. The tests with the CLI are one complete run. Those with Vite are from before [test files shared a process](decisions/0030-tests-in-contexts.md), which takes another quarter off. Measure again with `npm run compare`.
 
 CI spreads lint over 2 machines and the tests over 4, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
 
