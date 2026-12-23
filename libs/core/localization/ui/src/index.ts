@@ -4,3 +4,4 @@ export * from './lib/date-pipe';
 export * from './lib/money-pipe';
 export * from './lib/number-pipe';
 export * from './lib/text-pipe';
+export * from './lib/time-pipe';
