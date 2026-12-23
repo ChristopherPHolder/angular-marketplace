@@ -1,0 +1,49 @@
+<core-page-layout
+  page="orders/delivery/track-delivery"
+  [context]="{ orderId: parcel()?.orderId ?? orderId() ?? '' }"
+>
+  @if (parcel(); as shown) {
+    <ng-template coreSlot="main">
+      <orders-parcel-news [parcel]="shown" />
+      <orders-parcel-events [events]="shown.events" />
+      <orders-parcel-help [parcel]="shown" />
+    </ng-template>
+    <ng-template coreSlot="side">
+      <orders-parcel-facts [parcel]="shown" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <core-page-heading heading="Track a delivery" />
+      @if (isLoaded()) {
+        @if (parcels().length) {
+          <orders-parcel-choice [parcels]="parcels()" />
+        } @else {
+          <ds-empty-state
+            icon="truck"
+            [level]="2"
+            [heading]="
+              (orderId() ? 'It hasn’t left yet' : 'Nothing is on its way')
+                | text
+            "
+          >
+            @if (order.hasValue() && order.value().expectedAt) {
+              <p>
+                {{
+                  'It should be with you on {day}. You can follow it as soon as the seller packed it.'
+                    | text: { day: order.value().expectedAt | date }
+                }}
+              </p>
+            }
+            <a dsButton variant="secondary" coreMarketLink="orders/history">{{
+              'All your orders' | text
+            }}</a>
+          </ds-empty-state>
+        }
+      } @else if (problem()) {
+        <core-load-failure [error]="problem()" (retry)="reload()" />
+      } @else {
+        <ds-loading-state like="text" [count]="6" [label]="'Loading' | text" />
+      }
+    </ng-template>
+  }
+</core-page-layout>
