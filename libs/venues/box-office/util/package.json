@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/venues/box-office/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/entities/ticket/model": "0.0.1",
+    "@marketplace/entities/venue-event/model": "0.0.1",
+    "@marketplace/toolkit/hall-plan": "0.0.1",
+    "@marketplace/toolkit/money": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
