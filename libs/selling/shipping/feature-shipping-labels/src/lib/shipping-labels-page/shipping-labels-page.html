@@ -1,0 +1,107 @@
+<core-page-layout page="selling/shipping/shipping-labels">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Shipping labels"
+      intro="Weigh it, print it, stick it on. When the parcels left, say so here, and your buyers can follow them."
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (handedOver(); as count) {
+      <ds-alert tone="success" role="status">{{
+        'On their way: {count}. Your buyers know.' | text: { count }
+      }}</ds-alert>
+    }
+    @if (answer.hasValue()) {
+      @let found = answer.value();
+      @if (found.notPacked.length) {
+        <ds-alert tone="info">
+          <p>
+            {{
+              'Without a label, as nobody packs them yet: {count}'
+                | text: { count: found.notPacked.length }
+            }}
+          </p>
+          <button
+            dsButton
+            variant="secondary"
+            size="small"
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="pack(found.notPacked)"
+          >
+            {{ 'Start packing them' | text }}
+          </button>
+        </ds-alert>
+      }
+      @if (found.labels.length) {
+        <div class="table">
+          @for (label of found.labels; track label.shipmentId) {
+            <selling-label-row
+              [label]="label"
+              [chosen]="isChosen(label)"
+              (picked)="choose(label, $event)"
+              (weighed)="weigh(label, $event)"
+            />
+          }
+        </div>
+        @if (address.values().orders) {
+          <button
+            dsButton
+            variant="ghost"
+            type="button"
+            (click)="address.change({ orders: '' })"
+          >
+            {{ 'Show everything that waits' | text }}
+          </button>
+        }
+      } @else if (!found.notPacked.length) {
+        <ds-empty-state
+          icon="package"
+          [heading]="'Nothing to pack right now' | text"
+        >
+          <a dsButton variant="secondary" coreMarketLink="selling/sales">{{
+            'Go to your sales' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (answer.error()) {
+      <core-load-failure [error]="answer.error()" (retry)="answer.reload()" />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  <ng-template coreSlot="side">
+    <selling-drop-list [labels]="chosen()" />
+    @if (documents().length) {
+      <div class="do">
+        <button dsButton type="button" (click)="print()">
+          {{ 'Print {count} labels' | text: { count: documents().length } }}
+        </button>
+        <button
+          dsButton
+          [variant]="wasPrinted() ? 'primary' : 'secondary'"
+          type="button"
+          [loading]="work.isBusy()"
+          (click)="handOver()"
+        >
+          {{ 'They are on their way' | text }}
+        </button>
+        <p>
+          {{
+            'No label printer? Choose 4 pages on a sheet when you print, and cut.'
+              | text
+          }}
+        </p>
+      </div>
+      <details>
+        <summary>{{ 'Look at the labels' | text }}</summary>
+        <div #paper>
+          @for (one of documents(); track one.trackingCode) {
+            <core-shipping-label [document]="one" />
+          }
+        </div>
+      </details>
+    }
+  </ng-template>
+</core-page-layout>
