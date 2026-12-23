@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { ApiError } from '@marketplace/core/api/util';
 import {
   AuthenticationFake,
   provideAuthenticationFake,
@@ -31,6 +32,17 @@ describe(IdentityGate, () => {
     );
 
     await expect(attempt).rejects.toBeInstanceOf(AuthenticationError);
+    expect(gate().isOpen()).toBe(false);
+  });
+
+  it('closes when another part of the backend wants to know once more', async () => {
+    const { gate, confirm } = createGate();
+    await confirm();
+
+    await expect(
+      gate().through(() => Promise.reject(new ApiError(403, 'Confirm first'))),
+    ).rejects.toThrow();
+
     expect(gate().isOpen()).toBe(false);
   });
 

@@ -14,7 +14,9 @@ describe(Closings, () => {
 
     clock.advance({ days: 1 });
     await closings.closeDue();
-    expect(changed).toEqual([['user', 'demo:ada', { status: 'closed' }]]);
+    expect(changed).toEqual([
+      ['user', 'demo:ada', { status: 'closed' }, { user: { id: 'demo:ada' } }],
+    ]);
     expect(closings.of(market, 'demo:ada')).toBeUndefined();
   });
 
@@ -43,6 +45,7 @@ describe(Closings, () => {
     const clock = fixedClock();
     const changed: unknown[] = [];
     const market = {
+      people: { find: async (id: string) => ({ id }) },
       data: { change: async (...change: unknown[]) => changed.push(change) },
     } as unknown as AreaMarket;
     return { clock, market, changed, closings: new Closings(clock.now) };

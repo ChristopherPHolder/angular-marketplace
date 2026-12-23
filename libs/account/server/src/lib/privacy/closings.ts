@@ -38,7 +38,14 @@ export class Closings {
     for (const [market, all] of this.asked) {
       for (const [personId, closing] of all) {
         if (!isDue(closing, this.now())) continue;
-        await market.data.change('user', personId, { status: 'closed' });
+        // It is what they asked for, so the history has it from them.
+        const user = await market.people.find(personId);
+        await market.data.change(
+          'user',
+          personId,
+          { status: 'closed' },
+          { user },
+        );
         all.delete(personId);
       }
     }
