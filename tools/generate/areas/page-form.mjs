@@ -161,7 +161,7 @@ function pagePart(at) {
     ? `return this.flow.send(() => this.store.keep('${page.slug}', this.flow.answers()));`
     : isChange
       ? `return this.flow.send(async () => {
-      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, this.${entity.variable}.value()?.${moneyOf(entity).name}.currency ?? 'EUR'` : ''});
+      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, this.${entity.variable}.value()?.${currencyField(entity)}?.currency ?? 'EUR'` : ''});
       this.${entity.variable}.set(await this.store.change(this.id(), changes));
     });`
       : isEntity
@@ -220,6 +220,12 @@ export const moneyOf = (entity) =>
   entity.fields.find(
     ({ kind, optional, system }) => kind === 'money' && !optional && !system,
   );
+/** Where the currency of one that is there already can be read. */
+const currencyField = (entity) =>
+  (
+    moneyOf(entity) ??
+    entity.fields.find(({ kind, system }) => kind === 'money' && !system)
+  ).name;
 export const usesCurrency = (entity) =>
   entity.fields.some(({ kind, system }) => kind === 'money' && !system);
 
