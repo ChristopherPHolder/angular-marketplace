@@ -60,7 +60,6 @@ export const listing: Words = {
   'How we compare': 'Cómo comparamos',
   Inspected: 'Revisado',
   'Key facts': 'Lo más importante',
-  'Like new': 'Como nuevo',
   'Link copied': 'Enlace copiado',
   'Listing details': 'Detalles del anuncio',
   'Listing history': 'Historial del anuncio',

@@ -139,7 +139,6 @@ export const orders: Words = {
     'Se anuló, ya se devolvió o nunca fue algo que se envíe.',
   'You have 30 days. Say what goes back, print the label, and put it in the post.':
     'Tienes 30 días. Di qué devuelves, imprime la etiqueta y envíalo.',
-  'Too late': 'Demasiado tarde',
   'Hurry a little': 'Date un poco de prisa',
   'Take your time': 'Sin prisa',
   'Add photos': 'Añadir fotos',
@@ -150,7 +149,6 @@ export const orders: Words = {
     'En cuanto hayas pagado algo, aquí puedes contarnos qué ha salido mal.',
   'Ask us to decide': 'Pedirnos que decidamos',
   Claim: 'Reclamación',
-  Claims: 'Reclamaciones',
   'How much would be fair?': '¿Cuánto sería justo?',
   'I paid twice, or too much': 'He pagado dos veces o de más',
   'It is broken': 'Está roto',
@@ -237,7 +235,6 @@ export const orders: Words = {
   'Follow the money': 'Seguir el dinero',
   'For order {number}': 'Por el pedido {number}',
   'For payment {number}': 'Por el pago {number}',
-  'I don’t need it any more': 'Ya no lo necesito',
   'I found it for less somewhere else':
     'Lo he encontrado más barato en otro sitio',
   'I ordered the wrong thing': 'He pedido lo que no era',
@@ -337,9 +334,6 @@ export const orders: Words = {
     'Lo devolviste, y el vendedor lo tiene.',
   'Your next instalments are smaller': 'Tus próximos plazos serán menores',
   Net: 'Neto',
-  'Tax rate': 'Tipo de impuesto',
-  Currency: 'Moneda',
-  'Paid on': 'Pagado el',
   'Order {number}, with {carrier}': 'Pedido {number}, con {carrier}',
   'Where it was': 'Dónde ha estado',
   'The neighbours, also those across the street':

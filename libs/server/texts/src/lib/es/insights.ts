@@ -84,6 +84,7 @@ export const insights: Words = {
     'Nada fuera de lo normal. Te avisamos si algo cambia',
   'Nothing was sold on these days': 'No se ha vendido nada en estos días',
   'Now: highest first': 'Ahora: de mayor a menor',
+  Numbers: 'Cifras',
   'On my phone': 'En mi móvil',
   'Orders by step': 'Pedidos por paso',
   'Orders from ads': 'Pedidos por anuncios',
@@ -95,7 +96,6 @@ export const insights: Words = {
   'Price position': 'Tus precios frente a otros',
   'Purchases: highest first': 'Compras: de más a menos',
   'Put in a bag': 'Puesto en la cesta',
-  Questions: 'Preguntas',
   'Quite sure for two weeks, a good guess for six. Weather and holidays are in it.':
     'Bastante seguros para dos semanas, una buena estimación para seis. Cuenta con el tiempo y los festivos.',
   'Repeat buyers': 'Clientes que repiten',
@@ -177,5 +177,4 @@ export const insights: Words = {
   numbers: 'cifras',
   '{count} days, compared with as many before':
     '{count} días, comparados con otros tantos antes',
-  Numbers: 'Cifras',
 };

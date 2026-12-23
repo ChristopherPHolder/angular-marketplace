@@ -30,7 +30,6 @@ export const product: Words = {
   'At its best: {range}': 'Lo ideal: {range}',
   'Better ask the seller about this': 'Mejor pregunta esto a quien vende',
   'By your measures': 'Según tus medidas',
-  Carbohydrates: 'Hidratos de carbono',
   'Change what you have': 'Cambia lo que tienes',
   'Cheaper if you take more': 'Más barato si te llevas más',
   Choose: 'Elige',
@@ -47,7 +46,6 @@ export const product: Words = {
   'Earned minus paid after each year':
     'Ganado menos pagado después de cada año',
   'Easy for you': 'Fácil para ti',
-  Energy: 'Energía',
   'Enough for you, with {amount} to spare': 'Te basta y te sobran {amount}',
   'Even the largest size is too small for you':
     'Hasta la talla más grande te queda pequeña',
@@ -58,7 +56,6 @@ export const product: Words = {
   'Everything is done': 'Todo está hecho',
   'Everything it fits': 'Todo con lo que encaja',
   'Family tree': 'Árbol genealógico',
-  Fat: 'Grasas',
   Features: 'Características',
   'Find my size': 'Encontrar mi talla',
   'Find one': 'Buscar',
@@ -163,10 +160,8 @@ export const product: Words = {
   'Price for each': 'Precio por unidad',
   Print: 'Imprimir',
   Programme: 'Programa',
-  Protein: 'Proteínas',
   'Remove the list for {name}': 'Quitar la lista de {name}',
   'Replace it soon': 'Conviene cambiarlo pronto',
-  Salt: 'Sal',
   'Save as a table': 'Guardar como tabla',
   'Save {name} as a table': 'Guardar {name} como tabla',
   'Say what you have, and every listing tells you whether it fits':
@@ -214,7 +209,6 @@ export const product: Words = {
     'Marca lo que tienes en la página de un anuncio y encuéntralo todo aquí',
   'True to size': 'Talla normal',
   'Up to {to}': 'Hasta {to}',
-  Usual: 'Lo habitual',
   'Value it loses every year': 'Valor que pierde cada año',
   'We compare listings with what you have here. It stays in this browser.':
     'Comparamos los anuncios con lo que tienes aquí. No sale de este navegador.',

@@ -74,7 +74,6 @@ export const venues: Words = {
   'Concert hall': 'Konzerthaus',
   Conference: 'Konferenz',
   'Conference center': 'Kongresszentrum',
-  Copy: 'Kopieren',
   'Corner {number}': 'Ecke {number}',
   'Counted from the left, such as 6, 18':
     'Von links gezählt, zum Beispiel 6, 18',

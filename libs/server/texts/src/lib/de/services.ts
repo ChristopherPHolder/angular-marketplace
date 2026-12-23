@@ -171,7 +171,6 @@ export const services: Words = {
   'How soon?': 'Wie bald?',
   'How thoroughly?': 'Wie gründlich?',
   'How you pay it back': 'So zahlen Sie zurück',
-  'I don’t need it any more': 'Ich brauche es nicht mehr',
   'I want to sell it within two weeks':
     'Ich will es innerhalb von zwei Wochen verkaufen',
   'If the repair costs less, you get the rest as well.':
