@@ -26,7 +26,6 @@ import {
   SourceConnectionStatus,
   nextSourceConnectionStatuses,
 } from '@marketplace/entities/source-connection/model';
-import { MarketsStore } from '@marketplace/studio/markets/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<SourceConnectionStatus>[] = [
@@ -42,7 +41,6 @@ export class SourcesStore {
   private readonly notifications = inject(Notifications);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly marketsStore = inject(MarketsStore);
   private readonly version = signal(0);
 
   /** Connected sources, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -119,7 +117,7 @@ export class SourcesStore {
     return checked;
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

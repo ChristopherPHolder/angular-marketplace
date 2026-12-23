@@ -6,7 +6,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { WorkflowsStore } from '@marketplace/automation/workflows/data-access';
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   WorkflowLoader,
@@ -19,7 +18,6 @@ import { Workflow, WorkflowDraft } from '@marketplace/entities/workflow/model';
 export class HomeStore {
   private readonly workflowsLoader = inject(WorkflowLoader);
   private readonly repository = inject(WorkflowRepository);
-  private readonly workflowsStore = inject(WorkflowsStore);
   private readonly version = signal(0);
 
   /** Workflows, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -59,7 +57,7 @@ export class HomeStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

@@ -6,7 +6,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MediaStore } from '@marketplace/content/media/data-access';
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { NextStep } from '@marketplace/core/processes/util';
 import {
@@ -34,7 +33,6 @@ export class PrintStore {
   private readonly documentsLoader = inject(DocumentLoader);
   private readonly mediaAssetsLoader = inject(MediaAssetLoader);
   private readonly repository = inject(DocumentRepository);
-  private readonly media = inject(MediaStore);
   private readonly version = signal(0);
 
   /** Documents, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -86,7 +84,7 @@ export class PrintStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

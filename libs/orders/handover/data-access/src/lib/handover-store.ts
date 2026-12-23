@@ -18,7 +18,6 @@ import {
   OrderRepository,
 } from '@marketplace/entities/order/data-access';
 import { Order, OrderDraft } from '@marketplace/entities/order/model';
-import { HistoryStore } from '@marketplace/orders/history/data-access';
 
 /** What became of a form somebody sent. */
 export interface SentForm {
@@ -37,7 +36,6 @@ export class HandoverStore {
   private readonly repository = inject(OrderRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly history = inject(HistoryStore);
   private readonly version = signal(0);
 
   /** Orders, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -75,7 +73,7 @@ export class HandoverStore {
     return order;
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

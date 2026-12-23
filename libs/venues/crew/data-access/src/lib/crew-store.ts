@@ -14,7 +14,6 @@ import {
 import { Shift, ShiftDraft } from '@marketplace/entities/shift/model';
 import { TaskLoader } from '@marketplace/entities/task/data-access';
 import { Task } from '@marketplace/entities/task/model';
-import { EventsStore } from '@marketplace/venues/events/data-access';
 
 /** Who works at an event. */
 @Service()
@@ -22,7 +21,6 @@ export class CrewStore {
   private readonly shiftsLoader = inject(ShiftLoader);
   private readonly tasksLoader = inject(TaskLoader);
   private readonly repository = inject(ShiftRepository);
-  private readonly events = inject(EventsStore);
   private readonly version = signal(0);
 
   /** Shifts, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -62,7 +60,7 @@ export class CrewStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }
