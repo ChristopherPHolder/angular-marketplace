@@ -1,0 +1,28 @@
+.back {
+  margin-block: 0 calc(var(--space) * 3);
+  color: var(--color-text-muted);
+}
+
+ds-alert {
+  display: block;
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.details {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+
+.shown {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+@media (width >= 64rem) {
+  .details {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
