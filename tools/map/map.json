@@ -1084,7 +1084,7 @@
           "pages": ["paperwork help", "my paperwork"],
           "widgets": ["paperwork checklist"],
           "uses": ["overview"],
-          "entities": ["quote"],
+          "entities": ["listing", "quote"],
           "signedInPages": ["my paperwork"],
           "shows": ["overview"],
           "core": ["session"],
@@ -1101,7 +1101,7 @@
           "signedInPages": ["rental handover"],
           "core": ["session"],
           "needs": ["api", "configuration", "localization"],
-          "parts": ["handover check"]
+          "parts": ["handover check", "signed check"]
         }
       ],
       "access": "anyone",

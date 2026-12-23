@@ -61,6 +61,17 @@
             </ds-list>
           </core-page-section>
         }
+        @if (rentals().length) {
+          <core-page-section heading="What you borrow" name="rentals">
+            <ds-list>
+              @for (one of rentals(); track one.id) {
+                <ds-list-item>
+                  <services-rental-line [rental]="one" />
+                </ds-list-item>
+              }
+            </ds-list>
+          </core-page-section>
+        }
         @if (reports().length) {
           <core-page-section heading="Reports" name="reports">
             <ds-list>

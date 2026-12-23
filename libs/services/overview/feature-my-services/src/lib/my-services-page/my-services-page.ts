@@ -26,6 +26,7 @@ import {
   sortOffers,
 } from '@marketplace/services/overview/data-access';
 import { OfferLine } from '@marketplace/services/overview/ui';
+import { RentalLine } from '../rental-line/rental-line';
 import { VisitLine } from '../visit-line/visit-line';
 import { SERVICE_STARTS } from '../service-starts';
 
@@ -50,6 +51,7 @@ import { SERVICE_STARTS } from '../service-starts';
     PageHeading,
     PageLayout,
     PageSection,
+    RentalLine,
     Slot,
     TextPipe,
     VisitLine,
@@ -84,6 +86,15 @@ export class MyServicesPage {
     const offers = this.all().filter((offer) => !kind || offer.kind === kind);
     return offers.length ? sortOffers(offers, this.now) : undefined;
   });
+  private readonly borrowed = this.store.rentals();
+  /** Things with a deposit are looked at when they go and when they come back. */
+  protected readonly rentals = computed(() =>
+    this.modules.isOn('services/rentals') && this.borrowed.hasValue()
+      ? (this.borrowed.value()?.items ?? []).filter(
+          ({ status, deposit }) => status === 'confirmed' && !!deposit,
+        )
+      : [],
+  );
   private readonly visits = computed(() =>
     this.appointments.hasValue()
       ? (this.appointments.value()?.items ?? [])
