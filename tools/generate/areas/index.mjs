@@ -31,6 +31,8 @@ export function filesFor(library, { map, plan }) {
 function write(path) {
   if (!written.has(path)) {
     const [area, domain, kind] = path.split('/');
+    // An area's registration has no domain: `npm run libraries` writes it.
+    if (!kind) return undefined;
     const [, writer] = WRITERS.find(([pattern]) => pattern.test(kind));
     const name = kind.replace(/^(feature|widget)-/, '');
     written.set(path, undefined);
