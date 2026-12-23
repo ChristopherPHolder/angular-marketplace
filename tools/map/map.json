@@ -1555,6 +1555,7 @@
           ],
           "uses": [],
           "entities": ["listing"],
+          "needs": ["catalog"],
           "asks": "browser"
         },
         {
