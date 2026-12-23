@@ -1,0 +1,45 @@
+<core-page-layout
+  page="orders/handover/transfer-of-ownership"
+  [context]="{ orderId: orderId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Transfer of ownership"
+      intro="A paper that says whose it is from now on. The registration office asks for it."
+    />
+    @if (!orderId()) {
+      @if (orders.hasValue()) {
+        <entity-order-choice
+          path="orders/handover/transfer-of-ownership"
+          [orders]="orders.value().items"
+        />
+      } @else if (orders.error()) {
+        <core-error-message
+          message="We couldn’t load the orders"
+          (retry)="orders.reload()"
+        />
+      } @else {
+        <ds-loading-state like="list" [label]="'Loading' | text" />
+      }
+    } @else if (order.hasValue()) {
+      @if (flow.isDone()) {
+        <orders-transfer-paper [order]="order.value()" [owner]="owner()" />
+      } @else {
+        <core-form-flow
+          submitLabel="Write the paper"
+          [flow]="flow"
+          (sent)="send()"
+        />
+      }
+    } @else if (order.error()) {
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+  @if (order.hasValue()) {
+    <ng-template coreSlot="side">
+      <entity-order-highlight [order]="order.value()" />
+    </ng-template>
+  }
+</core-page-layout>
