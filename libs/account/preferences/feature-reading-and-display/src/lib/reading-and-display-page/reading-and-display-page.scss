@@ -1,0 +1,27 @@
+.display {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+  gap: calc(var(--space) * 6);
+}
+
+.choices {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 5);
+
+  > div {
+    inline-size: 100%;
+  }
+}
+
+h3 {
+  margin: 0 0 calc(var(--space) * 2);
+  font: inherit;
+}
+
+p {
+  margin: calc(var(--space) * 1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

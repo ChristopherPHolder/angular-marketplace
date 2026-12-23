@@ -1,0 +1,4 @@
+// Always there, so screen readers hear what turns up in it.
+.problem:not(:empty) {
+  margin-block-end: calc(var(--space) * 4);
+}
