@@ -1,6 +1,11 @@
 :host {
   position: relative;
   display: grid;
+  block-size: 28rem;
+}
+
+ds-canvas {
+  block-size: 100%;
 }
 
 svg {
