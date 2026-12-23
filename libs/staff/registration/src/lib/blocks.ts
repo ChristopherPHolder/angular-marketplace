@@ -283,6 +283,7 @@ export const blocks: AreaBlocks = {
       module: 'staff/shifts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'staff/time-clock/clock-in',
@@ -304,6 +305,7 @@ export const blocks: AreaBlocks = {
       module: 'staff/training',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'staff/tasks/my-tasks',
@@ -318,6 +320,7 @@ export const blocks: AreaBlocks = {
       module: 'staff/colleagues',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'staff/first-days/first-days-progress',
