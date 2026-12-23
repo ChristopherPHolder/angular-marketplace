@@ -18,10 +18,12 @@ describe(AlertsTodayWidget, () => {
   it('shows no more than the market wants', async () => {
     mountAlertsToday({ options: { count: 2 } });
 
-    await screen.findAllByText(abuseReportMother.list(1)[0].subjectText);
-    expect(
-      screen.queryByText(abuseReportMother.list(3)[2].subjectText),
-    ).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = abuseReportMother.list(4).map((one) => one.subjectText);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

@@ -71,6 +71,8 @@ export function tally({ entity, by, groups, sum, ...say }) {
  */
 export function each({ entity, name, number, examples, ...say }) {
   const { propertyName, plural } = namesOf(entityOf(entity));
+  const { optional } =
+    entityOf(entity).fields.find((one) => one.name === number) ?? {};
   return {
     ...say,
     rows: examples.map(([label, value]) => `${label} | ${value}`),
@@ -83,7 +85,7 @@ export function each({ entity, name, number, examples, ...say }) {
         empty: say.empty,
         rowDoc: 'One of them, and its number.',
         members: `  protected readonly rows = computed(() =>
-    (${listed(plural)}).map((one) => ({ label: one.${name}, value: one.${number} })),
+    (${listed(plural)}).map((one) => ({ label: one.${name}, value: one.${number}${optional ? ' ?? 0' : ''} })),
   );`,
       }),
   };

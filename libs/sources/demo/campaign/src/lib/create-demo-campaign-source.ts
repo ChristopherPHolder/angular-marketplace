@@ -39,7 +39,12 @@ export function createDemoCampaignSource(
     label: 'campaign',
     table,
     select: selectCampaigns,
-    begin: (draft, id) => ({ status: 'draft', ...draft, id }),
+    begin: (draft, id) => ({
+      status: 'draft',
+      spent: demo.money(0),
+      ...draft,
+      id,
+    }),
     settle,
 
     canBecome: canCampaignBecome,

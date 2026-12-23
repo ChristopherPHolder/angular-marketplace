@@ -64,7 +64,7 @@ export class AverageEstimateWidget {
   protected readonly partners = this.store.list(() => ({ pageSize: 100 }));
   protected readonly rows = computed(() =>
     (this.partners.hasValue() ? (this.partners.value()?.items ?? []) : []).map(
-      (one) => ({ label: one.name, value: one.orders }),
+      (one) => ({ label: one.name, value: one.orders ?? 0 }),
     ),
   );
   protected readonly entries = computed((): readonly ChartSlice[] =>

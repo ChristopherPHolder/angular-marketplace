@@ -18,14 +18,14 @@ describe(LastSyncWidget, () => {
   it('shows no more than the market wants', async () => {
     mountLastSync({ options: { count: 2 } });
 
-    await screen.findAllByText(
-      `${syncRunMother.list(1)[0].connectionName}: ${syncRunMother.list(1)[0].job}`,
-    );
-    expect(
-      screen.queryByText(
-        `${syncRunMother.list(3)[2].connectionName}: ${syncRunMother.list(3)[2].job}`,
-      ),
-    ).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = syncRunMother
+      .list(4)
+      .map((one) => `${one.connectionName}: ${one.job}`);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

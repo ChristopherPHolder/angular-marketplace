@@ -18,8 +18,12 @@ describe(FailedTransfersWidget, () => {
   it('shows no more than the market wants', async () => {
     mountFailedTransfers({ options: { count: 2 } });
 
-    await screen.findAllByText(payoutMother.list(1)[0].reference);
-    expect(screen.queryByText(payoutMother.list(3)[2].reference)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = payoutMother.list(4).map((one) => one.reference);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

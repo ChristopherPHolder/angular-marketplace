@@ -18,8 +18,12 @@ describe(WaitingInStoreWidget, () => {
   it('shows no more than the market wants', async () => {
     mountWaitingInStore({ options: { count: 2 } });
 
-    await screen.findAllByText(orderMother.list(1)[0].number);
-    expect(screen.queryByText(orderMother.list(3)[2].number)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = orderMother.list(4).map((one) => one.number);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {
