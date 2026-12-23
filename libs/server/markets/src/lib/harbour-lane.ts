@@ -14,7 +14,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import { HOW_IT_WORKS, LANDING, greeting } from './page-parts';
 import { denseMarketplace } from './presets';
@@ -54,7 +53,6 @@ export const harbourLane: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/deals',

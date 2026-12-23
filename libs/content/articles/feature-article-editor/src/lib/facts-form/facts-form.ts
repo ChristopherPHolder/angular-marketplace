@@ -36,7 +36,9 @@ export class FactsForm {
   protected readonly topics = computed(() =>
     this.allTopics.hasValue() ? this.allTopics.value() : [],
   );
-  protected readonly isFixed = computed(() => !this.store.canWrite());
+  protected readonly isFixed = computed(
+    () => !this.store.canWrite(this.writing.article().kind),
+  );
   /** Social posts have their own fields, and their own page. */
   protected readonly kinds = ARTICLE_KIND_OPTIONS.filter(
     ({ value }) => value !== 'social',

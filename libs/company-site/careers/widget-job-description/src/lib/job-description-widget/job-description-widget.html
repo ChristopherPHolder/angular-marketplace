@@ -1,0 +1,94 @@
+<a dsLink look="standalone" coreMarketLink="company-site/careers">
+  <ds-icon name="arrow-left" [size]="18" />
+  {{ 'All jobs' | text }}
+</a>
+@if (job(); as shown) {
+  <article>
+    <header>
+      <p>{{ shown.team | choice: teams }}</p>
+      <h1>{{ shown.title }}</h1>
+      <p class="summary">{{ shown.summary }}</p>
+    </header>
+    <aside>
+      <entity-job-highlight [job]="shown" />
+      <dl>
+        <div>
+          <dt>{{ 'Where' | text }}</dt>
+          <dd>{{ shown.city }} · {{ shown.workplace | choice: workplaces }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'How' | text }}</dt>
+          <dd>{{ shown.kind | choice: kinds }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'Experience' | text }}</dt>
+          <dd>{{ shown.level | choice: levels }}</dd>
+        </div>
+        @if (shown.startsAt) {
+          <div>
+            <dt>{{ 'Starts' | text }}</dt>
+            <dd>{{ shown.startsAt | date: 'long' }}</dd>
+          </div>
+        }
+        @if (options.showsManager && shown.managerName) {
+          <div>
+            <dt>{{ 'Who decides' | text }}</dt>
+            <dd>{{ shown.managerName }}</dd>
+          </div>
+        }
+      </dl>
+      @if (isTaking()) {
+        @if (options.applyTo) {
+          <a dsButton size="large" wide [href]="emailFor(shown)">{{
+            'Apply by email' | text
+          }}</a>
+          <p>{{ options.applyTo }}</p>
+        }
+        @if (options.applyHint) {
+          <p>{{ options.applyHint | text }}</p>
+        }
+        @if (shown.closesAt) {
+          <p>
+            {{ 'You can apply until' | text }}
+            {{ shown.closesAt | date: 'long' }}.
+          </p>
+        }
+      } @else {
+        <ds-alert tone="info">{{
+          'Nobody can apply for this job any more. Others are open.' | text
+        }}</ds-alert>
+      }
+    </aside>
+    <div class="body">
+      <p>{{ shown.about }}</p>
+      @if (shown.tasks.length) {
+        <h2>{{ 'What you do' | text }}</h2>
+        <ol>
+          @for (task of shown.tasks; track task) {
+            <li>{{ task }}</li>
+          }
+        </ol>
+      }
+      @if (shown.skills.length) {
+        <h2>{{ 'What you bring' | text }}</h2>
+        <ul>
+          @for (skill of shown.skills; track skill) {
+            <li>{{ skill }}</li>
+          }
+        </ul>
+      }
+      @if (shown.offers.length) {
+        <h2>{{ 'What you get' | text }}</h2>
+        <ul class="offers">
+          @for (offer of shown.offers; track offer) {
+            <li><ds-icon name="check" [size]="20" />{{ offer }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </article>
+} @else if (loaded.error()) {
+  <core-load-failure [error]="loaded.error()" (retry)="loaded.reload()" />
+} @else {
+  <ds-loading-state like="text" [label]="'Loading' | text" />
+}

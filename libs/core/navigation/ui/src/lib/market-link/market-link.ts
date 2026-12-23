@@ -34,7 +34,7 @@ import { safeWebsite } from '@marketplace/toolkit/urls';
 export class MarketLink {
   /** Within the market, or another site. Empty is the start page of the market. */
   readonly coreMarketLink = input.required<string>();
-  /** Added to the query the path already has. */
+  /** Added to the query the path already has. What is `undefined` is left out. */
   readonly marketLinkParams = input<Params>({});
 
   protected readonly link = inject(RouterLink, { self: true });
@@ -53,7 +53,10 @@ export class MarketLink {
       }
       const { market } = store.configuration();
       const url = router.parseUrl(marketUrl(market, this.coreMarketLink()));
-      url.queryParams = { ...url.queryParams, ...this.marketLinkParams() };
+      const added = Object.entries(this.marketLinkParams()).filter(
+        ([, value]) => value !== undefined,
+      );
+      url.queryParams = { ...url.queryParams, ...Object.fromEntries(added) };
       this.link.routerLink = url;
     });
   }

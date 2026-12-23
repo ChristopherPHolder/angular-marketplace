@@ -1,0 +1,129 @@
+<company-site-part [heading]="heading">
+  @if (loaded.error()) {
+    <core-error-message (retry)="loaded.reload()" />
+  } @else if (loaded.isLoading()) {
+    <ds-loading-state like="list" [label]="'Loading jobs' | text" />
+  } @else if (!loaded.jobs().length) {
+    <p class="none">
+      {{
+        'We aren’t looking for anybody right now. When we do, it is here first.'
+          | text
+      }}
+    </p>
+  } @else {
+    <div class="filters">
+      <ds-search-field
+        [label]="'Search jobs' | text"
+        [placeholder]="'A job, or something you can do' | text"
+        [clearLabel]="'Clear' | text"
+        [value]="address.text()"
+        (valueChange)="address.show({ text: $event })"
+      />
+      <select
+        dsSelect
+        [attr.aria-label]="'City' | text"
+        [value]="address.filters().city"
+        (valueChange)="address.show({ city: $event })"
+      >
+        <option value="">{{ 'Every city' | text }}</option>
+        @for (city of cities(); track city) {
+          <option [value]="city">{{ city }}</option>
+        }
+      </select>
+      <select
+        dsSelect
+        [attr.aria-label]="'Where you work' | text"
+        [value]="address.filters().workplace"
+        (valueChange)="address.show({ workplace: $event })"
+      >
+        <option value="">{{ 'With us or at home' | text }}</option>
+        @for (place of workplaces; track place.value) {
+          <option [value]="place.value">{{ place.label | text }}</option>
+        }
+      </select>
+      <ds-chip-group [label]="'Teams' | text">
+        @for (team of teams(); track team.value) {
+          <ds-chip
+            selectable
+            [selected]="team.isChosen"
+            (selectedChange)="toggle(team.value)"
+          >
+            {{ team.label | text }} {{ team.jobs.length }}
+          </ds-chip>
+        }
+      </ds-chip-group>
+    </div>
+    <p role="status" class="count">
+      @switch (count()) {
+        @case (0) {
+          {{ 'Nothing like that right now.' | text }}
+        }
+        @case (1) {
+          {{ 'One job' | text }}
+        }
+        @default {
+          {{ '{count} jobs' | text: { count: count() } }}
+        }
+      }
+      @if (address.isNarrowed()) {
+        <button
+          type="button"
+          dsButton
+          variant="ghost"
+          size="small"
+          (click)="address.clear()"
+        >
+          {{ 'Show all jobs' | text }}
+        </button>
+      }
+    </p>
+    @for (team of teams(); track team.value) {
+      @if (team.isShown && team.jobs.length) {
+        <section [attr.aria-label]="team.label | text">
+          <h3>{{ team.label | text }}</h3>
+          <ul>
+            @for (job of team.jobs; track job.id) {
+              <li>
+                <div>
+                  <h4>
+                    <a
+                      [coreMarketLink]="'company-site/careers/job/' + job.id"
+                      >{{ job.title }}</a
+                    >
+                    @if (job.isNew) {
+                      <ds-badge tone="primary">{{ 'New' | text }}</ds-badge>
+                    }
+                  </h4>
+                  <p>{{ job.summary }}</p>
+                </div>
+                <div class="facts">
+                  <p>
+                    {{ job.city }} · {{ job.workplace | choice: workplaces }}
+                  </p>
+                  <p>
+                    {{ job.kind | choice: kinds }} ·
+                    {{ job.payFrom | money }}–{{ job.payTo | money }}
+                  </p>
+                  @switch (job.daysLeft) {
+                    @case (undefined) {}
+                    @case (1) {
+                      <p class="last">{{ 'One day left to apply' | text }}</p>
+                    }
+                    @default {
+                      <p class="last">
+                        {{
+                          '{count} days left to apply'
+                            | text: { count: job.daysLeft ?? 0 }
+                        }}
+                      </p>
+                    }
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  }
+</company-site-part>

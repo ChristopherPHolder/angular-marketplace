@@ -1,0 +1,14 @@
+core-page-section {
+  display: block;
+  max-inline-size: 44rem;
+  margin-block-start: calc(var(--space) * 10);
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 6);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}

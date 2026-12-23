@@ -39,7 +39,7 @@
             }
           </select>
         </ds-form-field>
-        @if (store.canWrite() && older() !== 'now') {
+        @if (store.canWrite(article.value()?.kind) && older() !== 'now') {
           <button
             type="button"
             dsButton

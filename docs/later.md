@@ -2,7 +2,9 @@
 
 What the plan has but we don't build for now. Nothing in the app depends on these parts. A market that names one of their widgets or pages just doesn't show it.
 
-An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. The lists below come from there.
+On December 23, 2026 we stopped adding parts and finished what had begun. What nobody had started waits here since then, whole areas such as messages, marketing and earnings included.
+
+An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. With `"onServer": true` too, its rules and addresses work on the server already and only its pages wait, such as the audit log. The lists below come from there.
 
 ## What is written already
 
@@ -26,45 +28,239 @@ One domain after the other works best, each with a commit of its own.
 
 <!-- map -->
 
-| Area                            | Domains | Pages | Widgets |
-| ------------------------------- | ------: | ----: | ------: |
-| [`community`](#community)       |       2 |     4 |       2 |
-| [`warehouse`](#warehouse)       |      10 |    22 |       9 |
-| [`fleet`](#fleet)               |      10 |    22 |       8 |
-| [`stores`](#stores)             |      10 |    21 |       8 |
-| [`purchasing`](#purchasing)     |      10 |    22 |       9 |
-| [`product-data`](#product-data) |      10 |    21 |       7 |
-| [`customers`](#customers)       |      10 |    22 |       7 |
-| [`finance`](#finance)           |      10 |    21 |      10 |
-| [`business`](#business)         |       9 |    17 |       8 |
-| [`compliance`](#compliance)     |      10 |    24 |       8 |
-| [`staff`](#staff)               |      10 |    22 |       8 |
-| [`repairs`](#repairs)           |      10 |    20 |       8 |
-| [`saleroom`](#saleroom)         |      10 |    23 |       8 |
-| [`content`](#content)           |       4 |     9 |       1 |
-| [`marketing`](#marketing)       |       6 |    18 |       6 |
-| [`company-site`](#company-site) |       7 |    16 |       5 |
-| [`developers`](#developers)     |       4 |     8 |       1 |
-| [`automation`](#automation)     |       4 |     9 |       1 |
-| [`learning`](#learning)         |      10 |    21 |       6 |
-| [`documents`](#documents)       |      10 |    24 |       3 |
-| [`live`](#live)                 |      10 |    18 |       5 |
-| [`venues`](#venues)             |       6 |    14 |       1 |
+| Area                              | Domains | Pages | Widgets |
+| --------------------------------- | ------: | ----: | ------: |
+| [`selling`](#selling)             |       1 |     2 |       1 |
+| [`earnings`](#earnings)           |       6 |    13 |       4 |
+| [`advertising`](#advertising)     |       5 |     7 |       6 |
+| [`account`](#account)             |       3 |     6 |       2 |
+| [`communication`](#communication) |       8 |    15 |      12 |
+| [`community`](#community)         |       5 |    12 |       5 |
+| [`blocks`](#blocks)               |       5 |     0 |      17 |
+| [`product`](#product)             |      17 |    24 |      59 |
+| [`warehouse`](#warehouse)         |      10 |    22 |       9 |
+| [`fleet`](#fleet)                 |      10 |    22 |       8 |
+| [`stores`](#stores)               |      10 |    21 |       8 |
+| [`purchasing`](#purchasing)       |      10 |    22 |       9 |
+| [`product-data`](#product-data)   |      10 |    21 |       7 |
+| [`customers`](#customers)         |      10 |    22 |       7 |
+| [`finance`](#finance)             |      10 |    21 |      10 |
+| [`business`](#business)           |       9 |    17 |       8 |
+| [`compliance`](#compliance)       |      10 |    24 |       8 |
+| [`staff`](#staff)                 |      10 |    22 |       8 |
+| [`repairs`](#repairs)             |      10 |    20 |       8 |
+| [`saleroom`](#saleroom)           |      10 |    23 |       8 |
+| [`content`](#content)             |      11 |    25 |       6 |
+| [`marketing`](#marketing)         |      14 |    40 |      11 |
+| [`company-site`](#company-site)   |      10 |    24 |       7 |
+| [`developers`](#developers)       |      12 |    27 |       6 |
+| [`automation`](#automation)       |       8 |    18 |       4 |
+| [`learning`](#learning)           |      10 |    21 |       6 |
+| [`documents`](#documents)         |      10 |    24 |       3 |
+| [`live`](#live)                   |      10 |    18 |       5 |
+| [`venues`](#venues)               |       9 |    20 |       3 |
+| [`studio`](#studio)               |       8 |    18 |       5 |
+| [`analytics`](#analytics)         |       4 |     8 |       4 |
+| [`operations`](#operations)       |      10 |    19 |       4 |
+| [`platform`](#platform)           |       6 |    10 |       6 |
 
-## Community
+## Selling
 
-Meet others with the same interest. 2 of its 5 domains are left out, the others exist.
+Run a business on the marketplace. 1 of its 14 domains are left out, the others exist.
 
-| Domain    | Pages                 | Widgets       | Needs first |
-| --------- | --------------------- | ------------- | ----------- |
-| `groups`  | groups, group         | group card    | `members`   |
-| `experts` | ask an expert, expert | expert answer | `members`   |
+| Domain  | Pages                     | Widgets    | Needs first |
+| ------- | ------------------------- | ---------- | ----------- |
+| `plans` | seller plans, change plan | plan usage | `inventory` |
 
-Works with entities that don't wait: `user`, `question`.
+Works with entities that don't wait: `seller`, `listing`.
+
+## Earnings
+
+Get paid and stay in the books. The whole area is left out.
+
+| Domain          | Pages                             | Widgets      | Needs first  |
+| --------------- | --------------------------------- | ------------ | ------------ |
+| `balance`       | balance, transactions             | balance card |              |
+| `payouts`       | payouts, payout, payout account   | next payout  | `balance`    |
+| `fees`          | fees, fee calculator              | fee estimate |              |
+| `statements`    | statements, statement             |              | `balance`    |
+| `tax-reports`   | tax reports, tax details          |              | `statements` |
+| `seller-credit` | seller credit, credit application | credit offer | `balance`    |
+
+Works with entities that don't wait: `payment`, `payout`, `price`, `invoice`.
 
 Connections that wait for it:
 
+- `operations/payment-admin` tells `earnings/payouts` about `payout.sent`
+- `selling/overview` shows "next payout" from `earnings/payouts`
+- `selling/editor` shows "fee estimate" from `earnings/fees`
+- `earnings/payouts` starts `identity.confirm` in `account/access`
+
+## Advertising
+
+Pay to be seen. The whole area is left out.
+
+| Domain      | Pages                                        | Widgets                               | Needs first            |
+| ----------- | -------------------------------------------- | ------------------------------------- | ---------------------- |
+| `campaigns` | ad campaigns, ad campaign, create a campaign | campaign status                       | `budgets`, `creatives` |
+| `boosts`    | boost a listing                              | sponsored listings, sponsored sellers | `campaigns`            |
+| `creatives` | creative editor                              | ad preview                            |                        |
+| `budgets`   | budgets                                      | budget left                           |                        |
+| `reports`   | ad report                                    | ad performance                        | `campaigns`            |
+
+Works with entities that don't wait: `campaign`, `listing`, `media-asset`.
+
+Connections that wait for it:
+
+- `selling/inventory` starts `boost.start` in `advertising/boosts`
+- `advertising/budgets` tells `communication/inbox` about `campaign.budget-spent`
+- `search/results` shows "sponsored listings" from `advertising/boosts`
+- `selling/overview` shows "campaign status" from `advertising/campaigns`
+- `advertising/reports` shows "ad contribution" from `insights/ad-impact`
+- `insights/visibility` starts `boost.start` in `advertising/boosts`
+
+## Account
+
+Who you are and what you prefer. 3 of its 10 domains are left out, the others exist.
+
+| Domain          | Pages                                       | Widgets          | Needs first |
+| --------------- | ------------------------------------------- | ---------------- | ----------- |
+| `verification`  | identity check, business check              |                  | `profile`   |
+| `organizations` | company account, company members, approvals | company switcher | `access`    |
+| `referrals`     | invite friends                              | referral banner  | `loyalty`   |
+
+Works with entities that don't wait: `user`, `order`.
+
+Connections that wait for it:
+
+- `account/verification` tells `operations/verification-queue` about `identity.submitted`
+- `operations/verification-queue` tells `account/verification` about `identity.approved`
+
+## Communication
+
+Talk to people and get help. The whole area is left out.
+
+| Domain          | Pages                                       | Widgets                                        | Needs first     |
+| --------------- | ------------------------------------------- | ---------------------------------------------- | --------------- |
+| `messages`      | conversations, conversation, blocked people | contact seller, unread messages, quick replies |                 |
+| `inbox`         | notifications                               | notification bell, latest notifications        |                 |
+| `announcements` | announcements                               | announcement bar                               |                 |
+| `help`          | help home, help topic, help article         | help search, suggested articles                |                 |
+| `cases`         | contact us, my cases, case                  | case status                                    | `help`          |
+| `assistant`     | assistant                                   | chat button                                    | `help`, `cases` |
+| `abuse-reports` | report a listing, report a person           | report button                                  |                 |
+| `feedback`      | give feedback                               | feedback prompt                                |                 |
+
+Works with entities that don't wait: `conversation`, `notification`, `guide`, `case`, `abuse-report`, `user`.
+
+Connections that wait for it:
+
+- `listing/details` starts `message.start` in `communication/messages`
+- `listing/sellers` starts `message.start` in `communication/messages`
+- `orders/history` starts `message.start` in `communication/messages`
+- `selling/sales` starts `message.start` in `communication/messages`
+- `listing/details` starts `report.start` in `communication/abuse-reports`
+- `community/forums` starts `report.start` in `communication/abuse-reports`
+- `communication/assistant` starts `return.start` in `orders/returns`
+- `purchase/auctions` tells `communication/inbox` about `auction.outbid`
+- `communication/abuse-reports` tells `operations/reported` about `listing.reported`
+- `communication/cases` tells `operations/support-desk` about `case.opened`
+- `operations/support-desk` tells `communication/cases` about `case.answered`
+- `listing/questions` tells `communication/inbox` about `question.asked`
+- `studio/broadcasts` tells `communication/announcements` about `market.announcement`
+- `advertising/budgets` tells `communication/inbox` about `campaign.budget-spent`
+- `listing/details` shows "contact seller" from `communication/messages`
+- `orders/claims` shows "suggested articles" from `communication/help`
+- `insights/alerts` tells `communication/inbox` about `insight.triggered`
+- `search/saved-searches` tells `communication/inbox` about `search.new-match`
+- `account/security` tells `communication/inbox` about `session.new-device`
+- `selling/team` tells `communication/inbox` about `role.changed`
+- `operations/support-access` tells `communication/inbox` about `support-access.requested`
+- `studio/sources` tells `communication/inbox` about `source.failed`
+- `compliance/recalls` tells `communication/inbox` about `recall.started`
+- `staff/tasks` tells `communication/inbox` about `task.assigned`
+- `staff/swaps` tells `communication/inbox` about `shift.offered`
+- `repairs/jobs` tells `communication/inbox` about `repair.finished`
+- `customers/goodwill` tells `communication/inbox` about `goodwill.offered`
+- `customers/timelines` starts `message.start` in `communication/messages`
+- `content/articles` tells `communication/inbox` about `article.published`
+- `marketing/contests` tells `communication/inbox` about `contest.won`
+- `developers/webhooks` tells `communication/inbox` about `webhook.failed`
+- `automation/approvals` tells `communication/inbox` about `approval.requested`
+- `live/control-room` tells `communication/inbox` about `show.started`
+
+## Community
+
+Meet others with the same interest. The whole area is left out.
+
+| Domain    | Pages                          | Widgets        | Needs first |
+| --------- | ------------------------------ | -------------- | ----------- |
+| `forums`  | forums, thread, start a thread | latest threads | `members`   |
+| `groups`  | groups, group                  | group card     | `members`   |
+| `stories` | stories, story, write a story  | story strip    | `members`   |
+| `members` | member, member directory       | member card    |             |
+| `experts` | ask an expert, expert          | expert answer  | `members`   |
+
+Works with entities that don't wait: `conversation`, `user`, `guide`, `media-asset`, `question`.
+
+Connections that wait for it:
+
+- `community/forums` starts `report.start` in `communication/abuse-reports`
+- `discovery/landing` shows "story strip" from `community/stories`
 - `listing/questions` shows "expert answer" from `community/experts`
+
+## Blocks
+
+Fill any page with ready-made sections. 5 of its 15 domains are left out, the others exist.
+
+| Domain           | Pages | Widgets                                                     | Needs first |
+| ---------------- | ----- | ----------------------------------------------------------- | ----------- |
+| `ads`            |       | display ad, native ad, interstitial, video ad, shoppable ad |             |
+| `questionnaires` |       | survey, poll, enquiry                                       |             |
+| `feeds`          |       | activity feed, social feed, live stream                     |             |
+| `numbers`        |       | figure row, chart block                                     |             |
+| `shopfronts`     |       | shop header, about the shop, shop policies, shop hours      |             |
+
+Works with entities that don't wait: `campaign`, `listing`, `guide`, `review`, `category`, `seller`, `collection`.
+
+Connections that wait for it:
+
+- `discovery/landing` shows "display ad" from `blocks/ads`
+- `search/results` shows "native ad" from `blocks/ads`
+- `blocks/ads` starts `bag.add` in `purchase/bag`
+
+## Product
+
+Show, check and choose what a kind of product needs. 17 of its 25 domains are left out, the others exist.
+
+| Domain         | Pages                                                 | Widgets                                                                  | Needs first |
+| -------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ | ----------- |
+| `advice`       | find what suits me, my result                         | needs quiz, match score                                                  |             |
+| `configurator` | build your own, my builds, shared build               | option picker, finish picker, part builder, set builder, personalisation |             |
+| `plans`        | compare plans                                         | plan comparison, licence picker, hire or buy                             |             |
+| `bookings`     | book, my bookings, booking                            | time slots, stay calendar, timetable, group size                         |             |
+| `requests`     | ask for a quote, compare quotes, my requests, request | quote request, sample request, document request, made to order           |             |
+| `drawings`     | drawing viewer                                        | marked drawing, dimensions, floor plan                                   |             |
+| `seating`      | choose your places                                    | seat map, view from the seat, price zones                                |             |
+| `previews`     | try it in your room                                   | in your room, true to scale, try it on, before and after                 |             |
+| `samples`      | sample viewer                                         | sample pages, listening samples, close-up, example gallery               |             |
+| `places`       | place explorer                                        | what is nearby, route map, service area, where it comes from             |             |
+| `measurements` |                                                       | measured curve, benchmark, what it saves                                 |             |
+| `proof`        | certificate, ask for a check                          | certificate card, approval marks, expert opinion, licence check          |             |
+| `people`       | person behind it                                      | person card, team list, qualifications                                   |             |
+| `seasons`      |                                                       | month calendar, best period, due dates                                   |             |
+| `guidance`     | step-by-step guide                                    | step guide, care advice, rules and conditions, warning                   |             |
+| `progress`     | follow it                                             | goal progress, stage tracker, lead time                                  |             |
+| `sets`         | my collection                                         | goes well with, substitutes, missing from my set                         |             |
+
+Works with entities that don't wait: `listing`, `booking`, `quote`.
+
+Connections that wait for it:
+
+- `listing/details` shows "floor plan" from `product/drawings`
+- `listing/details` shows "seat map" from `product/seating`
+- `listing/details` starts `quote.start` in `product/requests`
+- `product/requests` starts `requisition.start` in `business/requisitions`
 
 ## Warehouse
 
@@ -397,84 +593,133 @@ Connections that wait for it:
 
 ## Content
 
-Create, translate and publish what people read and see. 4 of its 14 domains are left out, the others exist.
+Create, translate and publish what people read and see. 11 of its 14 domains are left out, the others exist.
 
-| Domain          | Pages                                   | Widgets    | Needs first |
-| --------------- | --------------------------------------- | ---------- | ----------- |
-| `surveys`       | surveys, survey builder, survey results |            | `forms`     |
-| `social-posts`  | social posts, write a social post       | next posts | `media`     |
-| `content-types` | content types, content type editor      |            | `forms`     |
-| `print`         | print layouts, print editor             |            | `media`     |
+| Domain             | Pages                                                  | Widgets             | Needs first |
+| ------------------ | ------------------------------------------------------ | ------------------- | ----------- |
+| `home`             | content home                                           | waiting for me      |             |
+| `emails`           | email templates, email editor, test an email           |                     | `media`     |
+| `forms`            | forms, form builder, form answers                      | form answers today  |             |
+| `surveys`          | surveys, survey builder, survey results                |                     | `forms`     |
+| `social-posts`     | social posts, write a social post                      | next posts          | `media`     |
+| `calendar`         | content calendar                                       | published this week |             |
+| `approvals`        | content to approve, review content                     | content to approve  | `articles`  |
+| `translation-desk` | content to translate, translate side by side, glossary |                     | `articles`  |
+| `search-engines`   | search engine check, page titles, redirects            | search engine score | `articles`  |
+| `content-types`    | content types, content type editor                     |                     | `forms`     |
+| `print`            | print layouts, print editor                            |                     | `media`     |
 
-Works with entities that don't wait: `form`, `article`, `media-asset`.
+Works with entities that don't wait: `article`, `task`, `message-template`, `form`, `form-answer`, `media-asset`.
 
 Needs entities that wait too: `document`.
 
+Connections that wait for it:
+
+- `content/approvals` tells `content/articles` about `content.approved`
+- `content/forms` tells `automation/workflows` about `form.answered`
+
 ## Marketing
 
-Win customers and bring them back. 6 of its 14 domains are left out, the others exist.
+Win customers and bring them back. The whole area is left out.
 
-| Domain             | Pages                                                | Widgets                                        | Needs first |
-| ------------------ | ---------------------------------------------------- | ---------------------------------------------- | ----------- |
-| `contests`         | contests, contest, set up a contest, take part       | running contest                                |             |
-| `partners`         | partner program, partners, partner, become a partner | partner link                                   |             |
-| `creators`         | creators, creator, creator brief                     |                                                | `partners`  |
-| `spin-and-win`     | games, game editor                                   | wheel of offers, scratch card, advent calendar |             |
-| `price-comparison` | product feeds, feed editor, feed errors              | feed health                                    |             |
-| `brand-kit`        | brand kit, brand guidelines                          |                                                |             |
+| Domain              | Pages                                                | Widgets                                        | Needs first |
+| ------------------- | ---------------------------------------------------- | ---------------------------------------------- | ----------- |
+| `plan`              | marketing calendar, marketing budget                 | running campaigns                              |             |
+| `campaigns`         | campaigns, campaign, campaign planner                | campaign result                                |             |
+| `landing-pages`     | landing pages, landing page, landing page editor     |                                                | `campaigns` |
+| `newsletters`       | newsletters, newsletter, write a newsletter          | newsletter result                              | `campaigns` |
+| `customer-journeys` | customer journeys, journey canvas, journey result    |                                                | `campaigns` |
+| `coupons`           | coupon codes, coupon, create coupons                 | coupons used                                   |             |
+| `contests`          | contests, contest, set up a contest, take part       | running contest                                |             |
+| `launches`          | product launches, launch room, plan a launch         | launch countdown                               |             |
+| `partners`          | partner program, partners, partner, become a partner | partner link                                   |             |
+| `creators`          | creators, creator, creator brief                     |                                                | `partners`  |
+| `recommendations`   | recommendation rules, recommendation editor          |                                                |             |
+| `spin-and-win`      | games, game editor                                   | wheel of offers, scratch card, advent calendar |             |
+| `price-comparison`  | product feeds, feed editor, feed errors              | feed health                                    |             |
+| `brand-kit`         | brand kit, brand guidelines                          |                                                |             |
 
-Works with entities that don't wait: `marketing-campaign`, `user`, `media-asset`, `promotion`, `listing`, `source-connection`.
+Works with entities that don't wait: `segment`, `article`, `message-template`, `promotion`, `user`, `item`, `media-asset`, `listing`, `source-connection`.
 
-Needs entities that wait too: `partner`.
+Needs entities that wait too: `marketing-campaign`, `partner`.
 
 Connections that wait for it:
 
+- `marketing/campaigns` tells `discovery/deals` about `campaign.started`
 - `marketing/contests` tells `communication/inbox` about `contest.won`
+- `marketing/campaigns` starts `media.pick` in `content/media`
 - `discovery/landing` shows "running contest" from `marketing/contests`
 
 ## Company-site
 
-Tell the world who the company is. 7 of its 14 domains are left out, the others exist.
+Tell the world who the company is. 10 of its 14 domains are left out, the others exist.
 
-| Domain              | Pages                                     | Widgets            | Needs first |
-| ------------------- | ----------------------------------------- | ------------------ | ----------- |
-| `investors`         | investors, financial reports, share price | share price        | `home`      |
-| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`      |
-| `product-tour`      | product tour, features, feature           | feature finder     | `home`      |
-| `customers-stories` | customer stories, customer story          | story of the week  | `home`      |
-| `partners`          | find a partner, partner profile           |                    | `home`      |
-| `trust`             | trust center, security questions          | service status now | `home`      |
-| `locations`         | offices, office                           |                    | `home`      |
+| Domain              | Pages                                     | Widgets            | Needs first       |
+| ------------------- | ----------------------------------------- | ------------------ | ----------------- |
+| `applications`      | applicants, applicant, hiring board       | new applicants     | `careers`, `home` |
+| `investors`         | investors, financial reports, share price | share price        | `home`            |
+| `responsibility`    | responsibility, footprint calculator      | climate progress   | `home`            |
+| `product-tour`      | product tour, features, feature           | feature finder     | `home`            |
+| `pricing`           | pricing, price calculator                 | plan advice        | `home`            |
+| `customers-stories` | customer stories, customer story          | story of the week  | `home`            |
+| `partners`          | find a partner, partner profile           |                    | `home`            |
+| `trust`             | trust center, security questions          | service status now | `home`            |
+| `locations`         | offices, office                           |                    | `home`            |
+| `contact`           | contact, talk to sales, book a demo       |                    | `home`            |
 
-Works with entities that don't wait: `metric`, `article`, `store`.
+Works with entities that don't wait: `job-application`, `job`, `user`, `metric`, `article`, `price`, `store`, `booking`.
 
 Needs entities that wait too: `document`, `partner`.
 
+Connections that wait for it:
+
+- `company-site/careers` tells `company-site/applications` about `application.received`
+
 ## Developers
 
-Build on top of the platform. 4 of its 12 domains are left out, the others exist.
+Build on top of the platform. The whole area is left out.
 
-| Domain                 | Pages                                   | Widgets       | Needs first |
-| ---------------------- | --------------------------------------- | ------------- | ----------- |
-| `api-explorer`         | api explorer, endpoint                  | try a request |             |
-| `app-review`           | apps to review, app review              |               |             |
-| `sandbox`              | sandbox, test data                      |               |             |
-| `widgets-for-websites` | website widgets, website widget builder |               |             |
+| Domain                 | Pages                                        | Widgets         | Needs first |
+| ---------------------- | -------------------------------------------- | --------------- | ----------- |
+| `home`                 | developer home                               | requests today  |             |
+| `docs`                 | developer guides, developer guide, changelog |                 |             |
+| `api-explorer`         | api explorer, endpoint                       | try a request   |             |
+| `api-keys`             | api keys, create an api key                  |                 |             |
+| `webhooks`             | webhooks, webhook, add a webhook             | failed webhooks |             |
+| `request-log`          | request log, request details                 | error rate      |             |
+| `my-apps`              | my apps, app details, submit an app          |                 |             |
+| `app-store`            | app store, app page, install an app          | featured apps   |             |
+| `installed-apps`       | installed apps, app settings                 | app updates     | `app-store` |
+| `app-review`           | apps to review, app review                   |                 |             |
+| `sandbox`              | sandbox, test data                           |                 |             |
+| `widgets-for-websites` | website widgets, website widget builder      |                 |             |
 
-Works with entities that don't wait: `api-key`, `app`, `listing`.
+Works with entities that don't wait: `app`, `api-request`, `webhook`, `article`, `api-key`, `webhook-delivery`, `installed-app`, `listing`.
+
+Connections that wait for it:
+
+- `developers/webhooks` tells `communication/inbox` about `webhook.failed`
 
 ## Automation
 
-Let routine work happen by itself. 4 of its 10 domains are left out, the others exist.
+Let routine work happen by itself. 8 of its 10 domains are left out, the others exist.
 
-| Domain            | Pages                                                  | Widgets   | Needs first               |
-| ----------------- | ------------------------------------------------------ | --------- | ------------------------- |
-| `schedules`       | schedules, schedule editor                             | next runs | `workflows`               |
-| `decision-tables` | decision tables, decision table editor                 |           | `workflows`               |
-| `data-flows`      | data flows, data flow editor                           |           | `connectors`, `workflows` |
-| `robots`          | assistants at work, assistant setup, try the assistant |           | `workflows`               |
+| Domain            | Pages                                                  | Widgets          | Needs first               |
+| ----------------- | ------------------------------------------------------ | ---------------- | ------------------------- |
+| `home`            | automation home                                        | time saved       | `workflows`               |
+| `templates`       | workflow templates, workflow template                  |                  | `workflows`               |
+| `approvals`       | approval chains, approval chain editor, my approvals   | my approvals     | `workflows`               |
+| `schedules`       | schedules, schedule editor                             | next runs        | `workflows`               |
+| `decision-tables` | decision tables, decision table editor                 |                  | `workflows`               |
+| `connectors`      | connectors, connector, connect an account              | connector health |                           |
+| `data-flows`      | data flows, data flow editor                           |                  | `connectors`, `workflows` |
+| `robots`          | assistants at work, assistant setup, try the assistant |                  | `workflows`               |
 
-Works with entities that don't wait: `workflow`, `source-connection`.
+Works with entities that don't wait: `workflow`, `task`, `source-connection`.
+
+Connections that wait for it:
+
+- `automation/approvals` tells `communication/inbox` about `approval.requested`
 
 ## Learning
 
@@ -558,24 +803,129 @@ Connections that wait for it:
 
 ## Venues
 
-Plan events, sell places and let people in. 6 of its 14 domains are left out, the others exist.
+Plan events, sell places and let people in. 9 of its 14 domains are left out, the others exist.
 
-| Domain        | Pages                                | Widgets       | Needs first |
-| ------------- | ------------------------------------ | ------------- | ----------- |
-| `guest-lists` | guest list, invite guests            |               | `events`    |
-| `programs`    | program, program editor              | program today | `events`    |
-| `speakers`    | speakers, speaker, call for talks    |               | `events`    |
-| `crew`        | crew plan, crew briefing             |               | `events`    |
-| `exhibitors`  | exhibitors, exhibitor, stand planner |               | `halls`     |
-| `resale`      | tickets for resale, offer my ticket  |               | `events`    |
+| Domain        | Pages                                                 | Widgets       | Needs first |
+| ------------- | ----------------------------------------------------- | ------------- | ----------- |
+| `home`        | events today                                          | tickets sold  |             |
+| `guest-lists` | guest list, invite guests                             |               | `events`    |
+| `entry`       | ticket check, entry gates                             | people inside | `events`    |
+| `programs`    | program, program editor                               | program today | `events`    |
+| `speakers`    | speakers, speaker, call for talks                     |               | `events`    |
+| `crew`        | crew plan, crew briefing                              |               | `events`    |
+| `exhibitors`  | exhibitors, exhibitor, stand planner                  |               | `halls`     |
+| `seasons`     | season tickets, season ticket, set up a season ticket |               | `events`    |
+| `resale`      | tickets for resale, offer my ticket                   |               | `events`    |
 
-Works with entities that don't wait: `venue-event`, `user`, `task`, `ticket`, `price`.
+Works with entities that don't wait: `venue-event`, `user`, `ticket`, `task`, `season`, `price`.
 
 Needs entities that wait too: `shift`, `company`.
 
+Connections that wait for it:
+
+- `purchase/checkout` tells `venues/entry` about `order.placed`
+
+## Studio
+
+Configure the markets. 8 of its 21 domains are left out, the others exist.
+
+| Domain           | Pages                                                              | Widgets           | Needs first                 |
+| ---------------- | ------------------------------------------------------------------ | ----------------- | --------------------------- |
+| `broadcasts`     | broadcasts, create a broadcast                                     | broadcast status  | `audience-rules`            |
+| `audience-rules` | audience rules, audience rule                                      |                   |                             |
+| `experiments`    | experiments, experiment, feature flags                             | experiment result | `audience-rules`, `markets` |
+| `search-tuning`  | ranking, synonyms                                                  | ranking preview   | `catalog`                   |
+| `sources`        | connected sources, connect a source, source choice, field matching | source health     | `markets`                   |
+| `imports`        | import runs, import run                                            | import status     | `sources`                   |
+| `legal`          | terms by country, required notices                                 |                   | `markets`                   |
+| `web-addresses`  | web addresses                                                      |                   | `markets`                   |
+
+Works with entities that don't wait: `notification`, `user`, `market`, `listing`, `category`, `source-connection`.
+
+Connections that wait for it:
+
+- `studio/broadcasts` tells `communication/announcements` about `market.announcement`
+- `studio/search-tuning` shows "zero-result rate" from `analytics/search-quality`
+- `studio/publishing` shows "source health" from `studio/sources`
+- `studio/sources` tells `communication/inbox` about `source.failed`
+- `studio/imports` tells `operations/moderation` about `import.finished`
+
+## Analytics
+
+Understand how the whole market is doing. 4 of its 11 domains are left out, the others exist.
+
+| Domain           | Pages                                    | Widgets          | Needs first |
+| ---------------- | ---------------------------------------- | ---------------- | ----------- |
+| `funnels`        | funnels, funnel                          | funnel chart     |             |
+| `search-quality` | search quality, searches without results | zero-result rate |             |
+| `cohorts`        | cohorts                                  | retention grid   |             |
+| `dashboards`     | dashboards, dashboard, dashboard editor  | dashboard card   |             |
+
+Works with entities that don't wait: `metric`, `category`, `user`.
+
+Connections that wait for it:
+
+- `studio/search-tuning` shows "zero-result rate" from `analytics/search-quality`
+
+## Operations
+
+Keep the markets safe and running. 10 of its 14 domains are left out, the others exist.
+
+| Domain               | Pages                                    | Widgets               | Needs first   |
+| -------------------- | ---------------------------------------- | --------------------- | ------------- |
+| `support-desk`       | case queue, case, reply templates        | open cases            | `people`      |
+| `people`             | people, person                           | person summary        |               |
+| `roles`              | roles, role                              |                       | `people`      |
+| `support-access`     | request access to an account, access log | support access banner | `people`      |
+| `seller-admin`       | sellers, seller review                   |                       | `people`      |
+| `order-admin`        | order lookup, order record               |                       |               |
+| `payment-admin`      | payment lookup                           |                       | `order-admin` |
+| `verification-queue` | identity queue, identity review          |                       | `people`      |
+| `audit`              | audit log                                |                       | `people`      |
+| `system`             | service status, background jobs          | health light          |               |
+
+Works with entities that don't wait: `case`, `conversation`, `user`, `seller`, `order`, `shipment`, `payment`, `payout`, `market`.
+
+Connections that wait for it:
+
+- `operations/payment-admin` tells `earnings/payouts` about `payout.sent`
+- `communication/cases` tells `operations/support-desk` about `case.opened`
+- `operations/support-desk` tells `communication/cases` about `case.answered`
+- `account/verification` tells `operations/verification-queue` about `identity.submitted`
+- `operations/verification-queue` tells `account/verification` about `identity.approved`
+- `studio/publishing` tells `operations/audit` about `market.published`
+- `operations/order-admin` shows "risk score" from `operations/fraud`
+- `operations/roles` tells `operations/audit` about `role.changed`
+- `operations/support-access` tells `communication/inbox` about `support-access.requested`
+- `operations/support-access` tells `operations/audit` about `support-access.started`
+- `studio/modules` tells `operations/audit` about `module.switched`
+
+## Platform
+
+Run the white label itself: clients, packages and releases. The whole area is left out.
+
+| Domain           | Pages                            | Widgets           | Needs first |
+| ---------------- | -------------------------------- | ----------------- | ----------- |
+| `clients`        | clients, client, set up a client | client status     | `packages`  |
+| `packages`       | packages, package                | package usage     |             |
+| `source-catalog` | available sources                | source popularity |             |
+| `releases`       | releases                         | release notice    |             |
+| `billing`        | client bills, client bill        | open bills        | `packages`  |
+| `incidents`      | incidents                        | incident notice   |             |
+
+Works with entities that don't wait: `client`, `market`, `source-connection`, `invoice`.
+
 ## Parts of domains that exist
 
+- `account/access`: the widget "sign in prompt"
 - `studio/notification-rules`: the page "rule editor"
 - `studio/presets`: the page "preset editor"
+- `analytics/health`: the widget "metric tile", the widget "live activity"
+- `analytics/sales`: the widget "market sales chart"
+- `analytics/acquisition`: the widget "channel chart"
+- `analytics/supply`: the widget "supply gauge"
+- `analytics/seller-performance`: the widget "top sellers"
+- `analytics/widget-performance`: the widget "widget score"
+- `analytics/service-quality`: the widget "complaint rate"
 
 <!-- /map -->

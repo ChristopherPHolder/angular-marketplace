@@ -1,7 +1,10 @@
 // @vitest-environment node
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { mergeConfiguration } from '@marketplace/core/configuration/util';
+import {
+  mergeConfiguration,
+  sectionsIn,
+} from '@marketplace/core/configuration/util';
 import { makeWorld } from '@marketplace/sources/made-up/world';
 import { problemsOf } from '../testing/configuration-problems';
 import {
@@ -47,7 +50,7 @@ describe('demo markets', () => {
     // Those are the same everywhere, and leave out what a market doesn't do.
     const own = Object.entries(pages).filter(([page]) => !(page in WORK_PAGES));
     const shown = [...own.map(([, page]) => page), ...Object.values(catalog)]
-      .flatMap(({ slots = {} }) => Object.values(slots).flat())
+      .flatMap(({ slots = {} }) => sectionsIn(slots))
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));
     const linked = navigation.flatMap(({ module }) => module ?? []);
     const needed = [...shown.map((widget) => domainOf(widget)), ...linked];

@@ -1,0 +1,66 @@
+<core-page-layout page="services/paperwork/my-paperwork">
+  <ng-template coreSlot="main">
+    @if (found.error() || file.error()) {
+      <core-load-failure
+        [error]="found.error() ?? file.error()"
+        message="We couldn’t load these papers"
+        (retry)="reload()"
+      />
+    } @else if (offer(); as offer) {
+      <core-page-heading
+        [heading]="offer.title"
+        [intro]="offer.listingName ?? ''"
+      />
+      @if (offer.status !== 'accepted') {
+        <p>{{ 'We start once you say yes to the offer.' | text }}</p>
+        <a
+          dsButton
+          [coreMarketLink]="'services/overview/service-offer/' + offer.id"
+          >{{ 'See the offer' | text }}</a
+        >
+      } @else if (state(); as state) {
+        <div class="state" aria-live="polite">
+          @if (state.isDone) {
+            <ds-alert tone="success">{{
+              'It is done. The papers are on their way to you.' | text
+            }}</ds-alert>
+          } @else if (state.readyOn) {
+            <ds-alert tone="success"
+              >{{ 'We have everything. It is done on' | text }}
+              {{ state.readyOn | date }}.</ds-alert
+            >
+          } @else {
+            <ds-progress
+              [value]="state.given"
+              [max]="state.needs"
+              [label]="'Papers we have' | text"
+            />
+            <p>
+              {{
+                '{given} of {needs} papers are here.'
+                  | text: { given: state.given, needs: state.needs }
+              }}
+              {{ 'We go to the office as soon as we have them all.' | text }}
+            </p>
+          }
+          @if (sending.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        </div>
+        <core-page-section heading="Your papers" name="papers">
+          <services-needed-papers
+            [needs]="state.job.needs"
+            [handedIn]="state.handedIn"
+            [canHandIn]="!state.readyOn"
+            [busy]="sent()"
+            (chosen)="handIn(offer.id, $event)"
+          />
+        </core-page-section>
+      } @else {
+        <ds-loading-state like="table" [label]="'Loading' | text" />
+      }
+    } @else {
+      <ds-loading-state like="table" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

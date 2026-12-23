@@ -53,19 +53,21 @@ describe(ArticleStore, () => {
     );
   });
 
-  it('lets only some people publish in a market with approvals', () => {
+  it('lets nobody approve their own words in a market with approvals', () => {
     const modules = ['content/approvals'];
-    const writes = 'content.articles.manage';
-    expect(setup({ modules }).store.canPublish()).toBe(false);
-    TestBed.resetTestingModule();
-    expect(
-      setup({
-        modules,
-        permissions: [writes, 'content.approvals.manage'],
-      }).store.canPublish(),
-    ).toBe(true);
-    TestBed.resetTestingModule();
-    expect(setup().store.canPublish()).toBe(true);
+    const permissions = ['content.articles.manage', 'content.approvals.manage'];
+    const theirs = article({ authorId: 'demo:1' });
+    const canPublish = (seed: ArticleSeed, one = theirs, isChanged = false) => {
+      TestBed.resetTestingModule();
+      return setup(seed).store.canPublish(one, isChanged);
+    };
+
+    expect(canPublish({ modules })).toBe(false);
+    expect(canPublish({ modules, permissions })).toBe(true);
+    const own = article({ authorId: 'demo:7' });
+    expect(canPublish({ modules, permissions }, own)).toBe(false);
+    expect(canPublish({ modules, permissions }, theirs, true)).toBe(false);
+    expect(canPublish({}, own, true)).toBe(true);
   });
 
   function setup(seed?: ArticleSeed) {

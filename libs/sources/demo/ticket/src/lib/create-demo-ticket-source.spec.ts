@@ -163,6 +163,42 @@ describe(createDemoTicketSource, () => {
       });
     });
 
+    it('costs less for those who show why, one place for each time it was asked', async () => {
+      const { tickets, freeSeats } = setup();
+      const [seat] = await freeSeats();
+
+      const { tickets: held } = await tickets.hold({
+        eventId,
+        places: [seat, 'F', 'F'],
+        reduced: ['F'],
+      });
+
+      expect(held.map(({ needsProof }) => needsProof)).toEqual([
+        false,
+        true,
+        false,
+      ]);
+      expect(held[1].price.amount).toBeLessThan(held[2].price.amount);
+    });
+
+    it('knows which desk took the money', async () => {
+      const { tickets, freeSeats } = setup();
+      const { holdCode = '' } = await tickets.hold({
+        eventId,
+        places: (await freeSeats()).slice(0, 1),
+      });
+
+      const paid = await tickets.confirm(holdCode, {
+        channel: 'door',
+        desk: 'Main desk',
+        paidWith: 'cash',
+      });
+
+      expect(paid).toMatchObject([
+        { channel: 'door', desk: 'Main desk', paidWith: 'cash' },
+      ]);
+    });
+
     it('needs an event on sale, and has a limit for each person', async () => {
       const { tickets, freeSeats } = setup();
       const seats = await freeSeats();

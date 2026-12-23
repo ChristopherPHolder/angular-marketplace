@@ -44,7 +44,7 @@ import { TestimonialsOptions } from '../testimonials-options';
       color: var(--color-text);
     }
     ul {
-      columns: 17rem;
+      columns: 17rem 3;
       column-gap: calc(var(--space) * 4);
       margin: 0;
       padding: 0;

@@ -5,10 +5,10 @@ import {
   COMPANY,
   MEMBERS,
   PRODUCT,
+  FOUR_EYES,
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import { DETAILS, HOW_IT_WORKS, LANDING, section, widget } from './page-parts';
 import { luxury } from './presets';
@@ -49,9 +49,9 @@ export const meridianVale: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
+      ...FOUR_EYES,
       'listing/history',
       'listing/viewings',
       'purchase/offers',

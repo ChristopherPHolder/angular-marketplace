@@ -22,7 +22,7 @@ export interface ScrollPosition {
 
 /**
  * Fades out the edges of something that scrolls, as long as there is more
- * behind them. It has one element inside, which is as long as it wants to be.
+ * behind them. What is inside is as long as it wants to be.
  */
 @Directive({
   selector: '[dsFadingEdges]',
@@ -62,10 +62,27 @@ export class FadingEdges {
       this.measure();
       if (typeof ResizeObserver === 'undefined') return;
       const observer = new ResizeObserver(() => this.measure());
-      observer.observe(this.element);
-      for (const child of this.element.children) observer.observe(child);
-      destroyRef.onDestroy(() => observer.disconnect());
+      const observeAll = () => {
+        observer.observe(this.element);
+        for (const child of this.element.children) observer.observe(child);
+      };
+      observeAll();
+      const newcomers = new MutationObserver(observeAll);
+      newcomers.observe(this.element, { childList: true });
+      destroyRef.onDestroy(() => {
+        observer.disconnect();
+        newcomers.disconnect();
+      });
     });
+  }
+
+  /**
+   * Scrolls sideways until something inside is in the middle, or as close to it
+   * as the ends allow. The page around it stays where it is.
+   */
+  show(one: Element | null | undefined): void {
+    if (!one) return;
+    this.element.scrollLeft += middleOf(one) - middleOf(this.element);
   }
 
   protected measure(): void {
@@ -94,4 +111,9 @@ export class FadingEdges {
       visible: this.element.clientWidth,
     };
   }
+}
+
+function middleOf(element: Element): number {
+  const { left, width } = element.getBoundingClientRect();
+  return left + width / 2;
 }

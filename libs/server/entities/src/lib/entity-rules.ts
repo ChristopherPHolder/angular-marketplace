@@ -239,11 +239,15 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
       ],
     },
     publicStatuses: ['published'],
+    // Whose words these are decides who may approve them.
+    systemFields: ['editorId'],
     privateFields: [
       'changes',
       'posts',
       'keyword',
       'stage',
+      'editorId',
+      'editorName',
       'reviewerId',
       'reviewerName',
     ],
@@ -508,7 +512,15 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     // Those for resale, without who sells them and what opens the door.
     read: 'anyone',
     publicStatuses: ['offered'],
-    privateFields: ['code', 'holdCode', 'buyerId', 'buyerName', 'holderName'],
+    privateFields: [
+      'code',
+      'holdCode',
+      'buyerId',
+      'buyerName',
+      'holderName',
+      'desk',
+      'paidWith',
+    ],
     // Everybody else buys at the desk, which holds the place first.
     create: ['venues.box-office.manage'],
     staff: ['venues.box-office.manage'],

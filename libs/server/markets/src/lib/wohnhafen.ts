@@ -1,19 +1,14 @@
 import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
-import {
-  BROWSING,
-  COMPANY,
-  MEMBERS,
-  RUNNING,
-  SELLING,
-  TALKING,
-} from './module-groups';
+import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
   greeting,
   section,
+  sections,
+  widget,
 } from './page-parts';
 import { mapFirst } from './presets';
 
@@ -51,7 +46,6 @@ export const wohnhafen: MarketDefinition = {
       ...BROWSING,
       ...COMPANY,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'search/map-search',
@@ -197,29 +191,52 @@ export const wohnhafen: MarketDefinition = {
       },
     ],
     pages: {
-      [LANDING]: greeting({
-        title: 'Ankommen, wo Sie gern wohnen',
-        text: 'Wohnungen und Häuser zum Mieten und Kaufen, zuerst auf der Karte.',
-      }),
+      [LANDING]: {
+        slots: {
+          ...greeting({
+            title: 'Ankommen, wo Sie gern wohnen',
+            text: 'Wohnungen und Häuser zum Mieten und Kaufen, zuerst auf der Karte.',
+          }).slots,
+          main: [
+            // Looking for a home takes weeks, so what they liked comes first.
+            {
+              ...section('stack', ['discovery/saved/favourites-strip']),
+              when: { signedIn: true },
+            },
+            section('stack', ['search/map-search/nearby-listings']),
+            section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', ['discovery/categories/category-grid']),
+          ],
+        },
+      },
       [DETAILS]: {
         template: 'gallery-first',
         slots: {
-          summary: [
-            section('stack', [
-              'listing/details/key-facts',
-              'communication/messages/contact-seller',
-              'listing/viewings/viewing-slots',
-            ]),
-          ],
+          summary: [section('stack', ['listing/details/key-facts'])],
           main: [
             section('stack', ['listing/details/description'], {
               width: 'reading',
             }),
             section('stack', [
               'listing/details/specifications',
-              'listing/location/map',
+              widget('listing/location/map', undefined, {
+                fallback: widget('listing/location/distance', undefined, {
+                  fallback: widget('listing/questions/ask-a-question'),
+                }),
+              }),
             ]),
+            // Next to each other after all there is to read. On a phone nobody
+            // should have to scroll that far to visit a home.
+            sections(
+              'columns',
+              [
+                section('stack', ['listing/viewings/viewing-slots']),
+                section('stack', ['listing/sellers/seller-card']),
+              ],
+              { onPhone: 'first' },
+            ),
           ],
+          side: [],
         },
       },
     },

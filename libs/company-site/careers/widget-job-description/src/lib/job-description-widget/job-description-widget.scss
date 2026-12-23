@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+article {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2cqi, 3.5rem);
+  margin-block-start: calc(var(--space) * 8);
+  color: var(--color-text);
+}
+header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+h1 {
+  margin-block: calc(var(--space) * 2) calc(var(--space) * 5);
+  font: 700 clamp(2.125rem, 1.25rem + 4.4cqi, 4.25rem) / 1.04
+    var(--font-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+header .summary {
+  max-inline-size: 34ch;
+  color: var(--color-text);
+  font: 400 clamp(1.25rem, 1.1rem + 0.8cqi, 1.625rem) / 1.4 var(--font-body);
+}
+aside {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 5);
+  padding: calc(var(--space) * 6);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+aside > p,
+dl,
+dd {
+  margin: 0;
+}
+aside > p {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+dl {
+  display: grid;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: calc(var(--space) * 3);
+  padding-block: calc(var(--space) * 3);
+  border-block-start: 1px solid var(--color-border);
+}
+dt {
+  color: var(--color-text-muted);
+}
+.body {
+  max-inline-size: 64ch;
+  font: 400 1.125rem / 1.65 var(--font-body);
+}
+.body > p {
+  margin: 0;
+}
+h2 {
+  margin-block: calc(var(--space) * 10) calc(var(--space) * 4);
+  font: 700 1.625rem / 1.2 var(--font-heading);
+}
+ol,
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: task;
+}
+ol li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  counter-increment: task;
+}
+ol li::before {
+  color: var(--color-primary);
+  font: 700 1.25rem / 1 var(--font-heading);
+  content: counter(task);
+}
+ul:not(.offers) li {
+  padding-inline-start: calc(var(--space) * 5);
+  border-inline-start: 3px solid var(--color-border);
+}
+.offers li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+.offers ds-icon {
+  margin-block-start: 0.25rem;
+  color: var(--color-primary);
+}
+@container (width >= 60rem) {
+  article {
+    grid-template-columns: minmax(0, 7fr) minmax(20rem, 4fr);
+    column-gap: calc(var(--space) * 16);
+  }
+  aside {
+    position: sticky;
+    inset-block-start: calc(var(--header-height, 4rem) + var(--space) * 6);
+    grid-row: span 2;
+    align-self: start;
+  }
+}

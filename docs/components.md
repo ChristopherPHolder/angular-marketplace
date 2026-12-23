@@ -6,15 +6,15 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 
 | Where                   | Components | How it is counted                                                                                |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------ |
-| Pages                   |      1,934 | 471 pages, 4.1 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |        530 | 90 of the 424 widgets have several designs to choose from, the others have one                   |
+| Pages                   |      1,001 | 260 pages, 3.9 parts each on average, depending on whether it is a list, a form or a detail page |
+| Widget designs          |        357 | 69 of the 275 widgets have several designs to choose from, the others have one                   |
 | Shared parts of domains |        123 | What several pages and widgets of a domain show, where there is any                              |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
 | Layouts                 |        119 | 61 frames, page templates and arrangements, each with a loading state                            |
-| Entities                |        158 | 2 views each, and more where a page shows them                                                   |
+| Entities                |        155 | 2 views each, and more where a page shows them                                                   |
 | Design system           |        279 | 93 components with 2 inner parts each                                                            |
 | Core                    |        120 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **3,519** |                                                                                                  |
+| **Total**               |  **2,410** |                                                                                                  |
 
 <!-- /map -->
 
@@ -101,9 +101,6 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | buy box             | `purchase/bag`              | stacked, sticky bar                           |
 | bag summary         | `purchase/bag`              | drawer, panel                                 |
 | bid box             | `purchase/auctions`         | simple, live, sealed                          |
-| sponsored listings  | `advertising/boosts`        | in a grid, carousel                           |
-| contact seller      | `communication/messages`    | form, chat, phone number                      |
-| story strip         | `community/stories`         | circles, cards                                |
 | dated log           | `product/records`           | timeline, table                               |
 | class label         | `product/scales`            | ladder, badges                                |
 | profile             | `product/scales`            | wheel, bars                                   |
@@ -156,7 +153,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 ## Blocks
 
-Sections that fit on any page: 15 groups, 55 blocks and 40 designs.
+Sections that fit on any page: 10 groups, 38 blocks and 32 designs.
 
 | Widget                      | From                  | Designs                       |
 | --------------------------- | --------------------- | ----------------------------- |
@@ -174,9 +171,6 @@ Sections that fit on any page: 15 groups, 55 blocks and 40 designs.
 | quote                       | `blocks/text`         | large, with portrait          |
 | questions and answers block | `blocks/text`         | accordion, two columns        |
 | steps                       | `blocks/text`         | numbered, with images         |
-| social feed                 | `blocks/feeds`        | grid, slider                  |
-| chart block                 | `blocks/numbers`      | line, bars, donut             |
-| shop header                 | `blocks/shopfronts`   | cover photo, video, logo only |
 
 ## Fields
 

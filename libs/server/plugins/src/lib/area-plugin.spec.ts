@@ -59,5 +59,6 @@ describe(registerAreaPlugins, () => {
     marketOf: () => market,
     markets: () => [market],
     listen: () => undefined,
+    check: () => undefined,
   });
 });

@@ -92,6 +92,11 @@ function create(n: number): Article {
     language: pick(['en', 'de', 'es'], n),
     authorId: `demo:${(n % 7) + 1}`,
     authorName: pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
+    editorId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
+    editorName:
+      n % 4 === 3
+        ? undefined
+        : pick(['Ada Field', 'Milo Brandt', 'Noor Vale'], n),
     reviewerId: n % 4 === 3 ? undefined : `demo:${(n % 7) + 1}`,
     reviewerName:
       n % 4 === 3

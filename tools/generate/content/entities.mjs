@@ -101,6 +101,7 @@ export const CONTENT_ENTITIES = {
       }),
       text('language', 'Language', { examples: ['en', 'de', 'es'] }),
       reference('authorId', 'Written by', 'user'),
+      reference('editorId', 'Last changed by', 'user', optional),
       reference('reviewerId', 'Reviewed by', 'user', optional),
       choice(
         'stage',

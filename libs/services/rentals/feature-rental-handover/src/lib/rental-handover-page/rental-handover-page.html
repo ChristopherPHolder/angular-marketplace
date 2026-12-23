@@ -1,0 +1,74 @@
+<core-page-layout page="services/rentals/rental-handover">
+  <ng-template coreSlot="main">
+    @if (found.error() || signed.error()) {
+      <core-load-failure
+        [error]="found.error() ?? signed.error()"
+        message="We couldn’t load this handover"
+        (retry)="reload()"
+      />
+    } @else if (booking(); as booking) {
+      <core-page-heading
+        [heading]="booking.listingName"
+        intro="Look at it together when it goes and when it comes back, and both of you know where you stand."
+      />
+      <ds-stat-group divided>
+        <ds-stat
+          [label]="'You pick it up' | text"
+          [value]="booking.startsAt | date"
+          >{{ booking.startsAt | time }}, {{ booking.place }}</ds-stat
+        >
+        <ds-stat
+          [label]="'You bring it back' | text"
+          [value]="booking.endsAt | date"
+          >{{ booking.endsAt | time }}</ds-stat
+        >
+        @if (booking.deposit; as deposit) {
+          <ds-stat [label]="'Deposit' | text" [value]="deposit | money" />
+        }
+      </ds-stat-group>
+      @if (signing.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (handover(); as handover) {
+        <core-page-section heading="When it goes" name="pick-up">
+          @if (handover.pickUp; as check) {
+            <services-signed-check [check]="check" />
+          } @else if (hasStarted()) {
+            <services-handover-check
+              submitLabel="We both saw this"
+              [busy]="signing.isBusy()"
+              (signed)="sign('pickUp', $event)"
+            />
+          } @else {
+            <p>
+              {{ 'You do this together on the first day.' | text }}
+            </p>
+          }
+        </core-page-section>
+        <core-page-section heading="When it comes back" name="return">
+          @if (handover.giveBack; as check) {
+            <services-signed-check [check]="check" />
+          } @else if (next() === 'giveBack') {
+            <services-handover-check
+              submitLabel="It is back"
+              [before]="handover.pickUp?.marks ?? []"
+              [busy]="signing.isBusy()"
+              (signed)="sign('giveBack', $event)"
+            />
+          } @else {
+            <p>{{ 'First comes the day it goes.' | text }}</p>
+          }
+        </core-page-section>
+        @if (result(); as result) {
+          <core-page-section heading="Your deposit" name="deposit">
+            <services-deposit-result [result]="result" />
+          </core-page-section>
+        }
+      } @else {
+        <ds-loading-state like="form" [label]="'Loading' | text" />
+      }
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

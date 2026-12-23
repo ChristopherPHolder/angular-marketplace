@@ -43,4 +43,28 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'valuation',
+    canMatch: [moduleGuard('services/valuation')],
+    loadChildren: () =>
+      import('@marketplace/services/valuation/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'paperwork',
+    canMatch: [moduleGuard('services/paperwork')],
+    loadChildren: () =>
+      import('@marketplace/services/paperwork/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+  {
+    path: 'rentals',
+    canMatch: [moduleGuard('services/rentals')],
+    loadChildren: () =>
+      import('@marketplace/services/rentals/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

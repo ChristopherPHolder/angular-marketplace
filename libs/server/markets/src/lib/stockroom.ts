@@ -5,10 +5,10 @@ import {
   COMPANY,
   MEMBERS,
   PRODUCT,
+  FOUR_EYES,
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import {
   DETAILS,
@@ -55,14 +55,13 @@ export const stockroom: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
+      ...FOUR_EYES,
       'discovery/deals',
       'discovery/trends',
       'search/number-search',
       'purchase/subscriptions',
-      'account/organizations',
       'account/loyalty',
     ],
     catalog: {

@@ -69,11 +69,20 @@ export class OverviewStore {
 
   /** Days somebody comes by or is expected. */
   appointments(): ResourceRef<Page<Booking> | undefined> {
+    return this.booked('appointment');
+  }
+
+  /** What they borrow for some days. */
+  rentals(): ResourceRef<Page<Booking> | undefined> {
+    return this.booked('stay,reservation');
+  }
+
+  private booked(kind: string): ResourceRef<Page<Booking> | undefined> {
     return this.bookings.list(() => {
       const guestId = this.session.user()?.id;
       return guestId
         ? {
-            filters: { guestId, kind: 'appointment' },
+            filters: { guestId, kind },
             sort: 'startsAt',
             pageSize: ALL,
           }

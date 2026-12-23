@@ -1,0 +1,51 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+.line {
+  position: relative;
+  block-size: 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-border);
+}
+
+.half {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.ask {
+  position: absolute;
+  inset-block-start: 50%;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 3px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-primary);
+  translate: -50% -50%;
+}
+
+:host-context([dir='rtl']) .ask {
+  translate: 50% -50%;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: calc(var(--space) * 4);
+  margin: 0;
+}
+
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

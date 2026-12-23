@@ -1,0 +1,16 @@
+.state {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  max-inline-size: 40rem;
+  margin-block: calc(var(--space) * 6) calc(var(--space) * 8);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+services-needed-papers {
+  display: block;
+  max-inline-size: 48rem;
+}

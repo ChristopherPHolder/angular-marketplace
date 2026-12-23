@@ -14,6 +14,11 @@ const SERVICE = [
     module: 'company-site/home',
   },
   { label: 'Press', path: 'company-site/press', module: 'company-site/press' },
+  {
+    label: 'Jobs',
+    path: 'company-site/careers',
+    module: 'company-site/careers',
+  },
   { label: 'Help', path: 'communication/help', module: 'communication/help' },
   {
     label: 'Contact us',

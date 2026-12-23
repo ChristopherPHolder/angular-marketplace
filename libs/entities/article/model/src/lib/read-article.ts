@@ -83,6 +83,8 @@ const read = object<Article>(
   },
   {
     picture: picture,
+    editorId: text,
+    editorName: text,
     reviewerId: text,
     reviewerName: text,
     stage: oneOf(ARTICLE_STAGE_OPTIONS),

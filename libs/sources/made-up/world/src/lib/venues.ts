@@ -33,6 +33,8 @@ export interface WorldZone {
   readonly name: string;
   readonly color: string;
   readonly price: Money;
+  /** For people who show why, such as students. */
+  readonly reduced?: Money;
   readonly places: readonly string[];
   readonly includes?: string;
 }
@@ -109,6 +111,8 @@ export interface WorldTicket {
   readonly enteredAt?: string;
   readonly gate?: string;
   readonly askingPrice?: Money;
+  readonly desk?: string;
+  readonly paidWith?: 'cash' | 'card';
 }
 
 /** Halls, what happens in them and who comes. */
@@ -401,6 +405,54 @@ const named = (
   things: readonly { readonly id: string; readonly name: string }[],
 ) => new Map(things.map(({ id, name }) => [id, name]));
 
+/** When it starts, the way it is written on a poster: on weekdays, and on weekends. */
+const STARTS: Readonly<Record<WorldEvent['kind'], readonly [number, number]>> =
+  {
+    concert: [20, 20],
+    theatre: [19.5, 15],
+    conference: [9, 9],
+    fair: [10, 10],
+    sport: [18.5, 15],
+    party: [22, 22],
+  };
+
+/** A supper isn't at ten in the evening, and a festival begins in the afternoon. */
+const OWN_STARTS: Readonly<Record<string, number>> = {
+  'Supper with Stories': 19,
+  'Harbour Lights': 15,
+};
+
+/**
+ * The time on the clock in the hall, written as UTC like every time of an event.
+ * So everybody reads the same, wherever they are and wherever the page is drawn.
+ */
+function timesOf(
+  { title, kind }: Pick<WorldEvent, 'title' | 'kind'>,
+  days: number,
+  hours: number,
+  now: number,
+): { readonly starts: number; readonly ends: number } {
+  const startOn = (day: number) => {
+    const isWeekend = [0, 6].includes(new Date(day).getUTCDay());
+    return day + (OWN_STARTS[title] ?? STARTS[kind][isWeekend ? 1 : 0]) * HOUR;
+  };
+  const today = Math.floor(now / DAY) * DAY;
+  if (days < 0 && days > -1) {
+    // On right now, for two days: from this morning, or since yesterday.
+    const starts = startOn(startOn(today) <= now ? today : today - DAY);
+    return { starts, ends: starts + DAY + hours * HOUR };
+  }
+  const starts = startOn(today + Math.round(days) * DAY);
+  const ends = starts + hours * HOUR;
+  // Tonight is tomorrow night once everybody has gone home.
+  return days > 0 && ends <= now
+    ? {
+        starts: startOn(today + DAY),
+        ends: startOn(today + DAY) + hours * HOUR,
+      }
+    : { starts, ends };
+}
+
 /** @param market its name, so the same market always gets the same */
 export function makeVenues(
   people: readonly WorldPerson[],
@@ -432,9 +484,12 @@ export function makeVenues(
       index,
     ): WorldEvent => {
       const [, , plan] = VENUES[venue - 1];
-      // On the hour, the way it is written on a poster.
-      const exact = now.getTime() + days * DAY;
-      const starts = Math.round(exact / HOUR) * HOUR;
+      const { starts, ends } = timesOf(
+        { title, kind },
+        days,
+        hours,
+        now.getTime(),
+      );
       const full =
         30 + ((index * 17) % 9) * 5 + (kind === 'conference' ? 120 : 0);
       return {
@@ -446,7 +501,7 @@ export function makeVenues(
         venueId: idOf(venue),
         doorsAt: at(starts - HOUR),
         startsAt: at(starts),
-        endsAt: at(starts + hours * HOUR),
+        endsAt: at(ends),
         ticketsEach: kind === 'conference' ? 4 : 8,
         resaleLimit: 100,
         fromAge:
@@ -457,6 +512,10 @@ export function makeVenues(
             name,
             color: String(at + 1),
             price: money(Math.round(full * share)),
+            reduced:
+              kind === 'party'
+                ? undefined
+                : money(Math.round(Math.round(full * share) * 0.7)),
             places,
             includes,
           }),
@@ -574,11 +633,19 @@ function sell(
       chance.happens(0.12);
     const channel = isSeason
       ? 'season'
-      : chance.weighted({ online: 9, door: isOver || isOn ? 2 : 0, guest: 1 });
+      : chance.weighted({ online: 9, door: isOver || isOn ? 2 : 1, guest: 1 });
     const isLate = !isOver && !isOn && chance.happens(0.02);
     const booked = isLate
       ? now - 60_000
-      : Math.min(now, starts) - chance.mostlyLow(0.2, 45) * DAY;
+      : Math.min(now, starts) -
+        (channel === 'door'
+          ? // At the door people buy in the last hours. The others come by on their way.
+            chance.mostlyLow(0.02, isOver || isOn ? 0.1 : 9) * DAY
+          : chance.mostlyLow(0.2, 45) * DAY);
+    const atDesk = channel === 'door' && {
+      desk: chance.pick(['Main desk', 'Main desk', 'Side entrance']),
+      paidWith: chance.pick(['cash', 'card', 'card'] as const),
+    };
     placeIds.forEach((placeId, index) => {
       const price = zoneOf(placeId)?.price.amount ?? 0;
       const paid =
@@ -625,6 +692,7 @@ function sell(
           status === 'offered'
             ? money(paid * chance.pick([0.8, 1, 1]))
             : undefined,
+        ...atDesk,
       });
     });
   };

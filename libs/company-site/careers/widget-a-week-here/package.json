@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/company-site/careers/widget-a-week-here",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/company-site/parts/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/segmented-control": "0.0.1",
+    "@marketplace/toolkit/collections": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

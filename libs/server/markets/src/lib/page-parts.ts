@@ -34,6 +34,13 @@ export function section(
   };
 }
 
+/** Sections beside or below each other, or each behind its label. */
+export const sections = (
+  arrange: string,
+  inside: readonly Section[],
+  rest: Omit<Section, 'arrange' | 'widgets' | 'sections'> = {},
+): Section => ({ arrange, widgets: [], sections: inside, ...rest });
+
 export function widget(
   name: string,
   options?: Options,

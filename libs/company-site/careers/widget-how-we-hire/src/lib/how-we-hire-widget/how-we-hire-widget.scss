@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 400 1.0625rem / 1.6 var(--font-body);
+}
+ol {
+  display: grid;
+  gap: calc(var(--space) * 8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 1);
+}
+h3 {
+  margin: 0;
+  color: var(--color-text);
+  font: 600 1.25rem / 1.25 var(--font-heading);
+  text-wrap: balance;
+}
+/* The whole way in every row, with the part this step takes. */
+.bar {
+  position: relative;
+  block-size: 6px;
+  margin-block-end: calc(var(--space) * 3);
+  border-radius: 3px;
+  background: var(--color-border);
+}
+.bar::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: min(var(--from), 100% - 6px);
+  inline-size: max(var(--share), 6px);
+  border-radius: 3px;
+  background: var(--color-primary);
+  content: '';
+}
+.when {
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@container (width >= 40rem) {
+  ol {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: calc(var(--space) * 8) calc(var(--space) * 6);
+  }
+}

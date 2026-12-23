@@ -7,7 +7,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import { DETAILS, HOW_IT_WORKS, labelled, section } from './page-parts';
 import { auctionHouse } from './presets';
@@ -45,7 +44,6 @@ export const lotAndLinden: MarketDefinition = {
       ...COMPANY,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/events',

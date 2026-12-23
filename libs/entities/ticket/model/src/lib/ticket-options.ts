@@ -33,6 +33,14 @@ export const TICKET_CHANNEL_OPTIONS: readonly TicketOption<TicketChannel>[] = [
   { value: 'season', label: 'Season ticket', tone: 'neutral' },
 ];
 
+export type TicketPaidWith = 'cash' | 'card';
+
+export const TICKET_PAID_WITH_OPTIONS: readonly TicketOption<TicketPaidWith>[] =
+  [
+    { value: 'cash', label: 'Cash', tone: 'neutral' },
+    { value: 'card', label: 'Card', tone: 'neutral' },
+  ];
+
 /** How to show an answer: `ticketOption(TICKET_STATUSES, ticket.status)`. */
 export function ticketOption<Value extends string>(
   options: readonly TicketOption<Value>[],

@@ -1,0 +1,45 @@
+<core-page-layout page="services/paperwork/paperwork-help">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Help with the papers"
+      intro="Offices, forms and stamps: what it costs, what we need, and when it is done."
+    />
+    <core-with-summary>
+      <div class="questions">
+        @if (item(); as item) {
+          <entity-listing-row
+            [listing]="item"
+            [link]="'listing/details/listing-details/' + item.id"
+          />
+        }
+        <services-priced-choice
+          label="What should we do for you?"
+          [options]="jobs"
+          [value]="job().id"
+          (valueChange)="choose($event)"
+        />
+      </div>
+      <div slot="summary" class="summary" aria-live="polite">
+        <h2>{{ job().name | text }}</h2>
+        <strong>{{ job().price | amount: 'money' }}</strong>
+        <p>
+          {{ 'Done on' | text }} {{ readyOn() | date }}.
+          {{ 'We count from the day we have every paper.' | text }}
+        </p>
+        <services-ask-for-offer
+          label="Let us do it"
+          [busy]="asking.isBusy()"
+          [problem]="asking.problem()"
+          (asked)="ask()"
+        />
+      </div>
+      <core-page-section
+        slot="more"
+        heading="What we need from you"
+        name="papers"
+      >
+        <services-needed-papers [needs]="job().needs" />
+      </core-page-section>
+    </core-with-summary>
+  </ng-template>
+</core-page-layout>

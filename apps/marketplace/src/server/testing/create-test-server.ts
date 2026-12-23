@@ -9,15 +9,17 @@ import {
 } from '@marketplace/server/testing';
 import { createServer } from '../create-server';
 
-export type TestServerOptions = Pick<
-  MarketServerOptions,
-  'items' | 'feed' | 'services' | 'sources'
->;
+export interface TestServerOptions
+  extends Pick<MarketServerOptions, 'items' | 'feed' | 'services' | 'sources'> {
+  /** What both markets have besides a bag. */
+  readonly modules?: readonly string[];
+}
 
 /** The real server with two small markets, and data that a test can see through. */
 export async function createTestServer({
   services,
   sources,
+  modules,
   ...things
 }: TestServerOptions = {}) {
   const authentication = createAccounts();
@@ -26,7 +28,7 @@ export async function createTestServer({
     services: { authentication, ...services },
   });
   const app = createServer({
-    markets: madeUpMarkets(sources),
+    markets: madeUpMarkets(sources, modules),
     sourcesFor,
   });
   onTestFinished(() => app.close());

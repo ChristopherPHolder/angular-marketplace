@@ -7,3 +7,4 @@ export * from './lib/article-versions';
 export * from './lib/compare-articles';
 export * from './lib/start-article';
 export * from './lib/publish-step';
+export * from './lib/article-rights';

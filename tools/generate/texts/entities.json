@@ -82,6 +82,7 @@
     "Came from": "job-application/ui",
     "Cancelled": "booking/model",
     "Card": "payment/model",
+    "Cash": "ticket/model",
     "Category": "app/ui",
     "Changed": "app/ui",
     "Changed their mind": "claim/model",

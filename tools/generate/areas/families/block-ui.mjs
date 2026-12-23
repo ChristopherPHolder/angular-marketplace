@@ -19,7 +19,7 @@ export const sharedBlockParts = () => [
 }`,
     styles: `:host { display: grid; gap: calc(var(--space) * 2); }
 :host(.centred) { text-align: center; justify-items: center; }
-h1, h2 { margin: 0; scroll-margin-block-start: calc(var(--space) * 24); font-family: var(--font-heading); font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem)); line-height: 1.15; text-wrap: balance; }
+h1, h2 { margin: 0; scroll-margin-block-start: calc(var(--frame-top, 0px) + var(--space) * 6); font-family: var(--font-heading); font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem)); line-height: 1.15; text-wrap: balance; }
 p { max-inline-size: 60ch; margin: 0; color: color-mix(in srgb, currentcolor 78%, transparent); }`,
     host: `{ '[class.centred]': 'centred()' }`,
     members: `  readonly heading = input('');

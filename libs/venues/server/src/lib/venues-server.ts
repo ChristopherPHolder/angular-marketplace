@@ -63,6 +63,7 @@ export const venuesServer: AreaPlugin = async (app, { marketOf }) => {
           properties: {
             eventId: id,
             places: { type: 'array', minItems: 1, maxItems: 50, items: id },
+            reduced: { type: 'array', maxItems: 50, items: id },
             keepRest: { type: 'boolean' },
             buyerId: id,
             minutes: { type: 'number', minimum: 1, maximum: 60 },
@@ -73,7 +74,7 @@ export const venuesServer: AreaPlugin = async (app, { marketOf }) => {
     async (request) => {
       const { visitor, body } = request;
       const isStaff = can(visitor, DESK);
-      const { eventId, places, keepRest } = body;
+      const { eventId, places, reduced, keepRest } = body;
       const minutes = isStaff ? (body.minutes ?? HOLD_MINUTES) : HOLD_MINUTES;
       const desk = deskOf(request);
       const event = (await marketOf(request).data.findOne(
@@ -94,6 +95,7 @@ export const venuesServer: AreaPlugin = async (app, { marketOf }) => {
         const answer = await desk.hold({
           eventId,
           places,
+          reduced,
           keepRest,
           minutes,
           // Nobody else gets to say who buys.
@@ -138,6 +140,8 @@ export const venuesServer: AreaPlugin = async (app, { marketOf }) => {
               items: { type: 'string', maxLength: 120 },
             },
             channel: { enum: ['online', 'door', 'guest', 'season'] },
+            desk: { type: 'string', maxLength: 80 },
+            paidWith: { enum: ['cash', 'card'] },
           },
         },
       },

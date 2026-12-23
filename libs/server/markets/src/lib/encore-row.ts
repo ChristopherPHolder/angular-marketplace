@@ -8,7 +8,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import { DETAILS, HOW_IT_WORKS, LANDING, section } from './page-parts';
 import { appLike } from './presets';
@@ -50,7 +49,6 @@ export const encoreRow: MarketDefinition = {
       ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/events',

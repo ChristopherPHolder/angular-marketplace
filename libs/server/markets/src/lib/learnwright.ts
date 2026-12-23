@@ -7,7 +7,6 @@ import {
   RUNNING,
   SELLING,
   SHOPPING,
-  TALKING,
 } from './module-groups';
 import { DETAILS, HOW_IT_WORKS, LANDING, section, widget } from './page-parts';
 import { magazine } from './presets';
@@ -46,7 +45,6 @@ export const learnwright: MarketDefinition = {
       ...COMPANY,
       ...SHOPPING,
       ...SELLING,
-      ...TALKING,
       ...MEMBERS,
       ...RUNNING,
       'discovery/events',

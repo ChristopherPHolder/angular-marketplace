@@ -37,12 +37,5 @@ export function makeVenueEvents(demo: DemoStart): readonly VenueEventRecord[] {
       alt: event.title,
     }),
     description: `${event.subtitle}. The doors open an hour before.`,
-    zones: event.zones.map((zone) => ({
-      ...zone,
-      reduced:
-        event.kind === 'party'
-          ? undefined
-          : demo.money(Math.round(zone.price.amount * 0.7)),
-    })),
   }));
 }

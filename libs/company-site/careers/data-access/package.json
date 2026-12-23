@@ -1,0 +1,14 @@
+{
+  "name": "@marketplace/company-site/careers/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/company-site/careers/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/entities/job/data-access": "0.0.1",
+    "@marketplace/entities/job/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

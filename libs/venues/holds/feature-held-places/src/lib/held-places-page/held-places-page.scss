@@ -1,7 +1,7 @@
 .stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--space) * 8);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 14rem));
+  gap: calc(var(--space) * 4) calc(var(--space) * 8);
   margin-block-end: calc(var(--space) * 5);
 }
 

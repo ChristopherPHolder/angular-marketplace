@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { HttpError } from '@marketplace/server/http';
 import { AreaPlugin } from '@marketplace/server/plugins';
 import { requirePermission, signedInOnly } from '@marketplace/server/session';
 import { createPluginServer } from './create-plugin-server';
@@ -60,6 +61,27 @@ describe(createPluginServer, () => {
     await server.data.change('order', 'demo:1', { note: 'Knock' }, {});
 
     expect(heard).toEqual([['order', undefined, 'Knock', undefined]]);
+  });
+
+  it('asks a plugin before a page changes something', async () => {
+    const careful: AreaPlugin = async (_app, { check }) =>
+      check('order', ({ before, changes, by }) => {
+        if (before?.['isClosed']) throw new HttpError(409, 'Too late');
+        return { ...changes, by: by.user?.name };
+      });
+    const closed = { id: 'demo:2', isClosed: true };
+    const server = await createPluginServer(careful, {
+      items: { order: [{ id: 'demo:1' }, closed] },
+    });
+    const ben = server.signedIn('ben');
+
+    const changed = await ben.put('/pages/order/demo:1', { note: 'Knock' });
+    const refused = await ben.put('/pages/order/demo:2', { note: 'Knock' });
+    const made = await ben.post('/pages/order', { note: 'New' });
+
+    expect(changed.json()).toMatchObject({ note: 'Knock', by: 'Ben' });
+    expect(refused.statusCode).toBe(409);
+    expect(made.json()).toMatchObject({ note: 'New', by: 'Ben' });
   });
 
   it('lets in only who may, and tells what they did', async () => {

@@ -11,7 +11,10 @@ import type { Article } from '@marketplace/entities/article/model';
 import { articleStamp } from '@marketplace/entities/article/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
-export type ArticleRecord = Omit<Article, 'authorName' | 'reviewerName'>;
+export type ArticleRecord = Omit<
+  Article,
+  'authorName' | 'editorName' | 'reviewerName'
+>;
 
 /** What the market writes in, and what it is translated to. */
 const LANGUAGES = ['en', 'de', 'es'] as const;

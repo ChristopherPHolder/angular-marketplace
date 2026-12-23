@@ -56,7 +56,8 @@ export class SegmentedControl implements FormValueControl<string> {
   constructor() {
     afterRenderEffect(() => {
       this.value();
-      if (this.edges.overflows()) this.showChosen();
+      if (!this.edges.overflows()) return;
+      this.edges.show(this.element.querySelector('input:checked'));
     });
   }
 
@@ -71,16 +72,5 @@ export class SegmentedControl implements FormValueControl<string> {
     if (!this.element.contains(event.relatedTarget as Node | null)) {
       this.touch.emit();
     }
-  }
-
-  /** In the middle, so one sees that there is something on both sides. Only this scrolls, not the page. */
-  private showChosen(): void {
-    const chosen = this.element.querySelector('input:checked');
-    if (!chosen) return;
-    const middleOf = (one: Element) => {
-      const { left, width } = one.getBoundingClientRect();
-      return left + width / 2;
-    };
-    this.element.scrollLeft += middleOf(chosen) - middleOf(this.element);
   }
 }

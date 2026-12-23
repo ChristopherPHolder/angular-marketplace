@@ -79,6 +79,27 @@ describe(MyServicesPage, () => {
     );
   });
 
+  it('leads to the handover of what somebody borrows with a deposit', async () => {
+    const deposit = { amount: 200, currency: 'EUR' };
+    await openServices({
+      modules: ['services/rentals'],
+      appointments: [
+        appointment({ id: 'demo:3', kind: 'stay', deposit }),
+        appointment({ id: 'demo:4', kind: 'stay', deposit: undefined }),
+      ],
+    });
+
+    const rentals = await screen.findByRole('region', {
+      name: 'What you borrow',
+    });
+
+    expect(
+      within(rentals)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/wheels/services/rentals/demo:3']);
+  });
+
   it('leads to what this market does, and nothing else', async () => {
     await openServices({ modules: ['services/transport'] });
 

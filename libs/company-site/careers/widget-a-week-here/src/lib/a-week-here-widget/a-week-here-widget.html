@@ -1,0 +1,59 @@
+<company-site-part [heading]="heading" [text]="options.text">
+  @if (weeks.length > 1) {
+    <ds-segmented-control [label]="'Whose week' | text" [(value)]="person">
+      @for (one of weeks; track one.person) {
+        <ds-segmented-option [value]="one.person">{{
+          one.person
+        }}</ds-segmented-option>
+      }
+    </ds-segmented-control>
+  }
+  @if (week(); as shown) {
+    <p role="status" class="sum">
+      @if (shown.role) {
+        <strong>{{ shown.role | companyText }}</strong>
+      }
+      {{
+        '{count} hours of work, {together} of them with others'
+          | text
+            : {
+                count: (shown.working | number),
+                together: (shown.together | number),
+              }
+      }}
+    </p>
+    <div class="week" [style.--length]="shown.length">
+      <ol class="clock" aria-hidden="true">
+        @for (hour of shown.clock; track hour) {
+          <li>{{ hour }}</li>
+        }
+      </ol>
+      <ol class="days">
+        @for (day of shown.days; track day.name) {
+          <li>
+            <h3>{{ day.name | text }}</h3>
+            <ol class="moments">
+              @for (moment of day.moments; track moment.from) {
+                <li
+                  [class]="moment.kind ?? 'alone'"
+                  [class.short]="moment.hours <= 1"
+                  [class.tiny]="moment.hours < 1"
+                  [style.--after]="moment.after"
+                  [style.--hours]="moment.hours"
+                >
+                  <span class="time">{{ moment.from }}–{{ moment.to }}</span>
+                  {{ moment.what | companyText }}
+                </li>
+              }
+            </ol>
+          </li>
+        }
+      </ol>
+    </div>
+    <ul class="kinds">
+      @for (kind of kinds; track kind.value) {
+        <li [class]="kind.value">{{ kind.label | text }}</li>
+      }
+    </ul>
+  }
+</company-site-part>

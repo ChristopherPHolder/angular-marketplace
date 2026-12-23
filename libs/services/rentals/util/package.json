@@ -2,6 +2,7 @@
   "name": "@marketplace/services/rentals/util",
   "version": "0.0.1",
   "peerDependencies": {
+    "@marketplace/entities/booking/model": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/toolkit/dates": "0.0.1",
     "@marketplace/toolkit/money": "0.0.1"

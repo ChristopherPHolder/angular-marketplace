@@ -14,7 +14,7 @@
           >
             <ds-icon name="eye" /> {{ 'Preview' | text }}
           </button>
-          @if (store.canWrite()) {
+          @if (store.canWrite(writing.article().kind)) {
             <button
               type="button"
               dsButton
@@ -42,8 +42,10 @@
                   [changed]="writing.isChanged()"
                   [stopped]="writing.blocking().length > 0"
                   [busy]="work.isBusy()"
-                  [canWrite]="store.canWrite()"
-                  [canPublish]="store.canPublish()"
+                  [canWrite]="store.canWrite(writing.article().kind)"
+                  [canPublish]="
+                    store.canPublish(writing.article(), writing.isChanged())
+                  "
                   (taken)="take($event)"
               /></ng-template>
             </ds-tab>
@@ -55,7 +57,7 @@
                 ><content-search-form
                   [fields]="searchFields()"
                   [market]="market().name"
-                  [locked]="!store.canWrite()"
+                  [locked]="!store.canWrite(writing.article().kind)"
                   (changed)="writing.describe($event)"
               /></ng-template>
             </ds-tab>

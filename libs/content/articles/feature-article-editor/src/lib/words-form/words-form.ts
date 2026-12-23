@@ -27,7 +27,9 @@ export class WordsForm {
   /** The block somebody works on. */
   readonly block = model<string>();
 
-  protected readonly isFixed = computed(() => !this.store.canWrite());
+  protected readonly isFixed = computed(
+    () => !this.store.canWrite(this.writing.article().kind),
+  );
   /** A block that shows a widget needs the page builder to set it up. */
   protected readonly kinds = BLOCK_KINDS.filter((kind) => kind !== 'widget');
 

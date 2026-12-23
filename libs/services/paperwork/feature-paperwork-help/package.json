@@ -1,0 +1,20 @@
+{
+  "name": "@marketplace/services/paperwork/feature-paperwork-help",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/entities/listing/ui": "0.0.1",
+    "@marketplace/services/overview/ui": "0.0.1",
+    "@marketplace/services/paperwork/data-access": "0.0.1",
+    "@marketplace/services/paperwork/ui": "0.0.1",
+    "@marketplace/services/paperwork/util": "0.0.1",
+    "@marketplace/toolkit/dates": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

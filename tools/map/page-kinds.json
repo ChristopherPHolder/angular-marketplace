@@ -699,7 +699,6 @@
   "company-site/press/press-pictures": "list",
   "company-site/careers/open-jobs": "list",
   "company-site/careers/job": "detail",
-  "company-site/careers/apply": "form",
   "company-site/careers/life-at-the-company": "overview",
   "company-site/applications/applicants": "list",
   "company-site/applications/applicant": "detail",

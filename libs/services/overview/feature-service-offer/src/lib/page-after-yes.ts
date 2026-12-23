@@ -23,6 +23,11 @@ const PAGES: Partial<Record<QuoteKind, NextPage>> = {
     path: 'services/transport/my-transport',
     label: 'See when it comes',
   },
+  paperwork: {
+    module: 'services/paperwork',
+    path: 'services/paperwork/my-paperwork',
+    label: 'Hand in your papers',
+  },
 };
 
 /** Where what somebody said yes to goes on. */
