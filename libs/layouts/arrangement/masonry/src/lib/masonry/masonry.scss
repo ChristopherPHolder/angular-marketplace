@@ -24,7 +24,14 @@
   }
 
   .stack {
+    // One below the other, they need as much room as anywhere else.
+    --distance: calc(var(--space) * var(--gap));
+
     columns: 1;
+
+    .brick:last-child {
+      margin-block-end: 0;
+    }
   }
 
   .lead-first .brick:first-child {
