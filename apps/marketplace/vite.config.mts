@@ -13,18 +13,6 @@ export default defineConfig({
   // Where `server.ts` and the Angular CLI have it. The plugin says `client`.
   environments: {
     client: { build: { outDir: join(out, 'browser') } },
-    ssr: {
-      build: {
-        rolldownOptions: {
-          output: {
-            // Vite writes `.mjs` here, because our package.json has no `type`.
-            // The plugin only looks for `main.server.js`.
-            entryFileNames: ({ name }) =>
-              name === 'server' ? 'server.mjs' : '[name].js',
-          },
-        },
-      },
-    },
   },
   resolve: { tsconfigPaths: true },
   server: { port: 4200, strictPort: true },

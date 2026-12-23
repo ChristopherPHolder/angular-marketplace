@@ -61,6 +61,8 @@ export async function openBrowser() {
       }
     },
     evaluate: tab.evaluate,
+    /** Anything else of https://chromedevtools.github.io/devtools-protocol */
+    send: tab.send,
     screenshot: async (params = {}) =>
       Buffer.from(
         (await tab.send('Page.captureScreenshot', params)).data,
