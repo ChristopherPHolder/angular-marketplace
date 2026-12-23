@@ -22,7 +22,7 @@ import {
 /** Free, or one of the shapes the cards of a market have. */
 const SHAPES: readonly { readonly value: string; readonly label: string }[] = [
   { value: 'free', label: 'Any shape' },
-  { value: '1', label: 'Square' },
+  { value: '1', label: 'Square photo' },
   { value: '1.3333', label: 'Wide' },
   { value: '0.75', label: 'Tall' },
 ];

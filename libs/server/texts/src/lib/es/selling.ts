@@ -323,7 +323,7 @@ export const selling: Words = {
   'Sizes, colours and versions': 'Tallas, colores y versiones',
   'Some cost more, or have a photo of their own':
     'Algunas cuestan más o tienen su propia foto',
-  Square: 'Cuadrada',
+  'Square photo': 'Foto cuadrada',
   'Start something and keep it here until you have the photos.':
     'Empieza algo y déjalo aquí hasta que tengas las fotos.',
   'Started on {day}': 'Empezado el {day}',
