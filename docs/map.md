@@ -46,7 +46,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
-| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         94 |
+| [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         93 |
 | [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        65 |        115 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        51 |         80 |
 | [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
@@ -71,9 +71,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,527** |
+| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,526** |
 
-These libraries import each other 30,050 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,076 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |

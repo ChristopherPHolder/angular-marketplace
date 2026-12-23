@@ -3403,8 +3403,29 @@
       "@marketplace/services/finance/widget-monthly-cost": [
         "./libs/services/finance/widget-monthly-cost/src/index.ts"
       ],
+      "@marketplace/services/inspections/data-access": [
+        "./libs/services/inspections/data-access/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-book-an-inspection": [
+        "./libs/services/inspections/feature-book-an-inspection/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-inspection": [
+        "./libs/services/inspections/feature-inspection/src/index.ts"
+      ],
+      "@marketplace/services/inspections/feature-shell": [
+        "./libs/services/inspections/feature-shell/src/index.ts"
+      ],
+      "@marketplace/services/inspections/testing": [
+        "./libs/services/inspections/testing/src/index.ts"
+      ],
+      "@marketplace/services/inspections/ui": [
+        "./libs/services/inspections/ui/src/index.ts"
+      ],
       "@marketplace/services/inspections/util": [
         "./libs/services/inspections/util/src/index.ts"
+      ],
+      "@marketplace/services/inspections/widget-inspection-offer": [
+        "./libs/services/inspections/widget-inspection-offer/src/index.ts"
       ],
       "@marketplace/services/insurance/data-access": [
         "./libs/services/insurance/data-access/src/index.ts"

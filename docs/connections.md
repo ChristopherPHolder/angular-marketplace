@@ -187,7 +187,7 @@ How many of the 2,385 libraries depend on these, directly or through others. The
 | `core/api/data-access`                  |          1,325 |
 | `core/session/data-access`              |          1,226 |
 | `entities/listing/ui`                   |            612 |
-| `core/reporting/ui`                     |             94 |
+| `core/reporting/ui`                     |             99 |
 | `entities/order/data-access`            |            177 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/data-access`           |              7 |
