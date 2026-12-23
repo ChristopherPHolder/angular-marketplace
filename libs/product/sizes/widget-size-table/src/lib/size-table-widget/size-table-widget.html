@@ -1,0 +1,54 @@
+<product-frame [of]="listing" [heading]="options.title" like="table">
+  <ng-template>
+    @if (canSwitch()) {
+      <product-unit-switch
+        [unit]="my.unit()"
+        (unitChange)="my.useUnit($event)"
+      />
+    }
+    <ds-table-container [label]="options.title | text">
+      <table dsTable>
+        <thead>
+          <tr>
+            @for (column of columns(); track column.name) {
+              <th scope="col">
+                {{ column.label | text }}
+                @if (column.unit) {
+                  <small>{{ column.unit }}</small>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.name) {
+            <tr [class.this]="row.isThis" [class.mine]="row.isMine">
+              @for (cell of row.cells; track cell.column.name) {
+                @if ($first) {
+                  <th scope="row">
+                    <span>{{ cell.text }}</span>
+                    @if (row.isMine) {
+                      <ds-badge tone="success">{{
+                        'Your size' | text
+                      }}</ds-badge>
+                    }
+                    @if (row.isThis) {
+                      <ds-badge tone="primary">{{
+                        'This one' | text
+                      }}</ds-badge>
+                    }
+                  </th>
+                } @else {
+                  <td>{{ cell.text || '–' }}</td>
+                }
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+    @if (options.note) {
+      <p>{{ options.note | text }}</p>
+    }
+  </ng-template>
+</product-frame>
