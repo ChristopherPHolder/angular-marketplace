@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/selling/overview/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/selling/overview/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

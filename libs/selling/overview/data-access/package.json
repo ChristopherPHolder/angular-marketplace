@@ -1,0 +1,16 @@
+{
+  "name": "@marketplace/selling/overview/data-access",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/modules/util": "0.0.1",
+    "@marketplace/entities/order/model": "0.0.1",
+    "@marketplace/selling/inventory/data-access": "0.0.1",
+    "@marketplace/selling/offers-received/data-access": "0.0.1",
+    "@marketplace/selling/overview/util": "0.0.1",
+    "@marketplace/selling/returns-received/data-access": "0.0.1",
+    "@marketplace/selling/sales/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
