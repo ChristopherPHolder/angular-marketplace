@@ -175,7 +175,7 @@ export const automation: Words = {
   '{name} is still waiting for your answer':
     '{name} wartet noch auf deine Antwort',
   '{name} needs your answer': '{name} braucht deine Antwort',
-  'Go on': 'Weiter',
+  'Go on': 'Weitermachen',
   'Say what it does, such as “Check large orders”.':
     'Sag, was er tut, etwa „Große Bestellungen prüfen“.',
   'Search in workflows': 'In Abläufen suchen',
@@ -222,7 +222,7 @@ export const automation: Words = {
   'Who has to approve it': 'Wer es freigeben muss',
   'There is no approval chain yet. Make one first.':
     'Es gibt noch keine Freigabekette. Leg zuerst eine an.',
-  'What it does': 'Was er tut',
+  'What this step does': 'Was dieser Schritt tut',
   'On which days': 'An welchen Tagen',
   Monday: 'Montag',
   Tuesday: 'Dienstag',
