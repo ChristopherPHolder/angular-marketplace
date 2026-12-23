@@ -101,9 +101,14 @@ function storeParts(domain) {
     fields.push('private readonly api = inject(ApiClient);');
     fields.push('private readonly market = inject(MarketStore);');
   }
+  /** Lists of the same thing have the name already. */
+  const fieldOf = (used) =>
+    others.some((one) => many(one) === camel(used))
+      ? `${camel(used)}Store`
+      : camel(used);
   for (const used of uses) {
     fields.push(
-      `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
+      `private readonly ${fieldOf(used)} = inject(${pascal(used)}Store);`,
     );
   }
 
@@ -204,7 +209,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     this.version.update((version) => version + 1);
     ${uses
       .filter((used) => canRefresh(domain, used))
-      .map((used) => `this.${camel(used)}.refresh();`)
+      .map((used) => `this.${fieldOf(used)}.refresh();`)
       .join('\n    ')}
   }`);
   }
