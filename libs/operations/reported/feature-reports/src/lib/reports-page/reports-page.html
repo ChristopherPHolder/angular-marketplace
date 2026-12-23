@@ -1,0 +1,88 @@
+<core-page-layout page="operations/reported/reports">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Reports"
+      intro="What people told us about. Everything about the same thing is one line."
+    />
+    @if (changing.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <core-record-table
+      label="Reports"
+      searchLabel="Search in reports"
+      emptyHeading="Nothing to do"
+      emptyHint="When people report something, it appears here."
+      emptyIcon="check"
+      live
+      [fields]="fields"
+      [columns]="columns"
+      [id]="idOf"
+      [rowLabel]="nameOf"
+      [state]="address"
+      [page]="page()"
+      [error]="reports.error()"
+      [selectable]="canDecide() && !isOver()"
+      [busy]="changing.isBusy()"
+      [(selected)]="selected"
+      (retry)="reports.reload()"
+    >
+      <span coreBulkActions class="actions">
+        <button
+          dsButton
+          type="button"
+          size="small"
+          variant="secondary"
+          [disabled]="changing.isBusy()"
+          (click)="takeChosen()"
+        >
+          {{ 'I’ll do them' | text }}
+        </button>
+        <button
+          dsButton
+          type="button"
+          size="small"
+          variant="ghost"
+          [disabled]="changing.isBusy()"
+          (click)="dismissChosen()"
+        >
+          {{ 'Nothing wrong with them' | text }}
+        </button>
+      </span>
+      <ng-template coreTableCell="what" [coreTableCellOf]="cases()" let-one>
+        <span class="what">
+          <a
+            dsLink
+            [coreMarketLink]="'operations/reported/report/' + one.first.id"
+            >{{ one.name }}</a
+          >
+          <span class="marks">
+            <ds-badge size="small">{{ subjectOf(one).label | text }}</ds-badge>
+            @if (one.priority === 'high' && one.isOpen) {
+              <ds-badge size="small" [tone]="priorityOf(one).tone">{{
+                'Urgent' | text
+              }}</ds-badge>
+            }
+          </span>
+        </span>
+      </ng-template>
+      <ng-template coreTableCell="why" [coreTableCellOf]="cases()" let-one>
+        <span class="why">
+          @for (counted of one.reasons; track counted.reason) {
+            <span>
+              {{ counted.reason | choice: reasons }}
+              @if (counted.count > 1) {
+                <span class="count">× {{ counted.count }}</span>
+              }
+            </span>
+          }
+        </span>
+      </ng-template>
+      <ng-template coreTableCell="since" [coreTableCellOf]="cases()" let-one>{{
+        one.first.reportedAt | date
+      }}</ng-template>
+      <ng-template coreTableCell="who" [coreTableCellOf]="cases()" let-one>{{
+        one.handledByName ?? ('Nobody yet' | text)
+      }}</ng-template>
+    </core-record-table>
+  </ng-template>
+</core-page-layout>

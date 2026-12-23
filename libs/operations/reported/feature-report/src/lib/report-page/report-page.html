@@ -1,0 +1,85 @@
+<core-page-layout page="operations/reported/report">
+  <ng-template coreSlot="main">
+    @if (case.hasValue()) {
+      @let one = case.value()!;
+      <core-record-heading
+        [heading]="one.name"
+        back="operations/reported"
+        backLabel="Reports"
+      >
+        <entity-abuse-report-label state [abuseReport]="one.reports[0]" />
+      </core-record-heading>
+      <div class="beside">
+        <div class="about">
+          <section>
+            <h2>
+              {{
+                (one.reports.length === 1
+                  ? 'What somebody said'
+                  : 'What {count} reports say'
+                ) | text: { count: one.reports.length }
+              }}
+            </h2>
+            <operations-said-about
+              [case]="one"
+              [recordOf]="records.hasValue() ? records.value() : undefined"
+            />
+          </section>
+          <section>
+            <h2>{{ 'What it is about' | text }}</h2>
+            @if (thing.hasValue()) {
+              <operations-reported-thing [thing]="thing.value()!" />
+            } @else if (thing.error()) {
+              <core-error-message
+                message="We couldn’t load what it is about"
+                (retry)="thing.reload()"
+              />
+            } @else {
+              <ds-loading-state like="card" [label]="'Loading' | text" />
+            }
+          </section>
+        </div>
+        <aside>
+          @if (one.isOpen) {
+            <core-taken-by
+              [name]="one.handledByName"
+              [isMine]="isMine()"
+              [canTake]="canDecide()"
+              [busy]="taking.isBusy()"
+              (taken)="take()"
+            />
+            @if (canDecide()) {
+              <core-decision-form
+                [choices]="choices()"
+                [busy]="deciding.isBusy()"
+                [problem]="deciding.problem() ?? taking.problem()"
+                (decided)="decide($event)"
+              />
+              @if (choices().length === 1) {
+                <p>
+                  {{
+                    'Only people who may change what it is about can do more.'
+                      | text
+                  }}
+                </p>
+              }
+            }
+          } @else {
+            <p>{{ one.reports[0].decision ?? 'It is over.' | text }}</p>
+          }
+          <core-record-history
+            entities="abuse-reports"
+            [id]="one.first.id"
+            [fields]="fields"
+            [seen]="one"
+            [readonly]="!canDecide()"
+          />
+        </aside>
+      </div>
+    } @else if (case.error()) {
+      <core-load-failure [error]="case.error()" (retry)="case.reload()" />
+    } @else {
+      <ds-loading-state like="card" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

@@ -1,0 +1,25 @@
+core-list-filters,
+core-list-toolbar,
+ds-alert {
+  display: block;
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.actions,
+.marks,
+.why {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+.what {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}

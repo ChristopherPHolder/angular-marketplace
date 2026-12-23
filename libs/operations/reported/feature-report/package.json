@@ -1,0 +1,30 @@
+{
+  "name": "@marketplace/operations/reported/feature-report",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/activity/ui": "0.0.1",
+    "@marketplace/core/activity/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/processes/ui": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
+    "@marketplace/design-system/badge": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/abuse-report/model": "0.0.1",
+    "@marketplace/entities/abuse-report/ui": "0.0.1",
+    "@marketplace/entities/listing/ui": "0.0.1",
+    "@marketplace/entities/user/ui": "0.0.1",
+    "@marketplace/operations/moderation/data-access": "0.0.1",
+    "@marketplace/operations/moderation/ui": "0.0.1",
+    "@marketplace/operations/moderation/util": "0.0.1",
+    "@marketplace/operations/reported/data-access": "0.0.1",
+    "@marketplace/operations/reported/util": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
