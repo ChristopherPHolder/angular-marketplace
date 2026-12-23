@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+core-list-filters,
+core-list-toolbar {
+  display: block;
+  margin-block-end: calc(var(--space) * 4);
+}

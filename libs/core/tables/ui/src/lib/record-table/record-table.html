@@ -1,0 +1,50 @@
+@if (fields().length) {
+  <core-list-filters
+    [fields]="fields()"
+    [filters]="state().filters()"
+    (filtersChange)="show($event)"
+  />
+}
+<core-list-toolbar
+  [searchLabel]="searchLabel()"
+  [live]="live()"
+  [text]="state().text()"
+  [total]="page()?.total"
+  (textChange)="show({ text: $event })"
+/>
+@if (page(); as page) {
+  @if (page.items.length) {
+    <core-data-table
+      [label]="label() | text"
+      [columns]="columns()"
+      [rows]="page.items"
+      [templates]="cells()"
+      [id]="id()"
+      [rowLabel]="rowLabel()"
+      [selectable]="selectable()"
+      [busy]="busy()"
+      [sort]="sort()"
+      (sortChange)="sortBy($event)"
+      [(selected)]="selected"
+    >
+      <ng-content select="[coreBulkActions]" ngProjectAs="[coreBulkActions]" />
+    </core-data-table>
+    <core-list-pages
+      [count]="state().pageCount(page.total)"
+      [page]="state().page()"
+      (pageChange)="show({ page: $event })"
+    />
+  } @else {
+    <core-list-empty
+      [heading]="emptyHeading()"
+      [hint]="emptyHint()"
+      [icon]="emptyIcon()"
+      [isNarrowed]="state().isNarrowed()"
+      (cleared)="state().clear()"
+    />
+  }
+} @else if (error()) {
+  <core-load-failure [error]="error()" (retry)="retry.emit()" />
+} @else {
+  <ds-loading-state like="table" [label]="'Loading' | text" />
+}

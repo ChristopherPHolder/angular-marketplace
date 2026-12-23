@@ -7,3 +7,4 @@ export * from './lib/list-toolbar/list-toolbar';
 export * from './lib/sorted-by/sorted-by';
 export * from './lib/list-filters/list-filters';
 export * from './lib/range-filter/range-filter';
+export * from './lib/record-table/record-table';

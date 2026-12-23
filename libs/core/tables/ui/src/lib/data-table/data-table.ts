@@ -45,6 +45,8 @@ export class DataTable<T> {
   readonly selectable = input(false, { transform: booleanAttribute });
   readonly busy = input(false, { transform: booleanAttribute });
   readonly emptyText = input('Nothing here yet');
+  /** Cells of a table around this one, such as `core-record-table`. */
+  readonly templates = input<readonly TableCell<T>[]>([]);
 
   readonly sort = model<TableSort>();
   readonly selected = model<Selection>(NOTHING_SELECTED);
@@ -53,10 +55,13 @@ export class DataTable<T> {
   private readonly cells = contentChildren<TableCell<T>>(TableCell);
   private lastTouched = '';
 
-  protected readonly templates = computed(
+  protected readonly drawn = computed(
     () =>
       new Map(
-        this.cells().map((cell) => [cell.coreTableCell(), cell.template]),
+        [...this.templates(), ...this.cells()].map((cell) => [
+          cell.coreTableCell(),
+          cell.template,
+        ]),
       ),
   );
   private readonly ids = computed(() => this.rows().map(this.id()));
