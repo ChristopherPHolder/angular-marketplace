@@ -353,7 +353,7 @@ export const orders: Words = {
   'Report that it is missing': 'Avisar de que falta',
   '{count} parcels': '{count} paquetes',
   'What the driver reads': 'Lo que lee el repartidor',
-  'Change it': 'Cambiarlo',
+  'Change it': 'Cambiar',
   'More deliveries': 'Más entregas',
   'Track a delivery': 'Seguir una entrega',
   'It hasn’t left yet': 'Todavía no ha salido',

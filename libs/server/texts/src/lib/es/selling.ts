@@ -92,7 +92,7 @@ export const selling: Words = {
   'Buyers see it, such as “Spring clearance”.':
     'Lo ven los compradores, por ejemplo «Limpieza de primavera».',
   'Cancel the promotion': 'Cancelar la promoción',
-  'Change it': 'Cambiarla',
+  'Change it': 'Cambiar',
   'Change this promotion': 'Cambiar esta promoción',
   'Copy the code': 'Copiar el código',
   'Create a promotion': 'Crear una promoción',
