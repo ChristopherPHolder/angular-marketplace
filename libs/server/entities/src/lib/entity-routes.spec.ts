@@ -119,6 +119,18 @@ describe('entityRoutes', () => {
     expect(answer.json().items).toHaveLength(10);
   });
 
+  it('forgets what somebody emptied', async () => {
+    const server = await setup({ listing });
+    const ben = await server.signedIn('ben');
+    const url = `${MARKET}/listings/demo:1`;
+    await ben.put(url, { description: 'Hardly worn' });
+
+    await ben.put(url, { description: null });
+
+    expect((await ben.get(url)).json()).not.toHaveProperty('description');
+    expect((await ben.get(url)).json().title).toBe(sneaker.title);
+  });
+
   it('lets only its own seller change a listing', async () => {
     const server = await setup({ listing });
     const url = `${MARKET}/listings/demo:1`;

@@ -177,12 +177,9 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
     async (request) => {
       const { kind, access, visitor, market, data } = openEntity(request);
       const before = await visibleItem(data, kind, request.params.id, access);
-      await access.checkChange(before, request.body);
-      const cleaned = withOwnMessages(
-        access.clean(request.body),
-        visitor,
-        before,
-      );
+      const asked = withoutEmptied(request.body);
+      await access.checkChange(before, asked);
+      const cleaned = withOwnMessages(access.clean(asked), visitor, before);
       const changes = await checks.ask({
         market,
         kind,
@@ -239,6 +236,12 @@ export function openEntity({ params, visitor, market }: Asked) {
   };
   return { kind, access, visitor, market, data, facts, show };
 }
+
+/** A field somebody emptied arrives as `null`, and is one nobody filled in. */
+const withoutEmptied = (changes: Body): Body =>
+  Object.fromEntries(
+    Object.entries(changes).map(([name, value]) => [name, value ?? undefined]),
+  );
 
 /** What there is for somebody who isn't signed in. */
 export function publicListings(data: MarketData): Promise<readonly Item[]> {
