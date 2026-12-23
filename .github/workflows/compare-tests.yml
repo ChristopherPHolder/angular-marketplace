@@ -4,6 +4,8 @@ name: Compare ways to run the tests
 # This measures some of them on a few libraries, and what we chose on all.
 on:
   workflow_dispatch:
+  push:
+    branches: [chore/fewer-tests]
 
 permissions:
   contents: read
@@ -15,6 +17,7 @@ env:
 
 jobs:
   measure:
+    if: github.event_name == 'workflow_dispatch'
     name: ${{ matrix.what }}, round ${{ matrix.round }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
