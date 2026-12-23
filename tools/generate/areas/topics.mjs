@@ -270,6 +270,19 @@ export const VERBS = {
   refused: 'Refuse',
   settled: 'Settle',
   working: 'Start work',
+  agreed: 'Agree',
+  available: 'Make available',
+  driving: 'Start the round',
+  expired: 'Mark as expired',
+  final: 'Make final',
+  finished: 'Finish',
+  'on-a-break': 'Take a break',
+  ordered: 'Mark as ordered',
+  'partly-received': 'Partly received',
+  received: 'Mark as received',
+  retired: 'Retire',
+  workshop: 'Send to the workshop',
+  'written-off': 'Write off',
 };
 /** Asks before it does these. */
 export const FINAL = [

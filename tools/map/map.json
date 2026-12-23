@@ -10207,7 +10207,7 @@
     {
       "name": "user",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "address",
@@ -10283,7 +10283,8 @@
     },
     {
       "name": "booking",
-      "uses": ["user", "listing"]
+      "uses": ["user", "listing"],
+      "views": ["tile"]
     },
     {
       "name": "offer",
@@ -10303,7 +10304,7 @@
     {
       "name": "shipment",
       "uses": ["order", "address"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "payment",
@@ -10346,7 +10347,8 @@
     },
     {
       "name": "case",
-      "uses": ["user", "conversation"]
+      "uses": ["user", "conversation"],
+      "views": ["tile"]
     },
     {
       "name": "source-connection",
@@ -10365,12 +10367,12 @@
     {
       "name": "document",
       "uses": ["media-asset"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "company",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "budget",
@@ -10385,12 +10387,12 @@
     {
       "name": "segment",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "supplier",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "supplier-price",
@@ -10400,17 +10402,17 @@
     {
       "name": "purchase-order",
       "uses": ["supplier", "price"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "storage-place",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "stock-item",
       "uses": ["item", "storage-place"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "stock-movement",
@@ -10420,27 +10422,27 @@
     {
       "name": "vehicle",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "route",
       "uses": ["vehicle", "user"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "delivery-area",
       "uses": [],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "store",
       "uses": ["address"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "till",
       "uses": ["store", "user"],
-      "views": ["row"]
+      "views": ["row", "tile"]
     },
     {
       "name": "shift",

@@ -74,6 +74,12 @@ function pushOf({ name, when, text, value, tone, action }, subject) {
     : push;
 }
 
+/** The store of another domain. Not named like a method that lists records. */
+function usedName({ others }, used) {
+  const name = camel(used);
+  return others.some((entity) => many(entity) === name) ? `${name}Store` : name;
+}
+
 function storeParts(domain) {
   const { main, others, storeName, uses, verbs, asks, keeps, hears, area } =
     domain;
