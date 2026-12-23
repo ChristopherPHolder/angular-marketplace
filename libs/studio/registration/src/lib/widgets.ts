@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'markets/market-switcher': () =>
@@ -42,10 +43,15 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/texts/widget-missing-translations').then(
       (m) => m.MissingTranslationsWidget,
     ),
-  'broadcasts/broadcast-status': () =>
-    import('@marketplace/studio/broadcasts/widget-broadcast-status').then(
-      (m) => m.BroadcastStatusWidget,
-    ),
+  'broadcasts/broadcast-status': preset('records/explorer/record-list', {
+    kind: 'notification',
+    title: 'Latest broadcasts',
+    empty: 'Nothing was sent yet',
+    as: 'grid',
+    sort: '-sentAt',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'experiments/experiment-result': () =>
     import('@marketplace/studio/experiments/widget-experiment-result').then(
       (m) => m.ExperimentResultWidget,
@@ -70,14 +76,25 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/publishing/widget-unpublished-changes').then(
       (m) => m.UnpublishedChangesWidget,
     ),
-  'sources/source-health': () =>
-    import('@marketplace/studio/sources/widget-source-health').then(
-      (m) => m.SourceHealthWidget,
-    ),
-  'imports/import-status': () =>
-    import('@marketplace/studio/imports/widget-import-status').then(
-      (m) => m.ImportStatusWidget,
-    ),
+  'sources/source-health': preset('records/explorer/record-list', {
+    kind: 'source-connection',
+    title: 'Sources',
+    empty: 'No source is connected',
+    as: 'grid',
+    filters: [],
+    link: 'studio/sources/source-choice',
+    whenEmpty: 'say',
+  }),
+  'imports/import-status': preset('records/explorer/record-list', {
+    kind: 'source-connection',
+    title: 'Latest imports',
+    empty: 'Nothing was imported yet',
+    as: 'grid',
+    sort: '-lastRunAt',
+    filters: [],
+    link: 'studio/imports/import-run',
+    whenEmpty: 'say',
+  }),
   'modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.ModuleStatusWidget,
