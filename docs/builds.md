@@ -28,6 +28,12 @@ On CI, with 4 cores and nothing cached, a build takes 43 s from source and 4 min
 
 So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
 
+## The first download
+
+The build fails when the first download is over 720 kB before compression, and warns from 680 kB. On December 23, 2026 it was 538 kB, 145 kB compressed.
+
+Pages, widgets and fields are downloaded when a market shows them. Their names are not: each area lists its domains, widgets and actions in `libs/<area>/registration`, and the app has all of them from the start. With about 290 widgets that is 18 kB, so seven times as many would take about 110 kB more. That is what the room is for. Anything else that grows the first download needs a reason.
+
 ## Incremental builds
 
 Nx can also build every library on its own and the app from the results. That isn't the default, but it is here to compare:
