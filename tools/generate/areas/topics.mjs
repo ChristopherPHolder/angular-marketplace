@@ -194,6 +194,11 @@ export const OPENS = {
   'company.switch': 'choose-a-company',
   'repricing.start': 'price-suggestions',
   'sign.start': 'sign',
+  'requisition.start': 'ask-to-buy-something',
+  'trade-in.start': 'trade-in-an-item',
+  'consignment.start': 'take-in-a-consignment',
+  'absentee-bid.start': 'leave-a-bid',
+  'task.start': 'hand-out-a-task',
 };
 
 /** What the button that leads to a status says. */
@@ -248,6 +253,23 @@ export const VERBS = {
   'waiting-for-seller': 'Ask the seller',
   withdrawn: 'Withdraw',
   planned: 'Plan it',
+  approved: 'Approve',
+  booked: 'Book it',
+  diagnosed: 'Mark as diagnosed',
+  doing: 'Start on it',
+  done: 'Mark as done',
+  ignored: 'Ignore',
+  listed: 'Put it in a sale',
+  locked: 'Lock',
+  matched: 'Mark as matched',
+  new: 'Match again',
+  offered: 'Offer it',
+  overdue: 'Mark as overdue',
+  passed: 'Mark as passed',
+  posted: 'Post it',
+  refused: 'Refuse',
+  settled: 'Settle',
+  working: 'Start work',
 };
 /** Asks before it does these. */
 export const FINAL = [

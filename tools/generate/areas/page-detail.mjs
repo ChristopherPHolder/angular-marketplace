@@ -1,6 +1,6 @@
 /** Pages about one thing, whose id is in the address. */
 import { entityOf } from './about.mjs';
-import { arranged } from './arranged.mjs';
+import { arranged, hasView } from './arranged.mjs';
 import { permissionFor, pascal } from '../names.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
@@ -275,7 +275,7 @@ function pagePart({
     <ng-template coreSlot="related" use="default">
       @if (others().length) {
         <h2>{{ ${relatedLabel} | text }}</h2>
-        ${arranged(related, related.name === 'listing' ? 'grid' : 'equal', { items: 'others()', label: relatedLabel, link: relatedLink, isEven: true })}
+        ${arranged(related, related.name === 'listing' || !hasView(related, 'tile') ? 'grid' : 'equal', { items: 'others()', label: relatedLabel, link: relatedLink, isEven: true })}
       }
     </ng-template>
   } @else if (${variable}.error()) {
@@ -563,7 +563,8 @@ p { max-inline-size: 68ch; margin: 0; line-height: 1.6; white-space: pre-line; }
 function specPart(at) {
   const { domain, page, entity, name, steps, actions, dates } = at;
   const { typeName: Type, propertyName, contextKey } = entity;
-  const isSold = actions.some(({ name }) => name === 'bag.add');
+  const isSold =
+    entity.name === 'listing' && actions.some(({ name }) => name === 'bag.add');
   const seed = many(entity);
   const manyName = pascal(entity.plural);
   const title = `${propertyName}Title(ONE)`;

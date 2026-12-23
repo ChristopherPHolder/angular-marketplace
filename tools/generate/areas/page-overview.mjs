@@ -39,7 +39,7 @@ export function overviewParts({ domain, page }) {
 }
 
 function homePart({ domain, page, name, call, counts, entity, link, links }) {
-  const isCards = domain.access === 'anyone';
+  const isCards = domain.access === 'anyone' || !hasView(entity, 'row');
   return component({
     name,
     doc: page.intro,

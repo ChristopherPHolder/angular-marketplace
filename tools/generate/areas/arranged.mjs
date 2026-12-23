@@ -5,6 +5,7 @@
  */
 
 import { viewOf } from './about.mjs';
+import { map } from '../../map/libraries.mjs';
 
 /** Designs that are nothing but an arrangement, with the view of an entity that fits it. */
 const USUAL = {
@@ -44,6 +45,13 @@ const USUAL_CARDS = {
   rows: 'row',
   carousel: 'card',
 };
+
+/** Every entity has a card. Other views only where the map plans them. */
+export const hasView = ({ name }, view) =>
+  view === 'card' ||
+  map.entities.some(
+    (one) => one.name === name && (one.views ?? []).includes(view),
+  );
 
 export const isArrangement = (look) => look in USUAL;
 

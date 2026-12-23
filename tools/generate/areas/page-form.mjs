@@ -220,6 +220,12 @@ export const moneyOf = (entity) =>
   entity.fields.find(
     ({ kind, optional, system }) => kind === 'money' && !optional && !system,
   );
+/** Where the currency of one that is there already can be read. */
+const currencyField = (entity) =>
+  (
+    moneyOf(entity) ??
+    entity.fields.find(({ kind, system }) => kind === 'money' && !system)
+  ).name;
 export const usesCurrency = (entity) =>
   entity.fields.some(({ kind, system }) => kind === 'money' && !system);
 
