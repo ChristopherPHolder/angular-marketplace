@@ -141,12 +141,12 @@ for (const [path, forBuyers, forVisitors] of [
 }
 
 test('the address of an area leads to its first page', async () => {
-  const { status, headers } = await get('/encore-row/services?from=mail');
+  const { status, headers } = await get('/encore-row/discovery?from=mail');
 
   assert.equal(status, 302);
   assert.match(
     headers.get('location'),
-    /^\/encore-row\/services\/[a-z-]+\?from=mail$/,
+    /^\/encore-row\/discovery\/[a-z-]+\?from=mail$/,
   );
 });
 
