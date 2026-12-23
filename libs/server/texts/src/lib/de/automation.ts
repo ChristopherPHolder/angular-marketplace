@@ -330,4 +330,7 @@ export const automation: Words = {
   'On day {day} of the month at {time}': 'Am {day}. des Monats um {time}',
   'On day {day} every {count} months at {time}':
     'Am {day}. alle {count} Monate um {time}',
+  'What to do with the workflow': 'Was du mit dem Ablauf tun kannst',
+  'Try it with something else': 'Mit etwas anderem ausprobieren',
+  'Fill in “{name}”': '„{name}“ ausfüllen',
 };

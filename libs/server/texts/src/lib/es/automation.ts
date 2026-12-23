@@ -320,4 +320,7 @@ export const automation: Words = {
   'On day {day} of the month at {time}': 'El día {day} del mes a las {time}',
   'On day {day} every {count} months at {time}':
     'El día {day} cada {count} meses a las {time}',
+  'What to do with the workflow': 'Qué hacer con el flujo',
+  'Try it with something else': 'Probarlo con otra cosa',
+  'Fill in “{name}”': 'Rellena «{name}»',
 };
