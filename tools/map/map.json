@@ -50,7 +50,7 @@
         {
           "name": "recommendations",
           "pages": ["picked for you"],
-          "widgets": ["similar listings", "recently viewed", "bought together"],
+          "widgets": ["similar listings", "recently viewed", "bought together", "picked for your group"],
           "uses": [],
           "entities": ["listing"],
           "signedInPages": ["picked for you"],

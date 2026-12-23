@@ -105,6 +105,12 @@ export const solestead: MarketDefinition = {
               ]),
               when: { signedIn: true },
             },
+            {
+              ...section('stack', [
+                'discovery/recommendations/picked-for-your-group',
+              ]),
+              when: { signedIn: true },
+            },
             section('stack', ['discovery/categories/category-grid']),
             section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/collections/collection-grid']),
