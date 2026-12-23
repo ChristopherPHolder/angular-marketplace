@@ -1,33 +1,52 @@
 # Builds
 
+The app compiles its libraries together with its own code:
+
+```sh
+npx nx build marketplace
+npx nx serve marketplace
+```
+
+`serve` uses Angular's own `@angular/build:dev-server`, which is esbuild and Vite with no webpack. Don't switch to `@nx/angular:dev-server`. It needs `@angular-devkit/build-angular`, which brings in webpack.
+
+## How long everything takes
+
+Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,800 tests, on a laptop with 16 cores and a virus scanner. Nothing is cached unless it says so.
+
+|                          | From source                  | Libraries first |
+| ------------------------ | ---------------------------- | --------------- |
+| Build                    | 23 s, or 53 s the first time | 1 min 16 s      |
+| After editing the app    | about 23 s                   | 11 s            |
+| After editing one domain | about 23 s                   | 18 s            |
+| After editing an entity  | about 23 s                   | 14 s            |
+| After editing the button | about 23 s                   | 19 s            |
+| When nothing changed     | 2 s                          | 5 s             |
+
+Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
+
+So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
+
 ## Incremental builds
 
-Every library has its own `build` target. `nx build marketplace` first builds the libraries, then builds the app against their output in `dist/libs`. Nx caches each one, so only changed libraries and the ones that depend on them are rebuilt.
+Nx can also build every library on its own and the app from the results. That isn't the default, but it is here to compare:
+
+```sh
+npx nx build-incremental marketplace
+npx nx serve-incremental marketplace
+```
 
 Three settings make this work:
 
 - Libraries are generated as buildable (`@nx/angular:ng-packagr-lite`).
-- The app builds with `@nx/angular:application` and `buildLibsFromSource: false`.
-- `targetDefaults` in `nx.json` gives builds `dependsOn: ["^build"]`.
+- The app builds with `@nx/angular:application` and `--buildLibsFromSource=false`.
+- `targetDefaults` in `nx.json` gives libraries `dependsOn: ["^build"]`, and lets their builds depend on the [types of the libraries below](decisions/0021-rebuild-only-when-types-change.md).
 
 A buildable library can only import other buildable libraries. ESLint checks this too.
 
-## Building from source
-
-The app can also compile every library itself, as a plain Angular CLI project would:
-
-```sh
-npx nx build marketplace --buildLibsFromSource=true --excludeTaskDependencies
-```
-
-At today's size this is faster from cold. Nx also [says](https://nx.dev/docs/kb/setup-incremental-builds-angular.md) that incremental builds gain less with esbuild than they did with webpack. We keep both so the two can be compared as the app grows.
-
-## Dev server
-
-`nx serve marketplace` is incremental too. It uses Angular's own `@angular/build:dev-server`, which is esbuild and Vite with no webpack, and reads the libraries from `dist/libs`:
+The dev server reads the libraries from `dist/libs`:
 
 1. `^build` builds the libraries, or restores them from the cache.
-2. The `watch-libs` target runs next to the server. When you edit a library, it rebuilds that library and the ones that depend on it.
+2. The `watch-libs` target runs next to the server. When you edit a library, it rebuilds that library, and the ones that use it if its types changed.
 3. The server sees the new output and reloads the page.
 
 ```mermaid
@@ -36,8 +55,8 @@ sequenceDiagram
   participant Watch as watch-libs
   participant Dist as dist/libs
   participant Serve as Dev server
-  You->>Watch: edit listing/questions/ui
-  Watch->>Dist: rebuild it and what depends on it
+  You->>Watch: edit a part of listing
+  Watch->>Dist: rebuild the library listing
   Dist-->>Serve: files changed
   Serve-->>You: page reloads
 ```
@@ -47,19 +66,11 @@ Two settings hold this together:
 - `apps/marketplace/tsconfig.app.incremental.json` points `@marketplace/*` at `dist/libs`.
 - Every library's `ng-package.json` sets `deleteDestPath: false`. Without it, a rebuild empties the library's output first and the server fails with "Cannot find module".
 
-To read the libraries from source instead:
-
-```sh
-npx nx serve marketplace --configuration=source
-```
-
-Don't switch to `@nx/angular:dev-server`. It needs `@angular-devkit/build-angular`, which brings in webpack.
-
 ## Measuring
 
 ```sh
-npm run measure                       # lint, test, build and serve: cold, cached and after an edit
-npm run measure -- build --parallel=8
+npm run measure                       # lint, tests, both ways to build and serve
+npm run measure -- build --runs=5
 ```
 
 It edits files and deletes `dist`, so use a clone of its own and close everything else. It measures with an Nx cache of its own: Nx shares one between all clones of a repository.
