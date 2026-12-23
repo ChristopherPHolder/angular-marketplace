@@ -1,3 +1,10 @@
+import type { Audience } from './rules/audience';
+import type { LegalRules } from './rules/legal-rules';
+import type { MarketTest } from './rules/market-test';
+import type { SearchTuning } from './rules/search-tuning';
+import type { SellingRules } from './rules/selling-rules';
+import type { WebAddresses } from './rules/web-addresses';
+
 export type Options = Readonly<Record<string, unknown>>;
 
 /** Everything that makes one market different from another. Data only, never code. */
@@ -37,6 +44,13 @@ export interface MarketConfiguration {
   readonly experiments: Readonly<Record<string, string>>;
   /** What it asks before it learns from a visit. Without it, it asks for everything. */
   readonly consent?: ConsentRules;
+  /** How selling works here. Without it, everything the app can do is open. */
+  readonly selling?: SellingRules;
+  readonly search?: SearchTuning;
+  readonly legal?: LegalRules;
+  readonly addresses?: WebAddresses;
+  readonly audiences?: readonly Audience[];
+  readonly tests?: readonly MarketTest[];
 }
 
 /**
