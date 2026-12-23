@@ -6642,6 +6642,12 @@
   ],
   "server": [
     {
+      "name": "storage",
+      "purpose": "Keeps what people did in a file, so a restart does not lose it",
+      "uses": [],
+      "core": []
+    },
+    {
       "name": "http",
       "purpose": "Refusals, limits and shapes that every route shares",
       "forAreas": true,
@@ -6813,6 +6819,7 @@
     "geometry",
     "hall-plan",
     "units",
+    "storage",
     "testing"
   ],
   "sources": [

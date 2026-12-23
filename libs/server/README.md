@@ -1,7 +1,8 @@
 # server
 
-One library with these parts. Import each by its own path, such as `@marketplace/server/http`.
+One library with these parts. Import each by its own path, such as `@marketplace/server/storage`.
 
+- [storage](storage/README.md): Keeps what people did in a file, so a restart does not lose it. Runs on the server only.
 - [http](http/README.md): Refusals, limits and shapes that every route shares. Runs on the server only.
 - [session](session/README.md): Who sent a request, and what they may do. Runs on the server only.
 - [plugins](plugins/README.md): What the server gives to an area that has routes of its own. Runs on the server only.

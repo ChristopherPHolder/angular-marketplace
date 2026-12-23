@@ -84,10 +84,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |         1 |        62 |        119 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |         1 |        18 |            |
 | Design system                                               |                      |         |         |         |         1 |        94 |        282 |
-| Toolkit                                                     |                      |         |         |         |         1 |        13 |            |
+| Toolkit                                                     |                      |         |         |         |         1 |        14 |            |
 | Shell                                                       |                      |         |         |         |         1 |        10 |         11 |
-| Server                                                      |                      |         |         |         |         1 |        32 |            |
-| **Total**                                                   |                      | **628** | **875** | **562** |   **225** | **3,739** |  **5,505** |
+| Server                                                      |                      |         |         |         |         1 |        33 |            |
+| **Total**                                                   |                      | **628** | **875** | **562** |   **225** | **3,741** |  **5,505** |
 
 The parts import each other 50,595 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
@@ -100,8 +100,8 @@ The parts import each other 50,595 times, before counting the design system and 
 | `testing`      |   509 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   422 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    42 | The names of what an area has, and where to load it                              |
-| `util`         |   199 | Types and plain functions                                                        |
-| `server`       |   177 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`         |   200 | Types and plain functions                                                        |
+| `server`       |   178 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |    90 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
