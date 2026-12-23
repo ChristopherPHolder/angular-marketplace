@@ -64,14 +64,18 @@ const legacy = {
   suffix: '-legacy',
 };
 const vite = { name: 'Vite + ngp', id: 'vite', suffix: '' };
-/** Those in vitest.variants.mts, for the scenarios with tests. */
+/** Those in vitest.variants.mts, for the scenarios with tests. `vite` is the target as it is. */
 const tools =
   option('variants')
     ?.split(',')
-    .map((id) =>
-      id === legacy.id
-        ? legacy
-        : { name: `Vite + ngp, ${id}`, id, suffix: '', variant: id },
+    .map(
+      (id) =>
+        [legacy, vite].find((target) => target.id === id) ?? {
+          name: `Vite + ngp, ${id}`,
+          id,
+          suffix: '',
+          variant: id,
+        },
     ) ?? [legacy, vite].filter(({ id }) => !only || id === only);
 
 /** Longer than anything here should take, so what hangs doesn't hold up the rest. */

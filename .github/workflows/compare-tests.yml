@@ -1,7 +1,7 @@
 name: Compare ways to run the tests
 
 # The tests with Vite can run in several ways: see tools/measure/vitest.variants.mts.
-# This measures some of them on a few libraries, and tries the fastest on all.
+# This measures some of them on a few libraries, and what we chose on all.
 on:
   workflow_dispatch:
 
@@ -61,7 +61,8 @@ jobs:
       max-parallel: 4
       matrix:
         what: [suite]
-        variants: [vmForks]
+        # As we run them, and with a process for every file. Some fail with vmForks alone.
+        variants: ['jsdom,vite']
         part: [1, 2, 3, 4]
         round: [1, 2, 3]
     steps: *steps
