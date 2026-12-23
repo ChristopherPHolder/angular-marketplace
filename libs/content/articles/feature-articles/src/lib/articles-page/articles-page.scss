@@ -1,0 +1,21 @@
+.list {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+.title {
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+  min-inline-size: 0;
+
+  a {
+    overflow-wrap: anywhere;
+    color: inherit;
+    font-weight: var(--font-weight-bold);
+  }
+
+  small {
+    color: var(--color-text-muted);
+  }
+}
