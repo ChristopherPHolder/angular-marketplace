@@ -1,29 +1,58 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
-  'home/requests-today': () =>
-    import('@marketplace/developers/home/widget-requests-today').then(
-      (m) => m.RequestsTodayWidget,
-    ),
+  'home/requests-today': preset('records/explorer/record-list', {
+    kind: 'api-request',
+    title: 'Latest requests',
+    empty: 'No requests yet',
+    as: 'grid',
+    sort: '-at',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'api-explorer/try-a-request': () =>
     import('@marketplace/developers/api-explorer/widget-try-a-request').then(
       (m) => m.TryARequestWidget,
     ),
-  'webhooks/failed-webhooks': () =>
-    import('@marketplace/developers/webhooks/widget-failed-webhooks').then(
-      (m) => m.FailedWebhooksWidget,
-    ),
-  'request-log/error-rate': () =>
-    import('@marketplace/developers/request-log/widget-error-rate').then(
-      (m) => m.ErrorRateWidget,
-    ),
-  'app-store/featured-apps': () =>
-    import('@marketplace/developers/app-store/widget-featured-apps').then(
-      (m) => m.FeaturedAppsWidget,
-    ),
-  'installed-apps/app-updates': () =>
-    import('@marketplace/developers/installed-apps/widget-app-updates').then(
-      (m) => m.AppUpdatesWidget,
-    ),
+  'webhooks/failed-webhooks': preset('records/explorer/record-list', {
+    kind: 'webhook',
+    title: 'Failing webhooks',
+    empty: 'Every webhook arrives',
+    as: 'grid',
+    sort: '-createdAt',
+    filters: [{ name: 'status', value: 'failing' }],
+    link: 'developers/webhooks/webhook',
+    whenEmpty: 'say',
+  }),
+  'request-log/error-rate': preset('records/explorer/record-list', {
+    kind: 'api-request',
+    title: 'Slowest requests',
+    empty: 'No requests yet',
+    as: 'grid',
+    sort: '-milliseconds',
+    filters: [],
+    link: 'developers/request-log/request-details',
+    whenEmpty: 'say',
+  }),
+  'app-store/featured-apps': preset('records/explorer/record-list', {
+    kind: 'app',
+    title: 'Featured apps',
+    empty: 'No apps yet',
+    as: 'grid',
+    sort: '-installs',
+    filters: [{ name: 'status', value: 'live' }],
+    link: 'developers/app-store/app-page',
+    whenEmpty: 'say',
+  }),
+  'installed-apps/app-updates': preset('records/explorer/record-list', {
+    kind: 'installed-app',
+    title: 'Apps waiting for you',
+    empty: 'No app asks for anything',
+    as: 'grid',
+    filters: [{ name: 'status', value: 'asks' }],
+    link: 'developers/installed-apps/app-settings',
+    whenEmpty: 'say',
+  }),
 };
