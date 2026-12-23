@@ -6209,6 +6209,7 @@
     },
     {
       "name": "trust-safety",
+      "split": true,
       "purpose": "Keep the marketplace lawful and safe",
       "core": [],
       "domains": [
@@ -6382,6 +6383,7 @@
     },
     {
       "name": "commissions",
+      "split": true,
       "purpose": "Decide what the marketplace earns and collect it",
       "core": [],
       "domains": [
@@ -6547,6 +6549,7 @@
     },
     {
       "name": "seller-relations",
+      "split": true,
       "purpose": "Recruit sellers, bring them on and help them grow",
       "core": [],
       "domains": [
@@ -6716,6 +6719,7 @@
     },
     {
       "name": "integrations",
+      "split": true,
       "purpose": "Connect other systems and watch them work",
       "core": [],
       "domains": [
@@ -6881,6 +6885,7 @@
     },
     {
       "name": "identity",
+      "split": true,
       "purpose": "Say who may sign in and what they may do",
       "core": [],
       "domains": [
@@ -7054,6 +7059,7 @@
     },
     {
       "name": "reporting",
+      "split": true,
       "purpose": "Build reports and send them where they are needed",
       "core": [],
       "domains": [
@@ -7219,6 +7225,7 @@
     },
     {
       "name": "personalization",
+      "split": true,
       "purpose": "Show each person what fits them",
       "core": [],
       "domains": [
