@@ -68,6 +68,7 @@ export const AREAS = [
   'shipping-desk',
   'sourcing',
   'staff',
+  'records',
   'stores',
   'studio',
   'sustainability',
