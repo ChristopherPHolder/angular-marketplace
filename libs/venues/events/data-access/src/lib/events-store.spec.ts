@@ -1,10 +1,17 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+  TicketRepositoryFake,
+  ticketMother,
+} from '@marketplace/entities/ticket/testing';
 import { VenueEvent } from '@marketplace/entities/venue-event/model';
 import { venueEventMother } from '@marketplace/entities/venue-event/testing';
 import { venueMother } from '@marketplace/entities/venue/testing';
 import { provideVenuesFakes } from '@marketplace/venues/halls/testing';
 import { EventsStore } from './events-store';
+
+/** The server refuses to give more. */
+const MOST_AT_ONCE = 100;
 
 describe(EventsStore, () => {
   it('finds what could be in the way around a day', async () => {
@@ -44,6 +51,25 @@ describe(EventsStore, () => {
     expect(halls.value()?.items.map(({ name }) => name)).toEqual([
       'Kiln Stage',
     ]);
+  });
+
+  it('has every ticket of a full house, without asking for too many at once', async () => {
+    const { store, settle } = createStore([]);
+    const repository = TestBed.inject(TicketRepositoryFake);
+    repository.setTickets(ticketMother.list(250, { eventId: 'demo:1' }));
+    const asked = vi.spyOn(repository, 'list');
+
+    const tickets = TestBed.runInInjectionContext(() =>
+      store.ticketsOf(() => 'demo:1'),
+    );
+    await settle();
+
+    expect(tickets.value()).toHaveLength(250);
+    expect(
+      asked.mock.calls.every(
+        ([request]) => (request?.pageSize ?? 0) <= MOST_AT_ONCE,
+      ),
+    ).toBe(true);
   });
 
   function createEvent(id: string, day: string): VenueEvent {

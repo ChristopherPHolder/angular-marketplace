@@ -1,11 +1,12 @@
-import { ResourceRef, Service, inject, signal } from '@angular/core';
+import { ResourceRef, Service, inject, resource, signal } from '@angular/core';
 import {
   ListRequest,
   Page,
   ShownOnes,
   reloadOn,
+  wholeList,
 } from '@marketplace/core/api/util';
-import { TicketLoader } from '@marketplace/entities/ticket/data-access';
+import { TicketRepository } from '@marketplace/entities/ticket/data-access';
 import { Ticket } from '@marketplace/entities/ticket/model';
 import {
   VenueEventLoader,
@@ -20,7 +21,7 @@ import { Venue } from '@marketplace/entities/venue/model';
 import { addDays } from '@marketplace/toolkit/dates';
 
 /** More than any hall has. */
-const EVERY_TICKET = 5000;
+const EVERY_TICKET = 2000;
 
 /** Events, the halls they are in, and how they sell. */
 @Service()
@@ -28,7 +29,7 @@ export class EventsStore {
   private readonly loader = inject(VenueEventLoader);
   private readonly repository = inject(VenueEventRepository);
   private readonly venues = inject(VenueLoader);
-  private readonly tickets = inject(TicketLoader);
+  private readonly tickets = inject(TicketRepository);
   /** Grows with every change, so lists that are open load again. */
   private readonly version = signal(0);
   private readonly shown = new ShownOnes<VenueEvent>();
@@ -93,16 +94,19 @@ export class EventsStore {
 
   ticketsOf(
     eventId: () => string | undefined,
-  ): ResourceRef<Page<Ticket> | undefined> {
-    return this.tickets.list(() => {
-      const id = eventId();
-      return id === undefined
-        ? undefined
-        : {
-            filters: { eventId: id },
-            sort: 'bookedAt',
-            pageSize: EVERY_TICKET,
-          };
+  ): ResourceRef<readonly Ticket[] | undefined> {
+    return resource({
+      params: eventId,
+      loader: ({ params: eventId }) =>
+        wholeList(
+          (page) =>
+            this.tickets.list({
+              ...page,
+              filters: { eventId },
+              sort: 'bookedAt',
+            }),
+          EVERY_TICKET,
+        ),
     });
   }
 
