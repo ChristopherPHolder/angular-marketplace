@@ -67,7 +67,25 @@ describe(DecisionForm, () => {
     expect(decided).not.toHaveBeenCalled();
   });
 
-  function mountDecision() {
+  it('starts with a reason that is likely', async () => {
+    const { decided } = mountDecision(
+      CHOICES.map((choice) => ({ ...choice, likely: 'pictures' })),
+    );
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Reject' }),
+    );
+    await screen.findByLabelText('What they will read');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Reject' }));
+
+    expect(decided).toHaveBeenCalledExactlyOnceWith({
+      value: 'rejected',
+      reason: 'pictures',
+      words: 'Please add pictures.',
+    });
+  });
+
+  function mountDecision(choices = CHOICES) {
     const decided = vi.fn<(decision: Decision) => void>();
     const asking = signal<string | undefined>(undefined);
     TestBed.configureTestingModule({
@@ -75,7 +93,7 @@ describe(DecisionForm, () => {
     });
     TestBed.createComponent(DecisionForm, {
       bindings: [
-        inputBinding('choices', () => CHOICES),
+        inputBinding('choices', () => choices),
         twoWayBinding('asking', asking),
         outputBinding('decided', decided),
       ],

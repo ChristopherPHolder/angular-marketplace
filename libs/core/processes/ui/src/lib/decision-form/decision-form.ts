@@ -34,6 +34,8 @@ export interface DecisionChoice<Value extends string = string> {
   readonly variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
   /** It needs one of these, and words for the other side. Without, it is done at once. */
   readonly reasons?: readonly DecisionReason[];
+  /** The reason to start with, when something already points to it. */
+  readonly likely?: string;
 }
 
 export interface Decision<Value extends string = string> {
@@ -69,10 +71,7 @@ export class DecisionForm<Value extends string = string> {
       ({ value, reasons }) => value === this.asking() && reasons,
     ),
   );
-  protected readonly reason = linkedSignal<unknown, string>({
-    source: this.asked,
-    computation: () => '',
-  });
+  protected readonly reason = linkedSignal(() => this.asked()?.likely ?? '');
   /** Another reason brings its own words, whatever was written before. */
   protected readonly words = linkedSignal(() => {
     const { words } =
