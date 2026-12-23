@@ -1,0 +1,55 @@
+@if (!known()) {
+  <ds-form-field [label]="'What is it?' | text">
+    <ds-radio
+      appearance="card"
+      orientation="horizontal"
+      [value]="choice().kind"
+      (valueChange)="setKind($event)"
+    >
+      @for (kind of kinds; track kind.value) {
+        <ds-radio-option [value]="kind.value">{{
+          kind.label | text
+        }}</ds-radio-option>
+      }
+    </ds-radio>
+  </ds-form-field>
+  <ds-form-field [label]="'What is it worth?' | text" [note]="currency()">
+    <ds-number-input
+      [min]="worths.from"
+      [max]="worths.to"
+      [step]="100"
+      [value]="choice().worth"
+      [decreaseLabel]="'Less' | text"
+      [increaseLabel]="'More' | text"
+      (valueChange)="setWorth($event)"
+    />
+  </ds-form-field>
+}
+<ds-form-field
+  [label]="'You pay yourself each time' | text"
+  [help]="'The more you carry yourself, the less it costs.' | text"
+>
+  <ds-segmented-control
+    [value]="choice().excess + ''"
+    (valueChange)="setExcess($event)"
+  >
+    @for (excess of excesses; track excess.amount) {
+      <ds-segmented-option [value]="excess.amount + ''">{{
+        excess.amount | amount: 'money'
+      }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+</ds-form-field>
+<ds-form-field
+  [label]="'Damages in the last three years' | text"
+  [help]="'Each of them makes it a little more expensive.' | text"
+>
+  <ds-number-input
+    [min]="0"
+    [max]="mostClaims"
+    [value]="choice().claims"
+    [decreaseLabel]="'Less' | text"
+    [increaseLabel]="'More' | text"
+    (valueChange)="setClaims($event)"
+  />
+</ds-form-field>

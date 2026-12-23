@@ -1,0 +1,32 @@
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+th,
+td {
+  padding: calc(var(--space) * 3);
+  border-block-end: 1px solid var(--color-border);
+  text-align: center;
+}
+
+th:first-child {
+  min-inline-size: 11rem;
+  text-align: start;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+.chosen {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+ds-icon {
+  color: var(--color-success);
+}
+
+.no {
+  color: var(--color-text-muted);
+}

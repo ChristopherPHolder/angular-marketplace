@@ -1,0 +1,34 @@
+<ds-form-field [label]="'If this happens' | text">
+  <select dsSelect [value]="risk()" (valueChange)="setRisk($event)">
+    @for (risk of risks; track risk) {
+      <option [value]="risk">{{ risk | text }}</option>
+    }
+  </select>
+</ds-form-field>
+<div class="cost">
+  <span>{{ 'And it costs' | text }}</span>
+  <output>{{ cost() | amount: 'money' }}</output>
+  <ds-slider
+    [label]="'And it costs' | text"
+    [min]="0"
+    [max]="choice().worth"
+    [step]="step()"
+    [(value)]="cost"
+  />
+</div>
+<div class="bar" aria-hidden="true">
+  <span [style.inline-size.%]="share()"></span>
+</div>
+<dl aria-live="polite">
+  <div>
+    <dt class="pays">{{ 'The insurance pays' | text }}</dt>
+    <dd>{{ payout().pays | amount: 'money' }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'You pay' | text }}</dt>
+    <dd>{{ payout().own | amount: 'money' }}</dd>
+  </div>
+</dl>
+@if (!payout().isCovered) {
+  <p>{{ 'This cover doesn’t pay for that.' | text }}</p>
+}

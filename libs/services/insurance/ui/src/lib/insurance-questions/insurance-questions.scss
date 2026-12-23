@@ -1,0 +1,8 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+
+ds-number-input {
+  max-inline-size: 16rem;
+}

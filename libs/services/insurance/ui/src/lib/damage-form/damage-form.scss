@@ -1,0 +1,14 @@
+form {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 5);
+  max-inline-size: 36rem;
+}
+
+ds-form-field {
+  inline-size: 100%;
+}
+
+p {
+  margin: 0;
+}
