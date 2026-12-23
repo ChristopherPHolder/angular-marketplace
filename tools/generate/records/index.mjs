@@ -1,6 +1,7 @@
 /** Writes `libs/records`: see `groups.mjs`. */
 import { readFileSync } from 'node:fs';
-import { entityOf } from '../entities.mjs';
+import { entityOf } from '../areas/about.mjs';
+import { columnsOf, optionsConstant } from '../areas/fields-view.mjs';
 import { pascal, permissionFor, slug } from '../names.mjs';
 import { GROUPS } from './groups.mjs';
 
@@ -17,398 +18,312 @@ const HOW_IT_APPEARS = [
 
 const constant = (name) => name.replaceAll('-', '_').toUpperCase();
 const quote = (text) => `'${text.replaceAll("'", '’')}'`;
-const lower = (text) => text[0].toLowerCase() + text.slice(1);
 
 function about(name) {
   const entity = entityOf(name);
   const ui = new URL(`entities/${name}/ui/src/`, root);
   const index = readFileSync(new URL('index.ts', ui), 'utf8');
   const has = (view) => index.includes(`/${name}-${view}/`);
-  const source = (view) =>
-    has(view)
-      ? readFileSync(
-          new URL(`lib/${name}-${view}/${name}-${view}.ts`, ui),
-          'utf8',
-        )
-      : '';
+  const inspector = readFileSync(
+    new URL(`lib/${name}-inspector/${name}-inspector.ts`, ui),
+    'utf8',
+  );
   return {
+    entity,
     name,
     has,
     Type: entity.typeName,
     Item: pascal(name),
     item: entity.propertyName,
     many: entity.plural.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()),
+    plural: pascal(entity.plural),
     slug: slug(entity.plural),
-    record: `${name}-record`,
     label: entity.label,
     labelMany: entity.labelMany,
-    words: lower(entity.labelMany),
     sort: entity.sort,
-    hasStatus: Boolean(entity.statuses?.length),
-    moves: source('ways').includes('moved = output'),
-    saves: source('inspector').includes('saved = output'),
+    hasStatus: entity.statuses.length > 0,
+    choices: entity.fields.filter(({ kind }) => kind === 'choice'),
+    saves: inspector.includes('saved = output'),
   };
 }
 
-const component =
-  ({ selector, imports, body, className, note }) =>
-  ({ modules, template, styles }) => ({
-    ts: `${modules}
+/** How to load one kind of thing, and what to call what it says. */
+function dataFile(one) {
+  const { entity, name, Item, item, Type, choices } = one;
+  const statuses = `${constant(name)}_STATUSES`;
+  const model = [
+    Type,
+    `${item}Title`,
+    ...(one.hasStatus ? [statuses] : []),
+    ...choices.map((field) => optionsConstant(entity, field)),
+  ].sort();
+  const columns = columnsOf(entity, 3).map(
+    ({ name: field, label, kind, unit }) =>
+      `{ name: '${field}', label: ${quote(label)}, kind: '${kind}'${unit ? `, measure: '${unit}'` : ''} }`,
+  );
+  return `import { ${Item}Loader, ${Item}Repository } from '@marketplace/entities/${name}/data-access';
+import { ${model.join(', ')} } from '@marketplace/entities/${name}/model';
+import { recordData } from '@marketplace/records/parts/util';
 
-/** ${note} */
-@Component({
-  selector: '${selector}',
-  imports: [${imports.sort().join(', ')}],
-  templateUrl: './${selector.replace('records-', '')}.html',
-  styleUrl: './${selector.replace('records-', '')}.scss',
-})
-export class ${className} {
-  ${body}
+/** How to load ${one.labelMany.toLowerCase()}, and what is worth knowing about each. */
+export const ${item}Data = recordData<${Type}>({
+  loader: ${Item}Loader,
+  repository: ${Item}Repository,
+  label: ${quote(one.label)},
+  failed: ${quote(`We couldn’t load the ${one.labelMany.toLowerCase()}`)},
+  titleOf: ${item}Title,
+  sort: '${one.sort}',${one.hasStatus ? `\n  statuses: ${statuses},` : ''}
+  choices: { ${[
+    ...(one.hasStatus ? [`status: ${statuses}`] : []),
+    ...choices.map(
+      (field) => `${field.name}: ${optionsConstant(entity, field)}`,
+    ),
+  ].join(', ')} },
+  columns: [${columns.join(', ')}],
+});
+`;
 }
-`,
-    html: template,
-    scss: styles,
-  });
 
-function listPage(domain, one, siblings) {
-  const { Item, many, item, name } = one;
-  const address = `records/${domain}/${one.slug}`;
-  const usual = one.has('row') ? 'row' : one.has('card') ? 'card' : undefined;
-  const Usual = usual && `${Item}${pascal(usual)}`;
-  const Loader = `${Item}Loader`;
-  const imports = [
-    'ErrorMessage',
-    'ListEmpty',
-    'ListPages',
-    'ListToolbar',
-    'LoadingState',
-    'MarketLink',
-    'PageHeading',
-    'PageLayout',
-    'Slot',
-    'TextPipe',
-    `${Item}Ways`,
-    Usual ?? `${Item}TitlePipe`,
-    ...(one.hasStatus ? ['ListFilters'] : []),
-    ...(one.moves ? ['Alert'] : []),
-  ];
-  const tables = [
-    'ListEmpty',
-    'ListPages',
-    'ListToolbar',
-    ...(one.hasStatus ? ['ListFilters'] : []),
-  ];
-  return component({
-    selector: `records-${one.slug}-page`,
-    className: `${pascal(one.slug)}Page`,
-    note: `Every record of this kind: ${one.words}.`,
-    imports,
-    body: `${
-      one.moves
-        ? `private readonly repository = inject(${Item}Repository);
-  private readonly permissions = inject(Permissions);
-  protected readonly canManage = computed(() => this.permissions.can('${permissionFor('records', domain, 'manage')}'));
-  protected readonly work = new Attempt('That didn’t work for all of them. Try again in a moment.');
-  `
-        : ''
-    }protected readonly address = injectListAddress({ sort: '${one.sort}', filters: [${one.hasStatus ? "'status'" : ''}] });
-  protected readonly list = inject(${Loader}).list(this.address.request);
-  protected readonly orders = [{ value: '${one.sort}', label: 'Usual order' }];
-  ${one.hasStatus ? `protected readonly fields = [{ name: 'status', label: 'Status', options: ${constant(name)}_STATUSES, isMain: true }];` : ''}
+/** What draws one kind of thing. */
+function viewsFile(one) {
+  const { name, Item, item, many } = one;
+  const row = `${Item}${one.has('row') ? 'Row' : 'Card'}`;
+  const looks = HOW_IT_APPEARS.filter(one.has).map(
+    (view) => `${Item}${pascal(view)}`,
+  );
+  const label = one.hasStatus && one.has('label') ? `${Item}Label` : undefined;
+  const views = [
+    ...new Set([
+      ...[`${Item}Card`, `${Item}Inspector`, `${Item}Ways`, row],
+      ...looks,
+    ]),
+  ].sort();
+  return `import { ${views.join(', ')} } from '@marketplace/entities/${name}/ui';
+import { RecordViews } from '@marketplace/records/parts/util';
 
-  constructor() {
-    describePage(() => ({ title: ${quote(one.labelMany)}, description: ${quote(`Every record of this kind: ${one.words}.`)}, isPrivate: true }));
-  }${
-    one.moves
-      ? `
+/** What draws ${one.labelMany.toLowerCase()}. */
+export const ${item}Views: RecordViews = {
+  input: '${item}',
+  inputs: '${many}',
+  ways: ${Item}Ways,
+  row: ${row},
+  card: ${Item}Card,${label ? `\n  label: ${label},` : ''}
+  inspector: ${Item}Inspector,${one.saves ? '' : '\n  isReadOnly: true,'}
+  looks: [${looks.join(', ')}],
+};
+`;
+}
 
-  protected async move(ids: readonly string[], status: string): Promise<void> {
-    await this.work.run(() => Promise.all(ids.map((id) => this.repository.change(id, { status } as Partial<${one.Type}Draft>))));
-    this.list.reload();
-  }`
-      : ''
-  }`,
-  })({
-    modules: `import { Component, ${one.moves ? 'computed, ' : ''}inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-${
-  one.moves
-    ? `import { Attempt } from '@marketplace/core/errors/util';
-import { Permissions } from '@marketplace/core/permissions/util';
-import { Alert } from '@marketplace/design-system/alert';
-`
-    : ''
-}import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { injectListAddress } from '@marketplace/core/navigation/data-access';
-import { MarketLink } from '@marketplace/core/navigation/ui';
-import { describePage } from '@marketplace/core/seo/data-access';
-import { ${tables.sort().join(', ')} } from '@marketplace/core/tables/ui';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ${[Loader, ...(one.moves ? [`${Item}Repository`] : [])].join(', ')} } from '@marketplace/entities/${name}/data-access';
-${
-  one.hasStatus || one.moves
-    ? `import { ${[...(one.hasStatus ? [`${constant(name)}_STATUSES`] : []), ...(one.moves ? [`${one.Type}Draft`] : [])].join(', ')} } from '@marketplace/entities/${name}/model';
-`
-    : ''
-}import { ${[`${Item}Ways`, Usual ?? `${Item}TitlePipe`].join(', ')} } from '@marketplace/entities/${name}/ui';`,
-    template: `<core-page-layout page="${address}">
-  <ng-template coreSlot="main">
-    <core-page-heading heading="${one.labelMany}" intro="Every record of this kind: ${one.words}." />
-    <nav [attr.aria-label]="'Other records' | text">
-      ${siblings.map((other) => `<a coreMarketLink="records/${domain}/${other.slug}">{{ ${quote(other.labelMany)} | text }}</a>`).join('\n      ')}
-    </nav>
-    <core-list-toolbar
-      searchLabel="Search in ${one.words}"
-      [orders]="orders"
-      [text]="address.text()"
-      [sort]="address.sort()"
-      [total]="list.hasValue() ? list.value().total : undefined"
-      (textChange)="address.show({ text: $event })"
-      (sortChange)="address.show({ sort: $event })"
-    />
-    ${one.hasStatus ? `<core-list-filters [fields]="fields" [filters]="address.filters()" (filtersChange)="address.show($event)" />` : ''}
-    @if (list.hasValue()) {
-      @let found = list.value();
-      @if (found.items.length) {
-        ${
-          one.moves
-            ? `@if (work.problem(); as problem) {
-          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-        }`
-            : ''
-        }
-        <entity-${name}-ways [${many}]="found.items" link="${address}"${one.moves ? ' [editable]="canManage()" (moved)="move($event.ids, $event.status)"' : ''}>
-          <ul>
-            @for (one of found.items; track one.id) {
-              <li>
-                ${usual ? `<entity-${name}-${usual} [${item}]="one" [link]="'${address}/' + one.id" />` : `<a [coreMarketLink]="'${address}/' + one.id">{{ one | ${item}Title }}</a>`}
-              </li>
-            }
-          </ul>
-        </entity-${name}-ways>
-        <core-list-pages [count]="address.pageCount(found.total)" [page]="address.page()" (pageChange)="address.show({ page: $event })" />
-      } @else {
-        <core-list-empty
-          heading="Nothing here yet"
-          hint="Records show up here by themselves."
-          [isNarrowed]="address.isNarrowed()"
-          (cleared)="address.clear()"
-        />
+const lazily = (all, suffix) =>
+  all
+    .map(
+      (one) =>
+        `'${one.name}': async () => (await import('./${one.name}')).${one.item}${suffix}`,
+    )
+    .join(',\n  ');
+
+const allData = (
+  all,
+) => `import { RecordData } from '@marketplace/records/parts/util';
+
+/** Every kind of record, by its name. Each is loaded once somebody asks for it. */
+const RECORD_DATA: Readonly<Record<string, () => Promise<RecordData>>> = {
+  ${lazily(all, 'Data')},
+};
+
+/** What to choose from where somebody says which kind. */
+export const KIND_LABELS = {
+  ${all.map((one) => `'${one.name}': ${quote(one.labelMany)}`).join(',\n  ')},
+};
+
+export async function loadRecordData(kind: string): Promise<RecordData> {
+  const load = RECORD_DATA[kind];
+  if (!load) throw new Error(\`There is no kind of record "\${kind}"\`);
+  return load();
+}
+`;
+
+const allViews = (
+  all,
+) => `import { RecordViews } from '@marketplace/records/parts/util';
+
+/** What draws every kind of record, by its name. Loaded once somebody asks for it. */
+const RECORD_VIEWS: Readonly<Record<string, () => Promise<RecordViews>>> = {
+  ${lazily(all, 'Views')},
+};
+
+export async function loadRecordViews(kind: string): Promise<RecordViews> {
+  const load = RECORD_VIEWS[kind];
+  if (!load) throw new Error(\`There is no kind of record "\${kind}"\`);
+  return load();
+}
+`;
+
+const dataSpec = `import { KIND_LABELS, loadRecordData } from './record-data';
+
+describe(loadRecordData, () => {
+  it.each(Object.keys(KIND_LABELS))('knows the words behind every choice in the columns of %s', async (kind) => {
+    const { columns, choices } = await loadRecordData(kind);
+
+    for (const { name, kind: written } of columns) {
+      if (written === 'choice' || written === 'status') {
+        expect(choices[name]?.length).toBeGreaterThan(0);
       }
-    } @else if (list.error()) {
-      <core-error-message message="We couldn’t load the records" (retry)="list.reload()" />
-    } @else {
-      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
     }
-  </ng-template>
-</core-page-layout>
-`,
-    styles: `nav { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 3); margin-block-end: calc(var(--space) * 3); }
-a { color: var(--color-primary); }
-ul { display: grid; gap: calc(var(--space) * 2); margin: 0; padding: 0; list-style: none; }
-`,
   });
-}
 
-function recordPage(domain, one) {
-  const { Item, item, name } = one;
-  const address = `records/${domain}/${one.slug}`;
-  const views = HOW_IT_APPEARS.filter(one.has);
-  const Views = views.map((view) => `${Item}${pascal(view)}`);
-  const imports = [
-    'ErrorMessage',
-    'LoadingState',
-    'MarketLink',
-    'PageHeading',
-    'PageLayout',
-    'Slot',
-    'TextPipe',
-    `${Item}Inspector`,
-    `${Item}TitlePipe`,
-    ...Views,
-    ...(one.saves ? ['Alert'] : []),
-  ];
-  return component({
-    selector: `records-${one.record}-page`,
-    className: `${pascal(one.record)}Page`,
-    note: `One record: ${lower(one.label)}, the way it looks across the market.`,
-    imports,
-    body: `private readonly params = toSignal(inject(ActivatedRoute).paramMap, { requireSync: true });
-  protected readonly id = computed(() => this.params().get('id') ?? '');
-  ${
-    one.saves
-      ? `private readonly repository = inject(${Item}Repository);
-  private readonly permissions = inject(Permissions);
-  protected readonly canManage = computed(() => this.permissions.can('${permissionFor('records', domain, 'manage')}'));
-  protected readonly work = new Attempt('That wasn’t saved. Try again in a moment.');
-  `
-      : ''
-  }protected readonly record = inject(${Item}Loader).one(() => this.id());
+  it('says when there is no such kind', async () => {
+    await expect(loadRecordData('spaceship')).rejects.toThrow('spaceship');
+  });
+});
+`;
 
-  constructor() {
-    describePage(() => ({ title: ${quote(one.label)}, description: ${quote(`One record: ${lower(one.label)}.`)}, isPrivate: true }));
-  }${
-    one.saves
-      ? `
+const viewsSpec = (
+  all,
+) => `import { Type, reflectComponentType } from '@angular/core';
+import { loadRecordViews } from './record-views';
 
-  protected async save(changes: Partial<${one.Type}>): Promise<void> {
-    await this.work.run(() => this.repository.change(this.id(), changes as Partial<${one.Type}Draft>));
-    this.record.reload();
-  }`
-      : ''
-  }`,
-  })({
-    modules: `import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-${
-  one.saves
-    ? `import { Attempt } from '@marketplace/core/errors/util';
-import { Permissions } from '@marketplace/core/permissions/util';
-import { Alert } from '@marketplace/design-system/alert';
-`
-    : ''
-}import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
-import { MarketLink } from '@marketplace/core/navigation/ui';
-import { describePage } from '@marketplace/core/seo/data-access';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ${[`${Item}Loader`, ...(one.saves ? [`${Item}Repository`] : [])].join(', ')} } from '@marketplace/entities/${name}/data-access';
-${
-  one.saves
-    ? `import { ${one.Type}, ${one.Type}Draft } from '@marketplace/entities/${name}/model';
-`
-    : ''
-}import { ${[`${Item}Inspector`, `${Item}TitlePipe`, ...Views].sort().join(', ')} } from '@marketplace/entities/${name}/ui';`,
-    template: `<core-page-layout page="records/${domain}/${one.record}">
-  <ng-template coreSlot="main">
-    <a coreMarketLink="${address}">{{ ${quote(one.labelMany)} | text }}</a>
-    @if (record.hasValue() && record.value(); as shown) {
-      <core-page-heading [heading]="shown | ${item}Title" intro="${one.label}" />
-      ${
-        one.saves
-          ? `@if (work.problem(); as problem) {
-        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-      }`
-          : ''
-      }
-      <entity-${name}-inspector [${item}]="shown"${one.saves ? ' [editable]="canManage()" (saved)="save($event)"' : ''} />
-      <h2>{{ 'How it appears' | text }}</h2>
-      <div>
-        ${views.map((view) => `<entity-${name}-${view} [${item}]="shown" />`).join('\n        ')}
-      </div>
-    } @else if (record.error()) {
-      <core-error-message message="We couldn’t load this record" (retry)="record.reload()" />
-    } @else {
-      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+describe(loadRecordViews, () => {
+  it.each([${all.map((one) => `'${one.name}'`).join(', ')}])('names the inputs of %s as its views do', async (kind) => {
+    const { ways, row, card, inspector, looks, input, inputs } = await loadRecordViews(kind);
+    const inputsOf = (view: Type<unknown>) =>
+      reflectComponentType(view)?.inputs.map(({ templateName }) => templateName);
+
+    expect(inputsOf(ways)).toContain(inputs);
+    expect(inputsOf(inspector)).toContain(input);
+    for (const view of [row, card]) {
+      expect(inputsOf(view)).toEqual(expect.arrayContaining([input, 'link']));
     }
-  </ng-template>
-</core-page-layout>
-`,
-    styles: `a { color: var(--color-primary); }
-h2 { font: 600 1.125rem / 1.3 var(--font-heading); }
-div { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); align-items: start; gap: calc(var(--space) * 3); }
-`,
+    for (const view of looks) expect(inputsOf(view)).toContain(input);
   });
-}
 
-function routes(domain, all) {
-  const permission = permissionFor('records', domain);
-  const load = (page) =>
-    `(await import('@marketplace/records/${domain}/feature-${page}')).${pascal(page)}Page`;
-  const route = (path, page, title) => `{
-        path: '${path}',
-        title: ${quote(title)},
-        resolve: { page: pageLayout('records/${domain}/${page}') },
-        loadComponent: async () => ${load(page)},
-      }`;
-  return `import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+  it('says when there is no such kind', async () => {
+    await expect(loadRecordViews('spaceship')).rejects.toThrow('spaceship');
+  });
+});
+`;
+
+const group = (domain, all) => `{
+  domain: '${domain}',
+  entries: [
+    ${all
+      .map(
+        (one) => `{
+      kind: '${one.name}',
+      path: '${one.slug}',
+      page: '${one.name}-record',
+      label: ${quote(one.label)},
+      labelMany: ${quote(one.labelMany)},
+    }`,
+      )
+      .join(',\n    ')},
+  ],
+}`;
+
+const routes = (domain, all) => `import { Routes } from '@angular/router';
+import { recordRoutes } from '@marketplace/records/parts/feature-record';
 
 /**
  * ${GROUPS[domain][0]}: the records of the market.
- * Only for people with \`${permission}\`.
+ * Only for people with \`${permissionFor('records', domain)}\`.
  */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('${permission}')],
-    children: [
-      { path: '', pathMatch: 'full', redirectTo: '${all[0].slug}' },
-      ${all.flatMap((one) => [route(one.slug, one.slug, one.labelMany), route(`${one.slug}/:id`, one.record, one.label)]).join(',\n      ')},
-    ],
-  },
-];
+export const routes: Routes = recordRoutes(${group(domain, all)});
 `;
-}
 
-const pageSpec = (
-  one,
-  page,
-  isRecord,
-) => `import { TestBed } from '@angular/core/testing';
-${isRecord ? "import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';" : "import { provideRouter } from '@angular/router';"}
+/** Opens the list and the record page of every kind, the way people do. */
+const routesSpec = (
+  domain,
+  all,
+) => `import { EnvironmentProviders } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
-${isRecord ? "import { of } from 'rxjs';\n" : ''}import { provideNoLayouts } from '@marketplace/core/layout/testing';\nimport { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
-import { ${one.item}Title } from '@marketplace/entities/${one.name}/model';
-import { ${one.item}Mother, provide${one.Type}RepositoryFake, ${one.Type}RepositoryFake } from '@marketplace/entities/${one.name}/testing';
-import { ${pascal(page)}Page } from './${page}-page';
-
-describe(${pascal(page)}Page, () => {
-  it('shows ${isRecord ? 'the record of the address' : 'what there is'}', async () => {
-    const one = ${one.item}Mother.build();
-    TestBed.configureTestingModule({ providers: [provide${one.Type}RepositoryFake(), provideNoLayouts(), provideWidgetRegistryFake(), provideRouter([])${isRecord ? ', { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: one.id })) } }' : ''}] });
-    TestBed.inject(${one.Type}RepositoryFake).set${one.Item === 'Person' ? 'Users' : pascal(entityOf(one.name).plural)}([one]);
-    TestBed.createComponent(${pascal(page)}Page);
-
-    expect((await screen.findAllByText(${one.item}Title(one))).length).toBeGreaterThan(0);
-  });
-});
-`;
-
-const routesSpec = (domain, all) => `import { routes } from './routes';
+import { provideErrorReporting } from '@marketplace/core/errors/data-access';
+import { provideLayouts } from '@marketplace/core/layout/data-access';
+import { providePermissionsFake } from '@marketplace/core/permissions/testing';
+import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
+${all
+  .map(
+    (
+      one,
+    ) => `import { ${one.item}Title } from '@marketplace/entities/${one.name}/model';
+import { ${one.item}Mother, provide${one.Type}RepositoryFake, ${one.Type}RepositoryFake } from '@marketplace/entities/${one.name}/testing';`,
+  )
+  .join('\n')}
+import { routes } from './routes';
 
 describe('routes of records/${domain}', () => {
-  it('has a list and a record page for each kind of thing', () => {
-    expect(routes[0].children?.map(({ path }) => path)).toEqual([
-      '',
-      ${all.flatMap((one) => [`'${one.slug}'`, `'${one.slug}/:id'`]).join(',\n      ')},
-    ]);
-  });
+  ${all
+    .map(
+      (one) => `it('list ${one.slug} and open one of them', async () => {
+    const one = ${one.item}Mother.build();
+    const harness = await openMarket(provide${one.Type}RepositoryFake());
+    TestBed.inject(${one.Type}RepositoryFake).set${one.Item === 'Person' ? 'Users' : one.plural}([one]);
+
+    await harness.navigateByUrl('/${one.slug}');
+    expect((await screen.findAllByText(${one.item}Title(one))).length).toBeGreaterThan(0);
+
+    await harness.navigateByUrl(\`/${one.slug}/\${one.id}\`);
+    // Some of its views have a heading of their own.
+    expect((await screen.findAllByRole('heading', { level: 1, name: ${one.item}Title(one) })).length).toBeGreaterThan(0);
+  });`,
+    )
+    .join('\n\n  ')}
+
+  function openMarket(fake: EnvironmentProviders) {
+    TestBed.configureTestingModule({
+      providers: [
+        fake,
+        providePermissionsFake('${permissionFor('records', domain)}', '${permissionFor('records', domain, 'manage')}'),
+        provideErrorReporting(),
+        provideLayouts([]),
+        provideWidgetRegistryFake(),
+        provideRouter(routes),
+      ],
+    });
+    return RouterTestingHarness.create();
+  }
 });
 `;
+
+const everyKind = () =>
+  Object.values(GROUPS).flatMap(([, names]) => names.split(' ').map(about));
+
+const FILES = {
+  'records/kinds/data-access': () => {
+    const all = everyKind();
+    return {
+      'index.ts': "export * from './lib/record-data';\n",
+      'lib/record-data.ts': allData(all),
+      'lib/record-data.spec.ts': dataSpec,
+      ...Object.fromEntries(
+        all.map((one) => [`lib/${one.name}.ts`, dataFile(one)]),
+      ),
+    };
+  },
+  'records/kinds/ui': () => {
+    const all = everyKind();
+    return {
+      'index.ts': "export * from './lib/record-views';\n",
+      'lib/record-views.ts': allViews(all),
+      'lib/record-views.spec.ts': viewsSpec(all),
+      ...Object.fromEntries(
+        all.map((one) => [`lib/${one.name}.ts`, viewsFile(one)]),
+      ),
+    };
+  },
+};
 
 /** @returns paths in `src` → code */
 export function filesFor({ path }) {
-  const [, domain, kind] = path.split('/');
-  if (!kind) return undefined;
+  if (FILES[path]) return FILES[path]();
+  const [, domain, library] = path.split('/');
+  if (library !== 'feature-shell' || !GROUPS[domain]) return undefined;
   const all = GROUPS[domain][1].split(' ').map(about);
-  if (kind === 'feature-shell') {
-    return {
-      'index.ts': "export * from './lib/routes';\n",
-      'lib/routes.ts': routes(domain, all),
-      'lib/routes.spec.ts': routesSpec(domain, all),
-    };
-  }
-  const page = kind.replace('feature-', '');
-  const listed = all.find((one) => one.slug === page);
-  const one = listed ?? all.find((each) => each.record === page);
-  const code = listed
-    ? listPage(
-        domain,
-        one,
-        all.filter((other) => other !== one),
-      )
-    : recordPage(domain, one);
-  const file = `lib/${page}-page/${page}-page`;
   return {
-    'index.ts': `export * from './${file}';\n`,
-    [`${file}.ts`]: code.ts,
-    [`${file}.html`]: code.html,
-    [`${file}.scss`]: code.scss,
-    [`${file}.spec.ts`]: pageSpec(one, page, !listed),
+    'index.ts': "export * from './lib/routes';\n",
+    'lib/routes.ts': routes(domain, all),
+    'lib/routes.spec.ts': routesSpec(domain, all),
   };
 }

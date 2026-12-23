@@ -10260,7 +10260,6 @@
       "purpose": "Look up any record of the market",
       "core": [],
       "records": true,
-      "split": true,
       "domains": [
         {
           "name": "people",
@@ -10280,6 +10279,7 @@
             "roles",
             "role record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10315,6 +10315,7 @@
             "catalogs",
             "catalog record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10356,6 +10357,7 @@
             "rate cards",
             "rate card record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10393,6 +10395,7 @@
             "reports",
             "report record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10431,6 +10434,7 @@
             "assets",
             "asset record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10469,6 +10473,7 @@
             "repairs",
             "repair record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10510,6 +10515,7 @@
             "plans",
             "plan record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10549,6 +10555,7 @@
             "goals",
             "goal record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10590,6 +10597,7 @@
             "documents",
             "document record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10629,6 +10637,7 @@
             "form answers",
             "form answer record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10674,6 +10683,7 @@
             "releases",
             "release record"
           ],
+          "sharesPages": true,
           "widgets": [],
           "uses": [],
           "entities": [
@@ -10692,6 +10702,14 @@
             "release"
           ],
           "asks": false
+        },
+        {
+          "name": "explorer",
+          "pages": [],
+          "uses": [],
+          "entities": [],
+          "asks": false,
+          "widgets": ["record list", "record breakdown"]
         }
       ],
       "access": "permission",
