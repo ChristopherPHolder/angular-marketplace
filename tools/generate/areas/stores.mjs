@@ -41,6 +41,9 @@ export function dataAccessFiles(at) {
 }
 
 export const many = (entity) => camel(entity.plural.replaceAll('-', ' '));
+/** `market` is the market a store works in. */
+export const readerOf = ({ variable }) =>
+  variable === 'market' ? 'oneMarket' : variable;
 const lower = (label) => label[0].toLowerCase() + label.slice(1);
 export const nameMany = (entity) => lower(entity.labelMany);
 export const nameOne = (entity) => lower(entity.label);
@@ -220,7 +223,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     });
   }
 
-  ${entity.variable}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
+  ${readerOf(entity)}(id: () => string | undefined): ResourceRef<${entity.typeName} | undefined> {
     return this.${many(entity)}Loader.one(id);
   }`);
     // A market may choose what a block shows, one by one.

@@ -13,7 +13,7 @@ import {
 } from './facts-view.mjs';
 import { optionConstants, optionsConstant } from './fields-view.mjs';
 import { component, isPrivate, spec, titleOf } from './pages.mjs';
-import { many, nameMany, nameOne } from './stores.mjs';
+import { many, nameMany, nameOne, readerOf } from './stores.mjs';
 import { VERBS } from './topics.mjs';
 import { happyPath, hasWay } from './usual-way.mjs';
 
@@ -210,7 +210,7 @@ function pagePart({
       : undefined;
   const call = isMain
     ? 'this.store.one(this.id)'
-    : `this.store.${variable}(this.id)`;
+    : `this.store.${readerOf(entity)}(this.id)`;
   const field = entity.fields.find(({ kind }) => kind === 'long-text');
   const relatedCall = related === domain.main ? 'list' : many(related);
   const picture = pictureField(entity);
