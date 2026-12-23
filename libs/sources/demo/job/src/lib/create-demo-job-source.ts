@@ -37,7 +37,7 @@ export function createDemoJobSource(
     label: 'job',
     table,
     select: selectJobs,
-    begin: (draft, id) => ({ status: 'draft', applicants: 0, ...draft, id }),
+    begin: (draft, id) => ({ status: 'draft', ...draft, id }),
     settle,
 
     canBecome: canJobBecome,

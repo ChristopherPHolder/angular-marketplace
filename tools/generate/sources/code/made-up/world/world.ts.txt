@@ -221,7 +221,7 @@ const COMPANIES = [
 ];
 
 const idOf = (number: number) => `demo:${number}`;
-const count = <T,>(length: number, make: (number: number) => T): readonly T[] =>
+const count = <T>(length: number, make: (number: number) => T): readonly T[] =>
   Array.from({ length }, (_, index) => make(index + 1));
 /** Every one gets a name of its own: a second "Welcome" is "Welcome 2". */
 const numbered = (names: readonly string[], number: number) => {
