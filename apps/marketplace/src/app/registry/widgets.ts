@@ -222,6 +222,13 @@ export const widgets: readonly WidgetDefinition[] = [
         'combination-check',
         'code-lookup',
       ],
+      sizes: [
+        'size-table',
+        'size-converter',
+        'size-finder',
+        'how-it-fits',
+        'compare-with-mine',
+      ],
     },
     () => import('./widgets/product').then((m) => m.loads),
   ),

@@ -90,4 +90,24 @@ export const loads: WidgetLoads = {
     import('@marketplace/product/compatibility/widget-code-lookup').then(
       (m) => m.CodeLookupWidget,
     ),
+  'sizes/size-table': () =>
+    import('@marketplace/product/sizes/widget-size-table').then(
+      (m) => m.SizeTableWidget,
+    ),
+  'sizes/size-converter': () =>
+    import('@marketplace/product/sizes/widget-size-converter').then(
+      (m) => m.SizeConverterWidget,
+    ),
+  'sizes/size-finder': () =>
+    import('@marketplace/product/sizes/widget-size-finder').then(
+      (m) => m.SizeFinderWidget,
+    ),
+  'sizes/how-it-fits': () =>
+    import('@marketplace/product/sizes/widget-how-it-fits').then(
+      (m) => m.HowItFitsWidget,
+    ),
+  'sizes/compare-with-mine': () =>
+    import('@marketplace/product/sizes/widget-compare-with-mine').then(
+      (m) => m.CompareWithMineWidget,
+    ),
 };

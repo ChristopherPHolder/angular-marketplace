@@ -193,6 +193,26 @@ export const widgetSettings: Readonly<
     import('@marketplace/product/compatibility/widget-code-lookup').then(
       (m) => m.codeLookupSettings,
     ),
+  'product/sizes/size-table': () =>
+    import('@marketplace/product/sizes/widget-size-table').then(
+      (m) => m.sizeTableSettings,
+    ),
+  'product/sizes/size-converter': () =>
+    import('@marketplace/product/sizes/widget-size-converter').then(
+      (m) => m.sizeConverterSettings,
+    ),
+  'product/sizes/size-finder': () =>
+    import('@marketplace/product/sizes/widget-size-finder').then(
+      (m) => m.sizeFinderSettings,
+    ),
+  'product/sizes/how-it-fits': () =>
+    import('@marketplace/product/sizes/widget-how-it-fits').then(
+      (m) => m.howItFitsSettings,
+    ),
+  'product/sizes/compare-with-mine': () =>
+    import('@marketplace/product/sizes/widget-compare-with-mine').then(
+      (m) => m.compareWithMineSettings,
+    ),
   'content/media/media-picker': () =>
     import('@marketplace/content/media/widget-media-picker').then(
       (m) => m.mediaPickerSettings,

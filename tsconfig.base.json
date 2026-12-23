@@ -2965,6 +2965,37 @@
       "@marketplace/product/scales/widget-wear-meter": [
         "./libs/product/scales/widget-wear-meter/src/index.ts"
       ],
+      "@marketplace/product/sizes/data-access": [
+        "./libs/product/sizes/data-access/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-find-my-size": [
+        "./libs/product/sizes/feature-find-my-size/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-my-sizes": [
+        "./libs/product/sizes/feature-my-sizes/src/index.ts"
+      ],
+      "@marketplace/product/sizes/feature-shell": [
+        "./libs/product/sizes/feature-shell/src/index.ts"
+      ],
+      "@marketplace/product/sizes/ui": ["./libs/product/sizes/ui/src/index.ts"],
+      "@marketplace/product/sizes/util": [
+        "./libs/product/sizes/util/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-compare-with-mine": [
+        "./libs/product/sizes/widget-compare-with-mine/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-how-it-fits": [
+        "./libs/product/sizes/widget-how-it-fits/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-converter": [
+        "./libs/product/sizes/widget-size-converter/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-finder": [
+        "./libs/product/sizes/widget-size-finder/src/index.ts"
+      ],
+      "@marketplace/product/sizes/widget-size-table": [
+        "./libs/product/sizes/widget-size-table/src/index.ts"
+      ],
       "@marketplace/purchase/auctions/data-access": [
         "./libs/purchase/auctions/data-access/src/index.ts"
       ],

@@ -27,4 +27,10 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'sizes',
+    canMatch: [moduleGuard('product/sizes')],
+    loadChildren: () =>
+      import('@marketplace/product/sizes/feature-shell').then((m) => m.routes),
+  },
 ];
