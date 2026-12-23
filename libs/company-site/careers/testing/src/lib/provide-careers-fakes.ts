@@ -1,7 +1,6 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { provideJobApplicationRepositoryFake } from '@marketplace/entities/job-application/testing';
 import type { Job } from '@marketplace/entities/job/model';
 import {
   jobMother,
@@ -14,7 +13,6 @@ export function provideCareersFakes(): EnvironmentProviders {
     provideMarket({ name: 'Tidewater' }),
     provideRouter([]),
     provideJobRepositoryFake(),
-    provideJobApplicationRepositoryFake(),
   ]);
 }
 

@@ -27,11 +27,6 @@ export const JOB = {
   slots: { main: stacked('job-description', 'how-we-hire', 'jobs-like-this') },
 };
 
-export const APPLY = {
-  template: 'story',
-  slots: { main: stacked('application-form') },
-};
-
 export const LIFE_AT_THE_COMPANY = storyOf({
   opening: {
     heading: 'Look over our shoulders',

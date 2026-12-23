@@ -5,7 +5,6 @@
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@marketplace/core/configuration/testing": "0.0.1",
-    "@marketplace/entities/job-application/testing": "0.0.1",
     "@marketplace/entities/job/model": "0.0.1",
     "@marketplace/entities/job/testing": "0.0.1"
   },

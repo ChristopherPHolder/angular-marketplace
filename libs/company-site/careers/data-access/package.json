@@ -5,10 +5,7 @@
     "@angular/core": "^22.3.0",
     "@marketplace/company-site/careers/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
-    "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/seo/data-access": "0.0.1",
-    "@marketplace/entities/job-application/data-access": "0.0.1",
-    "@marketplace/entities/job-application/model": "0.0.1",
     "@marketplace/entities/job/data-access": "0.0.1",
     "@marketplace/entities/job/model": "0.0.1"
   },

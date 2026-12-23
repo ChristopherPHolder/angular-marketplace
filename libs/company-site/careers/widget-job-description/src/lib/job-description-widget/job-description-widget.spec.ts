@@ -11,16 +11,17 @@ import { JobRepositoryFake } from '@marketplace/entities/job/testing';
 import { JobDescriptionWidget } from './job-description-widget';
 
 describe(JobDescriptionWidget, () => {
-  it('says what the job is, and leads to the form', async () => {
+  it('says what the job is, and how to apply', async () => {
     mountJob({ title: 'Bookkeeper', tasks: ['Close the month'] });
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Bookkeeper' }),
     ).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('Close the month')).toBeInstanceOf(HTMLElement);
-    expect(
-      screen.getByRole('link', { name: 'Apply for this job' }),
-    ).toHaveProperty('pathname', '/company-site/careers/apply/demo:1');
+    expect(screen.getByRole('link', { name: 'Apply by email' })).toHaveProperty(
+      'href',
+      'mailto:jobs@mail.invalid?subject=Bookkeeper',
+    );
     expect(TestBed.inject(Title).getTitle()).toContain('Bookkeeper');
   });
 
@@ -30,9 +31,16 @@ describe(JobDescriptionWidget, () => {
     expect(
       await screen.findByText(/Nobody can apply for this job any more/),
     ).toBeInstanceOf(HTMLElement);
-    expect(
-      screen.queryByRole('link', { name: 'Apply for this job' }),
-    ).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Apply by email' })).toBeNull();
+  });
+
+  it('only says what to do where a market takes no emails', async () => {
+    mountJob({}, { applyTo: '', applyHint: 'Come by on a Tuesday.' });
+
+    expect(await screen.findByText('Come by on a Tuesday.')).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(screen.queryByRole('link', { name: 'Apply by email' })).toBeNull();
   });
 
   it('keeps to itself who decides where a market wants that', async () => {

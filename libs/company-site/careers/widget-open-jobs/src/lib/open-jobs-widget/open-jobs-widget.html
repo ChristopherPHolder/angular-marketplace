@@ -101,9 +101,8 @@
                     {{ job.city }} · {{ job.workplace | choice: workplaces }}
                   </p>
                   <p>
-                    {{ job.kind | choice: kinds }} · {{ job.payFrom | money }}–{{
-                      job.payTo | money
-                    }}
+                    {{ job.kind | choice: kinds }} ·
+                    {{ job.payFrom | money }}–{{ job.payTo | money }}
                   </p>
                   @switch (job.daysLeft) {
                     @case (undefined) {}

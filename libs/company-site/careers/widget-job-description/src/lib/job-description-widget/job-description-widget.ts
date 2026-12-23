@@ -18,6 +18,7 @@ import {
   JOB_LEVEL_OPTIONS,
   JOB_TEAM_OPTIONS,
   JOB_WORKPLACE_OPTIONS,
+  Job,
   isJobTaking,
 } from '@marketplace/entities/job/model';
 import { JobHighlight } from '@marketplace/entities/job/ui';
@@ -67,5 +68,10 @@ export class JobDescriptionWidget {
 
   constructor() {
     this.careers.describe(this.loaded);
+  }
+
+  /** Whoever reads it knows which job it is about. */
+  protected emailFor({ title }: Job): string {
+    return `mailto:${this.options.applyTo}?subject=${encodeURIComponent(title)}`;
   }
 }

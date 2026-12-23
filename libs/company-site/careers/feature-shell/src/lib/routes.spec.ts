@@ -18,7 +18,6 @@ describe('routes of company-site/careers', () => {
     expect(Object.fromEntries(pages)).toEqual({
       '': 'company-site-page',
       'job/:id': 'company-site-page',
-      'apply/:id': 'company-site-page',
       'life-at-the-company': 'company-site-page',
     });
   });
