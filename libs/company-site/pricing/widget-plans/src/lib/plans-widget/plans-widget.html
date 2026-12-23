@@ -51,7 +51,10 @@
           wide
           [variant]="plan.isBest ? 'primary' : 'secondary'"
           [coreMarketLink]="options.startPath"
-          >{{ options.startLabel | companyText: { plan: plan.name } }}</a
+          >{{
+            options.startLabel
+              | companyText: { plan: (plan.name | companyText) }
+          }}</a
         >
       </li>
     }
