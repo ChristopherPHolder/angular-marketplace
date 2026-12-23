@@ -1,0 +1,115 @@
+<core-page-layout page="automation/workflows/workflow-versions"
+  ><ng-template coreSlot="main">
+    <a class="back" [coreMarketLink]="'automation/workflows/' + id()"
+      ><ds-icon name="arrow-left" />{{ 'Back to the workflow' | text }}</a
+    >
+    @if (workflow.hasValue()) {
+      <core-page-heading
+        [heading]="workflow.value().name"
+        intro="Every version that ran, and what was different about it."
+      />
+      @if (bringingBack.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (version(); as shown) {
+        <div class="work">
+          <ol [attr.aria-label]="'Versions' | text">
+            @for (one of versions(); track one.number) {
+              <li>
+                <button
+                  type="button"
+                  [attr.aria-pressed]="one.number === shown.number"
+                  (click)="chosen.set(one.number)"
+                >
+                  <strong
+                    >{{ 'Version {number}' | text: { number: one.number } }}
+                    @if (one.number === workflow.value().version) {
+                      <ds-badge size="small" tone="success">{{
+                        'Runs now' | text
+                      }}</ds-badge>
+                    }
+                  </strong>
+                  <span>{{ one.note }}</span>
+                  <small
+                    >{{ one.publishedByName }},
+                    {{ one.publishedAt | date }}</small
+                  >
+                </button>
+              </li>
+            }
+          </ol>
+          <section>
+            <h2>
+              {{ 'New in version {number}' | text: { number: shown.number } }}
+            </h2>
+            <ul>
+              @for (change of changes(); track change.id) {
+                <li>
+                  <ds-badge size="small">{{ change.kind | text }}</ds-badge>
+                  <strong>{{ change.title | text }}</strong>
+                  @if (change.settings.length) {
+                    <dl>
+                      @for (setting of change.settings; track setting.label) {
+                        <div>
+                          <dt>{{ setting.label | text }}</dt>
+                          <dd>
+                            @if (setting.before !== undefined) {
+                              <del>{{ setting.before | text }}</del>
+                            }
+                            @if (setting.after !== undefined) {
+                              <ins>{{ setting.after | text }}</ins>
+                            }
+                            @if (
+                              setting.before === undefined &&
+                              setting.after === undefined
+                            ) {
+                              {{ 'Changed' | text }}
+                            }
+                          </dd>
+                        </div>
+                      }
+                    </dl>
+                  }
+                </li>
+              } @empty {
+                <li>
+                  {{ 'It does the same as the version before.' | text }}
+                </li>
+              }
+            </ul>
+            @if (canManage()) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                [loading]="bringingBack.isBusy()"
+                (click)="bringBack(shown)"
+              >
+                {{ 'Go on from this version' | text }}
+              </button>
+            }
+            <automation-flow-canvas
+              [flow]="flow()"
+              [label]="
+                'The steps of version {number}' | text: { number: shown.number }
+              "
+            />
+          </section>
+        </div>
+      } @else {
+        <p>
+          {{
+            'It was never published. As soon as it is, every version stays here.'
+              | text
+          }}
+        </p>
+      }
+    } @else if (workflow.error()) {
+      <core-error-message
+        message="We can’t show this workflow right now."
+        (retry)="workflow.reload()"
+      />
+    } @else {
+      <core-items-skeleton [count]="4" [heights]="['88px']" />
+    }</ng-template
+></core-page-layout>
