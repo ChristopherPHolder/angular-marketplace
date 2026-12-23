@@ -7,7 +7,7 @@ import { LiveHub } from './live/live-hub';
 import { liveRoutes } from './live/live-routes';
 import { tellPeople } from './live/tell-people';
 import { mapRoutes } from './maps/map-routes';
-import { MarketDefinition } from './markets/market-definition';
+import { MarketDefinition } from '@marketplace/server/markets';
 import { marketListRoutes } from './markets/market-list-routes';
 import { marketRoutes } from './markets/market-routes';
 import { OpenMarket, SourcesFor, openMarket } from './markets/open-market';

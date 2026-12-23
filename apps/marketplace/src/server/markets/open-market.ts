@@ -9,7 +9,7 @@ import { AuditLog } from '../audit/audit-log';
 import { MarketData } from '../data/market-data';
 import { History } from '../history/history';
 import { MarketVersions } from '../versions/market-versions';
-import { MarketDefinition } from './market-definition';
+import { MarketDefinition } from '@marketplace/server/markets';
 
 /** Makes the adapters of one market. Each of them knows its currency and catalog. */
 export type SourcesFor = (

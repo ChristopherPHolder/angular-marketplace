@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { problemsOf } from '../../testing/configuration-problems';
-import { optionProblemsOf } from '../../testing/option-problems';
-import { readPlan } from '../../testing/plan';
-import * as presets from './index';
+import { problemsOf } from '../testing/configuration-problems';
+import { optionProblemsOf } from '../testing/option-problems';
+import { readPlan } from '../testing/plan';
+import { presets } from '@marketplace/server/markets';
 
 const ALL = Object.values(presets);
 

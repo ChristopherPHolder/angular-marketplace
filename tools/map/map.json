@@ -6029,6 +6029,12 @@
       "core": ["configuration", "localization"]
     },
     {
+      "name": "markets",
+      "purpose": "The demo markets, the presets they start from, and what both are made of",
+      "uses": [],
+      "core": ["configuration", "sources"]
+    },
+    {
       "name": "testing",
       "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
       "uses": ["http", "session", "plugins"],
