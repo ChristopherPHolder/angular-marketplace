@@ -41,7 +41,9 @@ describe(MyPolicyPage, () => {
       screen.getByLabelText('About what does it cost?'),
       '600',
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Report it' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Report the damage' }),
+    );
 
     const paid = await screen.findByText('We pay');
     expect(paid.closest('ds-list-item')?.textContent).toContain('€450');

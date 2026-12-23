@@ -20,7 +20,9 @@ describe(DamageForm, () => {
     expect((await screen.findByText(/You probably get/)).textContent).toContain(
       '€450',
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Report it' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Report the damage' }),
+    );
 
     expect(sent).toHaveBeenCalledExactlyOnceWith({
       risk: 'Theft',
@@ -34,7 +36,7 @@ describe(DamageForm, () => {
     const { sent } = mountForm();
 
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Report it' }),
+      await screen.findByRole('button', { name: 'Report the damage' }),
     );
 
     expect(await screen.findByText('Say when it happened')).toBeInstanceOf(
