@@ -2789,7 +2789,9 @@
     {
       "name": "content",
       "purpose": "Create, translate and publish what people read and see",
-      "server": { "core": ["notifications"] },
+      "server": {
+        "core": ["notifications"]
+      },
       "core": [],
       "domains": [
         {
@@ -2930,7 +2932,6 @@
         },
         {
           "name": "campaigns",
-          "later": true,
           "pages": ["campaigns", "campaign", "campaign planner"],
           "widgets": ["campaign result"],
           "uses": [],
