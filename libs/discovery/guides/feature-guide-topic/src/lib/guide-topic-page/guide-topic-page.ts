@@ -15,12 +15,12 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
 import {
+  GuideFacts,
   GuideLabel,
+  GuideStory,
   GuideTile,
   GuideTitlePipe,
 } from '@marketplace/entities/guide/ui';
-import { GuideTopicPageFacts } from '../guide-topic-page-facts/guide-topic-page-facts';
-import { GuideTopicPageStory } from '../guide-topic-page-story/guide-topic-page-story';
 
 /** All advice about one subject. */
 @Component({
@@ -32,8 +32,8 @@ import { GuideTopicPageStory } from '../guide-topic-page-story/guide-topic-page-
     GuideLabel,
     GuideTile,
     GuideTitlePipe,
-    GuideTopicPageFacts,
-    GuideTopicPageStory,
+    GuideFacts,
+    GuideStory,
     LoadFailure,
     LoadingState,
     PageLayout,

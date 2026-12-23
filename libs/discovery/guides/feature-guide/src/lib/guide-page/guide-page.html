@@ -17,10 +17,10 @@
       </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main">
-      <discovery-guide-page-story [guide]="shown" />
+      <entity-guide-story [guide]="shown" />
     </ng-template>
     <ng-template coreSlot="side" use="default">
-      <discovery-guide-page-facts [guide]="shown" />
+      <entity-guide-facts [guide]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
       @if (others().length) {

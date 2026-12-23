@@ -15,14 +15,14 @@ import {
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
+  ListingFacts,
   ListingLabel,
+  ListingPictures,
+  ListingStory,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
-import { ListingPreviewPageFacts } from '../listing-preview-page-facts/listing-preview-page-facts';
-import { ListingPreviewPageMedia } from '../listing-preview-page-media/listing-preview-page-media';
-import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-preview-page-story';
 
 /** This is how it looks once it is published. */
 @Component({
@@ -31,9 +31,9 @@ import { ListingPreviewPageStory } from '../listing-preview-page-story/listing-p
     ActionsMenu,
     ListingCollection,
     ListingLabel,
-    ListingPreviewPageFacts,
-    ListingPreviewPageMedia,
-    ListingPreviewPageStory,
+    ListingFacts,
+    ListingPictures,
+    ListingStory,
     ListingTitlePipe,
     LoadFailure,
     LoadingState,

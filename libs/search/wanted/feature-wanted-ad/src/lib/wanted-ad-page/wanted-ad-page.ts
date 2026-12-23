@@ -12,14 +12,14 @@ import {
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
+  ListingFacts,
   ListingLabel,
+  ListingPictures,
+  ListingStory,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { WantedStore } from '@marketplace/search/wanted/data-access';
-import { WantedAdPageFacts } from '../wanted-ad-page-facts/wanted-ad-page-facts';
-import { WantedAdPageMedia } from '../wanted-ad-page-media/wanted-ad-page-media';
-import { WantedAdPageStory } from '../wanted-ad-page-story/wanted-ad-page-story';
 
 /** What somebody is looking for, and what they would pay. */
 @Component({
@@ -36,9 +36,9 @@ import { WantedAdPageStory } from '../wanted-ad-page-story/wanted-ad-page-story'
     RecordHeading,
     Slot,
     TextPipe,
-    WantedAdPageFacts,
-    WantedAdPageMedia,
-    WantedAdPageStory,
+    ListingFacts,
+    ListingPictures,
+    ListingStory,
   ],
   templateUrl: './wanted-ad-page.html',
   styles: `

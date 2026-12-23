@@ -15,12 +15,12 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EventsStore } from '@marketplace/discovery/events/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
 import {
+  GuideFacts,
   GuideLabel,
+  GuideStory,
   GuideTile,
   GuideTitlePipe,
 } from '@marketplace/entities/guide/ui';
-import { EventPageFacts } from '../event-page-facts/event-page-facts';
-import { EventPageStory } from '../event-page-story/event-page-story';
 
 /** When, where, and what to expect. */
 @Component({
@@ -29,8 +29,8 @@ import { EventPageStory } from '../event-page-story/event-page-story';
     ActionsMenu,
     Arrangement,
     Each,
-    EventPageFacts,
-    EventPageStory,
+    GuideFacts,
+    GuideStory,
     GuideLabel,
     GuideTile,
     GuideTitlePipe,

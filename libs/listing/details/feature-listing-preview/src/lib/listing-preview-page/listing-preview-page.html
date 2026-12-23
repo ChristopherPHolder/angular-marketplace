@@ -6,7 +6,7 @@
   @if (listing.hasValue()) {
     @let shown = listing.value();
     <ng-template coreSlot="media" use="default">
-      <listing-listing-preview-page-media [listing]="shown" />
+      <entity-listing-pictures [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="summary">
       <core-record-heading [heading]="shown | listingTitle">
@@ -21,10 +21,10 @@
       </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
-      <listing-listing-preview-page-story [listing]="shown" />
+      <entity-listing-story [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="summary" use="default">
-      <listing-listing-preview-page-facts [listing]="shown" />
+      <entity-listing-facts [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="related" use="default">
       @if (others().length) {

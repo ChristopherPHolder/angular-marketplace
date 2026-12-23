@@ -15,12 +15,12 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { guideTitle } from '@marketplace/entities/guide/model';
 import {
+  GuideFacts,
   GuideLabel,
+  GuideStory,
   GuideTile,
   GuideTitlePipe,
 } from '@marketplace/entities/guide/ui';
-import { GuidePageFacts } from '../guide-page-facts/guide-page-facts';
-import { GuidePageStory } from '../guide-page-story/guide-page-story';
 
 /** Read it now, or keep it for later. */
 @Component({
@@ -30,8 +30,8 @@ import { GuidePageStory } from '../guide-page-story/guide-page-story';
     Arrangement,
     Each,
     GuideLabel,
-    GuidePageFacts,
-    GuidePageStory,
+    GuideFacts,
+    GuideStory,
     GuideTile,
     GuideTitlePipe,
     LoadFailure,
