@@ -827,6 +827,10 @@ export function planLibraries() {
                   core('tables', 'util'),
                 ]
               : []),
+            // They take pictures in, if somebody may add some.
+            ...((domain.core ?? []).includes('media')
+              ? [core('media', 'data-access'), core('permissions', 'util')]
+              : []),
             // What a seller said about a listing is in its attributes.
             ...(domain.entities.includes('listing')
               ? [core('catalog', 'util')]

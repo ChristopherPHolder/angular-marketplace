@@ -2778,8 +2778,8 @@
           "parts": ["media player", "media tile"],
           "entities": ["media-asset", "article"],
           "util": true,
-          "core": ["session"],
-          "needs": ["media", "editor", "localization"]
+          "core": ["session", "media"],
+          "needs": ["media", "editor", "localization", "tables"]
         },
         {
           "name": "social-posts",
