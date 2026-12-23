@@ -39,6 +39,22 @@
                 }
               </ds-segmented-control>
             </div>
+            <div>
+              <h3>{{ 'Spacing' | text }}</h3>
+              <ds-segmented-control
+                [label]="'Spacing' | text"
+                [value]="reading().density"
+                (valueChange)="space($event)"
+              >
+                <ds-segmented-option value="comfortable">{{
+                  'Comfortable' | text
+                }}</ds-segmented-option>
+                <ds-segmented-option value="compact">{{
+                  'Compact' | text
+                }}</ds-segmented-option>
+              </ds-segmented-control>
+              <p>{{ 'Follows you to your other devices' | text }}</p>
+            </div>
             @for (one of switches; track one.name) {
               <div>
                 <ds-switch

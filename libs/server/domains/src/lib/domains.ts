@@ -1428,6 +1428,15 @@ export const domains: readonly Domain[] = [
     pages: ['quality-of-service'],
   },
   {
+    module: 'operations/personalisation',
+    access: 'permission',
+    view: 'operations.personalisation.view',
+    manage: 'operations.personalisation.manage',
+    isAlwaysOn: true,
+    uses: [],
+    pages: ['groups', 'group', 'person-settings'],
+  },
+  {
     module: 'operations/moderation',
     access: 'permission',
     view: 'operations.moderation.view',

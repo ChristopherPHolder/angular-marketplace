@@ -8,6 +8,11 @@ import {
 } from '@marketplace/server/entities';
 import { RequestStore, requestRoutes } from '@marketplace/server/requests';
 import { SearchIndexes, searchRoutes } from '@marketplace/server/search';
+import {
+  PersonalBook,
+  groupPriceCheck,
+  personalRoutes,
+} from '@marketplace/server/personalisation';
 import { settingsRoutes } from '@marketplace/server/settings';
 import {
   configurationRoutes,
@@ -50,6 +55,8 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
     return known;
   };
   const checks = new ChangeChecks();
+  const book = new PersonalBook();
+  checks.add('order', groupPriceCheck(book));
   await registerAreaPlugins(app, areaPlugins, {
     marketOf: ({ market }) => areaMarketOf(market),
     markets: () => [...markets.values()].map(areaMarketOf),
@@ -64,6 +71,7 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
   });
   await app.register(requestRoutes, { prefix: '/requests', store: requests });
   await app.register(settingsRoutes, { prefix: '/settings' });
+  await app.register(personalRoutes, { prefix: '/personal', book });
   await app.register(historyRoutes, { prefix: '/history' });
   await app.register(versionRoutes);
   await app.register(searchRoutes, { indexes });

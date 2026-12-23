@@ -38,17 +38,18 @@ export function mergeConfiguration(
   ...layers: readonly ConfigurationLayer[]
 ): MarketConfiguration {
   return layers.reduce<MarketConfiguration>(
-    (merged, layer) => merge(merged, layer) as MarketConfiguration,
+    (merged, layer) => mergeValues(merged, layer) as MarketConfiguration,
     EMPTY,
   );
 }
 
-function merge(below: unknown, above: unknown): unknown {
+/** The same rule for any settings, not only those of a market. */
+export function mergeValues(below: unknown, above: unknown): unknown {
   if (above === undefined) return below;
   if (!isObject(below) || !isObject(above)) return above;
   const merged: Record<string, unknown> = { ...below };
   for (const [key, value] of Object.entries(above)) {
-    merged[key] = merge(below[key], value);
+    merged[key] = mergeValues(below[key], value);
   }
   return merged;
 }

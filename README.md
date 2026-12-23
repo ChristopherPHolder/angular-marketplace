@@ -51,6 +51,7 @@ docs/                 How it is structured, and why
 - [Components](docs/components.md): every widget design and block
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [White label](docs/white-label.md): what a client can change, switchable features and pluggable data sources
+- [Personalisation](docs/personalisation.md): what a group of users or one person can have their own way
 - [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked
 - [Builds](docs/builds.md): how long everything takes, and the two ways to build
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it

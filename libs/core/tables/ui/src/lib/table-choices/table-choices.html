@@ -1,0 +1,92 @@
+<div class="views">
+  @for (view of views(); track view.name) {
+    <span class="view">
+      <button
+        dsButton
+        variant="secondary"
+        size="small"
+        type="button"
+        (click)="use(view.name)"
+      >
+        {{ view.name }}
+      </button>
+      <button
+        dsButton
+        variant="ghost"
+        size="small"
+        type="button"
+        [attr.aria-label]="'Delete {name}' | text: { name: view.name }"
+        (click)="forget(view.name)"
+      >
+        ✕
+      </button>
+    </span>
+  }
+  <button
+    dsButton
+    variant="ghost"
+    size="small"
+    type="button"
+    [attr.aria-expanded]="isOpen()"
+    (click)="isOpen.set(!isOpen())"
+  >
+    {{ 'Columns and searches' | text }}
+  </button>
+</div>
+
+@if (isOpen()) {
+  <section class="panel" [attr.aria-label]="'Columns and searches' | text">
+    <ul>
+      @for (
+        entry of entries();
+        track entry.key;
+        let index = $index, first = $first, last = $last
+      ) {
+        <li>
+          <label>
+            <input
+              type="checkbox"
+              [checked]="entry.isShown"
+              (change)="show(entry.key, $any($event.target).checked)"
+            />
+            {{ entry.label | text }}
+          </label>
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [disabled]="first"
+            [attr.aria-label]="'Move {name} up' | text: { name: entry.label }"
+            (click)="move(index, -1)"
+          >
+            ↑
+          </button>
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [disabled]="last"
+            [attr.aria-label]="'Move {name} down' | text: { name: entry.label }"
+            (click)="move(index, 1)"
+          >
+            ↓
+          </button>
+        </li>
+      }
+    </ul>
+    <form (submit)="keep($event)">
+      <label>
+        {{ 'Save this search as' | text }}
+        <input
+          type="text"
+          maxlength="40"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+      </label>
+      <button dsButton size="small" type="submit">{{ 'Save' | text }}</button>
+    </form>
+  </section>
+}

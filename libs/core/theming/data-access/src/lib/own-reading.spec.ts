@@ -3,6 +3,7 @@ import {
   BrowserStorageFake,
   provideBrowserStorageFake,
 } from '@marketplace/core/storage/testing';
+import { PersonalStore } from '@marketplace/core/configuration/util';
 import { OwnReading } from './own-reading';
 
 describe(OwnReading, () => {
@@ -28,6 +29,26 @@ describe(OwnReading, () => {
     reading.reset();
 
     await expect.poll(getCss).toBeUndefined();
+  });
+
+  it('starts from what a group says, until this device says otherwise', async () => {
+    const { reading, getCss } = createReading();
+    TestBed.inject(PersonalStore).use({
+      market: {},
+      groups: [
+        {
+          id: 'trade',
+          label: 'Trade',
+          values: { display: { density: 'compact', textSize: 'large' } },
+        },
+      ],
+      person: {},
+    });
+    await expect.poll(getCss).toContain('--space:3px');
+
+    reading.change({ textSize: 'usual' });
+
+    await expect.poll(getCss).not.toContain('font-size');
   });
 
   function createReading({ reading }: { reading?: object } = {}) {

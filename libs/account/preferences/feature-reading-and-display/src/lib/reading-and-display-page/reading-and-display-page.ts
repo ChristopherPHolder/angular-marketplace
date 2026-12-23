@@ -103,6 +103,10 @@ export class ReadingAndDisplayPage {
     this.own.change({ textSize: textSize as Reading['textSize'] });
   }
 
+  protected space(density: string): void {
+    this.own.change({ density: density as Reading['density'] });
+  }
+
   protected reset(): void {
     this.own.reset();
   }

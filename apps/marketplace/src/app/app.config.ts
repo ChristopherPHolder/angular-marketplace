@@ -16,7 +16,10 @@ import {
 import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
 import { provideFields } from '@marketplace/core/catalog/data-access';
-import { provideConfiguration } from '@marketplace/core/configuration/data-access';
+import {
+  provideConfiguration,
+  providePersonalisation,
+} from '@marketplace/core/configuration/data-access';
 import { provideConsent } from '@marketplace/core/consent/data-access';
 import {
   ConsoleErrorReporter,
@@ -89,6 +92,7 @@ export const appConfig: ApplicationConfig = {
     provideOffline(),
 
     provideConfiguration(),
+    providePersonalisation(),
     provideExperiments(),
     provideTheming(),
     provideLocalization(() => inject(ApiTextSource), LANGUAGES),

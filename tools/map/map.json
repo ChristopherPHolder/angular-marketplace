@@ -50,7 +50,12 @@
         {
           "name": "recommendations",
           "pages": ["picked for you"],
-          "widgets": ["similar listings", "recently viewed", "bought together"],
+          "widgets": [
+            "similar listings",
+            "recently viewed",
+            "bought together",
+            "picked for your group"
+          ],
           "uses": [],
           "entities": ["listing"],
           "signedInPages": ["picked for you"],
@@ -4387,6 +4392,16 @@
       "server": {},
       "core": [],
       "domains": [
+        {
+          "name": "personalisation",
+          "pages": ["groups", "group", "person settings"],
+          "widgets": [],
+          "uses": [],
+          "entities": [],
+          "util": true,
+          "parts": ["layer editor"],
+          "needs": ["api", "configuration", "localization", "permissions"]
+        },
         {
           "name": "moderation",
           "pages": ["review queue", "house rules"],
@@ -10777,7 +10792,7 @@
       "group": "market",
       "purpose": "Loads and validates the market: what it sells, looks like and allows",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["api"]
+      "uses": ["api", "session", "storage"]
     },
     {
       "name": "modules",
@@ -10856,7 +10871,8 @@
         "errors",
         "navigation",
         "session",
-        "experiments"
+        "experiments",
+        "localization"
       ],
       "interactions": ["appearing-on-screen"],
       "components": [
@@ -11057,7 +11073,7 @@
         "record table"
       ],
       "interactions": ["applying-filters", "confirming"],
-      "uses": ["api", "errors", "localization"]
+      "uses": ["api", "errors", "localization", "configuration"]
     },
     {
       "name": "editor",
@@ -12566,6 +12582,13 @@
       "purpose": "What people ask for with a form, such as a test drive",
       "uses": ["http", "session", "domains", "open-market"],
       "core": []
+    },
+    {
+      "name": "personalisation",
+      "purpose": "Groups of people, and what the market, a group or one person set",
+      "uses": ["http", "session", "open-market", "entities"],
+      "core": ["configuration"],
+      "entities": ["order"]
     },
     {
       "name": "settings",

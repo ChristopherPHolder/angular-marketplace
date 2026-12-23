@@ -37,7 +37,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              |  Domains |    Pages |  Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | -------: | -------: | -------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       20 |         1 |        67 |        109 |
+| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       21 |         1 |        68 |        110 |
 | [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         96 |
 | [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        116 |
@@ -75,7 +75,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`venues`](#venues)                                         | Running the company  |       14 |       32 |        4 |         1 |        85 |        155 |
 | [`studio`](#studio)                                         | Running a market     |       21 |       55 |       22 |        22 |       139 |        292 |
 | [`analytics`](#analytics)                                   | Running a market     |       11 |       16 |       12 |         1 |        53 |         40 |
-| [`operations`](#operations)                                 | Running a market     |       14 |       29 |        7 |         1 |        84 |        138 |
+| [`operations`](#operations)                                 | Running a market     |       15 |       32 |        7 |         1 |        92 |        160 |
 | [`platform`](#platform)                                     | Running the platform |        6 |       10 |        6 |         1 |        35 |         46 |
 | [`procurement`](#procurement)                               | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`sourcing`](#sourcing)                                     | Buying               |       12 |       60 |       36 |         1 |       133 |        312 |
@@ -119,22 +119,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |          |          |          |         1 |        94 |        282 |
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
-| Server                                                      |                      |          |          |          |         1 |        33 |            |
-| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,312** | **17,561** |
+| Server                                                      |                      |          |          |          |         1 |        34 |            |
+| **Total**                                                   |                      | **1048** | **2858** | **1751** |   **307** | **8,322** | **17,584** |
 
-The parts import each other 126,829 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 126,983 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
-| `feature`      |  2826 | A page opened by a route, or a few that always change together                   |
-| `widget`       |  1750 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   383 | Presentational components                                                        |
-| `data-access`  |   973 | State and API calls                                                              |
-| `testing`      |   950 | Fakes and sample data for the tests of other parts                               |
-| `shell`        |   818 | A domain's routes, and how the app gives them an address                         |
+| `feature`      |  2829 | A page opened by a route, or a few that always change together                   |
+| `widget`       |  1751 | A self-contained piece that a layout can place on any page                       |
+| `ui`           |   384 | Presentational components                                                        |
+| `data-access`  |   974 | State and API calls                                                              |
+| `testing`      |   951 | Fakes and sample data for the tests of other parts                               |
+| `shell`        |   819 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    75 | The names of what an area has, and where to load it                              |
-| `util`         |   223 | Types and plain functions                                                        |
-| `server`       |   201 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`         |   224 | Types and plain functions                                                        |
+| `server`       |   202 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -176,7 +176,7 @@ flowchart LR
   discovery_collections_pages --- discovery_collections_widgets["collection carousel<br/>collection grid"]:::widgets
   discovery --- discovery_recommendations["<b>recommendations</b>"]
   discovery_recommendations --- discovery_recommendations_pages["picked for you"]:::pages
-  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>bought together"]:::widgets
+  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>bought together<br/>picked for your group"]:::widgets
   discovery --- discovery_guides["<b>guides</b>"]
   discovery_guides --- discovery_guides_pages["guide index<br/>guide<br/>guide topic"]:::pages
   discovery_guides_pages --- discovery_guides_widgets["guide teaser<br/>related guides"]:::widgets
@@ -1786,6 +1786,8 @@ Keep the markets safe and running.
 ```mermaid
 flowchart LR
   operations(["<b>operations</b>"])
+  operations --- operations_personalisation["<b>personalisation</b>"]
+  operations_personalisation --- operations_personalisation_pages["groups<br/>group<br/>person settings"]:::pages
   operations --- operations_moderation["<b>moderation</b>"]
   operations_moderation --- operations_moderation_pages["review queue<br/>house rules"]:::pages
   operations_moderation_pages --- operations_moderation_widgets["queue size"]:::widgets

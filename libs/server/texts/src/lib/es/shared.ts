@@ -1377,4 +1377,11 @@ export const shared: Words = {
   'I’ll do it': 'Lo hago yo',
   'Give it back': 'Devolver',
   'Saved. It counts from now on.': 'Guardado. Vale desde ahora.',
+  'Arrange this page': 'Organizar esta página',
+  'Move {name} down': 'Bajar {name}',
+  'Delete {name}': 'Eliminar {name}',
+  'Save this arrangement as': 'Guardar esta disposición como',
+  'Back to the usual': 'Volver a lo habitual',
+  'Columns and searches': 'Columnas y búsquedas',
+  'Save this search as': 'Guardar esta búsqueda como',
 };

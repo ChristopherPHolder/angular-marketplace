@@ -12,11 +12,18 @@
   [total]="page()?.total"
   (textChange)="show({ text: $event })"
 />
+@if (keepAs()) {
+  <core-table-choices
+    [table]="keepAs()"
+    [columns]="columns()"
+    [state]="state()"
+  />
+}
 @if (page(); as page) {
   @if (page.items.length) {
     <core-data-table
       [label]="label() | text"
-      [columns]="columns()"
+      [columns]="shown()"
       [rows]="page.items"
       [templates]="cells()"
       [id]="id()"

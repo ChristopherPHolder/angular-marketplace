@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+fieldset {
+  display: grid;
+  gap: calc(var(--space, 4px) * 5);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+form {
+  display: grid;
+  gap: calc(var(--space, 4px) * 2);
+  justify-items: start;
+}
+h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+label {
+  display: grid;
+  gap: var(--space, 4px);
+  width: min(100%, 30rem);
+}
+input,
+select,
+textarea {
+  font: inherit;
+}
+.set {
+  list-style: none;
+  padding: 0;
+}
+.set li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space, 4px) * 2);
+}
+code {
+  overflow-wrap: anywhere;
+}

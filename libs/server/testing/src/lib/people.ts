@@ -49,6 +49,8 @@ export const people = {
       'operations.moderation.manage',
       'operations.order-admin.manage',
       'operations.seller-admin.manage',
+      'operations.personalisation.view',
+      'operations.personalisation.manage',
     ],
   },
   elif: {

@@ -1,0 +1,128 @@
+<fieldset [disabled]="isReadOnly()">
+  <form (submit)="savePrices($event)">
+    <h3>{{ 'Price terms' | text }}</h3>
+    <label>
+      {{ 'Percent off' | text }}
+      <input
+        type="number"
+        min="0"
+        max="90"
+        [value]="percentOff()"
+        (input)="percentOff.set($any($event.target).value)"
+      />
+    </label>
+    <label>
+      {{ 'Called' | text }}
+      <input
+        type="text"
+        maxlength="40"
+        [value]="priceLabel()"
+        (input)="priceLabel.set($any($event.target).value)"
+      />
+    </label>
+    <button dsButton size="small" type="submit">
+      {{ 'Save prices' | text }}
+    </button>
+  </form>
+
+  <label class="density">
+    {{ 'Spacing' | text }}
+    <select (change)="saveDensity($any($event.target).value)">
+      <option value="" [selected]="!density()">
+        {{ 'Not set' | text }}
+      </option>
+      <option value="comfortable" [selected]="density() === 'comfortable'">
+        {{ 'Comfortable' | text }}
+      </option>
+      <option value="compact" [selected]="density() === 'compact'">
+        {{ 'Compact' | text }}
+      </option>
+    </select>
+  </label>
+
+  <form (submit)="savePicks($event)">
+    <h3>{{ 'Picked listings' | text }}</h3>
+    <label>
+      {{ 'Heading' | text }}
+      <input
+        type="text"
+        maxlength="80"
+        [value]="heading()"
+        (input)="heading.set($any($event.target).value)"
+      />
+    </label>
+    <label>
+      {{ 'Listing ids, one per line' | text }}
+      <textarea
+        rows="4"
+        [value]="picks()"
+        (input)="picks.set($any($event.target).value)"
+      ></textarea>
+    </label>
+    <button dsButton size="small" type="submit">
+      {{ 'Save picks' | text }}
+    </button>
+  </form>
+
+  <form (submit)="saveOff($event)">
+    <h3>{{ 'Widgets switched off' | text }}</h3>
+    <label>
+      {{ 'Widget names, one per line' | text }}
+      <textarea
+        rows="3"
+        [value]="off()"
+        (input)="off.set($any($event.target).value)"
+      ></textarea>
+    </label>
+    <button dsButton size="small" type="submit">
+      {{ 'Save switches' | text }}
+    </button>
+  </form>
+
+  <form (submit)="saveOther($event)">
+    <h3>{{ 'Anything else' | text }}</h3>
+    <label>
+      {{ 'Subject, such as table:reports' | text }}
+      <input
+        type="text"
+        [value]="subject()"
+        (input)="subject.set($any($event.target).value)"
+      />
+    </label>
+    <label>
+      {{ 'Settings as JSON' | text }}
+      <textarea
+        rows="3"
+        [value]="json()"
+        (input)="json.set($any($event.target).value)"
+      ></textarea>
+    </label>
+    @if (isWrong()) {
+      <p role="alert">{{ 'Give a subject and an object.' | text }}</p>
+    }
+    <button dsButton size="small" type="submit">{{ 'Save' | text }}</button>
+  </form>
+</fieldset>
+
+@if (set().length) {
+  <ul class="set">
+    @for (one of set(); track one.subject) {
+      <li>
+        <strong>{{ one.subject }}</strong>
+        <code>{{ one.text }}</code>
+        @if (!isReadOnly()) {
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [attr.aria-label]="'Delete {name}' | text: { name: one.subject }"
+            (click)="remove(one.subject)"
+          >
+            ✕
+          </button>
+        }
+      </li>
+    }
+  </ul>
+}

@@ -1,0 +1,35 @@
+<core-page-layout page="operations/personalisation/person-settings">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="id()" />
+    @if (saving.problem(); as problem) {
+      <ds-alert tone="danger" role="alert">{{ problem | text }}</ds-alert>
+    }
+    @if (layers.hasValue()) {
+      <h2>{{ 'What they get' | text }}</h2>
+      @for (one of effective(); track one.subject) {
+        <h3>{{ one.subject }}</h3>
+        <ul>
+          @for (entry of one.entries; track entry.name) {
+            <li>
+              {{ entry.name }}: <code>{{ entry.value }}</code> ({{
+                entry.from
+              }})
+            </li>
+          }
+        </ul>
+      } @empty {
+        <p>{{ 'Nothing is set for them.' | text }}</p>
+      }
+      <h2>{{ 'Only for them' | text }}</h2>
+      <operations-layer-editor
+        [values]="layers.value()!.person"
+        [isReadOnly]="!mayChange()"
+        (changed)="change($event)"
+      />
+    } @else if (layers.error()) {
+      <core-load-failure [error]="layers.error()" (retry)="layers.reload()" />
+    } @else {
+      <ds-loading-state like="form" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
