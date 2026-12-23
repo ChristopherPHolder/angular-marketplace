@@ -5,6 +5,7 @@ import {
   pageList,
 } from '@marketplace/core/page-state/util';
 import type { Money } from '@marketplace/toolkit/money';
+import type { ListingDraft } from './listing';
 
 /** By the name of the option: `{ Size: '42', Colour: 'Black' }`, as the listing calls them. */
 export type ChosenVariant = Readonly<Record<string, string>>;
@@ -113,6 +114,9 @@ export const CHOSEN_PARTS = pageKey<readonly ChosenPart[]>('parts', {
 /** What somebody wants written on it. Not in the address, it can be personal. */
 export const CHOSEN_TEXTS =
   pageKey<Readonly<Record<string, string>>>('chosen-texts');
+
+/** What a seller fills in right now, so that others can say what it costs to sell, or what similar ones went for. */
+export const LISTING_DRAFT = pageKey<ListingDraft>('listing-draft');
 
 /** Everything that comes on top of the price, or off it. */
 export const PRICE_PARTS = pageList<PricePart>('price-parts');
