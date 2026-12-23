@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
@@ -10,7 +11,7 @@ import {
   ListPages,
   ListToolbar,
 } from '@marketplace/core/tables/ui';
-import { VenueEventSkeleton } from '@marketplace/entities/venue-event/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 import { PriceLine } from '../price-line/price-line';
 
@@ -28,11 +29,12 @@ const TO_COME = 'draft,announced,on-sale,paused';
     ListEmpty,
     ListPages,
     ListToolbar,
+    LoadingState,
     PageHeading,
     PageLayout,
     PriceLine,
     Slot,
-    VenueEventSkeleton,
+    TextPipe,
   ],
   template: `
     <core-page-layout page="venues/price-plans/price-plans">
@@ -81,7 +83,7 @@ const TO_COME = 'draft,announced,on-sale,paused';
             (retry)="list.reload()"
           />
         } @else {
-          <entity-venue-event-skeleton like="row" [count]="6" />
+          <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
         }
       </ng-template>
     </core-page-layout>

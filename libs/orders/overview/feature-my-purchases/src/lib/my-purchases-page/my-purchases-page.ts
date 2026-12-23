@@ -12,7 +12,8 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
-import { OrderCard, OrderSkeleton } from '@marketplace/entities/order/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { OrderCard } from '@marketplace/entities/order/ui';
 import { OverviewStore } from '@marketplace/orders/overview/data-access';
 import { WaitingList } from '@marketplace/orders/overview/ui';
 import {
@@ -65,9 +66,9 @@ const LINKS: readonly (PageLink & { readonly module: string })[] = [
     EmptyState,
     ErrorMessage,
     Link,
+    LoadingState,
     MarketLink,
     OrderCard,
-    OrderSkeleton,
     PageHeading,
     PageLayout,
     PageLinks,

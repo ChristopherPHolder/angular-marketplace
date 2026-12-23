@@ -17,9 +17,9 @@
     "@marketplace/design-system/alert": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/segmented-control": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/stat": "0.0.1",
     "@marketplace/entities/venue-event/model": "0.0.1",
-    "@marketplace/entities/venue-event/ui": "0.0.1",
     "@marketplace/venues/events/data-access": "0.0.1",
     "@marketplace/venues/holds/data-access": "0.0.1",
     "@marketplace/venues/holds/util": "0.0.1"

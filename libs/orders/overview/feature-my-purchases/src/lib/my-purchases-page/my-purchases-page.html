@@ -49,7 +49,7 @@
         (retry)="orders.reload()"
       />
     } @else {
-      <entity-order-skeleton like="row" [count]="3" />
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
     }
     @if (links().length) {
       <core-page-links [links]="links()" />
