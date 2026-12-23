@@ -9,6 +9,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideUploadsFake } from '@marketplace/core/media/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { Order } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
@@ -136,6 +137,7 @@ describe(HandoverChecklistPage, () => {
         provideActionsFake(),
         provideApiClientFake(),
         provideUploadsFake(),
+        provideBrowserStorageFake(),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
