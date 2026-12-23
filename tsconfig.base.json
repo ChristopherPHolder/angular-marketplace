@@ -3123,8 +3123,29 @@
       "@marketplace/selling/inventory/data-access": [
         "./libs/selling/inventory/data-access/src/index.ts"
       ],
+      "@marketplace/selling/inventory/feature-archived-listings": [
+        "./libs/selling/inventory/feature-archived-listings/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/feature-bulk-edit": [
+        "./libs/selling/inventory/feature-bulk-edit/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/feature-my-listings": [
+        "./libs/selling/inventory/feature-my-listings/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/feature-shell": [
+        "./libs/selling/inventory/feature-shell/src/index.ts"
+      ],
       "@marketplace/selling/inventory/testing": [
         "./libs/selling/inventory/testing/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/util": [
+        "./libs/selling/inventory/util/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/widget-expiring-listings": [
+        "./libs/selling/inventory/widget-expiring-listings/src/index.ts"
+      ],
+      "@marketplace/selling/inventory/widget-stock-alerts": [
+        "./libs/selling/inventory/widget-stock-alerts/src/index.ts"
       ],
       "@marketplace/selling/parts/ui": ["./libs/selling/parts/ui/src/index.ts"],
       "@marketplace/selling/sales/data-access": [

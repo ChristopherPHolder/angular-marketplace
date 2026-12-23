@@ -42,7 +42,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        78 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        78 |        117 |
 | [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        103 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |        91 |        147 |
+| [`selling`](#selling)                                       | Selling              |      14 |      29 |      18 |        97 |        143 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
@@ -71,19 +71,19 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        91 |        273 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        16 |            |
-| **Total**                                                   |                      | **405** | **472** | **414** | **2,331** |  **3,500** |
+| **Total**                                                   |                      | **405** | **471** | **414** | **2,337** |  **3,496** |
 
-These libraries import each other 29,410 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 29,489 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       449 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       302 | Presentational components                                                        |
 | `data-access` |       318 | State and API calls                                                              |
 | `testing`     |       311 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       121 | Types and plain functions                                                        |
+| `util`        |       128 | Types and plain functions                                                        |
 | `server`      |       124 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
@@ -365,7 +365,7 @@ flowchart LR
   selling_promotions --- selling_promotions_pages["promotions<br/>create a promotion"]:::pages
   selling_promotions_pages --- selling_promotions_widgets["promotion status"]:::widgets
   selling --- selling_shopfront["<b>shopfront</b>"]
-  selling_shopfront --- selling_shopfront_pages["edit shopfront<br/>shopfront preview"]:::pages
+  selling_shopfront --- selling_shopfront_pages["edit shopfront"]:::pages
   selling_shopfront_pages --- selling_shopfront_widgets["shopfront status"]:::widgets
   selling --- selling_reputation["<b>reputation</b>"]
   selling_reputation --- selling_reputation_pages["reputation<br/>reviews received"]:::pages

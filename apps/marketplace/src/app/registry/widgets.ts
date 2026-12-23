@@ -115,6 +115,11 @@ export const widgets: readonly WidgetDefinition[] = [
     () => import('./widgets/orders').then((m) => m.loads),
   ),
   ...widgetsOf(
+    'selling',
+    { inventory: ['stock-alerts', 'expiring-listings'] },
+    () => import('./widgets/selling').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'insights',
     {
       summary: ['performance-score', 'what-changed'],
