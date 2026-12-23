@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'today/warehouse-load': () =>
@@ -18,24 +19,39 @@ export const loads: WidgetLoads = {
     import('@marketplace/warehouse/stock/widget-running-low').then(
       (m) => m.RunningLowWidget,
     ),
-  'picking/waiting-picks': () =>
-    import('@marketplace/warehouse/picking/widget-waiting-picks').then(
-      (m) => m.WaitingPicksWidget,
-    ),
+  'picking/waiting-picks': preset('records/explorer/record-list', {
+    kind: 'order',
+    title: 'Waiting to be picked',
+    empty: 'Everything is picked',
+    as: 'rows',
+    sort: 'placedAt',
+    filters: [{ name: 'status', value: 'paid' }],
+    whenEmpty: 'say',
+  }),
   'packing/packed-today': () =>
     import('@marketplace/warehouse/packing/widget-packed-today').then(
       (m) => m.PackedTodayWidget,
     ),
-  'dispatch/next-pickups': () =>
-    import('@marketplace/warehouse/dispatch/widget-next-pickups').then(
-      (m) => m.NextPickupsWidget,
-    ),
+  'dispatch/next-pickups': preset('records/explorer/record-list', {
+    kind: 'shipment',
+    title: 'Next pickups',
+    empty: 'Nothing is waiting for a carrier',
+    as: 'rows',
+    sort: 'expectedAt',
+    filters: [{ name: 'status', value: 'preparing' }],
+    whenEmpty: 'say',
+  }),
   'stocktaking/last-count': () =>
     import('@marketplace/warehouse/stocktaking/widget-last-count').then(
       (m) => m.LastCountWidget,
     ),
-  'returned-goods/returns-to-check': () =>
-    import(
-      '@marketplace/warehouse/returned-goods/widget-returns-to-check'
-    ).then((m) => m.ReturnsToCheckWidget),
+  'returned-goods/returns-to-check': preset('records/explorer/record-list', {
+    kind: 'claim',
+    title: 'Returns to check',
+    empty: 'Nothing came back',
+    as: 'rows',
+    sort: 'openedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    whenEmpty: 'say',
+  }),
 };
