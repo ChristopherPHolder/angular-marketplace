@@ -98,7 +98,7 @@ export const A_WEEK_HERE_DEFAULTS: AWeekHereOptions = {
       day: 'Thursday',
       from: '10:00',
       to: '12:00',
-      what: 'Learns Spanish',
+      what: 'An hour of Spanish',
       kind: 'free',
     },
     {

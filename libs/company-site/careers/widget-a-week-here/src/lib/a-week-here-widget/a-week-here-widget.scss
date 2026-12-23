@@ -125,11 +125,14 @@ h3 {
     font-size: 0.875rem;
   }
   .moments .short {
-    padding-block: 1px;
+    padding-block: var(--space);
     font-size: 0.75rem;
     line-height: 1.15;
   }
-  .short .time {
+  .moments .tiny {
+    padding-block: 1px;
+  }
+  .tiny .time {
     display: none;
   }
 }
