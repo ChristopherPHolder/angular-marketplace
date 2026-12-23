@@ -49,6 +49,15 @@ On a laptop with 16 cores, single runs:
 
 The edits only added a comment. From source, a build takes about 23 s after any edit.
 
+On CI, on GitHub's standard machine with 4 cores and nothing cached, single runs except where there are two:
+
+|                        | 1,819 libraries | 340        | 162        |
+| ---------------------- | --------------- | ---------- | ---------- |
+| Build from source      | 56 and 67 s     | 48 s       | 43 s       |
+| Build, libraries first | 30 and 39 min   | 7 min 23 s | 4 min 26 s |
+| Lint                   | 11 and 14 min   | 4 min 25 s | 1 min 59 s |
+| Tests                  | 77 min          | 35 min     | 25 min     |
+
 - An incremental build is faster than one from source after most edits. It is slower when nothing is cached, and after a change to a public type that many use: a new input of the button took 1 min 56 s with 340 libraries.
 - `nx affected` is less precise: a change to one widget tests its whole area.
 - Two teams in one area share a project. When that hurts, `"split": true` is one line.

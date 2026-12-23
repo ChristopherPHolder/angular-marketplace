@@ -24,6 +24,8 @@ Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,80
 
 Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
 
+On CI, with 4 cores and nothing cached, a build takes 43 s from source and 4 min 26 s with libraries first. Lint takes 2 minutes and the tests 25.
+
 So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
 
 ## Incremental builds
