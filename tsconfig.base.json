@@ -701,6 +701,7 @@
       "@marketplace/core/search/testing": [
         "./libs/core/search/testing/src/index.ts"
       ],
+      "@marketplace/core/search/ui": ["./libs/core/search/ui/src/index.ts"],
       "@marketplace/core/search/util": ["./libs/core/search/util/src/index.ts"],
       "@marketplace/core/selling/util": [
         "./libs/core/selling/util/src/index.ts"

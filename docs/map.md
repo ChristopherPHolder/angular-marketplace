@@ -62,24 +62,24 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        80 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
-| [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        211 |
+| [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        158 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
-| [Core](core.md)                                             |                      |      38 |         |         |       124 |        122 |
+| [Core](core.md)                                             |                      |      38 |         |         |       125 |        125 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
-| [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
+| [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        119 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **412** | **472** | **422** | **2,413** |  **3,563** |
+| **Total**                                                   |                      | **412** | **472** | **422** | **2,414** |  **3,510** |
 
-These libraries import each other 31,427 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 31,467 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       446 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       422 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       319 | Presentational components                                                        |
+| `ui`          |       320 | Presentational components                                                        |
 | `data-access` |       324 | State and API calls                                                              |
 | `testing`     |       317 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |

@@ -10,11 +10,11 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Widget designs          |        528 | 90 of the 422 widgets have several designs to choose from, the others have one                   |
 | Shared parts of domains |        113 | What several pages and widgets of a domain show, where there is any                              |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                      |
-| Layouts                 |        122 | 61 frames, page templates and arrangements, each with a loading state                            |
-| Entities                |        211 | 3 views each, and more where a page shows them                                                   |
+| Layouts                 |        119 | 61 frames, page templates and arrangements, each with a loading state                            |
+| Entities                |        158 | 2 views each, and more where a page shows them                                                   |
 | Design system           |        279 | 93 components with 2 inner parts each                                                            |
-| Core                    |        116 | 32 chart parts, 16 printed documents and others                                                  |
-| **Total**               |  **3,563** |                                                                                                  |
+| Core                    |        119 | 32 chart parts, 16 printed documents and others                                                  |
+| **Total**               |  **3,510** |                                                                                                  |
 
 <!-- /map -->
 
