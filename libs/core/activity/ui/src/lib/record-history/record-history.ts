@@ -6,11 +6,10 @@ import {
   input,
   resource,
 } from '@angular/core';
-import { RecordHistories } from '@marketplace/core/activity/data-access';
-import { ActivityLog, Notes } from '@marketplace/core/activity/ui';
 import {
   Note,
   RecordFields,
+  RecordHistories,
   logOf,
   notesOf,
 } from '@marketplace/core/activity/util';
@@ -19,6 +18,8 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ActivityLog } from '../activity-log/activity-log';
+import { Notes } from '../notes/notes';
 import { recordWords } from './record-words';
 
 /**

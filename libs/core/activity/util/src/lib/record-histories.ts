@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
-import { RecordEntry } from '@marketplace/core/activity/util';
 import { ApiClient } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { RecordEntry } from './record-entry';
 
 /** Which record: `{ entities: 'listings', id: 'demo:12' }`. */
 export interface RecordAddress {

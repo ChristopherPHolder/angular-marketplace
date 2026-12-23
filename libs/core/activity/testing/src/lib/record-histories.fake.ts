@@ -5,9 +5,9 @@ import {
 } from '@angular/core';
 import {
   RecordAddress,
+  RecordEntry,
   RecordHistories,
-} from '@marketplace/core/activity/data-access';
-import { RecordEntry } from '@marketplace/core/activity/util';
+} from '@marketplace/core/activity/util';
 import { ApiError } from '@marketplace/core/api/util';
 
 /**
