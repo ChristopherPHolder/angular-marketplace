@@ -1,0 +1,25 @@
+{
+  "name": "core-selling-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/selling/util/src",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:util", "mechanism:selling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/core/selling/util/ng-package.json",
+        "tsConfig": "libs/core/selling/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/core/selling/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

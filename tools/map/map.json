@@ -4772,6 +4772,13 @@
       "uses": ["configuration", "forms", "errors"]
     },
     {
+      "name": "selling",
+      "group": "market",
+      "purpose": "Knows what a market lets sellers do, what a sale costs, and what buyers go through",
+      "libraries": ["util"],
+      "uses": ["configuration"]
+    },
+    {
       "name": "processes",
       "group": "market",
       "purpose": "Runs the steps of a sale, booking or claim, in the order the market chose",
