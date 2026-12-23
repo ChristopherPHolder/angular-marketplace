@@ -15,10 +15,12 @@
       <span>{{ shown.userName }}</span>
     </dd>
   </div>
-  <div>
-    <dt>{{ 'Email' | text }}</dt>
-    <dd>{{ shown.email }}</dd>
-  </div>
+  @if (shown.email) {
+    <div>
+      <dt>{{ 'Email' | text }}</dt>
+      <dd>{{ shown.email }}</dd>
+    </div>
+  }
   @if (shown.website) {
     <div>
       <dt>{{ 'Website' | text }}</dt>
@@ -33,23 +35,29 @@
     <dt>{{ 'Country' | text }}</dt>
     <dd>{{ shown.country }}</dd>
   </div>
-  <div>
-    <dt>{{ 'Share of a sale' | text }}</dt>
-    <dd>
-      {{
-        shown.commission / 100
-          | number: { style: 'percent', maximumFractionDigits: 1 }
-      }}
-    </dd>
-  </div>
-  <div>
-    <dt>{{ 'Orders' | text }}</dt>
-    <dd>{{ shown.orders | number }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'Paid' | text }}</dt>
-    <dd>{{ shown.paid | money }}</dd>
-  </div>
+  @if (shown.commission !== undefined) {
+    <div>
+      <dt>{{ 'Share of a sale' | text }}</dt>
+      <dd>
+        {{
+          shown.commission / 100
+            | number: { style: 'percent', maximumFractionDigits: 1 }
+        }}
+      </dd>
+    </div>
+  }
+  @if (shown.orders !== undefined) {
+    <div>
+      <dt>{{ 'Orders' | text }}</dt>
+      <dd>{{ shown.orders | number }}</dd>
+    </div>
+  }
+  @if (shown.paid) {
+    <div>
+      <dt>{{ 'Paid' | text }}</dt>
+      <dd>{{ shown.paid | money }}</dd>
+    </div>
+  }
   <div>
     <dt>{{ 'Partner since' | text }}</dt>
     <dd>

@@ -26,15 +26,19 @@
         <span class="chip">{{ word }}</span>
       }
     </dd>
-    <dt>{{ 'Looked after by' | text }}</dt>
-    <dd>{{ recall().ownerName }}</dd>
+    @if (recall().ownerName !== undefined) {
+      <dt>{{ 'Looked after by' | text }}</dt>
+      <dd>{{ recall().ownerName }}</dd>
+    }
   </dl>
 </details>
 <details>
   <summary>{{ 'Numbers' | text }}</summary>
   <dl>
-    <dt>{{ 'Sold' | text }}</dt>
-    <dd>{{ recall().sold | number }}</dd>
+    @if (recall().sold !== undefined) {
+      <dt>{{ 'Sold' | text }}</dt>
+      <dd>{{ recall().sold | number }}</dd>
+    }
     <dt>{{ 'Came back' | text }}</dt>
     <dd>{{ recall().returned | number }}</dd>
   </dl>

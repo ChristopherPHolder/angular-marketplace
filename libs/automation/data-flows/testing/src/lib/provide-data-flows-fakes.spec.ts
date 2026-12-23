@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { DataFlowsStore } from '@marketplace/automation/data-flows/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { WorkflowRepository } from '@marketplace/entities/workflow/data-access';
 import {
   WorkflowRepositoryFake,
@@ -10,9 +9,7 @@ import { provideDataFlowsFakes } from './provide-data-flows-fakes';
 
 describe(provideDataFlowsFakes, () => {
   it('starts with a few workflows', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideDataFlowsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideDataFlowsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(DataFlowsStore).list(),

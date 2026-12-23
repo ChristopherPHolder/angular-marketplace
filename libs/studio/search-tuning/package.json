@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@marketplace/core/actions": "0.0.1",
     "@marketplace/core/api": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",
     "@marketplace/core/errors": "0.0.1",
@@ -19,8 +20,7 @@
     "@marketplace/design-system": "0.0.1",
     "@marketplace/entities/category": "0.0.1",
     "@marketplace/entities/listing": "0.0.1",
-    "@marketplace/entities/market": "0.0.1",
-    "@marketplace/studio/catalog": "0.0.1"
+    "@marketplace/entities/market": "0.0.1"
   },
   "sideEffects": false,
   "private": true

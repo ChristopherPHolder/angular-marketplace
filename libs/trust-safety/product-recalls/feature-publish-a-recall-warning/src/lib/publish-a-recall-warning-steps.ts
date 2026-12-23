@@ -40,7 +40,7 @@ export const STEPS: readonly FormStep[] = [
           options: [...RECALL_REMEDY_OPTIONS],
         },
         { name: 'batches', label: 'Batches', type: 'text' },
-        { name: 'sold', label: 'Sold', type: 'number', required: true, min: 0 },
+        { name: 'sold', label: 'Sold', type: 'number', min: 0 },
       ],
     },
   },

@@ -19,7 +19,9 @@ import { RecallTitlePipe } from '@marketplace/entities/recall/ui';
       >
       <small>
         <span>{{ recall().itemName }}</span>
-        <span>{{ recall().ownerName }}</span>
+        @if (recall().ownerId) {
+          <span>{{ recall().ownerName }}</span>
+        }
       </small>
     </div>`,
   styles: `

@@ -14,7 +14,6 @@ import {
 import { Company, CompanyDraft } from '@marketplace/entities/company/model';
 import { VenueEventLoader } from '@marketplace/entities/venue-event/data-access';
 import { VenueEvent } from '@marketplace/entities/venue-event/model';
-import { HallsStore } from '@marketplace/venues/halls/data-access';
 
 /** Companies with a stand. */
 @Service()
@@ -22,7 +21,6 @@ export class ExhibitorsStore {
   private readonly companiesLoader = inject(CompanyLoader);
   private readonly venueEventsLoader = inject(VenueEventLoader);
   private readonly repository = inject(CompanyRepository);
-  private readonly halls = inject(HallsStore);
   private readonly version = signal(0);
 
   /** Companies, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -62,7 +60,7 @@ export class ExhibitorsStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

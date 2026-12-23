@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { RobotsStore } from '@marketplace/automation/robots/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { WorkflowRepository } from '@marketplace/entities/workflow/data-access';
 import {
   WorkflowRepositoryFake,
@@ -10,9 +9,7 @@ import { provideRobotsFakes } from './provide-robots-fakes';
 
 describe(provideRobotsFakes, () => {
   it('starts with a few workflows', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideRobotsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideRobotsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(RobotsStore).list(),

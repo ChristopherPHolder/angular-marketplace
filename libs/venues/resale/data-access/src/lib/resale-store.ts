@@ -18,7 +18,6 @@ import {
   TicketRepository,
 } from '@marketplace/entities/ticket/data-access';
 import { Ticket, TicketDraft } from '@marketplace/entities/ticket/model';
-import { EventsStore } from '@marketplace/venues/events/data-access';
 
 /** What became of a form somebody sent. */
 export interface SentForm {
@@ -37,7 +36,6 @@ export class ResaleStore {
   private readonly repository = inject(TicketRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly events = inject(EventsStore);
   private readonly version = signal(0);
 
   /** Tickets, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -77,7 +75,7 @@ export class ResaleStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

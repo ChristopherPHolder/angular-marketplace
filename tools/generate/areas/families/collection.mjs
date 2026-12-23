@@ -233,15 +233,20 @@ export const collection = family((at, say) => {
     skeleton: named.every((design) => /row|list/.test(design))
       ? 'list'
       : 'grid',
-    proof: say.proof ?? `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
+    proof:
+      say.proof ??
+      `${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)}`,
     tests: [
       ...(say.moreTests ?? []),
       ...(say.tests ?? [
         `  it('shows no more than the market wants', async () => {
     mount${at.name}({ options: { count: 2 } });
 
-    await screen.findAllByText(${sampleTitle(`${entity.propertyName}Mother.list(1)[0]`, title)});
-    expect(screen.queryByText(${sampleTitle(`${entity.propertyName}Mother.list(3)[2]`, title)})).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = ${entity.propertyName}Mother.list(4).map((one) => ${sampleTitle('one', title)});
+    const shown = () => names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });`,
         `  it('leaves the heading to a tab around it', async () => {
     mount${at.name}({ label: 'In a tab' });

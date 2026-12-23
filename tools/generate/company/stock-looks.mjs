@@ -179,8 +179,11 @@ ${warning('isLate()', "'This is late'")}`,
       uses: ['recallProgress'],
       code: 'protected readonly progress = computed(() => recallProgress(this.recall()));',
       imports: [['Progress', 'progress']],
-      template: `<ds-progress [value]="progress()" [label]="'Came back' | text" />
-<span class="line muted">{{ '{used} of {capacity}' | text: { used: $.returned, capacity: $.sold } }}</span>`,
+      template: `@let sold = $.sold;
+@if (sold !== undefined) {
+  <ds-progress [value]="progress()" [label]="'Came back' | text" />
+  <span class="line muted">{{ '{used} of {capacity}' | text: { used: $.returned, capacity: sold } }}</span>
+}`,
     },
   },
 

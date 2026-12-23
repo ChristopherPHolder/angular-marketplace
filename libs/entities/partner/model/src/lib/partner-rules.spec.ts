@@ -15,14 +15,9 @@ const partner: Partner = {
   level: 'registered',
   userId: 'demo:1',
   userName: 'Somebody',
-  email: 'ada@mail.invalid',
   city: 'Eastmere',
   country: 'AT',
   about: 'Eight people who set up shops and stay until it runs.',
-  commission: 2,
-  orders: 0,
-  earned: { amount: 0, currency: 'EUR' },
-  paid: { amount: 0, currency: 'EUR' },
   joinedAt: '2026-03-09T12:00:00Z',
 };
 const create = (changes: Partial<Partner> = {}): Partner => ({

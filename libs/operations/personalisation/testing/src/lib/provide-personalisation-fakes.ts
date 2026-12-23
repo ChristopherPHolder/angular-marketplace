@@ -1,4 +1,6 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { ConfigurationLayer } from '@marketplace/core/configuration/util';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
@@ -20,6 +22,8 @@ export function providePersonalisationFakes(
         'operations.personalisation.manage',
       ],
     }),
+    provideApiClientFake(),
+    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {

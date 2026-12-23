@@ -122,10 +122,14 @@ function storeParts(domain) {
     fields.push(`private readonly ${marketStore} = inject(MarketStore);`);
   }
   // Some domains are written by hand and have no store to build on.
-  const stores = uses.filter((used) =>
-    symbolsOf(`${domain.areaName}/${used}/data-access`).names.has(
-      `${pascal(used)}Store`,
-    ),
+  // Only those this one tells to load again: anything else would be asked for and never used.
+  const stores = uses.filter(
+    (used) =>
+      main &&
+      symbolsOf(`${domain.areaName}/${used}/data-access`).names.has(
+        `${pascal(used)}Store`,
+      ) &&
+      canRefresh(domain, used),
   );
   for (const used of stores) {
     fields.push(
@@ -225,11 +229,10 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
         OPERATIONS[topic.on].code((subject) => pushOf(topic, subject), topic),
       );
     }
-    methods.push(`/** Lists that are open load again${uses.length ? ', also where this one leaves traces' : ''}. */
+    methods.push(`/** Lists that are open load again${stores.length ? ', also where this one leaves traces' : ''}. */
   refresh(): void {
     this.version.update((version) => version + 1);
     ${stores
-      .filter((used) => canRefresh(domain, used))
       .map((used) => `this.${storeField(domain, used)}.refresh();`)
       .join('\n    ')}
   }`);

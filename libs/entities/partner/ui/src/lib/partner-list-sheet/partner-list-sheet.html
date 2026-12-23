@@ -28,11 +28,27 @@
           <th scope="row">{{ one | partnerTitle }}</th>
           <td>{{ words(PARTNER_KIND_OPTIONS, one.kind) | text }}</td>
           <td>{{ words(PARTNER_LEVEL_OPTIONS, one.level) | text }}</td>
-          <td>{{ one.earned | money }}</td>
+          <td>
+            @if (one.earned !== undefined) {
+              {{ one.earned | money }}
+            }
+          </td>
           <td>{{ one.joinedAt | date }}</td>
-          <td>{{ one.commission | number }} %</td>
-          <td>{{ one.orders | number }}</td>
-          <td>{{ one.paid | money }}</td>
+          <td>
+            @if (one.commission !== undefined) {
+              {{ one.commission | number }} %
+            }
+          </td>
+          <td>
+            @if (one.orders !== undefined) {
+              {{ one.orders | number }}
+            }
+          </td>
+          <td>
+            @if (one.paid !== undefined) {
+              {{ one.paid | money }}
+            }
+          </td>
         </tr>
       }
     </tbody>

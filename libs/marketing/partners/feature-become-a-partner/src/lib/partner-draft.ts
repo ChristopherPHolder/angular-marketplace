@@ -17,12 +17,14 @@ export function partnerDraftFrom(
     name: answers.text('name'),
     kind: answers.choice('kind', 'affiliate'),
     level: answers.choice('level', 'registered'),
-    email: answers.text('email'),
+    email: answers.has('email') ? answers.text('email') : undefined,
     website: answers.has('website') ? answers.text('website') : undefined,
     city: answers.text('city'),
     country: answers.text('country'),
     about: answers.text('about'),
-    commission: answers.number('commission'),
+    commission: answers.has('commission')
+      ? answers.number('commission')
+      : undefined,
     userId: from.personId,
   };
 }

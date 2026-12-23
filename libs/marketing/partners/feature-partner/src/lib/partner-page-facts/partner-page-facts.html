@@ -9,10 +9,12 @@
     <dt>{{ 'Level' | text }}</dt>
     <dd>{{ shown.level | choice: levelOptions }}</dd>
   </div>
-  <div>
-    <dt>{{ 'Email' | text }}</dt>
-    <dd>{{ shown.email }}</dd>
-  </div>
+  @if (shown.email) {
+    <div>
+      <dt>{{ 'Email' | text }}</dt>
+      <dd>{{ shown.email }}</dd>
+    </div>
+  }
   @if (shown.website) {
     <div>
       <dt>{{ 'Website' | text }}</dt>
@@ -44,7 +46,7 @@
       <dd>{{ shown.orders | number }}</dd>
     </div>
   }
-  @if (shown.paid.amount) {
+  @if (shown.paid?.amount) {
     <div>
       <dt>{{ 'Paid' | text }}</dt>
       <dd>{{ shown.paid | money }}</dd>

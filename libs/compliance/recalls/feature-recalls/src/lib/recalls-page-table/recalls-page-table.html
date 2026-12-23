@@ -46,7 +46,11 @@
             }
           </td>
           <td [attr.data-label]="'Sold' | text" data-numeric>
-            {{ recall.sold | number }}
+            @if (recall.sold !== undefined) {
+              {{ recall.sold | number }}
+            } @else {
+              –
+            }
           </td>
         </tr>
       }

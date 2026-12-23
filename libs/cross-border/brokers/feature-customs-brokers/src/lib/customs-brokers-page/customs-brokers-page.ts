@@ -34,9 +34,6 @@ import { CustomsBrokersPageTable } from '../customs-brokers-page-table/customs-b
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'name', label: 'From A to Z' },
-  { value: '-commission', label: 'Share of a sale: highest first' },
-  { value: '-orders', label: 'Orders: highest first' },
-  { value: 'earned', label: 'Cheapest first' },
   { value: '-joinedAt', label: 'Newest first' },
 ];
 const FILTERS: readonly ListFilter[] = [

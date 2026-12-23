@@ -28,7 +28,11 @@
           <th scope="row">{{ one | recallTitle }}</th>
           <td>{{ words(RECALL_RISK_OPTIONS, one.risk) | text }}</td>
           <td>{{ words(RECALL_REMEDY_OPTIONS, one.remedy) | text }}</td>
-          <td>{{ one.sold | number }}</td>
+          <td>
+            @if (one.sold !== undefined) {
+              {{ one.sold | number }}
+            }
+          </td>
           <td>
             @if (one.startedAt !== undefined) {
               {{ one.startedAt | date }}

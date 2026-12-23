@@ -267,6 +267,7 @@ export const FINANCE_AUCTION_DEMO_ENTITIES = {
     },
   },
   partner: {
+    begin: { orders: '0', earned: 'demo.money(0)', paid: 'demo.money(0)' },
     make: `return count(36, (number) => {
       const name = \`\${PARTNERS[(number - 1) % PARTNERS.length]}\${number > PARTNERS.length ? \` \${Math.ceil(number / PARTNERS.length)}\` : ''}\`;
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

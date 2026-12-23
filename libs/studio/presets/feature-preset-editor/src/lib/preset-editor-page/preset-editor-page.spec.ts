@@ -7,6 +7,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
+import { provideMarketsFakes } from '@marketplace/studio/markets/testing';
 import { PresetEditorPage } from '../preset-editor-page/preset-editor-page';
 
 describe(PresetEditorPage, () => {
@@ -56,14 +57,14 @@ describe(PresetEditorPage, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  const PATH = 'markets/wheels/settings/studio/presets/preset-editor';
+  const PATH = 'markets/sneakers/settings/studio/presets/preset-editor';
 
   function openPage(
     prepare: (api: ApiClientFake) => void = (api) => api.onGet(PATH, {}),
   ) {
     TestBed.configureTestingModule({
       providers: [
-        providePresetsFakes(),
+        provideMarketsFakes(),
         provideApiClientFake(),
         provideRouter([]),
       ],

@@ -30,13 +30,19 @@
       }}</ds-badge>
     </dd>
   </div>
-  <div>
-    <dt>{{ 'Orders' | text }}</dt>
-    <dd>{{ partner().orders | number }}</dd>
-  </div>
+  @let ordersValue = partner().orders;
+  @if (ordersValue !== undefined) {
+    <div>
+      <dt>{{ 'Orders' | text }}</dt>
+      <dd>{{ ordersValue | number }}</dd>
+    </div>
+  }
 </dl>
 <div class="end">
-  <strong>{{ partner().earned | money }}</strong>
+  @let earnedValue = partner().earned;
+  @if (earnedValue !== undefined) {
+    <strong>{{ earnedValue | money }}</strong>
+  }
   <entity-partner-label [partner]="partner()" />
 </div>
 <ng-content select="[slot=actions]" />

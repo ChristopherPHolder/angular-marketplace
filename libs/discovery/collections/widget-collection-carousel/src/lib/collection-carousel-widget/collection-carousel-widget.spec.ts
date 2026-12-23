@@ -17,8 +17,12 @@ describe(CollectionCarouselWidget, () => {
   it('shows no more than the market wants', async () => {
     mountCollectionCarousel({ options: { count: 2 } });
 
-    await screen.findAllByText(collectionMother.list(1)[0].name);
-    expect(screen.queryByText(collectionMother.list(3)[2].name)).toBeNull();
+    // The list has an order of its own, so any two of them may be the ones shown.
+    const names = collectionMother.list(4).map((one) => one.name);
+    const shown = () =>
+      names.filter((name) => screen.queryAllByText(name).length).length;
+    await expect.poll(shown).toBeGreaterThan(0);
+    expect(shown()).toBeLessThanOrEqual(2);
   });
 
   it('leaves the heading to a tab around it', async () => {

@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { MetricRepository } from '@marketplace/entities/metric/data-access';
 import {
   MetricRepositoryFake,
@@ -10,9 +9,7 @@ import { provideSummaryFakes } from './provide-summary-fakes';
 
 describe(provideSummaryFakes, () => {
   it('starts with a few numbers', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideSummaryFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideSummaryFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(SummaryStore).list(),

@@ -21,8 +21,7 @@
     "@marketplace/design-system": "0.0.1",
     "@marketplace/entities/market": "0.0.1",
     "@marketplace/entities/user": "0.0.1",
-    "@marketplace/studio/audience-rules": "0.0.1",
-    "@marketplace/studio/markets": "0.0.1"
+    "@marketplace/studio/audience-rules": "0.0.1"
   },
   "sideEffects": false,
   "private": true

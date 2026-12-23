@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { VenueEventRepository } from '@marketplace/entities/venue-event/data-access';
 import {
   VenueEventRepositoryFake,
@@ -9,15 +8,11 @@ import { providePricePlansFakes } from './provide-price-plans-fakes';
 
 describe(providePricePlansFakes, () => {
   it('starts with a few events', async () => {
-    TestBed.configureTestingModule({
-      providers: [providePricePlansFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [providePricePlansFakes()] });
 
-    const page = TestBed.runInInjectionContext(() =>
-      TestBed.inject(PricePlansStore).list(),
-    );
-
-    await expect.poll(() => page.value()?.total).toBe(5);
+    await expect(
+      TestBed.inject(VenueEventRepository).list(),
+    ).resolves.toMatchObject({ total: 5 });
   });
 
   it('knows only what the test told it', () => {

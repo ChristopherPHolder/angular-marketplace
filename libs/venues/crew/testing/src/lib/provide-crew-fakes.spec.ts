@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ShiftRepository } from '@marketplace/entities/shift/data-access';
 import {
   ShiftRepositoryFake,
@@ -10,9 +9,7 @@ import { provideCrewFakes } from './provide-crew-fakes';
 
 describe(provideCrewFakes, () => {
   it('starts with a few shifts', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideCrewFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideCrewFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(CrewStore).list(),

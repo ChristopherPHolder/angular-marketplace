@@ -1030,6 +1030,8 @@ export function planLibraries() {
         ...rules,
         // For what isn't about one of its entities, such as settings.
         core('api', 'testing'),
+        // Code by hand may run actions.
+        core('actions', 'testing'),
         ...((domain.core ?? []).includes('authentication')
           ? [core('authentication', 'testing')]
           : []),

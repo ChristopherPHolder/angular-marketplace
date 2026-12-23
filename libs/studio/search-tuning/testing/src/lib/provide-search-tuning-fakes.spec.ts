@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { CategoryRepository } from '@marketplace/entities/category/data-access';
 import {
   CategoryRepositoryFake,
@@ -10,9 +9,7 @@ import { provideSearchTuningFakes } from './provide-search-tuning-fakes';
 
 describe(provideSearchTuningFakes, () => {
   it('starts with a few categories', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideSearchTuningFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideSearchTuningFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(SearchTuningStore).list(),

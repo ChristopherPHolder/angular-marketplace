@@ -21,7 +21,6 @@ import {
 import { Category, CategoryDraft } from '@marketplace/entities/category/model';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { CatalogStore } from '@marketplace/studio/catalog/data-access';
 
 /** What comes first. */
 @Service()
@@ -31,7 +30,6 @@ export class SearchTuningStore {
   private readonly repository = inject(CategoryRepository);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly catalog = inject(CatalogStore);
   private readonly version = signal(0);
 
   /** Categories, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -71,7 +69,7 @@ export class SearchTuningStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }

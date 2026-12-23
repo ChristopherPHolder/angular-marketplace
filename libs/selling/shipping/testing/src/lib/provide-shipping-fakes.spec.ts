@@ -1,24 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { ShipmentRepository } from '@marketplace/entities/shipment/data-access';
 import {
   ShipmentRepositoryFake,
   shipmentMother,
 } from '@marketplace/entities/shipment/testing';
-import { ShippingStore } from '@marketplace/selling/shipping/data-access';
 import { provideShippingFakes } from './provide-shipping-fakes';
 
 describe(provideShippingFakes, () => {
   it('starts with a few deliveries', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideShippingFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideShippingFakes()] });
 
-    const page = TestBed.runInInjectionContext(() =>
-      TestBed.inject(ShippingStore).list(),
-    );
-
-    await expect.poll(() => page.value()?.total).toBe(5);
+    await expect(
+      TestBed.inject(ShipmentRepository).list(),
+    ).resolves.toMatchObject({ total: 5 });
   });
 
   it('knows only what the test told it', () => {

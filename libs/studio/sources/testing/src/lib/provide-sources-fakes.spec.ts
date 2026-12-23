@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { SourceConnectionRepository } from '@marketplace/entities/source-connection/data-access';
 import {
   SourceConnectionRepositoryFake,
@@ -10,9 +9,7 @@ import { provideSourcesFakes } from './provide-sources-fakes';
 
 describe(provideSourcesFakes, () => {
   it('starts with a few connected sources', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideSourcesFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [provideSourcesFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(SourcesStore).list(),

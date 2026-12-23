@@ -27,7 +27,6 @@ import {
   OfferStatus,
   nextOfferStatuses,
 } from '@marketplace/entities/offer/model';
-import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<OfferStatus>[] = [
@@ -55,7 +54,6 @@ export class OffersReceivedStore {
   private readonly notifications = inject(Notifications);
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
-  private readonly inventory = inject(InventoryStore);
   private readonly version = signal(0);
 
   /** Offers, a page at a time. Loads again when something changed here, or when others say so, and nothing while there is no request. */
@@ -121,7 +119,7 @@ export class OffersReceivedStore {
     this.refresh();
   }
 
-  /** Lists that are open load again, also where this one leaves traces. */
+  /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
   }
