@@ -218,7 +218,6 @@ export const services: Words = {
   'Leave the forms to us': 'Déjanos los trámites',
   'Less every month': 'Cada mes menos',
   'Let us do it': 'Déjalo en nuestras manos',
-  'Like new': 'Como nuevo',
   'Little now, a lot at the end': 'Poco ahora, mucho al final',
   'Loading and unloading': 'Carga y descarga',
   'Loan over {months} months': 'Préstamo a {months} meses',

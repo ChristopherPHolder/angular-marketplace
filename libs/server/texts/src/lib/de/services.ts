@@ -224,7 +224,6 @@ export const services: Words = {
   'Leave the forms to us': 'Überlass uns die Formulare',
   'Less every month': 'Jeden Monat weniger',
   'Let us do it': 'Überlass es uns',
-  'Like new': 'Wie neu',
   'Little now, a lot at the end': 'Jetzt wenig, am Ende viel',
   'Loading and unloading': 'Auf- und Abladen',
   'Loan over {months} months': 'Kredit über {months} Monate',
