@@ -1,19 +1,16 @@
 import { Component, computed, input } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { PolicyHint, markText } from '@marketplace/operations/moderation/util';
 
-/** What a seller wrote, with everything marked that a rule found. */
+/**
+ * What a seller wrote, with everything marked that a rule found.
+ * Why it is marked stands in the hints next to it.
+ */
 @Component({
   selector: 'operations-marked-text',
-  imports: [TextPipe],
   // Each part has an element, or the line breaks here would end up in the text.
   template: `@for (part of parts(); track $index) {
     @if (part.hint; as hint) {
-      <mark
-        [class.serious]="hint.isSerious"
-        [title]="hint.label | text: hint.values"
-        >{{ part.text }}</mark
-      >
+      <mark [class.serious]="hint.isSerious">{{ part.text }}</mark>
     } @else {
       <span>{{ part.text }}</span>
     }

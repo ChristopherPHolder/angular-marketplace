@@ -17,9 +17,9 @@ describe(CheckedListing, () => {
 
     const found = await screen.findAllByText(/ada@example\.org|replicas/);
 
-    expect(found.map((one) => [one.tagName, one.title])).toEqual([
-      ['MARK', 'Leads people away: ada@example.org'],
-      ['MARK', '“replicas”: Copies of a brand'],
+    expect(found.map((one) => [one.tagName, one.textContent])).toEqual([
+      ['MARK', 'ada@example.org'],
+      ['MARK', 'replicas'],
     ]);
     expect(found[0].closest('p')?.textContent?.trim()).toBe(description);
   });
