@@ -2352,6 +2352,7 @@ export const blocks: Blocks = {
       module: 'discovery/recommendations',
       designs: ['equation', 'list'],
       isForStaff: false,
+      onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'discovery/guides/guide-teaser',
@@ -2618,6 +2619,7 @@ export const blocks: Blocks = {
       module: 'listing/details',
       designs: ['thumbnails-beside', 'grid', 'full-bleed', 'scroller'],
       isForStaff: false,
+      onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'listing/details/key-facts',
@@ -2793,6 +2795,7 @@ export const blocks: Blocks = {
       module: 'listing/availability',
       designs: ['steps', 'dial'],
       isForStaff: false,
+      onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'listing/availability/availability-calendar',
@@ -2807,6 +2810,7 @@ export const blocks: Blocks = {
       module: 'listing/variants',
       designs: ['buttons', 'swatches', 'images', 'matrix'],
       isForStaff: false,
+      onPage: { shares: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'listing/location/map',
@@ -2828,6 +2832,7 @@ export const blocks: Blocks = {
       module: 'purchase/bag',
       designs: ['stacked', 'sticky-bar'],
       isForStaff: false,
+      onPage: { shares: ['CHOSEN_QUANTITY'], reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'purchase/bag/bag-summary',
@@ -2898,6 +2903,7 @@ export const blocks: Blocks = {
       module: 'purchase/checkout',
       designs: [],
       isForStaff: false,
+      onPage: { reads: ['CHOSEN_QUANTITY', 'CHOSEN_VARIANT'] },
     },
     {
       name: 'purchase/payments/deposit',
@@ -3171,6 +3177,7 @@ export const blocks: Blocks = {
       module: 'services/finance',
       designs: [],
       isForStaff: false,
+      onPage: { reads: ['CHOSEN_QUANTITY', 'PRICE_PARTS'] },
     },
     {
       name: 'services/finance/affordable-price',
@@ -3185,6 +3192,7 @@ export const blocks: Blocks = {
       module: 'services/insurance',
       designs: [],
       isForStaff: false,
+      onPage: { shares: ['PRICE_PARTS'] },
     },
     {
       name: 'services/inspections/inspection-offer',
@@ -3199,6 +3207,7 @@ export const blocks: Blocks = {
       module: 'services/transport',
       designs: [],
       isForStaff: false,
+      onPage: { shares: ['PRICE_PARTS'] },
     },
     {
       name: 'account/profile/profile-completeness',
@@ -4001,7 +4010,6 @@ export const blocks: Blocks = {
       label: 'Showing feedback',
       choices: [
         { value: 'toast', label: 'Toast' },
-        { value: 'inline', label: 'Inline' },
         { value: 'banner', label: 'Banner' },
         { value: 'dialog', label: 'Dialog' },
       ],
@@ -4024,7 +4032,6 @@ export const blocks: Blocks = {
         { value: 'skeleton', label: 'Skeleton' },
         { value: 'spinner', label: 'Spinner' },
         { value: 'progress-bar', label: 'Progress bar' },
-        { value: 'blurred-preview', label: 'Blurred preview' },
       ],
       standard: 'skeleton',
     },
