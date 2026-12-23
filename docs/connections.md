@@ -129,7 +129,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `address`            | search, listing, purchase, account                                                                                                     |
 | `price`              | discovery, search, listing, purchase, selling, insights, earnings, company-site, studio                                                |
 | `metric`             | insights, analytics                                                                                                                    |
-| `media-asset`        | search, listing, selling, advertising, community, content, company-site                                                                |
+| `media-asset`        | search, listing, advertising, community, content, company-site                                                                         |
 | `client`             | platform                                                                                                                               |
 | `market`             | studio, analytics, operations, platform                                                                                                |
 | `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                        |
@@ -182,14 +182,14 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,400 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,404 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,334 |
-| `core/session/data-access`              |          1,247 |
-| `entities/listing/ui`                   |            612 |
-| `core/reporting/ui`                     |             99 |
+| `core/api/data-access`                  |          1,343 |
+| `core/session/data-access`              |          1,253 |
+| `entities/listing/ui`                   |            614 |
+| `core/reporting/ui`                     |            112 |
 | `entities/order/data-access`            |            177 |
 | `purchase/bag/data-access`              |              7 |
 | `listing/reviews/data-access`           |              7 |

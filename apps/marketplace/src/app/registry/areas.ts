@@ -71,18 +71,23 @@ export const areas: readonly Area[] = [
   {
     path: 'orders',
     domains: [
+      'overview',
+      'protection',
       'history',
+      'delivery',
       'returns',
       'refunds',
       'claims',
       'cancellations',
       'invoices',
+      'handover',
+      'warranties',
     ],
     load: () => import('./areas/orders').then((m) => m.domains),
   },
   {
     path: 'selling',
-    domains: ['inventory', 'promotions', 'reputation'],
+    domains: ['editor', 'inventory', 'promotions', 'reputation'],
     load: () => import('./areas/selling').then((m) => m.domains),
   },
   {

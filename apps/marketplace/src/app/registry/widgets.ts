@@ -106,17 +106,23 @@ export const widgets: readonly WidgetDefinition[] = [
   ...widgetsOf(
     'orders',
     {
+      overview: ['waiting-for-you', 'spending-summary'],
+      protection: ['protection-badge'],
       history: ['latest-order'],
+      delivery: ['delivery-estimate', 'pickup-points'],
       returns: ['return-eligibility'],
       refunds: ['refund-status'],
       claims: ['claim-status'],
       cancellations: ['cancel-button'],
+      handover: ['handover-status'],
+      warranties: ['warranty-status'],
     },
     () => import('./widgets/orders').then((m) => m.loads),
   ),
   ...widgetsOf(
     'selling',
     {
+      editor: ['listing-quality', 'photo-tips'],
       inventory: ['stock-alerts', 'expiring-listings'],
       promotions: ['promotion-status'],
       reputation: ['reputation-score'],

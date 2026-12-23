@@ -2773,6 +2773,51 @@
       "@marketplace/orders/claims/widget-claim-status": [
         "./libs/orders/claims/widget-claim-status/src/index.ts"
       ],
+      "@marketplace/orders/delivery/data-access": [
+        "./libs/orders/delivery/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/feature-delivery-preferences": [
+        "./libs/orders/delivery/feature-delivery-preferences/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/feature-shell": [
+        "./libs/orders/delivery/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/feature-track-delivery": [
+        "./libs/orders/delivery/feature-track-delivery/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/testing": [
+        "./libs/orders/delivery/testing/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/util": [
+        "./libs/orders/delivery/util/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/widget-delivery-estimate": [
+        "./libs/orders/delivery/widget-delivery-estimate/src/index.ts"
+      ],
+      "@marketplace/orders/delivery/widget-pickup-points": [
+        "./libs/orders/delivery/widget-pickup-points/src/index.ts"
+      ],
+      "@marketplace/orders/handover/data-access": [
+        "./libs/orders/handover/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/handover/feature-handover-checklist": [
+        "./libs/orders/handover/feature-handover-checklist/src/index.ts"
+      ],
+      "@marketplace/orders/handover/feature-shell": [
+        "./libs/orders/handover/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/handover/feature-transfer-of-ownership": [
+        "./libs/orders/handover/feature-transfer-of-ownership/src/index.ts"
+      ],
+      "@marketplace/orders/handover/testing": [
+        "./libs/orders/handover/testing/src/index.ts"
+      ],
+      "@marketplace/orders/handover/util": [
+        "./libs/orders/handover/util/src/index.ts"
+      ],
+      "@marketplace/orders/handover/widget-handover-status": [
+        "./libs/orders/handover/widget-handover-status/src/index.ts"
+      ],
       "@marketplace/orders/history/data-access": [
         "./libs/orders/history/data-access/src/index.ts"
       ],
@@ -2818,6 +2863,45 @@
       "@marketplace/orders/invoices/util": [
         "./libs/orders/invoices/util/src/index.ts"
       ],
+      "@marketplace/orders/overview/data-access": [
+        "./libs/orders/overview/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/overview/feature-my-purchases": [
+        "./libs/orders/overview/feature-my-purchases/src/index.ts"
+      ],
+      "@marketplace/orders/overview/feature-shell": [
+        "./libs/orders/overview/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/overview/testing": [
+        "./libs/orders/overview/testing/src/index.ts"
+      ],
+      "@marketplace/orders/overview/ui": [
+        "./libs/orders/overview/ui/src/index.ts"
+      ],
+      "@marketplace/orders/overview/util": [
+        "./libs/orders/overview/util/src/index.ts"
+      ],
+      "@marketplace/orders/overview/widget-spending-summary": [
+        "./libs/orders/overview/widget-spending-summary/src/index.ts"
+      ],
+      "@marketplace/orders/overview/widget-waiting-for-you": [
+        "./libs/orders/overview/widget-waiting-for-you/src/index.ts"
+      ],
+      "@marketplace/orders/protection/data-access": [
+        "./libs/orders/protection/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/protection/feature-buyer-protection": [
+        "./libs/orders/protection/feature-buyer-protection/src/index.ts"
+      ],
+      "@marketplace/orders/protection/feature-shell": [
+        "./libs/orders/protection/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/protection/testing": [
+        "./libs/orders/protection/testing/src/index.ts"
+      ],
+      "@marketplace/orders/protection/widget-protection-badge": [
+        "./libs/orders/protection/widget-protection-badge/src/index.ts"
+      ],
       "@marketplace/orders/refunds/data-access": [
         "./libs/orders/refunds/data-access/src/index.ts"
       ],
@@ -2859,6 +2943,24 @@
       ],
       "@marketplace/orders/returns/widget-return-eligibility": [
         "./libs/orders/returns/widget-return-eligibility/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/data-access": [
+        "./libs/orders/warranties/data-access/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/feature-shell": [
+        "./libs/orders/warranties/feature-shell/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/feature-warranties": [
+        "./libs/orders/warranties/feature-warranties/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/testing": [
+        "./libs/orders/warranties/testing/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/util": [
+        "./libs/orders/warranties/util/src/index.ts"
+      ],
+      "@marketplace/orders/warranties/widget-warranty-status": [
+        "./libs/orders/warranties/widget-warranty-status/src/index.ts"
       ],
       "@marketplace/product/basics/data-access": [
         "./libs/product/basics/data-access/src/index.ts"
@@ -3448,6 +3550,39 @@
       ],
       "@marketplace/search/wanted/widget-wanted-card": [
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
+      ],
+      "@marketplace/selling/editor/data-access": [
+        "./libs/selling/editor/data-access/src/index.ts"
+      ],
+      "@marketplace/selling/editor/feature-create-a-listing": [
+        "./libs/selling/editor/feature-create-a-listing/src/index.ts"
+      ],
+      "@marketplace/selling/editor/feature-drafts": [
+        "./libs/selling/editor/feature-drafts/src/index.ts"
+      ],
+      "@marketplace/selling/editor/feature-edit-a-listing": [
+        "./libs/selling/editor/feature-edit-a-listing/src/index.ts"
+      ],
+      "@marketplace/selling/editor/feature-import-listings": [
+        "./libs/selling/editor/feature-import-listings/src/index.ts"
+      ],
+      "@marketplace/selling/editor/feature-shell": [
+        "./libs/selling/editor/feature-shell/src/index.ts"
+      ],
+      "@marketplace/selling/editor/testing": [
+        "./libs/selling/editor/testing/src/index.ts"
+      ],
+      "@marketplace/selling/editor/ui": [
+        "./libs/selling/editor/ui/src/index.ts"
+      ],
+      "@marketplace/selling/editor/util": [
+        "./libs/selling/editor/util/src/index.ts"
+      ],
+      "@marketplace/selling/editor/widget-listing-quality": [
+        "./libs/selling/editor/widget-listing-quality/src/index.ts"
+      ],
+      "@marketplace/selling/editor/widget-photo-tips": [
+        "./libs/selling/editor/widget-photo-tips/src/index.ts"
       ],
       "@marketplace/selling/inventory/data-access": [
         "./libs/selling/inventory/data-access/src/index.ts"

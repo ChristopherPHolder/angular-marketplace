@@ -2,6 +2,14 @@
 import { WidgetLoads } from '../../widgets/widgets-of';
 
 export const loads: WidgetLoads = {
+  'editor/listing-quality': () =>
+    import('@marketplace/selling/editor/widget-listing-quality').then(
+      (m) => m.ListingQualityWidget,
+    ),
+  'editor/photo-tips': () =>
+    import('@marketplace/selling/editor/widget-photo-tips').then(
+      (m) => m.PhotoTipsWidget,
+    ),
   'inventory/stock-alerts': () =>
     import('@marketplace/selling/inventory/widget-stock-alerts').then(
       (m) => m.StockAlertsWidget,
