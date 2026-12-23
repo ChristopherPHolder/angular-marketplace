@@ -126,6 +126,12 @@ function fromAnswer(field, currency) {
     : `${name}: ${read}`;
 }
 
+const EMPTY = {
+  coordinates: '{ latitude: 0, longitude: 0 }',
+  number: '0',
+  flag: 'false',
+};
+
 /** What nobody is asked, with an answer that makes sense. */
 function silent(entity, about) {
   const asked = new Set(askedFields(entity).map(({ name }) => name));
@@ -140,6 +146,8 @@ function silent(entity, about) {
       if (kind === 'list' || kind === 'items' || kind === 'pictures')
         return `${name}: []`;
       if (kind === 'attributes') return `${name}: {}`;
+      // Questions, blocks and other parts made elsewhere start empty.
+      if (kind === 'format') return `${name}: []`;
       if (kind === 'choice') return `${name}: '${field.options[0].value}'`;
       if (kind === 'date')
         return `${name}: ${/until|ends|expires|answerBy|to$/i.test(name) ? 'inDays(7)' : 'inDays(0)'}`;
@@ -149,7 +157,7 @@ function silent(entity, about) {
         return `${name}: 0`;
       if (kind === 'flag') return `${name}: false`;
       if (kind === 'object')
-        return `${name}: { ${field.fields.map((one) => (one.kind === 'coordinates' ? `${one.name}: { latitude: 0, longitude: 0 }` : `${one.name}: ''`)).join(', ')} }`;
+        return `${name}: { ${field.fields.map((one) => `${one.name}: ${EMPTY[one.kind] ?? "''"}`).join(', ')} }`;
       if (name === 'type' || name === 'topic') return `${name}: 'other'`;
       return `${name}: ''`;
     });

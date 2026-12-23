@@ -10,6 +10,7 @@ import {
 import { entityOf } from './about.mjs';
 import { pascal, slug } from '../names.mjs';
 import { DOMAINS } from './content.mjs';
+import { symbolsOf } from './symbols.mjs';
 
 const known = new Map();
 const ON_SHOW = [
@@ -100,7 +101,14 @@ function readDomain(path) {
     canRemove: Boolean(main) && !RECORDS.includes(content.entity),
     verbs: isOnShow ? [] : content.verbs,
     pages,
-    uses: planned.uses,
+    /** Only those with a store to tell: a domain may have none, or one by hand with its own name. */
+    get uses() {
+      return planned.uses.filter((used) =>
+        symbolsOf(`${areaName}/${used}/data-access`).names.has(
+          `${pascal(used)}Store`,
+        ),
+      );
+    },
     typeName: pascal(name),
     storeName: `${pascal(name)}Store`,
     access,

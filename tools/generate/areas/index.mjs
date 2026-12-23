@@ -1,4 +1,5 @@
 /** Writes the libraries of the areas: what a market shows, sells and runs. */
+import { existsSync, readFileSync } from 'node:fs';
 import { map } from '../../map/libraries.mjs';
 import { pascal } from '../names.mjs';
 import { pageFiles } from './pages.mjs';
@@ -31,6 +32,8 @@ export function filesFor(library, { map, plan }) {
 function write(path) {
   if (!written.has(path)) {
     const [area, domain, kind] = path.split('/');
+    // `npm run libraries` writes the one of an area.
+    if (!kind) return undefined;
     const [, writer] = WRITERS.find(([pattern]) => pattern.test(kind));
     const name = kind.replace(/^(feature|widget)-/, '');
     written.set(path, undefined);
@@ -54,9 +57,22 @@ const AREAS = new RegExp(
   `^(${map.areas.map((area) => area.name).join('|')})/(?!basics/)`,
 );
 
+/** Whose names are on the disk, not what would be generated. */
+function isByHand(path) {
+  const folder = new URL(`../../../libs/${path}/`, import.meta.url);
+  const index = new URL('src/index.ts', folder);
+  return (
+    existsSync(index) &&
+    readFileSync(index, 'utf8').trim() !== 'export {};' &&
+    !readFileSync(new URL('README.md', folder), 'utf8').includes(
+      'origin:generated',
+    )
+  );
+}
+
 // A page needs to know what its store is called before anybody wrote it down.
 readGeneratedWith((path) =>
-  current && AREAS.test(path) && current.plan.has(path)
+  current && AREAS.test(path) && current.plan.has(path) && !isByHand(path)
     ? write(path)
     : undefined,
 );

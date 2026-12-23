@@ -161,7 +161,7 @@ function pagePart(at) {
     ? `return this.flow.send(() => this.store.keep('${page.slug}', this.flow.answers()));`
     : isChange
       ? `return this.flow.send(async () => {
-      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, this.${entity.variable}.value()?.${moneyOf(entity).name}.currency ?? 'EUR'` : ''});
+      const changes = ${entity.propertyName}ChangesFrom(this.flow.answers()${usesCurrency(entity) ? `, ${moneyOf(entity) ? `this.${entity.variable}.value()?.${moneyOf(entity).name}.currency ?? ` : ''}'EUR'` : ''});
       this.${entity.variable}.set(await this.store.change(this.id(), changes));
     });`
       : isEntity
@@ -318,7 +318,7 @@ function specPart(at) {
       .find(({ type, required: must }) => type === 'text' && must);
     tests.push(`it('starts with what is there, and changes it', async () => {
     openPage();
-    await expect.poll(() => (screen.queryByLabelText(/^${field.label}/) as HTMLInputElement | null)?.value).toBe(ONE.${field.name});
+    await expect.poll(() => (screen.queryByLabelText(/^${field.label}(?!\\s*\\w)/) as HTMLInputElement | null)?.value).toBe(ONE.${field.name});
 
     await fillInForm({ ${JSON.stringify(field.label)}: 'Something better' });
     ${press(page.submit)}

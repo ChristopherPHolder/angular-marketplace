@@ -1,6 +1,6 @@
 /** Pages that need no id: a home, a report, a bag. Figures on top, then what matters, then where to go on. */
 import { arranged } from './arranged.mjs';
-import { entityOf } from './about.mjs';
+import { entityOf, viewOf } from './about.mjs';
 import { detailPathFor } from './domain.mjs';
 import { needsApi, tag } from './page-list.mjs';
 import {
@@ -93,7 +93,7 @@ ${
           })
         : `<ul>
       @for (${entity.variable} of ${call}.value().items; track ${entity.variable}.id) {
-        <li><entity-${entity.name}-row [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
+        <li><entity-${entity.name}-${viewOf(entity.name, 'row')} [${entity.propertyName}]="${entity.variable}"${link ? ` [link]="'${link}/' + ${entity.variable}.id"` : ''} /></li>
       }
     </ul>`
     }
