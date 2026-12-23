@@ -615,6 +615,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/duties/duty-share',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/duties',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/duties/changed-rates',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/duties',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/duties/unclassified-goods',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/duties',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/commodity-codes/to-classify',
@@ -643,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/commodity-codes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/commodity-codes/confidence',
@@ -664,6 +669,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/restrictions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/restrictions/new-bans',
@@ -699,6 +705,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/import-taxes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/translations/missing-languages',
@@ -713,6 +720,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/translations',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/translations/word-budget',
@@ -727,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/local-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/local-payments/declines-abroad',
@@ -734,6 +743,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/local-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/local-payments/fee-per-method',
@@ -741,6 +751,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/local-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/brokers/shipments-with-broker',
@@ -762,6 +773,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/brokers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/trade-agreements/missing-proofs',
@@ -769,6 +781,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/trade-agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/trade-agreements/saved-duty',
@@ -776,6 +789,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/trade-agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/trade-agreements/expiring-proofs',
@@ -804,6 +818,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/sizing-localization',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/local-rules/deadlines-ahead',
@@ -818,6 +833,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/local-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/local-rules/rule-owners',
@@ -825,6 +841,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/local-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'cross-border/exchange-risk/exposure-today',
@@ -832,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'cross-border/exchange-risk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'cross-border/exchange-risk/rate-alert',
