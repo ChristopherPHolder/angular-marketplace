@@ -1,0 +1,86 @@
+@if (photos().length) {
+  <ds-drag-list
+    [label]="'Photos, the first one is on every card' | text"
+    [handleLabel]="handleOf"
+    [placeText]="placeOf"
+    [help]="
+      'Press Space to lift a photo, move it with the arrow keys, and press Space again.'
+        | text
+    "
+    [(items)]="photos"
+  >
+    <ng-template let-photo let-index="index">
+      <div class="photo">
+        <core-media-image
+          ratio="4 / 3"
+          [picture]="photo"
+          [sizes]="{ phone: '112px', desktop: '112px' }"
+        />
+        <div class="words">
+          @if (index === 0) {
+            <ds-badge tone="primary">{{ 'On the card' | text }}</ds-badge>
+          }
+          <span [class.missing]="!photo.alt">{{
+            photo.alt || ('Say what it shows' | text)
+          }}</span>
+          <div class="buttons">
+            <button
+              dsButton
+              variant="secondary"
+              size="small"
+              type="button"
+              (click)="edited.set(photo)"
+            >
+              {{ 'Cut or describe' | text }}
+            </button>
+            @if (index > 0) {
+              <button
+                dsButton
+                variant="ghost"
+                size="small"
+                type="button"
+                (click)="putFirst(photo)"
+              >
+                {{ 'Put it first' | text }}
+              </button>
+            }
+            <button
+              dsButton
+              variant="ghost"
+              size="small"
+              type="button"
+              (click)="remove(photo)"
+            >
+              {{ 'Remove' | text }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ds-drag-list>
+}
+<core-picture-uploads
+  [uploads]="uploads()"
+  [most]="room()"
+  (added)="added.emit($event)"
+  (removed)="uploadRemoved.emit($event)"
+  (retried)="retried.emit($event)"
+  >{{
+    'Add photos: from the front, from behind, close up, and what isn’t perfect'
+      | text
+  }}</core-picture-uploads
+>
+@if (edited(); as photo) {
+  <ds-dialog
+    [open]="true"
+    [heading]="'Edit the photo' | text"
+    [closeLabel]="'Close' | text"
+    (openChange)="$event || edited.set(undefined)"
+  >
+    <selling-photo-editor
+      [picture]="photo"
+      (saved)="save($event)"
+      (closed)="edited.set(undefined)"
+    />
+  </ds-dialog>
+}

@@ -1,0 +1,61 @@
+@let now = values();
+<ds-radio
+  appearance="card"
+  [label]="'How do you want to sell it?' | text"
+  [value]="now.saleMode"
+  (valueChange)="setWay($event)"
+>
+  @for (way of ways(); track way.value) {
+    <ds-radio-option [value]="way.value" [description]="way.hint | text">{{
+      way.label | text
+    }}</ds-radio-option>
+  }
+</ds-radio>
+<div class="row">
+  @if (now.saleMode !== 'contact') {
+    <ds-form-field [label]="priceLabel() | text" [note]="currency()">
+      <ds-number-input
+        [min]="0"
+        [step]="1"
+        [decreaseLabel]="'Less' | text"
+        [increaseLabel]="'More' | text"
+        [value]="now.amount"
+        (valueChange)="changed.emit({ amount: $event })"
+      />
+    </ds-form-field>
+  }
+  @if (now.saleMode === 'rental') {
+    <ds-form-field [label]="'For each' | text">
+      <select
+        dsSelect
+        [options]="pers()"
+        [value]="now.per"
+        (valueChange)="setPer($event)"
+      ></select>
+    </ds-form-field>
+  }
+  @if (now.saleMode === 'auction') {
+    <ds-form-field [label]="'Last day' | text">
+      <input
+        dsInput
+        type="date"
+        [value]="now.endsAt"
+        (valueChange)="changed.emit({ endsAt: $event })"
+      />
+    </ds-form-field>
+  } @else if (!hasVersions()) {
+    <ds-form-field [label]="'How many do you have?' | text">
+      <ds-number-input
+        [min]="0"
+        [step]="1"
+        [decreaseLabel]="'Less' | text"
+        [increaseLabel]="'More' | text"
+        [value]="now.quantity"
+        (valueChange)="changed.emit({ quantity: $event })"
+      />
+    </ds-form-field>
+  }
+</div>
+@if (hasVersions()) {
+  <p>{{ 'How many you have, you say below for each version.' | text }}</p>
+}

@@ -1,0 +1,58 @@
+<selling-version-choices
+  [choices]="value().choices"
+  (changed)="choose($event)"
+/>
+@if (value().versions.length) {
+  <ds-switch [(checked)]="hasDetails">{{
+    'Some cost more, or have a photo of their own' | text
+  }}</ds-switch>
+  @if (isTable()) {
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      [attr.aria-label]="'How many of each' | text"
+    >
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            @for (name of columns().values; track name) {
+              <th scope="col">{{ name }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.name) {
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              @for (cell of row.cells; track cell.value) {
+                <td>
+                  <input
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    [attr.aria-label]="
+                      'How many of {name}'
+                        | text: { name: row.name + ', ' + cell.value }
+                    "
+                    [value]="cell.version?.left ?? 0"
+                    (change)="setLeft(cell.version, $event)"
+                  />
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <selling-version-grid
+      [value]="value()"
+      [photos]="photos()"
+      [currency]="currency"
+      (changed)="put($event)"
+    />
+  }
+  <p>{{ all() | amount: 'pieces in all' }}</p>
+}
