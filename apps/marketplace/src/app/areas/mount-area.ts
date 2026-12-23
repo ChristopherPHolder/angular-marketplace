@@ -1,6 +1,7 @@
 import { Route, Routes } from '@angular/router';
 import { AreaRegistration } from '@marketplace/core/areas/util';
 import { NotFoundPage } from '../not-found/not-found-page/not-found-page';
+import { leadToFirstDomain } from './first-domain';
 import { mountDomain } from './mount-domain';
 
 /** What an area needs to be somewhere. */
@@ -13,10 +14,19 @@ export const hasPages = ({ domains }: Area) => domains.length > 0;
 export function mountArea({ path, load }: Area): Route {
   return {
     path,
-    loadChildren: async () => [
-      ...(await load()).map(mountDomain),
-      { path: '**', component: NotFoundPage },
-    ],
+    loadChildren: async () => {
+      const domains = await load();
+      return [
+        {
+          path: '',
+          pathMatch: 'full',
+          canMatch: [leadToFirstDomain({ path }, domains)],
+          children: [],
+        },
+        ...domains.map(mountDomain),
+        { path: '**', component: NotFoundPage },
+      ];
+    },
   };
 }
 

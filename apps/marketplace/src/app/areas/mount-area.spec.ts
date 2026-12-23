@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, Routes, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { screen } from '@testing-library/dom';
+import { marketMother } from '@marketplace/core/configuration/testing';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { Session } from '@marketplace/core/session/util';
 import { Area, mountArea, mountAt } from './mount-area';
 
 describe(mountArea, () => {
@@ -23,6 +26,105 @@ describe(mountArea, () => {
 
     expect(load).toHaveBeenCalledTimes(1);
   });
+});
+
+describe('the address of an area itself', () => {
+  it('leads to the first domain this market has', async () => {
+    expect(await urlOf('/homes/orders')).toBe('/homes/orders/history');
+    expect(await urlOf('/homes/orders', { modules: ['orders/returns'] })).toBe(
+      '/homes/orders/returns',
+    );
+  });
+
+  it('prefers a domain that was made to begin with', async () => {
+    const modules = ['orders/history', 'orders/overview'];
+
+    expect(await urlOf('/homes/orders', { modules })).toBe(
+      '/homes/orders/overview',
+    );
+  });
+
+  it('skips a domain that only has pages about one thing', async () => {
+    const modules = ['orders/parcel', 'orders/returns'];
+
+    expect(await urlOf('/homes/orders', { modules })).toBe(
+      '/homes/orders/returns',
+    );
+  });
+
+  it('keeps what else is in the address', async () => {
+    expect(await urlOf('/homes/orders?from=mail')).toBe(
+      '/homes/orders/history?from=mail',
+    );
+  });
+
+  it('skips what somebody may not open, but lets visitors sign in for it', async () => {
+    const modules = ['orders/desk', 'orders/returns'];
+
+    expect(await urlOf('/homes/orders', { modules, permissions: [] })).toBe(
+      '/homes/orders/returns',
+    );
+    expect(await urlOf('/homes/orders', { modules })).toBe(
+      '/homes/orders/desk',
+    );
+  });
+
+  it("doesn't exist where nothing of the area is open", async () => {
+    for (const modules of [[], ['orders/parcel']]) {
+      expect(await urlOf('/homes/orders', { modules })).toBe('/homes/orders');
+      expect(heading()).toBe("This page doesn't exist");
+    }
+  });
+
+  /** Where somebody ends up. */
+  async function urlOf(
+    url: string,
+    {
+      modules = ['orders/history', 'orders/returns'],
+      permissions,
+    }: {
+      modules?: readonly string[];
+      permissions?: readonly string[];
+    } = {},
+  ) {
+    const page = [{ path: '', component: Landing }];
+    const domains: Routes = [
+      {
+        path: 'parcel',
+        loadChildren: async () => [{ path: ':id', component: Landing }],
+      },
+      {
+        path: 'desk',
+        data: { domainPermission: 'orders.desk.view' },
+        loadChildren: async () => page,
+      },
+      { path: 'history', loadChildren: async () => page },
+      { path: 'returns', loadChildren: async () => page },
+      { path: 'overview', loadChildren: async () => page },
+    ];
+    TestBed.resetTestingModule().configureTestingModule({
+      providers: [
+        provideRouter([
+          {
+            path: ':market',
+            children: [
+              mountArea({
+                path: 'orders',
+                domains: [],
+                load: async () => domains,
+              }),
+            ],
+          },
+        ]),
+      ],
+    });
+    TestBed.inject(MarketStore).use(marketMother.homes({ modules }));
+    TestBed.inject(Session).use(
+      permissions && { id: 'demo:1', name: 'Ada', permissions },
+    );
+    await RouterTestingHarness.create(url);
+    return TestBed.inject(Router).url;
+  }
 });
 
 describe(mountAt, () => {
