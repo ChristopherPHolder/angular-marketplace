@@ -9,7 +9,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-identity-overview](feature-identity-overview/README.md): Say who may sign in and what they may do (home). The "identity overview" page.
 - [feature-deactivate-in-bulk](feature-deactivate-in-bulk/README.md): Say who may sign in and what they may do (home). The "deactivate in bulk" page.
 - [widget-sign-ins-today](widget-sign-ins-today/README.md): Say who may sign in and what they may do (home). The "sign ins today" widget.
-- [widget-locked-accounts](widget-locked-accounts/README.md): Say who may sign in and what they may do (home). The "locked accounts" widget.
-- [widget-dormant-accounts](widget-dormant-accounts/README.md): Say who may sign in and what they may do (home). The "dormant accounts" widget.
 - [data-access](data-access/README.md): Say who may sign in and what they may do (home). Loads, keeps and changes it.
 - [testing](testing/README.md): Say who may sign in and what they may do (home). Fakes and sample data for tests.
