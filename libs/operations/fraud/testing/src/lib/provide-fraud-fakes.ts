@@ -36,13 +36,14 @@ export interface FraudSeed {
 /** Of the market `wheels`. */
 export const FRAUD_PATH = 'markets/wheels/areas/operations/fraud';
 
-let count = 0;
+/** Each person has an id of their own, and always the same one. */
+const idOf = (name: string) =>
+  `demo:${name.toLowerCase().replaceAll(' ', '-')}`;
 
 export const fraudMother = {
   file: (changes: Partial<FraudFile> = {}): FraudFile => {
-    count += 1;
-    const id = changes.id ?? `demo:${count}`;
-    const name = changes.name ?? `Person ${count}`;
+    const name = changes.name ?? 'Ada Vale';
+    const id = changes.id ?? idOf(name);
     const hits = [
       { id: 'shared-means', name: 'Several accounts, one card', points: 40 },
       { id: 'bank-doubts', name: 'The bank has doubts', points: 35 },
@@ -71,11 +72,11 @@ export const fraudMother = {
     changes: Partial<PastPayment> = {},
     facts: Partial<PaymentFacts> = {},
   ): PastPayment => {
-    count += 1;
+    const payerName = changes.payerName ?? 'Ada Vale';
     return {
-      id: `demo:${count}`,
-      reference: `P-${count}`,
-      payerName: 'Ada Vale',
+      id: idOf(payerName),
+      reference: 'P-1',
+      payerName,
       wentWrong: false,
       facts: {
         amount: 40,
