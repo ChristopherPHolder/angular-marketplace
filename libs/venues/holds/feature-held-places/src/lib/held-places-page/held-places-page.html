@@ -1,0 +1,101 @@
+<core-page-layout page="venues/holds/held-places">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Held places"
+      intro="Places kept for artists, press and the technical desk."
+    />
+    @if (list.hasValue()) {
+      <div class="stats">
+        <ds-stat
+          [label]="'Held right now' | text"
+          [value]="total().places | number"
+        />
+        <ds-stat
+          [label]="'What they would bring' | text"
+          [value]="worth() | money"
+        />
+      </div>
+      <ds-segmented-control
+        [label]="'What to show' | text"
+        [value]="address.filters().view"
+        (valueChange)="address.show({ view: $event })"
+      >
+        @for (view of views; track view.value) {
+          <ds-segmented-option [value]="view.value">{{
+            view.label | text
+          }}</ds-segmented-option>
+        }
+      </ds-segmented-control>
+      @if (working.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      } @else if (done()) {
+        <ds-alert tone="success" role="status">{{ done() | text }}</ds-alert>
+      }
+      <ul>
+        @for (row of shown(); track row.key) {
+          <li>
+            <div class="who">
+              <strong>{{ row.hold.name }}</strong>
+              <span
+                >{{ row.reason | text }} ·
+                {{ '{count} places' | text: { count: (row.places | number) } }}
+                @if (row.worth) {
+                  · {{ row.price | money }}
+                }
+              </span>
+              @if (row.hold.note) {
+                <p>{{ row.hold.note }}</p>
+              }
+            </div>
+            <div class="event">
+              <a
+                [coreMarketLink]="'venues/holds/hold-places/' + row.event.id"
+                >{{ row.event.title }}</a
+              >
+              <span>{{ row.event.startsAt | time: 'with-day' }}</span>
+            </div>
+            <span [class.soon]="row.state !== 'open'">
+              @if (row.hold.until; as until) {
+                {{
+                  (row.state === 'ended' ? 'Ended on {day}' : 'Until {day}')
+                    | text: { day: (until | date) }
+                }}
+              } @else {
+                {{ 'No end' | text }}
+              }
+            </span>
+            @if (canManage()) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                size="small"
+                [disabled]="working.isBusy()"
+                [attr.aria-label]="row.releaseLabel"
+                (click)="release(row)"
+              >
+                {{ 'Release' | text }}
+              </button>
+            }
+          </li>
+        }
+      </ul>
+      @if (!shown().length) {
+        <core-list-empty
+          icon="calendar"
+          heading="Nothing here"
+          hint="Open an event to keep places for somebody."
+          [isNarrowed]="address.filters().view !== ''"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the events"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <entity-venue-event-skeleton like="row" [count]="6" />
+    }
+  </ng-template>
+</core-page-layout>
