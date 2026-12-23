@@ -24,6 +24,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    // As long as `findBy…` in tools/testing/setup.ts.
+    expect: { poll: { timeout: 5000 } },
     // Vitest empties stylesheets otherwise, and some specs look at what CSS hides.
     css: true,
     include: ['**/*.{spec,test}.ts'],
