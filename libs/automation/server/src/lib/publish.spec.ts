@@ -6,7 +6,7 @@ import { publishWorkflow } from './publish';
 const noor = {
   id: 'noor',
   name: 'Noor',
-  permissions: ['staff.tasks.manage'],
+  permissions: ['automation.approvals.manage'],
 };
 
 describe(publishWorkflow, () => {

@@ -113,8 +113,7 @@ export const FLOW_ACTIONS: readonly FlowAction[] = [
   {
     name: 'task.start',
     label: 'Hand out a task',
-    permission: 'staff.tasks.manage',
-    module: 'staff/tasks',
+    permission: 'automation.approvals.manage',
     fields: [
       field('text', 'title', 'What is to do', { ...required, max: 120 }),
       field('long-text', 'note', 'Note', { max: 500 }),

@@ -10,7 +10,7 @@ import {
   workflow,
 } from './made-up-workflows';
 
-const TASKS = 'staff.tasks.manage';
+const TASKS = 'automation.approvals.manage';
 /** Looks after workflows in every test. */
 const KIAN = 'demo:kian';
 

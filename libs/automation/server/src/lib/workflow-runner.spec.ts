@@ -13,7 +13,7 @@ import { MadeUpWorld } from './made-up-world';
 import { MOST_IN_A_ROW, WorkflowRunner } from './workflow-runner';
 
 const EVERYTHING = [
-  'staff.tasks.manage',
+  'automation.approvals.manage',
   'operations.order-admin.manage',
   'operations.support-desk.manage',
   'studio.broadcasts.manage',
