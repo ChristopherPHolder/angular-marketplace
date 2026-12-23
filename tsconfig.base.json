@@ -2944,6 +2944,7 @@
         "./libs/search/wanted/widget-wanted-card/src/index.ts"
       ],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
+      "@marketplace/server/markets": ["./libs/server/markets/src/index.ts"],
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
       "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
