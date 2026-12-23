@@ -1,0 +1,120 @@
+<core-page-layout page="selling/shipping/shipping-profiles">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Shipping profiles"
+      intro="Say once how you send small parcels, furniture or letters. Your listings take it from here."
+    />
+    @if (profiles.hasValue()) {
+      @let all = profiles.value();
+      <ul>
+        @for (profile of all; track profile.id) {
+          <li>
+            @if (open()?.id === profile.id) {
+              <ds-card>
+                <selling-profile-form
+                  [profile]="open() ?? profile"
+                  [others]="all"
+                  [busy]="work.isBusy()"
+                  [problem]="work.problem()"
+                  (saved)="keep($event)"
+                  (closed)="open.set(undefined)"
+                />
+              </ds-card>
+            } @else {
+              <ds-card>
+                <h2>{{ profile.name }}</h2>
+                <p>{{ places(profile) }}</p>
+                <p>
+                  {{
+                    (profile.readyInDays
+                      ? 'Leaves after days: {days}'
+                      : 'Leaves on the same day'
+                    ) | text: { days: profile.readyInDays }
+                  }}
+                </p>
+                @if (canManage()) {
+                  <div class="do">
+                    <button
+                      dsButton
+                      variant="secondary"
+                      size="small"
+                      type="button"
+                      [attr.aria-label]="
+                        'Change {name}' | text: { name: profile.name }
+                      "
+                      (click)="open.set(profile)"
+                    >
+                      {{ 'Change' | text }}
+                    </button>
+                    @if (hasRoom()) {
+                      <button
+                        dsButton
+                        variant="ghost"
+                        size="small"
+                        type="button"
+                        [attr.aria-label]="
+                          'Copy {name}' | text: { name: profile.name }
+                        "
+                        (click)="copy(profile)"
+                      >
+                        {{ 'Copy' | text }}
+                      </button>
+                    }
+                    @if (all.length > 1) {
+                      <button
+                        dsButton
+                        variant="ghost"
+                        size="small"
+                        type="button"
+                        [attr.aria-label]="
+                          'Remove {name}' | text: { name: profile.name }
+                        "
+                        [disabled]="work.isBusy()"
+                        (click)="remove(profile)"
+                      >
+                        {{ 'Remove' | text }}
+                      </button>
+                    }
+                  </div>
+                }
+              </ds-card>
+            }
+          </li>
+        }
+        @if (isNew()) {
+          @if (open(); as added) {
+            <li>
+              <ds-card>
+                <selling-profile-form
+                  [profile]="added"
+                  [others]="all"
+                  [busy]="work.isBusy()"
+                  [problem]="work.problem()"
+                  (saved)="keep($event)"
+                  (closed)="open.set(undefined)"
+                />
+              </ds-card>
+            </li>
+          }
+        }
+      </ul>
+      @if (!open()) {
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (canManage() && hasRoom()) {
+          <button dsButton type="button" (click)="add()">
+            {{ 'Add a profile' | text }}
+          </button>
+        }
+      }
+    } @else if (profiles.error()) {
+      <core-load-failure
+        [error]="profiles.error()"
+        (retry)="profiles.reload()"
+      />
+    } @else {
+      <ds-loading-state like="card" [count]="2" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
