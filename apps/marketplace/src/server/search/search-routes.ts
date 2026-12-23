@@ -1,9 +1,8 @@
 import { FastifyPluginAsync } from 'fastify';
 import { SearchResult, fromSearchParams } from '@marketplace/core/search/util';
-import { Item } from '../data/entity-access';
-import { ENTITY_RULES } from '../data/entity-rules';
+import { ENTITY_RULES } from '@marketplace/server/entities';
 import { item } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
+import { Item, OpenMarket } from '@marketplace/server/open-market';
 import { SearchIndexes } from './search-indexes';
 
 const PAGE_SIZE = 24;

@@ -1,4 +1,4 @@
-import { History, HistoryEntry } from '../history/history';
+import { History, HistoryEntry } from './history';
 import { Visitor } from '@marketplace/server/session';
 
 /** One line of what the people who run a market did. */

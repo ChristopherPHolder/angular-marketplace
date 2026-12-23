@@ -3,8 +3,8 @@ import { itemMother } from '@marketplace/entities/item/testing';
 import { segmentMother } from '@marketplace/entities/segment/testing';
 import { storeMother } from '@marketplace/entities/store/testing';
 import { taskMother } from '@marketplace/entities/task/testing';
-import { Name } from '@marketplace/server/testing';
-import { createTestServer } from '../testing/create-test-server';
+import { Name, createMarketServer } from '@marketplace/server/testing';
+import { entityRoutes } from './entity-routes';
 
 const MARKET = '/api/markets/sneakers';
 const TASK = `${MARKET}/tasks/demo:1`;
@@ -110,7 +110,7 @@ describe('what the people behind the shop keep', () => {
 });
 
 const server = () =>
-  createTestServer({
+  createMarketServer(entityRoutes, {
     items: {
       task: [task, others],
       item: [itemMother.build({ id: 'demo:1' })],

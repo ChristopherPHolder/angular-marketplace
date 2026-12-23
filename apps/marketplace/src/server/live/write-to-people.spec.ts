@@ -4,7 +4,7 @@ import {
   NotificationSource,
 } from '@marketplace/core/notifications/contract';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { OpenMarket } from '../markets/open-market';
+import { OpenMarket } from '@marketplace/server/open-market';
 import { writeTo } from './write-to-people';
 
 const OFFER = { topic: 'offer.received', text: 'You received an offer' };

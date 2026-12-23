@@ -1,6 +1,6 @@
 import { MetricName } from '@marketplace/core/reporting/util';
 import { HttpError } from '@marketplace/server/http';
-import { domains } from '../registry/domains';
+import { domains } from '@marketplace/server/domains';
 import {
   Visitor,
   requirePermission,

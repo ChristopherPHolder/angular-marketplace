@@ -18,6 +18,8 @@ export const REGISTRY_FOLDERS = [
 ];
 
 const [APP, SERVER] = REGISTRY_FOLDERS;
+/** Read by the parts of the server that ask what a domain is. */
+const DOMAINS = 'libs/server/domains/src/lib/domains.ts';
 const HEADER =
   '// Written by `npm run libraries` from the plan. Changes are overwritten.\n';
 
@@ -281,7 +283,7 @@ export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ ar
       `'${permissionFor(area.name, domain.name, may)}'`;
     return `{ module: '${path}', access: '${accessTo(area, domain)}', view: ${permission('view')}, manage: ${permission('manage')}, isAlwaysOn: ${isAlwaysOn(area, domain)}, uses: [${uses}], pages: [${pages}] }`;
   });
-  files[`${SERVER}/domains.ts`] = `${HEADER}
+  files[DOMAINS] = `${HEADER}
 export interface Domain {
   readonly module: string;
   /** Who can open it. With \`permission\`, whoever has the one in \`view\`. */

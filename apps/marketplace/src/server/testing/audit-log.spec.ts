@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { userMother } from '@marketplace/entities/user/testing';
-import { createTestServer } from '../testing/create-test-server';
+import { createTestServer } from './create-test-server';
 
 const MARKET = '/api/markets/sneakers';
 const AUDIT = `${MARKET}/settings/operations/audit/audit-log`;

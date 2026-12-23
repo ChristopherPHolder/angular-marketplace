@@ -10,12 +10,15 @@ import {
   pageOf,
   sourceId,
 } from '@marketplace/server/http';
-import { OpenMarket } from '../markets/open-market';
+import {
+  Item,
+  MarketData,
+  OpenMarket,
+  countListings,
+} from '@marketplace/server/open-market';
 import { Visitor, requireSignedIn } from '@marketplace/server/session';
-import { countListings } from './category-tree';
-import { EntityAccess, Item, Lookup } from './entity-access';
+import { EntityAccess, Lookup } from './entity-access';
 import { ENTITY_RULES, KIND_BY_PLURAL } from './entity-rules';
-import { MarketData } from './market-data';
 import { withOwnMessages } from './own-messages';
 
 const PAGE_SIZE = 24;
@@ -31,7 +34,7 @@ export interface EntityChange {
 }
 
 export interface EntityRoutesOptions {
-  readonly onChange: (change: EntityChange) => void;
+  readonly onChange?: (change: EntityChange) => void;
 }
 
 export interface EntityAddress {
@@ -50,7 +53,7 @@ const itemParams = {
 /** `/:entities` and `/:entities/:id`, the same for all of them. */
 export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
   app,
-  { onChange },
+  { onChange = () => undefined },
 ) => {
   app.get<{
     Params: Pick<EntityAddress, 'entities'>;

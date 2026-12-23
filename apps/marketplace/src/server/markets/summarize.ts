@@ -1,4 +1,4 @@
-import { OpenMarket } from './open-market';
+import { OpenMarket } from '@marketplace/server/open-market';
 
 const text = { type: 'string' } as const;
 

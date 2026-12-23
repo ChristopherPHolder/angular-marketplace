@@ -1,8 +1,7 @@
 // @vitest-environment node
-import { Item } from './entity-access';
 import { EntityChange } from './entity-routes';
 import { followUp } from './follow-up';
-import { MarketData } from './market-data';
+import { Item, MarketData } from '@marketplace/server/open-market';
 
 const ORDER: Item = {
   id: 'demo:1',

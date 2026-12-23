@@ -144,13 +144,13 @@ This list comes from [the map](map.md). A domain that doesn't say who can open i
 
 ## Where it is in the code
 
-| Part                                               | Code                                                                                                                     |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Sessions, signing in and out, "is it still you?"   | [`server/session`](../apps/marketplace/src/server/session), with a limit on attempts per account and per address         |
-| Who may read, make and change each kind of thing   | [`entity-rules.ts`](../apps/marketplace/src/server/data/entity-rules.ts), applied by `entity-access.ts` on every request |
-| Protection against forged requests                 | [`server/http`](../libs/server/http)                                                                                     |
-| Who is signed in, and what they may do, in the app | `core/session`, `core/permissions`                                                                                       |
-| Guards on routes and widgets                       | `core/permissions/data-access`, `core/widgets/ui`                                                                        |
+| Part                                               | Code                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Sessions, signing in and out, "is it still you?"   | [`server/session`](../apps/marketplace/src/server/session), with a limit on attempts per account and per address     |
+| Who may read, make and change each kind of thing   | [`entity-rules.ts`](../libs/server/entities/src/lib/entity-rules.ts), applied by `entity-access.ts` on every request |
+| Protection against forged requests                 | [`server/http`](../libs/server/http)                                                                                 |
+| Who is signed in, and what they may do, in the app | `core/session`, `core/permissions`                                                                                   |
+| Guards on routes and widgets                       | `core/permissions/data-access`, `core/widgets/ui`                                                                    |
 
 Sessions are kept in the server's memory, so they end when it restarts. That is fine for a demo and nothing else: a real one needs a store that all servers share. The people who can sign in are made up.
 

@@ -2,19 +2,26 @@ import {
   MarketConfiguration,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
-import { SourceDefinition } from '@marketplace/core/sources/data-access';
+import { SourceDefinition } from '@marketplace/server/sources';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { FastifyBaseLogger } from 'fastify';
-import { AuditLog } from '../audit/audit-log';
-import { MarketData } from '../data/market-data';
-import { History } from '../history/history';
-import { MarketVersions } from '../versions/market-versions';
+import { AuditLog } from './audit-log';
+import { MarketData } from './market-data';
+import { History } from './history';
+import { ExpandModules, MarketVersions } from '@marketplace/server/versions';
 import { MarketDefinition } from '@marketplace/server/markets';
 
 /** Makes the adapters of one market. Each of them knows its currency and catalog. */
 export type SourcesFor = (
   market: MarketConfiguration,
 ) => readonly SourceDefinition[];
+
+export interface OpenMarketOptions {
+  readonly sourcesFor: SourcesFor;
+  /** With everything the chosen modules need. */
+  readonly expandModules: ExpandModules;
+  readonly log: FastifyBaseLogger;
+}
 
 /** A market that is running on this server. */
 export interface OpenMarket {
@@ -31,14 +38,14 @@ export interface OpenMarket {
 
 export function openMarket(
   definition: MarketDefinition,
-  sourcesFor: SourcesFor,
-  log: FastifyBaseLogger,
+  { sourcesFor, expandModules, log }: OpenMarketOptions,
 ): OpenMarket {
   const versions = new MarketVersions(
     mergeConfiguration(
       definition.preset.configuration,
       definition.configuration,
     ),
+    expandModules,
   );
   const { published } = versions;
   const sources = sourcesFor(published);

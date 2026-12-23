@@ -6,9 +6,11 @@ import {
   requireSignedIn,
 } from '@marketplace/server/session';
 import { NewMarket, defineMarket, newMarketSchema } from './define-market';
-import { MarketDefinition } from '@marketplace/server/markets';
-import { OpenMarket } from './open-market';
-import { presets as allPresets } from '@marketplace/server/markets';
+import {
+  MarketDefinition,
+  presets as allPresets,
+} from '@marketplace/server/markets';
+import { OpenMarket } from '@marketplace/server/open-market';
 import { summarize, summary } from './summarize';
 
 const presets = Object.values(allPresets);

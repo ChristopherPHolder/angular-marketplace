@@ -9,7 +9,7 @@ import {
   widgetOptionProblemsOf,
 } from '../testing/option-problems';
 import { readPlan } from '../testing/plan';
-import { expandModules } from './expand-modules';
+import { expandModules } from '@marketplace/server/domains';
 import { MarketDefinition, markets } from '@marketplace/server/markets';
 
 const named = markets.map((market) => ({

@@ -1,4 +1,4 @@
-import { Item } from './entity-access';
+import { Item } from './item';
 
 /** A category and everything below it: who opens "Shoes" wants the boots too. */
 export function familyOf(

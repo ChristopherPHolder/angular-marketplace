@@ -1,12 +1,8 @@
 import { ListRequest, Side } from '@marketplace/core/api/util';
 import { Body, HttpError } from '@marketplace/server/http';
 import { Visitor, can, requireSignedIn } from '@marketplace/server/session';
-import { HistorySide } from '../history/history';
+import { HistorySide, Item } from '@marketplace/server/open-market';
 import { ENTITY_RULES, EntityRules } from './entity-rules';
-
-export interface Item extends Body {
-  readonly id: string;
-}
 
 /** Finds what something is about. */
 export type Lookup = (

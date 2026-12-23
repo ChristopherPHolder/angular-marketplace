@@ -1,9 +1,8 @@
 // @vitest-environment node
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { Item } from '../data/entity-access';
-import { EntityChange } from '../data/entity-routes';
-import { MarketData } from '../data/market-data';
+import { EntityChange } from '@marketplace/server/entities';
+import { Item, MarketData } from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { tellPeople } from './tell-people';
 

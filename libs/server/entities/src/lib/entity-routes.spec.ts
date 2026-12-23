@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { FastifyPluginAsync } from 'fastify';
+import { Item } from '@marketplace/server/open-market';
 import { bookingMother } from '@marketplace/entities/booking/testing';
 import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { conversationMother } from '@marketplace/entities/conversation/testing';
@@ -9,11 +11,15 @@ import { paymentMother } from '@marketplace/entities/payment/testing';
 import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import {
-  TestServerOptions,
-  createTestServer,
-} from '../testing/create-test-server';
-import { Client } from '@marketplace/server/testing';
-import { Item } from './entity-access';
+  Client,
+  MarketServerOptions,
+  createMarketServer,
+} from '@marketplace/server/testing';
+import { announceChanges } from './announce-changes';
+import { entityRoutes } from './entity-routes';
+
+const routes: FastifyPluginAsync = async (app) =>
+  app.register(entityRoutes, { onChange: announceChanges({ log: app.log }) });
 
 const MARKET = '/api/markets/sneakers';
 
@@ -499,7 +505,7 @@ describe('entityRoutes', () => {
 
   it('mixes two systems, and goes on with what it knows when one is down', async () => {
     const fromFeed = { ...sneaker, id: 'feed:1' };
-    const server = await createTestServer({
+    const server = await createMarketServer(routes, {
       items: { listing: [sneaker] },
       feed: { listing: [fromFeed] },
       sources: {
@@ -546,7 +552,7 @@ describe('entityRoutes', () => {
       id,
       categoryId,
     });
-    const server = await createTestServer({
+    const server = await createMarketServer(routes, {
       items: {
         category: [category('demo:1', 'new'), category('demo:2', 'used')],
         listing: [one('demo:1', 'demo:1'), one('demo:2', 'demo:2')],
@@ -580,6 +586,6 @@ describe('entityRoutes', () => {
   });
 });
 
-function setup(items: TestServerOptions['items']) {
-  return createTestServer({ items });
+function setup(items: MarketServerOptions['items']) {
+  return createMarketServer(routes, { items });
 }

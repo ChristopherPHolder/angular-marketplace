@@ -3,7 +3,6 @@ import {
   Options,
 } from '@marketplace/core/configuration/util';
 import { HttpError } from '@marketplace/server/http';
-import { expandModules } from '../markets/expand-modules';
 import { Problem, problemsIn } from './problems';
 import { Changes, SECTIONS, SectionName, isSame } from './sections';
 
@@ -40,6 +39,9 @@ interface Planned {
   readonly changes: Changes;
 }
 
+/** The modules somebody chose, with everything they need. */
+export type ExpandModules = (chosen: readonly string[]) => readonly string[];
+
 interface Kept {
   readonly version: Version;
   readonly configuration: MarketConfiguration;
@@ -60,6 +62,7 @@ export class MarketVersions {
   /** @param now the clock, which tests can set */
   constructor(
     start: MarketConfiguration,
+    private readonly expandModules: ExpandModules,
     private readonly now: () => number = () => Date.now(),
   ) {
     this.kept = [
@@ -69,7 +72,7 @@ export class MarketVersions {
           publishedAt: this.moment(),
           sections: [],
         },
-        configuration: complete(start),
+        configuration: this.complete(start),
       },
     ];
   }
@@ -204,9 +207,15 @@ export class MarketVersions {
 
   private add(changes: Changes, about: Omit<Version, 'number'>): Version {
     const version = { number: this.kept[0].version.number + 1, ...about };
-    const configuration = complete({ ...this.published, ...changes });
+    const configuration = this.complete({ ...this.published, ...changes });
     this.kept = [{ version, configuration }, ...this.kept].slice(0, MOST);
     return version;
+  }
+
+  /** With everything its modules need. */
+  private complete(configuration: MarketConfiguration): MarketConfiguration {
+    const modules = this.expandModules(configuration.modules);
+    return { ...configuration, modules };
   }
 
   private expect(revision: number): void {
@@ -226,9 +235,3 @@ export class MarketVersions {
     this.by = by;
   }
 }
-
-/** With everything its modules need. */
-const complete = (configuration: MarketConfiguration) => ({
-  ...configuration,
-  modules: expandModules(configuration.modules),
-});

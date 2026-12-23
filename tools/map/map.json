@@ -4949,8 +4949,8 @@
     {
       "name": "sources",
       "group": "base",
-      "purpose": "On the server: picks the source that answers a request, and combines answers",
-      "libraries": ["data-access", "util", "testing"],
+      "purpose": "On the server: which source answers for what, and whose id something has",
+      "libraries": ["util", "testing"],
       "uses": ["configuration", "errors"],
       "onlyUsedBy": ["sources"]
     }
@@ -6084,18 +6084,21 @@
     {
       "name": "http",
       "purpose": "Refusals, limits and shapes that every route shares",
+      "forAreas": true,
       "uses": [],
       "core": ["api"]
     },
     {
       "name": "session",
       "purpose": "Who sent a request, and what they may do",
+      "forAreas": true,
       "uses": ["http"],
       "core": ["authentication", "session"]
     },
     {
       "name": "plugins",
       "purpose": "What the server gives to an area that has routes of its own",
+      "forAreas": true,
       "uses": ["http", "session"],
       "core": ["api", "configuration"]
     },
@@ -6118,10 +6121,41 @@
       "core": ["configuration", "sources"]
     },
     {
+      "name": "domains",
+      "purpose": "What each part of the business is called on the server, who may open it, and what it needs",
+      "uses": [],
+      "core": []
+    },
+    {
+      "name": "sources",
+      "purpose": "Picks the source that answers, and puts the answers of several together",
+      "uses": [],
+      "core": ["errors", "sources"]
+    },
+    {
+      "name": "versions",
+      "purpose": "What a market shows, what it is about to show, and what it showed before",
+      "uses": ["http"],
+      "core": ["configuration", "theming"]
+    },
+    {
+      "name": "open-market",
+      "purpose": "A market that is running: its data, its history and what its staff did",
+      "uses": ["http", "session", "markets", "sources", "versions"],
+      "core": ["api", "configuration", "errors", "sources"]
+    },
+    {
+      "name": "entities",
+      "purpose": "Reads and changes everything a market has, and decides who may",
+      "uses": ["http", "session", "open-market"],
+      "core": ["api", "editor"],
+      "entities": ["article", "guide", "order", "payment"]
+    },
+    {
       "name": "testing",
-      "purpose": "A small server for one plugin, people to sign in as, and a browser to ask with",
-      "uses": ["http", "session", "plugins"],
-      "core": ["authentication", "configuration"]
+      "purpose": "Small servers for a few routes, people to sign in as, and a browser to ask with",
+      "uses": ["http", "session", "plugins", "sources", "open-market"],
+      "core": ["api", "authentication", "configuration", "sources"]
     }
   ],
   "toolkit": [

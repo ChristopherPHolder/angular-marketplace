@@ -3,8 +3,8 @@ import { articleMother } from '@marketplace/entities/article/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { userMother } from '@marketplace/entities/user/testing';
-import { createTestServer } from '../testing/create-test-server';
-import { Name } from '@marketplace/server/testing';
+import { Name, createMarketServer } from '@marketplace/server/testing';
+import { entityRoutes } from './entity-routes';
 
 const MARKET = '/api/markets/sneakers';
 
@@ -97,7 +97,7 @@ describe('what staff may see and change', () => {
   });
 
   const server = () =>
-    createTestServer({
+    createMarketServer(entityRoutes, {
       items: {
         article: [article],
         'message-template': [],

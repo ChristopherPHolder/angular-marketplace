@@ -1,7 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
-import { EntityChange } from './data/entity-routes';
-import { followUp } from './data/follow-up';
+import { announceChanges } from '@marketplace/server/entities';
 import { HttpError, sendError, sendMissing } from '@marketplace/server/http';
 import { LiveHub } from './live/live-hub';
 import { liveRoutes } from './live/live-routes';
@@ -10,7 +9,12 @@ import { mapRoutes } from './maps/map-routes';
 import { MarketDefinition } from '@marketplace/server/markets';
 import { marketListRoutes } from './markets/market-list-routes';
 import { marketRoutes } from './markets/market-routes';
-import { OpenMarket, SourcesFor, openMarket } from './markets/open-market';
+import { expandModules } from '@marketplace/server/domains';
+import {
+  SourcesFor,
+  knowMarkets,
+  openMarket,
+} from '@marketplace/server/open-market';
 import { fileRoutes, uploadRoutes } from './media/media-routes';
 import { MediaStore } from './media/media-store';
 import { reportRoutes } from './reports/reports-routes';
@@ -19,13 +23,6 @@ import { sessionRoutes } from './session/session-routes';
 import { SessionStore, knowVisitors } from '@marketplace/server/session';
 import { TrackedEvents } from './tracking/tracked-events';
 import { trackingRoutes } from './tracking/tracking-routes';
-
-declare module 'fastify' {
-  interface FastifyRequest {
-    /** Where somebody says they are, for addresses without a market. No proof of anything. */
-    currentMarket: OpenMarket | undefined;
-  }
-}
 
 export interface ApiOptions {
   readonly markets: readonly MarketDefinition[];
@@ -57,7 +54,8 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   app,
   { markets, sourcesFor, demoPeople = [] },
 ) => {
-  const start = (one: MarketDefinition) => openMarket(one, sourcesFor, app.log);
+  const start = (one: MarketDefinition) =>
+    openMarket(one, { sourcesFor, expandModules, log: app.log });
   const open = new Map(
     markets.map((one) => [one.configuration.market, start(one)]),
   );
@@ -71,11 +69,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   // Only the beacon talks in plain text.
   app.removeContentTypeParser('text/plain');
 
-  app.decorateRequest('market');
-  app.decorateRequest('currentMarket');
-  app.addHook('onRequest', async (request) => {
-    request.currentMarket = open.get(String(request.headers['x-market']));
-  });
+  knowMarkets(app, open);
 
   await app.register(sessionRoutes, {
     prefix: '/session',
@@ -108,30 +102,13 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
       return demoPeople;
     },
   );
-  /** Tells people about a change, and about what follows from it. */
-  function announce(change: EntityChange): void {
-    tellPeople(hub, change).catch((error: unknown) =>
-      app.log.error(error, 'telling people'),
-    );
-    followUp(change).then(
-      (changes) =>
-        changes.forEach((next) => {
-          keepWhatFollowed(next);
-          announce(next);
-        }),
-      (error: unknown) => app.log.error(error, 'following up'),
-    );
-  }
   await app.register(marketRoutes, {
     prefix: '/markets/:market',
     markets: open,
     requests: new RequestStore(),
-    onChange: announce,
+    onChange: announceChanges({
+      tell: (change) => tellPeople(hub, change),
+      log: app.log,
+    }),
   });
 };
-
-/** Nobody did it: a parcel arrived, or money went back by itself. */
-function keepWhatFollowed({ market, kind, item, before }: EntityChange): void {
-  if (before) market.history.changed({ kind, item }, before);
-  else market.history.created({ kind, item });
-}

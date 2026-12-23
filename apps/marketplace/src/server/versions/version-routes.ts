@@ -1,14 +1,18 @@
 import { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { HttpError, anyObject, listQuery } from '@marketplace/server/http';
-import { domains } from '../registry/domains';
+import { domains } from '@marketplace/server/domains';
 import {
   Visitor,
   can,
   requirePermission,
   requireSignedIn,
 } from '@marketplace/server/session';
-import { OpenMarket } from '../markets/open-market';
-import { SectionName, changesSchema, permissionToChange } from './sections';
+import { OpenMarket } from '@marketplace/server/open-market';
+import {
+  SectionName,
+  changesSchema,
+  permissionToChange,
+} from '@marketplace/server/versions';
 
 const PUBLISH = 'studio.publishing.manage';
 /** Everybody who works in the studio sees the draft, whatever part of it is theirs. */

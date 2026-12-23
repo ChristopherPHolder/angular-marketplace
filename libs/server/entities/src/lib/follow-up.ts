@@ -1,9 +1,9 @@
+import { Item } from '@marketplace/server/open-market';
 import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
 import type { Article } from '@marketplace/entities/article/model';
 import { Guide, canGuideBecome } from '@marketplace/entities/guide/model';
 import { Order, canOrderBecome } from '@marketplace/entities/order/model';
 import { Payment, canPaymentBecome } from '@marketplace/entities/payment/model';
-import { Item } from './entity-access';
 import type { EntityChange } from './entity-routes';
 
 const WORDS_A_MINUTE = 200;

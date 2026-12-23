@@ -4,7 +4,7 @@ import {
   SourceDefinition,
   SourceRegistry,
   combine,
-} from '@marketplace/core/sources/data-access';
+} from '@marketplace/server/sources';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import {
   SourceFacts,
@@ -13,7 +13,7 @@ import {
 } from '@marketplace/core/sources/util';
 import { Body, HttpError } from '@marketplace/server/http';
 import { familyOf } from './category-tree';
-import { Item } from './entity-access';
+import { Item } from './item';
 
 export type ItemSource = DataSource<Item, Body>;
 

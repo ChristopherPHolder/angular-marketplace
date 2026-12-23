@@ -1,7 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
-import { EntityAddress, openEntity, visibleItem } from '../data/entity-routes';
-import { Item } from '../data/entity-access';
-import { KIND_BY_PLURAL } from '../data/entity-rules';
+import { EntityAddress, openEntity, visibleItem } from './entity-routes';
+import { KIND_BY_PLURAL } from './entity-rules';
 import {
   HttpError,
   anyObject,
@@ -9,7 +8,7 @@ import {
   sourceId,
 } from '@marketplace/server/http';
 import { Visitor, signedInOnly } from '@marketplace/server/session';
-import { HistoryEntry } from './history';
+import { HistoryEntry, Item } from '@marketplace/server/open-market';
 
 /** What a browser gets: nothing about who works here, unless they do as well. */
 interface ShownEntry

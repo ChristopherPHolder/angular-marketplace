@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Item } from '../data/entity-access';
+import { Item } from './item';
 import { Visitor } from '@marketplace/server/session';
 
 /**

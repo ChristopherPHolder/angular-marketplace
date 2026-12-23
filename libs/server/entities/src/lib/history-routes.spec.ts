@@ -1,18 +1,29 @@
 // @vitest-environment node
+import { FastifyPluginAsync } from 'fastify';
+import { createMarketServer } from '@marketplace/server/testing';
 import { bidMother } from '@marketplace/entities/bid/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { userMother } from '@marketplace/entities/user/testing';
-import { createTestServer } from '../testing/create-test-server';
+import { announceChanges } from './announce-changes';
+import { entityRoutes } from './entity-routes';
+import { historyRoutes } from './history-routes';
 
 const MARKET = '/api/markets/sneakers';
 const LISTING = `${MARKET}/listings/demo:1`;
 const ORDER_HISTORY = `${MARKET}/history/orders/demo:1`;
 
+const historyAndEntities: FastifyPluginAsync = async (app) => {
+  await app.register(historyRoutes, { prefix: '/history' });
+  await app.register(entityRoutes, {
+    onChange: announceChanges({ log: app.log }),
+  });
+};
+
 const server = () =>
-  createTestServer({
+  createMarketServer(historyAndEntities, {
     items: {
       listing: [
         listingMother.build({

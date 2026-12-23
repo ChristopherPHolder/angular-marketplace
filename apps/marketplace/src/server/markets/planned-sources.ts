@@ -1,5 +1,5 @@
 import { connections, sources } from '../registry/sources';
-import { SourcesFor } from './open-market';
+import { SourcesFor } from '@marketplace/server/open-market';
 
 /** Every adapter we have, with one connection per system for all markets. */
 export function plannedSources(): SourcesFor {

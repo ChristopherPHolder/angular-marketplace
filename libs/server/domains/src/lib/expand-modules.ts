@@ -1,4 +1,4 @@
-import { domains } from '../registry/domains';
+import { domains } from './domains';
 
 const BY_NAME = new Map(domains.map((domain) => [domain.module, domain]));
 

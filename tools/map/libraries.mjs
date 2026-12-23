@@ -275,7 +275,8 @@ export function planLibraries() {
     for (const library of own) {
       const imports = library === 'util' ? [] : [core(name, 'util')];
       if (library === 'testing') {
-        imports.push(core(name, 'data-access'));
+        if (own.includes('data-access'))
+          imports.push(core(name, 'data-access'));
         // A fake of something that talks to the backend answers in its place.
         for (const used of uses) {
           const { libraries: theirs } = find(map.core, used);
@@ -504,9 +505,15 @@ export function planLibraries() {
         .libraries.filter((one) => ['contract', 'util'].includes(one))
         .map((one) => core(name, one)),
     );
-  for (const { name, uses, core: needed } of map.server) {
+  /** What the server may know about a kind of thing: no loading, no looks. */
+  const entityForServer = (entity) =>
+    ['model', 'contract']
+      .filter((library) => entityHas(entity, library))
+      .map((library) => `entities/${entity}/${library}`);
+  for (const { name, uses, core: needed, entities = [] } of map.server) {
     add(`server/${name}`, 'server', name === 'testing' ? 'testing' : 'server', [
       ...uses.map((used) => `server/${used}`),
+      ...entities.flatMap(entityForServer),
       ...coreForServer(needed),
     ]);
   }
@@ -519,16 +526,13 @@ export function planLibraries() {
     ]);
     add(`${name}/server`, 'server', 'server', [
       ...map.server
-        .filter((one) => one.name !== 'testing')
+        // The rest is how the server works, and none of an area's business.
+        .filter(({ forAreas }) => forAreas)
         .map((one) => `server/${one.name}`),
       ...domains
         .filter(({ util }) => util)
         .map((domain) => `${name}/${domain.name}/util`),
-      ...[...entities].flatMap((entity) =>
-        ['model', 'contract']
-          .filter((library) => entityHas(entity, library))
-          .map((library) => `entities/${entity}/${library}`),
-      ),
+      ...[...entities].flatMap(entityForServer),
       ...coreForServer([
         'api',
         'configuration',
