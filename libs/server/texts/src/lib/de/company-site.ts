@@ -19,6 +19,8 @@ export const companySite: Words = {
     'Ein Geschäft, bei dem sich einer betrogen fühlt, ist sein letztes bei uns.',
   'A way out that is as easy as the way in':
     'Ein Ausstieg, so leicht wie der Einstieg',
+  'About {company}': 'Über {company}',
+  'All press releases': 'Alle Pressemitteilungen',
   'An agreement you can read in ten minutes':
     'Ein Vertrag, den man in zehn Minuten liest',
   'And never this': 'Und das nie',
@@ -40,6 +42,10 @@ export const companySite: Words = {
   'Chief executive': 'Geschäftsführung',
   'Companies connect their stock, look after our customers nearby or build something on top of {company}.':
     'Unternehmen binden ihren Bestand an, betreuen unsere Kunden in der Nähe oder bauen auf {company} auf.',
+  'Company, numbers and interviews': 'Unternehmen, Zahlen und Interviews',
+  'Copied. Use it as it is, or shorten it.':
+    'Kopiert. Verwenden Sie ihn, wie er ist, oder kürzen Sie ihn.',
+  'Copy the text': 'Text kopieren',
   'Counted on {date}': 'Gezählt am {date}',
   'Customer care': 'Kundendienst',
   'Customer service': 'Kundenservice',
@@ -47,8 +53,12 @@ export const companySite: Words = {
   'Decisions belong to whoever knows most about them. Open a group to see who is in it.':
     'Entscheiden soll, wer am meisten darüber weiß. Öffnen Sie eine Gruppe, um zu sehen, wer dazugehört.',
   Design: 'Gestaltung',
+  'Download the picture': 'Bild herunterladen',
+  'Download “{picture}”, {size}': '„{picture}“ herunterladen, {size}',
   'Elected by the sellers': 'Von den Verkäufern gewählt',
   'Elected by the staff': 'Von der Belegschaft gewählt',
+  'English, German': 'Englisch, Deutsch',
+  'English, Spanish': 'Englisch, Spanisch',
   'Every offer says what condition something is in, who sells it and what it costs in the end.':
     'Jedes Angebot sagt, in welchem Zustand etwas ist, wer es verkauft und was es am Ende kostet.',
   'Everybody here spends two days a year in customer service.':
@@ -59,10 +69,15 @@ export const companySite: Words = {
   Finance: 'Finanzen',
   'Find something': 'Etwas finden',
   'For a while': 'Auf Zeit',
+  'For everybody who writes about us': 'Für alle, die über uns schreiben',
   'For moving the money, and holding it until all is well':
     'Dafür, das Geld zu bewegen und zu halten, bis alles stimmt',
+  'For people who write about us. We call back within two hours on working days, and we say so when we don’t want to comment.':
+    'Für Menschen, die über uns schreiben. An Werktagen rufen wir innerhalb von zwei Stunden zurück, und wir sagen es, wenn wir etwas nicht kommentieren möchten.',
   'For whom we are here, and how large we are':
     'Für wen wir da sind, und wie groß wir sind',
+  'Free for reports about {company}, as long as the credit stands next to it. Please ask before you change a picture.':
+    'Frei für Berichte über {company}, solange die Quelle danebensteht. Bitte fragen Sie, bevor Sie ein Bild verändern.',
   'From anywhere': 'Von überall',
   'Full-time': 'Vollzeit',
   'Get to know us': 'Lernen Sie uns kennen',
@@ -95,6 +110,8 @@ export const companySite: Words = {
     'Lioba arbeitet im Kundenservice und bringt in den Aufsichtsrat, was jeden Tag schiefgeht.',
   'Loading applicants': 'Bewerbungen werden geladen',
   'Loading jobs': 'Stellen werden geladen',
+  'Loading pictures': 'Bilder werden geladen',
+  'Loading press releases': 'Pressemitteilungen werden geladen',
   Logistics: 'Logistik',
   Management: 'Geschäftsleitung',
   'Many years': 'Viele Jahre',
@@ -102,6 +119,10 @@ export const companySite: Words = {
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela hat die erste Suche des Marktplatzes geschrieben und geht noch immer ans Telefon, wenn sie ausfällt. Leitet 140 Menschen, die alles bauen und betreiben.',
   'Money and planning': 'Geld und Planung',
+  'News from {company}, pictures and who to call.':
+    'Neues von {company}, Bilder und wen Sie anrufen können.',
+  'News, pictures and people to talk to. You don’t have to register, and you don’t have to ask for permission first.':
+    'Neuigkeiten, Bilder und Menschen zum Reden. Sie müssen sich nicht anmelden und nicht erst um Erlaubnis fragen.',
   'News, pictures and somebody who picks up the phone':
     'Neuigkeiten, Bilder und jemand, der ans Telefon geht',
   'Nobody can apply for this job any more':
@@ -124,8 +145,14 @@ export const companySite: Words = {
   'people and shops sell here': 'Menschen und Läden verkaufen hier',
   'People who help': 'Menschen, die helfen',
   'People you can ask': 'Menschen, die Sie fragen können',
+  'Picture: {name}': 'Bild: {name}',
+  'Pictures of {company}, free for reports.':
+    'Bilder von {company}, frei für Berichte.',
+  'Pictures to print': 'Bilder zum Drucken',
+  'Press pictures': 'Pressebilder',
   Product: 'Produkt',
   'Product and technology': 'Produkt und Technik',
+  'Products, safety and pictures': 'Produkte, Sicherheit und Bilder',
   'Refunds we pay ourselves': 'Erstattungen, die wir selbst zahlen',
   'Said no': 'Abgesagt',
   'Samir sells restored radios and speaks for everybody who sells here. A change of the fees needs this vote.':
@@ -136,10 +163,13 @@ export const companySite: Words = {
     'Sagen Sie, was zu tun ist, bevor Sie es veröffentlichen',
   'Say why, so that nobody has to guess later':
     'Nennen Sie den Grund, damit später niemand raten muss',
+  'Search press releases': 'Pressemitteilungen durchsuchen',
   Security: 'Sicherheit',
   Sellers: 'Verkäufer',
   'Sellers get a say': 'Verkäufer reden mit',
+  'Show older ones': 'Ältere zeigen',
   'Show {count} below': '{count} darunter zeigen',
+  'Show “{picture}” large': '„{picture}“ groß zeigen',
   'Since you opened this page, about {count} more found a new owner.':
     'Seit Sie diese Seite geöffnet haben, kamen etwa {count} dazu.',
   'since {year}': 'seit {year}',
@@ -152,11 +182,13 @@ export const companySite: Words = {
     'Verkauft und nicht zurückgeschickt, seit dem ersten Tag',
   'Somebody has to say what they think first':
     'Zuerst muss jemand sagen, was er oder sie denkt',
+  'Somebody who picks up': 'Jemand, der abnimmt',
   'Somebody who works here': 'Jemand, der hier arbeitet',
   'Start selling': 'Mit dem Verkaufen beginnen',
   Stores: 'Läden',
   Strategy: 'Strategie',
   'Supervisory board': 'Aufsichtsrat',
+  'Take a picture with you': 'Nehmen Sie ein Bild mit',
   Team: 'Team',
   'The best thing is often the one that exists already.':
     'Das Beste ist oft das, was es schon gibt.',
@@ -166,11 +198,16 @@ export const companySite: Words = {
   'The highest pay is below the lowest':
     'Das höchste Gehalt liegt unter dem niedrigsten',
   'The list goes online': 'Die Liste geht online',
+  'The people, the places and the things {company} is about.':
+    'Die Menschen, die Orte und die Dinge, um die es bei {company} geht.',
   'The price is the price': 'Der Preis ist der Preis',
   'The seller': 'Der Verkäufer',
   'The shortest way to the right person':
     'Der kürzeste Weg zur richtigen Person',
+  'There are no pictures yet. Write to us, and we send some.':
+    'Es gibt noch keine Bilder. Schreiben Sie uns, dann schicken wir welche.',
   'things found another owner': 'Dinge haben neue Besitzer gefunden',
+  'To print and to show': 'Zum Drucken und Zeigen',
   'Tobiah makes sure that money we hold for others is never money we use. Before that: ten years of checking the books of cooperatives.':
     'Tobiah sorgt dafür, dass wir Geld, das wir für andere halten, nie selbst verwenden. Davor: zehn Jahre Buchprüfung bei Genossenschaften.',
   'Too many trades went wrong. We stopped taking new sellers for five months and learned to hold the money until both sides are happy.':
@@ -227,6 +264,7 @@ export const companySite: Words = {
   'What we hold ourselves to': 'Woran wir uns messen lassen',
   'What we keep': 'Was uns bleibt',
   'What we think': 'Was wir denken',
+  'What we told the press': 'Was wir der Presse gesagt haben',
   'What went wrong': 'Was schiefging',
   'What worked, what didn’t, and what we learned from it.':
     'Was gelang, was nicht, und was wir daraus gelernt haben.',
@@ -264,10 +302,14 @@ export const companySite: Words = {
     'Sie können fragen, bevor Sie sich entscheiden',
   'You see what it is before you pay for it':
     'Sie sehen, was es ist, bevor Sie bezahlen',
+  'Your browser doesn’t allow it. Mark the text instead.':
+    'Ihr Browser erlaubt es nicht. Markieren Sie stattdessen den Text.',
   'Your money arrives within three working days':
     'Ihr Geld ist in drei Werktagen da',
   '{company} brings together people who have something and people who are looking for it.':
     '{company} bringt Menschen, die etwas haben, mit denen zusammen, die es suchen.',
+  '{company} brings together people who have something and people who look for it. Both see what the other pays and what we earn. Ask us for numbers, pictures and people to talk to.':
+    '{company} bringt Menschen zusammen, die etwas haben, und Menschen, die es suchen. Beide sehen, was der andere zahlt und was wir verdienen. Fragen Sie uns nach Zahlen, Bildern und Gesprächspartnern.',
   '{company} exists because somebody always needs what somebody else no longer does. We make sure that both of them are glad about it.':
     '{company} gibt es, weil immer jemand braucht, was jemand anderes nicht mehr braucht. Wir sorgen dafür, dass sich beide darüber freuen.',
   '{company} in numbers': '{company} in Zahlen',
