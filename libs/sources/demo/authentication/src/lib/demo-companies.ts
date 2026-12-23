@@ -29,11 +29,12 @@ export class DemoCompanies implements CompanySource {
     const person = demoPerson(personId);
     if (!person) return undefined;
     const { id, name, email, role } = person;
-    if (!companyId) return { id, name, email, role, permissions: [] };
+    const same = { id, name, email, role, isShared: true };
+    if (!companyId) return { ...same, permissions: [] };
     const company = this.of(personId).find((one) => one.id === companyId);
     if (!company) return undefined;
     const { organization, sellerId, permissions } = company;
-    return { id, name, email, role, organization, sellerId, permissions };
+    return { ...same, organization, sellerId, permissions };
   }
 
   private of(personId: string): readonly Employment[] {

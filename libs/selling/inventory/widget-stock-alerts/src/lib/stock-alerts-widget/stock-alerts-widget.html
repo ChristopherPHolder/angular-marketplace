@@ -1,0 +1,52 @@
+@if (!label) {
+  <h2>{{ options.title | text }}</h2>
+}
+@if (list.hasValue()) {
+  <ul>
+    @for (listing of listings(); track listing.id) {
+      <li>
+        <a [coreMarketLink]="'selling/editor/edit-a-listing/' + listing.id">{{
+          listing.title
+        }}</a>
+        <ds-badge [tone]="listing.quantity ? 'warning' : 'danger'">{{
+          listing.quantity
+            ? ('{count} left' | text: { count: listing.quantity })
+            : ('None left' | text)
+        }}</ds-badge>
+        @if (canManage()) {
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [disabled]="work.isBusy()"
+            [attr.aria-label]="
+              '{count} more of {listing}'
+                | text: { count: refill, listing: listing.title }
+            "
+            (click)="fill(listing)"
+          >
+            {{ '{count} more' | text: { count: refill } }}
+          </button>
+        }
+      </li>
+    } @empty {
+      <li class="none">{{ 'There is enough of everything' | text }}</li>
+    }
+  </ul>
+  <p role="status">
+    @if (filled(); as title) {
+      {{ 'There is more of {listing} now' | text: { listing: title } }}
+    }
+  </p>
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+} @else if (list.error()) {
+  <core-error-message
+    message="We couldn’t load your listings"
+    (retry)="list.reload()"
+  />
+} @else {
+  <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+}

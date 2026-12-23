@@ -1,0 +1,63 @@
+<product-frame [of]="listing" [heading]="options.title" like="form">
+  <ng-template>
+    @if (size(); as size) {
+      <p>
+        {{ 'It measures' | text }}
+        {{ +show(size.width) | amount: unit() }} ×
+        {{ +show(size.height) | amount: unit() }} ×
+        {{ +show(size.depth) | amount: unit() }}
+      </p>
+    }
+    <div class="check">
+      <fieldset>
+        <legend>{{ options.place | text }}</legend>
+        @for (one of inputs(); track one.side) {
+          <ds-form-field [label]="one.label | text" [note]="unit()">
+            <input
+              dsInput
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="one.value"
+              (change)="measure(one.side, $any($event.target).value)"
+            />
+          </ds-form-field>
+        }
+      </fieldset>
+      @if (drawing(); as drawing) {
+        <svg [attr.viewBox]="drawing.viewBox" aria-hidden="true">
+          <rect
+            class="space"
+            [attr.x]="drawing.space.x"
+            [attr.y]="drawing.space.y"
+            [attr.width]="drawing.space.width"
+            [attr.height]="drawing.space.height"
+          />
+          <rect
+            class="thing"
+            [class.big]="answer()?.tone === 'danger'"
+            [attr.x]="drawing.thing.x"
+            [attr.y]="drawing.thing.y"
+            [attr.width]="drawing.thing.width"
+            [attr.height]="drawing.thing.height"
+          />
+        </svg>
+      }
+    </div>
+    @if (answer(); as answer) {
+      <ds-alert [tone]="answer.tone">
+        <strong>{{ answer.text }}</strong>
+        @if (answer.isTurned) {
+          <p>{{ 'You have to turn it for that' | text }}</p>
+        }
+        @if (options.gap) {
+          <p>
+            {{
+              'This counts {amount} of free space on every side'
+                | text: { amount: +show(options.gap) | amount: unit() }
+            }}
+          </p>
+        }
+      </ds-alert>
+    }
+  </ng-template>
+</product-frame>

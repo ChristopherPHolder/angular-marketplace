@@ -1,0 +1,36 @@
+<div class="closed">
+  <div class="sign">
+    <blocks-block-heading
+      [heading]="options.title"
+      [text]="options.text"
+      centred
+      [level]="1"
+    />
+    @if (isOver()) {
+      <button dsButton type="button" (click)="reload()">
+        {{ 'Try again' | text }}
+      </button>
+    } @else if (options.until) {
+      <p class="time">
+        <span>{{ 'Open again in' | text }}</span>
+        <ds-countdown
+          hideSeconds
+          [until]="options.until"
+          [label]="'Open again in' | text"
+          [labels]="{
+            days: ('days' | text),
+            hours: ('hours' | text),
+            minutes: ('minutes' | text),
+            seconds: ('seconds' | text),
+          }"
+          (finished)="isOver.set(true)"
+        />
+      </p>
+    }
+    @if (options.label && options.link) {
+      <a dsButton variant="secondary" [coreMarketLink]="options.link">{{
+        options.label | text
+      }}</a>
+    }
+  </div>
+</div>

@@ -15,6 +15,17 @@ import {
   Translation,
 } from '@marketplace/core/localization/contract';
 
+/** What people can choose. Named in its own words, so everybody finds theirs. */
+export interface Language {
+  /** Such as `de`. */
+  readonly code: string;
+  readonly name: string;
+}
+
+export const LANGUAGES = new InjectionToken<readonly Language[]>('Languages', {
+  factory: () => [],
+});
+
 export const TEXT_SOURCE = new InjectionToken<TextSource>('TextSource');
 
 const COOKIE = 'language';
@@ -31,9 +42,16 @@ export class Languages {
   private readonly loaded = new Map<string, Promise<Translation>>();
   private readonly wanted = signal<string | undefined>(undefined);
 
+  /** Every language there are texts in. */
+  readonly all = inject(LANGUAGES);
   readonly current = computed(() => this.market.configuration().language);
   /** Being loaded, while everything still shows the current one. */
   readonly next = this.wanted.asReadonly();
+
+  /** A market in `de-CH` speaks German too. */
+  isCurrent(code: string): boolean {
+    return this.current().split('-')[0] === code;
+  }
 
   /** Rejects when the texts can't be loaded, and leaves everything as it was. */
   async use(language: string): Promise<void> {

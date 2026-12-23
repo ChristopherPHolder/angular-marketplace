@@ -1,4 +1,8 @@
-import { attribute, tractor } from '@marketplace/server/kinds';
+import {
+  farmImplement,
+  tractor,
+  tractorAtHome,
+} from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
@@ -68,47 +72,9 @@ export const tierraYMotor: MarketDefinition = {
     ],
     catalog: {
       tractor,
-      'farm-implement': {
-        label: 'Aperos',
-        attributes: [
-          attribute('kind', 'Tipo', 'single-choice', {
-            options: ['Arados', 'Sembradoras', 'Remolques', 'Empacadoras'],
-            filter: 'list',
-            onCard: true,
-            required: true,
-          }),
-          attribute('working-width', 'Anchura de trabajo', 'measurement', {
-            unit: 'm',
-            filter: 'range',
-            onCard: true,
-          }),
-          attribute('needs-power', 'Potencia necesaria', 'measurement', {
-            unit: 'hp',
-            filter: 'range',
-          }),
-          attribute('hitch', 'Enganche', 'single-choice', {
-            options: ['Tres puntos', 'Arrastrado', 'Frontal'],
-            filter: 'list',
-          }),
-          attribute('year', 'Año', 'number', {
-            settings: { format: 'year' },
-            filter: 'range',
-          }),
-          attribute('weight', 'Peso', 'measurement', { unit: 'kg' }),
-          attribute('condition', 'Estado general', 'grade', {
-            options: ['Nuevo', 'Muy bueno', 'Bueno', 'Para reparar'],
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('pickup', 'Recogida en', 'place'),
-          attribute('manual', 'Manual de uso', 'file', { group: 'Papeles' }),
-          attribute('model', 'Modelo en 3D', 'file', {
-            settings: { models: true },
-            group: 'Papeles',
-          }),
-        ],
-      },
+      'farm-implement': farmImplement,
     },
+    things: { tractor: tractorAtHome },
     navigation: [
       { label: 'Inicio', path: '', icon: 'home' },
       { label: 'Maquinaria', path: 'search/results', icon: 'list' },

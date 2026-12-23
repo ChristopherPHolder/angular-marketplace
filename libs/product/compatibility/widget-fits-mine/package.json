@@ -1,0 +1,25 @@
+{
+  "name": "@marketplace/product/compatibility/widget-fits-mine",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/core/catalog/util": "0.0.1",
+    "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/localization/util": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/widgets/util": "0.0.1",
+    "@marketplace/design-system/accordion": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/select": "0.0.1",
+    "@marketplace/product/basics/data-access": "0.0.1",
+    "@marketplace/product/basics/ui": "0.0.1",
+    "@marketplace/product/basics/util": "0.0.1",
+    "@marketplace/product/compatibility/data-access": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

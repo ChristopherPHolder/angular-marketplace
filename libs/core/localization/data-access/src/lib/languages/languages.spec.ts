@@ -63,6 +63,17 @@ describe(Languages, () => {
     expect(texts.text('Add to bag')).toBe('Añadir a la cesta');
   });
 
+  it('knows what there is to choose, and that Swiss German is German', () => {
+    const { languages } = createLanguages();
+    TestBed.inject(MarketStore).use(
+      mergeConfiguration({ market: 'sneakers', language: 'de-CH' }),
+    );
+
+    expect(
+      languages.all.filter(({ code }) => languages.isCurrent(code)),
+    ).toEqual([{ code: 'de', name: 'Deutsch' }]);
+  });
+
   it('remembers the choice for this market only', async () => {
     const cookies: string[] = [];
     TestBed.configureTestingModule({
@@ -78,7 +89,15 @@ describe(Languages, () => {
 
   function createLanguages() {
     TestBed.configureTestingModule({
-      providers: [provideLocalization(() => new TextSourceFake())],
+      providers: [
+        provideLocalization(
+          () => new TextSourceFake(),
+          [
+            { code: 'en', name: 'English' },
+            { code: 'de', name: 'Deutsch' },
+          ],
+        ),
+      ],
     });
     TestBed.inject(MarketStore).use(mergeConfiguration({ market: 'sneakers' }));
     return {

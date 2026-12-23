@@ -5,17 +5,25 @@ export const blocks: Words = {
   'A few pages to read later, or to print.':
     'Unas páginas para leer más tarde o imprimir.',
   'A reward with your order': 'Un regalo con tu pedido',
+  'Add to my calendar': 'Añadir a mi calendario',
   'Ask about it': 'Pregunta',
+  'Ask us something': 'Pregúntanos algo',
   'Ask whatever you want to know.': 'Pregunta todo lo que quieras saber.',
+  'Be there when the doors open.': 'Ven cuando abramos las puertas.',
   'Bought here, repaired here, passed on here.':
     'Comprado aquí, reparado aquí, traspasado aquí.',
   'Can I ask something before I decide?':
     '¿Puedo preguntar algo antes de decidirme?',
   'Cheaper together': 'Juntos, más barato',
   'Code that leads to the app': 'Código que lleva a la app',
-  Copied: 'Copiado',
+  'Come back when you are {age}.': 'Vuelve cuando tengas {age} años.',
   'Copy the code {code}': 'Copiar el código {code}',
   Decide: 'Decide',
+  Deutsch: 'Deutsch',
+  Deutschland: 'Deutschland',
+  English: 'English',
+  España: 'España',
+  Español: 'Español',
   'Every seller has a page. It says how long they have been here and what others say about them.':
     'Cada vendedor tiene su página. Allí dice desde cuándo está aquí y qué opinan los demás.',
   'Everything here is offered by people and shops. Each of them has a page with what they sell and what others say about them.':
@@ -38,24 +46,39 @@ export const blocks: Words = {
   Highlights: 'Destacados',
   'How do I find something again?': '¿Cómo vuelvo a encontrar algo?',
   'How it works here': 'Así funciona',
+  'How old are you?': '¿Cuántos años tienes?',
+  'I am younger': 'Soy menor',
+  'I am {age} or older': 'Tengo {age} años o más',
   'In their words': 'Con sus palabras',
+  Ireland: 'Ireland',
+  'It is open': 'Ya está abierto',
+  'It may have been sold, or somebody mistyped it. Look for it here.':
+    'Puede que se haya vendido o que la dirección tenga una errata. Búscalo aquí.',
   'Just now': 'Ahora mismo',
   'Listen in': 'Escucha un poco',
+  'Look around meanwhile': 'Echa un vistazo mientras tanto',
   'Looks good together': 'Queda bien junto',
   'Made to be used': 'Hecho para usarse',
   'Names you know': 'Nombres que conoces',
   'New from {city}': 'Nuevo desde {city}',
   'Nobody wrote a review yet': 'Nadie ha escrito una reseña todavía',
   'Nothing for sale right now': 'Ahora mismo no hay nada a la venta',
+  'Nothing is lost: what you saved and ordered will be here again in a moment.':
+    'No se ha perdido nada: lo que guardaste y pediste volverá a estar aquí enseguida.',
   'Nothing planned right now': 'Ahora mismo no hay nada previsto',
   'Nothing to read yet': 'Todavía no hay nada que leer',
+  'Open again in': 'Abrimos de nuevo en',
+  'Opens in': 'Abre en',
   'Or point the camera of your phone at the code.':
     'O apunta con la cámara del móvil al código.',
+  Português: 'Português',
   'Press play, and have a look around.': 'Dale al play y echa un vistazo.',
   'Press play, and keep looking around meanwhile.':
     'Dale al play y sigue mirando mientras tanto.',
   'Press the heart. What you saved waits for you in one place.':
     'Pulsa el corazón. Lo que guardas te espera en un solo sitio.',
+  'Prices, languages and delivery differ from country to country.':
+    'Los precios, los idiomas y los envíos cambian de un país a otro.',
   'Questions people ask': 'Preguntas frecuentes',
   'Read it instead': 'Prefiero leerlo',
   'Read on: {title}': 'Seguir leyendo: {title}',
@@ -70,10 +93,14 @@ export const blocks: Words = {
     'Mira lo que se vende aquí y guarda lo que te guste.',
   'See what you saved': 'Ver lo que guardaste',
   'Sell something': 'Vender algo',
+  'Some of what we sell is only for adults.':
+    'Parte de lo que vendemos es solo para adultos.',
+  'Something new opens here': 'Aquí abre algo nuevo',
   'Something to sell?': '¿Tienes algo que vender?',
   Sound: 'Sonido',
   'Start looking': 'Empezar a buscar',
   'Take it with you': 'Para llevar contigo',
+  'Take me somewhere else': 'Llévame a otro sitio',
   'Take the market with you': 'Llévate el mercado contigo',
   'Take your time. What you save is easy to find again.':
     'Tómate tu tiempo. Lo que guardas es fácil de volver a encontrar.',
@@ -84,7 +111,10 @@ export const blocks: Words = {
   'There are no promotions right now': 'Ahora mismo no hay promociones',
   'There are no sellers yet': 'Todavía no hay vendedores',
   'There are no videos yet': 'Todavía no hay vídeos',
+  'There is nothing at this address': 'No hay nada en esta dirección',
+  'To the start page': 'Ir al inicio',
   'Until {day}': 'Hasta el {day}',
+  'We are tidying up': 'Estamos ordenando',
   'What if I don’t find it?': '¿Y si no lo encuentro?',
   'What it costs | On its page, below the name':
     'Cuánto cuesta | En su página, debajo del nombre',
@@ -92,6 +122,7 @@ export const blocks: Words = {
   'What you saved | Behind the heart in the menu':
     'Lo que guardaste | Detrás del corazón del menú',
   'What {name} wrote': 'Lo que escribió {name}',
+  'Where should we deliver to?': '¿A dónde te lo enviamos?',
   'Where to find what': 'Dónde está cada cosa',
   'Where to next?': '¿Adónde ahora?',
   'Who am I dealing with?': '¿Con quién trato?',
@@ -106,6 +137,7 @@ export const blocks: Words = {
     'Sí. Desde la página de cada cosa puedes escribir al vendedor.',
   'You find it': 'Lo encuentras',
   'You want to know': 'Quieres saber',
+  'Your language': 'Tu idioma',
   '{amount} off': '{amount} de descuento',
   '{count} min': '{count} min',
   '{name} about {thing}': '{name} sobre {thing}',

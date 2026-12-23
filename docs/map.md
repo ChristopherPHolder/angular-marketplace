@@ -22,7 +22,7 @@ flowchart TB
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
   entities["<b>Entities</b><br/>listing, order, user, seller and 44 more"]
-  core["<b>Core</b><br/>configuration, widgets, notifications and 33 more"]
+  core["<b>Core</b><br/>configuration, widgets, notifications and 34 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
   app --> areas --> entities --> core --> base
@@ -42,12 +42,12 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`listing`](#listing)                                       | Buying               |      12 |      14 |      30 |        78 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |      21 |      22 |        78 |        117 |
 | [`orders`](#orders)                                         | Buying               |      11 |      20 |      12 |        76 |        103 |
-| [`selling`](#selling)                                       | Selling              |      14 |      30 |      18 |        91 |        147 |
+| [`selling`](#selling)                                       | Selling              |      14 |      29 |      18 |        97 |        143 |
 | [`insights`](#insights)                                     | Selling              |      13 |      22 |      17 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |       6 |      13 |       4 |        35 |         62 |
 | [`advertising`](#advertising)                               | Selling              |       5 |       7 |       6 |        29 |         38 |
 | [`services`](#services)                                     | For everyone         |       8 |      15 |       9 |        64 |         94 |
-| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        64 |        112 |
+| [`account`](#account)                                       | For everyone         |      10 |      24 |       9 |        65 |        115 |
 | [`communication`](#communication)                           | For everyone         |       8 |      15 |      12 |        51 |         80 |
 | [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        85 |         84 |
@@ -64,27 +64,27 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
 | [Entities](connections.md#entities)                         |                      |      48 |         |         |       238 |        187 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
-| [Core](core.md)                                             |                      |      36 |         |         |       121 |        123 |
+| [Core](core.md)                                             |                      |      37 |         |         |       125 |        123 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        89 |        267 |
+| Design system                                               |                      |         |         |         |        91 |        273 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |        16 |            |
-| **Total**                                                   |                      | **404** | **472** | **414** | **2,324** |  **3,491** |
+| Server                                                      |                      |         |         |         |        26 |            |
+| **Total**                                                   |                      | **405** | **471** | **414** | **2,347** |  **3,496** |
 
-These libraries import each other 29,252 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 29,567 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       450 | A page opened by a route, or a few that always change together                   |
+| `feature`     |       449 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       299 | Presentational components                                                        |
-| `data-access` |       317 | State and API calls                                                              |
-| `testing`     |       309 | Fakes and sample data for the tests of other libraries                           |
+| `ui`          |       302 | Presentational components                                                        |
+| `data-access` |       318 | State and API calls                                                              |
+| `testing`     |       311 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       120 | Types and plain functions                                                        |
-| `server`      |       124 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `util`        |       128 | Types and plain functions                                                        |
+| `server`      |       134 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        53 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -365,7 +365,7 @@ flowchart LR
   selling_promotions --- selling_promotions_pages["promotions<br/>create a promotion"]:::pages
   selling_promotions_pages --- selling_promotions_widgets["promotion status"]:::widgets
   selling --- selling_shopfront["<b>shopfront</b>"]
-  selling_shopfront --- selling_shopfront_pages["edit shopfront<br/>shopfront preview"]:::pages
+  selling_shopfront --- selling_shopfront_pages["edit shopfront"]:::pages
   selling_shopfront_pages --- selling_shopfront_widgets["shopfront status"]:::widgets
   selling --- selling_reputation["<b>reputation</b>"]
   selling_reputation --- selling_reputation_pages["reputation<br/>reviews received"]:::pages
@@ -543,7 +543,7 @@ Who you are and what you prefer. `access` is the sign-in page. The signed-in use
 flowchart LR
   account(["<b>account</b>"])
   account --- account_access["<b>access</b>"]
-  account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm it's you<br/>choose a company"]:::pages
+  account_access --- account_access_pages["sign in<br/>register<br/>reset password<br/>sign in with a code<br/>confirm identity<br/>choose a company"]:::pages
   account_access_pages --- account_access_widgets["sign in prompt"]:::widgets
   account --- account_profile["<b>profile</b>"]
   account_profile --- account_profile_pages["profile"]:::pages

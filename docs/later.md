@@ -4,6 +4,14 @@ What the plan has but we don't build for now. Nothing in the app depends on thes
 
 An area, domain or entity of [`tools/map/map.json`](../tools/map/map.json) waits when it has `"later": true`, and single parts wait in `laterPages` and `laterWidgets`. The lists below come from there.
 
+## What is written already
+
+The branch `later/company-behind-the-shop` has the entities document, company, shift, supplier, storage-place, stock-item and purchase-order, each with made-up data. Run `npm run libraries` and `npm run map` there first.
+
+- The server has no rules for them yet, so it doesn't answer for them at all. Write those in `ENTITY_RULES` before anything shows them.
+- A document says who may read it (`visibility`), but the server doesn't check that yet. Until it does, a rule for documents would show contracts to people they aren't for.
+- `team/company-all` has fuller first versions, such as tasks for the warehouse and credit limits of companies.
+
 ## How to pick one up
 
 1. Remove `"later": true` from the area or domain in [`tools/map/map.json`](../tools/map/map.json). Start with the domains under "Needs first". If only some domains of an area should come back, mark the others. Remove it from the entities the area needs too, and build those first.

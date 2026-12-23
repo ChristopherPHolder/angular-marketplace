@@ -4,11 +4,15 @@ import {
   MarketServerOptions,
   Name,
   createAccounts,
+  madeUpMarkets,
   memorySources,
 } from '@marketplace/server/testing';
 import { createServer } from '../create-server';
 
-export type TestServerOptions = Omit<MarketServerOptions, 'prefix'>;
+export type TestServerOptions = Pick<
+  MarketServerOptions,
+  'items' | 'feed' | 'services' | 'sources'
+>;
 
 /** The real server with two small markets, and data that a test can see through. */
 export async function createTestServer({
@@ -22,17 +26,7 @@ export async function createTestServer({
     services: { authentication, ...services },
   });
   const app = createServer({
-    markets: ['sneakers', 'homes'].map((market) => ({
-      description: `Made up ${market}`,
-      preset: { name: 'clean shop', about: '', configuration: {} },
-      configuration: {
-        market,
-        name: market,
-        modules: ['purchase/bag'],
-        texts: { Bag: 'Basket' },
-      },
-      sources,
-    })),
+    markets: madeUpMarkets(sources),
     sourcesFor,
   });
   onTestFinished(() => app.close());

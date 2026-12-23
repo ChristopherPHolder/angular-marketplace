@@ -65,6 +65,18 @@ export const widgetSettings: Readonly<
     import('@marketplace/services/insurance/widget-insurance-offer').then(
       (m) => m.insuranceOfferSettings,
     ),
+  'account/profile/profile-completeness': () =>
+    import('@marketplace/account/profile/widget-profile-completeness').then(
+      (m) => m.profileCompletenessSettings,
+    ),
+  'account/addresses/address-picker': () =>
+    import('@marketplace/account/addresses/widget-address-picker').then(
+      (m) => m.addressPickerSettings,
+    ),
+  'account/security/security-check': () =>
+    import('@marketplace/account/security/widget-security-check').then(
+      (m) => m.securityCheckSettings,
+    ),
   'blocks/showcases/lookbook': () =>
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,
@@ -80,6 +92,10 @@ export const widgetSettings: Readonly<
   'blocks/text/steps': () =>
     import('@marketplace/blocks/text/widget-steps').then(
       (m) => m.stepsSettings,
+    ),
+  'blocks/notices/maintenance': () =>
+    import('@marketplace/blocks/notices/widget-maintenance').then(
+      (m) => m.maintenanceSettings,
     ),
   'product/facts/fact-table': () =>
     import('@marketplace/product/facts/widget-fact-table').then(
@@ -152,6 +168,22 @@ export const widgetSettings: Readonly<
   'product/checklists/requirements': () =>
     import('@marketplace/product/checklists/widget-requirements').then(
       (m) => m.requirementsSettings,
+    ),
+  'product/compatibility/fits-mine': () =>
+    import('@marketplace/product/compatibility/widget-fits-mine').then(
+      (m) => m.fitsMineSettings,
+    ),
+  'product/compatibility/space-check': () =>
+    import('@marketplace/product/compatibility/widget-space-check').then(
+      (m) => m.spaceCheckSettings,
+    ),
+  'product/compatibility/combination-check': () =>
+    import('@marketplace/product/compatibility/widget-combination-check').then(
+      (m) => m.combinationCheckSettings,
+    ),
+  'product/compatibility/code-lookup': () =>
+    import('@marketplace/product/compatibility/widget-code-lookup').then(
+      (m) => m.codeLookupSettings,
     ),
   'company-site/home/opening': () =>
     import('@marketplace/company-site/home/widget-opening').then(

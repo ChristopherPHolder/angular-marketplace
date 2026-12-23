@@ -589,8 +589,8 @@ export const domains: readonly Domain[] = [
     view: 'selling.shopfront.view',
     manage: 'selling.shopfront.manage',
     isAlwaysOn: false,
-    uses: [],
-    pages: ['edit-shopfront', 'shopfront-preview'],
+    uses: ['selling/inventory'],
+    pages: ['edit-shopfront'],
   },
   {
     module: 'selling/reputation',
@@ -643,7 +643,7 @@ export const domains: readonly Domain[] = [
     view: 'selling.plans.view',
     manage: 'selling.plans.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['selling/inventory'],
     pages: ['seller-plans', 'change-plan'],
   },
   {
@@ -946,7 +946,7 @@ export const domains: readonly Domain[] = [
       'register',
       'reset-password',
       'sign-in-with-a-code',
-      'confirm-it-s-you',
+      'confirm-identity',
       'choose-a-company',
     ],
   },
@@ -974,7 +974,7 @@ export const domains: readonly Domain[] = [
     view: 'account.security.view',
     manage: 'account.security.manage',
     isAlwaysOn: true,
-    uses: [],
+    uses: ['account/access'],
     pages: ['password', 'two-step-sign-in', 'sessions'],
   },
   {

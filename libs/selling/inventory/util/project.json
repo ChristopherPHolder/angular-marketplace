@@ -1,0 +1,31 @@
+{
+  "name": "selling-inventory-util",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/selling/inventory/util/src",
+  "prefix": "selling",
+  "projectType": "library",
+  "tags": ["layer:area", "type:util", "scope:selling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/selling/inventory/util/ng-package.json",
+        "tsConfig": "libs/selling/inventory/util/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/selling/inventory/util/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

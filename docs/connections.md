@@ -123,13 +123,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `address`            | search, listing, purchase, account                                                                                                     |
 | `price`              | discovery, search, listing, purchase, selling, insights, earnings, company-site, studio                                                |
 | `metric`             | insights, analytics                                                                                                                    |
-| `media-asset`        | search, listing, selling, advertising, account, community, content, company-site                                                       |
+| `media-asset`        | search, listing, selling, advertising, community, content, company-site                                                                |
 | `client`             | platform                                                                                                                               |
 | `market`             | studio, analytics, operations, platform                                                                                                |
 | `category`           | discovery, search, selling, insights, blocks, studio, analytics                                                                        |
 | `seller`             | discovery, listing, selling, blocks, analytics, operations                                                                             |
 | `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, marketing, studio, operations |
-| `collection`         | discovery, selling, blocks                                                                                                             |
+| `collection`         | discovery, blocks                                                                                                                      |
 | `guide`              | discovery, communication, community, blocks                                                                                            |
 | `review`             | listing, selling, blocks                                                                                                               |
 | `question`           | listing                                                                                                                                |
@@ -170,13 +170,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,324 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,347 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,286 |
-| `core/session/data-access`              |          1,196 |
-| `entities/listing/ui`                   |            613 |
+| `core/api/data-access`                  |          1,317 |
+| `core/session/data-access`              |          1,218 |
+| `entities/listing/ui`                   |            612 |
 | `core/reporting/ui`                     |             94 |
 | `entities/order/data-access`            |            177 |
 | `purchase/bag/data-access`              |              7 |
@@ -264,7 +264,6 @@ How many of the 2,324 libraries depend on these, directly or through others. The
 | sign-in.start    | `purchase/offers`         | `account/access`              |
 | sign-in.start    | `listing/questions`       | `account/access`              |
 | identity.confirm | `earnings/payouts`        | `account/access`              |
-| identity.confirm | `account/security`        | `account/access`              |
 | company.switch   | `selling/overview`        | `account/access`              |
 | checkout.start   | `purchase/bag`            | `purchase/checkout`           |
 | checkout.start   | `purchase/auctions`       | `purchase/checkout`           |

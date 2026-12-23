@@ -115,6 +115,11 @@ export const widgets: readonly WidgetDefinition[] = [
     () => import('./widgets/orders').then((m) => m.loads),
   ),
   ...widgetsOf(
+    'selling',
+    { inventory: ['stock-alerts', 'expiring-listings'] },
+    () => import('./widgets/selling').then((m) => m.loads),
+  ),
+  ...widgetsOf(
     'insights',
     {
       summary: ['performance-score', 'what-changed'],
@@ -141,8 +146,14 @@ export const widgets: readonly WidgetDefinition[] = [
     },
     () => import('./widgets/services').then((m) => m.loads),
   ),
-  ...widgetsOf('account', { addresses: ['address-picker'] }, () =>
-    import('./widgets/account').then((m) => m.loads),
+  ...widgetsOf(
+    'account',
+    {
+      profile: ['profile-completeness'],
+      addresses: ['address-picker'],
+      security: ['security-check'],
+    },
+    () => import('./widgets/account').then((m) => m.loads),
   ),
   ...widgetsOf(
     'blocks',
@@ -169,6 +180,13 @@ export const widgets: readonly WidgetDefinition[] = [
         'contents-list',
       ],
       'calls-to-action': ['button-row', 'contact-card', 'download-card'],
+      notices: [
+        'not-found',
+        'maintenance',
+        'coming-soon',
+        'age-check',
+        'country-choice',
+      ],
     },
     () => import('./widgets/blocks').then((m) => m.loads),
   ),
@@ -191,6 +209,12 @@ export const widgets: readonly WidgetDefinition[] = [
         'profile',
       ],
       checklists: ['what-is-included', 'requirements'],
+      compatibility: [
+        'fits-mine',
+        'space-check',
+        'combination-check',
+        'code-lookup',
+      ],
     },
     () => import('./widgets/product').then((m) => m.loads),
   ),

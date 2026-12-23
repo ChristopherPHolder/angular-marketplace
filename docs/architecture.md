@@ -76,6 +76,19 @@ export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
 
 [`insights/server`](../libs/insights/server/src/lib/insights-server.ts) is a small example with all of it.
 
+## The server's own parts
+
+What every area needs from the server is in `libs/server/<name>`, one library for each job. The [map](map.md) lists them with their purpose. They build on each other in this order:
+
+1. `http`, `session` and `sources`: how requests are answered, who sends them, and where data comes from.
+2. `open-market`: a market that is running, with its data, its history and its audit log. Every request below `/markets/<market>` has it as `request.market`.
+3. `entities`: reading and changing everything a market has. **Who may do what is decided here and nowhere else**, in `entity-access.ts`.
+4. The rest, each with routes of its own: `sign-in`, `settings`, `search`, `live`, `reports`, `publishing` and so on. Only a few of them know each other.
+
+The app puts them together in `api.ts`. It also holds the lists of what exists, and the tests that need all of it, such as "does every text have a translation?".
+
+Routes are tested on a small server with only them: `createMarketServer((app) => app.register(mapRoutes), { prefix: '/maps' })` from `server/testing`. It has the same sessions, checks and errors as the real one.
+
 ## Library types
 
 ```mermaid

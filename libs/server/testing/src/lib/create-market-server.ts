@@ -1,8 +1,10 @@
-import fastify, { FastifyPluginAsync } from 'fastify';
+import fastify, { FastifyInstance } from 'fastify';
 import { onTestFinished } from 'vitest';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { sendError } from '@marketplace/server/http';
+import { MarketDefinition } from '@marketplace/server/markets';
 import {
+  OpenMarket,
   OpenMarketOptions,
   knowMarkets,
   marketInAddress,
@@ -32,6 +34,16 @@ export interface MarketServerOptions {
   readonly sources?: SourceRoutes;
   /** Where the routes are, below `/api`. */
   readonly prefix?: string;
+  /** What comes with a module, where a test is about that. */
+  readonly expandModules?: OpenMarketOptions['expandModules'];
+}
+
+/** What the real server shares between its parts. */
+export interface MarketServerContext {
+  readonly sessions: SessionStore;
+  readonly markets: Map<string, OpenMarket>;
+  /** Makes another market run. */
+  readonly start: (definition: MarketDefinition) => OpenMarket;
 }
 
 /**
@@ -40,24 +52,25 @@ export interface MarketServerOptions {
  * see through.
  */
 export async function createMarketServer(
-  routes: FastifyPluginAsync,
-  { prefix = '/markets/:market', ...options }: MarketServerOptions = {},
+  routes: (
+    app: FastifyInstance,
+    context: MarketServerContext,
+  ) => PromiseLike<unknown>,
+  {
+    prefix = '/markets/:market',
+    expandModules = (chosen) => chosen,
+    ...options
+  }: MarketServerOptions = {},
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
   const { sourcesFor, source } = memorySources(options);
+  const start = (definition: MarketDefinition) =>
+    openMarket(definition, { sourcesFor, expandModules, log: app.log });
   const markets = new Map(
-    ['sneakers', 'homes'].map((name) => [
-      name,
-      openMarket(
-        {
-          description: `Made up ${name}`,
-          preset: { name: 'clean shop', about: '', configuration: {} },
-          configuration: { market: name, name },
-          sources: options.sources,
-        },
-        { sourcesFor, expandModules: (chosen) => chosen, log: app.log },
-      ),
+    madeUpMarkets(options.sources).map((one) => [
+      one.configuration.market,
+      start(one),
     ]),
   );
   app.setErrorHandler(sendError);
@@ -68,30 +81,47 @@ export async function createMarketServer(
       if (prefix.includes(':market')) {
         api.addHook('onRequest', marketInAddress(markets));
       }
-      await api.register(routes);
+      await routes(api, { sessions, markets, start });
     },
     { prefix: `/api${prefix}` },
   );
   onTestFinished(() => app.close());
   await app.ready();
 
-  const visitor = () => new Client(app, { 'x-market': 'sneakers' });
+  /** Has a page open, so it has the token that comes with one. */
+  const visitor = () => {
+    const client = new Client(app, { 'x-market': 'sneakers' });
+    // The server only compares it with what the page sends back.
+    client.cookies['XSRF-TOKEN'] = 'token';
+    return client;
+  };
   return {
     app,
-    markets,
     visitor,
     signedIn: async (name: Name) => {
       const client = visitor();
       const person: Person = people[name];
       const { id } = sessions.open(person, 'sneakers');
       client.cookies[SESSION_COOKIE] = id;
-      // The server only compares it with what the page sends back.
-      client.cookies['XSRF-TOKEN'] = 'token';
       return client;
     },
     source,
   };
 }
+
+/** Two small markets that differ in nothing but their name. */
+export const madeUpMarkets = (sources?: SourceRoutes): MarketDefinition[] =>
+  ['sneakers', 'homes'].map((market) => ({
+    description: `Made up ${market}`,
+    preset: { name: 'clean shop', about: '', configuration: {} },
+    configuration: {
+      market,
+      name: market,
+      modules: ['purchase/bag'],
+      texts: { Bag: 'Basket' },
+    },
+    sources,
+  }));
 
 /** Each market has its own, so what somebody changes in one stays there. */
 export function memorySources({

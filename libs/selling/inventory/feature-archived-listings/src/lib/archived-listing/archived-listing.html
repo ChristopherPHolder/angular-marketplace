@@ -1,0 +1,54 @@
+<ds-card>
+  <div class="row">
+    <entity-listing-picture plain ratio="1" [listing]="listing()" />
+    <div>
+      <h2>{{ listing().title }}</h2>
+      <p>
+        <entity-listing-label [listing]="listing()" />
+        {{ listing().price | money }}
+      </p>
+      <p class="how">
+        {{
+          'Online since {day}. Views: {views}. Saved: {saved}'
+            | text
+              : {
+                  day: (listing().publishedAt | date),
+                  views: (listing().views | number),
+                  saved: (listing().favorites | number),
+                }
+        }}
+      </p>
+    </div>
+    @if (canManage()) {
+      <div class="buttons">
+        @if (isSold()) {
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="sellAnother()"
+          >
+            {{ 'Sell another one' | text }}
+          </button>
+        } @else {
+          <button
+            dsButton
+            variant="secondary"
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="goOn()"
+          >
+            {{ 'Put online again' | text }}
+          </button>
+          <button dsButton variant="ghost" type="button" (click)="remove()">
+            {{ 'Delete' | text }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+  @if (work.problem(); as problem) {
+    <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+  }
+</ds-card>

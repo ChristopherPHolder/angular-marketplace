@@ -2,12 +2,10 @@ import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { announceChanges } from '@marketplace/server/entities';
 import { HttpError, sendError, sendMissing } from '@marketplace/server/http';
-import { LiveHub } from './live/live-hub';
-import { liveRoutes } from './live/live-routes';
-import { tellPeople } from './live/tell-people';
-import { mapRoutes } from './maps/map-routes';
+import { LiveHub, liveRoutes, tellPeople } from '@marketplace/server/live';
+import { mapRoutes } from '@marketplace/server/maps';
 import { MarketDefinition } from '@marketplace/server/markets';
-import { marketListRoutes } from './markets/market-list-routes';
+import { marketListRoutes } from '@marketplace/server/publishing';
 import { marketRoutes } from './markets/market-routes';
 import { expandModules } from '@marketplace/server/domains';
 import {
@@ -15,14 +13,16 @@ import {
   knowMarkets,
   openMarket,
 } from '@marketplace/server/open-market';
-import { fileRoutes, uploadRoutes } from './media/media-routes';
-import { MediaStore } from './media/media-store';
-import { reportRoutes } from './reports/reports-routes';
-import { RequestStore } from './requests/request-store';
-import { sessionRoutes } from './session/session-routes';
+import {
+  MediaStore,
+  fileRoutes,
+  uploadRoutes,
+} from '@marketplace/server/media';
+import { reportRoutes } from '@marketplace/server/reports';
+import { RequestStore } from '@marketplace/server/requests';
+import { sessionRoutes } from '@marketplace/server/sign-in';
 import { SessionStore, knowVisitors } from '@marketplace/server/session';
-import { TrackedEvents } from './tracking/tracked-events';
-import { trackingRoutes } from './tracking/tracking-routes';
+import { TrackedEvents, trackingRoutes } from '@marketplace/server/tracking';
 
 export interface ApiOptions {
   readonly markets: readonly MarketDefinition[];

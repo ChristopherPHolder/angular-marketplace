@@ -1,0 +1,35 @@
+<ds-dialog
+  size="small"
+  [open]="isAsking()"
+  [dismissible]="false"
+  [heading]="options.title | text"
+  [closeLabel]="'Close' | text"
+>
+  <p class="age" aria-hidden="true">{{ options.age }}<sup>+</sup></p>
+  @if (isTooYoung()) {
+    <p role="status">
+      {{ 'Come back when you are {age}.' | text: { age: options.age } }}
+    </p>
+  } @else {
+    <p>{{ options.text | text }}</p>
+  }
+  <ng-container slot="actions">
+    @if (isTooYoung()) {
+      <a dsButton [coreMarketLink]="options.elsewhere">{{
+        'Take me somewhere else' | text
+      }}</a>
+    } @else {
+      <button
+        dsButton
+        variant="secondary"
+        type="button"
+        (click)="isTooYoung.set(true)"
+      >
+        {{ 'I am younger' | text }}
+      </button>
+      <button dsButton type="button" (click)="confirm()">
+        {{ 'I am {age} or older' | text: { age: options.age } }}
+      </button>
+    }
+  </ng-container>
+</ds-dialog>

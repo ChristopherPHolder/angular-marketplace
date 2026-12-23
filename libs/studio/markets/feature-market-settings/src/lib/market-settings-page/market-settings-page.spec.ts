@@ -9,6 +9,24 @@ import {
 import { MarketSettingsPage } from './market-settings-page';
 
 describe(MarketSettingsPage, () => {
+  it('asks every visitor again once the question changes', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideMarketsFakes(), provideRouter([])],
+    });
+    TestBed.createComponent(MarketSettingsPage);
+
+    await userEvent.click(
+      await screen.findByRole('checkbox', { name: /Count what people use/ }),
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Save the draft' }),
+    );
+
+    await expect
+      .poll(() => TestBed.inject(StudioBackendFake).saved)
+      .toEqual({ consent: { purposes: ['suggestions'], version: 2 } });
+  });
+
   it('saves a new name, language and currency', async () => {
     TestBed.configureTestingModule({
       providers: [provideMarketsFakes(), provideRouter([])],

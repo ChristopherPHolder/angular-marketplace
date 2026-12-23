@@ -1,0 +1,18 @@
+h1 {
+  margin: 0 0 calc(var(--space) * 5);
+  font-family: var(--font-heading);
+}
+
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 6);
+}
+
+ds-form-field,
+core-attribute-form {
+  display: block;
+  max-inline-size: 36rem;
+  margin-block-end: calc(var(--space) * 5);
+}

@@ -1,9 +1,10 @@
-import { attribute } from '@marketplace/server/kinds';
+import { grocery } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import {
   BROWSING,
   COMPANY,
   MEMBERS,
+  PRODUCT,
   RUNNING,
   SELLING,
   SHOPPING,
@@ -51,6 +52,7 @@ export const stockroom: MarketDefinition = {
     modules: [
       ...BROWSING,
       ...COMPANY,
+      ...PRODUCT,
       ...SHOPPING,
       ...SELLING,
       ...TALKING,
@@ -64,89 +66,7 @@ export const stockroom: MarketDefinition = {
       'account/loyalty',
     ],
     catalog: {
-      grocery: {
-        label: 'Groceries',
-        attributes: [
-          attribute('shelf', 'Shelf', 'single-choice', {
-            options: ['Dry goods', 'Dairy', 'Fresh', 'Drinks', 'Frozen'],
-            filter: 'list',
-            required: true,
-          }),
-          attribute('brand', 'Brand', 'person-or-company', {
-            settings: { who: 'brand' },
-            filter: 'list',
-            onCard: true,
-          }),
-          attribute('per-kilo', 'Price per kilogram', 'price', {
-            settings: { per: ['kg'] },
-            onCard: true,
-          }),
-          attribute('case-size', 'In one case', 'number', {
-            settings: { format: 'count' },
-            filter: 'range',
-            onCard: true,
-          }),
-          attribute('minimum-order', 'Smallest order', 'number', {
-            settings: { format: 'count' },
-            group: 'Ordering',
-          }),
-          attribute('lead-time', 'Days until it arrives', 'number', {
-            group: 'Ordering',
-          }),
-          attribute('barcode', 'Barcode', 'barcode', { group: 'Ordering' }),
-          attribute('case-weight', 'Weight of a case', 'measurement', {
-            unit: 'kg',
-            settings: {
-              note: 'Takes two people to carry',
-              noteFrom: 25,
-              noteTo: 100,
-            },
-            group: 'Ordering',
-          }),
-          attribute('best-before', 'Best before', 'date', { filter: 'range' }),
-          attribute('origin', 'From', 'country', { filter: 'list' }),
-          attribute('diet', 'Good for', 'multiple-choice', {
-            options: ['Vegan', 'Vegetarian', 'Gluten-free', 'Lactose-free'],
-            filter: 'list',
-            group: 'What is in it',
-          }),
-          attribute('nutrition', 'Nutrition', 'table', {
-            settings: {
-              columns: [
-                {
-                  label: 'Nutrient',
-                  options: [
-                    'Energy',
-                    'Fat',
-                    'of which saturates',
-                    'Carbohydrates',
-                    'of which sugars',
-                    'Fibre',
-                    'Protein',
-                    'Salt',
-                  ],
-                  required: true,
-                },
-                { label: 'Per 100 g', required: true },
-                {
-                  label: 'Of what an adult needs in a day',
-                  type: 'number',
-                  unit: '%',
-                },
-              ],
-            },
-            group: 'What is in it',
-          }),
-          attribute('organic', 'Organic', 'yes-or-no', {
-            filter: 'yes-no',
-            group: 'What is in it',
-          }),
-          attribute('volume', 'Volume', 'measurement', { unit: 'l' }),
-          attribute('certificates', 'Certificates', 'certificate', {
-            options: ['Food safety', 'Organic farming'],
-          }),
-        ],
-      },
+      grocery,
     },
     navigation: [
       { label: 'Overview', path: '', icon: 'home' },

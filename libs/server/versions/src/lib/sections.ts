@@ -27,6 +27,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   interactions: 'interactions',
   notifications: 'notification-rules',
   experiments: 'experiments',
+  consent: 'markets',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -157,6 +158,17 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
     100,
   ),
   experiments: byName(text(60), 40),
+  consent: only(
+    {
+      purposes: list(
+        { type: 'string', enum: ['measuring', 'suggestions', 'marketing'] },
+        3,
+      ),
+      before: { type: 'string', enum: ['nothing', 'everything'] },
+      version: { type: 'integer', minimum: 1 },
+    },
+    [],
+  ),
 };
 
 /** What a section may hold, for whoever fills in only some of them. */

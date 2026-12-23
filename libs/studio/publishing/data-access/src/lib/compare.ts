@@ -76,6 +76,8 @@ export function compare(
     case 'frameOptions':
     case 'experiments':
       return namedValues([before[section], after[section]], toWords);
+    case 'consent':
+      return namedValues([asked(before), asked(after)], toWords);
   }
 }
 
@@ -136,6 +138,11 @@ function menu([before, after]: Both<
         },
       ];
 }
+
+const asked = ({ consent = {} }: MarketConfiguration): Named => ({
+  ...consent,
+  purposes: consent.purposes?.map(toWords).join(', '),
+});
 
 const byTopic = ({ notifications }: MarketConfiguration): Named =>
   Object.fromEntries(notifications.map(({ topic, show }) => [topic, show]));

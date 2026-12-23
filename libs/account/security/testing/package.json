@@ -1,0 +1,12 @@
+{
+  "name": "@marketplace/account/security/testing",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/account/access/testing": "0.0.1",
+    "@marketplace/core/authentication/testing": "0.0.1",
+    "@marketplace/core/session/testing": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

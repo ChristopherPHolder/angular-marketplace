@@ -1,0 +1,15 @@
+// Written by `npm run libraries` from the plan. Changes are overwritten.
+import { Routes } from '@angular/router';
+import { moduleGuard } from '@marketplace/core/modules/data-access';
+
+export const domains: Routes = [
+  {
+    path: 'inventory',
+    canMatch: [moduleGuard('selling/inventory')],
+    data: { domainPermission: 'selling.inventory.view' },
+    loadChildren: () =>
+      import('@marketplace/selling/inventory/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
+];

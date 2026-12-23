@@ -45,7 +45,9 @@ function textsOf(area) {
     const texts = file.endsWith('.html')
       ? textsInTemplate(code)
       : textsIn(code);
-    const readers = /-settings(\/|\.ts$)/.test(file) ? found.studio : found.visitors;
+    const readers = /-settings(\/|\.ts$)/.test(file)
+      ? found.studio
+      : found.visitors;
     const [library] = file.split('/src/');
     for (const text of texts) {
       if (!readers.has(text)) readers.set(text, library);
@@ -117,6 +119,9 @@ function textsIn(code) {
   const texts = [];
   const visit = (node, key) => {
     if (ts.isImportDeclaration(node) || ts.isTypeNode(node)) return;
+    // `new Error('…')` is for whoever writes code.
+    if (ts.isNewExpression(node) && node.expression.getText() === 'Error')
+      return;
     if (ts.isPropertyAssignment(node)) {
       const name = node.name.getText().replace(/['"]/g, '');
       if (name === 'template') {

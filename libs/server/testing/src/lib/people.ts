@@ -6,7 +6,8 @@ import { Person } from '@marketplace/server/session';
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
  * has no shop yet. The others work for the market: Dora with people, Elif and
  * Finn in the studio, Gita only looks, Hugo has two small desks, Iris the help
- * desk with its logs, and Jonas hands out what has to be approved.
+ * desk with its logs, and Jonas hands out what has to be approved. Fay is
+ * everybody who only tries it: several people share that account.
  */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
@@ -70,6 +71,7 @@ export const people = {
       'analytics.sales.view',
     ],
   },
+  fay: { id: 'demo:fay', name: 'Fay', isShared: true },
   hugo: {
     id: 'demo:hugo',
     name: 'Hugo',

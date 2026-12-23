@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--space) * 3);
+  align-items: start;
+}
+ds-icon {
+  margin-block-start: 0.125rem;
+  color: var(--color-warning);
+}
+:host(.done) {
+  color: var(--color-text-muted);
+}
+:host(.done) ds-icon {
+  color: var(--color-success);
+}

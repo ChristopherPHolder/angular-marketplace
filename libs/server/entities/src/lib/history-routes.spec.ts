@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FastifyPluginAsync } from 'fastify';
+import { FastifyInstance } from 'fastify';
 import { createMarketServer } from '@marketplace/server/testing';
 import { bidMother } from '@marketplace/entities/bid/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
@@ -15,7 +15,7 @@ const MARKET = '/api/markets/sneakers';
 const LISTING = `${MARKET}/listings/demo:1`;
 const ORDER_HISTORY = `${MARKET}/history/orders/demo:1`;
 
-const historyAndEntities: FastifyPluginAsync = async (app) => {
+const historyAndEntities = async (app: FastifyInstance) => {
   await app.register(historyRoutes, { prefix: '/history' });
   await app.register(entityRoutes, {
     onChange: announceChanges({ log: app.log }),

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FastifyPluginAsync } from 'fastify';
+import { FastifyInstance } from 'fastify';
 import { Item } from '@marketplace/server/open-market';
 import { bookingMother } from '@marketplace/entities/booking/testing';
 import { campaignMother } from '@marketplace/entities/campaign/testing';
@@ -18,7 +18,7 @@ import {
 import { announceChanges } from './announce-changes';
 import { entityRoutes } from './entity-routes';
 
-const routes: FastifyPluginAsync = async (app) =>
+const routes = (app: FastifyInstance) =>
   app.register(entityRoutes, { onChange: announceChanges({ log: app.log }) });
 
 const MARKET = '/api/markets/sneakers';

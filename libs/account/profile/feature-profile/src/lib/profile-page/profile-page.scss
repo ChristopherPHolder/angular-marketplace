@@ -1,0 +1,11 @@
+account-profile-picture {
+  margin-block-end: calc(var(--space) * 6);
+}
+[role='status']:not(:empty),
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1rem / 1.3 var(--font-heading);
+}

@@ -122,4 +122,24 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/calls-to-action/widget-download-card').then(
       (m) => m.DownloadCardWidget,
     ),
+  'notices/not-found': () =>
+    import('@marketplace/blocks/notices/widget-not-found').then(
+      (m) => m.NotFoundWidget,
+    ),
+  'notices/maintenance': () =>
+    import('@marketplace/blocks/notices/widget-maintenance').then(
+      (m) => m.MaintenanceWidget,
+    ),
+  'notices/coming-soon': () =>
+    import('@marketplace/blocks/notices/widget-coming-soon').then(
+      (m) => m.ComingSoonWidget,
+    ),
+  'notices/age-check': () =>
+    import('@marketplace/blocks/notices/widget-age-check').then(
+      (m) => m.AgeCheckWidget,
+    ),
+  'notices/country-choice': () =>
+    import('@marketplace/blocks/notices/widget-country-choice').then(
+      (m) => m.CountryChoiceWidget,
+    ),
 };

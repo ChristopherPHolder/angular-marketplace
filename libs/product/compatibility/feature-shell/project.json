@@ -1,0 +1,31 @@
+{
+  "name": "product-compatibility-feature-shell",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/product/compatibility/feature-shell/src",
+  "prefix": "product",
+  "projectType": "library",
+  "tags": ["layer:area", "type:shell", "scope:product"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/product/compatibility/feature-shell/ng-package.json",
+        "tsConfig": "libs/product/compatibility/feature-shell/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/product/compatibility/feature-shell/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

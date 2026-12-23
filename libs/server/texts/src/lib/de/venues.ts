@@ -78,6 +78,7 @@ export const venues: Words = {
   'For wheelchairs': 'Für Rollstühle',
   'For who comes along': 'Für die Begleitung',
   'From {price}': 'Ab {price}',
+  'Go on with the plan': 'Weiter mit dem Plan',
   'Ground floor': 'Erdgeschoss',
   'Guest list': 'Gästeliste',
   Guests: 'Gäste',

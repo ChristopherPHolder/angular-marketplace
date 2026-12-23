@@ -1,0 +1,65 @@
+@let name = thing().name;
+<header>
+  <h3>{{ name }}</h3>
+  @if (isUsual() && hasOthers()) {
+    <ds-badge tone="success">{{ 'We compare with this one' | text }}</ds-badge>
+  }
+</header>
+<dl>
+  @for (fact of facts(); track fact.attribute.name) {
+    <div>
+      <dt>{{ fact.attribute.label | text }}</dt>
+      <dd>
+        <core-field [attribute]="fact.attribute" [value]="fact.value" />
+      </dd>
+    </div>
+  }
+</dl>
+@if (missing()) {
+  <p>
+    {{ 'The more you say, the better we can compare' | text }}
+  </p>
+}
+<div class="actions">
+  @if (search()) {
+    <a
+      dsButton
+      size="small"
+      coreMarketLink="search/results/results"
+      [marketLinkParams]="{ q: search() }"
+      [attr.aria-label]="'Find something for {name}' | text: { name }"
+      >{{ 'Find something for it' | text }}</a
+    >
+  }
+  <a
+    dsButton
+    variant="ghost"
+    size="small"
+    coreMarketLink="product/compatibility/add-a-thing"
+    [marketLinkParams]="{ thing: thing().id }"
+    [attr.aria-label]="'Change {name}' | text: { name }"
+    >{{ 'Change' | text }}</a
+  >
+  @if (hasOthers() && !isUsual()) {
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      [attr.aria-label]="'Compare with {name} from now on' | text: { name }"
+      (click)="preferred.emit()"
+    >
+      {{ 'Compare with this one' | text }}
+    </button>
+  }
+  <button
+    dsButton
+    type="button"
+    variant="ghost"
+    size="small"
+    [attr.aria-label]="'Remove {name}' | text: { name }"
+    (click)="dropped.emit()"
+  >
+    {{ 'Remove' | text }}
+  </button>
+</div>

@@ -13,7 +13,8 @@
     "@marketplace/core/widgets/testing": "0.0.1",
     "@marketplace/core/widgets/util": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
-    "@marketplace/entities/listing/testing": "0.0.1"
+    "@marketplace/entities/listing/testing": "0.0.1",
+    "@testing-library/dom": "^10.4.2"
   },
   "sideEffects": false,
   "private": true

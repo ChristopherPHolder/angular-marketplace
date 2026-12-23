@@ -1,0 +1,33 @@
+@if (points(); as points) {
+  @if (missing() || options.whenDone === 'say') {
+    <ds-checklist
+      [heading]="options.title | text"
+      [valueText]="
+        '{done} of {all} done'
+          | text: { done: points.length - missing(), all: points.length }
+      "
+    >
+      @for (point of points; track point.part) {
+        @let about = parts[point.part];
+        <ds-checklist-item
+          [done]="point.isThere"
+          [doneLabel]="'Done' | text"
+          [openLabel]="'Still to do' | text"
+        >
+          @if (point.isThere) {
+            {{ about.done.label | text }}
+          } @else {
+            <a dsLink [coreMarketLink]="about.link">{{ about.text | text }}</a>
+          }
+        </ds-checklist-item>
+      }
+    </ds-checklist>
+  }
+} @else if (me.error()) {
+  <core-error-message
+    message="We couldn’t load your profile"
+    (retry)="me.reload()"
+  />
+} @else {
+  <ds-loading-state like="list" [count]="4" [label]="'Loading' | text" />
+}

@@ -609,6 +609,7 @@
           "widgets": ["setup checklist"],
           "uses": [],
           "entities": ["seller"],
+          "util": true,
           "access": "signed-in"
         },
         {
@@ -628,7 +629,9 @@
           "pages": ["my listings", "bulk edit", "archived listings"],
           "widgets": ["stock alerts", "expiring listings"],
           "uses": [],
-          "entities": ["listing"]
+          "entities": ["listing"],
+          "util": true,
+          "needs": ["processes", "permissions"]
         },
         {
           "name": "sales",
@@ -649,21 +652,24 @@
           "pages": ["promotions", "create a promotion"],
           "widgets": ["promotion status"],
           "uses": ["inventory"],
-          "entities": ["promotion"]
+          "entities": ["promotion", "listing"],
+          "util": true
         },
         {
           "name": "shopfront",
-          "pages": ["edit shopfront", "shopfront preview"],
+          "pages": ["edit shopfront"],
           "widgets": ["shopfront status"],
-          "uses": [],
-          "entities": ["seller", "collection"]
+          "uses": ["inventory"],
+          "entities": ["seller", "listing"],
+          "util": true
         },
         {
           "name": "reputation",
           "pages": ["reputation", "reviews received"],
           "widgets": ["reputation score"],
           "uses": [],
-          "entities": ["review", "seller"]
+          "entities": ["review", "seller"],
+          "util": true
         },
         {
           "name": "shipping",
@@ -691,14 +697,16 @@
           "pages": ["team", "team roles"],
           "widgets": [],
           "uses": [],
-          "entities": ["user"]
+          "entities": ["user"],
+          "util": true
         },
         {
           "name": "plans",
           "pages": ["seller plans", "change plan"],
           "widgets": ["plan usage"],
-          "uses": [],
-          "entities": ["seller"]
+          "uses": ["inventory"],
+          "entities": ["seller", "listing"],
+          "util": true
         }
       ],
       "access": "permission",
@@ -1067,7 +1075,7 @@
           "entities": ["user"],
           "access": "anyone",
           "core": ["authentication", "session", "forms"],
-          "parts": ["access card", "code step"],
+          "parts": ["access card", "code step", "confirm first"],
           "alwaysOn": true
         },
         {
@@ -1075,8 +1083,10 @@
           "pages": ["profile"],
           "widgets": ["profile completeness"],
           "uses": [],
-          "entities": ["user", "media-asset"],
-          "alwaysOn": true
+          "entities": ["user"],
+          "alwaysOn": true,
+          "core": ["session"],
+          "needs": ["media", "localization"]
         },
         {
           "name": "addresses",
@@ -1091,9 +1101,11 @@
           "name": "security",
           "pages": ["password", "two-step sign-in", "sessions"],
           "widgets": ["security check"],
-          "uses": [],
+          "uses": ["access"],
+          "shows": ["access"],
           "entities": ["user"],
           "core": ["authentication"],
+          "needs": ["documents"],
           "alwaysOn": true
         },
         {
@@ -1454,7 +1466,7 @@
           "pages": [],
           "uses": [],
           "entities": ["listing"],
-          "needs": ["storage"],
+          "needs": ["storage", "documents", "localization"],
           "widgets": [
             "not found",
             "maintenance",
@@ -1543,6 +1555,7 @@
           ],
           "uses": [],
           "entities": ["listing"],
+          "needs": ["catalog"],
           "asks": "browser"
         },
         {
@@ -3088,7 +3101,7 @@
           "pages": ["developer home"],
           "widgets": ["requests today"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["app", "api-request", "webhook"]
         },
         {
           "name": "docs",
@@ -3104,28 +3117,28 @@
           "pages": ["api explorer", "endpoint"],
           "widgets": ["try a request"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "api-keys",
           "pages": ["api keys", "create an api key"],
           "widgets": [],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "webhooks",
           "pages": ["webhooks", "webhook", "add a webhook"],
           "widgets": ["failed webhooks"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["webhook", "webhook-delivery"]
         },
         {
           "name": "request-log",
           "pages": ["request log", "request details"],
           "widgets": ["error rate"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-request", "api-key"]
         },
         {
           "name": "my-apps",
@@ -3139,14 +3152,14 @@
           "pages": ["app store", "app page", "install an app"],
           "widgets": ["featured apps"],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["app", "installed-app"]
         },
         {
           "name": "installed-apps",
           "pages": ["installed apps", "app settings"],
           "widgets": ["app updates"],
           "uses": ["app-store"],
-          "entities": ["app"]
+          "entities": ["installed-app", "app"]
         },
         {
           "name": "app-review",
@@ -3163,7 +3176,7 @@
           "pages": ["sandbox", "test data"],
           "widgets": [],
           "uses": [],
-          "entities": ["app"]
+          "entities": ["api-key"]
         },
         {
           "name": "widgets-for-websites",
@@ -3194,7 +3207,9 @@
           "pages": ["workflows", "workflow editor", "workflow versions"],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true,
+          "needs": ["forms"]
         },
         {
           "name": "templates",
@@ -3215,7 +3230,8 @@
           "pages": ["approval chains", "approval chain editor", "my approvals"],
           "widgets": ["my approvals"],
           "uses": ["workflows"],
-          "entities": ["workflow", "task"]
+          "entities": ["workflow", "task"],
+          "util": true
         },
         {
           "name": "schedules",
@@ -3223,7 +3239,8 @@
           "pages": ["schedules", "schedule editor"],
           "widgets": ["next runs"],
           "uses": ["workflows"],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         },
         {
           "name": "decision-tables",
@@ -3231,7 +3248,8 @@
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         },
         {
           "name": "connectors",
@@ -3246,7 +3264,8 @@
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
           "uses": ["connectors"],
-          "entities": ["workflow", "source-connection"]
+          "entities": ["workflow", "source-connection"],
+          "util": true
         },
         {
           "name": "robots",
@@ -3258,7 +3277,8 @@
           ],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"]
+          "entities": ["workflow"],
+          "util": true
         }
       ],
       "access": "permission",
@@ -3660,7 +3680,8 @@
             "layout",
             "widgets",
             "errors",
-            "permissions"
+            "permissions",
+            "consent"
           ],
           "entities": ["market"]
         },
@@ -4546,6 +4567,31 @@
       "views": ["row"]
     },
     {
+      "name": "installed-app",
+      "uses": ["app", "user"],
+      "views": ["row"]
+    },
+    {
+      "name": "api-key",
+      "uses": ["user", "app"],
+      "views": ["row"]
+    },
+    {
+      "name": "webhook",
+      "uses": ["user", "app"],
+      "views": ["row"]
+    },
+    {
+      "name": "webhook-delivery",
+      "uses": ["webhook"],
+      "views": ["row"]
+    },
+    {
+      "name": "api-request",
+      "uses": ["api-key", "user"],
+      "views": ["row"]
+    },
+    {
       "name": "course",
       "later": true,
       "uses": ["user", "media-asset"],
@@ -4610,7 +4656,7 @@
       "name": "localization",
       "group": "market",
       "purpose": "Language, currency, units and formats",
-      "libraries": ["contract", "ui", "data-access", "util"],
+      "libraries": ["contract", "ui", "data-access", "util", "testing"],
       "uses": ["configuration", "api"]
     },
     {
@@ -4794,7 +4840,7 @@
       "group": "page",
       "purpose": "Metrics, date ranges, breakdowns and exports",
       "libraries": ["feature", "ui", "data-access", "util", "testing"],
-      "uses": ["api", "charts", "navigation"],
+      "uses": ["api", "charts", "navigation", "documents"],
       "pageUses": [
         "layout",
         "seo",
@@ -4928,11 +4974,18 @@
       "uses": ["session"]
     },
     {
+      "name": "consent",
+      "group": "base",
+      "purpose": "What somebody agreed to, and what may be remembered about them",
+      "libraries": ["data-access", "util", "testing"],
+      "uses": ["configuration", "storage"]
+    },
+    {
       "name": "tracking",
       "group": "base",
       "purpose": "Page views, widget views and clicks",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["session"]
+      "uses": ["session", "consent"]
     },
     {
       "name": "errors",
@@ -4978,6 +5031,7 @@
     "canvas",
     "card",
     "checkbox",
+    "checklist",
     "chip",
     "code-input",
     "color-picker",
@@ -5581,12 +5635,6 @@
     },
     {
       "via": "action",
-      "name": "identity.confirm",
-      "from": "account/security",
-      "to": "account/access"
-    },
-    {
-      "via": "action",
       "name": "company.switch",
       "from": "selling/overview",
       "to": "account/access"
@@ -6162,9 +6210,85 @@
       "entities": ["article", "guide", "order", "payment"]
     },
     {
+      "name": "publishing",
+      "purpose": "What visitors get of a market, and what the studio changes: markets, drafts and versions",
+      "uses": [
+        "http",
+        "session",
+        "domains",
+        "markets",
+        "versions",
+        "open-market",
+        "texts"
+      ],
+      "core": []
+    },
+    {
+      "name": "search",
+      "purpose": "Feeds the index of each market, and answers searches and suggestions",
+      "uses": ["http", "open-market", "entities"],
+      "core": ["search"]
+    },
+    {
+      "name": "live",
+      "purpose": "Tells people what happens while they are here, or writes to them",
+      "uses": ["session", "open-market", "entities"],
+      "core": ["configuration", "notifications"]
+    },
+    {
+      "name": "requests",
+      "purpose": "What people ask for with a form, such as a test drive",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": []
+    },
+    {
+      "name": "settings",
+      "purpose": "What people set on the pages of each part, and the lists they keep there",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": []
+    },
+    {
+      "name": "reports",
+      "purpose": "Numbers for the people who sell and for those who run a market",
+      "uses": ["http", "session", "domains", "open-market"],
+      "core": ["configuration", "reporting"],
+      "entities": ["case", "claim"]
+    },
+    {
+      "name": "media",
+      "purpose": "Uploads pictures, checks them and hands them out",
+      "uses": ["http", "session"],
+      "core": ["media"]
+    },
+    {
+      "name": "maps",
+      "purpose": "Finds places and shapes on the map of a market",
+      "uses": ["http", "open-market"],
+      "core": ["maps"]
+    },
+    {
+      "name": "tracking",
+      "purpose": "Counts what the pages report",
+      "uses": ["http"],
+      "core": ["tracking"]
+    },
+    {
+      "name": "sign-in",
+      "purpose": "Signs people in and out, with second steps, devices and companies",
+      "uses": ["http", "session", "open-market"],
+      "core": ["authentication", "session"]
+    },
+    {
       "name": "testing",
       "purpose": "Small servers for a few routes, people to sign in as, and a browser to ask with",
-      "uses": ["http", "session", "plugins", "sources", "open-market"],
+      "uses": [
+        "http",
+        "session",
+        "plugins",
+        "sources",
+        "markets",
+        "open-market"
+      ],
       "core": ["api", "authentication", "configuration", "sources"]
     }
   ],
@@ -6265,6 +6389,11 @@
         "entities/app",
         "entities/workflow",
         "entities/workflow-run",
+        "entities/installed-app",
+        "entities/api-key",
+        "entities/webhook",
+        "entities/webhook-delivery",
+        "entities/api-request",
         "entities/course",
         "entities/course-progress",
         "entities/live-show",

@@ -1,0 +1,94 @@
+<core-page-layout page="selling/inventory/my-listings">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="My listings">
+      <div class="links">
+        <a
+          dsButton
+          variant="secondary"
+          coreMarketLink="selling/inventory/archived-listings"
+          >{{ 'Archive' | text }}</a
+        >
+        @if (canManage()) {
+          <a dsButton coreMarketLink="selling/editor">{{
+            'Sell something' | text
+          }}</a>
+        }
+      </div>
+    </core-page-heading>
+    <selling-inventory-tabs
+      [status]="address.filters().status"
+      (statusChange)="address.show({ status: $event })"
+    />
+    <core-list-toolbar
+      searchLabel="Search in your listings"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    <core-list-filters
+      [fields]="fields"
+      [filters]="address.filters()"
+      (filtersChange)="address.show($event)"
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (chosen().size) {
+          <core-bulk-actions
+            [count]="chosen().size"
+            [steps]="steps()"
+            [busy]="work.isBusy()"
+            (moved)="moveAll($event)"
+            (removed)="removeAll()"
+            (cleared)="chosen.set(nothing)"
+          />
+          <a
+            class="together"
+            dsButton
+            variant="secondary"
+            coreMarketLink="selling/inventory/bulk-edit"
+            [marketLinkParams]="{ ids: ids() }"
+            >{{
+              'Change prices or stock of {count}'
+                | text: { count: chosen().size }
+            }}</a
+          >
+        }
+        <selling-inventory-table
+          [listings]="found.items"
+          [canManage]="canManage()"
+          [(chosen)]="chosen"
+          [sort]="address.sort()"
+          (sortChange)="address.show({ sort: $event })"
+          (moved)="move($event.listing, $event.status)"
+        />
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="address.show({ page: $event })"
+        />
+      } @else {
+        <core-list-empty
+          icon="package"
+          heading="Nothing here yet"
+          hint="What you put up for sale shows up here, with how many people looked at it."
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load your listings"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

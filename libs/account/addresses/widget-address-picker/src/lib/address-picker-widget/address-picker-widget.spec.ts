@@ -1,4 +1,4 @@
-import { Component, inputBinding, outputBinding } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -9,14 +9,11 @@ import {
 } from '@marketplace/account/addresses/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { injectFormFlow } from '@marketplace/core/forms/data-access';
-import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import {
   AddressRepositoryFake,
   addressMother,
 } from '@marketplace/entities/address/testing';
-import { AddressPickerOptions } from '../address-picker-options';
-import { AddressPickerSettings } from '../address-picker-settings/address-picker-settings';
 import { AddressPickerWidget } from '../address-picker-widget/address-picker-widget';
 
 const addresses = [
@@ -81,19 +78,6 @@ describe(AddressPickerWidget, () => {
     );
   });
 
-  it('hands over what was changed in the studio', async () => {
-    const optionsChange = mountSettings({});
-
-    await fillInForm({ Heading: 'Something of our own' });
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Use these settings' }),
-    );
-
-    await expect
-      .poll(() => optionsChange.mock.lastCall?.[0])
-      .toMatchObject({ title: 'Something of our own' });
-  });
-
   function mountAddressPicker({
     seed = { addresses },
     refusal,
@@ -116,18 +100,6 @@ describe(AddressPickerWidget, () => {
     const { nativeElement: element } =
       TestBed.createComponent<AddressPickerWidget>(AddressPickerWidget);
     return { element: element as HTMLElement, repository, delivery };
-  }
-
-  function mountSettings(options: Partial<AddressPickerOptions>) {
-    const optionsChange =
-      vi.fn<(options: Partial<AddressPickerOptions>) => void>();
-    TestBed.createComponent(AddressPickerSettings, {
-      bindings: [
-        inputBinding('options', () => options),
-        outputBinding('optionsChange', optionsChange),
-      ],
-    });
-    return optionsChange;
   }
 });
 

@@ -1,0 +1,48 @@
+<product-frame [of]="listing" [heading]="options.title" [count]="3">
+  <ng-template>
+    @if (choices().length > 1) {
+      <ds-form-field [label]="'Which one?' | text">
+        <select dsSelect [options]="choices()" [(value)]="chosen"></select>
+      </ds-form-field>
+    }
+    @if (result(); as result) {
+      <ds-alert [tone]="result.tone">
+        <strong>{{ result.text }}</strong>
+        @for (note of result.notes; track $index) {
+          <p>{{ note | text }}</p>
+        }
+        @if (result.fill) {
+          <p>
+            <a
+              dsLink
+              coreMarketLink="product/compatibility/add-a-thing"
+              [marketLinkParams]="{ thing: result.fill, for: listing.id() }"
+              >{{ 'Add that' | text }}</a
+            >
+          </p>
+        }
+      </ds-alert>
+    }
+    @if (options.kind) {
+      <a
+        dsButton
+        [variant]="mine().length ? 'ghost' : 'secondary'"
+        coreMarketLink="product/compatibility/add-a-thing"
+        [marketLinkParams]="{ kind: options.kind, for: listing.id() }"
+        >{{
+          (mine().length ? 'Add another one' : 'Tell us what you have') | text
+        }}</a
+      >
+    }
+    @if (options.showsAll) {
+      <ds-accordion>
+        <ds-accordion-item [heading]="'Everything it fits' | text">
+          <product-lines-table
+            [of]="table()"
+            [label]="'Everything it fits' | text"
+          />
+        </ds-accordion-item>
+      </ds-accordion>
+    }
+  </ng-template>
+</product-frame>

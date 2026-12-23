@@ -35,6 +35,25 @@ export interface MarketConfiguration {
   readonly interactions: Readonly<Record<string, string>>;
   readonly notifications: readonly NotificationRule[];
   readonly experiments: Readonly<Record<string, string>>;
+  /** What it asks before it learns from a visit. Without it, it asks for everything. */
+  readonly consent?: ConsentRules;
+}
+
+/**
+ * What a visit can be used for, apart from what a market needs to work:
+ *
+ * - `measuring`: which pages and buttons people use
+ * - `suggestions`: what somebody looked at, to suggest more of it
+ * - `marketing`: showing somebody the market's offers again on other sites
+ */
+export type Purpose = 'measuring' | 'suggestions' | 'marketing';
+
+export interface ConsentRules {
+  readonly purposes?: readonly Purpose[];
+  /** What happens until somebody answers. The law decides, not taste. */
+  readonly before?: 'nothing' | 'everything';
+  /** A higher one asks everybody again. */
+  readonly version?: number;
 }
 
 export type Translations = Readonly<

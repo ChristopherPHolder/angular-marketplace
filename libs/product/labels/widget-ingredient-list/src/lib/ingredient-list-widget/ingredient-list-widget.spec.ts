@@ -22,7 +22,7 @@ describe(IngredientListWidget, () => {
     await screen.findByText('May contain traces of:');
     expect(
       [...host.querySelectorAll('strong')].map((one) => one.textContent),
-    ).toEqual(['almond', 'whey', 'milk', 'sesame']);
+    ).toEqual(['almonds', 'whey', 'milk', 'sesame']);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 

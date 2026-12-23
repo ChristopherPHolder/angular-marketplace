@@ -1,0 +1,64 @@
+<core-page-layout page="account/security/two-step-sign-in">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Two-step sign-in"
+      intro="A password can be stolen. A password and your phone together are much harder to get."
+    />
+    @if (changing.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (codes(); as codes) {
+      <account-recovery-codes
+        [codes]="codes"
+        (kept)="this.codes.set(undefined)"
+      />
+    } @else if (secondStep.hasValue()) {
+      @if (!gate.isOpen()) {
+        <account-confirm-first
+          [message]="
+            secondStep.value().isOn
+              ? 'It’s on. Before you change it, we ask for your password.'
+              : 'It’s off. Before you turn it on, we ask for your password.'
+          "
+          (asked)="gate.ask()"
+        />
+      } @else if (setup(); as setup) {
+        <account-two-step-setup
+          [setup]="setup"
+          [busy]="changing.isBusy()"
+          (entered)="turnOn($event)"
+          (cancelled)="this.setup.set(undefined)"
+        />
+      } @else if (secondStep.value().isOn) {
+        <account-two-step-state
+          [codesLeft]="secondStep.value().codesLeft"
+          [busy]="changing.isBusy()"
+          (renewed)="renewCodes()"
+          (turnedOff)="turnOff()"
+        />
+      } @else {
+        <p>
+          {{
+            'After your password, we ask for six digits from an app on your phone. It takes two minutes to set up.'
+              | text
+          }}
+        </p>
+        <button
+          dsButton
+          type="button"
+          [loading]="changing.isBusy()"
+          (click)="start()"
+        >
+          {{ 'Set it up' | text }}
+        </button>
+      }
+    } @else if (secondStep.error()) {
+      <core-error-message
+        message="We couldn’t find out whether it’s on"
+        (retry)="secondStep.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="1" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

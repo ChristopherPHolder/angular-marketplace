@@ -19,4 +19,12 @@ export const domains: Routes = [
         (m) => m.routes,
       ),
   },
+  {
+    path: 'compatibility',
+    canMatch: [moduleGuard('product/compatibility')],
+    loadChildren: () =>
+      import('@marketplace/product/compatibility/feature-shell').then(
+        (m) => m.routes,
+      ),
+  },
 ];

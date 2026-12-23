@@ -6,7 +6,6 @@
     "@marketplace/account/addresses/data-access": "0.0.1",
     "@marketplace/core/errors/ui": "0.0.1",
     "@marketplace/core/forms/data-access": "0.0.1",
-    "@marketplace/core/forms/ui": "0.0.1",
     "@marketplace/core/forms/util": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",

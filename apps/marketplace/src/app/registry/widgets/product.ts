@@ -74,4 +74,20 @@ export const loads: WidgetLoads = {
     import('@marketplace/product/checklists/widget-requirements').then(
       (m) => m.RequirementsWidget,
     ),
+  'compatibility/fits-mine': () =>
+    import('@marketplace/product/compatibility/widget-fits-mine').then(
+      (m) => m.FitsMineWidget,
+    ),
+  'compatibility/space-check': () =>
+    import('@marketplace/product/compatibility/widget-space-check').then(
+      (m) => m.SpaceCheckWidget,
+    ),
+  'compatibility/combination-check': () =>
+    import('@marketplace/product/compatibility/widget-combination-check').then(
+      (m) => m.CombinationCheckWidget,
+    ),
+  'compatibility/code-lookup': () =>
+    import('@marketplace/product/compatibility/widget-code-lookup').then(
+      (m) => m.CodeLookupWidget,
+    ),
 };

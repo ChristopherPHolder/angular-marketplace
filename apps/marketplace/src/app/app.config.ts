@@ -17,6 +17,7 @@ import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
 import { provideFields } from '@marketplace/core/catalog/data-access';
 import { provideConfiguration } from '@marketplace/core/configuration/data-access';
+import { provideConsent } from '@marketplace/core/consent/data-access';
 import {
   ConsoleErrorReporter,
   provideErrorReporting,
@@ -39,7 +40,7 @@ import { provideWidgets } from '@marketplace/core/widgets/data-access';
 import { withPageTransitions } from '@marketplace/interactions/changing-page';
 import { BuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
-import { ApiTextSource } from './backend/api-text-source';
+import { ApiTextSource, LANGUAGES } from './backend/api-text-source';
 import { fetchTokenBeforeWriting } from './backend/first-write';
 import { sendMarket } from './backend/market-header';
 import { answerRefusals } from './backend/refusals';
@@ -76,6 +77,7 @@ export const appConfig: ApplicationConfig = {
     provideErrorReporting(),
     { provide: ConsoleErrorReporter, useClass: MissingWidgetsOnce },
     provideBrowserStorage(),
+    provideConsent(),
     provideTracking(),
     provideSession(),
     provideRealtime(),
@@ -85,7 +87,7 @@ export const appConfig: ApplicationConfig = {
     provideConfiguration(),
     provideExperiments(),
     provideTheming(),
-    provideLocalization(() => inject(ApiTextSource)),
+    provideLocalization(() => inject(ApiTextSource), LANGUAGES),
     provideInteractions(),
     providePreview(),
 

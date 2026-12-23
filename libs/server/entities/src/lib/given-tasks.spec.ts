@@ -110,7 +110,7 @@ describe('what the people behind the shop keep', () => {
 });
 
 const server = () =>
-  createMarketServer(entityRoutes, {
+  createMarketServer((app) => app.register(entityRoutes), {
     items: {
       task: [task, others],
       item: [itemMother.build({ id: 'demo:1' })],
