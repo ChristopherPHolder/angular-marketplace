@@ -6750,6 +6750,13 @@
       "core": []
     },
     {
+      "name": "personalisation",
+      "purpose": "Groups of people, and what the market, a group or one person set",
+      "uses": ["http", "session", "open-market", "entities"],
+      "core": ["configuration"],
+      "entities": ["order"]
+    },
+    {
       "name": "settings",
       "purpose": "What people set on the pages of each part, and the lists they keep there",
       "uses": ["http", "session", "domains", "open-market"],

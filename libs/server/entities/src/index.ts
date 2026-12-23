@@ -1,5 +1,9 @@
 export { announceChanges } from './lib/announce-changes';
-export { ChangeChecks, type CheckChange } from './lib/change-checks';
+export {
+  ChangeChecks,
+  type ChangeWish,
+  type CheckChange,
+} from './lib/change-checks';
 export { ChangeListeners, type HearChange } from './lib/change-listeners';
 export * from './lib/entity-access';
 export * from './lib/entity-routes';

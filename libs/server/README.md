@@ -17,6 +17,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [search](search/README.md): Feeds the index of each market, and answers searches and suggestions. Runs on the server only.
 - [live](live/README.md): Tells people what happens while they are here, or writes to them. Runs on the server only.
 - [requests](requests/README.md): What people ask for with a form, such as a test drive. Runs on the server only.
+- [personalisation](personalisation/README.md): Groups of people, and what the market, a group or one person set. Runs on the server only.
 - [settings](settings/README.md): What people set on the pages of each part, and the lists they keep there. Runs on the server only.
 - [reports](reports/README.md): Numbers for the people who sell and for those who run a market. Runs on the server only.
 - [media](media/README.md): Uploads pictures, checks them and hands them out. Runs on the server only.
