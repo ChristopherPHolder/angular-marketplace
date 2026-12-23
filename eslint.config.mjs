@@ -210,6 +210,11 @@ const eslintConfig = [
   {
     files: ['**/*.ts', '**/*.js', '**/*.mjs'],
     rules: {
+      // `_` says that something is there and not needed. A guard for a template names what it checks.
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^(_|context$)', varsIgnorePattern: '^_' },
+      ],
       '@nx/enforce-module-boundaries': [
         'error',
         {
