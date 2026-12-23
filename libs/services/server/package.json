@@ -12,6 +12,7 @@
     "@marketplace/services/inspections/util": "0.0.1",
     "@marketplace/services/insurance/util": "0.0.1",
     "@marketplace/services/paperwork/util": "0.0.1",
+    "@marketplace/services/rentals/util": "0.0.1",
     "@marketplace/services/transport/util": "0.0.1",
     "@marketplace/toolkit/dates": "0.0.1",
     "@marketplace/toolkit/money": "0.0.1",

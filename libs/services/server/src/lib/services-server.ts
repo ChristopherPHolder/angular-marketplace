@@ -21,6 +21,7 @@ import {
 } from '@marketplace/services/insurance/util';
 import { progressOf } from '@marketplace/services/paperwork/util';
 import { addDays, toDay } from '@marketplace/toolkit/dates';
+import { handovers } from './handovers';
 import { madeUpReport } from './made-up-report';
 import { Choice, OFFER_MAKERS } from './offer-makers';
 import { ServiceFiles } from './service-files';
@@ -45,8 +46,10 @@ interface QuoteParams {
  * What banks, insurers, drivers, offices and inspectors answer. Everybody only
  * sees what is about themselves.
  */
-export const servicesServer: AreaPlugin = async (app, { marketOf }) => {
+export const servicesServer: AreaPlugin = async (app, options) => {
+  const { marketOf } = options;
   const files = new ServiceFiles();
+  await handovers(app, options);
 
   for (const [kind, { choice, make }] of Object.entries(OFFER_MAKERS)) {
     app.post<{ Body: { choice: Choice; listingId?: string } }>(
