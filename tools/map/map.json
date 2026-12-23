@@ -3569,14 +3569,17 @@
           "pages": ["events", "event page", "plan an event"],
           "widgets": [],
           "uses": [],
-          "entities": ["venue-event", "venue"]
+          "entities": ["venue-event", "venue", "ticket"],
+          "util": true,
+          "needs": ["localization", "forms", "modules", "charts"],
+          "parts": ["event facts", "zone sales"]
         },
         {
           "name": "halls",
           "pages": ["halls", "hall", "seating plan editor"],
           "widgets": [],
           "uses": [],
-          "entities": ["venue", "venue-event"],
+          "entities": ["venue", "venue-event", "ticket"],
           "util": true,
           "needs": ["editor", "localization", "forms", "modules"],
           "parts": ["hall details", "hall numbers", "number field"]
