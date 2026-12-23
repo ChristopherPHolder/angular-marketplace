@@ -254,21 +254,26 @@ async function write(file, content) {
   remember(file, formatted);
 }
 
-/** Every library with an `index.ts`, so TypeScript and Nx can find it by name. */
+/**
+ * Where TypeScript and Nx find every library by name. One line for all the
+ * parts of a library: TypeScript goes through this list again and again, and
+ * with a line for each part the biggest library took a third longer.
+ */
 async function writePaths() {
   const file = join(root, 'tsconfig.base.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));
   const found = globSync('libs/**/src/index.ts', {
     cwd: root,
     exclude: ['**/node_modules'],
-  });
+  }).map((index) => index.slice('libs/'.length, -'/src/index.ts'.length));
+  const lines = found
+    .filter((path) => !partsOf.has(path))
+    // `*` stands for any number of folders.
+    .map((path) => (packageOf(path) === path ? path : `${packageOf(path)}/*`));
   config.compilerOptions.paths = Object.fromEntries(
-    found
+    [...new Set(lines)]
       .sort()
-      .map((index) => [
-        importPathOf(index.slice('libs/'.length, -'/src/index.ts'.length)),
-        [`./${index}`],
-      ]),
+      .map((path) => [importPathOf(path), [`./libs/${path}/src/index.ts`]]),
   );
   await write(file, JSON.stringify(config));
 }
