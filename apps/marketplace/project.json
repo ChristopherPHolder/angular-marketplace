@@ -7,6 +7,28 @@
   "tags": ["layer:app", "type:app"],
   "targets": {
     "build": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/marketplace"],
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "externalDependencies": [
+            "vite",
+            "@push-based/vite-plugin-ngp",
+            "@angular/core",
+            "@angular/ssr",
+            "sass"
+          ]
+        }
+      ],
+      "options": {
+        "command": "vite build",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "build-cli": {
       "executor": "@nx/angular:application",
       "dependsOn": [],
       "outputs": ["{options.outputPath}"],
@@ -62,10 +84,18 @@
       "dependsOn": ["^build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx build marketplace --buildLibsFromSource=false --outputStyle=static"
+        "command": "nx build-cli marketplace --buildLibsFromSource=false --outputStyle=static"
       }
     },
     "serve": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "serve-cli": {
       "continuous": true,
       "readyWhen": {
         "signal": true
@@ -74,10 +104,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "marketplace:build:production"
+          "buildTarget": "marketplace:build-cli:production"
         },
         "development": {
-          "buildTarget": "marketplace:build:development"
+          "buildTarget": "marketplace:build-cli:development"
         }
       }
     },
@@ -89,17 +119,10 @@
       "dependsOn": ["^build", "watch-libs"],
       "executor": "@angular/build:dev-server",
       "options": {
-        "buildTarget": "marketplace:build:development,incremental"
+        "buildTarget": "marketplace:build-cli:development,incremental"
       }
     },
-    "test": {
-      "executor": "@nx/angular:unit-test",
-      "options": {
-        "buildTarget": "marketplace:build:development",
-        "tsConfig": "apps/marketplace/tsconfig.spec.json",
-        "watch": false
-      }
-    },
+    "test": {},
     "test-ssr": {
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
