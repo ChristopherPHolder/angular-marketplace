@@ -18,8 +18,6 @@ export const companySite: Words = {
     'Una cocina que funciona cada día, y nadie come en su mesa.',
   'A list on a wall': 'Una lista en la pared',
   'A number': 'Un número',
-  'A page with your CV or your work':
-    'Una página con su currículum o sus trabajos',
   'A person answers': 'Responde una persona',
   'A person from the team you would join. No program sorts anybody out.':
     'Una persona del equipo en el que estaría. Ningún programa descarta a nadie.',
@@ -32,7 +30,6 @@ export const companySite: Words = {
   'A way out that is as easy as the way in':
     'Una salida tan fácil como la entrada',
   'A week, as it really is': 'Una semana, tal como es',
-  'a year': 'al año',
   'a year on top of your pay, for what matters to you.':
     'al año además de su sueldo, por lo que le importa.',
   'About {company}': 'Sobre {company}',
@@ -51,11 +48,9 @@ export const companySite: Words = {
   'And what {company} does with {amount}': 'Y qué hace {company} con {amount}',
   'Answers messages': 'Responde mensajes',
   Applied: 'Solicitud enviada',
-  Apply: 'Solicitar',
-  'Apply for this job': 'Solicitar este puesto',
+  'Apply by email': 'Enviar solicitud por correo',
   Apprenticeship: 'Formación',
   'Ask about': 'Temas',
-  'Ask me about other jobs too': 'Pregúntenme también por otros puestos',
   'Asked four weeks after they paid':
     'Preguntados cuatro semanas después de pagar',
   'Backend developer': 'Desarrollo backend',
@@ -126,7 +121,6 @@ export const companySite: Words = {
     'Para quién estamos y qué tamaño tenemos',
   'Free for reports about {company}, as long as the credit stands next to it. Please ask before you change a picture.':
     'Libres para reportajes sobre {company}, siempre que se indique la autoría al lado. Pregunte antes de modificar una imagen.',
-  Friday: 'Viernes',
   'From anywhere': 'Desde cualquier lugar',
   'From hello to a contract': 'Del hola al contrato',
   'Full-time': 'Jornada completa',
@@ -165,7 +159,6 @@ export const companySite: Words = {
   'Lioba works in customer service and brings to the board what goes wrong every day.':
     'Lioba trabaja en atención al cliente y lleva al consejo lo que falla cada día.',
   'Listens in on customer care': 'Escucha en atención al cliente',
-  'Loading applicants': 'Cargando candidaturas',
   'Loading jobs': 'Cargando empleos',
   'Loading pictures': 'Cargando imágenes',
   'Loading press releases': 'Cargando comunicados',
@@ -179,7 +172,6 @@ export const companySite: Words = {
     'Marque lo que le importa. Algunas cosas tienen precio, las demás hay que probarlas.',
   'Mirela wrote the first search of the market and still answers when it is down. Leads 140 people who build and run everything.':
     'Mirela escribió el primer buscador del mercado y sigue respondiendo cuando falla. Dirige a 140 personas que lo construyen y mantienen todo.',
-  Monday: 'Lunes',
   'Money and planning': 'Dinero y planificación',
   'Months away': 'Meses fuera',
   'More for later': 'Más para después',
@@ -214,13 +206,10 @@ export const companySite: Words = {
   'One job': 'Un puesto',
   'One million trades': 'Un millón de ventas',
   'One person who knows you': 'Una persona que le conoce',
-  'Only people who decide about this job read it. We delete it six months later, or right away when you ask us to.':
-    'Solo lo lee quien decide sobre este puesto. Lo borramos a los seis meses, o enseguida si nos lo pide.',
   'Open jobs': 'Puestos abiertos',
   'Open jobs, and what a week looks like':
     'Puestos abiertos y cómo es una semana',
   'Orders boxes and answers carriers': 'Pide cajas y responde a transportistas',
-  'Other jobs': 'Otros puestos',
   'Our history': 'Nuestra historia',
   'Our site': 'Nuestra web',
   'Packs along where it is busy': 'Ayuda a empaquetar donde hay más trabajo',
@@ -246,7 +235,6 @@ export const companySite: Words = {
   Samir: 'Samir',
   'Samir sells restored radios and speaks for everybody who sells here. A change of the fees needs this vote.':
     'Samir vende radios restauradas y habla por todos los que venden aquí. Sin este voto no cambian las comisiones.',
-  Saturday: 'Sábado',
   'Say what it pays before you publish it':
     'Indique el sueldo antes de publicarlo',
   'Say what people do before you publish it':
@@ -258,7 +246,6 @@ export const companySite: Words = {
   Security: 'Seguridad',
   Sellers: 'Vendedores',
   'Sellers get a say': 'Los vendedores tienen voz',
-  'Send my application': 'Enviar mi solicitud',
   'Shifts for the next two weeks': 'Turnos de las próximas dos semanas',
   'Show all jobs': 'Mostrar todos los puestos',
   'Show older ones': 'Ver anteriores',
@@ -287,11 +274,11 @@ export const companySite: Words = {
   'Start selling': 'Empezar a vender',
   Stores: 'Tiendas',
   Strategy: 'Estrategia',
-  Sunday: 'Domingo',
   'Supervisory board': 'Consejo de supervisión',
   'Take a picture with you': 'Llévese una imagen',
   Teams: 'Equipos',
-  'Tell us about you': 'Háblenos de usted',
+  'Tell us in a few sentences why this job, and add a page or a file that shows what you do.':
+    'Cuéntenos en pocas frases por qué este puesto y añada algo que muestre su trabajo.',
   'Ten days a year and money for courses. You choose what.':
     'Diez días al año y dinero para cursos. Usted elige cuáles.',
   'Ten minutes, without an account and without a formal letter.':
@@ -318,14 +305,12 @@ export const companySite: Words = {
   'things found another owner': 'cosas han encontrado otro dueño',
   'Three people wrote down what they did last week. Nobody corrected it.':
     'Tres personas apuntaron qué hicieron la semana pasada. Nadie lo ha corregido.',
-  Thursday: 'Jueves',
   'Time to learn': 'Tiempo para aprender',
   'To print and to show': 'Para imprimir y mostrar',
   'Tobiah makes sure that money we hold for others is never money we use. Before that: ten years of checking the books of cooperatives.':
     'Tobiah se asegura de que nunca usemos el dinero que guardamos para otros. Antes: diez años revisando las cuentas de cooperativas.',
   'Too many trades went wrong. We stopped taking new sellers for five months and learned to hold the money until both sides are happy.':
     'Demasiadas ventas salieron mal. Dejamos de admitir vendedores durante cinco meses y aprendimos a guardar el dinero hasta que ambas partes están contentas.',
-  Tuesday: 'Martes',
   'Twelve sellers, elected by the others, can stop a change of the fees. They have done it once.':
     'Doce vendedores, elegidos por los demás, pueden frenar un cambio de comisiones. Lo han hecho una vez.',
   'Two at one keyboard': 'Dos ante un teclado',
@@ -342,7 +327,6 @@ export const companySite: Words = {
   'We earn something when a trade works out, and nothing when it doesn’t. Move the price to see who gets what.':
     'Ganamos algo cuando una venta sale bien y nada cuando no. Mueva el precio para ver cuánto recibe cada uno.',
   'We grow with the people around us': 'Crecemos con quienes nos rodean',
-  'We have it. Thank you.': 'La tenemos. Gracias.',
   'We help to check, repair and describe what had an owner before.':
     'Ayudamos a revisar, reparar y describir lo que ya tuvo dueño.',
   'We hold your payment until it arrived': 'Guardamos su pago hasta que llegue',
@@ -365,7 +349,6 @@ export const companySite: Words = {
   'We take our share only when it sells':
     'Solo cobramos nuestra parte si se vende',
   'We talk': 'Hablamos',
-  Wednesday: 'Miércoles',
   'What a week looks like': 'Cómo es una semana',
   'What do you want to do?': '¿Qué quiere hacer?',
   'What every number in our reports means':
@@ -429,7 +412,6 @@ export const companySite: Words = {
     'Quién dirige {company}, quién lo supervisa y quién decide qué.',
   'Who we are': 'Quiénes somos',
   'Whose week': 'La semana de quién',
-  'Why this job?': '¿Por qué este puesto?',
   'With at least one sale in the last twelve months':
     'Con al menos una venta en los últimos doce meses',
   'With others': 'Con otras personas',
@@ -445,19 +427,14 @@ export const companySite: Words = {
   'You can apply until': 'Puede solicitarlo hasta el',
   'You can ask before you decide': 'Puede preguntar antes de decidir',
   'You hear from us': 'Le respondemos',
-  'You hear from us within {count} days, also when it is a no.':
-    'Le respondemos en {count} días, también si es un no.',
   'You might also like': 'También le puede gustar',
   'You see what it is before you pay for it': 'Sabe lo que es antes de pagarlo',
   'You try it out': 'Lo prueba',
   'You write to us': 'Nos escribe',
   'Your browser doesn’t allow it. Mark the text instead.':
     'Su navegador no lo permite. Seleccione el texto.',
-  'Your email address': 'Su correo electrónico',
   'Your money arrives within three working days':
     'Su dinero llega en tres días laborables',
-  'Your name': 'Su nombre',
-  'Your phone number': 'Su número de teléfono',
   'Yours for as long as you work here, repairs included.':
     'Suya mientras trabaje aquí, reparaciones incluidas.',
   '{company} brings together people who have something and people who are looking for it.':
