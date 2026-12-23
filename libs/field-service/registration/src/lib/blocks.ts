@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/home/visit-history',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/gaps-today',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/running-late',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/travel-time',
@@ -636,6 +640,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/technicians/available-now',
@@ -643,6 +648,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/technicians/expiring-skills',
@@ -657,6 +663,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/service-catalog/popular-service',
@@ -671,6 +678,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/service-catalog/add-ons',
@@ -678,6 +686,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/surveys-pending',
@@ -685,6 +694,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/access-notes',
@@ -692,6 +702,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/hazards',
@@ -706,6 +717,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/installation-jobs/missing-parts',
@@ -713,6 +725,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/installation-jobs/sign-off-pending',
@@ -720,6 +733,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/parts-on-van/low-on-van',
@@ -727,6 +741,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/parts-on-van/parts-used',
@@ -734,6 +749,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/parts-on-van/reorder',
@@ -741,6 +757,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/service-contracts/visits-left',
@@ -769,6 +786,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/quotes-on-site/acceptance',
@@ -783,6 +801,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/visit-payments/unpaid-visits',
@@ -790,6 +809,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/visit-payments/taken-today',
@@ -797,6 +817,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/visit-payments/disputes',
@@ -804,6 +825,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/customer-ratings/average-score',
@@ -818,6 +840,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/customer-ratings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/customer-ratings/praise',
@@ -832,6 +855,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/remote-help/saved-visits',
@@ -839,6 +863,7 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/remote-help/session-length',
@@ -846,29 +871,18 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {
-    'field-service/technicians/ratings': () =>
-      import('@marketplace/field-service/technicians/widget-ratings').then(
-        (m) => m.ratingsSettings,
-      ),
     'field-service/site-surveys/hazards': () =>
       import('@marketplace/field-service/site-surveys/widget-hazards').then(
         (m) => m.hazardsSettings,
-      ),
-    'field-service/parts-on-van/reorder': () =>
-      import('@marketplace/field-service/parts-on-van/widget-reorder').then(
-        (m) => m.reorderSettings,
       ),
     'field-service/quotes-on-site/acceptance': () =>
       import(
         '@marketplace/field-service/quotes-on-site/widget-acceptance'
       ).then((m) => m.acceptanceSettings),
-    'field-service/visit-payments/disputes': () =>
-      import('@marketplace/field-service/visit-payments/widget-disputes').then(
-        (m) => m.disputesSettings,
-      ),
     'field-service/customer-ratings/praise': () =>
       import('@marketplace/field-service/customer-ratings/widget-praise').then(
         (m) => m.praiseSettings,
