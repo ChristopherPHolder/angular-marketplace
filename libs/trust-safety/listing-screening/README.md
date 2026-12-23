@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-add-a-banned-term](feature-add-a-banned-term/README.md): Keep the marketplace lawful and safe (listing screening). The "add a banned term" page.
 - [widget-held-listings](widget-held-listings/README.md): Keep the marketplace lawful and safe (listing screening). The "held listings" widget.
 - [widget-false-alarms](widget-false-alarms/README.md): Keep the marketplace lawful and safe (listing screening). The "false alarms" widget.
-- [widget-new-terms](widget-new-terms/README.md): Keep the marketplace lawful and safe (listing screening). The "new terms" widget.
 - [data-access](data-access/README.md): Keep the marketplace lawful and safe (listing screening). Loads, keeps and changes it.
 - [testing](testing/README.md): Keep the marketplace lawful and safe (listing screening). Fakes and sample data for tests.
