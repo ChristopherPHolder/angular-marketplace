@@ -54,7 +54,7 @@ export const newMarketSchema = {
 export function defineMarket(
   { market, name, description, language, currency }: NewMarket,
   preset: Preset,
-  like: OpenMarket,
+  like: Pick<OpenMarket, 'configuration' | 'definition'>,
 ): MarketDefinition {
   const { modules, catalog, navigation, theme } = like.configuration;
   return {

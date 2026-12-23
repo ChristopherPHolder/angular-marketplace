@@ -6,16 +6,20 @@ import { PagesOptions, servePages } from './pages';
 export interface ServerOptions extends ApiOptions {
   readonly pages?: PagesOptions;
   readonly logger?: FastifyServerOptions['logger'];
+  /** Whose word to take for who is asking, and whether over https. */
+  readonly trustProxy?: FastifyServerOptions['trustProxy'];
 }
 
 /** The one server of this app: its data under `/api`, and its pages. */
 export function createServer({
   pages,
   logger = false,
+  trustProxy = false,
   ...options
 }: ServerOptions): FastifyInstance {
   const app = fastify({
     logger,
+    trustProxy,
     // Ids of other systems can be long.
     routerOptions: { maxParamLength: 300 },
     // A form can hold a text, a number or a list in the same place.
