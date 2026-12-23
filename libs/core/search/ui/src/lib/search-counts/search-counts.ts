@@ -23,7 +23,7 @@ interface CountedOption {
 
 /** What most of the results are, and how many: one press narrows them down. */
 @Component({
-  selector: 'discovery-deals-page-counts',
+  selector: 'core-search-counts',
   imports: [Chip, ChipGroup, Field, NumberPipe, TextPipe],
   template: `<ds-chip-group scrolling [label]="'Narrow it down' | text">
     @for (option of options(); track option.name + option.value) {
@@ -55,7 +55,7 @@ interface CountedOption {
     }
   `,
 })
-export class DealsPageCounts {
+export class SearchCounts {
   readonly facets = input.required<readonly Facet[]>();
   readonly filters = input.required<FilterValues>();
   readonly filtersChange = output<FilterValues>();

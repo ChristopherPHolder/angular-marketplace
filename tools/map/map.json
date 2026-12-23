@@ -4909,8 +4909,10 @@
       "name": "search",
       "group": "page",
       "purpose": "Queries, filters and results, whichever search engine answers",
-      "libraries": ["contract", "data-access", "util", "testing"],
-      "uses": ["api", "catalog", "configuration"]
+      "libraries": ["ui", "contract", "data-access", "util", "testing"],
+      "uses": ["api", "catalog", "configuration"],
+      "interactions": ["applying-filters"],
+      "components": ["search filters", "filter fields", "search counts"]
     },
     {
       "name": "media",
@@ -6685,7 +6687,7 @@
       "table"
     ]
   },
-  "entityViews": ["card", "label", "skeleton"],
+  "entityViews": ["card", "label"],
   "pageParts": {
     "list": ["page", "row", "table", "details"],
     "form": ["page", "section 1", "section 2", "summary"],

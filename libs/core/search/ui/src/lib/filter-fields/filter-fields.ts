@@ -7,14 +7,11 @@ import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Select } from '@marketplace/design-system/select';
 
-export type FilterQuestion = 'type' | 'price' | 'attributes';
-const ALL: readonly FilterQuestion[] = ['type', 'price', 'attributes'];
-
-/** What the catalog of the market lets people choose by. */
+/** Questions the catalog of the market asks: which type, what price, and what only that type has. */
 @Component({
-  selector: 'search-results-page-filter-fields',
+  selector: 'core-filter-fields',
   imports: [AttributeFilters, FormField, Input, Select, TextPipe],
-  templateUrl: './results-page-filter-fields.html',
+  templateUrl: './filter-fields.html',
   styles: `
     :host {
       display: grid;
@@ -37,9 +34,8 @@ const ALL: readonly FilterQuestion[] = ['type', 'price', 'attributes'];
     }
   `,
 })
-export class ResultsPageFilterFields {
+export class FilterFields {
   readonly draft = input.required<FilterValues>();
-  readonly asks = input<readonly FilterQuestion[]>(ALL);
   /** Only what is different now. */
   readonly changed = output<FilterValues>();
 

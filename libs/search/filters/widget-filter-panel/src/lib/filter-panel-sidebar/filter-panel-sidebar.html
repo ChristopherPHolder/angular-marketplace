@@ -22,7 +22,7 @@
   (applied)="applied.emit($event)"
 >
   <h3>{{ options().title | text }}</h3>
-  <search-filter-panel-fields
+  <core-filter-fields
     [draft]="draft.draft()"
     (changed)="draft.change($event)"
   />

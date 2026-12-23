@@ -278,9 +278,7 @@ section:first-child { margin-block-start: 0; }
 .amount { margin: 0; font: 600 1.5rem / 1.3 var(--font-heading); }`,
     members: `  private readonly store = inject(${domain.storeName});
 ${permission && steps ? '  private readonly permissions = inject(Permissions);' : ''}
-${
-  isSold ? '  private readonly market = inject(MarketStore);' : ''
-}
+${isSold ? '  private readonly market = inject(MarketStore);' : ''}
 ${follows ? '  private readonly layout = viewChild.required(PageLayout);' : ''}
 
   protected readonly id = injectRouteId();

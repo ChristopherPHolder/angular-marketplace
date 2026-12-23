@@ -1,5 +1,4 @@
 /** Widgets that make a search narrower. They change the search of the page they are on. */
-import { filterFields } from '../../filter-fields.mjs';
 import { text } from '../../options.mjs';
 import { seedOf } from '../../families/about.mjs';
 import { BOX, MUTED, PLAIN_LIST } from '../../families/dress.mjs';
@@ -47,7 +46,7 @@ const narrowing = (at) => {
 
 /** All the questions of the catalog. */
 export function filterPanel(at) {
-  const fields = `<${at.prefix}-filter-panel-fields [draft]="draft.draft()" (changed)="draft.change($event)" />`;
+  const fields = `<core-filter-fields [draft]="draft.draft()" (changed)="draft.change($event)" />`;
   const wrap = (inside) =>
     `<form [id]="id" [class.open]="isOpen()" (keydown.escape)="close($event)" [interactionApplyingFilters]="filters()" #draft="interactionApplyingFilters" (applied)="applied.emit($event)">
   ${inside}
@@ -84,7 +83,6 @@ export function filterPanel(at) {
     ...narrowing(at),
     doc: 'Everything the market lets people choose by: the type, the price and what its catalog asks.',
     options: [text('title', 'Heading', 'Filters')],
-    parts: [filterFields('FilterPanelFields')],
     skeleton: 'form',
     designs: {
       sidebar: {

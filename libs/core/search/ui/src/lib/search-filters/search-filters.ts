@@ -5,16 +5,16 @@ import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { FilterDraft } from '@marketplace/interactions/applying-filters';
-import { DealsPageFilterFields } from '../deals-page-filter-fields/deals-page-filter-fields';
+import { FilterFields } from '../filter-fields/filter-fields';
 
 /**
  * What the catalog of the market lets people choose by. Where no template
  * folds them away on a phone, they do so themselves.
  */
 @Component({
-  selector: 'discovery-deals-page-filters',
-  imports: [Badge, Button, DealsPageFilterFields, FilterDraft, Icon, TextPipe],
-  templateUrl: './deals-page-filters.html',
+  selector: 'core-search-filters',
+  imports: [Badge, Button, FilterDraft, FilterFields, Icon, TextPipe],
+  templateUrl: './search-filters.html',
   styles: `
     form {
       display: grid;
@@ -41,7 +41,7 @@ import { DealsPageFilterFields } from '../deals-page-filter-fields/deals-page-fi
     }
   `,
 })
-export class DealsPageFilters {
+export class SearchFilters {
   readonly filters = input.required<FilterValues>();
   readonly filtersChange = output<FilterValues>();
 

@@ -7,6 +7,7 @@ import {
   injectSearch,
   provideSearch,
 } from '@marketplace/core/search/data-access';
+import { SearchCounts, SearchFilters } from '@marketplace/core/search/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
@@ -17,8 +18,6 @@ import {
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { DealsPageCounts } from '../deals-page-counts/deals-page-counts';
-import { DealsPageFilters } from '../deals-page-filters/deals-page-filters';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '', label: 'Best match' },
@@ -31,16 +30,16 @@ const ORDERS: readonly ListOrder[] = [
 @Component({
   selector: 'discovery-deals-page',
   imports: [
-    DealsPageCounts,
-    DealsPageFilters,
     ErrorMessage,
     ListEmpty,
+    ListingCollection,
     ListPages,
     ListToolbar,
-    ListingCollection,
     LoadingState,
     PageHeading,
     PageLayout,
+    SearchCounts,
+    SearchFilters,
     Slot,
     TextPipe,
   ],
