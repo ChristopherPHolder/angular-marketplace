@@ -19,11 +19,21 @@ import { BagItem } from '@marketplace/purchase/bag/data-access';
       padding: 0;
       list-style: none;
     }
+    /* Below the name where there is no room for both. */
+    entity-listing-row {
+      flex-wrap: wrap;
+    }
     .actions {
       display: flex;
+      flex: 1 0 100%;
       flex-wrap: wrap;
       align-items: center;
       gap: calc(var(--space) * 2);
+    }
+    @container (width > 40rem) {
+      .actions {
+        flex: none;
+      }
     }
   `,
 })

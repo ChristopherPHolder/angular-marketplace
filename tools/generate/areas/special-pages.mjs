@@ -83,7 +83,10 @@ function bagParts({ domain, page }) {
   }
 </ul>`,
       styles: `ul { display: grid; gap: calc(var(--space) * 4); margin: 0; padding: 0; list-style: none; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }`,
+/* Below the name where there is no room for both. */
+entity-listing-row { flex-wrap: wrap; }
+.actions { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: calc(var(--space) * 2); }
+@container (width > 40rem) { .actions { flex: none; } }`,
       members: `  readonly items = input.required<readonly BagItem[]>();
   readonly changed = output<{ readonly id: string; readonly quantity: number }>();
   readonly asideForLater = output<string>();`,
