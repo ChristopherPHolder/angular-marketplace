@@ -110,7 +110,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`sustainability`](#sustainability)                         | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |         1 |       133 |        312 |
 | [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |         1 |       133 |        312 |
-| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       1921 |
+| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2003 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
 | [Fields](components.md#fields)                              |                      |       34 |          |          |         1 |        35 |        238 |
@@ -120,7 +120,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        33 |            |
-| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,294** | **17,480** |
+| **Total**                                                   |                      | **1047** | **2855** | **1750** |   **307** | **8,294** | **17,562** |
 
 The parts import each other 126,557 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 

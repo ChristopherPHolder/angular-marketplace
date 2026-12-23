@@ -413,7 +413,7 @@ function headingInputs({ domain, entity, media }) {
       `back="${back.path}" backLabel="${titleOf(back).replaceAll("'", '’')}"`,
     !media &&
       image &&
-      `[cover]="shown.${image}${entity.fields.find(({ name }) => name === image)?.kind === 'pictures' ? '[0]' : ''}"`,
+      `[cover]="shown.${image}${entity.fields.some(({ name, kind }) => name === image && kind === 'pictures') ? '[0]' : ''}"`,
     avatar && `[mark]="shown.${avatar}"`,
   ]
     .filter(Boolean)

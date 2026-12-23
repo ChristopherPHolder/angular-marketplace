@@ -144,9 +144,7 @@ function silent(entity, about) {
         return `${name}: ${['user', 'seller'].includes(field.entity) ? 'from.personId' : "''"}`;
       }
       if (
-        kind === 'list' ||
-        kind === 'items' ||
-        kind === 'pictures' ||
+        ['list', 'items', 'pictures'].includes(kind) ||
         (kind === 'format' && field.many)
       )
         return `${name}: []`;
@@ -162,10 +160,18 @@ function silent(entity, about) {
         return `${name}: 0`;
       if (kind === 'flag') return `${name}: false`;
       if (kind === 'object')
-        return `${name}: { ${field.fields.map((one) => `${one.name}: ${EMPTY[one.kind] ?? "''"}`).join(', ')} }`;
+        return `${name}: { ${field.fields.map((one) => `${one.name}: ${blank(one)}`).join(', ')} }`;
       if (name === 'type' || name === 'topic') return `${name}: 'other'`;
       return `${name}: ''`;
     });
+}
+
+/** Nothing yet, for one part of a nested thing. */
+function blank({ kind, options }) {
+  if (kind === 'coordinates') return '{ latitude: 0, longitude: 0 }';
+  if (kind === 'number' || kind === 'percentage') return '0';
+  if (kind === 'flag') return 'false';
+  return kind === 'choice' ? `'${options[0].value}'` : "''";
 }
 
 export function draftParts({ entity, about, isChange }) {

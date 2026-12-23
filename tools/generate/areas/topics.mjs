@@ -283,6 +283,17 @@ export const VERBS = {
   retired: 'Retire',
   workshop: 'Send to the workshop',
   'written-off': 'Write off',
+  'at-risk': 'Mark as at risk',
+  checking: 'Check it',
+  dropped: 'Give it up',
+  invited: 'Invite again',
+  missed: 'Mark as missed',
+  reached: 'Mark as reached',
+  resolved: 'Mark as resolved',
+  revoked: 'Revoke',
+  signed: 'Mark as signed',
+  testing: 'Try it out',
+  valid: 'Accept as valid',
 };
 /** Asks before it does these. */
 export const FINAL = [
