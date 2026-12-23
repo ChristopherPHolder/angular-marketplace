@@ -4608,6 +4608,7 @@
     },
     {
       "name": "procurement",
+      "split": true,
       "purpose": "Buy for a company under its rules",
       "core": [],
       "domains": [
@@ -4789,6 +4790,7 @@
     },
     {
       "name": "sourcing",
+      "split": true,
       "purpose": "Find suppliers and make them compete",
       "core": [],
       "domains": [
@@ -4982,6 +4984,7 @@
     },
     {
       "name": "organization",
+      "split": true,
       "purpose": "Run a buying company and its people",
       "core": [],
       "domains": [
@@ -5171,6 +5174,7 @@
     },
     {
       "name": "contract-pricing",
+      "split": true,
       "purpose": "Agree who pays what and keep the prices right",
       "core": [],
       "domains": [
@@ -5352,6 +5356,7 @@
     },
     {
       "name": "quoting",
+      "split": true,
       "purpose": "Configure an offer, price it and close it",
       "core": [],
       "domains": [
@@ -5529,6 +5534,7 @@
     },
     {
       "name": "recurring",
+      "split": true,
       "purpose": "Sell by subscription and keep subscribers",
       "core": [],
       "domains": [
@@ -5698,6 +5704,7 @@
     },
     {
       "name": "seller-success",
+      "split": true,
       "purpose": "Help sellers start well and stay in good standing",
       "core": [],
       "domains": [
@@ -5875,6 +5882,7 @@
     },
     {
       "name": "catalog-ops",
+      "split": true,
       "purpose": "Get many products listed, matched and kept complete",
       "core": [],
       "domains": [
