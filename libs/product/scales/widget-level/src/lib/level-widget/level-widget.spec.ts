@@ -35,7 +35,9 @@ describe(LevelWidget, () => {
 
     const here = await screen.findByRole('listitem', { current: true });
     expect(here.textContent.trim()).toBe('Like a vacuum cleaner');
-    expect(screen.getByText('You can talk.')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('You can talk.').textContent).toMatch(
+      /^\s*71 dB\s+You can talk\.\s*$/,
+    );
   });
 
   it.each([

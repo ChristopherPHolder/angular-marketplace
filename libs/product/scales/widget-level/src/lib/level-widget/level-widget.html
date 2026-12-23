@@ -18,8 +18,13 @@
         [current]="current()"
       />
     }
-    @if (level.means) {
-      <p>{{ level.means | text }}</p>
+    @if (level.means || measured()) {
+      <p>
+        @if (measured(); as measured) {
+          <strong>{{ measured }}</strong>
+        }
+        {{ level.means | text }}
+      </p>
     }
     @if (options.asks) {
       <div class="mine">

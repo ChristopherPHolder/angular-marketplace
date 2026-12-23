@@ -10,8 +10,12 @@ p {
   text-align: center;
 }
 
-strong {
+.dial strong {
   font: 600 1.25rem var(--font-heading);
+}
+
+p strong {
+  color: var(--color-text);
 }
 
 .mine {

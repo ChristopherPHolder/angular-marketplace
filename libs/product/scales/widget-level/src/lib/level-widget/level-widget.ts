@@ -48,6 +48,11 @@ export class LevelWidget {
     if (named >= 0 || amount === undefined) return named;
     return levels.findLastIndex(({ from }) => (from ?? Infinity) <= amount);
   });
+  /** The number behind the level, where the listing has one. */
+  protected readonly measured = computed(() => {
+    const amount = this.listing.amount(this.options.field);
+    return amount && this.texts.amount(amount.value, amount.unit);
+  });
   protected readonly step = computed(() => this.levels()[this.current()]);
   protected readonly names = computed(() =>
     this.levels().map(({ name }) => this.texts.text(name)),
