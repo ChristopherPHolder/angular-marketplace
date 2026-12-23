@@ -26,6 +26,15 @@ describe(readLayer, () => {
     expect(readLayer(layer)).toEqual({ name: 'Sole Trade' });
   });
 
+  it('keeps the rules of a market when all of them are some', () => {
+    const rules = { 'purchase/contracts': { returnDays: 30 } };
+
+    expect(readLayer({ rules })).toEqual({ rules });
+    expect(
+      readLayer({ rules: { ...rules, 'purchase/checkout': 'none' } }),
+    ).toEqual({});
+  });
+
   it('leaves out a kind of listing nobody can use, and slots that are none', () => {
     const boat = { label: 'Boat', attributes: [] };
     const slots = { main: [{ arrange: 'stack', widgets: [] }] };

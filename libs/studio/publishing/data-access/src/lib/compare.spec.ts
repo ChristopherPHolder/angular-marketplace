@@ -113,6 +113,18 @@ describe(compare, () => {
     expect(changesOf('selling', {}, fees(7))).toHaveLength(2);
   });
 
+  it('says which domain does business differently', () => {
+    expect(
+      changesOf(
+        'rules',
+        { rules: { 'purchase/contracts': { warranty: 12, returns: 14 } } },
+        { rules: { 'purchase/contracts': { warranty: 6, returns: 14 } } },
+      ),
+    ).toEqual([
+      { what: 'The purchase/contracts: Warranty', before: '12', after: '6' },
+    ]);
+  });
+
   const changesOf = (
     section: SectionName,
     before: Partial<MarketConfiguration>,

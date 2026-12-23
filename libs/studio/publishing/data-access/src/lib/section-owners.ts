@@ -23,6 +23,7 @@ export const SECTION_OWNERS: Readonly<Record<SectionName, SectionOwner>> = {
   texts: owner('Texts', 'texts'),
   translations: owner('Translations', 'texts', '/translations'),
   modules: owner('Modules', 'modules'),
+  rules: owner('How it does business', 'modules'),
   catalog: owner('What can be listed', 'catalog'),
   things: owner('What people own', 'catalog'),
   navigation: owner('Menu', 'navigation'),

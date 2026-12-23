@@ -25,6 +25,11 @@ export interface MarketConfiguration {
   readonly translations?: Translations;
   /** Domains this market switched on, such as `purchase/bag`. */
   readonly modules: readonly string[];
+  /**
+   * How a domain does business here, by its name in `modules`, such as how many
+   * days somebody has to send something back. A server reads the same ones.
+   */
+  readonly rules?: Readonly<Record<string, Options>>;
   /** Listing types and what can be said about them. */
   readonly catalog: Readonly<Record<string, ListingType>>;
   /**

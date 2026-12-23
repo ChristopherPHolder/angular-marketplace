@@ -53,6 +53,14 @@ export function compare(
       );
     case 'modules':
       return names([before.modules, after.modules], labelOf);
+    case 'rules':
+      return differentNames([before.rules ?? {}, after.rules ?? {}]).flatMap(
+        (domain) =>
+          namedValues(
+            [before.rules?.[domain] ?? {}, after.rules?.[domain] ?? {}],
+            (rule) => `${labelOf(domain)}: ${toWords(rule)}`,
+          ),
+      );
     case 'navigation':
       return menu([before.navigation, after.navigation]);
     case 'notifications':

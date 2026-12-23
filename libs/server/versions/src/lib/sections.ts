@@ -18,6 +18,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   texts: 'texts',
   translations: 'texts',
   modules: 'modules',
+  rules: 'modules',
   catalog: 'catalog',
   things: 'catalog',
   navigation: 'navigation',
@@ -211,6 +212,8 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   texts: byName(text(2000), 3000),
   translations: byName(byName(text(2000), 3000), 20),
   modules: list(path, 500),
+  // By module. Each domain replaces what makes no sense.
+  rules: byName(options, 500),
   catalog: kinds({ slots }),
   things: kinds({ goesWith: list(path, 60) }),
   navigation: list(menuItem, 30),

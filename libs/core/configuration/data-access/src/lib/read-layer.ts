@@ -26,6 +26,9 @@ const isConsent = (value: unknown) =>
 const isListingType = (value: unknown): value is ListingType =>
   isObject(value) && isText(value['label']) && isList(value['attributes']);
 
+const isRules = (value: unknown) =>
+  isObject(value) && Object.values(value).every(isObject);
+
 /** A kind of something nobody can use must not take the others with it. */
 function readCatalog(catalog: Record<string, unknown>) {
   return Object.fromEntries(
@@ -75,6 +78,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   texts: isObject,
   translations: isObject,
   modules: isList,
+  rules: isRules,
   catalog: isObject,
   things: isObject,
   navigation: isList,
