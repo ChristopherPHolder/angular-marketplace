@@ -3193,13 +3193,14 @@
     {
       "name": "automation",
       "purpose": "Let routine work happen by itself",
+      "server": { "core": ["notifications"] },
       "core": [],
       "domains": [
         {
           "name": "home",
           "pages": ["automation home"],
           "widgets": ["time saved"],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"]
         },
         {
@@ -3207,9 +3208,19 @@
           "pages": ["workflows", "workflow editor", "workflow versions"],
           "widgets": [],
           "uses": [],
-          "entities": ["workflow"],
+          "knows": ["approvals", "decision-tables", "schedules"],
+          "entities": ["workflow", "user"],
           "util": true,
-          "needs": ["forms"]
+          "core": ["session"],
+          "needs": ["api", "forms", "localization", "tables"],
+          "parts": [
+            "workflow list",
+            "start form",
+            "flow canvas",
+            "step card",
+            "flow outline",
+            "publish form"
+          ]
         },
         {
           "name": "templates",
@@ -3231,7 +3242,8 @@
           "widgets": ["my approvals"],
           "uses": ["workflows"],
           "entities": ["workflow", "task"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "schedules",
@@ -3240,16 +3252,18 @@
           "widgets": ["next runs"],
           "uses": ["workflows"],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "decision-tables",
           "later": true,
           "pages": ["decision tables", "decision table editor"],
           "widgets": [],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "connectors",
@@ -3263,9 +3277,10 @@
           "later": true,
           "pages": ["data flows", "data flow editor"],
           "widgets": [],
-          "uses": ["connectors"],
+          "uses": ["connectors", "workflows"],
           "entities": ["workflow", "source-connection"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         },
         {
           "name": "robots",
@@ -3276,9 +3291,10 @@
             "try the assistant"
           ],
           "widgets": [],
-          "uses": [],
+          "uses": ["workflows"],
           "entities": ["workflow"],
-          "util": true
+          "util": true,
+          "needs": ["localization"]
         }
       ],
       "access": "permission",
@@ -4713,7 +4729,6 @@
         "section",
         "layout settings",
         "record heading",
-        "card grid",
         "arrangement",
         "page skeleton",
         "items skeleton",
@@ -5034,6 +5049,7 @@
     "checklist",
     "chip",
     "code-input",
+    "code-view",
     "color-picker",
     "combobox",
     "command-menu",
@@ -5077,6 +5093,7 @@
     "rating",
     "rating-input",
     "resizable-panel",
+    "rule-builder",
     "scale",
     "scheduler",
     "scan-code",
@@ -6158,7 +6175,7 @@
       "purpose": "What the server gives to an area that has routes of its own",
       "forAreas": true,
       "uses": ["http", "session"],
-      "core": ["api", "configuration"]
+      "core": ["api", "configuration", "notifications", "session"]
     },
     {
       "name": "texts",

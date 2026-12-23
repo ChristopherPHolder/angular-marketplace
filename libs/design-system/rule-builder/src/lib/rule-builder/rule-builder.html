@@ -1,0 +1,159 @@
+@if (value().rules.length > 1) {
+  <ds-segmented-control
+    size="small"
+    [label]="texts().match"
+    [value]="value().match"
+    [disabled]="disabled()"
+    (valueChange)="match($event)"
+  >
+    <ds-segmented-option value="all">{{ texts().all }}</ds-segmented-option>
+    <ds-segmented-option value="any">{{ texts().any }}</ds-segmented-option>
+  </ds-segmented-control>
+}
+<ol>
+  @for (line of lines(); track line.index) {
+    <li [class.inner]="line.group">
+      @if (!$first) {
+        <span class="between">{{
+          value().match === 'any' ? texts().or : texts().and
+        }}</span>
+      }
+      @if (line.group) {
+        <ds-rule-builder
+          [value]="line.group"
+          [fields]="fields()"
+          [comparisons]="comparisons()"
+          [texts]="texts()"
+          [label]="texts().group"
+          [depth]="depth() - 1"
+          [most]="most()"
+          [disabled]="disabled()"
+          (valueChange)="replace(line.index, $event)"
+        />
+      } @else if (line.rule) {
+        <select
+          dsSelect
+          class="field"
+          [attr.aria-label]="texts().field"
+          [value]="line.rule.field"
+          [disabled]="disabled()"
+          (valueChange)="setField(line.index, line.rule, $event)"
+        >
+          @if (!line.field) {
+            <option [value]="line.rule.field">{{ line.rule.field }}</option>
+          }
+          @for (group of fieldGroups(); track group.name) {
+            @if (group.name) {
+              <optgroup [label]="group.name">
+                @for (field of group.fields; track field.name) {
+                  <option [value]="field.name">{{ field.label }}</option>
+                }
+              </optgroup>
+            } @else {
+              @for (field of group.fields; track field.name) {
+                <option [value]="field.name">{{ field.label }}</option>
+              }
+            }
+          }
+        </select>
+        <select
+          dsSelect
+          class="comparison"
+          [attr.aria-label]="texts().comparison"
+          [options]="line.comparisons"
+          [value]="line.rule.comparison"
+          [disabled]="disabled() || !line.field"
+          (valueChange)="setComparison(line.index, line.rule, $event)"
+        ></select>
+        @switch (line.takes) {
+          @case ('choice') {
+            <select
+              dsSelect
+              class="value"
+              [attr.aria-label]="texts().value"
+              [options]="line.field?.options ?? []"
+              [value]="line.text"
+              [disabled]="disabled()"
+              (valueChange)="
+                replace(line.index, { ...line.rule, value: $event })
+              "
+            ></select>
+          }
+          @case ('number') {
+            <ds-input-group class="value">
+              <input
+                dsInput
+                type="number"
+                step="any"
+                [attr.aria-label]="texts().value"
+                [value]="line.text"
+                [disabled]="disabled()"
+                (valueChange)="setNumber(line.index, line.rule, $event)"
+              />
+              @if (line.unit) {
+                <span slot="end">{{ line.unit }}</span>
+              }
+            </ds-input-group>
+          }
+          @case (undefined) {}
+          @default {
+            <input
+              dsInput
+              class="value"
+              [attr.type]="line.takes === 'date' ? 'date' : 'text'"
+              [attr.aria-label]="texts().value"
+              [value]="line.text"
+              [disabled]="disabled()"
+              (valueChange)="
+                replace(line.index, { ...line.rule, value: $event })
+              "
+            />
+          }
+        }
+      }
+      <button
+        dsButton
+        type="button"
+        class="remove"
+        variant="ghost"
+        size="small"
+        [iconOnly]="true"
+        [attr.aria-label]="
+          texts().remove + ' ' + (line.group ? texts().group : line.name)
+        "
+        [disabled]="disabled()"
+        (click)="remove(line.index)"
+      >
+        <ds-icon name="close" />
+      </button>
+    </li>
+  } @empty {
+    <li class="none">{{ texts().empty }}</li>
+  }
+</ol>
+<div class="more">
+  <button
+    dsButton
+    type="button"
+    class="add"
+    variant="secondary"
+    size="small"
+    [disabled]="disabled() || isFull() || !fields().length"
+    (click)="add()"
+  >
+    <ds-icon name="plus" />
+    {{ texts().add }}
+  </button>
+  @if (depth() > 1) {
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      [disabled]="disabled() || isFull() || !fields().length"
+      (click)="addGroup()"
+    >
+      {{ texts().addGroup }}
+    </button>
+  }
+</div>

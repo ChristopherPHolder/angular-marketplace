@@ -1,0 +1,8 @@
+<span class="name">
+  <ds-icon name="terminal" [size]="16" />
+  @if (link(); as path) {
+    <a [coreMarketLink]="path">{{ apiRequest() | apiRequestTitle }}</a>
+  } @else {
+    <span>{{ apiRequest() | apiRequestTitle }}</span>
+  }
+</span>

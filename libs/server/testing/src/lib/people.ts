@@ -6,8 +6,9 @@ import { Person } from '@marketplace/server/session';
  * Ada buys, Ben and Cleo sell. Gus sells and pays for ads. Hana may sell, but
  * has no shop yet. The others work for the market: Dora with people, Elif and
  * Finn in the studio, Gita only looks, Hugo has two small desks, Iris the help
- * desk with its logs, and Jonas hands out what has to be approved. Fay is
- * everybody who only tries it: several people share that account.
+ * desk with its logs, Jonas hands out what has to be approved, and Kian looks
+ * after workflows. Fay is everybody who only tries it: several people share
+ * that account.
  */
 export const people = {
   ada: { id: 'demo:ada', name: 'Ada', secret: 'refresh-token' },
@@ -97,6 +98,15 @@ export const people = {
       'marketing.newsletters.view',
     ],
   },
+  kian: {
+    id: 'demo:kian',
+    name: 'Kian',
+    permissions: [
+      'automation.workflows.view',
+      'automation.workflows.manage',
+      'automation.runs.view',
+    ],
+  },
 } satisfies Record<string, Person>;
 
 export type Name = keyof typeof people;
@@ -125,6 +135,8 @@ export function createAccounts(): AuthenticationSource {
       const person = everybody.get(email);
       return person && isRight(person.id, password) ? person : undefined;
     },
+    find: async (id) =>
+      [...everybody.values()].find((person) => person.id === id),
     confirm: async (id, password) => isRight(id, password),
     signOut: async () => undefined,
     accounts: {

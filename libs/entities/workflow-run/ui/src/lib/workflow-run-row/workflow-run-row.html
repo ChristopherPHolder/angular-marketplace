@@ -1,0 +1,36 @@
+<span class="mark icon"><ds-icon name="activity" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{
+      workflowRun() | workflowRunTitle
+    }}</a>
+  } @else {
+    <span>{{ workflowRun() | workflowRunTitle }}</span>
+  }
+  @let aboutNameValue = workflowRun().aboutName;
+  @if (aboutNameValue !== undefined) {
+    <span class="subtitle">{{ aboutNameValue }}</span>
+  }
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Started by' | text }}</dt>
+    <dd>{{ workflowRun().startedBy }}</dd>
+  </div>
+  <div>
+    <dt>{{ 'Started' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="workflowRun().startedAt">{{
+        workflowRun().startedAt | date
+      }}</time>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Version' | text }}</dt>
+    <dd>{{ workflowRun().version | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-workflow-run-label [workflowRun]="workflowRun()" />
+</div>
+<ng-content select="[slot=actions]" />

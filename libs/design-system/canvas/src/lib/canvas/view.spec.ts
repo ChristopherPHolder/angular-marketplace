@@ -2,6 +2,7 @@ import {
   fitView,
   gridGap,
   keepInFrame,
+  readView,
   reveal,
   toContent,
   zoomAround,
@@ -13,6 +14,18 @@ const HALL = { width: 40, height: 10 };
 describe(fitView, () => {
   it('puts everything in the middle, as large as it fits', () => {
     expect(fitView(FRAME, HALL)).toEqual({ zoom: 10, x: 24, y: 74 });
+  });
+});
+
+describe(readView, () => {
+  it('stays small enough for a few things, in the middle', () => {
+    expect(readView(FRAME, HALL, [1, 5])).toEqual({ zoom: 5, x: 124, y: 99 });
+  });
+
+  it('shows the top of what is too long to read at once', () => {
+    const list = { width: 40, height: 900 };
+
+    expect(readView(FRAME, list, [1, 5])).toEqual({ zoom: 1, x: 204, y: 0 });
   });
 });
 

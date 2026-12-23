@@ -28,6 +28,12 @@ export interface AuthenticationSource {
   /** Whether it's still them, before something sensitive. */
   confirm(personId: string, password: string): Promise<boolean>;
   signOut(person: AuthenticatedPerson): Promise<void>;
+  /**
+   * Somebody as they are now, also while they aren't here: for what happens in
+   * their name. `undefined` once they left. A provider that only knows who signs
+   * in has no such thing, and nothing happens in anybody's name.
+   */
+  find?(personId: string): Promise<AuthenticatedPerson | undefined>;
   /** A provider that does this on pages of its own has none. */
   readonly accounts?: AccountSource;
   /** Only where people act for companies. */

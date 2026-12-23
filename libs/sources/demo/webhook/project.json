@@ -1,0 +1,31 @@
+{
+  "name": "sources-demo-webhook",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/sources/demo/webhook/src",
+  "prefix": "source",
+  "projectType": "library",
+  "tags": ["layer:sources", "type:server", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/sources/demo/webhook/ng-package.json",
+        "tsConfig": "libs/sources/demo/webhook/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/sources/demo/webhook/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}

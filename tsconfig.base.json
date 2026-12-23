@@ -120,6 +120,30 @@
       "@marketplace/analytics/widget-performance/feature-shell": [
         "./libs/analytics/widget-performance/feature-shell/src/index.ts"
       ],
+      "@marketplace/automation/approvals/util": [
+        "./libs/automation/approvals/util/src/index.ts"
+      ],
+      "@marketplace/automation/decision-tables/util": [
+        "./libs/automation/decision-tables/util/src/index.ts"
+      ],
+      "@marketplace/automation/schedules/util": [
+        "./libs/automation/schedules/util/src/index.ts"
+      ],
+      "@marketplace/automation/server": [
+        "./libs/automation/server/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/data-access": [
+        "./libs/automation/workflows/data-access/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/testing": [
+        "./libs/automation/workflows/testing/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/ui": [
+        "./libs/automation/workflows/ui/src/index.ts"
+      ],
+      "@marketplace/automation/workflows/util": [
+        "./libs/automation/workflows/util/src/index.ts"
+      ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
       ],
@@ -689,6 +713,9 @@
       "@marketplace/design-system/code-input": [
         "./libs/design-system/code-input/src/index.ts"
       ],
+      "@marketplace/design-system/code-view": [
+        "./libs/design-system/code-view/src/index.ts"
+      ],
       "@marketplace/design-system/color-picker": [
         "./libs/design-system/color-picker/src/index.ts"
       ],
@@ -817,6 +844,9 @@
       ],
       "@marketplace/design-system/resizable-panel": [
         "./libs/design-system/resizable-panel/src/index.ts"
+      ],
+      "@marketplace/design-system/rule-builder": [
+        "./libs/design-system/rule-builder/src/index.ts"
       ],
       "@marketplace/design-system/scale": [
         "./libs/design-system/scale/src/index.ts"
@@ -1142,6 +1172,49 @@
       "@marketplace/entities/address/ui": [
         "./libs/entities/address/ui/src/index.ts"
       ],
+      "@marketplace/entities/api-key/contract": [
+        "./libs/entities/api-key/contract/src/index.ts"
+      ],
+      "@marketplace/entities/api-key/data-access": [
+        "./libs/entities/api-key/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/api-key/model": [
+        "./libs/entities/api-key/model/src/index.ts"
+      ],
+      "@marketplace/entities/api-key/testing": [
+        "./libs/entities/api-key/testing/src/index.ts"
+      ],
+      "@marketplace/entities/api-key/ui": [
+        "./libs/entities/api-key/ui/src/index.ts"
+      ],
+      "@marketplace/entities/api-request/contract": [
+        "./libs/entities/api-request/contract/src/index.ts"
+      ],
+      "@marketplace/entities/api-request/data-access": [
+        "./libs/entities/api-request/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/api-request/model": [
+        "./libs/entities/api-request/model/src/index.ts"
+      ],
+      "@marketplace/entities/api-request/testing": [
+        "./libs/entities/api-request/testing/src/index.ts"
+      ],
+      "@marketplace/entities/api-request/ui": [
+        "./libs/entities/api-request/ui/src/index.ts"
+      ],
+      "@marketplace/entities/app/contract": [
+        "./libs/entities/app/contract/src/index.ts"
+      ],
+      "@marketplace/entities/app/data-access": [
+        "./libs/entities/app/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/app/model": [
+        "./libs/entities/app/model/src/index.ts"
+      ],
+      "@marketplace/entities/app/testing": [
+        "./libs/entities/app/testing/src/index.ts"
+      ],
+      "@marketplace/entities/app/ui": ["./libs/entities/app/ui/src/index.ts"],
       "@marketplace/entities/article/contract": [
         "./libs/entities/article/contract/src/index.ts"
       ],
@@ -1330,6 +1403,21 @@
       ],
       "@marketplace/entities/guide/ui": [
         "./libs/entities/guide/ui/src/index.ts"
+      ],
+      "@marketplace/entities/installed-app/contract": [
+        "./libs/entities/installed-app/contract/src/index.ts"
+      ],
+      "@marketplace/entities/installed-app/data-access": [
+        "./libs/entities/installed-app/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/installed-app/model": [
+        "./libs/entities/installed-app/model/src/index.ts"
+      ],
+      "@marketplace/entities/installed-app/testing": [
+        "./libs/entities/installed-app/testing/src/index.ts"
+      ],
+      "@marketplace/entities/installed-app/ui": [
+        "./libs/entities/installed-app/ui/src/index.ts"
       ],
       "@marketplace/entities/invoice/contract": [
         "./libs/entities/invoice/contract/src/index.ts"
@@ -1738,6 +1826,66 @@
       ],
       "@marketplace/entities/venue/ui": [
         "./libs/entities/venue/ui/src/index.ts"
+      ],
+      "@marketplace/entities/webhook-delivery/contract": [
+        "./libs/entities/webhook-delivery/contract/src/index.ts"
+      ],
+      "@marketplace/entities/webhook-delivery/data-access": [
+        "./libs/entities/webhook-delivery/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/webhook-delivery/model": [
+        "./libs/entities/webhook-delivery/model/src/index.ts"
+      ],
+      "@marketplace/entities/webhook-delivery/testing": [
+        "./libs/entities/webhook-delivery/testing/src/index.ts"
+      ],
+      "@marketplace/entities/webhook-delivery/ui": [
+        "./libs/entities/webhook-delivery/ui/src/index.ts"
+      ],
+      "@marketplace/entities/webhook/contract": [
+        "./libs/entities/webhook/contract/src/index.ts"
+      ],
+      "@marketplace/entities/webhook/data-access": [
+        "./libs/entities/webhook/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/webhook/model": [
+        "./libs/entities/webhook/model/src/index.ts"
+      ],
+      "@marketplace/entities/webhook/testing": [
+        "./libs/entities/webhook/testing/src/index.ts"
+      ],
+      "@marketplace/entities/webhook/ui": [
+        "./libs/entities/webhook/ui/src/index.ts"
+      ],
+      "@marketplace/entities/workflow-run/contract": [
+        "./libs/entities/workflow-run/contract/src/index.ts"
+      ],
+      "@marketplace/entities/workflow-run/data-access": [
+        "./libs/entities/workflow-run/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/workflow-run/model": [
+        "./libs/entities/workflow-run/model/src/index.ts"
+      ],
+      "@marketplace/entities/workflow-run/testing": [
+        "./libs/entities/workflow-run/testing/src/index.ts"
+      ],
+      "@marketplace/entities/workflow-run/ui": [
+        "./libs/entities/workflow-run/ui/src/index.ts"
+      ],
+      "@marketplace/entities/workflow/contract": [
+        "./libs/entities/workflow/contract/src/index.ts"
+      ],
+      "@marketplace/entities/workflow/data-access": [
+        "./libs/entities/workflow/data-access/src/index.ts"
+      ],
+      "@marketplace/entities/workflow/model": [
+        "./libs/entities/workflow/model/src/index.ts"
+      ],
+      "@marketplace/entities/workflow/testing": [
+        "./libs/entities/workflow/testing/src/index.ts"
+      ],
+      "@marketplace/entities/workflow/ui": [
+        "./libs/entities/workflow/ui/src/index.ts"
       ],
       "@marketplace/fields/address": ["./libs/fields/address/src/index.ts"],
       "@marketplace/fields/audio": ["./libs/fields/audio/src/index.ts"],
@@ -3376,6 +3524,13 @@
       "@marketplace/sources/demo/address": [
         "./libs/sources/demo/address/src/index.ts"
       ],
+      "@marketplace/sources/demo/api-key": [
+        "./libs/sources/demo/api-key/src/index.ts"
+      ],
+      "@marketplace/sources/demo/api-request": [
+        "./libs/sources/demo/api-request/src/index.ts"
+      ],
+      "@marketplace/sources/demo/app": ["./libs/sources/demo/app/src/index.ts"],
       "@marketplace/sources/demo/article": [
         "./libs/sources/demo/article/src/index.ts"
       ],
@@ -3418,6 +3573,9 @@
       ],
       "@marketplace/sources/demo/guide": [
         "./libs/sources/demo/guide/src/index.ts"
+      ],
+      "@marketplace/sources/demo/installed-app": [
+        "./libs/sources/demo/installed-app/src/index.ts"
       ],
       "@marketplace/sources/demo/invoice": [
         "./libs/sources/demo/invoice/src/index.ts"
@@ -3514,6 +3672,18 @@
       ],
       "@marketplace/sources/demo/venue": [
         "./libs/sources/demo/venue/src/index.ts"
+      ],
+      "@marketplace/sources/demo/webhook-delivery": [
+        "./libs/sources/demo/webhook-delivery/src/index.ts"
+      ],
+      "@marketplace/sources/demo/webhook": [
+        "./libs/sources/demo/webhook/src/index.ts"
+      ],
+      "@marketplace/sources/demo/workflow-run": [
+        "./libs/sources/demo/workflow-run/src/index.ts"
+      ],
+      "@marketplace/sources/demo/workflow": [
+        "./libs/sources/demo/workflow/src/index.ts"
       ],
       "@marketplace/sources/finance-provider/connection": [
         "./libs/sources/finance-provider/connection/src/index.ts"

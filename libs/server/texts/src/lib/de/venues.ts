@@ -34,7 +34,6 @@ export const venues: Words = {
     'Wähle etwas auf dem Plan aus, um es zu ändern. Mit der Umschalttaste wählst du mehrere.',
   'Close it': 'Schließen',
   'Close this hall?': 'Diesen Saal schließen?',
-  Closer: 'Näher heran',
   'Club night': 'Clubabend',
   Concert: 'Konzert',
   'Concert hall': 'Konzerthaus',
@@ -69,7 +68,6 @@ export const venues: Words = {
   'Everything on the plan': 'Alles auf dem Plan',
   'Far to the side, so a part of the stage is hidden.':
     'Weit an der Seite, ein Teil der Bühne ist verdeckt.',
-  'Farther away': 'Weiter weg',
   Floor: 'Etage',
   Floors: 'Etagen',
   'For a wheelchair': 'Für einen Rollstuhl',

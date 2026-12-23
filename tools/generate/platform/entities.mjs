@@ -116,7 +116,6 @@ export const PLATFORM_ENTITIES = {
       number('runs', 'Runs so far', { ...system, range: [0, 900] }),
       percentage('successRate', 'Went well', { ...system, range: [70, 100] }),
       date('lastRunAt', 'Last run', { ...own, ...past(9) }),
-      date('nextRunAt', 'Next run', { ...own, ...future(7) }),
       date('updatedAt', 'Changed', { ...system, ...past(90) }),
     ],
     statuses: status(
@@ -145,6 +144,7 @@ export const PLATFORM_ENTITIES = {
       text('startedBy', 'Started by', {
         examples: [...TOPICS, 'schedule', 'by-hand'],
       }),
+      reference('startedById', 'By whom', 'user', own),
       ...about,
       items(
         'steps',
@@ -242,7 +242,7 @@ export const PLATFORM_ENTITIES = {
           'Every evening it sends the day to your ledger.',
         ],
       }),
-      picture('logo', 'Logo'),
+      picture('logo', 'Logo', optional),
       pictures('pictures', 'Pictures', { count: 2 }),
       choice('category', 'Category', {
         shipping: 'Shipping',
@@ -479,7 +479,7 @@ export const PLATFORM_ENTITIES = {
     label: 'Request',
     labelMany: 'Requests',
     icon: 'terminal',
-    title: '{method} {path}',
+    title: 'path',
     sort: '-at',
     search: ['path', 'keyName', 'problem'],
     fields: [

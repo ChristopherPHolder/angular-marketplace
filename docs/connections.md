@@ -108,6 +108,11 @@ flowchart LR
   form-answer --> form
   marketing-campaign --> segment
   workflow-run --> workflow
+  installed-app --> app
+  api-key --> app
+  webhook --> app
+  webhook-delivery --> webhook
+  api-request --> api-key
   venue-event --> venue
   season --> venue
   season --> venue-event
@@ -119,7 +124,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 | Entity               | Used by                                                                                                                                |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `user`               | search, selling, insights, account, communication, community, company-site, studio, analytics, operations                              |
+| `user`               | search, selling, insights, account, communication, community, company-site, automation, studio, analytics, operations                  |
 | `address`            | search, listing, purchase, account                                                                                                     |
 | `price`              | discovery, search, listing, purchase, selling, insights, earnings, company-site, studio                                                |
 | `metric`             | insights, analytics                                                                                                                    |
@@ -163,6 +168,11 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `app`                | developers                                                                                                                             |
 | `workflow`           | automation                                                                                                                             |
 | `workflow-run`       | automation                                                                                                                             |
+| `installed-app`      | developers                                                                                                                             |
+| `api-key`            | developers                                                                                                                             |
+| `webhook`            | developers                                                                                                                             |
+| `webhook-delivery`   | developers                                                                                                                             |
+| `api-request`        | developers                                                                                                                             |
 | `venue`              | venues                                                                                                                                 |
 | `venue-event`        | venues                                                                                                                                 |
 | `season`             | venues                                                                                                                                 |
@@ -170,12 +180,12 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 2,347 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 2,385 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          1,317 |
-| `core/session/data-access`              |          1,218 |
+| `core/api/data-access`                  |          1,325 |
+| `core/session/data-access`              |          1,226 |
 | `entities/listing/ui`                   |            612 |
 | `core/reporting/ui`                     |             94 |
 | `entities/order/data-access`            |            177 |

@@ -461,18 +461,18 @@ Build on top of the platform. 4 of its 12 domains are left out, the others exist
 | `sandbox`              | sandbox, test data                      |               |             |
 | `widgets-for-websites` | website widgets, website widget builder |               |             |
 
-Works with entities that don't wait: `app`, `listing`.
+Works with entities that don't wait: `api-key`, `app`, `listing`.
 
 ## Automation
 
 Let routine work happen by itself. 4 of its 10 domains are left out, the others exist.
 
-| Domain            | Pages                                                  | Widgets   | Needs first  |
-| ----------------- | ------------------------------------------------------ | --------- | ------------ |
-| `schedules`       | schedules, schedule editor                             | next runs | `workflows`  |
-| `decision-tables` | decision tables, decision table editor                 |           |              |
-| `data-flows`      | data flows, data flow editor                           |           | `connectors` |
-| `robots`          | assistants at work, assistant setup, try the assistant |           |              |
+| Domain            | Pages                                                  | Widgets   | Needs first               |
+| ----------------- | ------------------------------------------------------ | --------- | ------------------------- |
+| `schedules`       | schedules, schedule editor                             | next runs | `workflows`               |
+| `decision-tables` | decision tables, decision table editor                 |           | `workflows`               |
+| `data-flows`      | data flows, data flow editor                           |           | `connectors`, `workflows` |
+| `robots`          | assistants at work, assistant setup, try the assistant |           | `workflows`               |
 
 Works with entities that don't wait: `workflow`, `source-connection`.
 

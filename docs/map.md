@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 44 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 49 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 34 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -56,36 +56,36 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        51 |         99 |
 | [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
-| [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        36 |         63 |
+| [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |         69 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        48 |         90 |
 | [`studio`](#studio)                                         | Running a market     |      21 |      52 |      19 |       142 |        265 |
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        79 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
-| [Entities](connections.md#entities)                         |                      |      48 |         |         |       238 |        187 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       109 |            |
-| [Core](core.md)                                             |                      |      37 |         |         |       125 |        123 |
+| [Entities](connections.md#entities)                         |                      |      53 |         |         |       263 |        207 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       114 |            |
+| [Core](core.md)                                             |                      |      37 |         |         |       125 |        122 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
-| Design system                                               |                      |         |         |         |        91 |        273 |
+| Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |        26 |            |
-| **Total**                                                   |                      | **405** | **471** | **414** | **2,347** |  **3,496** |
+| Server                                                      |                      |         |         |         |        27 |            |
+| **Total**                                                   |                      | **410** | **471** | **414** | **2,385** |  **3,527** |
 
-These libraries import each other 29,567 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,050 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       449 | A page opened by a route, or a few that always change together                   |
 | `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       302 | Presentational components                                                        |
-| `data-access` |       318 | State and API calls                                                              |
-| `testing`     |       311 | Fakes and sample data for the tests of other libraries                           |
+| `ui`          |       310 | Presentational components                                                        |
+| `data-access` |       323 | State and API calls                                                              |
+| `testing`     |       316 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       128 | Types and plain functions                                                        |
-| `server`      |       134 | Runs on the server only: its own parts, what an area does there, and the sources |
-| `contract`    |        53 | What the app needs from a source, as an interface                                |
+| `util`        |       137 | Types and plain functions                                                        |
+| `server`      |       140 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`    |        58 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 

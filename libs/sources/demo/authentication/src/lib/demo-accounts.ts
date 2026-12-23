@@ -36,8 +36,8 @@ export class DemoAccounts implements AccountSource {
     return known && { ...known, isShared: true };
   }
 
-  has(personId: string): boolean {
-    return [...this.opened.values()].some(({ id }) => id === personId);
+  byId(personId: string): DemoPerson | undefined {
+    return [...this.opened.values()].find(({ id }) => id === personId);
   }
 
   /** Any password will do, until somebody chooses one. */
@@ -74,7 +74,7 @@ export class DemoAccounts implements AccountSource {
 
   /** Nobody can take the people of the demo away from everybody else. */
   async changePassword(personId: string, password: string): Promise<void> {
-    if (!this.has(personId)) return;
+    if (!this.byId(personId)) return;
     this.passwords.set(personId, await hashOf(personId, password));
   }
 

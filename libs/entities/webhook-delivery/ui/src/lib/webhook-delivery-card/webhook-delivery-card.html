@@ -1,0 +1,27 @@
+<ds-card>
+  <div slot="header" class="head">
+    <span class="mark icon"><ds-icon name="send" [size]="24" /></span>
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{
+          webhookDelivery() | webhookDeliveryTitle
+        }}</a>
+      } @else {
+        <span>{{ webhookDelivery() | webhookDeliveryTitle }}</span>
+      }
+      <span class="subtitle">{{ webhookDelivery().webhookName }}</span>
+    </div>
+    <entity-webhook-delivery-label [webhookDelivery]="webhookDelivery()" />
+  </div>
+  <entity-webhook-delivery-highlight [webhookDelivery]="webhookDelivery()" />
+
+  <div slot="footer" class="foot">
+    <span class="moment"
+      >{{ 'Made' | text }}
+      <time [attr.datetime]="webhookDelivery().createdAt">{{
+        webhookDelivery().createdAt | date
+      }}</time></span
+    >
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

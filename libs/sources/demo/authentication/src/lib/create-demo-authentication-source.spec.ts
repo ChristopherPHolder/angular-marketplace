@@ -65,6 +65,17 @@ describe(createDemoAuthenticationSource, () => {
     ).toMatchObject({ name: 'Ada Field', isShared: true });
   });
 
+  it('finds people while they are away, with what they may do', async () => {
+    const source = setup();
+
+    expect(await source.find('demo:27')).toMatchObject({
+      name: 'Tarek Moss',
+      permissions: expect.arrayContaining(['automation.workflows.manage']),
+    });
+    expect(await source.find('demo:4')).toMatchObject({ permissions: [] });
+    expect(await source.find('demo:999')).toBeUndefined();
+  });
+
   it('opens an account once the address is proven', async () => {
     const source = setup();
     const mail = 'rune.hale@mail.invalid';

@@ -10,6 +10,5 @@ export * from './lib/page-section/page-section';
 export * from './lib/page-sections/page-sections';
 export * from './lib/with-summary/with-summary';
 export * from './lib/arrangement/arrangement';
-export * from './lib/card-grid/card-grid';
 export * from './lib/each/each';
 export * from './lib/record-heading/record-heading';

@@ -1,6 +1,8 @@
 import { FastifyInstance, FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { ListRequest } from '@marketplace/core/api/util';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import { NewNotification } from '@marketplace/core/notifications/util';
+import { SessionUser } from '@marketplace/core/session/util';
 import { Body } from '@marketplace/server/http';
 import { Visitor } from '@marketplace/server/session';
 
@@ -20,10 +22,18 @@ export interface MarketItems {
   /** Fails with a 404 if it doesn't exist. */
   findOne(kind: string, id: string): Promise<MarketItem>;
   /**
-   * For what a browser can't make itself, such as an offer with a price we
-   * worked out. Whoever is asking has to stand in it.
+   * Makes something, as if this person had done it on a page: it is in the
+   * history, and whoever it concerns hears about it. Whether they may is up to
+   * the caller.
    */
-  create(kind: string, draft: Body): Promise<MarketItem>;
+  create(kind: string, draft: Body, by: Visitor): Promise<MarketItem>;
+  /** The same for a change. Fails with a 404 if it doesn't exist. */
+  change(
+    kind: string,
+    id: string,
+    changes: Body,
+    by: Visitor,
+  ): Promise<MarketItem>;
   /**
    * Whoever keeps this kind of thing, for what only they can do in one step, such
    * as holding seats: `service<PlaceDesk>('ticket')`. Missing when nobody does.
@@ -31,17 +41,54 @@ export interface MarketItems {
   service<Contract>(kind: string): Contract | undefined;
 }
 
+/** Those who can sign in to the market, also while they aren't here. */
+export interface MarketPeople {
+  /**
+   * With what they may do right now, so ask again each time something happens in
+   * their name. `undefined` once they left, or when nobody can say.
+   */
+  find(personId: string): Promise<MarketPerson | undefined>;
+  /** At once, or by email if they aren't looking. */
+  tell(personId: string, notification: NewNotification): Promise<void>;
+}
+
+/** Without anything their identity provider gave us to keep. */
+export type MarketPerson = SessionUser & Pick<Visitor, 'sellerId'>;
+
 /** The market a request is about, as far as an area needs it. */
 export interface AreaMarket {
   readonly configuration: MarketConfiguration;
   readonly data: MarketItems;
+  readonly people: MarketPeople;
   /** For what staff do that isn't a change of an entity. */
   readonly audit: { add(visitor: Visitor, did: string, toWhat: string): void };
 }
 
+/** Something was made or changed, by somebody on a page, an area or by itself. */
+export interface MarketChange {
+  readonly kind: string;
+  readonly item: MarketItem;
+  /** Nothing, when it is new. */
+  readonly before?: MarketItem;
+  readonly by: Visitor;
+}
+
+export type ChangeListener = (
+  change: MarketChange,
+  market: AreaMarket,
+) => void | Promise<void>;
+
 export interface AreaPluginOptions {
   /** The same object for every request to a market, so it can be a key. */
   readonly marketOf: (request: FastifyRequest) => AreaMarket;
+  /** Every market there is right now, for what happens without a request. */
+  readonly markets: () => readonly AreaMarket[];
+  /**
+   * Hears about every change in every market, after it was stored. Nobody waits
+   * for the listener, and nothing breaks when it fails. What it changes itself
+   * is heard as well, so it needs an end: after a few in a row nobody hears it.
+   */
+  readonly listen: (listener: ChangeListener) => void;
 }
 
 /** The routes of an area, in its own library `<area>/server`. */

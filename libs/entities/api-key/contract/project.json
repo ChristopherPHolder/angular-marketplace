@@ -1,0 +1,25 @@
+{
+  "name": "entities-api-key-contract",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/entities/api-key/contract/src",
+  "prefix": "entity",
+  "projectType": "library",
+  "tags": ["layer:entities", "type:contract", "origin:generated"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/entities/api-key/contract/ng-package.json",
+        "tsConfig": "libs/entities/api-key/contract/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/entities/api-key/contract/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}

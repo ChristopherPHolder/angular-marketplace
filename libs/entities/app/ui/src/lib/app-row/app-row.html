@@ -1,0 +1,43 @@
+<ds-avatar
+  class="mark"
+  [name]="app() | appTitle"
+  [image]="app().logo?.src ?? ''"
+  size="medium"
+  shape="square"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ app() | appTitle }}</a>
+  } @else {
+    <span>{{ app() | appTitle }}</span>
+  }
+  <span class="subtitle">{{ app().developerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="categoryOption().tone">{{
+        categoryOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Price' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="pricingOption().tone">{{
+        pricingOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Installed by' | text }}</dt>
+    <dd>{{ app().installs | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  @if (app().status !== 'live') {
+    <entity-app-label [app]="app()" />
+  }
+</div>
+<ng-content select="[slot=actions]" />

@@ -52,6 +52,26 @@ const SELLING = [
   'advertising.reports',
 ];
 const STAFF = [
+  'staff.today',
+  'staff.shifts',
+  'staff.swaps',
+  'staff.time-clock',
+  'staff.absences',
+  'staff.training',
+  'staff.tasks',
+  'staff.handbook',
+  'staff.colleagues',
+  'staff.first-days',
+  'automation.home',
+  'automation.workflows',
+  'automation.templates',
+  'automation.runs',
+  'automation.approvals',
+  'automation.schedules',
+  'automation.decision-tables',
+  'automation.connectors',
+  'automation.data-flows',
+  'automation.robots',
   'learning.course-editor',
   'learning.groups',
   'live.planning',
@@ -155,3 +175,9 @@ export const ACCOUNTS: readonly WorldAccount[] = [
     organization: 'The marketplace',
   },
 ];
+
+/** They work with Noor: somebody has to approve what Noor may not, or stand in. */
+export const COLLEAGUES: readonly WorldAccount[] = [
+  ['demo:27', 'Tarek Moss', 'tarek.moss@mail.invalid'],
+  ['demo:54', 'Ines Quill', 'ines.quill@mail.invalid'],
+].map(([id, name, email]) => ({ ...ACCOUNTS[2], id, name, email }));

@@ -22,6 +22,7 @@ import {
   fitView,
   gridGap,
   keepInFrame,
+  readView,
   reveal,
   toContent,
   zoomAround,
@@ -91,6 +92,11 @@ export class Canvas {
   readonly zoom = model<number>();
   readonly minZoom = input<number>();
   readonly maxZoom = input<number>();
+  /**
+   * The zoom to start with stays between these two, so that words can be read.
+   * Without it, all of the content is in view.
+   */
+  readonly readable = input<readonly [least: number, most: number]>();
   /** Between the lines behind the content, in its units. No lines without it. */
   readonly grid = input(0);
   /** Lines that things stop at while they are dragged. */
@@ -115,9 +121,12 @@ export class Canvas {
   readonly view = computed((): View => {
     const zoom = this.zoom();
     if (zoom !== undefined) return { zoom, ...this.corner() };
-    return this.frame().width
-      ? fitView(this.frame(), this.content())
-      : { zoom: 1, x: 0, y: 0 };
+    const frame = this.frame();
+    const readable = this.readable();
+    if (!frame.width) return { zoom: 1, x: 0, y: 0 };
+    return readable
+      ? readView(frame, this.content(), readable)
+      : fitView(frame, this.content());
   });
   protected readonly transform = computed(() => {
     const { zoom, x, y } = this.view();

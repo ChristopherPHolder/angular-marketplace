@@ -50,7 +50,12 @@ const NAMES = [
   'reference',
 ];
 /** They change with everything else and say nothing, or are a history themselves. */
-const LEFT_OUT = ['updatedAt', 'lastSeenAt', 'messages'];
+const LEFT_OUT = [
+  ...['updatedAt', 'lastSeenAt', 'messages'],
+  ...['runs', 'successRate', 'lastRunAt'],
+];
+/** Each of them says itself what happened when, step by step. */
+const OWN_HISTORY = ['workflow-run'];
 /** Enough for a long demo, and nobody can fill it up. */
 const MOST = 5000;
 
@@ -70,6 +75,7 @@ export class History {
   }
 
   created(happened: Happened): void {
+    if (OWN_HISTORY.includes(happened.kind)) return;
     this.keep('created', happened, {});
   }
 
@@ -78,6 +84,7 @@ export class History {
   }
 
   changed(happened: Happened, before: Item): void {
+    if (OWN_HISTORY.includes(happened.kind)) return;
     const changes = changesBetween(before, happened.item);
     if (changes.length) this.keep('changed', happened, { changes });
   }

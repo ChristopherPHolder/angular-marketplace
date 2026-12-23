@@ -18,6 +18,8 @@ import { selling } from './selling';
 import { services } from './services';
 import { shared } from './shared';
 import { venues } from './venues';
+import { automation } from './automation';
+import { developers } from './developers';
 
 /** By area, so that several people can add words at the same time. */
 export const de = {
@@ -41,4 +43,6 @@ export const de = {
   venues,
   content,
   companySite,
+  automation,
+  developers,
 };

@@ -1,0 +1,179 @@
+:host {
+  /* From the theme, so code belongs to the page around it in every market, light or dark. */
+  --_string: color-mix(in oklab, var(--color-success) 75%, var(--color-text));
+  --_number: color-mix(in oklab, var(--color-warning) 60%, var(--color-text));
+  --_keyword: color-mix(in oklab, var(--color-danger) 70%, var(--color-text));
+  --_name: color-mix(in oklab, var(--color-primary) 80%, var(--color-text));
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  min-height: 40px;
+  padding-inline: calc(var(--space) * 3) calc(var(--space) * 1);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.copy {
+  flex: none;
+  min-height: 32px;
+  padding-inline: calc(var(--space) * 2);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding-block: calc(var(--space) * 2);
+  font:
+    0.8125rem / 1.65 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  tab-size: 2;
+}
+
+pre.wraps {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* One line. Whatever breaks starts below the code, not below the number. */
+.line {
+  position: relative;
+  display: block;
+  padding-inline: calc(var(--space) * 6) calc(var(--space) * 3);
+}
+
+.numbers .line {
+  padding-inline-start: calc(var(--_digits) * 1ch + var(--space) * 10);
+}
+
+.numbers .line::before {
+  content: attr(data-number);
+  position: absolute;
+  inset-inline-start: calc(var(--space) * 3);
+  width: calc(var(--_digits) * 1ch);
+  color: var(--color-text-muted);
+  text-align: end;
+}
+
+.marked {
+  background: color-mix(in srgb, var(--color-warning) 18%, transparent);
+}
+
+.fold {
+  position: absolute;
+  inset-inline-start: calc(var(--space) * 1);
+  display: grid;
+  place-items: center;
+  width: calc(var(--space) * 5);
+  height: 1.65em;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.numbers .fold {
+  inset-inline-start: calc(var(--_digits) * 1ch + var(--space) * 4);
+}
+
+svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--motion);
+}
+
+[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+
+.more {
+  padding-inline: 0.5ch;
+  color: var(--color-text-muted);
+}
+
+.comment {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.string {
+  color: var(--_string);
+}
+
+.number {
+  color: var(--_number);
+}
+
+.keyword {
+  color: var(--_keyword);
+}
+
+.name {
+  color: var(--_name);
+}
+
+.mark {
+  color: var(--color-text-muted);
+}
+
+@media (pointer: coarse) {
+  .copy {
+    min-height: 44px;
+  }
+
+  /* The line stays as tall as it is; the finger gets more to hit. */
+  .fold::after {
+    content: '';
+    position: absolute;
+    inset: -10px -8px;
+  }
+}

@@ -1793,7 +1793,7 @@ export const domains: readonly Domain[] = [
     view: 'automation.home.view',
     manage: 'automation.home.manage',
     isAlwaysOn: false,
-    uses: [],
+    uses: ['automation/workflows'],
     pages: ['automation-home'],
   },
   {

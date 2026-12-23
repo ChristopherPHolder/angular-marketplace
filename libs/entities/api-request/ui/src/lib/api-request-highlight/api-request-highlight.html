@@ -1,0 +1,8 @@
+<div class="highlight">
+  <span class="line">
+    <strong class="figure">{{ apiRequest().statusCode }}</strong>
+    <span class="muted">{{
+      apiRequest().milliseconds | number: { style: 'unit', unit: 'millisecond' }
+    }}</span>
+  </span>
+</div>

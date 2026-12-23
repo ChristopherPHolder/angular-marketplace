@@ -8,12 +8,11 @@ import {
   RecommendationsStore,
   SeenListings,
 } from '@marketplace/discovery/recommendations/data-access';
-import { RecentlyViewedCarousel } from '../recently-viewed-carousel/recently-viewed-carousel';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import {
   RecentlyViewedOptions,
   readRecentlyViewedOptions,
 } from '../recently-viewed-options';
-import { RecentlyViewedRows } from '../recently-viewed-rows/recently-viewed-rows';
 
 /** What somebody looked at before, in case it was the right one after all. */
 @Component({
@@ -21,12 +20,35 @@ import { RecentlyViewedRows } from '../recently-viewed-rows/recently-viewed-rows
   imports: [
     EmptyState,
     ErrorMessage,
+    ListingCollection,
     LoadingState,
-    RecentlyViewedCarousel,
-    RecentlyViewedRows,
     TextPipe,
   ],
-  templateUrl: './recently-viewed-widget.html',
+  template: `@if (listings.hasValue()) {
+      @if (!shown().length) {
+        <ds-empty-state
+          [heading]="'What you open shows up here' | text"
+          [level]="3"
+        />
+      } @else {
+        @if (!label) {
+          <h2>{{ options.title | text }}</h2>
+        }
+        <entity-listing-collection
+          [like]="like"
+          [label]="options.title | text"
+          link="listing/details"
+          [listings]="shown()"
+        />
+      }
+    } @else if (listings.error()) {
+      <core-error-message
+        message="We couldn’t load the listings"
+        (retry)="listings.reload()"
+      />
+    } @else {
+      <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+    }`,
   styles: `
     :host {
       display: block;
@@ -59,4 +81,5 @@ export class RecentlyViewedWidget {
       .filter(({ id }) => id !== this.listingId)
       .slice(0, this.options.count),
   );
+  protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
 }

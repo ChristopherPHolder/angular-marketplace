@@ -1,0 +1,35 @@
+<span class="mark icon"><ds-icon name="workflow" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ workflow() | workflowTitle }}</a>
+  } @else {
+    <span>{{ workflow() | workflowTitle }}</span>
+  }
+  <span class="subtitle">{{ workflow().ownerName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Kind' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="kindOption().tone">{{
+        kindOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Team' | text }}</dt>
+    <dd>
+      <ds-badge size="small" [tone]="teamOption().tone">{{
+        teamOption().label | text
+      }}</ds-badge>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Runs so far' | text }}</dt>
+    <dd>{{ workflow().runs | number }}</dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-workflow-label [workflow]="workflow()" />
+</div>
+<ng-content select="[slot=actions]" />

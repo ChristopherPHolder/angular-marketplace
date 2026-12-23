@@ -1,0 +1,10 @@
+<div class="highlight">
+  @if (step(); as current) {
+    <span class="line"
+      ><ds-icon name="activity" [size]="18" /> {{ current.name }}</span
+    >
+  }
+  <span class="line muted">{{
+    '{count} steps so far' | text: { count: workflowRun().steps.length }
+  }}</span>
+</div>

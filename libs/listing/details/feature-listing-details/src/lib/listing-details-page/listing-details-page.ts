@@ -3,12 +3,7 @@ import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { ActionParams } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -24,8 +19,8 @@ import {
   listingTitle,
 } from '@marketplace/entities/listing/model';
 import {
+  ListingCollection,
   ListingLabel,
-  ListingMinimalCard,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
@@ -68,12 +63,11 @@ const ACTIONS: readonly MenuAction[] = [
   selector: 'listing-listing-details-page',
   imports: [
     ActionsMenu,
-    CardGrid,
+    ListingCollection,
     ListingDetailsPageFacts,
     ListingDetailsPageMedia,
     ListingDetailsPageStory,
     ListingLabel,
-    ListingMinimalCard,
     ListingTitlePipe,
     LoadFailure,
     LoadingState,

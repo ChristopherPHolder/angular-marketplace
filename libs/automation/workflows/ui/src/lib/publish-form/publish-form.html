@@ -1,0 +1,60 @@
+@if (problem(); as text) {
+  <ds-alert tone="danger">{{ text | text }}</ds-alert>
+}
+@if (errors().length) {
+  <h3>{{ 'Correct this first' | text }}</h3>
+  <ul class="errors">
+    @for (one of errors(); track $index) {
+      <li>
+        <ds-icon name="warning" [size]="18" />
+        @if (one.stepId; as step) {
+          <button type="button" (click)="shown.emit(step)">
+            {{ one | phrase }}
+          </button>
+        } @else {
+          {{ one | phrase }}
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <form (submit)="publish($event)">
+    <p>
+      {{
+        'This becomes version {number}. It counts from now on, and what already started still ends the old way.'
+          | text: { number: version() }
+      }}
+    </p>
+    <ds-form-field
+      [label]="'What is different' | text"
+      [help]="'For whoever wonders about it later.' | text"
+    >
+      <input dsInput maxlength="200" [(value)]="note" />
+    </ds-form-field>
+    <button
+      dsButton
+      type="submit"
+      [disabled]="!canPublish()"
+      [loading]="busy()"
+    >
+      {{ 'Publish' | text }}
+    </button>
+  </form>
+}
+@if (hints().length) {
+  <h3>{{ 'Good to know' | text }}</h3>
+  <ul>
+    @for (one of hints(); track $index) {
+      <li>
+        <ds-icon name="info" [size]="18" />
+        @if (one.stepId; as step) {
+          <button type="button" (click)="shown.emit(step)">
+            {{ one | phrase }}
+          </button>
+        } @else {
+          {{ one | phrase }}
+        }
+      </li>
+    }
+  </ul>
+}

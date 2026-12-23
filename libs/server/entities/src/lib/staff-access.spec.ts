@@ -2,6 +2,8 @@
 import { articleMother } from '@marketplace/entities/article/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
+import { workflowMother } from '@marketplace/entities/workflow/testing';
+import { workflowRunMother } from '@marketplace/entities/workflow-run/testing';
 import { userMother } from '@marketplace/entities/user/testing';
 import { Name, createMarketServer } from '@marketplace/server/testing';
 import { entityRoutes } from './entity-routes';
@@ -28,6 +30,8 @@ const article = articleMother.build({
   title: 'The pier is open',
   changes: { title: 'The pier is closed', summary: '', body: [] },
 });
+const workflow = workflowMother.build({ id: 'demo:1', version: 1 });
+const run = workflowRunMother.build({ id: 'demo:1', status: 'failed' });
 
 describe('what staff may see and change', () => {
   it('shows a list to whoever may look, and nothing to others', async () => {
@@ -96,6 +100,43 @@ describe('what staff may see and change', () => {
     );
   });
 
+  it('lets nobody write what the server keeps count of', async () => {
+    const url = `${MARKET}/workflows/demo:1`;
+
+    const changed = await put('kian', url, { name: 'Better', version: 9 });
+
+    expect(changed.json()).toMatchObject({ name: 'Better', version: 1 });
+  });
+
+  it('lets nobody put somebody else in charge of a workflow', async () => {
+    const url = `${MARKET}/workflows/demo:1`;
+    const { ownerId } = (await get('kian', url)).json();
+
+    const changed = await put('kian', url, { ownerId: 'demo:dora' });
+    const kian = await (await server()).signedIn('kian');
+    const made = await kian.post(`${MARKET}/workflows`, {
+      name: 'New',
+      ownerId: 'demo:dora',
+    });
+
+    expect(changed.json().ownerId).toBe(ownerId);
+    expect(made.json().ownerId).toBe('demo:kian');
+  });
+
+  it('shows workflows only to whoever works with them', async () => {
+    expect((await get('gita', `${MARKET}/workflows`)).statusCode).toBe(403);
+    expect((await get('gita', `${MARKET}/workflow-runs`)).statusCode).toBe(403);
+  });
+
+  it('lets nobody rewrite what a workflow did', async () => {
+    const url = `${MARKET}/workflow-runs/demo:1`;
+
+    const changed = await put('kian', url, { status: 'done' });
+
+    expect((await get('kian', url)).json().status).toBe('failed');
+    expect(changed.statusCode).toBe(403);
+  });
+
   const server = () =>
     createMarketServer((app) => app.register(entityRoutes), {
       items: {
@@ -105,6 +146,8 @@ describe('what staff may see and change', () => {
         payment: [payment],
         user: [user, hugo],
         order: [],
+        workflow: [workflow],
+        'workflow-run': [run],
       },
     });
   const get = async (name: Name, url: string) =>

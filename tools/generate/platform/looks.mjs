@@ -92,7 +92,7 @@ ${badges('$.topics')}`,
     highlight: {
       template: `<span class="line muted">{{ '{count} attempts' | text: { count: $.attempts.length } }}</span>
 @if ($.nextAttemptAt; as at) {
-  <span class="line"><ds-icon name="clock" [size]="18" /> {{ 'Again on {day}' | text: { day: (at | date: { hour: '2-digit', minute: '2-digit' }) } }}</span>
+  <span class="line"><ds-icon name="clock" [size]="18" /> {{ 'Again on {day}' | text: { day: (at | date) } }}</span>
 }`,
     },
   },
