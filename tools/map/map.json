@@ -670,7 +670,8 @@
           "widgets": ["reputation score"],
           "uses": [],
           "entities": ["review", "seller"],
-          "util": true
+          "util": true,
+          "needs": ["charts", "localization", "permissions", "tables"]
         },
         {
           "name": "shipping",
