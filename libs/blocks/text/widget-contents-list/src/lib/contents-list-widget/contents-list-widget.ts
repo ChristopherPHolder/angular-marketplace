@@ -17,7 +17,12 @@ import {
     <ol>
       @for (one of options.headings; track $index) {
         <li>
-          <a [routerLink]="[]" [fragment]="partOf(one)">{{ one | text }}</a>
+          <a
+            [routerLink]="[]"
+            [fragment]="partOf(one)"
+            queryParamsHandling="preserve"
+            >{{ one | text }}</a
+          >
         </li>
       }
     </ol>
