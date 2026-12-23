@@ -1149,6 +1149,7 @@ export const shared: Words = {
   'We couldn’t load this list': 'No pudimos cargar esta lista',
   'We couldn’t load this listing': 'No hemos podido cargar este anuncio',
   'We couldn’t load this page': 'No pudimos cargar esta página',
+  'We couldn’t load what happened': 'No hemos podido cargar lo que ha pasado',
   'We couldn’t load what is there now': 'No pudimos cargar lo que hay ahora',
   'We couldn’t search just now': 'Ahora no pudimos buscar',
   'We count which pages and buttons are used, so we know what to make better. Nobody’s name is in it.':

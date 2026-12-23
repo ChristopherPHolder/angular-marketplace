@@ -1158,6 +1158,7 @@ export const shared: Words = {
   'We couldn’t load this list': 'Diese Liste ließ sich nicht laden',
   'We couldn’t load this listing': 'Wir konnten dieses Angebot nicht laden',
   'We couldn’t load this page': 'Diese Seite ließ sich nicht laden',
+  'We couldn’t load what happened': 'Wir konnten nicht laden, was passiert ist',
   'We couldn’t load what is there now':
     'Was jetzt da ist, ließ sich nicht laden',
   'We couldn’t search just now': 'Die Suche hat gerade nicht geklappt',
