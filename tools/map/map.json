@@ -1435,6 +1435,7 @@
           "pages": [],
           "uses": [],
           "entities": ["campaign", "listing"],
+          "needs": ["storage"],
           "parts": ["ad label"],
           "widgets": [
             "display ad",

@@ -37,6 +37,124 @@ const create = (
   }`;
 
 export const SPECIAL_STORES = {
+  'blocks/ads': () => [
+    plain(
+      'AdsStore',
+      `/** One campaign that is running, and what of it is still for sale. */
+export interface Ad {
+  readonly campaign: Campaign;
+  /** Never empty: an ad for something that is gone is no use to anybody. */
+  readonly listings: readonly Listing[];
+}
+
+export interface AdRequest {
+  readonly placement: CampaignPlacement;
+  /** From 1. Two ads on a page have different ones. */
+  readonly position: number;
+  /** Only campaigns with something that has a video. */
+  readonly isFilmed?: boolean;
+}
+
+/** More campaigns than this for one place are left out. */
+const MOST = 12;
+
+/** Finds the campaigns that are running. */
+@Service()
+export class AdsStore {
+  private readonly campaigns = inject(CampaignRepository);
+  private readonly listings = inject(ListingRepository);
+  private readonly market = inject(MarketStore);
+
+  /** \`null\` when nobody advertises there. Call it where \`inject()\` works. */
+  ad(request: AdRequest): ResourceRef<Ad | null | undefined> {
+    const { placement, position, isFilmed = false } = request;
+    const { market } = this.market.configuration();
+    return resource({
+      // One request for both, so the page the server sent has everything in it.
+      id: \`ad:\${market}:\${placement}:\${position}:\${isFilmed}\`,
+      loader: async () => {
+        const ads = await this.running(placement);
+        const fitting = ads.filter(({ listings }) => !isFilmed || listings.some(({ videoAddress }) => videoAddress));
+        return fitting[position - 1] ?? null;
+      },
+    });
+  }
+
+  private async running(placement: CampaignPlacement): Promise<readonly Ad[]> {
+    const { items } = await this.campaigns.list({
+      filters: { status: 'running', placement },
+      sort: '-startsAt',
+      pageSize: MOST,
+    });
+    const ids = [...new Set(items.flatMap(({ listingIds }) => listingIds))];
+    const listings = ids.length ? await this.listings.find(ids) : [];
+    const live = listings.filter(({ status }) => status === 'live');
+    return items
+      .map((campaign) => ({ campaign, listings: live.filter(({ id }) => campaign.listingIds.includes(id)) }))
+      .filter((ad) => ad.listings.length);
+  }
+}
+`,
+    ),
+    spec(
+      'AdsStore',
+      `describe(AdsStore, () => {
+  const [first, second] = campaignMother.list(2, { status: 'running', placement: 'home', startsAt: '2026-03-01T09:00:00Z' });
+
+  it('shows what is running at that place, one after the other', async () => {
+    const adAt = createStore([{ ...first, status: 'paused' }, second, { ...first, id: 'demo:9', placement: 'email' }]);
+
+    await expect.poll(() => adAt(1)?.campaign.name).toBe(second.name);
+    await expect.poll(() => adAt(2)).toBeNull();
+  });
+
+  it('leaves out what is sold, and campaigns with nothing left', async () => {
+    const [sold, live] = listingMother.list(2);
+    const adAt = createStore(
+      [
+        { ...first, listingIds: [sold.id] },
+        { ...second, listingIds: [sold.id, live.id] },
+      ],
+      [{ ...sold, status: 'sold' }, { ...live, status: 'live' }],
+    );
+
+    await expect.poll(() => adAt(1)?.listings.map(({ id }) => id)).toEqual([live.id]);
+    await expect.poll(() => adAt(2)).toBeNull();
+  });
+
+  it('finds the first one with a video', async () => {
+    const [still, filmed] = listingMother.list(2, { status: 'live', videoAddress: undefined });
+    const adAt = createStore(
+      [
+        { ...first, listingIds: [still.id] },
+        { ...second, listingIds: [filmed.id] },
+      ],
+      [still, { ...filmed, videoAddress: '/demo/tour.mp4' }],
+    );
+
+    await expect.poll(() => adAt(1, true)?.campaign.name).toBe(second.name);
+  });
+
+  /** @returns what is shown at a position */
+  function createStore(campaigns: readonly Campaign[], listings = listingMother.list(5, { status: 'live' })) {
+    TestBed.configureTestingModule({
+      providers: [provideMarket({ market: 'wheels' }), provideCampaignRepositoryFake(), provideListingRepositoryFake()],
+    });
+    TestBed.inject(CampaignRepositoryFake).setCampaigns(campaigns);
+    TestBed.inject(ListingRepositoryFake).setListings(listings);
+    const store = TestBed.inject(AdsStore);
+    const ads = new Map<string, ResourceRef<Ad | null | undefined>>();
+    return (position: number, isFilmed = false) => {
+      const key = \`\${position} \${isFilmed}\`;
+      const ad = ads.get(key) ?? TestBed.runInInjectionContext(() => store.ad({ placement: 'home', position, isFilmed }));
+      ads.set(key, ad);
+      return ad.value();
+    };
+  }
+});
+`,
+    ),
+  ],
   'purchase/bag': () => [
     plain(
       'bag-line',

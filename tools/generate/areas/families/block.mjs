@@ -98,6 +98,8 @@ function partsOf(at) {
       }`,
     offer: (one) => `<${start}-offer [promotion]="${one}" />`,
     code: (code) => `<${start}-code [code]="${code}" />`,
+    /** That it is an ad, and who paid. */
+    adLabel: (campaign) => `<${start}-ad-label [campaign]="${campaign}" />`,
     /** Whether one can go there right now. */
     openNow: (store) => `<${start}-open-now [store]="${store}" />`,
     /** Its week, and the closed days to come. */
