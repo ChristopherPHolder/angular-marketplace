@@ -6331,7 +6331,7 @@
         "open-market",
         "texts"
       ],
-      "core": []
+      "core": ["experiments"]
     },
     {
       "name": "search",

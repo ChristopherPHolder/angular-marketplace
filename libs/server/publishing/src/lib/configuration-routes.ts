@@ -1,5 +1,5 @@
-import { runningTests } from '@marketplace/core/experiments/util';
 import { FastifyPluginAsync } from 'fastify';
+import { runningTests } from '@marketplace/core/experiments/util';
 import { anyObject } from '@marketplace/server/http';
 import { translate } from '@marketplace/server/texts';
 
