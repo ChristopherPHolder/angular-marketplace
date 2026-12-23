@@ -1,13 +1,10 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
-import { ErrorMessage, LoadFailure } from '@marketplace/core/errors/ui';
-import { Attempt } from '@marketplace/core/errors/util';
-import { SchemaForm } from '@marketplace/core/forms/ui';
+import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { SettingsForm } from '@marketplace/core/forms/ui';
 import { FormValues } from '@marketplace/core/forms/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
-import { Notifications } from '@marketplace/core/notifications/util';
-import { Alert } from '@marketplace/design-system/alert';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ModerationStore } from '@marketplace/operations/moderation/data-access';
@@ -26,17 +23,15 @@ import { RulesTrial } from '../rules-trial/rules-trial';
 @Component({
   selector: 'operations-house-rules-page',
   imports: [
-    Alert,
     ErrorMessage,
     Link,
-    LoadFailure,
     LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
     RulesEffect,
     RulesTrial,
-    SchemaForm,
+    SettingsForm,
     Slot,
     TextPipe,
   ],
@@ -45,7 +40,6 @@ import { RulesTrial } from '../rules-trial/rules-trial';
 })
 export class HouseRulesPage {
   private readonly store = inject(ModerationStore);
-  private readonly notifications = inject(Notifications);
 
   protected readonly schema = HOUSE_RULES_FORM;
   protected readonly rules = this.store.rules();
@@ -54,30 +48,19 @@ export class HouseRulesPage {
   protected readonly saved = computed(() =>
     this.rules.hasValue() ? this.rules.value() : undefined,
   );
-  protected readonly values = computed((): FormValues => {
+  protected readonly values = computed((): FormValues | undefined => {
     const saved = this.saved();
-    return saved ? toHouseRulesForm(saved) : {};
+    return saved && toHouseRulesForm(saved);
   });
   private readonly answers = linkedSignal(() => this.values());
-  protected readonly draft = computed(() => readHouseRules(this.answers()));
-
-  protected readonly saving = new Attempt(
-    'We couldn’t save the rules. Please try again.',
+  protected readonly draft = computed(() =>
+    readHouseRules(this.answers() ?? {}),
   );
 
   protected change(answers: FormValues): void {
     this.answers.set(answers);
   }
 
-  protected async save(answers: FormValues): Promise<void> {
-    const isSaved = await this.saving.run(async () =>
-      this.rules.set(await this.store.saveRules(readHouseRules(answers))),
-    );
-    if (!isSaved) return;
-    this.notifications.push({
-      topic: 'settings.saved',
-      text: 'The rules count from now on',
-      tone: 'success',
-    });
-  }
+  protected readonly save = async (answers: FormValues): Promise<void> =>
+    this.rules.set(await this.store.saveRules(readHouseRules(answers)));
 }

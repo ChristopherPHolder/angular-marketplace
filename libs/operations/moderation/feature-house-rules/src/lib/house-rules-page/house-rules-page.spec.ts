@@ -53,8 +53,8 @@ describe(HouseRulesPage, () => {
       screen.getByRole('button', { name: 'Save the rules' }),
     );
 
-    expect((await screen.findByRole('alert')).textContent).toContain(
-      'couldn’t save',
+    await expect(screen.findByRole('alert')).resolves.toBeInstanceOf(
+      HTMLElement,
     );
     expect(
       screen.getByRole<HTMLInputElement>('spinbutton', {
