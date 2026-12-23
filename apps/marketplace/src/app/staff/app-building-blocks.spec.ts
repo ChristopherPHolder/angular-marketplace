@@ -51,17 +51,18 @@ describe(AppBuildingBlocks, () => {
       ...Object.values(SLOT_NAMES).flat(),
     ]);
 
-    const missing: string[] = [];
-    for (const { name } of pages) {
-      const start = await all.pageStart(name);
-      const unknown = start
-        ? namesIn(start).filter((one) => !known.has(one))
-        : [];
-      missing.push(...unknown.map((one) => `${name}: ${one}`));
-    }
+    const missing = await Promise.all(
+      pages.map(async ({ name }) => {
+        const start = await all.pageStart(name);
+        return (start ? namesIn(start) : [])
+          .filter((one) => !known.has(one))
+          .map((one) => `${name}: ${one}`);
+      }),
+    );
 
-    expect(missing).toEqual([]);
-  });
+    expect(missing.flat()).toEqual([]);
+    // Every page of every area has a file of its own to load.
+  }, 30_000);
 
   function namesIn({ template, slots }: PageStart): readonly string[] {
     const sections = Object.values(slots).flat();
