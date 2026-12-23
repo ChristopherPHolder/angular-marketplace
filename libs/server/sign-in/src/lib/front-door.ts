@@ -5,7 +5,6 @@ import { SessionUser } from '@marketplace/core/session/util';
 import { HttpError, RateLimiter } from '@marketplace/server/http';
 import {
   SESSION_COOKIE,
-  SESSION_LENGTH,
   OpenSession,
   Person,
   SessionStore,
@@ -113,9 +112,9 @@ export class FrontDoor {
       request.headers['user-agent'],
     );
     session.confirmedUntil = confirmedUntil;
-    reply.setCookie(SESSION_COOKIE, session.id, {
+    reply.setCookie(SESSION_COOKIE, session.token, {
       ...COOKIE,
-      maxAge: SESSION_LENGTH / 1000,
+      maxAge: this.sessions.length / 1000,
     });
     reply.code(201);
     return visitorOf(session).user;

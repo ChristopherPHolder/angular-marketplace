@@ -1,5 +1,6 @@
 import { createHash, randomInt } from 'node:crypto';
 import { SecondStep } from '@marketplace/core/authentication/util';
+import { Records } from '@marketplace/toolkit/storage';
 import { codeAt, newKey, periodOf } from './time-codes';
 
 interface Protection {
@@ -10,17 +11,31 @@ interface Protection {
   last: number;
 }
 
+/** The key has to stay readable: codes are worked out from it. */
+export interface SavedProtection {
+  readonly key: string;
+  readonly recovery: readonly string[];
+  readonly last: number;
+}
+
 const RECOVERY_CODES = 8;
 /** Without the letters and digits that people mix up. */
 const READABLE = 'abcdefghjkmnpqrstuvwxyz23456789';
 
-/** Who protects their account with an authenticator app. In memory, like the sessions. */
+/** Who protects their account with an authenticator app. */
 export class SecondSteps {
   private readonly on = new Map<string, Protection>();
   /** Keys that somebody was shown, and didn't prove yet that they have them. */
   private readonly offered = new Map<string, string>();
 
-  constructor(private readonly now: () => number = Date.now) {}
+  constructor(
+    private readonly now: () => number = Date.now,
+    private readonly saved?: Records<SavedProtection>,
+  ) {
+    for (const [account, one] of saved?.entries() ?? []) {
+      this.on.set(account, { ...one, recovery: new Set(one.recovery) });
+    }
+  }
 
   stateOf(account: string): SecondStep {
     const protection = this.on.get(account);
@@ -53,11 +68,13 @@ export class SecondSteps {
     if (!protection) return undefined;
     const codes = Array.from({ length: RECOVERY_CODES }, recoveryCode);
     protection.recovery = new Set(codes.map(hashOf));
+    this.keep(account, protection);
     return codes;
   }
 
   turnOff(account: string): void {
     this.on.delete(account);
+    this.saved?.delete(account);
   }
 
   /** From the app, or one of the recovery codes. Each works once. */
@@ -65,12 +82,18 @@ export class SecondSteps {
     const protection = this.on.get(account);
     if (!protection) return false;
     if (protection.recovery.delete(hashOf(code.trim().toLowerCase()))) {
+      this.keep(account, protection);
       return true;
     }
     const period = this.periodOfCode(protection.key, code);
     if (!period || period <= protection.last) return false;
     protection.last = period;
+    this.keep(account, protection);
     return true;
+  }
+
+  private keep(account: string, { key, recovery, last }: Protection): void {
+    this.saved?.set(account, { key, recovery: [...recovery], last });
   }
 
   /** Clocks differ a little, so the one before and after are fine too. */

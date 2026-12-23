@@ -3,6 +3,7 @@ import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { Credentials } from '@marketplace/core/authentication/util';
 import { HttpError, giveToken, nothing } from '@marketplace/server/http';
+import { Storage } from '@marketplace/toolkit/storage';
 import { accountRoutes } from './account-routes';
 import { companyRoutes } from './company-routes';
 import { deviceRoutes } from './device-routes';
@@ -18,6 +19,8 @@ import {
 
 export interface SessionOptions {
   readonly sessions: SessionStore;
+  /** For who has a second step. */
+  readonly storage?: Storage;
   readonly authentication: (market: string | undefined) => AuthenticationSource;
   /** Somebody signed out, so whatever is still open for them has to stop. */
   readonly onEnd: (sessionId: string) => void;
@@ -32,9 +35,13 @@ export interface DoorOptions {
 /** `/session`: who is here, signing in and out, and "is it still you?". */
 export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
   app,
-  { sessions, authentication, onEnd },
+  { sessions, storage, authentication, onEnd },
 ) => {
-  const door = new FrontDoor(sessions, new SecondSteps(), onEnd);
+  const secondSteps = new SecondSteps(
+    Date.now,
+    storage?.records('second-steps'),
+  );
+  const door = new FrontDoor(sessions, secondSteps, onEnd);
   const options: DoorOptions = { door, authentication };
   await app.register(accountRoutes, options);
   await app.register(secondStepRoutes, { ...options, prefix: '/second-step' });

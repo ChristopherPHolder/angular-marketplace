@@ -15,7 +15,7 @@ import {
 } from '@marketplace/server/live';
 import { mapRoutes } from '@marketplace/server/maps';
 import { MarketDefinition } from '@marketplace/server/markets';
-import { marketListRoutes } from '@marketplace/server/publishing';
+import { NewMarket, marketListRoutes } from '@marketplace/server/publishing';
 import { marketRoutes } from './markets/market-routes';
 import { expandModules } from '@marketplace/server/domains';
 import {
@@ -31,7 +31,12 @@ import {
 import { reportRoutes } from '@marketplace/server/reports';
 import { RequestStore } from '@marketplace/server/requests';
 import { sessionRoutes } from '@marketplace/server/sign-in';
-import { SessionStore, knowVisitors } from '@marketplace/server/session';
+import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
+import {
+  SessionStore,
+  SessionStoreOptions,
+  knowVisitors,
+} from '@marketplace/server/session';
 import { TrackedEvents, trackingRoutes } from '@marketplace/server/tracking';
 
 export interface ApiOptions {
@@ -39,6 +44,9 @@ export interface ApiOptions {
   readonly sourcesFor: SourcesFor;
   /** Who a demo can be tried as. Nobody, where real people sign in. */
   readonly demoPeople?: readonly DemoPerson[];
+  /** Keeps what people did. In memory unless somebody says otherwise. */
+  readonly storage?: Storage;
+  readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
 }
 
 export interface DemoPerson {
@@ -62,16 +70,25 @@ const demoPerson = {
 /** The backend for this one frontend: everything under `/api`. */
 export const api: FastifyPluginAsync<ApiOptions> = async (
   app,
-  { markets, sourcesFor, demoPeople = [] },
+  {
+    markets,
+    sourcesFor,
+    demoPeople = [],
+    storage = memoryStorage(),
+    sessions: sessionLimits,
+  },
 ) => {
   const start = (one: MarketDefinition) =>
-    openMarket(one, { sourcesFor, expandModules, log: app.log });
+    openMarket(one, { sourcesFor, expandModules, log: app.log, storage });
   const open = new Map(
     markets.map((one) => [one.configuration.market, start(one)]),
   );
-  const sessions = new SessionStore();
+  const sessions = new SessionStore(Date.now, {
+    ...sessionLimits,
+    saved: storage.records('sessions'),
+  });
   const hub = new LiveHub();
-  const media = new MediaStore();
+  const media = new MediaStore(undefined, undefined, storage.records('media'));
 
   await knowVisitors(app, sessions);
   app.setErrorHandler(sendError);
@@ -84,6 +101,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await app.register(sessionRoutes, {
     prefix: '/session',
     sessions,
+    storage,
     authentication: (name) => {
       const market = open.get(name ?? '') ?? [...open.values()][0];
       const source =
@@ -103,7 +121,11 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await app.register(mapRoutes, { prefix: '/maps' });
   await app.register(reportRoutes, { prefix: '/reports' });
 
-  await app.register(marketListRoutes, { markets: open, start });
+  await app.register(marketListRoutes, {
+    markets: open,
+    start,
+    saved: storage.records<NewMarket>('markets'),
+  });
   app.get(
     '/demo-people',
     { schema: { response: { 200: { type: 'array', items: demoPerson } } } },
@@ -133,7 +155,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await app.register(marketRoutes, {
     prefix: '/markets/:market',
     markets: open,
-    requests: new RequestStore(),
+    requests: new RequestStore(undefined, storage.records('requests')),
     onChange,
     listeners,
     tell: (personId, notification, market) =>

@@ -3,6 +3,7 @@ import {
   Options,
 } from '@marketplace/core/configuration/util';
 import { HttpError } from '@marketplace/server/http';
+import { Records } from '@marketplace/toolkit/storage';
 import { Problem, problemsIn } from './problems';
 import { Changes, SECTIONS, SectionName, isSame } from './sections';
 
@@ -47,6 +48,16 @@ interface Kept {
   readonly configuration: MarketConfiguration;
 }
 
+/** Everything somebody did in the studio. */
+export interface SavedVersions {
+  readonly kept: readonly Kept[];
+  readonly changes: Changes;
+  readonly revision: number;
+  readonly changedAt?: string;
+  readonly by?: string;
+  readonly planned?: Planned;
+}
+
 /** Enough to go back a long way, and not forever. */
 const MOST = 50;
 
@@ -59,12 +70,26 @@ export class MarketVersions {
   private by?: string;
   private planned?: Planned;
 
-  /** @param now the clock, which tests can set */
+  /**
+   * @param now the clock, which tests can set
+   * @param saved once somebody changed something, this wins over `start`
+   */
   constructor(
     start: MarketConfiguration,
     private readonly expandModules: ExpandModules,
     private readonly now: () => number = () => Date.now(),
+    private readonly saved?: Records<SavedVersions>,
   ) {
+    const before = saved?.get('all');
+    if (before) {
+      this.kept = before.kept;
+      this.changes = before.changes;
+      this.revision = before.revision;
+      this.changedAt = before.changedAt;
+      this.by = before.by;
+      this.planned = before.planned;
+      return;
+    }
     this.kept = [
       {
         version: {
@@ -148,12 +173,14 @@ export class MarketVersions {
     }
     const plan = { at: new Date(at).toISOString(), note, by, sections };
     this.planned = { plan, changes: this.changes };
+    this.keep();
     return plan;
   }
 
   /** The changes stay in the draft. */
   cancelPlan(): void {
     this.planned = undefined;
+    this.keep();
   }
 
   /** What people saw with this version. */
@@ -203,6 +230,7 @@ export class MarketVersions {
       ),
     );
     this.revision++;
+    this.keep();
   }
 
   private add(changes: Changes, about: Omit<Version, 'number'>): Version {
@@ -233,5 +261,18 @@ export class MarketVersions {
     this.revision++;
     this.changedAt = this.moment();
     this.by = by;
+    this.keep();
+  }
+
+  private keep(): void {
+    const { kept, changes, revision, changedAt, by, planned } = this;
+    this.saved?.set('all', {
+      kept,
+      changes,
+      revision,
+      changedAt,
+      by,
+      planned,
+    });
   }
 }

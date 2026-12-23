@@ -1,4 +1,5 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
+import { Records } from '@marketplace/toolkit/storage';
 import { Device, readDevice } from './device';
 import { Person } from './person';
 
@@ -17,25 +18,54 @@ export interface OpenSession {
 
 export const SESSION_LENGTH = 12 * 60 * 60 * 1000;
 
-/** Who is signed in. In memory: restarting the server signs everybody out. */
+/** What outlives a restart. "It's still me" doesn't: they're asked again. */
+export type SavedSession = Omit<OpenSession, 'confirmedUntil'>;
+
+export interface SessionStoreOptions {
+  readonly saved?: Records<SavedSession>;
+  /** How long one lasts, however much it is used. */
+  readonly length?: number;
+  /** How long one may lie unused. */
+  readonly idle?: number;
+}
+
+/** How stale `lastSeenAt` may be in `saved`, so not every request writes. */
+const NOTE_EVERY = 60 * 1000;
+
+/**
+ * Who is signed in. The browser holds a token; we only keep its hash, so
+ * whoever reads what we keep can't use it.
+ */
 export class SessionStore {
   private readonly sessions = new Map<string, OpenSession>();
+  private readonly noted = new Map<string, number>();
+  readonly length: number;
 
-  constructor(private readonly now: () => number = Date.now) {}
+  constructor(
+    private readonly now: () => number = Date.now,
+    private readonly options: SessionStoreOptions = {},
+  ) {
+    this.length = options.length ?? SESSION_LENGTH;
+    for (const [id, session] of options.saved?.entries() ?? []) {
+      this.sessions.set(id, { ...session, confirmedUntil: 0 });
+    }
+    this.closeOld();
+  }
 
   /** Always a new id, so nobody can hand somebody else a session they know. */
   open(
     person: Person,
     signedInAt: string | undefined,
     userAgent?: string,
-  ): OpenSession {
+  ): OpenSession & { readonly token: string } {
     this.closeOld();
     const now = this.now();
+    const token = randomBytes(32).toString('base64url');
     const session: OpenSession = {
-      id: randomBytes(32).toString('base64url'),
+      id: hashOf(token),
       person,
       signedInAt,
-      until: now + SESSION_LENGTH,
+      until: now + this.length,
       device: {
         ...readDevice(userAgent),
         id: randomBytes(9).toString('base64url'),
@@ -45,13 +75,18 @@ export class SessionStore {
       confirmedUntil: 0,
     };
     this.sessions.set(session.id, session);
-    return session;
+    this.note(session);
+    return Object.assign(session, { token });
   }
 
-  find(id: string | undefined): OpenSession | undefined {
-    const session = id ? this.sessions.get(id) : undefined;
-    if (!session || session.until <= this.now()) return undefined;
+  /** @param token what the browser holds */
+  find(token: string | undefined): OpenSession | undefined {
+    const session = token ? this.sessions.get(hashOf(token)) : undefined;
+    if (!session || this.isOver(session)) return undefined;
     session.lastSeenAt = this.now();
+    if (this.now() - (this.noted.get(session.id) ?? 0) >= NOTE_EVERY) {
+      this.note(session);
+    }
     return session;
   }
 
@@ -84,11 +119,27 @@ export class SessionStore {
 
   close(id: string): void {
     this.sessions.delete(id);
+    this.noted.delete(id);
+    this.options.saved?.delete(id);
   }
 
   private closeOld(): void {
-    for (const { id, until } of this.sessions.values()) {
-      if (until <= this.now()) this.close(id);
+    for (const session of this.sessions.values()) {
+      if (this.isOver(session)) this.close(session.id);
     }
   }
+
+  private isOver({ until, lastSeenAt }: OpenSession): boolean {
+    const { idle = Infinity } = this.options;
+    return until <= this.now() || lastSeenAt + idle <= this.now();
+  }
+
+  private note(session: OpenSession & { token?: string }): void {
+    const { confirmedUntil: _, token: __, ...kept } = session;
+    this.options.saved?.set(session.id, kept);
+    this.noted.set(session.id, this.now());
+  }
 }
+
+const hashOf = (token: string) =>
+  createHash('sha256').update(token).digest('base64url');

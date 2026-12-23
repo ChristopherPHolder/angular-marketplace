@@ -6,6 +6,7 @@ import {
   checkFile,
 } from '@marketplace/core/media/util';
 import { HttpError } from '@marketplace/server/http';
+import { Records } from '@marketplace/toolkit/storage';
 import { ImageFacts, readImage } from './read-image';
 
 const TICKET_LENGTH = 10 * 60 * 1000;
@@ -20,7 +21,10 @@ export interface StoredImage extends ImageFacts {
   readonly file: Buffer;
 }
 
-/** Uploaded images, in memory until the server stops. The oldest go first when it is full. */
+/** A finished upload, with its file as base64. */
+export type SavedImage = ImageFacts & { readonly file: string };
+
+/** Uploaded images. The oldest go first when it is full. */
 export class MediaStore {
   private readonly announced = new Map<string, Announced>();
   private readonly images = new Map<string, StoredImage>();
@@ -28,7 +32,15 @@ export class MediaStore {
   constructor(
     private readonly maxBytes = 200 * 1024 * 1024,
     private readonly now: () => number = Date.now,
-  ) {}
+    private readonly saved?: Records<SavedImage>,
+  ) {
+    for (const [id, image] of saved?.entries() ?? []) {
+      this.images.set(id, {
+        ...image,
+        file: Buffer.from(image.file, 'base64'),
+      });
+    }
+  }
 
   /** @returns an address nobody can guess, for this one file */
   prepare(ownerId: string, request: UploadRequest): UploadTicket {
@@ -61,6 +73,7 @@ export class MediaStore {
       throw new HttpError(404, 'Start the upload again');
     }
     this.announced.delete(id);
+    this.saved?.set(id, { ...image, file: image.file.toString('base64') });
     const { width, height } = image;
     return { src: `/api/media/files/${id}`, alt: '', width, height };
   }
@@ -75,7 +88,9 @@ export class MediaStore {
     // The newest first, so the oldest are the ones that don't fit.
     for (const [id, { file }] of [...this.images].reverse()) {
       total += file.length;
-      if (total > this.maxBytes) this.images.delete(id);
+      if (total <= this.maxBytes) continue;
+      this.images.delete(id);
+      this.saved?.delete(id);
     }
   }
 
