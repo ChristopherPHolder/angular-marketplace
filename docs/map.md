@@ -52,9 +52,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`community`](#community)                                   | For everyone         |       3 |       8 |       3 |        20 |         36 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |       0 |      55 |        86 |         87 |
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      92 |       159 |        267 |
-| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        66 |        124 |
-| [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        51 |         99 |
-| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      17 |        50 |         83 |
+| [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        67 |        124 |
+| [`marketing`](#marketing)                                   | Running the company  |       1 |       3 |       1 |         7 |         13 |
+| [`company-site`](#company-site)                             | For everyone         |       4 |      10 |      20 |        33 |         26 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        43 |         71 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        52 |         92 |
@@ -70,21 +70,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [Interactions](layouts.md#interactions)                     |                      |         |         |         |        18 |            |
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
-| Server                                                      |                      |         |         |         |        28 |            |
-| **Total**                                                   |                      | **412** | **471** | **424** | **2,421** |  **3,520** |
+| Server                                                      |                      |         |         |         |        29 |            |
+| **Total**                                                   |                      | **402** | **443** | **423** | **2,361** |  **3,377** |
 
-These libraries import each other 31,686 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,701 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       445 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       424 | A self-contained piece that a layout can place on any page                       |
+| `feature`     |       414 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       423 | A self-contained piece that a layout can place on any page                       |
 | `ui`          |       322 | Presentational components                                                        |
-| `data-access` |       325 | State and API calls                                                              |
-| `testing`     |       317 | Fakes and sample data for the tests of other libraries                           |
-| `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       149 | Types and plain functions                                                        |
-| `server`      |       142 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `data-access` |       315 | State and API calls                                                              |
+| `testing`     |       307 | Fakes and sample data for the tests of other libraries                           |
+| `shell`       |       228 | A domain's routes                                                                |
+| `util`        |       150 | Types and plain functions                                                        |
+| `server`      |       143 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`    |        59 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -768,27 +768,9 @@ Win customers and bring them back.
 ```mermaid
 flowchart LR
   marketing(["<b>marketing</b>"])
-  marketing --- marketing_plan["<b>plan</b>"]
-  marketing_plan --- marketing_plan_pages["marketing calendar<br/>marketing budget"]:::pages
-  marketing_plan_pages --- marketing_plan_widgets["running campaigns"]:::widgets
   marketing --- marketing_campaigns["<b>campaigns</b>"]
   marketing_campaigns --- marketing_campaigns_pages["campaigns<br/>campaign<br/>campaign planner"]:::pages
   marketing_campaigns_pages --- marketing_campaigns_widgets["campaign result"]:::widgets
-  marketing --- marketing_landing-pages["<b>landing-pages</b>"]
-  marketing_landing-pages --- marketing_landing-pages_pages["landing pages<br/>landing page<br/>landing page editor"]:::pages
-  marketing --- marketing_newsletters["<b>newsletters</b>"]
-  marketing_newsletters --- marketing_newsletters_pages["newsletters<br/>newsletter<br/>write a newsletter"]:::pages
-  marketing_newsletters_pages --- marketing_newsletters_widgets["newsletter result"]:::widgets
-  marketing --- marketing_customer-journeys["<b>customer-journeys</b>"]
-  marketing_customer-journeys --- marketing_customer-journeys_pages["customer journeys<br/>journey canvas<br/>journey result"]:::pages
-  marketing --- marketing_coupons["<b>coupons</b>"]
-  marketing_coupons --- marketing_coupons_pages["coupon codes<br/>coupon<br/>create coupons"]:::pages
-  marketing_coupons_pages --- marketing_coupons_widgets["coupons used"]:::widgets
-  marketing --- marketing_launches["<b>launches</b>"]
-  marketing_launches --- marketing_launches_pages["product launches<br/>launch room<br/>plan a launch"]:::pages
-  marketing_launches_pages --- marketing_launches_widgets["launch countdown"]:::widgets
-  marketing --- marketing_recommendations["<b>recommendations</b>"]
-  marketing_recommendations --- marketing_recommendations_pages["recommendation rules<br/>recommendation editor"]:::pages
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
@@ -812,16 +794,8 @@ flowchart LR
   company-site_press --- company-site_press_pages["press room<br/>press release<br/>press pictures"]:::pages
   company-site_press_pages --- company-site_press_widgets["latest press releases<br/>press releases<br/>press release text<br/>press pictures<br/>press contact"]:::widgets
   company-site --- company-site_careers["<b>careers</b>"]
-  company-site_careers --- company-site_careers_pages["open jobs<br/>job<br/>apply<br/>life at the company"]:::pages
-  company-site_careers_pages --- company-site_careers_widgets["jobs near you"]:::widgets
-  company-site --- company-site_applications["<b>applications</b>"]
-  company-site_applications --- company-site_applications_pages["applicants<br/>applicant<br/>hiring board"]:::pages
-  company-site_applications_pages --- company-site_applications_widgets["new applicants"]:::widgets
-  company-site --- company-site_pricing["<b>pricing</b>"]
-  company-site_pricing --- company-site_pricing_pages["pricing<br/>price calculator"]:::pages
-  company-site_pricing_pages --- company-site_pricing_widgets["plan advice"]:::widgets
-  company-site --- company-site_contact["<b>contact</b>"]
-  company-site_contact --- company-site_contact_pages["contact<br/>talk to sales<br/>book a demo"]:::pages
+  company-site_careers --- company-site_careers_pages["open jobs<br/>job<br/>life at the company"]:::pages
+  company-site_careers_pages --- company-site_careers_widgets["open jobs<br/>job description<br/>how we hire<br/>what you get<br/>a week here<br/>jobs like this"]:::widgets
   classDef pages stroke-width:2px
   classDef widgets stroke-dasharray:4 3
 ```
