@@ -37,6 +37,9 @@ export function createDemoPartnerSource(
     select: selectPartners,
     begin: (draft, id) => ({
       status: 'applied',
+      orders: 0,
+      earned: demo.money(0),
+      paid: demo.money(0),
       joinedAt: demo.at(0),
       ...draft,
       id,
