@@ -486,9 +486,11 @@ export const OPERATIONS = {
       push,
     ) => `/** Takes money from the budget. Nothing left pauses the campaign. */
   async spend(campaign: Campaign, amount: number): Promise<Campaign> {
-    const spent = { ...campaign.spent, amount: campaign.spent.amount + amount };
-    const isUsedUp = spent.amount >= campaign.budget.amount;
-    const changed = await this.repository.change(campaign.id, { spent, ...(isUsedUp && { status: 'paused' }) });
+    const { budget } = campaign;
+    const spent = { currency: budget?.currency ?? ('EUR' as const), amount: (campaign.spent?.amount ?? 0) + amount };
+    const isUsedUp = !!budget && spent.amount >= budget.amount;
+    const changes = { spent, ...(isUsedUp && { status: 'paused' as const }) };
+    const changed = await this.repository.change(campaign.id, changes);
     if (isUsedUp) {
       ${push('changed')}
     }
