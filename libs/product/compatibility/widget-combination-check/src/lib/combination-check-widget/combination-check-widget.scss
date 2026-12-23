@@ -1,0 +1,20 @@
+p {
+  margin: 0 0 calc(var(--space) * 3);
+}
+
+ds-search-field {
+  max-inline-size: 24rem;
+  margin-block-end: calc(var(--space) * 3);
+}
+
+ds-alert {
+  margin-block-start: calc(var(--space) * 4);
+}
+
+ul {
+  display: grid;
+  gap: var(--space);
+  margin: calc(var(--space) * 2) 0 0;
+  padding: 0;
+  list-style: none;
+}

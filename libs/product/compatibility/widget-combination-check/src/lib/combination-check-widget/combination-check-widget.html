@@ -1,0 +1,38 @@
+<product-frame [of]="listing" [heading]="options.title" [count]="3">
+  <ng-template>
+    <p>{{ options.asks | text }}</p>
+    @if (partners().length >= options.searchFrom) {
+      <ds-search-field
+        [label]="'Search in this list' | text"
+        [clearLabel]="'Clear' | text"
+        [placeholder]="'Search in this list' | text"
+        [(value)]="asked"
+      />
+    }
+    <ds-chip-group [label]="options.asks | text">
+      @for (choice of choices(); track choice.name) {
+        <ds-chip
+          selectable
+          [selected]="choice.isPicked"
+          (selectedChange)="pick(choice.name, $event)"
+          >{{ choice.name | text }}</ds-chip
+        >
+      } @empty {
+        <span>{{ 'Nothing here has these words' | text }}</span>
+      }
+    </ds-chip-group>
+    @if (answer(); as answer) {
+      <ds-alert [tone]="answer.tone">
+        <strong>{{ answer.text | text }}</strong>
+        <ul>
+          @for (partner of picked(); track partner.name) {
+            <li [class]="partner.verdict">
+              <b>{{ partner.name | text }}:</b>
+              {{ partner.why || looks[partner.verdict].text | text }}
+            </li>
+          }
+        </ul>
+      </ds-alert>
+    }
+  </ng-template>
+</product-frame>
