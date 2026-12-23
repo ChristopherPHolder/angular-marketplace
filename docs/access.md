@@ -148,7 +148,7 @@ This list comes from [the map](map.md). A domain that doesn't say who can open i
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Sessions, signing in and out, "is it still you?"   | [`server/session`](../apps/marketplace/src/server/session), with a limit on attempts per account and per address         |
 | Who may read, make and change each kind of thing   | [`entity-rules.ts`](../apps/marketplace/src/server/data/entity-rules.ts), applied by `entity-access.ts` on every request |
-| Protection against forged requests                 | [`server/http`](../apps/marketplace/src/server/http)                                                                     |
+| Protection against forged requests                 | [`server/http`](../libs/server/http)                                                                                     |
 | Who is signed in, and what they may do, in the app | `core/session`, `core/permissions`                                                                                       |
 | Guards on routes and widgets                       | `core/permissions/data-access`, `core/widgets/ui`                                                                        |
 

@@ -34,6 +34,12 @@ Nx advises to "keep the number of library types low" and describes four. We look
 
 A list and its detail page may share one feature library, with a route each. The domain says so in the plan: `"together": { "orders": ["orders", "order"] }`. Pages that people open separately, or that are large, keep a library of their own, because a shared one is also downloaded as one.
 
+### One library for all markets
+
+The ten demo markets and their presets are one library, `libs/server/markets`. They are demo data with one owner, nothing depends on a single one of them, and they all change when the format changes. A company whose clients have teams of their own would give each market a library: a client's team then owns its folder, and a change to one market tests only that one. What all of them share, the format and the presets, would stay where it is.
+
+What a market names, such as widgets, layouts and sources, is checked by tests of the app, because only the app knows everything that exists.
+
 ### Nothing in advance
 
 `npm run libraries -- --check` fails for a library that nobody uses. Being used only by a test doesn't count. When we first counted, 47 of the 68 `ui` libraries of domains were imported by nobody.
