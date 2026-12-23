@@ -1,3 +1,5 @@
+import { FINANCE_AUCTION_RULES } from './finance-auction-rules';
+
 /**
  * Who may see and change what. The systems behind us decide more, such as
  * whether an order can still be cancelled; this keeps people out of each
@@ -614,6 +616,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     create: [],
     staff: [],
   },
+  ...FINANCE_AUCTION_RULES,
 };
 
 /** `listings` → `listing` */
