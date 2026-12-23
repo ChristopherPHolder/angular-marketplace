@@ -2,20 +2,24 @@ import { Component, computed, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Switch } from '@marketplace/design-system/switch';
-import { Kind } from '@marketplace/studio/catalog/data-access';
 import { toggleItem } from '@marketplace/toolkit/collections';
 
-/** Which kinds of listing something people own is held against. */
+/** A kind of listing, as much as it takes to choose it. */
+export interface NamedKind {
+  readonly name: string;
+  readonly label: string;
+}
+
+/** All kinds of listing, or only some of them. */
 @Component({
-  selector: 'studio-goes-with',
+  selector: 'studio-kind-choice',
   imports: [Checkbox, Switch, TextPipe],
   template: `<fieldset [disabled]="locked()">
-    <legend>{{ 'What it goes with' | text }}</legend>
+    <legend>{{ legend() }}</legend>
     <ds-switch
-      [label]="'Everything sold here' | text"
       [checked]="!chosen()"
       (checkedChange)="changed.emit($event ? undefined : all())"
-      >{{ 'Everything sold here' | text }}</ds-switch
+      >{{ everything() | text }}</ds-switch
     >
     @if (chosen(); as chosen) {
       <div class="kinds">
@@ -50,10 +54,13 @@ import { toggleItem } from '@marketplace/toolkit/collections';
     }
   `,
 })
-export class GoesWith {
+export class KindChoice {
+  readonly legend = input.required<string>();
+  /** What the switch for all of them says. */
+  readonly everything = input('Everything sold here');
   /** Missing means every kind, also those that come later. */
   readonly chosen = input<readonly string[]>();
-  readonly kinds = input.required<readonly Kind[]>();
+  readonly kinds = input.required<readonly NamedKind[]>();
   readonly locked = input(false);
   readonly changed = output<readonly string[] | undefined>();
 

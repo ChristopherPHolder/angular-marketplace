@@ -14,7 +14,8 @@
               (change)="rename($any($event.target).value)"
             />
           </ds-form-field>
-          <studio-goes-with
+          <studio-kind-choice
+            [legend]="'What it goes with' | text"
             [chosen]="thing.goesWith"
             [kinds]="catalog.kinds()"
             [locked]="!editing.canManage()"

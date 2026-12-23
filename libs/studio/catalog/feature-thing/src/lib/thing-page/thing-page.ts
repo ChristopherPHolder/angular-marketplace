@@ -15,9 +15,8 @@ import {
 } from '@marketplace/studio/catalog/data-access';
 import { QuestionEditor } from '@marketplace/studio/catalog/ui';
 import { editSections } from '@marketplace/studio/markets/data-access';
-import { DraftEditor } from '@marketplace/studio/markets/ui';
+import { DraftEditor, KindChoice } from '@marketplace/studio/markets/ui';
 import { ComparisonList } from '../comparison-list/comparison-list';
-import { GoesWith } from '../goes-with/goes-with';
 
 /** One kind of thing people own: its questions, and the kinds of listing it goes with. */
 @Component({
@@ -27,7 +26,7 @@ import { GoesWith } from '../goes-with/goes-with';
     DraftEditor,
     EmptyState,
     FormField,
-    GoesWith,
+    KindChoice,
     Input,
     MarketLink,
     PageHeading,
