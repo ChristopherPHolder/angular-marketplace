@@ -1,0 +1,93 @@
+<core-page-layout page="services/inspections/inspection">
+  <ng-template coreSlot="main">
+    @if (found.error() || report.error()) {
+      <core-load-failure
+        [error]="found.error() ?? report.error()"
+        message="We couldn’t load this inspection"
+        (retry)="found.reload(); report.reload()"
+      />
+    } @else if (visit(); as visit) {
+      <core-page-heading
+        [heading]="visit.listingName"
+        [intro]="visit.note ?? ''"
+      />
+      <ds-stat-group divided>
+        <ds-stat [label]="'When' | text" [value]="visit.startsAt | date"
+          >{{ visit.startsAt | time }} – {{ visit.endsAt | time }}</ds-stat
+        >
+        <ds-stat [label]="'Where' | text" [value]="visit.place" />
+        @if (visit.total; as total) {
+          <ds-stat [label]="'You pay' | text" [value]="total | money" />
+        }
+      </ds-stat-group>
+      @switch (state()) {
+        @case ('over') {
+          @if (report.value(); as report) {
+            @if (item(); as item) {
+              <services-inspection-result [report]="report" [listing]="item" />
+            } @else {
+              <services-inspection-result [report]="report" />
+            }
+          } @else if (report.value() === null) {
+            <ds-alert>{{
+              'The report comes within a day. We tell you when it is here.'
+                | text
+            }}</ds-alert>
+          } @else {
+            <ds-loading-state like="table" [label]="'Loading' | text" />
+          }
+        }
+        @case ('cancelled') {
+          <ds-alert>{{
+            'This visit doesn’t take place. You pay nothing.' | text
+          }}</ds-alert>
+        }
+        @default {
+          <h2>{{ 'What happens now' | text }}</h2>
+          <ol>
+            <li>{{ 'The seller knows when we come.' | text }}</li>
+            <li>
+              {{
+                'We call you from there, so you can ask to see something.'
+                  | text
+              }}
+            </li>
+            <li>
+              {{ 'The report is here on the same evening.' | text }}
+            </li>
+          </ol>
+          @if (cancelling.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+          <div class="actions">
+            <button
+              type="button"
+              dsButton
+              variant="secondary"
+              (click)="saveDay()"
+            >
+              {{ 'Add to calendar' | text }}
+            </button>
+            @if (state() === 'planned') {
+              <button
+                type="button"
+                dsButton
+                variant="ghost"
+                [loading]="cancelling.isBusy()"
+                (click)="cancel()"
+              >
+                {{ 'Cancel this visit' | text }}
+              </button>
+            } @else {
+              <p>
+                {{ 'It is too close to cancel for free. Call us.' | text }}
+              </p>
+            }
+          </div>
+        }
+      }
+    } @else {
+      <ds-loading-state like="table" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
