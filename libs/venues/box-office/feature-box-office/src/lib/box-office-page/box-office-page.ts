@@ -89,7 +89,7 @@ export class BoxOfficePage {
   }));
   protected readonly sales = this.store.soldOn(this.day);
   private readonly tickets = computed(() =>
-    this.sales.hasValue() ? this.sales.value().items : [],
+    this.sales.hasValue() ? this.sales.value() : [],
   );
   private readonly currency = computed(
     () => this.market.configuration().currency,

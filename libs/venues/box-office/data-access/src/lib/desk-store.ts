@@ -1,9 +1,8 @@
-import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { ApiError, Page, reloadOn } from '@marketplace/core/api/util';
+import { ResourceRef, Service, inject, resource, signal } from '@angular/core';
+import { ApiError, reloadOn, wholeList } from '@marketplace/core/api/util';
 import { injectRemembered } from '@marketplace/core/storage/util';
 import {
   PlaceHolds,
-  TicketLoader,
   TicketRepository,
 } from '@marketplace/entities/ticket/data-access';
 import type {
@@ -32,7 +31,6 @@ export interface Counter {
 @Service()
 export class DeskStore {
   private readonly holds = inject(PlaceHolds);
-  private readonly loader = inject(TicketLoader);
   private readonly repository = inject(TicketRepository);
   /** Grows with every sale, so lists that are open load again. */
   private readonly version = signal(0);
@@ -42,13 +40,21 @@ export class DeskStore {
     typeof stored === 'string' ? stored : '',
   );
 
-  soldOn(day: () => string): ResourceRef<Page<Ticket> | undefined> {
+  soldOn(day: () => string): ResourceRef<readonly Ticket[] | undefined> {
     return reloadOn(
-      this.loader.list(() => ({
-        filters: { channel: 'door', bookedAt: `${day()}..${day()}` },
-        sort: '-bookedAt',
-        pageSize: EVERY_SALE,
-      })),
+      resource({
+        params: day,
+        loader: ({ params: day }) =>
+          wholeList(
+            (page) =>
+              this.repository.list({
+                ...page,
+                filters: { channel: 'door', bookedAt: `${day}..${day}` },
+                sort: '-bookedAt',
+              }),
+            EVERY_SALE,
+          ),
+      }),
       this.version,
     );
   }
