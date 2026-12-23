@@ -20,21 +20,21 @@ describe(OffersReceivedPage, () => {
       ) as HTMLElement,
     ).getAllByRole('listitem');
 
-    expect(within(best).getByText('€450.00')).toBeInstanceOf(HTMLElement);
+    expect(within(best).getByText('€450')).toBeInstanceOf(HTMLElement);
     expect(within(best).getByText('Best offer')).toBeInstanceOf(HTMLElement);
     expect(within(other).queryByText('Best offer')).toBeNull();
   });
 
   it('shows only what waits for an answer', async () => {
     openPage([offer('demo:1', 400), offer('demo:2', 450, 'declined')]);
-    await screen.findByText('€450.00');
+    await screen.findByText('€450');
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Your turn 1' }),
     );
 
-    await expect.poll(() => screen.queryByText('€450.00')).toBeNull();
-    expect(screen.getByRole('link', { name: 'Answer' })).toBeInstanceOf(
+    await expect.poll(() => screen.queryByText('€450')).toBeNull();
+    expect(await screen.findByRole('link', { name: 'Answer' })).toBeInstanceOf(
       HTMLElement,
     );
   });
@@ -46,7 +46,7 @@ describe(OffersReceivedPage, () => {
     fake.refuse();
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-    expect(await screen.findByText('€400.00')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('€400')).toBeInstanceOf(HTMLElement);
   });
 
   const offer = (

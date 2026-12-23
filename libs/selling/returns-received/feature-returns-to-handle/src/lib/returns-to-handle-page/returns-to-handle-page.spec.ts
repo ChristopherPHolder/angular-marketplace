@@ -32,7 +32,7 @@ describe(ReturnsToHandlePage, () => {
     );
 
     await expect.poll(() => screen.queryByText('Torn cover')).toBeNull();
-    expect(screen.getByText('Broken lamp')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Broken lamp')).toBeInstanceOf(HTMLElement);
   });
 
   it('is happy when nothing waits', async () => {

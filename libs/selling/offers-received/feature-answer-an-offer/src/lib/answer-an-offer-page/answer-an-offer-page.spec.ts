@@ -32,7 +32,7 @@ describe(AnswerAnOfferPage, () => {
     const fake = openPage();
 
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Accept €400.00' }),
+      await screen.findByRole('button', { name: 'Accept €400' }),
     );
 
     expect(await screen.findByText(/You agreed/)).toBeInstanceOf(HTMLElement);
