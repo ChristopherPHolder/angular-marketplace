@@ -24,6 +24,7 @@ export default {
     doc: 'What people see first with the current rules.',
     title: 'Ranking preview',
     empty: 'Nothing to rank',
+    sort: '-publishedAt',
     filters: "status: 'live'",
     with: "status: 'live'",
   }),
