@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-allocate-arriving-stock](feature-allocate-arriving-stock/README.md): Decide where each order ships from and see it arrive (preorders). The "allocate arriving stock" page.
 - [widget-units-reserved](widget-units-reserved/README.md): Decide where each order ships from and see it arrive (preorders). The "units reserved" widget.
 - [widget-launch-countdown](widget-launch-countdown/README.md): Decide where each order ships from and see it arrive (preorders). The "launch countdown" widget.
-- [widget-allocation-gap](widget-allocation-gap/README.md): Decide where each order ships from and see it arrive (preorders). The "allocation gap" widget.
 - [data-access](data-access/README.md): Decide where each order ships from and see it arrive (preorders). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide where each order ships from and see it arrive (preorders). Fakes and sample data for tests.

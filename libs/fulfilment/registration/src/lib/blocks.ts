@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/home/backlog',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'fulfilment/home/cut-off-clock',
@@ -650,6 +652,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/nodes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/nodes/opening-hours',
@@ -657,6 +660,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/nodes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/availability-promise/low-availability',
@@ -664,6 +668,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/availability-promise',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/availability-promise/broken-promises',
@@ -685,6 +690,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/splits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'fulfilment/splits/avoidable-splits',
@@ -692,6 +698,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/splits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/splits/waiting-lines',
@@ -699,6 +706,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/splits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/backorders/oldest-backorder',
@@ -713,6 +721,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/backorders',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/backorders/customers-to-tell',
@@ -741,6 +750,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/preorders',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/store-fulfilment/waiting-in-store',
@@ -748,6 +758,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/store-fulfilment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/store-fulfilment/pick-time',
@@ -755,6 +766,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/store-fulfilment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'fulfilment/store-fulfilment/rejected-share',
@@ -769,6 +781,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/dropship',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/dropship/supplier-delay',
@@ -804,6 +817,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/exceptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'fulfilment/pickup-network/nearest-point',
@@ -811,6 +825,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/pickup-network',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/pickup-network/shelf-space',
@@ -825,6 +840,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/pickup-network',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/peak-readiness/forecast-load',
@@ -839,6 +855,7 @@ export const blocks: AreaBlocks = {
       module: 'fulfilment/peak-readiness',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fulfilment/peak-readiness/capacity-gap',
@@ -848,14 +865,5 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
   ],
-  widgetSettings: {
-    'fulfilment/home/backlog': () =>
-      import('@marketplace/fulfilment/home/widget-backlog').then(
-        (m) => m.backlogSettings,
-      ),
-    'fulfilment/dropship/unacknowledged': () =>
-      import('@marketplace/fulfilment/dropship/widget-unacknowledged').then(
-        (m) => m.unacknowledgedSettings,
-      ),
-  },
+  widgetSettings: {},
 };
