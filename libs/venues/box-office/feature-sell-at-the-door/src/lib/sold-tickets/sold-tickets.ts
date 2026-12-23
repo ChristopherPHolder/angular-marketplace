@@ -67,7 +67,7 @@ export class SoldTickets {
       time: this.texts.day(startsAt, { hour: 'numeric', minute: '2-digit' }),
       holder: ticket.holderName ?? say('Whoever brings it'),
       facts: [
-        { label: say('Place'), value: ticket.placeName },
+        { label: say('Where'), value: ticket.placeName },
         { label: say('Price group'), value: ticket.zoneName },
         ...(ticket.needsProof
           ? [{ label: say('Reduced'), value: say('Bring the proof with you.') }]
