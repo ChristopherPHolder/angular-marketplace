@@ -21,6 +21,7 @@
         "development": {}
       }
     },
-    "test": {}
+    "test": {},
+    "test-legacy": {}
   }
 }

@@ -84,7 +84,7 @@
       "dependsOn": ["^build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx build-legacy marketplace --buildLibsFromSource=false --outputStyle=static"
+        "command": "nx build-legacy marketplace --buildLibsFromSource=false --tsConfig=apps/marketplace/tsconfig.app.incremental.json --outputStyle=static"
       }
     },
     "serve": {
