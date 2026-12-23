@@ -1577,7 +1577,8 @@
           "uses": [],
           "entities": [],
           "asks": true,
-          "widgets": ["survey", "poll", "enquiry"]
+          "widgets": ["survey", "poll", "enquiry"],
+          "asks": true
         },
         {
           "name": "places",
@@ -1605,7 +1606,8 @@
           "widgets": ["figure row", "chart block"],
           "designs": {
             "chart block": ["line", "bars", "donut"]
-          }
+          },
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "shopfronts",
@@ -3277,7 +3279,8 @@
           "pages": ["responsibility", "footprint calculator"],
           "widgets": ["climate progress"],
           "uses": ["home"],
-          "entities": ["metric", "article"]
+          "entities": ["metric", "article"],
+          "needs": ["charts"]
         },
         {
           "name": "product-tour",
@@ -3365,7 +3368,8 @@
           "pages": ["api explorer", "endpoint"],
           "widgets": ["try a request"],
           "uses": [],
-          "entities": ["api-key"]
+          "entities": ["api-key"],
+          "asks": true
         },
         {
           "name": "api-keys",
@@ -3884,7 +3888,8 @@
           "pages": ["ticket check", "entry gates"],
           "widgets": ["people inside"],
           "uses": ["events"],
-          "entities": ["ticket"]
+          "entities": ["ticket"],
+          "needs": ["charts"]
         },
         {
           "name": "programs",
@@ -4249,24 +4254,21 @@
           "pages": ["market health"],
           "widgets": ["metric tile", "live activity"],
           "uses": ["sales", "supply"],
-          "entities": ["metric", "market"],
-          "asks": false
+          "entities": ["metric", "market"]
         },
         {
           "name": "sales",
           "pages": ["market sales"],
           "widgets": ["market sales chart"],
           "uses": [],
-          "entities": ["metric", "order"],
-          "asks": false
+          "entities": ["metric", "order"]
         },
         {
           "name": "acquisition",
           "pages": ["acquisition", "acquisition channel"],
           "widgets": ["channel chart"],
           "uses": [],
-          "entities": ["metric"],
-          "asks": false
+          "entities": ["metric"]
         },
         {
           "name": "funnels",
@@ -4287,8 +4289,7 @@
           "pages": ["supply and demand"],
           "widgets": ["supply gauge"],
           "uses": [],
-          "entities": ["metric", "category"],
-          "asks": false
+          "entities": ["metric", "category"]
         },
         {
           "name": "cohorts",
@@ -4302,24 +4303,21 @@
           "pages": ["seller performance"],
           "widgets": ["top sellers"],
           "uses": ["sales"],
-          "entities": ["metric", "seller"],
-          "asks": false
+          "entities": ["metric", "seller"]
         },
         {
           "name": "widget-performance",
           "pages": ["widget performance"],
           "widgets": ["widget score"],
           "uses": ["funnels"],
-          "entities": ["metric", "market"],
-          "asks": false
+          "entities": ["metric", "market"]
         },
         {
           "name": "service-quality",
           "pages": ["quality of service"],
           "widgets": ["complaint rate"],
           "uses": [],
-          "entities": ["metric", "claim"],
-          "asks": false
+          "entities": ["metric", "claim"]
         },
         {
           "name": "dashboards",
@@ -4518,14 +4516,16 @@
           "pages": ["packages", "package"],
           "widgets": ["package usage"],
           "uses": [],
-          "entities": ["client"]
+          "entities": ["client"],
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "source-catalog",
           "pages": ["available sources"],
           "widgets": ["source popularity"],
           "uses": [],
-          "entities": ["source-connection"]
+          "entities": ["source-connection"],
+          "needs": ["charts", "reporting"]
         },
         {
           "name": "releases",

@@ -277,10 +277,7 @@ export default {
     doc: 'Asks for a piece to try before ordering.',
     title: 'Get a sample',
     text: 'A sample costs nothing but the postage.',
-    fields: [
-      'which:Which sample:text!',
-      'address:Where to send it:long-text!',
-    ],
+    fields: ['which:Which sample:text!', 'address:Where to send it:long-text!'],
     submit: 'Send me one',
     done: 'The sample is on the list',
   }),
@@ -356,7 +353,11 @@ export default {
     doc: 'What one sees from each part of the house.',
     title: 'The view from there',
     attribute: attribute('seat-views', 'Views from the seats'),
-    rows: ['/pictures/view-from-the-seat-1.jpg | From the stalls', '/pictures/view-from-the-seat-2.jpg | From the circle', '/pictures/view-from-the-seat-3.jpg | From the balcony'],
+    rows: [
+      '/pictures/view-from-the-seat-1.jpg | From the stalls',
+      '/pictures/view-from-the-seat-2.jpg | From the circle',
+      '/pictures/view-from-the-seat-3.jpg | From the balcony',
+    ],
     empty: 'There are no pictures of the view yet',
   }),
   'seating/price-zones': plans({
@@ -377,7 +378,11 @@ export default {
     doc: 'How it looks among other furniture.',
     title: 'In a room',
     attribute: attribute('room-pictures', 'Pictures in a room'),
-    rows: ['/pictures/in-your-room-1.jpg | In a bright living room', '/pictures/in-your-room-2.jpg | In a small study', '/pictures/in-your-room-3.jpg | In a hallway'],
+    rows: [
+      '/pictures/in-your-room-1.jpg | In a bright living room',
+      '/pictures/in-your-room-2.jpg | In a small study',
+      '/pictures/in-your-room-3.jpg | In a hallway',
+    ],
     empty: 'There are no pictures of it in a room',
   }),
   'previews/true-to-scale': scene({
@@ -400,7 +405,11 @@ export default {
     doc: 'What it looked like before and after the work on it.',
     title: 'Before and after',
     attribute: attribute('restoration-pictures', 'Before and after'),
-    rows: ['/pictures/before-and-after-1.jpg | Before the work', '/pictures/before-and-after-2.jpg | During the work', '/pictures/before-and-after-3.jpg | After the work'],
+    rows: [
+      '/pictures/before-and-after-1.jpg | Before the work',
+      '/pictures/before-and-after-2.jpg | During the work',
+      '/pictures/before-and-after-3.jpg | After the work',
+    ],
     empty: 'It is just as it was made',
   }),
 
@@ -408,7 +417,11 @@ export default {
     doc: 'A few pages to leaf through.',
     title: 'Look inside',
     attribute: attribute('sample-pages', 'Sample pages'),
-    rows: ['/pictures/sample-pages-1.jpg | The cover', '/pictures/sample-pages-2.jpg | The contents', '/pictures/sample-pages-3.jpg | The first chapter'],
+    rows: [
+      '/pictures/sample-pages-1.jpg | The cover',
+      '/pictures/sample-pages-2.jpg | The contents',
+      '/pictures/sample-pages-3.jpg | The first chapter',
+    ],
     empty: 'There are no sample pages',
   }),
   'samples/listening-samples': player({
@@ -427,14 +440,22 @@ export default {
     doc: 'The details up close, with every mark.',
     title: 'Up close',
     attribute: attribute('close-ups', 'Close-ups'),
-    rows: ['/pictures/close-up-1.jpg | The corner', '/pictures/close-up-2.jpg | The stitching', '/pictures/close-up-3.jpg | The maker’s mark'],
+    rows: [
+      '/pictures/close-up-1.jpg | The corner',
+      '/pictures/close-up-2.jpg | The stitching',
+      '/pictures/close-up-3.jpg | The maker’s mark',
+    ],
     empty: 'There are no close-ups yet',
   }),
   'samples/example-gallery': pictures({
     doc: 'What others have made with it.',
     title: 'Made with it',
     attribute: attribute('examples', 'Examples'),
-    rows: ['/pictures/example-gallery-1.jpg | A garden bench', '/pictures/example-gallery-2.jpg | A shelf', '/pictures/example-gallery-3.jpg | A window box'],
+    rows: [
+      '/pictures/example-gallery-1.jpg | A garden bench',
+      '/pictures/example-gallery-2.jpg | A shelf',
+      '/pictures/example-gallery-3.jpg | A window box',
+    ],
     empty: 'Nobody has shown anything yet',
   }),
 
@@ -708,7 +729,12 @@ const total = yearly * years;`,
     doc: 'The stages it goes through before it is ready.',
     title: 'Where it stands',
     attribute: attribute('stages', 'Stages'),
-    rows: ['Ordered | yes', 'Being made | yes', 'Quality check | no', 'Ready | no'],
+    rows: [
+      'Ordered | yes',
+      'Being made | yes',
+      'Quality check | no',
+      'Ready | no',
+    ],
     there: 'Done',
     missing: 'To come',
     empty: 'It is ready now',

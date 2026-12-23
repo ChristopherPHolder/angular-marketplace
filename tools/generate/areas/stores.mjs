@@ -1,4 +1,6 @@
 /** `<area>/<domain>/data-access`: the store, and what answers its actions. */
+import { planLibraries } from '../../map/libraries.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf, sideOf } from './domain.mjs';
@@ -32,10 +34,11 @@ export function dataAccessFiles(at) {
     prefix: at.prefix,
     parts: [...parts, ...handlers],
     testing: [
+      // Theirs first: `marketMother` is also a name in the configuration's.
+      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
       'core/api/testing',
       'core/configuration/testing',
       'core/storage/testing',
-      ...allEntities(domain).map(({ name }) => `entities/${name}/testing`),
     ],
   });
 }
@@ -101,9 +104,9 @@ function storeParts(domain) {
     fields.push('private readonly api = inject(ApiClient);');
     fields.push('private readonly market = inject(MarketStore);');
   }
-  for (const used of uses) {
+  for (const used of uses.filter((one) => canInject(domain, one))) {
     fields.push(
-      `private readonly ${camel(used)} = inject(${pascal(used)}Store);`,
+      `private readonly ${storeField(domain, used)} = inject(${domainOf(`${domain.areaName}/${used}`).storeName});`,
     );
   }
 
@@ -204,7 +207,7 @@ const STEPS: readonly NextStep<${typeName}Status>[] = [
     this.version.update((version) => version + 1);
     ${uses
       .filter((used) => canRefresh(domain, used))
-      .map((used) => `this.${camel(used)}.refresh();`)
+      .map((used) => `this.${storeField(domain, used)}.refresh();`)
       .join('\n    ')}
   }`);
   }
@@ -325,10 +328,40 @@ export class ${storeName} {
   return [plain(storeName, code), spec(storeName, storeSpec(domain, topics))];
 }
 
+/** A used store goes by its name, unless a list of the domain has that name. */
+const storeField = ({ main, others }, used) =>
+  [main, ...others].some((entity) => entity && many(entity) === camel(used))
+    ? `${camel(used)}Store`
+    : camel(used);
+
 /** Whether the store of a domain in the same area keeps a list. */
+const PLANNED = planLibraries();
+
+/** Whether the store of a used domain is there, under the usual name. */
+const canInject = (domain, used) => {
+  const path = `${domain.areaName}/${used}`;
+  return PLANNED.has(`${path}/data-access`) && !isHandWritten(path);
+};
+
 const canRefresh = (domain, used) => {
   const other = domainOf(`${domain.areaName}/${used}`);
-  return Boolean(other.main) && !SPECIAL_STORES[other.path];
+  return (
+    Boolean(other.main) &&
+    !SPECIAL_STORES[other.path] &&
+    !isHandWritten(other.path)
+  );
+};
+
+/** One written by hand may work in its own way. */
+const isHandWritten = (path) => {
+  const readme = new URL(
+    `../../../libs/${path}/data-access/README.md`,
+    import.meta.url,
+  );
+  return (
+    existsSync(readme) &&
+    !readFileSync(readme, 'utf8').includes('origin:generated')
+  );
 };
 
 export const constantOf = (name) =>
@@ -497,8 +530,8 @@ function storeSpec(domain, topics) {
     const { store, ${variable}Fake } = createStore();
     ${variable}Fake.set${manyName}(${propertyName}Mother.list(3));
 
-    const page = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => ({ pageSize: 2 })));
-    const nothing = TestBed.runInInjectionContext(() => store.${nameMany(first)}(() => undefined));
+    const page = TestBed.runInInjectionContext(() => store.${many(first)}(() => ({ pageSize: 2 })));
+    const nothing = TestBed.runInInjectionContext(() => store.${many(first)}(() => undefined));
 
     await expect.poll(() => page.value()?.items.length).toBe(2);
     expect(nothing.value()).toBeUndefined();
@@ -552,7 +585,12 @@ export const allEntities = (domain) => [
 ];
 export const hasApiAround = (domain) =>
   [...allDomains(domain).values()].some(
-    (one) => one.asks || one.keeps || one.area.core.includes('reporting'),
+    (one) =>
+      one.asks ||
+      one.keeps ||
+      one.area.core.includes('reporting') ||
+      // Written by hand, it may talk to the server in its own way.
+      isHandWritten(one.path),
   );
 
 function handlerParts(domain, action) {
