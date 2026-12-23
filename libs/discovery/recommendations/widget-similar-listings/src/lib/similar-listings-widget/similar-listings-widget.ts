@@ -5,8 +5,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
-import { SimilarListingsCarousel } from '../similar-listings-carousel/similar-listings-carousel';
-import { SimilarListingsGrid } from '../similar-listings-grid/similar-listings-grid';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 import {
   SimilarListingsOptions,
   readSimilarListingsOptions,
@@ -18,9 +17,8 @@ import {
   imports: [
     EmptyState,
     ErrorMessage,
+    ListingCollection,
     LoadingState,
-    SimilarListingsCarousel,
-    SimilarListingsGrid,
     TextPipe,
   ],
   templateUrl: './similar-listings-widget.html',
@@ -63,4 +61,5 @@ export class SimilarListingsWidget {
       .filter(({ id }) => id !== this.listingId)
       .slice(0, this.options.count),
   );
+  protected readonly like = this.design === 'grid' ? 'grid' : 'carousel';
 }

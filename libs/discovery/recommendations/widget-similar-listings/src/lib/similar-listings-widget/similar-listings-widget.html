@@ -14,20 +14,13 @@
       @if (!label) {
         <h2>{{ options.title | text }}</h2>
       }
-      @switch (design) {
-        @case ('grid') {
-          <discovery-similar-listings-grid
-            [options]="options"
-            [listings]="others()"
-          />
-        }
-        @default {
-          <discovery-similar-listings-carousel
-            [options]="options"
-            [listings]="others()"
-          />
-        }
-      }
+      <entity-listing-collection
+        [like]="like"
+        even
+        [label]="options.title | text"
+        link="listing/details"
+        [listings]="others()"
+      />
     }
   } @else if (listings.error()) {
     <core-error-message

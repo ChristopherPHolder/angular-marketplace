@@ -1,18 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageHeading,
-  PageLayout,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
-import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
+import { ListingCollection } from '@marketplace/entities/listing/ui';
 
 const REQUEST: ListRequest = { pageSize: 6 };
 
@@ -23,10 +18,9 @@ const REQUEST: ListRequest = { pageSize: 6 };
 @Component({
   selector: 'discovery-picked-for-you-page',
   imports: [
-    CardGrid,
     EmptyState,
     ErrorMessage,
-    ListingMinimalCard,
+    ListingCollection,
     LoadingState,
     PageHeading,
     PageLayout,

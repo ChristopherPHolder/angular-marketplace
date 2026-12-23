@@ -2,7 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageLayout,
   RecordHeading,
   Slot,
@@ -26,7 +27,8 @@ import { GuidePageStory } from '../guide-page-story/guide-page-story';
   selector: 'discovery-guide-page',
   imports: [
     ActionsMenu,
-    CardGrid,
+    Arrangement,
+    Each,
     GuideLabel,
     GuidePageFacts,
     GuidePageStory,
