@@ -1,0 +1,121 @@
+@let one = article();
+<p class="now">
+  @switch (one.status) {
+    @case ('published') {
+      {{ 'Online since {date}' | text: { date: one.publishedAt | date } }}
+    }
+    @case ('scheduled') {
+      {{
+        'Goes online on {date}' | text: { date: one.publishAt | date: 'long' }
+      }}
+    }
+    @case ('archived') {
+      {{ 'Archived. Nobody reads it.' | text }}
+    }
+    @default {
+      {{ 'A draft. Only people who write see it.' | text }}
+    }
+  }
+</p>
+@if (one.stage === 'approved' && one.reviewerName) {
+  <p>{{ 'Approved by {name}' | text: { name: one.reviewerName } }}</p>
+}
+@if (canWrite()) {
+  @if (stopped()) {
+    <ds-alert tone="warning">
+      {{
+        'Something is missing before people can read it. See the checks.' | text
+      }}
+    </ds-alert>
+  }
+  @if (canPublish()) {
+    <button
+      type="button"
+      dsButton
+      [disabled]="stopped() || !hasNews() || busy()"
+      (click)="taken.emit({ to: 'published' })"
+    >
+      <ds-icon name="globe" />
+      {{
+        (one.status !== 'published'
+          ? 'Publish now'
+          : hasNews()
+            ? 'Publish the changes'
+            : 'Everything is online'
+        ) | text
+      }}
+    </button>
+    @if (one.status === 'draft' || one.status === 'scheduled') {
+      <div class="later">
+        <ds-form-field [label]="'Or later' | text">
+          <input dsInput type="datetime-local" [(value)]="moment" />
+        </ds-form-field>
+        <button
+          type="button"
+          dsButton
+          variant="secondary"
+          [disabled]="stopped() || !isLater() || busy()"
+          (click)="schedule()"
+        >
+          {{ 'Schedule' | text }}
+        </button>
+      </div>
+    }
+  } @else if (isWaiting()) {
+    <ds-alert>{{ 'Somebody has to look at it first.' | text }}</ds-alert>
+  } @else {
+    <button
+      type="button"
+      dsButton
+      [disabled]="stopped() || !hasNews() || busy()"
+      (click)="taken.emit({ to: 'review' })"
+    >
+      <ds-icon name="check" /> {{ 'Ask for approval' | text }}
+    </button>
+  }
+  <div class="others">
+    @switch (one.status) {
+      @case ('scheduled') {
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="secondary"
+          [disabled]="busy()"
+          (click)="taken.emit({ to: 'draft' })"
+        >
+          {{ 'Don’t publish it' | text }}
+        </button>
+      }
+      @case ('archived') {
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="secondary"
+          [disabled]="busy()"
+          (click)="taken.emit({ to: 'draft' })"
+        >
+          {{ 'Make it a draft again' | text }}
+        </button>
+      }
+      @default {
+        <button
+          type="button"
+          dsButton
+          size="small"
+          variant="secondary"
+          [disabled]="busy()"
+          (click)="taken.emit({ to: 'archived' })"
+        >
+          {{
+            (one.status === 'published' ? 'Take it offline' : 'Archive') | text
+          }}
+        </button>
+      }
+    }
+  </div>
+}
+<a [coreMarketLink]="'content/articles/compare-versions/' + one.id">
+  {{ 'Compare versions' | text }}
+</a>

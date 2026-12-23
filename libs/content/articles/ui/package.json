@@ -1,0 +1,21 @@
+{
+  "name": "@marketplace/content/articles/ui",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/content/articles/util": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/input": "0.0.1",
+    "@marketplace/design-system/meter": "0.0.1",
+    "@marketplace/design-system/textarea": "0.0.1",
+    "@marketplace/entities/article/model": "0.0.1",
+    "@marketplace/toolkit/text": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
