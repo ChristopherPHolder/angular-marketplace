@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { ShipmentSource } from '@marketplace/entities/shipment/contract';
@@ -61,7 +62,9 @@ export class ShipmentRepository implements ShipmentSource {
   }
 
   async change(id: string, changes: Partial<ShipmentDraft>): Promise<Shipment> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

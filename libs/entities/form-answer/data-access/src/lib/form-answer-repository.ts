@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { FormAnswerSource } from '@marketplace/entities/form-answer/contract';
@@ -64,7 +65,9 @@ export class FormAnswerRepository implements FormAnswerSource {
     id: string,
     changes: Partial<FormAnswerDraft>,
   ): Promise<FormAnswer> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {

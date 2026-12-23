@@ -32,14 +32,19 @@ export interface ${typeName}Source extends DataSource<${typeName}, ${typeName}Dr
 export function dataAccessFiles(entity) {
   const { typeName, name, plural, variable: it, title } = entity;
   const titleField = title.match(/^\w+$/) ? title : title.match(/\w+/)[0];
-  const texts = entity.fields.filter((one) => !one.system && ['text', 'long-text', 'reference'].includes(one.kind));
-  const isDraftField = texts.some((one) => one.name === titleField && !one.nameField);
+  const texts = entity.fields.filter(
+    (one) =>
+      !one.system && ['text', 'long-text', 'reference'].includes(one.kind),
+  );
+  const isDraftField = texts.some(
+    (one) => one.name === titleField && !one.nameField,
+  );
   const changed = isDraftField ? titleField : texts[0].name;
   return {
     'index.ts': `export * from './lib/${name}-loader';
 export * from './lib/${name}-repository';`,
     [`lib/${name}-repository.ts`]: `import { Service, inject } from '@angular/core';
-import { ApiClient, ApiError, ListRequest, Page, toQueryParams } from '@marketplace/core/api/util';
+import { ApiClient, ApiError, ListRequest, Page, toQueryParams, withEmptied } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { ${typeName}Source } from '@marketplace/entities/${name}/contract';
 import { ${typeName}, ${typeName}Draft, read${typeName} } from '${model(entity)}';
@@ -82,7 +87,9 @@ export class ${typeName}Repository implements ${typeName}Source {
   }
 
   async change(id: string, changes: Partial<${typeName}Draft>): Promise<${typeName}> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {
@@ -282,13 +289,18 @@ const texts = (all) => `[${all.map(quote).join(', ')}]`;
 /** What the mother puts into a field, as code that uses \`n\`: 0 for the first. */
 function motherValue(field, entity) {
   const { kind, range = [1, 9], days = [-30, 0] } = field;
-  const between = (digits) => `between(${range[0]}, ${range[1]}, n${digits ? `, ${digits}` : ''})`;
+  const between = (digits) =>
+    `between(${range[0]}, ${range[1]}, n${digits ? `, ${digits}` : ''})`;
   if (field.nameOf) {
     const target = entityOf(field.nameOf.entity);
-    const main = target.fields.find((one) => one.name === target.title.match(/\w+/)[0]);
+    const main = target.fields.find(
+      (one) => one.name === target.title.match(/\w+/)[0],
+    );
     const examples =
       main?.examples ??
-      entityOf(main?.entity ?? 'listing').fields.find((one) => one.examples && one.name !== 'type').examples;
+      entityOf(main?.entity ?? 'listing').fields.find(
+        (one) => one.examples && one.name !== 'type',
+      ).examples;
     return `pick(${texts(examples)}, n)`;
   }
   switch (kind) {
@@ -301,7 +313,9 @@ function motherValue(field, entity) {
     case 'money':
       return `euros(${between()})`;
     case 'date':
-      return days[0] === days[1] ? `daysFromStart(${days[0]})` : `daysFromStart(between(${days[0]}, ${days[1]}, n))`;
+      return days[0] === days[1]
+        ? `daysFromStart(${days[0]})`
+        : `daysFromStart(between(${days[0]}, ${days[1]}, n))`;
     case 'flag':
       return 'n % 3 === 0';
     case 'choice':
@@ -329,7 +343,9 @@ function motherValue(field, entity) {
     case 'reference':
       return `\`demo:\${(n % 7) + 1}\``;
     default:
-      return field.name === entity.title ? `numbered(${texts(field.examples)}, n)` : `pick(${texts(field.examples)}, n)`;
+      return field.name === entity.title
+        ? `numbered(${texts(field.examples)}, n)`
+        : `pick(${texts(field.examples)}, n)`;
   }
 }
 
@@ -366,11 +382,16 @@ const drawing = (n: number): Picture => ({
   height: 600,
 });`,
 };
-const HELPER_NEEDS = { daysFromStart: ['START'], numbered: ['pick'], START: [] };
+const HELPER_NEEDS = {
+  daysFromStart: ['START'],
+  numbered: ['pick'],
+  START: [],
+};
 
 export function testingFiles(entity, { plan }) {
   const { typeName, name, propertyName: item, statuses, plural } = entity;
-  const hasRepository = !plan.libraries || plan.libraries.includes('data-access');
+  const hasRepository =
+    !plan.libraries || plan.libraries.includes('data-access');
   const fields = motherFields(entity.fields, entity);
   const status = statuses
     ? `status: pick(${texts(usualFirst(statuses).map(({ value }) => value))} as const, n),`
@@ -381,7 +402,8 @@ export function testingFiles(entity, { plan }) {
     used.add(helper);
     for (const other of HELPER_NEEDS[helper] ?? []) need(other);
   };
-  for (const helper of Object.keys(HELPERS)) if (new RegExp(`\\b${helper}\\(`).test(body)) need(helper);
+  for (const helper of Object.keys(HELPERS))
+    if (new RegExp(`\\b${helper}\\(`).test(body)) need(helper);
   const types = [];
   if (used.has('euros')) types.push({ kind: 'money' });
   if (used.has('drawing')) types.push({ kind: 'picture' });
@@ -415,7 +437,8 @@ function create(n: number): ${typeName} {
 `,
   };
   if (!hasRepository) {
-    files[`lib/${name}.mother.spec.ts`] = `import { read${typeName} } from '${model(entity)}';
+    files[`lib/${name}.mother.spec.ts`] =
+      `import { read${typeName} } from '${model(entity)}';
 import { ${item}Mother } from './${name}.mother';
 
 describe('${item}Mother', () => {
@@ -441,8 +464,11 @@ describe('${item}Mother', () => {
   }
 
   const first = statuses?.[0].value;
-  const forbidden = statuses?.find(({ value }) => value !== first && !statuses[0].next.includes(value));
-  files[`lib/${name}-repository.fake.ts`] = `import { EnvironmentProviders, Service, makeEnvironmentProviders } from '@angular/core';
+  const forbidden = statuses?.find(
+    ({ value }) => value !== first && !statuses[0].next.includes(value),
+  );
+  files[`lib/${name}-repository.fake.ts`] =
+    `import { EnvironmentProviders, Service, makeEnvironmentProviders } from '@angular/core';
 import { ApiError, ListRequest, Page } from '@marketplace/core/api/util';
 import { ${typeName}Repository } from '@marketplace/entities/${name}/data-access';
 import { ${typeName}, ${typeName}Draft, ${statuses ? `can${typeName}Become, ` : ''}select${pascal(plural)} } from '${model(entity)}';
@@ -531,7 +557,8 @@ export function provide${typeName}RepositoryFake(): EnvironmentProviders {
   ]);
 }
 `;
-  files[`lib/${name}-repository.fake.spec.ts`] = `import { TestBed } from '@angular/core/testing';
+  files[`lib/${name}-repository.fake.spec.ts`] =
+    `import { TestBed } from '@angular/core/testing';
 import { ${typeName}Repository } from '@marketplace/entities/${name}/data-access';
 import { read${typeName} } from '${model(entity)}';
 import { ${typeName}RepositoryFake, provide${typeName}RepositoryFake } from './${name}-repository.fake';

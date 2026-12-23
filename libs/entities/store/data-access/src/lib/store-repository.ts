@@ -5,6 +5,7 @@ import {
   ListRequest,
   Page,
   toQueryParams,
+  withEmptied,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import type { StoreSource } from '@marketplace/entities/store/contract';
@@ -61,7 +62,9 @@ export class StoreRepository implements StoreSource {
   }
 
   async change(id: string, changes: Partial<StoreDraft>): Promise<Store> {
-    return readOne(await this.api.put<unknown>(this.path(id), changes));
+    return readOne(
+      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
+    );
   }
 
   remove(id: string): Promise<void> {
