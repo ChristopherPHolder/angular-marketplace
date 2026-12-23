@@ -1,0 +1,30 @@
+<product-frame [of]="listing" [heading]="options.title" like="bar" size="4rem">
+  <ng-template>
+    @if (place() >= 0) {
+      <p class="advice">{{ advice() }}</p>
+      <ds-scale
+        [label]="'How it fits' | text"
+        [levels]="levels"
+        [current]="place()"
+      />
+    }
+    @if (people(); as people) {
+      @if (people.lines.length) {
+        <ul>
+          @for (one of people.lines; track $index) {
+            <li>
+              @for (column of people.columns; track column.name) {
+                @if (one[column.name]; as cell) {
+                  <span [class.first]="$first"
+                    ><small>{{ column.label | text }}</small>
+                    {{ cell | cell: column }}</span
+                  >
+                }
+              }
+            </li>
+          }
+        </ul>
+      }
+    }
+  </ng-template>
+</product-frame>
