@@ -246,6 +246,22 @@ export const VERBS = {
   'waiting-for-seller': 'Ask the seller',
   withdrawn: 'Withdraw',
   planned: 'Plan it',
+  agreed: 'Agree',
+  approved: 'Approve',
+  available: 'Make available',
+  doing: 'Start',
+  done: 'Mark as done',
+  driving: 'Start the round',
+  expired: 'Mark as expired',
+  final: 'Make final',
+  finished: 'Finish',
+  'on-a-break': 'Take a break',
+  ordered: 'Mark as ordered',
+  'partly-received': 'Partly received',
+  received: 'Mark as received',
+  retired: 'Retire',
+  workshop: 'Send to the workshop',
+  'written-off': 'Write off',
 };
 /** Asks before it does these. */
 export const FINAL = [
