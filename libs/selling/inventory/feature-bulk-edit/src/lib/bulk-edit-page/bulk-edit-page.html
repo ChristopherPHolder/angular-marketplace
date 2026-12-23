@@ -1,0 +1,85 @@
+<core-page-layout page="selling/inventory/bulk-edit">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Change many listings"
+      intro="One change of price or stock for all of them. You see what happens before it does."
+    >
+      <a dsButton variant="secondary" coreMarketLink="selling/inventory">{{
+        'My listings' | text
+      }}</a>
+    </core-page-heading>
+    @if (done(); as result) {
+      <ds-alert [tone]="result.failed ? 'warning' : 'success'">
+        {{ 'Done for {count}.' | text: { count: result.count } }}
+        @if (result.failed) {
+          {{ 'Not possible for {count}.' | text: { count: result.failed } }}
+        }
+        @if (result.count) {
+          <button
+            dsButton
+            variant="ghost"
+            size="small"
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="undo(result)"
+          >
+            {{ 'Undo' | text }}
+          </button>
+        }
+      </ds-alert>
+    }
+    <div class="columns">
+      <core-page-section name="listings" heading="Which ones">
+        @if (offered.hasValue()) {
+          <selling-listing-choice
+            [listings]="offered.value().items"
+            [(chosen)]="ids"
+            (searched)="text.set($event)"
+          />
+        } @else if (offered.error()) {
+          <core-error-message
+            message="We couldn’t load your listings"
+            (retry)="offered.reload()"
+          />
+        } @else {
+          <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+        }
+      </core-page-section>
+      <div class="change">
+        <core-page-section name="change" heading="What changes">
+          <selling-change-form [(change)]="change" />
+        </core-page-section>
+        @if (ids().length) {
+          <core-page-section name="preview" heading="What it looks like then">
+            @if (listings.error()) {
+              <core-error-message
+                message="We couldn’t load your listings"
+                (retry)="listings.reload()"
+              />
+            } @else {
+              <selling-change-preview [planned]="planned()" />
+              @if (work.problem(); as problem) {
+                <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+              }
+              @if (canManage()) {
+                <button
+                  dsButton
+                  type="button"
+                  [disabled]="!count()"
+                  [loading]="work.isBusy()"
+                  (click)="apply()"
+                >
+                  {{
+                    count()
+                      ? ('Apply to {count}' | text: { count: count() })
+                      : ('Nothing to change yet' | text)
+                  }}
+                </button>
+              }
+            }
+          </core-page-section>
+        }
+      </div>
+    </div>
+  </ng-template>
+</core-page-layout>

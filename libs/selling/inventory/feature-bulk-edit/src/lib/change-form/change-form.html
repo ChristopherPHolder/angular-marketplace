@@ -1,0 +1,79 @@
+<fieldset>
+  <legend>{{ 'Price' | text }}</legend>
+  <ds-segmented-control
+    [label]="'Price' | text"
+    [value]="change().price"
+    (valueChange)="setPrice($event)"
+  >
+    @for (one of prices; track one.value) {
+      <ds-segmented-option [value]="one.value">{{
+        one.label | text
+      }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+  @if (change().price !== 'keep') {
+    <div class="details">
+      <label>
+        {{ priceHint() | text }}
+        <ds-number-input
+          [value]="change().priceBy"
+          (valueChange)="set({ priceBy: $event ?? 0 })"
+          [label]="priceHint() | text"
+          [decreaseLabel]="'Less' | text"
+          [increaseLabel]="'More' | text"
+        />
+      </label>
+      <label>
+        {{ 'New prices are' | text }}
+        <select
+          dsSelect
+          [value]="change().ending"
+          (valueChange)="setEnding($event)"
+        >
+          @for (one of endings; track one.value) {
+            <option [value]="one.value">{{ one.label | text }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <ds-switch
+      [checked]="change().showsBefore"
+      (checkedChange)="set({ showsBefore: $event })"
+      >{{
+        'Show buyers the price from before when it gets cheaper' | text
+      }}</ds-switch
+    >
+  }
+</fieldset>
+<fieldset>
+  <legend>{{ 'In stock' | text }}</legend>
+  <ds-segmented-control
+    [label]="'In stock' | text"
+    [value]="change().quantity"
+    (valueChange)="setQuantity($event)"
+  >
+    @for (one of quantities; track one.value) {
+      <ds-segmented-option [value]="one.value">{{
+        one.label | text
+      }}</ds-segmented-option>
+    }
+  </ds-segmented-control>
+  @if (change().quantity !== 'keep') {
+    <label>
+      {{
+        (change().quantity === 'add'
+          ? 'How many more? Below zero takes away.'
+          : 'How many of each'
+        ) | text
+      }}
+      <ds-number-input
+        [value]="change().quantityBy"
+        (valueChange)="set({ quantityBy: $event ?? 0 })"
+        [label]="'How many' | text"
+        [min]="change().quantity === 'fixed' ? 0 : undefined"
+        [decreaseLabel]="'One less' | text"
+        [increaseLabel]="'One more' | text"
+      />
+    </label>
+  }
+</fieldset>
