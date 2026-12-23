@@ -4044,6 +4044,7 @@
             "forms",
             "localization",
             "media",
+            "notifications",
             "permissions",
             "processes",
             "storage",
