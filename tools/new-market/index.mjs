@@ -14,7 +14,7 @@ const { values, positionals } = parseArgs({
     description: { type: 'string', default: '' },
     language: { type: 'string', default: 'en' },
     currency: { type: 'string', default: 'EUR' },
-    preset: { type: 'string', default: 'clean-shop' },
+    preset: { type: 'string', default: 'clean shop' },
     like: { type: 'string', default: 'solestead' },
     folder: { type: 'string', default: 'markets' },
   },
