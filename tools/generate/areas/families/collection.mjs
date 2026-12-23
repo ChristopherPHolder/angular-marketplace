@@ -97,7 +97,8 @@ function inOrder(entity, { sort = '', with: own = '' }) {
 export const collection = family((at, say) => {
   const entity = entityOf(say.entity);
   const { plural, variable } = namesOf(entity);
-  const id = say.of && `${entityOf(say.of).variable}Id`;
+  const id =
+    say.of && `${entityOf(say.of).variable.replace(/^shop$/, 'store')}Id`;
   const filters = [
     say.filters,
     id && `...(this.${id} && { ${id}: this.${id} })`,
