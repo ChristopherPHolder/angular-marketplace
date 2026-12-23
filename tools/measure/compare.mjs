@@ -280,6 +280,9 @@ async function measure() {
   if (unknown.length)
     fail(`There is no ${unknown}. Try ${Object.keys(scenarios)}.`);
   if (!CHROME) fail('This needs a Chrome: set CHROME to its path.');
+  // The CLI keeps its cache in the main checkout then, where we don't empty it.
+  if (statSync(join(root, '.git')).isFile())
+    fail('Git worktrees share the cache of the CLI. Measure in a clone.');
   try {
     for (let round = firstRound; round < firstRound + rounds; round++) {
       const first = (round - 1) % tools.length;
