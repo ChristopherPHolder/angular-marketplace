@@ -49,9 +49,7 @@ describe(WhenForm, () => {
   it('starts and ends at a moment', async () => {
     const { when } = mountForm();
 
-    fireEvent.change(await screen.findByLabelText('From'), {
-      target: { value: '2099-11-27T08:00' },
-    });
+    fill(await screen.findByLabelText('From'), '2099-11-27T08:00');
     const from = new Date('2099-11-27T08:00').toISOString();
     expect(when()).toEqual({ from });
     expect(screen.getByLabelText('From')).toHaveProperty(
@@ -59,9 +57,7 @@ describe(WhenForm, () => {
       '2099-11-27T08:00',
     );
 
-    fireEvent.change(screen.getByLabelText('Until'), {
-      target: { value: '2099-11-26T08:00' },
-    });
+    fill(screen.getByLabelText('Until'), '2099-11-26T08:00');
     await screen.findByText(/ends before it starts/);
   });
 
@@ -91,6 +87,13 @@ describe(WhenForm, () => {
     );
   });
 });
+
+/** As a browser does it: every part that is typed, and once at the end. */
+function fill(field: HTMLElement, value: string): void {
+  fireEvent.input(field, { target: { value } });
+  fireEvent.change(field);
+  TestBed.tick();
+}
 
 function mountForm(
   start: {
