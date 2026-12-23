@@ -29,7 +29,7 @@ const listed = (plural) =>
  * @param say.sum instead of counting: a money field to add up
  */
 export function tally({ entity, by, groups, sum, ...say }) {
-  const { variable, plural } = namesOf(entityOf(entity));
+  const { propertyName, plural } = namesOf(entityOf(entity));
   const inTest = groups.flatMap(([value, , count]) =>
     Array(count).fill(quote(value)),
   );
@@ -47,7 +47,7 @@ export function tally({ entity, by, groups, sum, ...say }) {
       listFeed(at, entity, {
         rows: 'rows',
         items: `([${inTest.join(', ')}] as const).map((${by}, index) =>
-  ${variable}Mother.build({ id: \`demo:\${index + 1}\`, ${by}${amount} }),
+  ${propertyName}Mother.build({ id: \`demo:\${index + 1}\`, ${by}${amount} }),
 )`,
         empty: say.empty,
         rowDoc: 'A kind, and how much there is of it.',
@@ -70,7 +70,7 @@ export function tally({ entity, by, groups, sum, ...say }) {
  * @param say.name, say.number the fields, @param say.examples `[name, number]`
  */
 export function each({ entity, name, number, examples, ...say }) {
-  const { variable, plural } = namesOf(entityOf(entity));
+  const { propertyName, plural } = namesOf(entityOf(entity));
   return {
     ...say,
     rows: examples.map(([label, value]) => `${label} | ${value}`),
@@ -78,7 +78,7 @@ export function each({ entity, name, number, examples, ...say }) {
       listFeed(at, entity, {
         rows: 'rows',
         items: `[
-  ${examples.map(([label, value], index) => `${variable}Mother.build({ id: 'demo:${index + 1}', ${name}: ${quote(label)}, ${number}: ${value} })`).join(',\n  ')},
+  ${examples.map(([label, value], index) => `${propertyName}Mother.build({ id: 'demo:${index + 1}', ${name}: ${quote(label)}, ${number}: ${value} })`).join(',\n  ')},
 ]`,
         empty: say.empty,
         rowDoc: 'One of them, and its number.',

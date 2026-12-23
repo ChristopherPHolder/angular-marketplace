@@ -7395,6 +7395,7 @@
     },
     {
       "name": "merchandising",
+      "split": true,
       "purpose": "Arrange what shoppers see and in what order",
       "core": [],
       "domains": [
@@ -7560,6 +7561,7 @@
     },
     {
       "name": "rules-engine",
+      "split": true,
       "purpose": "Change how the marketplace behaves without a release",
       "core": [],
       "domains": [
@@ -7729,6 +7731,7 @@
     },
     {
       "name": "rewards",
+      "split": true,
       "purpose": "Reward people for coming back",
       "core": [],
       "domains": [
@@ -7898,6 +7901,7 @@
     },
     {
       "name": "fulfilment",
+      "split": true,
       "purpose": "Decide where each order ships from and see it arrive",
       "core": [],
       "domains": [
@@ -8071,6 +8075,7 @@
     },
     {
       "name": "returns-center",
+      "split": true,
       "purpose": "Take things back and recover their value",
       "core": [],
       "domains": [
@@ -8236,6 +8241,7 @@
     },
     {
       "name": "shipping-desk",
+      "split": true,
       "purpose": "Choose carriers, price postage and follow parcels",
       "core": [],
       "domains": [
@@ -8401,6 +8407,7 @@
     },
     {
       "name": "cross-border",
+      "split": true,
       "purpose": "Sell into other countries without surprises",
       "core": [],
       "domains": [
@@ -8566,6 +8573,7 @@
     },
     {
       "name": "insurance",
+      "split": true,
       "purpose": "Cover goods and transactions and handle what goes wrong",
       "core": [],
       "domains": [

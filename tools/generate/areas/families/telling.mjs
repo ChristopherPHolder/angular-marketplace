@@ -507,7 +507,7 @@ export interface ${at.name}Step {
         context: `{ ${id}: 'demo:1' }`,
         seed: seedOf(at, `{ ${plural}: [${variable}] }`),
         repository: `${typeName}RepositoryFake`,
-        fixtures: `const ${variable} = ${variable}Mother.build({ id: 'demo:1', ${say.with} });`,
+        fixtures: `const ${variable} = ${propertyName}Mother.build({ id: 'demo:1', ${say.with} });`,
       },
       proof: undefined,
       tests: [
@@ -569,7 +569,7 @@ export const progress = family((at, say) => {
     request: `{ ${[`sort: '${say.sort ?? entity.sort}'`, filters && `filters: { ${filters} }`, 'pageSize: 1'].filter(Boolean).join(', ')} }`,
     empty: say.empty,
     seed: `{ ${plural}: [${variable}] }`,
-    fixtures: `const ${variable} = ${variable}Mother.build({ id: 'demo:1', status: '${say.status}'${say.with ? `, ${say.with}` : ''} });`,
+    fixtures: `const ${variable} = ${propertyName}Mother.build({ id: 'demo:1', status: '${say.status}'${say.with ? `, ${say.with}` : ''} });`,
   });
   if (id) {
     base.injects += `\n  private readonly ${id} = this.widget.context['${id}'];`;
@@ -669,7 +669,7 @@ export const spotlight = family((at, say) => {
     request: `{ ${[`sort: '${say.sort ?? entity.sort}'`, say.filters && `filters: { ${say.filters} }`, 'pageSize: 1'].filter(Boolean).join(', ')} }`,
     empty: say.empty,
     seed: `{ ${plural}: [${variable}] }`,
-    fixtures: `const ${variable} = ${variable}Mother.build({ id: 'demo:1'${say.with ? `, ${say.with}` : ''} });`,
+    fixtures: `const ${variable} = ${propertyName}Mother.build({ id: 'demo:1'${say.with ? `, ${say.with}` : ''} });`,
   });
   const path = say.path
     ? `'${say.path}'`
