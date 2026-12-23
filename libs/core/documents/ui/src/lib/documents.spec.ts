@@ -77,6 +77,30 @@ describe(Contract, () => {
       page.querySelector('core-document-signatures')?.children,
     ).toHaveLength(2);
   });
+
+  it('keeps the line empty of those who haven’t signed yet', async () => {
+    await mountDocument(Contract, {
+      ...basics,
+      title: 'Rental agreement',
+      clauses: [],
+      signatures: ['Landlord', 'Tenant'],
+      signed: [
+        {
+          role: 'Tenant',
+          name: 'Robin Doe',
+          place: 'Eastmere',
+          date: '2026-12-22',
+        },
+      ],
+    });
+
+    expect(screen.getByText(/^Landlord/).textContent).toContain(
+      'place and date',
+    );
+    expect(screen.getByText(/^Tenant/).textContent).toMatch(
+      /Robin Doe, Eastmere,\s+Dec 22, 2026/,
+    );
+  });
 });
 
 describe(InspectionSheet, () => {
