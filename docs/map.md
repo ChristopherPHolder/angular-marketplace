@@ -46,7 +46,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`insights`](#insights)                                     | Selling             |      13 |      22 |      17 |        67 |         60 |
 | [`services`](#services)                                     | For everyone        |       8 |      15 |       9 |        64 |         94 |
 | [`account`](#account)                                       | For everyone        |       7 |      18 |       7 |        51 |         89 |
-| [`blocks`](#blocks)                                         | For everyone        |      10 |       0 |      38 |        58 |         64 |
+| [`blocks`](#blocks)                                         | For everyone        |      11 |       0 |      43 |        66 |         70 |
 | [`product`](#product)                                       | For everyone        |       8 |       7 |      33 |        57 |         73 |
 | [`content`](#content)                                       | Running the company |       3 |      10 |       1 |        25 |         46 |
 | [`company-site`](#company-site)                             | For everyone        |       4 |      10 |      20 |        33 |         26 |
@@ -64,17 +64,17 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                     |         |         |         |        94 |        282 |
 | Toolkit                                                     |                     |         |         |         |        13 |            |
 | Server                                                      |                     |         |         |         |        30 |            |
-| **Total**                                                   |                     | **302** | **262** | **276** | **1,747** |  **2,430** |
+| **Total**                                                   |                     | **303** | **262** | **281** | **1,755** |  **2,436** |
 
-These libraries import each other 21,910 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 22,090 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
 | `feature`     |       234 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       276 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       323 | Presentational components                                                        |
-| `data-access` |       221 | State and API calls                                                              |
-| `testing`     |       204 | Fakes and sample data for the tests of other libraries                           |
+| `widget`      |       281 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       324 | Presentational components                                                        |
+| `data-access` |       222 | State and API calls                                                              |
+| `testing`     |       205 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       136 | A domain's routes                                                                |
 | `util`        |       152 | Types and plain functions                                                        |
 | `server`      |       143 | Runs on the server only: its own parts, what an area does there, and the sources |
@@ -502,7 +502,7 @@ Solid boxes are pages, dashed ones are widgets.
 
 ## Blocks
 
-Fill any page with ready-made sections. 10 domains and 38 widgets, listed in [Components](components.md#blocks).
+Fill any page with ready-made sections. 11 domains and 43 widgets, listed in [Components](components.md#blocks).
 
 ## Product
 

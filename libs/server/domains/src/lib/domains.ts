@@ -933,6 +933,15 @@ export const domains: readonly Domain[] = [
     pages: [],
   },
   {
+    module: 'blocks/ads',
+    access: 'anyone',
+    view: 'blocks.ads.view',
+    manage: 'blocks.ads.manage',
+    isAlwaysOn: false,
+    uses: [],
+    pages: [],
+  },
+  {
     module: 'blocks/media',
     access: 'anyone',
     view: 'blocks.media.view',

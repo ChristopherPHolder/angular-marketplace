@@ -36,7 +36,7 @@ One domain after the other works best, each with a commit of its own.
 | [`account`](#account)             |       3 |     6 |       2 |
 | [`communication`](#communication) |       8 |    15 |      12 |
 | [`community`](#community)         |       5 |    12 |       5 |
-| [`blocks`](#blocks)               |       5 |     0 |      17 |
+| [`blocks`](#blocks)               |       4 |     0 |      12 |
 | [`product`](#product)             |      17 |    24 |      59 |
 | [`warehouse`](#warehouse)         |      10 |    22 |       9 |
 | [`fleet`](#fleet)                 |      10 |    22 |       8 |
@@ -211,23 +211,16 @@ Connections that wait for it:
 
 ## Blocks
 
-Fill any page with ready-made sections. 5 of its 15 domains are left out, the others exist.
+Fill any page with ready-made sections. 4 of its 15 domains are left out, the others exist.
 
-| Domain           | Pages | Widgets                                                     | Needs first |
-| ---------------- | ----- | ----------------------------------------------------------- | ----------- |
-| `ads`            |       | display ad, native ad, interstitial, video ad, shoppable ad |             |
-| `questionnaires` |       | survey, poll, enquiry                                       |             |
-| `feeds`          |       | activity feed, social feed, live stream                     |             |
-| `numbers`        |       | figure row, chart block                                     |             |
-| `shopfronts`     |       | shop header, about the shop, shop policies, shop hours      |             |
+| Domain           | Pages | Widgets                                                | Needs first |
+| ---------------- | ----- | ------------------------------------------------------ | ----------- |
+| `questionnaires` |       | survey, poll, enquiry                                  |             |
+| `feeds`          |       | activity feed, social feed, live stream                |             |
+| `numbers`        |       | figure row, chart block                                |             |
+| `shopfronts`     |       | shop header, about the shop, shop policies, shop hours |             |
 
-Works with entities that don't wait: `campaign`, `listing`, `guide`, `review`, `category`, `seller`, `collection`.
-
-Connections that wait for it:
-
-- `discovery/landing` shows "display ad" from `blocks/ads`
-- `search/results` shows "native ad" from `blocks/ads`
-- `blocks/ads` starts `bag.add` in `purchase/bag`
+Works with entities that don't wait: `listing`, `guide`, `review`, `category`, `seller`, `collection`.
 
 ## Product
 

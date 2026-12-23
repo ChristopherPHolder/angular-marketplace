@@ -148,7 +148,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `invoice`           | orders                                                                                                         |
 | `claim`             | orders, selling, analytics, operations                                                                         |
 | `promotion`         | discovery, purchase, selling, blocks                                                                           |
-| `campaign`          | insights                                                                                                       |
+| `campaign`          | insights, blocks                                                                                               |
 | `conversation`      | search                                                                                                         |
 | `notification`      | search, insights, studio                                                                                       |
 | `abuse-report`      | operations                                                                                                     |
@@ -180,13 +180,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 1,747 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
+How many of the 1,755 libraries depend on these, directly or through others. The app depends on all of them, so it isn't counted. This is what `nx affected` would rebuild and retest.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |            822 |
-| `core/session/data-access`              |            779 |
-| `entities/listing/ui`                   |            443 |
+| `core/api/data-access`                  |            823 |
+| `core/session/data-access`              |            780 |
+| `entities/listing/ui`                   |            449 |
 | `core/reporting/ui`                     |             89 |
 | `entities/order/data-access`            |            155 |
 | `purchase/bag/data-access`              |              7 |
@@ -220,6 +220,8 @@ How many of the 1,747 libraries depend on these, directly or through others. The
 | rating summary      | `listing/reviews`           | `listing/sellers`   |
 | voucher field       | `purchase/vouchers`         | `purchase/checkout` |
 | delivery estimate   | `orders/delivery`           | `orders/overview`   |
+| display ad          | `blocks/ads`                | `discovery/landing` |
+| native ad           | `blocks/ads`                | `search/results`    |
 | listing carousel    | `blocks/listings`           | `discovery/landing` |
 | size table          | `product/sizes`             | `listing/details`   |
 | share of a day      | `product/facts`             | `listing/details`   |

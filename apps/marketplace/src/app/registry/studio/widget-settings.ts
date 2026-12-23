@@ -121,6 +121,10 @@ export const widgetSettings: Readonly<
     import('@marketplace/blocks/showcases/widget-lookbook').then(
       (m) => m.lookbookSettings,
     ),
+  'blocks/ads/interstitial': () =>
+    import('@marketplace/blocks/ads/widget-interstitial').then(
+      (m) => m.interstitialSettings,
+    ),
   'blocks/social-proof/testimonials': () =>
     import('@marketplace/blocks/social-proof/widget-testimonials').then(
       (m) => m.testimonialsSettings,
