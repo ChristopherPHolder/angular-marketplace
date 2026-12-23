@@ -241,6 +241,28 @@
       "@marketplace/automation/workflows/util": [
         "./libs/automation/workflows/util/src/index.ts"
       ],
+      "@marketplace/blocks/ads/data-access": [
+        "./libs/blocks/ads/data-access/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/testing": [
+        "./libs/blocks/ads/testing/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/ui": ["./libs/blocks/ads/ui/src/index.ts"],
+      "@marketplace/blocks/ads/widget-display-ad": [
+        "./libs/blocks/ads/widget-display-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-interstitial": [
+        "./libs/blocks/ads/widget-interstitial/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-native-ad": [
+        "./libs/blocks/ads/widget-native-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-shoppable-ad": [
+        "./libs/blocks/ads/widget-shoppable-ad/src/index.ts"
+      ],
+      "@marketplace/blocks/ads/widget-video-ad": [
+        "./libs/blocks/ads/widget-video-ad/src/index.ts"
+      ],
       "@marketplace/blocks/banners/data-access": [
         "./libs/blocks/banners/data-access/src/index.ts"
       ],
