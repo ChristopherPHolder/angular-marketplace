@@ -1,5 +1,6 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .back {
@@ -9,11 +10,19 @@
   color: var(--color-text-muted);
 }
 
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+  align-items: center;
+}
+
 .bar {
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--space) * 2);
   align-items: center;
+  margin-block-end: calc(var(--space) * 4);
 
   p {
     display: flex;
@@ -22,6 +31,14 @@
     margin: 0;
     margin-inline-start: auto;
     color: var(--color-text-muted);
+  }
+
+  ds-toolbar a {
+    flex: none;
+    padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    text-decoration: none;
   }
 
   .failed {
@@ -39,7 +56,8 @@
 }
 
 automation-flow-canvas {
-  block-size: clamp(320px, 60vh, 760px);
+  --flow-height: clamp(320px, 100dvh - 21rem, 900px);
+
   min-inline-size: 0;
 }
 
@@ -82,7 +100,7 @@ aside {
 
   /* The canvas stays where it is while somebody goes through long settings. */
   aside {
-    max-block-size: clamp(320px, 60vh, 760px);
+    max-block-size: clamp(320px, 100dvh - 21rem, 900px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }

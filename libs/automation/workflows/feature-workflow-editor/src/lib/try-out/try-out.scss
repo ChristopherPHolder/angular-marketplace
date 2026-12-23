@@ -37,6 +37,13 @@ p {
   white-space: pre-line;
 }
 
+summary {
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 ds-segmented-control {
   justify-self: start;
   max-inline-size: 100%;

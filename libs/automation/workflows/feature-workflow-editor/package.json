@@ -29,7 +29,9 @@
     "@marketplace/design-system/segmented-control": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
     "@marketplace/entities/workflow/model": "0.0.1",
-    "@marketplace/core/navigation/data-access": "0.0.1"
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/design-system/toolbar": "0.0.1",
+    "@marketplace/design-system/tooltip": "0.0.1"
   },
   "sideEffects": false,
   "private": true

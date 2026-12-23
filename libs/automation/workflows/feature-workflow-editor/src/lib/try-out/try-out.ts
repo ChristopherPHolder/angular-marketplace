@@ -43,11 +43,24 @@ export class TryOut {
     this.flow().steps.find(({ type }) => type === 'trigger'),
   );
   protected readonly about = computed(() => triggerOf(this.start()?.uses));
-  private readonly known = computed(() => valuesOfTrigger(this.start()?.uses));
+  protected readonly known = computed(() =>
+    valuesOfTrigger(this.start()?.uses),
+  );
   protected readonly schema = computed(
     (): FormSchema => ({ fields: this.known().map(toField) }),
   );
-  protected readonly example = computed(() => exampleValues(this.known()));
+  protected readonly example = computed(
+    (): FlowValues =>
+      Object.fromEntries(
+        Object.entries(exampleValues(this.known())).map(([name, value]) => {
+          const isDate = this.known().some(
+            (one) => one.name === name && one.type === 'date',
+          );
+          // A field for a day knows no time.
+          return [name, isDate ? String(value).slice(0, 10) : value];
+        }),
+      ),
+  );
   private readonly values = linkedSignal<FlowValues>(() => this.example());
   /** What somebody decided on the way, by the id of the step. */
   private readonly answers = signal<Readonly<Record<string, string>>>({});
@@ -91,15 +104,18 @@ function saidBy(
 }
 
 function toField({ name, label, type, options }: FlowValue): FieldSchema {
+  const required = true;
   switch (type) {
     case 'number':
     case 'money':
-      return { name, label, type: 'number' };
+      return { name, label, type: 'number', required };
     case 'yes-no':
       return { name, label, type: 'yes-no' };
     case 'choice':
-      return { name, label, type: 'choice', options };
+      return { name, label, type: 'choice', options, required };
+    case 'date':
+      return { name, label, type: 'date', required };
     default:
-      return { name, label, type: 'text' };
+      return { name, label, type: 'text', required };
   }
 }
