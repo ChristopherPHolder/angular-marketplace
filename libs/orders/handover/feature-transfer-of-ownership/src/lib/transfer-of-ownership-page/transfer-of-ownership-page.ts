@@ -8,7 +8,7 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { OrderChoice, OrderHighlight } from '@marketplace/entities/order/ui';
 import { HandoverStore } from '@marketplace/orders/handover/data-access';
-import { NEW_OWNER_STEPS, toNewOwner } from '../new-owner-steps';
+import { NEW_OWNER_STEPS, toNewOwner } from '../new-owner-questions';
 import { TransferPaper } from '../transfer-paper/transfer-paper';
 
 /** Who it belongs to from now on, on a paper both sign. */
