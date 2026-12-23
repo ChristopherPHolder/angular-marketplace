@@ -10,6 +10,7 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
+import { FormField } from '@marketplace/design-system/form-field';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Listing } from '@marketplace/entities/listing/model';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
@@ -17,7 +18,7 @@ import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 /** The two things sellers change most, without leaving the list. */
 @Component({
   selector: 'selling-quick-edit',
-  imports: [Alert, Button, NumberInput, TextPipe],
+  imports: [Alert, Button, FormField, NumberInput, TextPipe],
   templateUrl: './quick-edit.html',
   styleUrl: './quick-edit.scss',
 })

@@ -1,5 +1,6 @@
 import { Component, computed, model } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { FormField } from '@marketplace/design-system/form-field';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import {
   SegmentedControl,
@@ -41,6 +42,7 @@ const ENDINGS: readonly { readonly value: Ending; readonly label: string }[] = [
 @Component({
   selector: 'selling-change-form',
   imports: [
+    FormField,
     NumberInput,
     SegmentedControl,
     SegmentedOption,
@@ -61,6 +63,11 @@ export class ChangeForm {
     this.change().price === 'fixed'
       ? 'New price'
       : 'By how much? Below zero makes it cheaper.',
+  );
+  protected readonly quantityHint = computed(() =>
+    this.change().quantity === 'add'
+      ? 'How many more? Below zero takes away.'
+      : 'How many of each',
   );
 
   protected set(changes: Partial<BulkChange>): void {

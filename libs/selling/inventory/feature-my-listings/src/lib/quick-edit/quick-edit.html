@@ -1,25 +1,21 @@
 <form (submit)="save($event)">
-  <label>
-    {{ 'Price' | text }} ({{ listing().price.currency }})
+  <ds-form-field [label]="'Price' | text" [note]="listing().price.currency">
     <ds-number-input
       [(value)]="price"
       [min]="0"
       [disabled]="isPriceFixed()"
-      [label]="'Price' | text"
       [decreaseLabel]="'Less' | text"
       [increaseLabel]="'More' | text"
     />
-  </label>
-  <label>
-    {{ 'In stock' | text }}
+  </ds-form-field>
+  <ds-form-field [label]="'In stock' | text">
     <ds-number-input
       [(value)]="quantity"
       [min]="0"
-      [label]="'In stock' | text"
       [decreaseLabel]="'One less' | text"
       [increaseLabel]="'One more' | text"
     />
-  </label>
+  </ds-form-field>
   <div class="buttons">
     <button
       dsButton

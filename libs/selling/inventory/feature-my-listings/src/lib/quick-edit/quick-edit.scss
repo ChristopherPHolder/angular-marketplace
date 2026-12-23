@@ -11,11 +11,8 @@ form {
   align-items: end;
   gap: calc(var(--space) * 4);
 }
-label {
-  display: grid;
-  gap: calc(var(--space) * 1);
+ds-form-field {
   inline-size: 10rem;
-  font-size: 0.875rem;
 }
 .buttons {
   display: flex;

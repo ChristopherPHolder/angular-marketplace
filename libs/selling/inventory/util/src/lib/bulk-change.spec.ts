@@ -1,16 +1,21 @@
-import { listingMother } from '@marketplace/entities/listing/testing';
-import { NO_CHANGE, planChange, possibleChanges } from './bulk-change';
+import {
+  Changeable,
+  NO_CHANGE,
+  planChange,
+  possibleChanges,
+} from './bulk-change';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
 describe(planChange, () => {
-  const lamp = listingMother.build({
+  const lamp: Changeable = {
     id: 'demo:1',
     price: euros(80),
     previousPrice: undefined,
     quantity: 4,
     saleMode: 'fixed-price',
-  });
+    bids: 0,
+  };
 
   it('takes a part off, and remembers the price from before', () => {
     const [{ changes }] = planChange([lamp], {

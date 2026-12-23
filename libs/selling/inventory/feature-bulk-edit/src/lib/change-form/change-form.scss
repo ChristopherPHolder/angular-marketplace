@@ -21,10 +21,7 @@ legend {
   flex-wrap: wrap;
   gap: calc(var(--space) * 4);
 }
-label {
-  display: grid;
-  align-content: end;
-  gap: calc(var(--space) * 1);
+ds-form-field {
+  align-self: end;
   inline-size: min(100%, 16rem);
-  font-size: 0.875rem;
 }

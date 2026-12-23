@@ -13,18 +13,15 @@
   </ds-segmented-control>
   @if (change().price !== 'keep') {
     <div class="details">
-      <label>
-        {{ priceHint() | text }}
+      <ds-form-field [label]="priceHint() | text">
         <ds-number-input
           [value]="change().priceBy"
           (valueChange)="set({ priceBy: $event ?? 0 })"
-          [label]="priceHint() | text"
           [decreaseLabel]="'Less' | text"
           [increaseLabel]="'More' | text"
         />
-      </label>
-      <label>
-        {{ 'New prices are' | text }}
+      </ds-form-field>
+      <ds-form-field [label]="'New prices are' | text">
         <select
           dsSelect
           [value]="change().ending"
@@ -34,7 +31,7 @@
             <option [value]="one.value">{{ one.label | text }}</option>
           }
         </select>
-      </label>
+      </ds-form-field>
     </div>
     <ds-switch
       [checked]="change().showsBefore"
@@ -59,21 +56,14 @@
     }
   </ds-segmented-control>
   @if (change().quantity !== 'keep') {
-    <label>
-      {{
-        (change().quantity === 'add'
-          ? 'How many more? Below zero takes away.'
-          : 'How many of each'
-        ) | text
-      }}
+    <ds-form-field [label]="quantityHint() | text">
       <ds-number-input
         [value]="change().quantityBy"
         (valueChange)="set({ quantityBy: $event ?? 0 })"
-        [label]="'How many' | text"
         [min]="change().quantity === 'fixed' ? 0 : undefined"
         [decreaseLabel]="'One less' | text"
         [increaseLabel]="'One more' | text"
       />
-    </label>
+    </ds-form-field>
   }
 </fieldset>

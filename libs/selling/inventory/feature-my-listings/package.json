@@ -18,6 +18,7 @@
     "@marketplace/design-system/badge": "0.0.1",
     "@marketplace/design-system/button": "0.0.1",
     "@marketplace/design-system/checkbox": "0.0.1",
+    "@marketplace/design-system/form-field": "0.0.1",
     "@marketplace/design-system/number-input": "0.0.1",
     "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/design-system/table": "0.0.1",

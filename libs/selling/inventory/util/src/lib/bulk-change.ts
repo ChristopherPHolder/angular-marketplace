@@ -26,9 +26,15 @@ export const NO_CHANGE: BulkChange = {
   quantityBy: 0,
 };
 
+/** What it takes to know what a change does. */
+export type Changeable = Pick<
+  Listing,
+  'id' | 'price' | 'previousPrice' | 'quantity' | 'saleMode' | 'bids'
+>;
+
 /** What a change does to one listing. */
-export interface PlannedChange {
-  readonly listing: Listing;
+export interface PlannedChange<Item extends Changeable = Listing> {
+  readonly listing: Item;
   /** Empty when everything stays as it is. */
   readonly changes: Pick<
     Partial<ListingDraft>,
@@ -39,10 +45,10 @@ export interface PlannedChange {
 }
 
 /** Shows what would happen before anything does. */
-export function planChange(
-  listings: readonly Listing[],
+export function planChange<Item extends Changeable>(
+  listings: readonly Item[],
   change: BulkChange,
-): readonly PlannedChange[] {
+): readonly PlannedChange<Item>[] {
   return listings.map((listing) => {
     const changes = {
       ...priceAfter(listing, change),
@@ -55,7 +61,7 @@ export function planChange(
 
 /** Those that something happens to, by id, as the store wants them. */
 export function possibleChanges(
-  planned: readonly PlannedChange[],
+  planned: readonly PlannedChange<Changeable>[],
 ): ReadonlyMap<string, Partial<ListingDraft>> {
   return new Map(
     planned
@@ -65,7 +71,7 @@ export function possibleChanges(
 }
 
 function priceAfter(
-  { price, previousPrice }: Listing,
+  { price, previousPrice }: Changeable,
   { price: how, priceBy, ending, showsBefore }: BulkChange,
 ): PlannedChange['changes'] {
   if (how === 'keep') return {};
@@ -87,7 +93,7 @@ function priceAfter(
 }
 
 function quantityAfter(
-  { quantity }: Listing,
+  { quantity }: Changeable,
   { quantity: how, quantityBy }: BulkChange,
 ): PlannedChange['changes'] {
   if (how === 'keep') return {};
@@ -96,7 +102,7 @@ function quantityAfter(
 }
 
 function problemWith(
-  { saleMode, bids }: Listing,
+  { saleMode, bids }: Changeable,
   { price }: PlannedChange['changes'],
 ): string | undefined {
   if (!price) return undefined;
