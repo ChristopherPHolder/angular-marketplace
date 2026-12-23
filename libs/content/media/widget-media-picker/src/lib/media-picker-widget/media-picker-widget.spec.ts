@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { image, provideMediaFakes } from '@marketplace/content/media/testing';
-import { provideWidget } from '@marketplace/core/widgets/util';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideWidget } from '@marketplace/core/widgets/util';
+import { image, provideMediaFakes } from '@marketplace/content/media/testing';
 import { MediaPickerWidget } from './media-picker-widget';
 
 describe(MediaPickerWidget, () => {

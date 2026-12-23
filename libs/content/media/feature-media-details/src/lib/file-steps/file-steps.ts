@@ -7,7 +7,6 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { hasOriginal } from '@marketplace/content/media/data-access';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
@@ -16,6 +15,7 @@ import {
   MediaAsset,
   clippedAddress,
 } from '@marketplace/entities/media-asset/model';
+import { hasOriginal } from '@marketplace/content/media/data-access';
 
 /** Everything somebody can do with a file. */
 @Component({

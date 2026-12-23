@@ -1,10 +1,10 @@
 import { Component, effect, inject, input } from '@angular/core';
-import { IncomingFiles } from '@marketplace/content/media/data-access';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Uploads } from '@marketplace/core/media/data-access';
 import { PictureUploads } from '@marketplace/core/media/ui';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
+import { IncomingFiles } from '@marketplace/content/media/data-access';
 
 /** Sends pictures into a folder. Each is there as soon as it arrives. */
 @Component({

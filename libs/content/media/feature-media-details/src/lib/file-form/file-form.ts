@@ -21,7 +21,7 @@ import {
 /** What people can say about a file. */
 @Component({
   selector: 'content-file-form',
-  imports: [Button, FormField, Input, TagInput, Textarea, TextPipe],
+  imports: [Button, FormField, Input, TagInput, TextPipe, Textarea],
   template: `
     <form (submit)="save($event)">
       <ds-form-field

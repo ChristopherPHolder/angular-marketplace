@@ -4,11 +4,11 @@ import {
   TextPipe,
   TimePipe,
 } from '@marketplace/core/localization/ui';
-import { Texts } from '@marketplace/core/localization/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Progress } from '@marketplace/design-system/progress';
+import { Texts } from '@marketplace/core/localization/util';
 import { VenueEvent } from '@marketplace/entities/venue-event/model';
 import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
 

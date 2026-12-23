@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { screen, within } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import {
   MediaSeed,
   image,
   provideMediaFakes,
 } from '@marketplace/content/media/testing';
 import { MediaAssetRepositoryFake } from '@marketplace/entities/media-asset/testing';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { MediaPage } from './media-page';
 
 const names = () =>

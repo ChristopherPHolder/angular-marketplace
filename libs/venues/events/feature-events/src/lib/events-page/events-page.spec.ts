@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { screen, within } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { VenueEvent } from '@marketplace/entities/venue-event/model';
 import { venueEventMother } from '@marketplace/entities/venue-event/testing';
 import {
   VenuesSeed,
   provideVenuesFakes,
 } from '@marketplace/venues/halls/testing';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { EventsPage } from './events-page';
 
 describe(EventsPage, () => {

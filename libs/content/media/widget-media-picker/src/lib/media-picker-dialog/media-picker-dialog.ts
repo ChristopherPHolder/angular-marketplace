@@ -7,7 +7,6 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { IncomingFiles } from '@marketplace/content/media/data-access';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaChoice, Uploads } from '@marketplace/core/media/data-access';
 import { PictureUploads } from '@marketplace/core/media/ui';
@@ -15,6 +14,7 @@ import { Permissions } from '@marketplace/core/permissions/util';
 import { Button } from '@marketplace/design-system/button';
 import { Dialog } from '@marketplace/design-system/dialog';
 import { MediaAsset } from '@marketplace/entities/media-asset/model';
+import { IncomingFiles } from '@marketplace/content/media/data-access';
 import { FileSearch } from '../file-search/file-search';
 
 /**

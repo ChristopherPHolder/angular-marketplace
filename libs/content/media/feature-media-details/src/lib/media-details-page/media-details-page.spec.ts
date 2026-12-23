@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import {
   MediaSeed,
   film,
@@ -10,8 +12,6 @@ import {
 } from '@marketplace/content/media/testing';
 import { articleMother } from '@marketplace/entities/article/testing';
 import { MediaAssetRepositoryFake } from '@marketplace/entities/media-asset/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { MediaDetailsPage } from './media-details-page';
 
 const press = async (name: string) =>
