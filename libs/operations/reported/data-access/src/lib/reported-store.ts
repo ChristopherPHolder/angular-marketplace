@@ -31,8 +31,8 @@ export interface ReportedThing {
   readonly person?: User;
 }
 
-/** Nobody works through more in a day, and more would be slow to put together. */
-const AT_ONCE = 200;
+/** The most the server gives at once. The rest follows when these are done. */
+const AT_ONCE = 100;
 const OPEN = 'open,investigating';
 
 /** What people report, and what is done about it. */
