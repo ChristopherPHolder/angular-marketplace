@@ -40,7 +40,11 @@
         (retry)="list.reload()"
       />
     } @else {
-      <entity-order-skeleton like="card" [count]="4" />
+      <ds-loading-state
+        like="summary"
+        [count]="4"
+        [label]="'Loading orders' | text"
+      />
     }
   </ng-template>
   <ng-template coreSlot="side" use="default">

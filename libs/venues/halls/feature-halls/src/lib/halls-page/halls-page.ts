@@ -19,7 +19,7 @@ import {
 } from '@marketplace/design-system/segmented-control';
 import { Select } from '@marketplace/design-system/select';
 import { VENUE_STATUSES } from '@marketplace/entities/venue/model';
-import { VenueSkeleton } from '@marketplace/entities/venue/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { HallsStore } from '@marketplace/venues/halls/data-access';
 import { HallEntry } from '../hall-entry/hall-entry';
 import { NewHall } from '../new-hall/new-hall';
@@ -57,7 +57,7 @@ const SIZES = [
     Select,
     Slot,
     TextPipe,
-    VenueSkeleton,
+    LoadingState,
   ],
   templateUrl: './halls-page.html',
   styleUrl: './halls-page.scss',

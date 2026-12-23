@@ -13,7 +13,7 @@ import {
 } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import { OrderSkeleton } from '@marketplace/entities/order/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
 import { byMonth } from '@marketplace/orders/history/util';
 import { OrdersMonth } from '../orders-month/orders-month';
@@ -35,7 +35,7 @@ const ORDERS: readonly ListOrder[] = [
     ListPages,
     ListToolbar,
     MarketLink,
-    OrderSkeleton,
+    LoadingState,
     OrdersMonth,
     OrdersTabs,
     PageHeading,

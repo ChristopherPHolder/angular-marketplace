@@ -49,6 +49,18 @@ ds-progress.instead {
   gap: calc(var(--space) * 3);
 }
 
+.summary {
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.lead {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.lead,
 .row,
 .list {
   grid-template-columns: auto minmax(0, 1fr);

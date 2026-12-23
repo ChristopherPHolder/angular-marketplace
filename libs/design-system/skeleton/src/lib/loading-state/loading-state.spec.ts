@@ -26,6 +26,12 @@ describe(LoadingState, () => {
 
     await expect.poll(readShapes).toEqual(['circle', 'text']);
   });
+
+  it('has no picture where only words are coming', async () => {
+    const { readShapes } = mountState('summary');
+
+    await expect.poll(readShapes).toEqual(['block', 'text', 'text']);
+  });
 });
 
 function mountState(like: LoadingLook, count?: number) {

@@ -34,7 +34,11 @@
         (retry)="addresses.reload()"
       />
     } @else {
-      <entity-address-skeleton like="card" [count]="3" />
+      <ds-loading-state
+        like="summary"
+        [count]="3"
+        [label]="'Loading addresses' | text"
+      />
     }
     <ds-drawer
       [(open)]="isOpen"

@@ -5,11 +5,12 @@ import { Skeleton } from '../skeleton/skeleton';
 import { SkeletonGroup } from '../skeleton-group/skeleton-group';
 import { WAITING_LOOK } from './waiting-look';
 
-/** What is coming. */
+/** What is coming. A `summary` is a card without a picture. */
 export type LoadingLook =
   | 'text'
   | 'heading'
   | 'card'
+  | 'summary'
   | 'tile'
   | 'picture'
   | 'bar'
@@ -25,7 +26,7 @@ const USUAL: Partial<Record<LoadingLook, number>> = {
   table: 5,
   form: 3,
 };
-const SEVERAL_ACROSS: readonly LoadingLook[] = ['card', 'tile'];
+const SEVERAL_ACROSS: readonly LoadingLook[] = ['card', 'summary', 'tile'];
 
 /**
  * Keeps the place free for something that is still loading, in about its size,
