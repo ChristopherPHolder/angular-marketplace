@@ -2,6 +2,8 @@ import {
   decide,
   readTable,
 } from '@marketplace/automation/decision-tables/util';
+import { readFlow } from './flow';
+import { compareFlows } from './compare-flows';
 import {
   Workflow,
   publishedDefinition,
@@ -65,11 +67,13 @@ function exampleOf({
 
 /** Whether somebody went on working since, so what they see isn't what runs. */
 export function hasUnpublished(
-  workflow: Pick<Workflow, 'definition' | 'version' | 'versions'>,
+  workflow: Pick<Workflow, 'kind' | 'definition' | 'version' | 'versions'>,
 ): boolean {
   const published = publishedDefinition(workflow);
-  return (
-    published !== undefined &&
-    JSON.stringify(published) !== JSON.stringify(workflow.definition)
-  );
+  const { kind, definition } = workflow;
+  if (published === undefined) return false;
+  // Moving a step on the canvas changes nothing about what runs.
+  return kind === 'flow'
+    ? compareFlows(readFlow(published), readFlow(definition)).length > 0
+    : JSON.stringify(published) !== JSON.stringify(definition);
 }

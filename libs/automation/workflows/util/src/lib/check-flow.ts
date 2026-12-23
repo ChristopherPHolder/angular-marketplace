@@ -164,8 +164,14 @@ function checkAction(
   if (!action) return [error('Choose what to do', step)];
   const start = flow.steps.find(({ type }) => type === 'trigger');
   const about = triggerOf(start?.uses)?.about;
-  const problems = validate({ fields: action.fields }, step.settings).map(
-    ({ text, values }) => error(text, step, values),
+  const { fields } = action;
+  const problems = validate({ fields }, step.settings).map(
+    ({ field, kind, text, values }) =>
+      kind === 'required'
+        ? error('Fill in “{name}”', step, {
+            name: fields.find(({ name }) => name === field)?.label ?? field,
+          })
+        : error(text, step, values),
   );
   if (action.for && !(about && action.for.includes(about))) {
     problems.push(error('This doesn’t fit what the workflow is about', step));
