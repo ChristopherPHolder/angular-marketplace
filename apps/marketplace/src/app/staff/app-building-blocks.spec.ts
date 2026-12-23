@@ -3,6 +3,9 @@ import { PageStart, SLOT_NAMES } from '@marketplace/core/layout/util';
 import { AppBuildingBlocks } from './app-building-blocks';
 
 describe(AppBuildingBlocks, () => {
+  // Every page and every widget of every area has a file of its own to load.
+  vi.setConfig({ testTimeout: 30_000 });
+
   it('knows every layout there is, and what can be chosen about it', async () => {
     const all = blocks();
     const { layouts } = await all.all();
@@ -61,8 +64,7 @@ describe(AppBuildingBlocks, () => {
     );
 
     expect(missing.flat()).toEqual([]);
-    // Every page of every area has a file of its own to load.
-  }, 30_000);
+  });
 
   function namesIn({ template, slots }: PageStart): readonly string[] {
     const sections = Object.values(slots).flat();
