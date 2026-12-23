@@ -1,0 +1,48 @@
+@let one = reward();
+<ds-icon [name]="icon()" />
+<h3>{{ one.name | text }}</h3>
+@if (one.text) {
+  <p>{{ one.text | text }}</p>
+}
+<p class="price">
+  <strong>{{ one.points | number }}</strong> {{ 'points' | text }}
+</p>
+<div class="choice" aria-live="polite">
+  @if (missing()) {
+    <p class="missing">
+      {{
+        '{points} more points and it’s yours'
+          | text: { points: (missing() | number) }
+      }}
+    </p>
+  } @else if (isAsking()) {
+    <p>
+      {{
+        'You keep {points} points.'
+          | text: { points: (balance() - one.points | number) }
+      }}
+    </p>
+    <button dsButton type="button" [loading]="isBusy()" (click)="taken.emit()">
+      {{ 'Yes, take it' | text }}
+    </button>
+    <button
+      dsButton
+      variant="ghost"
+      type="button"
+      [disabled]="isBusy()"
+      (click)="asked.emit(false)"
+    >
+      {{ 'Not now' | text }}
+    </button>
+  } @else {
+    <button
+      dsButton
+      variant="secondary"
+      type="button"
+      [attr.aria-label]="'Take: {reward}' | text: { reward: (one.name | text) }"
+      (click)="asked.emit(true)"
+    >
+      {{ 'Take it' | text }}
+    </button>
+  }
+</div>

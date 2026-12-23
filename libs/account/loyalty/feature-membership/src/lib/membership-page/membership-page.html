@@ -1,0 +1,52 @@
+<core-page-layout page="account/loyalty/membership">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Your membership"
+      intro="You get points for everything that arrives. The more you buy in a year, the more each order brings."
+    />
+    @if (points.current(); as mine) {
+      <core-with-summary>
+        <core-page-sections>
+          <core-page-section name="levels" heading="What each level brings">
+            <account-levels-table
+              [levels]="mine.rules.levels"
+              [mine]="mine.membership.level.name"
+            />
+          </core-page-section>
+          <core-page-section
+            name="history"
+            heading="Where your points come from"
+          >
+            <account-points-history [lines]="mine.ledger.lines" />
+          </core-page-section>
+        </core-page-sections>
+        <div slot="summary" class="card">
+          <account-level-progress [membership]="mine.membership" />
+          <p class="balance">
+            <strong>{{ mine.ledger.balance | number }}</strong>
+            {{ 'points to spend' | text }}
+          </p>
+          @if (mine.ledger.expiring; as expiring) {
+            <p class="note">
+              {{
+                '{points} of them are lost after'
+                  | text: { points: (expiring.points | number) }
+              }}
+              {{ expiring.on | date }}
+            </p>
+          }
+          <a dsLink coreMarketLink="account/loyalty/rewards">{{
+            'See what you get for them' | text
+          }}</a>
+        </div>
+      </core-with-summary>
+    } @else if (points.answer.error()) {
+      <core-error-message
+        message="We couldn’t count your points"
+        (retry)="points.answer.reload()"
+      />
+    } @else {
+      <ds-loading-state like="list" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
