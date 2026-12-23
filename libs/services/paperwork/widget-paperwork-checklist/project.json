@@ -1,0 +1,31 @@
+{
+  "name": "services-paperwork-widget-paperwork-checklist",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/services/paperwork/widget-paperwork-checklist/src",
+  "prefix": "services",
+  "projectType": "library",
+  "tags": ["layer:area", "type:widget", "scope:services"],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/services/paperwork/widget-paperwork-checklist/ng-package.json",
+        "tsConfig": "libs/services/paperwork/widget-paperwork-checklist/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/services/paperwork/widget-paperwork-checklist/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "test": {
+      "executor": "@nx/angular:unit-test",
+      "options": {
+        "watch": false
+      }
+    }
+  }
+}
