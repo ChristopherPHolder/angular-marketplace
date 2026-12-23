@@ -1,0 +1,25 @@
+.when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  margin: 0 0 calc(var(--space) * 5);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 8);
+}
+
+.description {
+  max-inline-size: 65ch;
+  margin-block-start: calc(var(--space) * 8);
+  white-space: pre-line;
+}
+
+.side {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
