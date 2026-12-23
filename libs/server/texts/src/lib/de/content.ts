@@ -378,4 +378,7 @@ export const content: Words = {
   '{width} by {height} pixels stay': '{width} mal {height} Pixel bleiben',
   '{words} words, {minutes} min to read':
     '{words} Wörter, {minutes} Min. Lesezeit',
+  '“{title}” didn’t go online: nobody has approved it yet':
+    '„{title}“ ist nicht online gegangen: Noch niemand hat es freigegeben',
+  '“{title}” is online': '„{title}“ ist online',
 };
