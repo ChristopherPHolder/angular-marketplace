@@ -5,10 +5,6 @@ name: Compare with the setup from before
 # on each machine the two take turns.
 on:
   workflow_dispatch:
-  push:
-    # Only a workflow that is on main can be started by hand.
-    branches: [chore/migrate-vite-plugin-ngp]
-    paths: [.github/workflows/compare.yml]
 
 permissions:
   contents: read

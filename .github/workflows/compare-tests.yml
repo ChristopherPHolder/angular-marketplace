@@ -4,10 +4,6 @@ name: Compare ways to run the tests
 # This measures some of them on a few libraries, and tries the fastest on all.
 on:
   workflow_dispatch:
-  push:
-    # Only a workflow that is on main can be started by hand.
-    branches: [chore/migrate-vite-plugin-ngp]
-    paths: [.github/workflows/compare-tests.yml]
 
 permissions:
   contents: read
