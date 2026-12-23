@@ -1,0 +1,19 @@
+.links,
+.ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+.ready p {
+  flex: 1;
+  margin: 0;
+}
+ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

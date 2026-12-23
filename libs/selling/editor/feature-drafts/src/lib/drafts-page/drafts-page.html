@@ -1,0 +1,87 @@
+<core-page-layout page="selling/editor/drafts">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Drafts"
+      intro="What you started and nobody sees yet."
+    >
+      <div class="links">
+        <a
+          dsButton
+          variant="secondary"
+          coreMarketLink="selling/editor/import-listings"
+          >{{ 'Bring a table' | text }}</a
+        >
+        <a dsButton coreMarketLink="selling/editor">{{
+          'Sell something' | text
+        }}</a>
+      </div>
+    </core-page-heading>
+    @if (started(); as started) {
+      <ds-alert>
+        {{
+          'You are in the middle of “{title}”. It is only in this browser.'
+            | text: { title: started.title || ('Without a name' | text) }
+        }}
+        <a
+          dsButton
+          slot="actions"
+          size="small"
+          variant="secondary"
+          coreMarketLink="selling/editor"
+          >{{ 'Go on' | text }}</a
+        >
+      </ds-alert>
+    }
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (list.hasValue()) {
+      @if (ready().length > 1) {
+        <div class="ready">
+          <p>{{ ready().length | amount: 'drafts are ready' }}</p>
+          <button
+            dsButton
+            type="button"
+            [loading]="work.isBusy()"
+            (click)="handInAll()"
+          >
+            {{ 'Put them all up for sale' | text }}
+          </button>
+        </div>
+      }
+      <ul>
+        @for (draft of drafts(); track draft.listing.id) {
+          <li>
+            <selling-draft-item
+              [listing]="draft.listing"
+              [readiness]="draft.readiness"
+              [busy]="work.isBusy()"
+              (handedIn)="handIn(draft.listing)"
+              (removed)="remove(draft.listing)"
+            />
+          </li>
+        } @empty {
+          <li>
+            <core-list-empty
+              icon="edit"
+              heading="No drafts"
+              hint="Start something and keep it here until you have the photos."
+            />
+          </li>
+        }
+      </ul>
+      <core-list-pages
+        [count]="address.pageCount(list.value().total)"
+        [page]="address.page()"
+        (pageChange)="address.show({ page: $event })"
+      />
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load your drafts"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="5" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
