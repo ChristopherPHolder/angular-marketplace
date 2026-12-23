@@ -10,16 +10,20 @@
     }
     @switch (design) {
       @case ('carousel') {
-        <listing-questions-and-answers-carousel
-          [options]="options"
-          [questions]="questions.value().items"
-        />
+        <core-arrangement like="carousel" [label]="options.title | text">
+          <entity-question-card
+            *coreEach="let question of questions.value().items"
+            [question]="question"
+          />
+        </core-arrangement>
       }
       @default {
-        <listing-questions-and-answers-rows
-          [options]="options"
-          [questions]="questions.value().items"
-        />
+        <core-arrangement like="rows" [label]="options.title | text">
+          <entity-question-row
+            *coreEach="let question of questions.value().items"
+            [question]="question"
+          />
+        </core-arrangement>
       }
     }
   }

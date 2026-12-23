@@ -13,20 +13,12 @@
     @if (!label) {
       <h2>{{ options.title | text }}</h2>
     }
-    @switch (design) {
-      @case ('carousel') {
-        <listing-more-from-this-seller-carousel
-          [options]="options"
-          [listings]="others()"
-        />
-      }
-      @default {
-        <listing-more-from-this-seller-rows
-          [options]="options"
-          [listings]="others()"
-        />
-      }
-    }
+    <entity-listing-collection
+      [like]="like"
+      [label]="options.title | text"
+      link="listing/details"
+      [listings]="others()"
+    />
   }
 } @else if (listings.error() || offered.error()) {
   <core-error-message

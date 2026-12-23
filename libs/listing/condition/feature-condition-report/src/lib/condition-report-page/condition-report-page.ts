@@ -1,12 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import {
-  CardGrid,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
+import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -16,8 +11,8 @@ import {
   listingTitle,
 } from '@marketplace/entities/listing/model';
 import {
+  ListingCollection,
   ListingLabel,
-  ListingMinimalCard,
   ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
@@ -31,12 +26,11 @@ import { ConditionReportPageStory } from '../condition-report-page-story/conditi
   selector: 'listing-condition-report-page',
   imports: [
     ActionsMenu,
-    CardGrid,
     ConditionReportPageFacts,
     ConditionReportPageMedia,
     ConditionReportPageStory,
+    ListingCollection,
     ListingLabel,
-    ListingMinimalCard,
     ListingTitlePipe,
     LoadFailure,
     LoadingState,

@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
-  CardGrid,
+  Arrangement,
+  Each,
   PageHeading,
   PageLayout,
   Slot,
@@ -37,7 +38,8 @@ const FILTERS: readonly ListFilter[] = [
 @Component({
   selector: 'listing-seller-directory-page',
   imports: [
-    CardGrid,
+    Arrangement,
+    Each,
     ErrorMessage,
     ListEmpty,
     ListFilters,

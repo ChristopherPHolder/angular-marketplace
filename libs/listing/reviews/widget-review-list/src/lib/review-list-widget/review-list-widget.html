@@ -13,10 +13,12 @@
         <listing-review-list-with-photos [reviews]="reviews.value().items" />
       }
       @default {
-        <listing-review-list-cards
-          [options]="options"
-          [reviews]="reviews.value().items"
-        />
+        <core-arrangement even [label]="options.title | text">
+          <entity-review-card
+            *coreEach="let review of reviews.value().items"
+            [review]="review"
+          />
+        </core-arrangement>
       }
     }
     <a dsLink look="standalone" coreMarketLink="listing/reviews">{{

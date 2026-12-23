@@ -1,26 +1,28 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { QuestionCard, QuestionRow } from '@marketplace/entities/question/ui';
 import { QuestionsStore } from '@marketplace/listing/questions/data-access';
-import { QuestionsAndAnswersCarousel } from '../questions-and-answers-carousel/questions-and-answers-carousel';
 import {
   QuestionsAndAnswersOptions,
   readQuestionsAndAnswersOptions,
 } from '../questions-and-answers-options';
-import { QuestionsAndAnswersRows } from '../questions-and-answers-rows/questions-and-answers-rows';
 
 /** What others asked about this listing, with the seller’s answers. */
 @Component({
   selector: 'listing-questions-and-answers-widget',
   imports: [
+    Arrangement,
+    Each,
     EmptyState,
     ErrorMessage,
     LoadingState,
-    QuestionsAndAnswersCarousel,
-    QuestionsAndAnswersRows,
+    QuestionCard,
+    QuestionRow,
     TextPipe,
   ],
   templateUrl: './questions-and-answers-widget.html',
