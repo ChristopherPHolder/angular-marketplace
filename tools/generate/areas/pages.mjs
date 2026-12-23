@@ -38,6 +38,10 @@ export function pageFiles(at) {
     ),
     testing: [
       `${domain.path}/testing`,
+      // Its `marketMother` is about markets, unlike the one of the configuration.
+      ...(domain.entities.some(({ name }) => name === 'market')
+        ? ['entities/market/testing']
+        : []),
       'core/api/testing',
       'core/forms/testing',
       'core/actions/testing',

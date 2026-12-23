@@ -101,9 +101,13 @@ function storeParts(domain) {
   if (isNotifying)
     fields.push('private readonly notifications = inject(Notifications);');
   if (reports) fields.push('private readonly reports = inject(Reports);');
+  // A domain about markets has a `market()` of its own.
+  const marketStore = domain.entities.some(({ name }) => name === 'market')
+    ? 'marketStore'
+    : 'market';
   if (asks || keeps) {
     fields.push('private readonly api = inject(ApiClient);');
-    fields.push('private readonly market = inject(MarketStore);');
+    fields.push(`private readonly ${marketStore} = inject(MarketStore);`);
   }
   // Some domains are written by hand and have no store to build on.
   const stores = uses.filter((used) =>
@@ -284,7 +288,7 @@ export interface SentForm {
    * @param about the id of what it is about, if anything
    */
   async send(what: string, answers: Readonly<Record<string, unknown>>, about?: string): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(\`markets/\${this.market.configuration().market}/requests\`, {
+    const sent = await this.api.post<SentForm>(\`markets/\${this.${marketStore}.configuration().market}/requests\`, {
       kind: \`${domain.path}/\${what}\`,
       about,
       answers,
@@ -315,7 +319,7 @@ export interface SentForm {
   }
 
   private settingsPath(page: string): string {
-    const { market } = this.market.configuration();
+    const { market } = this.${marketStore}.configuration();
     return \`markets/\${market}/settings/${domain.path}/\${page}\`;
   }`);
   }

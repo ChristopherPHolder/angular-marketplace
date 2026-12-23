@@ -143,7 +143,12 @@ function silent(entity, about) {
         if (about === `${field.entity}Id`) return `${name}: from.${about}`;
         return `${name}: ${['user', 'seller'].includes(field.entity) ? 'from.personId' : "''"}`;
       }
-      if (kind === 'list' || kind === 'items' || kind === 'pictures')
+      if (
+        kind === 'list' ||
+        kind === 'items' ||
+        kind === 'pictures' ||
+        (kind === 'format' && field.many)
+      )
         return `${name}: []`;
       if (kind === 'attributes') return `${name}: {}`;
       // Questions, blocks and other parts made elsewhere start empty.
