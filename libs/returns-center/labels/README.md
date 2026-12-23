@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-set-label-rules](feature-set-label-rules/README.md): Take things back and recover their value (labels). The "set label rules" page.
 - [widget-labels-this-week](widget-labels-this-week/README.md): Take things back and recover their value (labels). The "labels this week" widget.
 - [widget-cost-per-return](widget-cost-per-return/README.md): Take things back and recover their value (labels). The "cost per return" widget.
-- [widget-unused-spend](widget-unused-spend/README.md): Take things back and recover their value (labels). The "unused spend" widget.
 - [data-access](data-access/README.md): Take things back and recover their value (labels). Loads, keeps and changes it.
 - [testing](testing/README.md): Take things back and recover their value (labels). Fakes and sample data for tests.
