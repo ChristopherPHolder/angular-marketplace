@@ -1,0 +1,30 @@
+<div class="weeks" aria-hidden="true">
+  @for (start of starts(); track start) {
+    <span>{{ start }}</span>
+  }
+</div>
+<ul>
+  @for (row of rows(); track row.promotion.id) {
+    <li>
+      <span class="name">{{ row.promotion.name }}</span>
+      <span class="days">{{ row.days }}</span>
+      <span class="strip" aria-hidden="true">
+        <span
+          class="bar"
+          [class.before]="row.isCut.start"
+          [class.after]="row.isCut.end"
+          [attr.data-status]="row.promotion.status"
+          [style.inset-inline-start.%]="row.start"
+          [style.inline-size.%]="row.width"
+        ></span>
+      </span>
+    </li>
+  } @empty {
+    <li class="empty">
+      {{
+        'Nothing runs in the next weeks. A few days with free delivery are a good start.'
+          | text
+      }}
+    </li>
+  }
+</ul>

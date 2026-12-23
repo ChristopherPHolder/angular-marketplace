@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+[slot='actions'] {
+  display: grid;
+  flex: 1 1 100%;
+  gap: calc(var(--space) * 3);
+  min-inline-size: 0;
+}
+.buttons,
+core-next-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+p {
+  margin: 0;
+}
+.said:empty {
+  display: none;
+}
