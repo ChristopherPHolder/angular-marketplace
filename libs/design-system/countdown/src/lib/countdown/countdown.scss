@@ -15,7 +15,8 @@
 
 .parts {
   display: flex;
-  gap: calc(var(--space) * 2);
+  flex-wrap: wrap;
+  gap: 0 calc(var(--space) * 2);
 }
 
 .part {
@@ -37,6 +38,10 @@
   :host(.urgent) & {
     color: inherit;
   }
+}
+
+:host([data-design='boxes']) .parts {
+  flex-wrap: nowrap;
 }
 
 :host([data-design='boxes']) .part {
