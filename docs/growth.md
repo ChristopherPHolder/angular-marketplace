@@ -23,16 +23,19 @@ That is about 4 times the work, so roughly 8,000 components if build time grows 
 
 The numbers are guesses until the log says otherwise.
 
-| #   | Batch                                                                                                                                     | Components |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------: |
-| 0   | Prepare: split tests across CI jobs, load registrations per area, one way to count components                                             |          0 |
-| 1   | [Later](later.md): the areas that complete buying and selling (account, communication, earnings, advertising, community, product, blocks) |        800 |
-| 2   | [Later](later.md): the areas that run the company and the platform                                                                        |      1,600 |
-| 3   | Settings, editor and preview for widgets, and builders for pages and dashboards                                                           |      1,000 |
-| 4   | Other ways to see the same things: table, board, calendar, timeline, map, comparison, print                                               |        800 |
-| 5   | Configuration: an editor for every part of a market, themes, rules, feature switches, setup guides                                        |        600 |
-| 6   | More field types, layouts and interactions                                                                                                |        500 |
-| 7   | New areas, such as shipping, insurance, rentals, wholesale and a support desk                                                             |  as needed |
+| #   | Batch                                                                                                                                                                           | Components | Hours (guess) |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------: | ------------: |
+| 0   | Prepare: split tests across CI jobs, load registrations per area, one way to count components                                                                                   |          0 |             1 |
+| 1   | Personal: settings that resolve market, then group of users, then one person. Saved layouts, dashboards, columns and searches, content picked for a person, prices per customer |        800 |             3 |
+| 2   | [Later](later.md): the areas that complete buying and selling (account, communication, earnings, advertising, community, product, blocks)                                       |        800 |             2 |
+| 3   | [Later](later.md): the areas that run the company and the platform                                                                                                              |      1,600 |             3 |
+| 4   | Settings, editor and preview for widgets, and builders for pages and dashboards                                                                                                 |      1,000 |             3 |
+| 5   | Other ways to see the same things: table, board, calendar, timeline, map, comparison, print                                                                                     |        800 |             2 |
+| 6   | Configuration: an editor for every part of a market, themes, rules, feature switches, setup guides                                                                              |        600 |             2 |
+| 7   | More field types, layouts and interactions                                                                                                                                      |        500 |             1 |
+| 8   | If still short: new areas, such as shipping, insurance, rentals, wholesale and a support desk                                                                                   |  as needed |               |
+
+Server rendering must keep what is personal out of anything cached for everyone.
 
 ## Log
 
