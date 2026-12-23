@@ -1003,7 +1003,7 @@
           "uses": ["overview"],
           "entities": ["quote", "listing"],
           "signedInPages": ["my transport"],
-          "core": ["maps", "session"],
+          "core": ["maps", "navigation", "session"],
           "needs": ["api", "configuration", "forms", "localization", "maps"],
           "shows": ["overview"],
           "parts": ["place search", "load questions", "route map"]
