@@ -48,6 +48,30 @@ describe(ThemesStore, () => {
     expect(store.theme()).toMatchObject(READY_THEMES[1].theme);
   });
 
+  it('makes colors for the night that belong to the day, and takes them back', async () => {
+    const store = await openStore();
+    const before = store.theme();
+
+    store.addNight();
+    expect(store.hasNight()).toBe(true);
+    expect(store.time()).toBe('night');
+    expect(store.problems()).toEqual([]);
+    expect(store.shown()['color-background']).not.toBe('#ffffff');
+
+    store.removeNight();
+    expect(store.theme()).toEqual(before);
+    expect(store.time()).toBe('day');
+  });
+
+  it('makes everything readable at once', async () => {
+    const store = await openStore();
+    store.set('color-text', '#cccccc');
+
+    store.makeReadable();
+
+    expect(store.problems()).toEqual([]);
+  });
+
   it('can borrow from other markets, not from itself', async () => {
     const store = await openStore();
 
