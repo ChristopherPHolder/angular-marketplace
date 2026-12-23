@@ -7,7 +7,7 @@ import type {
   CompanyMember,
   CompanyRole,
   CompanyTeam,
-} from '@marketplace/core/authentication/util';
+} from '@marketplace/core/session/util';
 import type { DemoPerson } from './demo-people';
 
 /** What a team starts with, and whom to look people up with. */

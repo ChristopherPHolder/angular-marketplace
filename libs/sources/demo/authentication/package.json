@@ -5,6 +5,7 @@
     "@marketplace/core/authentication/contract": "0.0.1",
     "@marketplace/core/authentication/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
+    "@marketplace/core/session/util": "0.0.1",
     "@marketplace/sources/demo/connection": "0.0.1",
     "@marketplace/sources/demo/user": "0.0.1",
     "@marketplace/sources/made-up/world": "0.0.1"

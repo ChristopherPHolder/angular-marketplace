@@ -1,16 +1,16 @@
 import { FastifyInstance, FastifyRequest } from 'fastify';
 import {
-  AuthenticationSource,
-  TeamSource,
-} from '@marketplace/core/authentication/contract';
-import {
   CompanyInvitation,
   CompanyMember,
   CompanyRole,
   CompanyTeam,
-} from '@marketplace/core/authentication/util';
+} from '@marketplace/core/session/util';
 import { HttpError, anyObject, nothing } from '@marketplace/server/http';
-import { AreaMarket, AreaPluginOptions } from '@marketplace/server/plugins';
+import {
+  AreaMarket,
+  AreaPluginOptions,
+  TeamSource,
+} from '@marketplace/server/plugins';
 import {
   requirePermission,
   requireSignedIn,
@@ -53,9 +53,7 @@ export function teamRoutes(
   async function shopOf(request: FastifyRequest): Promise<Shop> {
     const market = marketOf(request);
     const { sellerId: shopId } = request.visitor;
-    const teams =
-      market.data.service<AuthenticationSource>('authentication')?.companies
-        ?.teams;
+    const { teams } = market.people.companies ?? {};
     if (!teams) throw new HttpError(405, 'Somebody else keeps the teams here');
     const team = shopId ? await teams.find(shopId) : undefined;
     if (!shopId || !team) throw new HttpError(404, 'You act for no shop');

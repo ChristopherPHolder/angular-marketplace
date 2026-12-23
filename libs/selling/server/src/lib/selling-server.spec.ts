@@ -1,12 +1,6 @@
 // @vitest-environment node
-import {
-  NewCompany,
-  TeamSource,
-} from '@marketplace/core/authentication/contract';
-import {
-  CompanyMember,
-  CompanyRole,
-} from '@marketplace/core/authentication/util';
+import { NewCompany, TeamSource } from '@marketplace/server/plugins';
+import { CompanyMember, CompanyRole } from '@marketplace/core/session/util';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import { createPluginServer, people } from '@marketplace/server/testing';
 import { visitorOf, SessionStore } from '@marketplace/server/session';
@@ -229,7 +223,7 @@ async function setup(seller: readonly { readonly id: string }[] = []) {
   };
   const server = await createPluginServer(sellingServer, {
     items: { seller },
-    services: { authentication: { companies } },
+    companies,
   });
   return { ...server, team, opened };
 }

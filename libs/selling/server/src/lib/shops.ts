@@ -1,10 +1,9 @@
-import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { ChangeListener } from '@marketplace/server/plugins';
 
 /** Whoever asked for a shop runs it as soon as the market let it in, and hears about it. */
 export const openShop: ChangeListener = async (
   { kind, item, before },
-  { data, people },
+  { people },
 ) => {
   if (kind !== 'seller' || !before || before['status'] === item['status']) {
     return;
@@ -12,9 +11,7 @@ export const openShop: ChangeListener = async (
   const { name, userId, status } = item;
   if (typeof userId !== 'string') return;
   if (status === 'active' && before['status'] === 'pending') {
-    const { companies } =
-      data.service<AuthenticationSource>('authentication') ?? {};
-    await companies?.open?.({
+    await people.companies?.open?.({
       id: item.id,
       name: String(name),
       ownerId: userId,

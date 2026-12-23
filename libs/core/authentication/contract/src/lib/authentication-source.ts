@@ -1,12 +1,14 @@
 import {
   Company,
+  Credentials,
+  NewAccount,
+} from '@marketplace/core/authentication/util';
+import {
   CompanyInvitation,
   CompanyMember,
   CompanyRole,
   CompanyTeam,
-  Credentials,
-  NewAccount,
-} from '@marketplace/core/authentication/util';
+} from '@marketplace/core/session/util';
 
 /** Somebody the identity provider vouches for. Stays on our server. */
 export interface AuthenticatedPerson {

@@ -47,6 +47,9 @@ export function createAreaMarket(
         );
       },
       tell: (personId, notification) => tell(personId, notification, market),
+      get companies() {
+        return data.service<AuthenticationSource>('authentication')?.companies;
+      },
       signOut: (personId, sellerId) => signOut(personId, sellerId, market),
     },
     data: {

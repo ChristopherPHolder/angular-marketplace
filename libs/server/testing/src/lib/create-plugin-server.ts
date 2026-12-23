@@ -11,6 +11,7 @@ import {
   ChangeCheck,
   ChangeListener,
   MarketChange,
+  MarketCompanies,
   MarketItem,
   MarketWish,
   registerAreaPlugins,
@@ -31,6 +32,8 @@ export interface PluginServerOptions {
   readonly configuration?: ConfigurationLayer;
   /** Who keeps a kind of thing and can do more with it: `{ ticket: desk }`. */
   readonly services?: Readonly<Record<string, unknown>>;
+  /** New companies, and who works for them. */
+  readonly companies?: MarketCompanies;
 }
 
 /**
@@ -39,7 +42,12 @@ export interface PluginServerOptions {
  */
 export async function createPluginServer(
   plugin: AreaPlugin,
-  { items = {}, configuration = {}, services = {} }: PluginServerOptions = {},
+  {
+    items = {},
+    configuration = {},
+    services = {},
+    companies,
+  }: PluginServerOptions = {},
 ) {
   const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
   const sessions = new SessionStore();
@@ -57,6 +65,7 @@ export async function createPluginServer(
       listeners.forEach((hear) => void hear(change, market)),
     ),
     people: {
+      companies,
       async find(id) {
         const person: Person | undefined = await createAccounts().find?.(id);
         return (

@@ -608,7 +608,7 @@
     {
       "name": "selling",
       "purpose": "Run a business on the marketplace",
-      "server": { "core": ["authentication"] },
+      "server": { "core": ["session"] },
       "core": [],
       "parts": ["due", "device preview", "listing choice", "stage tabs"],
       "partsAbout": ["listing"],
@@ -627,7 +627,7 @@
           "uses": [],
           "entities": ["seller", "listing"],
           "util": true,
-          "core": ["authentication", "session"],
+          "core": ["session"],
           "needs": ["localization", "permissions", "processes", "tables"],
           "access": "signed-in"
         },
@@ -753,8 +753,8 @@
           "uses": [],
           "entities": [],
           "util": true,
-          "core": ["authentication", "session"],
-          "needs": ["localization", "permissions"]
+          "core": ["session"],
+          "needs": ["api", "localization", "permissions", "session"]
         },
         {
           "name": "plans",
@@ -6516,7 +6516,13 @@
       "purpose": "What the server gives to an area that has routes of its own",
       "forAreas": true,
       "uses": ["http", "session"],
-      "core": ["api", "configuration", "notifications", "session"]
+      "core": [
+        "api",
+        "authentication",
+        "configuration",
+        "notifications",
+        "session"
+      ]
     },
     {
       "name": "texts",
