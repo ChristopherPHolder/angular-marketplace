@@ -102,6 +102,17 @@ describe(compare, () => {
     ]);
   });
 
+  it('finds the way to what is new deep inside', () => {
+    const fees = (percent: number) => ({
+      selling: { fees: [{ name: 'Shoes', kinds: ['shoe', 'boot'], percent }] },
+    });
+
+    expect(changesOf('selling', fees(8), fees(7))).toEqual([
+      { what: 'Fees: Shoes: Percent', before: '8', after: '7' },
+    ]);
+    expect(changesOf('selling', {}, fees(7))).toHaveLength(2);
+  });
+
   const changesOf = (
     section: SectionName,
     before: Partial<MarketConfiguration>,
