@@ -28,10 +28,16 @@ function readLibrary(path) {
     const full = join(libs, path, 'src', file);
     return existsSync(full) ? readFileSync(full, 'utf8') : undefined;
   };
-  const symbols = { names: new Set(), selectors: [], pipes: new Map() };
+  const symbols = {
+    names: new Set(),
+    selectors: [],
+    pipes: new Map(),
+    code: '',
+  };
   const follow = (file, only) => {
     const code = read(file);
     if (code === undefined) return;
+    symbols.code += code;
     for (const [, name] of code.matchAll(
       /^export (?:abstract )?(?:default )?(?:async )?(?:class|function|const|interface|type|enum) (\w+)/gm,
     )) {

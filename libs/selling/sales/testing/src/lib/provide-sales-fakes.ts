@@ -4,6 +4,8 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { LayoutRegistry } from '@marketplace/core/layout/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -48,6 +50,8 @@ export function provideSalesFakes(seed: SalesSeed = {}): EnvironmentProviders {
       name: 'Ada Buyer',
       permissions: ['selling.sales.view', 'selling.sales.manage'],
     }),
+    provideApiClientFake(),
+    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     {

@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PromotionRepository } from '@marketplace/entities/promotion/data-access';
 import {
   PromotionRepositoryFake,
@@ -10,9 +9,7 @@ import { providePromotionsFakes } from './provide-promotions-fakes';
 
 describe(providePromotionsFakes, () => {
   it('starts with a few promotions', async () => {
-    TestBed.configureTestingModule({
-      providers: [providePromotionsFakes(), provideApiClientFake()],
-    });
+    TestBed.configureTestingModule({ providers: [providePromotionsFakes()] });
 
     const page = TestBed.runInInjectionContext(() =>
       TestBed.inject(PromotionsStore).list(),

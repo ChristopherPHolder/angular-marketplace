@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { NotificationRepository } from '@marketplace/entities/notification/data-access';
 import {
   NotificationRepositoryFake,
@@ -11,7 +10,7 @@ import { provideNotificationRulesFakes } from './provide-notification-rules-fake
 describe(provideNotificationRulesFakes, () => {
   it('starts with a few notifications', async () => {
     TestBed.configureTestingModule({
-      providers: [provideNotificationRulesFakes(), provideApiClientFake()],
+      providers: [provideNotificationRulesFakes()],
     });
 
     const page = TestBed.runInInjectionContext(() =>

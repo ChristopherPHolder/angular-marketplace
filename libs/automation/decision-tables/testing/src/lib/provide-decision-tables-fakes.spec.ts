@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { DecisionTablesStore } from '@marketplace/automation/decision-tables/data-access';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { WorkflowRepository } from '@marketplace/entities/workflow/data-access';
 import {
   WorkflowRepositoryFake,
@@ -11,7 +10,7 @@ import { provideDecisionTablesFakes } from './provide-decision-tables-fakes';
 describe(provideDecisionTablesFakes, () => {
   it('starts with a few workflows', async () => {
     TestBed.configureTestingModule({
-      providers: [provideDecisionTablesFakes(), provideApiClientFake()],
+      providers: [provideDecisionTablesFakes()],
     });
 
     const page = TestBed.runInInjectionContext(() =>
