@@ -117,7 +117,7 @@ export class PersonalBook {
     if (known) return known;
     const book: Book = {
       market: {},
-      groups: [...firstGroups()],
+      groups: [...firstGroups(market)],
       people: new Map(),
     };
     this.books.set(market, book);
