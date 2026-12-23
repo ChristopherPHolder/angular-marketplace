@@ -1,0 +1,11 @@
+ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border);
+  list-style: none;
+}
+li {
+  padding-block: calc(var(--space) * 4);
+  border-block-end: 1px solid var(--color-border);
+}

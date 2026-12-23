@@ -1,0 +1,41 @@
+@if (store.isReady()) {
+  @if (rows().length) {
+    <ds-table-container [label]="'How each kind can be sold' | text">
+      <table dsTable compact>
+        <caption>
+          {{
+            'How each kind can be sold' | text
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Kind of listing' | text }}</th>
+            @for (way of ways(); track way.name) {
+              <th scope="col">{{ way.label | text }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.name) {
+            <tr>
+              <th scope="row">{{ row.label | text }}</th>
+              @for (isPossible of row.can; track $index) {
+                <td [attr.aria-label]="(isPossible ? 'Yes' : 'No') | text">
+                  @if (isPossible) {
+                    <ds-icon name="check" />
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  }
+  @for (kind of stuck(); track kind) {
+    <ds-alert tone="warning">{{
+      'Nobody can sell “{kind}”: no way is open for it.'
+        | text: { kind: kind | text }
+    }}</ds-alert>
+  }
+}

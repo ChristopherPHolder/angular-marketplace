@@ -1,0 +1,9 @@
+.fee {
+  display: grid;
+  gap: calc(var(--space) * 5);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: calc(var(--space) * 4);
+}

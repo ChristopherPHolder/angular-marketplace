@@ -1,0 +1,18 @@
+<core-page-layout page="studio/selling-rules/ways-to-sell"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Ways to sell"
+      intro="How sellers can offer something here, for which kinds of listing, and for how long." /><studio-draft-editor
+      [editing]="editing"
+      ><ng-template>
+        @for (way of store.ways(); track way.name) {
+          <studio-way-card
+            [way]="way"
+            [kinds]="store.kinds()"
+            [isLast]="isLast(way)"
+            [locked]="!editing.canManage()"
+            (opened)="store.open(way.name, $event)"
+            (changed)="store.changeWay(way.name, $event)"
+          />
+        }</ng-template></studio-draft-editor></ng-template
+></core-page-layout>

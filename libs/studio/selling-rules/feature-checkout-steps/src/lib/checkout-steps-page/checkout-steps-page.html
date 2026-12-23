@@ -1,0 +1,109 @@
+<core-page-layout page="studio/selling-rules/checkout-steps"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Steps of the checkout"
+      intro="What buyers are asked before they pay, in which order, and how they can pay."
+    /><studio-draft-editor [editing]="editing"
+      ><ng-template>
+        <section>
+          <ds-switch
+            [checked]="store.checkout().guests !== false"
+            [disabled]="!editing.canManage()"
+            (checkedChange)="
+              store.changeCheckout({ guests: $event ? undefined : false })
+            "
+            >{{ 'People can buy without an account' | text }}</ds-switch
+          >
+          <fieldset [disabled]="!editing.canManage()">
+            <legend>{{ 'How people can pay' | text }}</legend>
+            @for (way of payments; track way.value) {
+              <ds-checkbox
+                [checked]="takes(way.value)"
+                [disabled]="isLast(way.value)"
+                (checkedChange)="toggle(way.value)"
+                >{{ way.label | text }}</ds-checkbox
+              >
+            }
+          </fieldset>
+        </section>
+        <header>
+          <h2>{{ 'What they are asked' | text }}</h2>
+          @if (editing.canManage()) {
+            @if (store.hasOwnSteps()) {
+              <button
+                dsButton
+                type="button"
+                variant="ghost"
+                size="small"
+                (click)="store.useSteps(undefined)"
+              >
+                {{ 'Back to the usual steps' | text }}
+              </button>
+            }
+            <button
+              dsButton
+              type="button"
+              variant="secondary"
+              size="small"
+              [disabled]="store.steps().length >= 8"
+              (click)="add()"
+            >
+              {{ 'Add a step' | text }}
+            </button>
+          }
+        </header>
+        <ds-drop-area
+          [accepts]="fits"
+          [announce]="announce"
+          [help]="
+            'Press Space, choose a place with the arrow keys, and press Space again.'
+              | text
+          "
+          (dropped)="move($event)"
+        >
+          @for (step of store.steps(); track $index) {
+            <studio-checkout-step-editor
+              [step]="step"
+              [number]="$index"
+              [isFirst]="$first"
+              [isOnly]="store.steps().length === 1"
+              [locked]="!editing.canManage()"
+              (changed)="change($index, $event)"
+              (raised)="raise($index)"
+              (removed)="store.useSteps(withoutStep(store.steps(), $index))"
+            />
+          }
+          <section class="left-out">
+            <h3>{{ 'Not asked' | text }}</h3>
+            @for (question of unused(); track question.name) {
+              <div class="question">
+                @if (editing.canManage()) {
+                  <button
+                    [dsDragHandle]="{ index: $index }"
+                    [dsDragHandleName]="labelOf(question.name) | text"
+                    [attr.aria-label]="
+                      'Move {name}'
+                        | text: { name: labelOf(question.name) | text }
+                    "
+                  >
+                    <ds-icon name="drag" />
+                  </button>
+                }
+                {{ labelOf(question.name) | text }}
+              </div>
+            }
+            <ds-drop-place [place]="{ index: 0 }" [name]="'Not asked' | text">{{
+              'Drop a question here to stop asking it.' | text
+            }}</ds-drop-place>
+          </section>
+        </ds-drop-area>
+        @if (!asksAddress()) {
+          <ds-alert tone="warning">{{
+            'Nobody is asked for an address. That only works when nothing has to be sent.'
+              | text
+          }}</ds-alert>
+        }
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

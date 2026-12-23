@@ -1,0 +1,68 @@
+@if (store.isReady()) {
+  <h2>{{ 'Try a sale' | text }}</h2>
+  <studio-number-setting
+    [label]="'Price' | text"
+    [unit]="store.currency()"
+    [value]="price()"
+    (changed)="price.set($event ?? 0)"
+  />
+  <div class="choices">
+    <ds-form-field [label]="'Kind of listing' | text">
+      <select dsSelect [(value)]="kind">
+        @for (one of store.kinds(); track one.name) {
+          <option [value]="one.name">{{ one.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+    <ds-form-field [label]="'Sold as' | text">
+      <select dsSelect [(value)]="way">
+        @for (one of ways(); track one.name) {
+          <option [value]="one.name">{{ one.label | text }}</option>
+        }
+      </select>
+    </ds-form-field>
+  </div>
+  @if (fee(); as fee) {
+    <dl aria-live="polite">
+      <div>
+        <dt>{{ 'Fee: {name}' | text: { name: fee.rule.name } }}</dt>
+        <dd>{{ toMoney(fee.amount) | money }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'The seller gets' | text }}</dt>
+        <dd>
+          <strong>{{ toMoney(fee.rest) | money }}</strong>
+        </dd>
+      </div>
+    </dl>
+  } @else {
+    <p>{{ 'No fee fits, so the seller gets everything.' | text }}</p>
+  }
+  <ds-table-container [label]="'The same sale at other prices' | text">
+    <table dsTable compact>
+      <caption>
+        {{
+          'The same sale at other prices' | text
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" data-numeric>{{ 'Price' | text }}</th>
+          <th scope="col" data-numeric>{{ 'Fee' | text }}</th>
+          <th scope="col" data-numeric>{{ 'Share' | text }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of examples(); track row.price) {
+          <tr>
+            <td data-numeric>{{ toMoney(row.price) | money }}</td>
+            <td data-numeric>{{ toMoney(row.fee) | money }}</td>
+            <td data-numeric>
+              {{ '{percent} %' | text: { percent: row.share } }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </ds-table-container>
+}

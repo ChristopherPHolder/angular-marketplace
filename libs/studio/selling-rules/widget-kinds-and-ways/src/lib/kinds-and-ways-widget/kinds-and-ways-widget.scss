@@ -1,0 +1,9 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+caption {
+  padding-block-end: calc(var(--space) * 3);
+  font-weight: 600;
+  text-align: start;
+}

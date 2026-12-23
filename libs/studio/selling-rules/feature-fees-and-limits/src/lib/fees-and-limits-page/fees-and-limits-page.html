@@ -1,0 +1,132 @@
+<core-page-layout page="studio/selling-rules/fees-and-limits"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Fees and limits"
+      intro="What the market keeps of a sale, and what a listing has to be like." /><studio-draft-editor
+      [editing]="editing"
+      ><ng-template>
+        <section>
+          <header>
+            <h2>{{ 'Fees' | text }}</h2>
+            @if (editing.canManage()) {
+              <button
+                dsButton
+                type="button"
+                variant="secondary"
+                size="small"
+                (click)="add()"
+              >
+                {{ 'Add a fee' | text }}
+              </button>
+            }
+          </header>
+          <p>
+            {{
+              'The first one that fits a sale counts, so the special ones go to the top.'
+                | text
+            }}
+          </p>
+          @if (store.fees().length) {
+            <ds-drag-list
+              [label]="'Fees' | text"
+              [items]="store.fees()"
+              (itemsChange)="store.useFees($event)"
+              [handleLabel]="handleLabel"
+              [placeText]="placeText"
+              [help]="
+                'Press space, move with the arrow keys, and press space again.'
+                  | text
+              "
+              [disabled]="!editing.canManage()"
+            >
+              <ng-template let-fee let-index="index">
+                <studio-fee-line
+                  [fee]="fee"
+                  [currency]="store.currency()"
+                  [kinds]="store.kinds()"
+                  [ways]="store.ways()"
+                  [isHidden]="store.hiddenFees().includes(fee)"
+                  (opened)="opened.set(index)"
+                />
+              </ng-template>
+            </ds-drag-list>
+          } @else {
+            <ds-empty-state
+              icon="tag"
+              [level]="3"
+              [heading]="'Selling is free' | text"
+              >{{
+                'Sellers keep everything somebody pays.' | text
+              }}</ds-empty-state
+            >
+          }
+        </section>
+        <section>
+          <h2>{{ 'A listing' | text }}</h2>
+          <div class="numbers">
+            <studio-number-setting
+              [label]="'Lowest price' | text"
+              [unit]="store.currency()"
+              [value]="limits().lowestPrice"
+              [error]="priceProblem() | text"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ lowestPrice: $event })"
+            />
+            <studio-number-setting
+              [label]="'Highest price' | text"
+              [unit]="store.currency()"
+              [value]="limits().highestPrice"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ highestPrice: $event })"
+            />
+            <studio-number-setting
+              [label]="'Pictures at least' | text"
+              [max]="20"
+              [value]="limits().fewestPictures"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ fewestPictures: $event })"
+            />
+            <studio-number-setting
+              [label]="'Listings of one seller at most' | text"
+              [min]="1"
+              [max]="1000000"
+              [value]="limits().mostListings"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ mostListings: $event })"
+            />
+          </div>
+        </section>
+        <section>
+          <h2>{{ 'After the sale' | text }}</h2>
+          <div class="numbers">
+            <studio-number-setting
+              [label]="'Time to send it' | text"
+              [unit]="'days' | text"
+              [min]="1"
+              [max]="365"
+              [value]="limits().daysToSend"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ daysToSend: $event })"
+            />
+            <studio-number-setting
+              [label]="'Time to send it back' | text"
+              [unit]="'days' | text"
+              [max]="365"
+              [help]="'0: nobody can send anything back.' | text"
+              [value]="limits().daysToReturn"
+              [locked]="!editing.canManage()"
+              (changed)="store.changeLimits({ daysToReturn: $event })"
+            />
+          </div>
+        </section>
+        <studio-fee-drawer
+          [fee]="fee()"
+          [currency]="store.currency()"
+          [kinds]="store.kinds()"
+          [ways]="store.ways()"
+          [locked]="!editing.canManage()"
+          (changed)="change($event)"
+          (removed)="remove()"
+          (closed)="opened.set(undefined)"
+        /> </ng-template></studio-draft-editor></ng-template
+></core-page-layout>

@@ -1,0 +1,32 @@
+<div class="what">
+  <strong>{{ step().label | text }}</strong>
+  <small>{{ step().waitsFor | text }}</small>
+</div>
+<ds-form-field [label]="'If nothing happens' | text">
+  <select
+    dsSelect
+    [value]="step().deadline?.then ?? 'wait'"
+    [disabled]="locked()"
+    (valueChange)="choose($event)"
+  >
+    <option value="wait">{{ 'Wait' | text }}</option>
+    <option value="remind">{{ 'Remind them' | text }}</option>
+    <option value="go-on">
+      {{ 'Go on to “{step}”' | text: { step: next() | text } }}
+    </option>
+    @if (step().canCancel) {
+      <option value="cancel">{{ 'Cancel the sale' | text }}</option>
+    }
+  </select>
+</ds-form-field>
+@if (step().deadline; as deadline) {
+  <studio-number-setting
+    [label]="'After' | text"
+    [unit]="'days' | text"
+    [min]="1"
+    [max]="365"
+    [value]="deadline.days"
+    [locked]="locked()"
+    (changed)="wait($event)"
+  />
+}

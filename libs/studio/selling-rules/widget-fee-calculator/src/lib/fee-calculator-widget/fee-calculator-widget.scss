@@ -1,0 +1,35 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h2 {
+  font-size: 1.25rem;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: calc(var(--space) * 4);
+}
+dl {
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+}
+dd {
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  padding-block-end: calc(var(--space) * 3);
+  font-weight: 600;
+  text-align: start;
+}

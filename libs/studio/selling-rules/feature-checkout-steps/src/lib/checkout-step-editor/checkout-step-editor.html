@@ -1,0 +1,73 @@
+<header>
+  <ds-form-field [label]="'Step {number}' | text: { number: number() + 1 }">
+    <input
+      dsInput
+      maxlength="60"
+      [value]="step().name"
+      [disabled]="locked()"
+      (change)="rename($any($event.target).value)"
+    />
+  </ds-form-field>
+  @if (!locked()) {
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      [disabled]="isFirst()"
+      [attr.aria-label]="'Ask {name} earlier' | text: { name: step().name }"
+      (click)="raised.emit()"
+    >
+      {{ 'Earlier' | text }}
+    </button>
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      size="small"
+      [disabled]="isOnly()"
+      [attr.aria-label]="'Remove {name}' | text: { name: step().name }"
+      (click)="removed.emit()"
+    >
+      {{ 'Remove' | text }}
+    </button>
+  }
+</header>
+@for (question of step().asks; track question.name) {
+  @if (!locked()) {
+    <ds-drop-place
+      [place]="{ step: number(), index: $index }"
+      [name]="'before {name}' | text: { name: labelOf(question.name) | text }"
+    />
+  }
+  <div class="question">
+    @if (!locked()) {
+      <button
+        [dsDragHandle]="{ step: number(), index: $index }"
+        [dsDragHandleName]="labelOf(question.name) | text"
+        [attr.aria-label]="
+          'Move {name}' | text: { name: labelOf(question.name) | text }
+        "
+      >
+        <ds-icon name="drag" />
+      </button>
+    }
+    <span>{{ labelOf(question.name) | text }}</span>
+    <ds-checkbox
+      [checked]="question.required || isNeeded(question.name)"
+      [disabled]="locked() || isNeeded(question.name)"
+      (checkedChange)="require(question.name, $event)"
+      >{{ 'Has to be answered' | text }}</ds-checkbox
+    >
+  </div>
+}
+@if (!locked()) {
+  <ds-drop-place
+    [place]="{ step: number(), index: step().asks.length }"
+    [name]="'at the end of {name}' | text: { name: step().name }"
+  >
+    @if (!step().asks.length) {
+      {{ 'Nothing is asked yet, so nobody sees this step.' | text }}
+    }
+  </ds-drop-place>
+}

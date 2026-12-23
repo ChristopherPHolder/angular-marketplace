@@ -1,0 +1,92 @@
+<ds-drawer
+  [open]="fee() !== undefined"
+  [heading]="fee()?.name ?? ''"
+  [closeLabel]="'Close' | text"
+  (openChange)="closed.emit()"
+>
+  @if (fee(); as fee) {
+    <div class="fee">
+      <ds-form-field [label]="'What it is called' | text">
+        <input
+          dsInput
+          maxlength="80"
+          [value]="fee.name"
+          [disabled]="locked()"
+          (change)="rename($any($event.target).value)"
+        />
+      </ds-form-field>
+      <div class="numbers">
+        <studio-number-setting
+          [label]="'Share of the price' | text"
+          unit="%"
+          [max]="100"
+          [step]="0.5"
+          [value]="fee.percent"
+          [locked]="locked()"
+          (changed)="change({ percent: $event ?? 0 })"
+        />
+        <studio-number-setting
+          [label]="'And each time' | text"
+          [unit]="currency()"
+          [value]="fee.fixed"
+          [locked]="locked()"
+          (changed)="change({ fixed: $event })"
+        />
+        <studio-number-setting
+          [label]="'At least' | text"
+          [unit]="currency()"
+          [value]="fee.least"
+          [locked]="locked()"
+          (changed)="change({ least: $event })"
+        />
+        <studio-number-setting
+          [label]="'At most' | text"
+          [unit]="currency()"
+          [value]="fee.most"
+          [error]="
+            (isUpsideDown() ? 'Less than the least it takes.' : '') | text
+          "
+          [locked]="locked()"
+          (changed)="change({ most: $event })"
+        />
+      </div>
+      <studio-number-setting
+        [label]="'Only for sales from' | text"
+        [unit]="currency()"
+        [value]="fee.from"
+        [locked]="locked()"
+        (changed)="change({ from: $event })"
+      />
+      <studio-kind-choice
+        [legend]="'For which kinds' | text"
+        [kinds]="kinds()"
+        [chosen]="fee.kinds"
+        [locked]="locked()"
+        (changed)="change({ kinds: $event })"
+      />
+      <studio-kind-choice
+        [legend]="'For which ways to sell' | text"
+        everything="However it is sold"
+        [kinds]="ways()"
+        [chosen]="fee.ways"
+        [locked]="locked()"
+        (changed)="change({ ways: $event })"
+      />
+    </div>
+    <ng-container ngProjectAs="[slot=actions]">
+      @if (!locked()) {
+        <button
+          dsButton
+          type="button"
+          variant="secondary"
+          (click)="removed.emit()"
+        >
+          {{ 'Remove this fee' | text }}
+        </button>
+      }
+      <button dsButton type="button" (click)="closed.emit()">
+        {{ 'Done' | text }}
+      </button>
+    </ng-container>
+  }
+</ds-drawer>

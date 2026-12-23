@@ -1,0 +1,28 @@
+@if (store.isReady()) {
+  <h2>{{ 'Go through it' | text }}</h2>
+  <ds-segmented-control [label]="'Who buys' | text" [(value)]="buyer">
+    <ds-segmented-option value="member">{{
+      'With an account' | text
+    }}</ds-segmented-option>
+    <ds-segmented-option value="guest">{{
+      'Without one' | text
+    }}</ds-segmented-option>
+  </ds-segmented-control>
+  @if (isGuest() && store.checkout().guests === false) {
+    <ds-empty-state
+      [level]="3"
+      [heading]="'They have to sign in first' | text"
+    />
+  } @else if (isDone()) {
+    <core-form-success
+      heading="That would be an order. Nothing was sent."
+      (again)="startAgain()"
+    />
+  } @else {
+    <core-form-flow
+      [flow]="flow()"
+      submitLabel="Pay now"
+      (sent)="isDone.set(true)"
+    />
+  }
+}

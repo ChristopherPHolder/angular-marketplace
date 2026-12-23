@@ -402,6 +402,7 @@
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
           "entities": ["order", "address", "listing"],
+          "needs": ["selling"],
           "core": ["processes"]
         },
         {
@@ -3747,10 +3748,13 @@
           "pages": ["markets", "market settings", "create a market"],
           "widgets": ["market switcher"],
           "parts": [
+            "before and after",
             "choice row",
             "draft editor",
+            "kind choice",
             "live preview",
             "market tile",
+            "number setting",
             "page preview",
             "save bar"
           ],
@@ -3891,13 +3895,23 @@
         },
         {
           "name": "selling-rules",
-          "pages": ["ways to sell", "fees and limits", "sale steps"],
-          "widgets": [],
+          "pages": [
+            "ways to sell",
+            "fees and limits",
+            "sale steps",
+            "checkout steps"
+          ],
+          "widgets": ["kinds and ways", "fee calculator", "checkout preview"],
           "uses": ["markets"],
-          "needs": ["configuration", "layout", "localization"],
+          "needs": [
+            "configuration",
+            "forms",
+            "layout",
+            "localization",
+            "selling"
+          ],
           "shows": ["markets"],
-          "entities": ["market", "price"],
-          "core": ["processes"]
+          "entities": ["market", "price", "listing", "order"]
         },
         {
           "name": "search-tuning",
@@ -4776,7 +4790,7 @@
       "group": "market",
       "purpose": "Knows what a market lets sellers do, what a sale costs, and what buyers go through",
       "libraries": ["util"],
-      "uses": ["configuration"]
+      "uses": ["configuration", "forms"]
     },
     {
       "name": "processes",

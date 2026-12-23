@@ -1,0 +1,13 @@
+:host {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: calc(var(--space) * 3) calc(var(--space) * 5);
+}
+.what {
+  display: grid;
+  gap: var(--space);
+}
+small {
+  color: var(--color-text-muted);
+}
