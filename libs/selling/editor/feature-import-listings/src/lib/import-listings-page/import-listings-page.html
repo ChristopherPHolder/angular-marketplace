@@ -1,0 +1,131 @@
+<core-page-layout page="selling/editor/import-listings">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Import listings"
+      intro="You have a table of what you sell? Bring it, and don’t type it again."
+    />
+    <ds-stepper
+      [label]="'Import listings' | text"
+      [completedLabel]="'Done' | text"
+      [(current)]="step"
+    >
+      <ds-step [label]="'What it is' | text" [completed]="isKindKnown()">
+        <div class="part">
+          <selling-kind-form
+            [type]="kind().type"
+            [categoryId]="kind().categoryId"
+            [categories]="categories()"
+            (chosen)="kind.set($event)"
+          />
+          <h3>{{ 'Where it is' | text }}</h3>
+          <selling-place-form
+            [found]="towns.hasValue() ? towns.value() : undefined"
+            [isDown]="!!towns.error()"
+            (searched)="town.set($event)"
+            [location]="place()"
+            (changed)="place.set($event)"
+          />
+          <button
+            dsButton
+            type="button"
+            [disabled]="!isKindKnown()"
+            (click)="step.set(1)"
+          >
+            {{ 'Next' | text }}
+          </button>
+        </div>
+      </ds-step>
+      <ds-step [label]="'Your table' | text" [completed]="!!table()">
+        <selling-import-source (found)="use($event)" />
+      </ds-step>
+      <ds-step [label]="'Which column is what' | text">
+        @if (table(); as table) {
+          <div class="part">
+            <selling-column-matching
+              [table]="table"
+              [fields]="fields()"
+              [(match)]="match"
+            />
+            <button dsButton type="button" (click)="step.set(3)">
+              {{ 'Next' | text }}
+            </button>
+          </div>
+        }
+      </ds-step>
+      <ds-step [label]="'Repair and add' | text">
+        <div class="part">
+          @defer (when step() === 3) {
+            <selling-import-repair [fields]="fields()" [(rows)]="rows" />
+          } @placeholder {
+            <ds-loading-state like="row" [label]="'Loading' | text" />
+          }
+          @if (isBusy()) {
+            <ds-progress
+              [label]="'Adding them' | text"
+              [value]="done()"
+              [max]="rows().length"
+            />
+          }
+          <div class="buttons">
+            <button
+              dsButton
+              type="button"
+              [disabled]="!canAdd()"
+              [loading]="isBusy()"
+              (click)="add('review')"
+            >
+              {{ 'Put them all up for sale' | text }}
+            </button>
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              [disabled]="!canAdd() || isBusy()"
+              (click)="add('draft')"
+            >
+              {{ 'Keep them as drafts' | text }}
+            </button>
+          </div>
+        </div>
+      </ds-step>
+      <ds-step [label]="'Done' | text">
+        <div class="part">
+          <p role="status">{{ added() | amount: 'listings added' }}</p>
+          @if (failed().length) {
+            <ds-alert tone="warning">{{
+              '{count} didn’t work. They are still here, so you can try them again.'
+                | text: { count: failed().length }
+            }}</ds-alert>
+            <div class="buttons">
+              <button dsButton type="button" (click)="step.set(3)">
+                {{ 'Look at them' | text }}
+              </button>
+              <button
+                dsButton
+                variant="secondary"
+                type="button"
+                (click)="saveFailed()"
+              >
+                {{ 'Save them as a table' | text }}
+              </button>
+            </div>
+          }
+          <div class="buttons">
+            <a
+              dsButton
+              variant="secondary"
+              coreMarketLink="selling/editor/drafts"
+              >{{ 'Drafts' | text }}</a
+            >
+            <a
+              dsButton
+              variant="secondary"
+              coreMarketLink="selling/inventory"
+              >{{ 'My listings' | text }}</a
+            >
+          </div>
+        </div>
+      </ds-step>
+    </ds-stepper>
+  </ng-template>
+</core-page-layout>
