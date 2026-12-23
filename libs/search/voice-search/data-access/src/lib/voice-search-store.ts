@@ -1,4 +1,4 @@
-import { DOCUMENT, Service, Type, inject, signal } from '@angular/core';
+import { DOCUMENT, Service, inject, signal } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 
 /** The part of the browser's speech recognition we use. */

@@ -15,7 +15,7 @@ export class PricePipe implements PipeTransform {
     if (value === undefined) return '';
 
     const price = as === 'compared' ? comparable(value) : value;
-    const { amount, currency, per } = price;
+    const { amount, per } = price;
     const text =
       amount === 0 && !price.to
         ? this.texts.text('Free')
