@@ -8,27 +8,43 @@
   <span class="subtitle">{{ guide().topic }}</span>
 </div>
 <dl>
-  <div>
-    <dt>{{ 'Kind' | text }}</dt>
-    <dd>
-      <ds-badge size="small" [tone]="kindOption().tone">{{
-        kindOption().label | text
-      }}</ds-badge>
-    </dd>
-  </div>
-  <div>
-    <dt>{{ 'Reading time' | text }}</dt>
-    <dd>
-      {{
-        guide().minutes
-          | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
-      }}
-    </dd>
-  </div>
-  <div>
-    <dt>{{ 'Written by' | text }}</dt>
-    <dd>{{ guide().authorName }}</dd>
-  </div>
+  @if (guide().startsAt; as startsAt) {
+    <div>
+      <dt>{{ 'Starts' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="startsAt">{{ startsAt | date }}</time>
+      </dd>
+    </div>
+    @let placeValue = guide().place;
+    @if (placeValue !== undefined) {
+      <div>
+        <dt>{{ 'Place' | text }}</dt>
+        <dd>{{ placeValue }}</dd>
+      </div>
+    }
+  } @else {
+    <div>
+      <dt>{{ 'Kind' | text }}</dt>
+      <dd>
+        <ds-badge size="small" [tone]="kindOption().tone">{{
+          kindOption().label | text
+        }}</ds-badge>
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Reading time' | text }}</dt>
+      <dd>
+        {{
+          guide().minutes
+            | number: { style: 'unit', unit: 'minute', unitDisplay: 'short' }
+        }}
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'Written by' | text }}</dt>
+      <dd>{{ guide().authorName }}</dd>
+    </div>
+  }
 </dl>
 <div class="end">
   @if (guide().status !== 'published') {

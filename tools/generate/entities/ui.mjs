@@ -182,7 +182,10 @@ function lookOf(entity) {
     // Some of them are about something else: an event has a date, not a time to read it.
     special: look.special && {
       when: look.special.when,
-      facts: look.special.facts.map(find),
+      // The one they depend on is there, so nobody has to ask again.
+      facts: look.special.facts
+        .map(find)
+        .map((one) => (one.name === look.special.when ? { ...one, optional: false, path: one.name } : one)),
     },
     text: find(look.text),
     moment: find(look.moment),
@@ -276,7 +279,7 @@ const ownLabel = ({ statuses }) => (statuses ? ['label'] : []);
 const when = (field, write) =>
   field.optional
     ? `@let ${field.name}Value = $$.${field.name};\n@if (${field.name}Value !== undefined) {\n${write(`${field.name}Value`)}\n}`
-    : write(`$$.${field.name}`);
+    : write(field.path ?? `$$.${field.name}`);
 
 /** Its name. With a link, that covers the whole card. */
 const titleLink = (entity) => `@if (link(); as path) {
@@ -330,8 +333,14 @@ const factList = (entity, facts, compact) =>
 /** `write` for the usual facts, or for the others where one has them. */
 const withSpecial = ({ special }, facts, write) =>
   special
-    ? `@if ($$.${special.when}) {\n${write(special.facts)}\n} @else {\n${write(facts)}\n}`
+    ? `@if ($$.${special.when}; as ${special.when}) {\n${write(special.facts)}\n} @else {\n${write(facts)}\n}`
     : write(facts);
+
+/** The one of them that says most in a small place: a number or a date, not what kind it is. */
+const mainFact = (entity, facts) => {
+  const one = facts.find(({ kind }) => kind !== 'choice') ?? facts[0];
+  return when(one, (path) => `<span class="main">${present(entity, one, path, true)}</span>`);
+};
 
 const ACTIONS = `<ng-content select="[slot=actions]" />`;
 const a = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word.toLowerCase()}`;
@@ -444,11 +453,11 @@ dl { display: none; flex: 3 1 0; grid-auto-columns: minmax(0, 1fr); grid-auto-fl
         ? `<ds-image ratio="1" [src]="${imagePath(look.image)}?.src" [alt]="${imagePath(look.image)}?.alt ?? ''" />
 <div class="caption">
   ${titleLink(entity)}
-  ${withSpecial(look, [main], ([one]) => when(one, (path) => `<span class="main">${present(entity, one, path, true)}</span>`))}
+  ${withSpecial(look, [main], (some) => mainFact(entity, some))}
 </div>`
         : `${mark(entity, look, 'large')}
 ${titleLink(entity)}
-${withSpecial(look, [main], ([one]) => when(one, (path) => `<span class="main">${present(entity, one, path, true)}</span>`))}`,
+${withSpecial(look, [main], (some) => mainFact(entity, some))}`,
       styles: `:host { position: relative; display: grid; overflow: clip; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); aspect-ratio: 1; color: var(--color-text); font: 600 0.9375rem / 1.3 var(--font-body); ${
         look.image ? '' : 'place-content: center; place-items: center; gap: calc(var(--space) * 2); padding: calc(var(--space) * 3); text-align: center; '
       }}

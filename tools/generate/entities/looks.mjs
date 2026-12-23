@@ -255,6 +255,7 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
     image: 'cover',
     subtitle: 'topic',
     facts: ['kind', 'minutes', 'authorName'],
+    special: { when: 'startsAt', facts: ['startsAt', 'place'] },
     text: 'summary',
     highlight: {
       template: `@if ($.startsAt; as startsAt) {

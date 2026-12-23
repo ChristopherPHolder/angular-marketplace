@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { NumberPipe } from '@marketplace/core/localization/ui';
+import { DatePipe, NumberPipe } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Guide } from '@marketplace/entities/guide/model';
@@ -10,7 +10,7 @@ import { GuideTitlePipe } from '../guide-title-pipe';
 /** A small square for a shelf or a dashboard: the picture with its name on it. */
 @Component({
   selector: 'entity-guide-tile',
-  imports: [CardLink, GuideTitlePipe, Image, MarketLink, NumberPipe],
+  imports: [CardLink, DatePipe, GuideTitlePipe, Image, MarketLink, NumberPipe],
   templateUrl: './guide-tile.html',
   styleUrl: './guide-tile.scss',
 })

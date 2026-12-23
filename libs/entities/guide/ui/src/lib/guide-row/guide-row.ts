@@ -1,5 +1,9 @@
 import { Component, computed, input } from '@angular/core';
-import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import {
+  DatePipe,
+  NumberPipe,
+  TextPipe,
+} from '@marketplace/core/localization/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
@@ -19,6 +23,7 @@ import { GuideTitlePipe } from '../guide-title-pipe';
   imports: [
     Badge,
     CardLink,
+    DatePipe,
     GuideLabel,
     GuideTitlePipe,
     Image,
