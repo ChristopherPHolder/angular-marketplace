@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/home/forecast-headline',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/demand',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/demand/spiking-items',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/demand',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/demand/overrides',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/demand',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/supply/shortfall-ahead',
@@ -643,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/supply',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/supply/late-inbound',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/supply',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/inventory-targets/overstock',
@@ -664,6 +670,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/inventory-targets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/inventory-targets/understock',
@@ -671,6 +678,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/inventory-targets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/inventory-targets/target-changes',
@@ -678,6 +686,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/inventory-targets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/open-to-buy/left-to-spend',
@@ -692,6 +701,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/open-to-buy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/open-to-buy/overbought',
@@ -699,6 +709,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/open-to-buy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/markdowns/aging-stock',
@@ -706,6 +717,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/markdowns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/markdowns/next-wave',
@@ -720,6 +732,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/markdowns',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/new-products/launches-ahead',
@@ -727,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/new-products',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/new-products/early-sales',
@@ -748,6 +762,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/capacity',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/capacity/peak-week',
@@ -755,6 +770,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/capacity',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/capacity/labour-need',
@@ -762,6 +778,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/capacity',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/scenarios/best-case',
@@ -783,6 +800,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/scenarios',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/supplier-collaboration/unconfirmed',
@@ -790,6 +808,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/supplier-collaboration',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/supplier-collaboration/capacity-warnings',
@@ -797,6 +816,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/supplier-collaboration',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/supplier-collaboration/lead-time-shifts',
@@ -804,6 +824,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/supplier-collaboration',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'planning/lead-times/longest-lead',
@@ -811,6 +832,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/lead-times',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/lead-times/getting-worse',
@@ -818,6 +840,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/lead-times',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/lead-times/disruption-news',
@@ -832,6 +855,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/allocation-planning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/allocation-planning/surplus-stores',
@@ -839,6 +863,7 @@ export const blocks: AreaBlocks = {
       module: 'planning/allocation-planning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'planning/allocation-planning/transfers-due',
@@ -846,32 +871,8 @@ export const blocks: AreaBlocks = {
       module: 'planning/allocation-planning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'planning/demand/overrides': () =>
-      import('@marketplace/planning/demand/widget-overrides').then(
-        (m) => m.overridesSettings,
-      ),
-    'planning/inventory-targets/overstock': () =>
-      import('@marketplace/planning/inventory-targets/widget-overstock').then(
-        (m) => m.overstockSettings,
-      ),
-    'planning/inventory-targets/understock': () =>
-      import('@marketplace/planning/inventory-targets/widget-understock').then(
-        (m) => m.understockSettings,
-      ),
-    'planning/open-to-buy/committed': () =>
-      import('@marketplace/planning/open-to-buy/widget-committed').then(
-        (m) => m.committedSettings,
-      ),
-    'planning/open-to-buy/overbought': () =>
-      import('@marketplace/planning/open-to-buy/widget-overbought').then(
-        (m) => m.overboughtSettings,
-      ),
-    'planning/supplier-collaboration/unconfirmed': () =>
-      import(
-        '@marketplace/planning/supplier-collaboration/widget-unconfirmed'
-      ).then((m) => m.unconfirmedSettings),
-  },
+  widgetSettings: {},
 };

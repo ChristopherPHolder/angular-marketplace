@@ -30,6 +30,7 @@ export const sellerRelations: Words = {
   'The review is planned and the seller is invited.':
     'Das Gespräch ist geplant und der Verkäufer eingeladen.',
   Topics: 'Themen',
+  Warnings: 'Verwarnungen',
   'What the seller does': 'Was der Verkäufer tut',
   'Which important sellers had a review lately.':
     'Welche wichtigen Verkäufer kürzlich ein Gespräch hatten.',

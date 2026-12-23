@@ -1193,32 +1193,7 @@
       "@marketplace/quoting/territories/*": [
         "./libs/quoting/territories/*/src/index.ts"
       ],
-      "@marketplace/records/auctions/*": [
-        "./libs/records/auctions/*/src/index.ts"
-      ],
-      "@marketplace/records/catalog/*": [
-        "./libs/records/catalog/*/src/index.ts"
-      ],
-      "@marketplace/records/governance/*": [
-        "./libs/records/governance/*/src/index.ts"
-      ],
-      "@marketplace/records/logistics/*": [
-        "./libs/records/logistics/*/src/index.ts"
-      ],
-      "@marketplace/records/money/*": ["./libs/records/money/*/src/index.ts"],
-      "@marketplace/records/outreach/*": [
-        "./libs/records/outreach/*/src/index.ts"
-      ],
-      "@marketplace/records/people/*": ["./libs/records/people/*/src/index.ts"],
-      "@marketplace/records/registration": [
-        "./libs/records/registration/src/index.ts"
-      ],
-      "@marketplace/records/sales/*": ["./libs/records/sales/*/src/index.ts"],
-      "@marketplace/records/stock/*": ["./libs/records/stock/*/src/index.ts"],
-      "@marketplace/records/technology/*": [
-        "./libs/records/technology/*/src/index.ts"
-      ],
-      "@marketplace/records/work/*": ["./libs/records/work/*/src/index.ts"],
+      "@marketplace/records/*": ["./libs/records/*/src/index.ts"],
       "@marketplace/recurring/billing-runs/*": [
         "./libs/recurring/billing-runs/*/src/index.ts"
       ],

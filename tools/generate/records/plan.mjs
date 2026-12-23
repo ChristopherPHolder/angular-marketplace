@@ -26,16 +26,22 @@ const domains = Object.entries(GROUPS).map(([name, [, names]]) => {
     kinds[`records/${name}/${slug(record)}`] = 'detail';
     return [list, record];
   });
-  return { name, pages, widgets: [], uses: [], entities, asks: false };
+  return {
+    ...{ name, pages, sharesPages: true, widgets: [], uses: [], entities },
+    asks: false,
+  };
 });
+/** For any page of any area: these show whatever kind of record they are told to. */
+const explorer = {
+  ...{ name: 'explorer', pages: [], uses: [], entities: [], asks: false },
+  widgets: ['record list', 'record breakdown'],
+};
 const area = {
   name: 'records',
   purpose: 'Look up any record of the market',
   core: [],
   records: true,
-  // Far too large for one library.
-  split: true,
-  domains,
+  domains: [...domains, explorer],
   access: 'permission',
   group: 'market',
   alwaysOn: true,

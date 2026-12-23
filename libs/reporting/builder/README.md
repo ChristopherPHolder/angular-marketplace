@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-add-a-calculated-field](feature-add-a-calculated-field/README.md): Build reports and send them where they are needed (builder). The "add a calculated field" page.
 - [widget-preview-rows](widget-preview-rows/README.md): Build reports and send them where they are needed (builder). The "preview rows" widget.
 - [widget-query-cost](widget-query-cost/README.md): Build reports and send them where they are needed (builder). The "query cost" widget.
-- [widget-field-suggestions](widget-field-suggestions/README.md): Build reports and send them where they are needed (builder). The "field suggestions" widget.
 - [data-access](data-access/README.md): Build reports and send them where they are needed (builder). Loads, keeps and changes it.
 - [testing](testing/README.md): Build reports and send them where they are needed (builder). Fakes and sample data for tests.

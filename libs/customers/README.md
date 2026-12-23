@@ -23,7 +23,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [follow-ups/feature-shell](follow-ups/feature-shell/README.md): Know customers and look after them (follow ups). The routes.
 - [follow-ups/feature-follow-ups](follow-ups/feature-follow-ups/README.md): Know customers and look after them (follow ups). The "follow ups" page.
 - [follow-ups/feature-plan-a-follow-up](follow-ups/feature-plan-a-follow-up/README.md): Know customers and look after them (follow ups). The "plan a follow up" page.
-- [follow-ups/widget-follow-ups-due](follow-ups/widget-follow-ups-due/README.md): Know customers and look after them (follow ups). The "follow ups due" widget.
 - [follow-ups/data-access](follow-ups/data-access/README.md): Know customers and look after them (follow ups). Loads, keeps and changes it.
 - [follow-ups/testing](follow-ups/testing/README.md): Know customers and look after them (follow ups). Fakes and sample data for tests.
 - [calls/feature-shell](calls/feature-shell/README.md): Know customers and look after them (calls). The routes.
@@ -41,7 +40,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [key-accounts/feature-key-accounts](key-accounts/feature-key-accounts/README.md): Know customers and look after them (key accounts). The "key accounts" page.
 - [key-accounts/feature-key-account](key-accounts/feature-key-account/README.md): Know customers and look after them (key accounts). The "key account" page.
 - [key-accounts/feature-account-plan](key-accounts/feature-account-plan/README.md): Know customers and look after them (key accounts). The "account plan" page.
-- [key-accounts/widget-key-account-health](key-accounts/widget-key-account-health/README.md): Know customers and look after them (key accounts). The "key account health" widget.
 - [key-accounts/data-access](key-accounts/data-access/README.md): Know customers and look after them (key accounts). Loads, keeps and changes it.
 - [key-accounts/testing](key-accounts/testing/README.md): Know customers and look after them (key accounts). Fakes and sample data for tests.
 - [goodwill/feature-shell](goodwill/feature-shell/README.md): Know customers and look after them (goodwill). The routes.

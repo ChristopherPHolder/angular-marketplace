@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-substantiate-a-claim](feature-substantiate-a-claim/README.md): Measure the footprint and shrink it (green claims). The "substantiate a claim" page.
 - [feature-claim-compliance](feature-claim-compliance/README.md): Measure the footprint and shrink it (green claims). The "claim compliance" page.
 - [feature-withdraw-a-claim](feature-withdraw-a-claim/README.md): Measure the footprint and shrink it (green claims). The "withdraw a claim" page.
-- [widget-unproven-claims](widget-unproven-claims/README.md): Measure the footprint and shrink it (green claims). The "unproven claims" widget.
 - [widget-expiring-proof](widget-expiring-proof/README.md): Measure the footprint and shrink it (green claims). The "expiring proof" widget.
 - [widget-flagged-listings](widget-flagged-listings/README.md): Measure the footprint and shrink it (green claims). The "flagged listings" widget.
 - [data-access](data-access/README.md): Measure the footprint and shrink it (green claims). Loads, keeps and changes it.

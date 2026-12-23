@@ -19,7 +19,8 @@
     "@marketplace/content/surveys": "0.0.1",
     "@marketplace/content/translation-desk": "0.0.1",
     "@marketplace/core/areas": "0.0.1",
-    "@marketplace/core/modules": "0.0.1"
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1"
   },
   "sideEffects": false,
   "private": true

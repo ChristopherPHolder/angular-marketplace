@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-send-to-a-liquidator](feature-send-to-a-liquidator/README.md): Take things back and recover their value (disposition). The "send to a liquidator" page.
 - [widget-recovery-rate](widget-recovery-rate/README.md): Take things back and recover their value (disposition). The "recovery rate" widget.
 - [widget-lots-waiting](widget-lots-waiting/README.md): Take things back and recover their value (disposition). The "lots waiting" widget.
-- [widget-write-off-total](widget-write-off-total/README.md): Take things back and recover their value (disposition). The "write off total" widget.
 - [data-access](data-access/README.md): Take things back and recover their value (disposition). Loads, keeps and changes it.
 - [testing](testing/README.md): Take things back and recover their value (disposition). Fakes and sample data for tests.

@@ -142,8 +142,7 @@ export function library({ plan, path, prefix, parts, testing = [] }) {
       const extra =
         part.kind === 'spec'
           ? [...testing].sort(
-              (a, b) =>
-                b.startsWith('entities/') - a.startsWith('entities/'),
+              (a, b) => b.startsWith('entities/') - a.startsWith('entities/'),
             )
           : [];
       files[`${file}.ts`] = withImports(

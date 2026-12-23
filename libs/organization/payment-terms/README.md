@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-credit-overview](feature-credit-overview/README.md): Run a buying company and its people (payment terms). The "credit overview" page.
 - [feature-submit-credit-documents](feature-submit-credit-documents/README.md): Run a buying company and its people (payment terms). The "submit credit documents" page.
 - [widget-credit-left](widget-credit-left/README.md): Run a buying company and its people (payment terms). The "credit left" widget.
-- [widget-overdue-total](widget-overdue-total/README.md): Run a buying company and its people (payment terms). The "overdue total" widget.
 - [widget-next-due-date](widget-next-due-date/README.md): Run a buying company and its people (payment terms). The "next due date" widget.
 - [data-access](data-access/README.md): Run a buying company and its people (payment terms). Loads, keeps and changes it.
 - [testing](testing/README.md): Run a buying company and its people (payment terms). Fakes and sample data for tests.

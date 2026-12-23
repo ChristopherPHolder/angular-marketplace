@@ -1,27 +1,52 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
-  'home/urgent-jobs': () =>
-    import('@marketplace/facilities/home/widget-urgent-jobs').then(
-      (m) => m.UrgentJobsWidget,
-    ),
-  'home/waiting-parts': () =>
-    import('@marketplace/facilities/home/widget-waiting-parts').then(
-      (m) => m.WaitingPartsWidget,
-    ),
-  'home/technicians-out': () =>
-    import('@marketplace/facilities/home/widget-technicians-out').then(
-      (m) => m.TechniciansOutWidget,
-    ),
+  'home/urgent-jobs': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Urgent jobs',
+    empty: 'Nothing is urgent',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'facilities/home/work-order',
+    whenEmpty: 'say',
+  }),
+  'home/waiting-parts': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Waiting for parts',
+    empty: 'No job waits for parts',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'waiting' }],
+    link: 'facilities/home/work-order',
+    whenEmpty: 'say',
+  }),
+  'home/technicians-out': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Technicians out',
+    empty: 'Nobody is out',
+    as: 'rows',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'doing' }],
+    link: 'facilities/home/work-order',
+    whenEmpty: 'say',
+  }),
   'equipment/warranty-ending': () =>
     import('@marketplace/facilities/equipment/widget-warranty-ending').then(
       (m) => m.WarrantyEndingWidget,
     ),
-  'equipment/frequent-failures': () =>
-    import('@marketplace/facilities/equipment/widget-frequent-failures').then(
-      (m) => m.FrequentFailuresWidget,
-    ),
+  'equipment/frequent-failures': preset('records/explorer/record-list', {
+    kind: 'asset',
+    title: 'In for repair',
+    empty: 'Nothing is broken',
+    as: 'table',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'workshop' }],
+    link: 'facilities/equipment/equipment-record',
+    whenEmpty: 'say',
+  }),
   'equipment/downtime': () =>
     import('@marketplace/facilities/equipment/widget-downtime').then(
       (m) => m.DowntimeWidget,
@@ -30,86 +55,175 @@ export const loads: WidgetLoads = {
     import('@marketplace/facilities/preventive/widget-due-service').then(
       (m) => m.DueServiceWidget,
     ),
-  'preventive/overdue': () =>
-    import('@marketplace/facilities/preventive/widget-overdue').then(
-      (m) => m.OverdueWidget,
-    ),
-  'preventive/next-month-load': () =>
-    import('@marketplace/facilities/preventive/widget-next-month-load').then(
-      (m) => m.NextMonthLoadWidget,
-    ),
-  'contractors/on-site-now': () =>
-    import('@marketplace/facilities/contractors/widget-on-site-now').then(
-      (m) => m.OnSiteNowWidget,
-    ),
+  'preventive/overdue': preset('records/explorer/record-list', {
+    kind: 'plan',
+    title: 'Plans to publish',
+    empty: 'Every plan runs',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'draft' }],
+    link: 'facilities/preventive/maintenance-schedule',
+    whenEmpty: 'say',
+  }),
+  'preventive/next-month-load': preset('records/explorer/record-breakdown', {
+    kind: 'asset',
+    title: 'Equipment by kind',
+    empty: 'There is no equipment',
+    by: 'kind',
+    partLabel: 'Kind',
+    valueLabel: 'Assets',
+    whenEmpty: 'say',
+  }),
+  'contractors/on-site-now': preset('records/explorer/record-list', {
+    kind: 'supplier',
+    title: 'Contractors',
+    empty: 'No contractor is approved',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'approved' }],
+    link: 'facilities/contractors/contractor-profile',
+    whenEmpty: 'say',
+  }),
   'contractors/expiring-insurance': () =>
     import(
       '@marketplace/facilities/contractors/widget-expiring-insurance'
     ).then((m) => m.ExpiringInsuranceWidget),
-  'contractors/response-time': () =>
-    import('@marketplace/facilities/contractors/widget-response-time').then(
-      (m) => m.ResponseTimeWidget,
-    ),
-  'spaces/free-now': () =>
-    import('@marketplace/facilities/spaces/widget-free-now').then(
-      (m) => m.FreeNowWidget,
-    ),
+  'contractors/response-time': preset('records/explorer/record-breakdown', {
+    kind: 'supplier',
+    title: 'Contractors by state',
+    empty: 'There are no contractors',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Contractors',
+    whenEmpty: 'say',
+  }),
+  'spaces/free-now': preset('records/explorer/record-list', {
+    kind: 'asset',
+    title: 'Free now',
+    empty: 'Every space is taken',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'available' }],
+    link: 'facilities/spaces/space',
+    whenEmpty: 'say',
+  }),
   'spaces/my-booking': () =>
     import('@marketplace/facilities/spaces/widget-my-booking').then(
       (m) => m.MyBookingWidget,
     ),
-  'spaces/crowded-floors': () =>
-    import('@marketplace/facilities/spaces/widget-crowded-floors').then(
-      (m) => m.CrowdedFloorsWidget,
-    ),
-  'energy/use-today': () =>
-    import('@marketplace/facilities/energy/widget-use-today').then(
-      (m) => m.UseTodayWidget,
-    ),
-  'energy/unusual-use': () =>
-    import('@marketplace/facilities/energy/widget-unusual-use').then(
-      (m) => m.UnusualUseWidget,
-    ),
-  'energy/cost-forecast': () =>
-    import('@marketplace/facilities/energy/widget-cost-forecast').then(
-      (m) => m.CostForecastWidget,
-    ),
-  'safety-walks/open-findings': () =>
-    import('@marketplace/facilities/safety-walks/widget-open-findings').then(
-      (m) => m.OpenFindingsWidget,
-    ),
+  'spaces/crowded-floors': preset('records/explorer/record-breakdown', {
+    kind: 'booking',
+    title: 'Bookings by state',
+    empty: 'Nothing is booked',
+    by: 'status',
+    partLabel: 'State',
+    valueLabel: 'Bookings',
+    whenEmpty: 'say',
+  }),
+  'energy/use-today': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Use today',
+    empty: 'Nothing was measured',
+    as: 'table',
+    sort: '-measuredAt',
+    filters: [],
+    link: 'facilities/energy/meter',
+    whenEmpty: 'say',
+  }),
+  'energy/unusual-use': preset('records/explorer/record-list', {
+    kind: 'metric',
+    title: 'Unusual use',
+    empty: 'Use is normal',
+    as: 'rows',
+    sort: '-value',
+    filters: [],
+    link: 'facilities/energy/meter',
+    whenEmpty: 'say',
+  }),
+  'energy/cost-forecast': preset('records/explorer/record-breakdown', {
+    kind: 'metric',
+    title: 'Readings by group',
+    empty: 'No readings are in',
+    by: 'group',
+    sum: 'value',
+    partLabel: 'Group',
+    valueLabel: 'Sum',
+    whenEmpty: 'say',
+  }),
+  'safety-walks/open-findings': preset('records/explorer/record-list', {
+    kind: 'task',
+    title: 'Open findings',
+    empty: 'Nothing was found',
+    as: 'table',
+    sort: 'dueAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'facilities/safety-walks/safety-inspection',
+    whenEmpty: 'say',
+  }),
   'safety-walks/next-inspection': () =>
     import('@marketplace/facilities/safety-walks/widget-next-inspection').then(
       (m) => m.NextInspectionWidget,
     ),
-  'safety-walks/repeat-issues': () =>
-    import('@marketplace/facilities/safety-walks/widget-repeat-issues').then(
-      (m) => m.RepeatIssuesWidget,
-    ),
-  'keys-and-badges/unreturned': () =>
-    import('@marketplace/facilities/keys-and-badges/widget-unreturned').then(
-      (m) => m.UnreturnedWidget,
-    ),
+  'safety-walks/repeat-issues': preset('records/explorer/record-breakdown', {
+    kind: 'task',
+    title: 'Findings by priority',
+    empty: 'Nothing was found',
+    by: 'priority',
+    partLabel: 'Priority',
+    valueLabel: 'Findings',
+    whenEmpty: 'say',
+  }),
+  'keys-and-badges/unreturned': preset('records/explorer/record-list', {
+    kind: 'asset',
+    title: 'Not yet returned',
+    empty: 'Every key is back',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'out' }],
+    link: 'facilities/keys-and-badges/access-badge',
+    whenEmpty: 'say',
+  }),
   'keys-and-badges/expiring': () =>
     import('@marketplace/facilities/keys-and-badges/widget-expiring').then(
       (m) => m.ExpiringWidget,
     ),
-  'keys-and-badges/visitors-today': () =>
-    import(
-      '@marketplace/facilities/keys-and-badges/widget-visitors-today'
-    ).then((m) => m.VisitorsTodayWidget),
-  'visitors-log/expected-today': () =>
-    import('@marketplace/facilities/visitors-log/widget-expected-today').then(
-      (m) => m.ExpectedTodayWidget,
-    ),
-  'visitors-log/still-inside': () =>
-    import('@marketplace/facilities/visitors-log/widget-still-inside').then(
-      (m) => m.StillInsideWidget,
-    ),
-  'visitors-log/hosts-to-tell': () =>
-    import('@marketplace/facilities/visitors-log/widget-hosts-to-tell').then(
-      (m) => m.HostsToTellWidget,
-    ),
+  'keys-and-badges/visitors-today': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'Holders today',
+    empty: 'Nobody holds a badge',
+    as: 'grid',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'active' }],
+    whenEmpty: 'say',
+  }),
+  'visitors-log/expected-today': preset('records/explorer/record-list', {
+    kind: 'booking',
+    title: 'Expected today',
+    empty: 'Nobody is expected',
+    as: 'table',
+    sort: 'startsAt',
+    filters: [{ name: 'status', value: 'confirmed' }],
+    whenEmpty: 'say',
+  }),
+  'visitors-log/still-inside': preset('records/explorer/record-list', {
+    kind: 'user',
+    title: 'Still inside',
+    empty: 'The building is empty',
+    as: 'rows',
+    sort: '-lastSeenAt',
+    filters: [{ name: 'status', value: 'active' }],
+    link: 'facilities/visitors-log/visitor-pass',
+    whenEmpty: 'say',
+  }),
+  'visitors-log/hosts-to-tell': preset('records/explorer/record-list', {
+    kind: 'booking',
+    title: 'Hosts to tell',
+    empty: 'Every host knows',
+    as: 'rows',
+    sort: 'startsAt',
+    filters: [{ name: 'status', value: 'requested' }],
+    whenEmpty: 'say',
+  }),
   'cleaning/next-round': () =>
     import('@marketplace/facilities/cleaning/widget-next-round').then(
       (m) => m.NextRoundWidget,
@@ -118,32 +232,68 @@ export const loads: WidgetLoads = {
     import('@marketplace/facilities/cleaning/widget-missed-areas').then(
       (m) => m.MissedAreasWidget,
     ),
-  'cleaning/supplies-low': () =>
-    import('@marketplace/facilities/cleaning/widget-supplies-low').then(
-      (m) => m.SuppliesLowWidget,
-    ),
-  'spare-supplies/running-out': () =>
-    import('@marketplace/facilities/spare-supplies/widget-running-out').then(
-      (m) => m.RunningOutWidget,
-    ),
-  'spare-supplies/pending-requests': () =>
-    import(
-      '@marketplace/facilities/spare-supplies/widget-pending-requests'
-    ).then((m) => m.PendingRequestsWidget),
-  'spare-supplies/monthly-spend': () =>
-    import('@marketplace/facilities/spare-supplies/widget-monthly-spend').then(
-      (m) => m.MonthlySpendWidget,
-    ),
-  'building-incidents/open-incidents': () =>
-    import(
-      '@marketplace/facilities/building-incidents/widget-open-incidents'
-    ).then((m) => m.OpenIncidentsWidget),
+  'cleaning/supplies-low': preset('records/explorer/record-list', {
+    kind: 'plan',
+    title: 'Cleaning plans',
+    empty: 'There are no plans',
+    as: 'rows',
+    sort: 'name',
+    filters: [{ name: 'status', value: 'offered' }],
+    whenEmpty: 'say',
+  }),
+  'spare-supplies/running-out': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'Running out',
+    empty: 'Nothing runs out',
+    as: 'rows',
+    sort: 'quantity',
+    filters: [],
+    whenEmpty: 'say',
+  }),
+  'spare-supplies/pending-requests': preset('records/explorer/record-list', {
+    kind: 'requisition',
+    title: 'Pending requests',
+    empty: 'No request waits',
+    as: 'table',
+    sort: 'neededBy',
+    filters: [{ name: 'status', value: 'waiting' }],
+    link: 'facilities/spare-supplies/supply-item',
+    whenEmpty: 'say',
+  }),
+  'spare-supplies/monthly-spend': preset('records/explorer/record-breakdown', {
+    kind: 'requisition',
+    title: 'Spend by state',
+    empty: 'Nothing was requested',
+    by: 'status',
+    sum: 'total',
+    partLabel: 'State',
+    valueLabel: 'Total',
+    whenEmpty: 'say',
+  }),
+  'building-incidents/open-incidents': preset('records/explorer/record-list', {
+    kind: 'incident',
+    title: 'Open incidents',
+    empty: 'The building is safe',
+    as: 'rows',
+    sort: 'startedAt',
+    filters: [{ name: 'status', value: 'open' }],
+    link: 'facilities/building-incidents/building-incident',
+    whenEmpty: 'say',
+  }),
   'building-incidents/days-since': () =>
     import('@marketplace/facilities/building-incidents/widget-days-since').then(
       (m) => m.DaysSinceWidget,
     ),
-  'building-incidents/near-misses': () =>
-    import(
-      '@marketplace/facilities/building-incidents/widget-near-misses'
-    ).then((m) => m.NearMissesWidget),
+  'building-incidents/near-misses': preset(
+    'records/explorer/record-breakdown',
+    {
+      kind: 'incident',
+      title: 'Incidents by severity',
+      empty: 'Nothing happened',
+      by: 'severity',
+      partLabel: 'Severity',
+      valueLabel: 'Incidents',
+      whenEmpty: 'say',
+    },
+  ),
 };

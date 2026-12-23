@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/home/evaluations-today',
@@ -622,6 +623,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/fact-models/missing-values',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/fact-models/schema-changes',
@@ -636,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/simulation/changed-outcomes',
@@ -664,6 +668,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-approvals/stale-reviews',
@@ -671,6 +676,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-approvals/rejected-changes',
@@ -699,6 +705,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-releases',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/eligibility/refused-today',
@@ -706,6 +713,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/eligibility',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/eligibility/borderline-cases',
@@ -727,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/fees-rules/complaints',
@@ -741,6 +750,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/limits/limits-hit',
@@ -769,6 +779,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/routing-rules/rule-order',
@@ -776,6 +787,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/routing-rules/queue-share',
@@ -783,6 +795,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/notifications-logic/muted-by-rule',
@@ -790,6 +803,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/notifications-logic/duplicate-risk',
@@ -797,6 +811,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/notifications-logic/channel-mix',
@@ -804,6 +819,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/rule-library/popular-templates',
@@ -818,6 +834,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-library/outdated-copies',
@@ -825,6 +842,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/decision-log/unexpected-results',
@@ -832,6 +850,7 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/decision-log',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/decision-log/slow-rules',
@@ -856,10 +875,6 @@ export const blocks: AreaBlocks = {
     'rules-engine/fees-rules/complaints': () =>
       import('@marketplace/rules-engine/fees-rules/widget-complaints').then(
         (m) => m.complaintsSettings,
-      ),
-    'rules-engine/routing-rules/misrouted': () =>
-      import('@marketplace/rules-engine/routing-rules/widget-misrouted').then(
-        (m) => m.misroutedSettings,
       ),
   },
 };

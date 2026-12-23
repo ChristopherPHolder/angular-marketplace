@@ -29,7 +29,7 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 
 - With one widget in a layout of two columns, the other half stays empty.
 - Pointing at a card and swiping it do nothing yet, although the studio offers both.
-- 24 of 1,886 components are nearly the same as another one. Most are small parts of input fields, such as "Only with a video". `npm run duplicates` lists them.
+- 1,115 of 9,211 components are copies of another one, so `npm run duplicates` fails. It lists them.
 
 ## Not tried
 

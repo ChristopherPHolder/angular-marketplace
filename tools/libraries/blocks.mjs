@@ -17,8 +17,9 @@ const STAFF = ['studio', 'analytics', 'operations', 'platform'];
  * @param exportsOf (path) → the names somebody can import, none while a library is empty
  * @param standardOf (interaction) → what happens when a market doesn't choose
  * @param sharedBy (path) → what a widget shares with others on its page
+ * @param presetIn (area, domain, widget) → `{ like }` for one that is another widget with options
  */
-export function studioBlocks({ exportsOf, standardOf, sharedBy }) {
+export function studioBlocks({ exportsOf, standardOf, sharedBy, presetIn }) {
   const domains = map.areas.flatMap((area) =>
     area.domains
       .filter(
@@ -52,12 +53,15 @@ export function studioBlocks({ exportsOf, standardOf, sharedBy }) {
     widgets: map.areas.flatMap((area) =>
       area.domains.flatMap((domain) =>
         domain.widgets
-          .filter((widget) =>
-            exportsOf(`${area.name}/${domain.name}/widget-${slug(widget)}`).has(
-              `${pascal(widget)}Widget`,
-            ),
+          .filter(
+            (widget) =>
+              presetIn(area, domain, widget) ??
+              exportsOf(
+                `${area.name}/${domain.name}/widget-${slug(widget)}`,
+              ).has(`${pascal(widget)}Widget`),
           )
           .map((widget) => {
+            const like = presetIn(area, domain, widget)?.like;
             const onPage = sharedBy(
               `${area.name}/${domain.name}/widget-${slug(widget)}`,
             );
@@ -68,6 +72,7 @@ export function studioBlocks({ exportsOf, standardOf, sharedBy }) {
               designs: designsOf(area, domain, widget).map(slug),
               isForStaff: STAFF.includes(area.name),
               ...(onPage && { onPage }),
+              ...(like && { like }),
             };
           }),
       ),

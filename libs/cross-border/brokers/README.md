@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-send-broker-instructions](feature-send-broker-instructions/README.md): Sell into other countries without surprises (brokers). The "send broker instructions" page.
 - [widget-shipments-with-broker](widget-shipments-with-broker/README.md): Sell into other countries without surprises (brokers). The "shipments with broker" widget.
 - [widget-broker-response](widget-broker-response/README.md): Sell into other countries without surprises (brokers). The "broker response" widget.
-- [widget-fee-total](widget-fee-total/README.md): Sell into other countries without surprises (brokers). The "fee total" widget.
 - [data-access](data-access/README.md): Sell into other countries without surprises (brokers). Loads, keeps and changes it.
 - [testing](testing/README.md): Sell into other countries without surprises (brokers). Fakes and sample data for tests.

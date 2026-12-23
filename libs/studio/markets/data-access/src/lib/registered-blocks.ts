@@ -13,7 +13,11 @@ import {
   OptionsDeclaration,
   PageStart,
 } from '@marketplace/core/layout/util';
-import { WidgetSettings } from '@marketplace/core/widgets/util';
+import {
+  WidgetSettings,
+  isPreset,
+  withPreset,
+} from '@marketplace/core/widgets/util';
 import {
   Blocks,
   BuildingBlocks,
@@ -25,7 +29,7 @@ import {
 export interface Registrations {
   readonly areas: readonly Pick<
     AreaRegistration,
-    'path' | 'load' | 'loadBlocks'
+    'path' | 'load' | 'loadBlocks' | 'widgets'
   >[];
   readonly loadShared: () => Promise<SharedBlocks>;
   /** By `<kind>/<name>` of the layout. */
@@ -88,8 +92,17 @@ class RegisteredBlocks extends BuildingBlocks {
   }
 
   async widgetSettings(name: string): Promise<WidgetSettings | undefined> {
-    const blocks = await this.areaOf(name)?.loadBlocks();
-    return blocks?.widgetSettings[name]?.();
+    const area = this.areaOf(name);
+    const blocks = await area?.loadBlocks();
+    const like = blocks?.widgets.find((one) => one.name === name)?.like;
+    if (!like) return blocks?.widgetSettings[name]?.();
+    const [settings, found] = await Promise.all([
+      this.widgetSettings(like),
+      area?.widgets.find((one) => one.name === name)?.load(),
+    ]);
+    return settings && found && isPreset(found)
+      ? withPreset(settings, found.options)
+      : settings;
   }
 
   /** @param name of a page or a widget, such as `listing/details/gallery` */

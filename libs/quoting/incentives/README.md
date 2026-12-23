@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-dispute-an-incentive](feature-dispute-an-incentive/README.md): Configure an offer, price it and close it (incentives). The "dispute an incentive" page.
 - [widget-earned-so-far](widget-earned-so-far/README.md): Configure an offer, price it and close it (incentives). The "earned so far" widget.
 - [widget-next-threshold](widget-next-threshold/README.md): Configure an offer, price it and close it (incentives). The "next threshold" widget.
-- [widget-open-disputes](widget-open-disputes/README.md): Configure an offer, price it and close it (incentives). The "open disputes" widget.
 - [data-access](data-access/README.md): Configure an offer, price it and close it (incentives). Loads, keeps and changes it.
 - [testing](testing/README.md): Configure an offer, price it and close it (incentives). Fakes and sample data for tests.

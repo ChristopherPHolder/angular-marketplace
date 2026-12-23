@@ -299,6 +299,7 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/picking',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/packing/packed-today',
@@ -313,6 +314,7 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/dispatch',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/stocktaking/last-count',
@@ -327,6 +329,7 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/returned-goods',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

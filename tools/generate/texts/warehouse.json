@@ -65,7 +65,7 @@
     "Due": "picking/feature-pick-lists",
     "Every shelf, bay and locked cabinet, and how full it is.": "places/feature-storage-places",
     "Every time something changes its place.": "registration",
-    "Everything is picked": "picking/widget-waiting-picks",
+    "Everything is picked": "registration",
     "Everything on the shelves, what is promised, and what runs low.": "stock/feature-stock",
     "Expected": "receiving/feature-expected-deliveries",
     "Expected deliveries": "receiving/feature-expected-deliveries",
@@ -131,7 +131,7 @@
     "New storage places show up here by themselves.": "places/feature-storage-places",
     "New tasks show up here by themselves.": "picking/feature-pick-lists",
     "Newest first": "movements/feature-stock-movements",
-    "Next pickups": "dispatch/widget-next-pickups",
+    "Next pickups": "registration",
     "No claims yet": "returned-goods/feature-returned-parcels",
     "No deliveries are expected": "receiving/widget-arrivals-today",
     "No orders yet": "packing/feature-orders-to-pack",
@@ -144,10 +144,10 @@
     "No tasks yet": "picking/feature-pick-lists",
     "Note": "places/feature-storage-place",
     "Noted. The stock shows the new place.": "movements/feature-move-goods",
-    "Nothing came back": "returned-goods/widget-returns-to-check",
+    "Nothing came back": "registration",
     "Nothing here yet": "dispatch/feature-loading-dock",
     "Nothing is in stock yet": "stock/widget-running-low",
-    "Nothing is waiting for a carrier": "dispatch/widget-next-pickups",
+    "Nothing is waiting for a carrier": "registration",
     "Nothing was counted yet": "stocktaking/widget-last-count",
     "Number of parcels": "packing/feature-pack-an-order",
     "Number of the list": "picking/feature-pick-a-list",
@@ -240,7 +240,7 @@
     "Updated": "stock/feature-stock-item",
     "Waiting": "today/feature-warehouse-today",
     "Waiting picks": "registration",
-    "Waiting to be picked": "picking/widget-waiting-picks",
+    "Waiting to be picked": "registration",
     "Waiting to be started": "today/widget-warehouse-load",
     "Walk the places in order and tick what you take.": "picking/feature-pick-a-list",
     "Warehouse load": "registration",
@@ -248,7 +248,7 @@
     "Warehouse today": "registration",
     "We couldn’t keep that. Try it again.": "stocktaking/feature-count-differences",
     "We couldn’t load the claims": "returned-goods/feature-returned-parcels",
-    "We couldn’t load the deliveries": "dispatch/widget-next-pickups",
+    "We couldn’t load the deliveries": "packing/widget-packed-today",
     "We couldn’t load the orders": "packing/feature-orders-to-pack",
     "We couldn’t load the purchase orders": "receiving/feature-expected-deliveries",
     "We couldn’t load the stock": "stock/feature-stock",
@@ -292,8 +292,8 @@
     "“{name}” is gone.": "stocktaking/feature-count-differences"
   },
   "studio": {
-    "Heading": "dispatch/widget-next-pickups",
-    "How many at most": "dispatch/widget-next-pickups",
-    "When there is nothing to show": "dispatch/widget-next-pickups"
+    "Heading": "packing/widget-packed-today",
+    "How many at most": "packing/widget-packed-today",
+    "When there is nothing to show": "packing/widget-packed-today"
   }
 }

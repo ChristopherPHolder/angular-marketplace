@@ -608,6 +608,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/home/claims-open',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/products/best-seller',
@@ -629,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/products',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/products/attach-rate',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/quotes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/quotes/conversion-today',
@@ -664,6 +668,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/underwriting',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/underwriting/decision-time',
@@ -692,6 +697,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/claims-handling',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/claims-handling/oldest-claim',
@@ -706,6 +712,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/assessors/available-assessors',
@@ -713,6 +720,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/assessors/average-estimate',
@@ -727,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/premiums/collected-share',
@@ -741,6 +750,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/renewals-desk/due-this-week',
@@ -762,6 +772,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/renewals-desk',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/insurer-partners/capacity-left',
@@ -776,6 +787,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/insurer-partners',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/insurer-partners/contract-renewals',
@@ -790,6 +802,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/fraud-screening/saved-amount',
@@ -804,6 +817,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/certificates-of-cover/unsent-certificates',
@@ -811,6 +825,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/certificates-of-cover/downloads',
@@ -818,6 +833,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/certificates-of-cover/verification-checks',
@@ -825,6 +841,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/reserves/reserve-change',
@@ -832,6 +849,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/reserves/shortfall-risk',
@@ -846,6 +864,7 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
@@ -857,9 +876,5 @@ export const blocks: AreaBlocks = {
       import('@marketplace/insurance/renewals-desk/widget-retention').then(
         (m) => m.retentionSettings,
       ),
-    'insurance/certificates-of-cover/downloads': () =>
-      import(
-        '@marketplace/insurance/certificates-of-cover/widget-downloads'
-      ).then((m) => m.downloadsSettings),
   },
 };

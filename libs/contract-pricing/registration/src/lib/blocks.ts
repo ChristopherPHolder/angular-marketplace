@@ -616,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'contract-pricing/tiers/next-tier',
@@ -630,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/tiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'contract-pricing/tiers/unused-tiers',
@@ -637,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/tiers',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/customer-prices/prices-expiring',
@@ -644,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/customer-prices',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/customer-prices/below-floor',
@@ -651,6 +655,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/customer-prices',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/customer-prices/recent-overrides',
@@ -665,6 +670,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/catalogs/accounts-without-catalog',
@@ -672,6 +678,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/catalogs/new-items',
@@ -679,6 +686,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/discount-agreements/agreements-ending',
@@ -686,6 +694,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/discount-agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/discount-agreements/discount-earned',
@@ -693,6 +702,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/discount-agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'contract-pricing/discount-agreements/pending-amendments',
@@ -700,6 +710,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/discount-agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/rebates/rebate-progress',
@@ -714,6 +725,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/rebates',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'contract-pricing/rebates/due-settlements',
@@ -728,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/price-floors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/price-floors/exceptions-waiting',
@@ -735,6 +748,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/price-floors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/price-floors/floor-coverage',
@@ -749,6 +763,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/price-changes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/price-changes/affected-accounts',
@@ -777,6 +792,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/currencies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/currencies/next-refresh',
@@ -784,6 +800,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/currencies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/cost-inputs/margin-at-risk',
@@ -798,6 +815,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/cost-inputs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/cost-inputs/largest-increases',
@@ -805,6 +823,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/cost-inputs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/competitor-watch/cheaper-elsewhere',
@@ -840,6 +859,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/promotion-budgets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'contract-pricing/promotion-budgets/campaign-split',
@@ -847,6 +867,7 @@ export const blocks: AreaBlocks = {
       module: 'contract-pricing/promotion-budgets',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},

@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-explain-a-removal](feature-explain-a-removal/README.md): Keep the marketplace lawful and safe (review integrity). The "explain a removal" page.
 - [widget-bursts-detected](widget-bursts-detected/README.md): Keep the marketplace lawful and safe (review integrity). The "bursts detected" widget.
 - [widget-incentivised-share](widget-incentivised-share/README.md): Keep the marketplace lawful and safe (review integrity). The "incentivised share" widget.
-- [widget-waiting-reviews](widget-waiting-reviews/README.md): Keep the marketplace lawful and safe (review integrity). The "waiting reviews" widget.
 - [data-access](data-access/README.md): Keep the marketplace lawful and safe (review integrity). Loads, keeps and changes it.
 - [testing](testing/README.md): Keep the marketplace lawful and safe (review integrity). Fakes and sample data for tests.

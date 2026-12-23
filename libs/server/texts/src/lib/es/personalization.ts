@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What the area `personalization` says, in Spanish. */
 export const personalization: Words = {
+  Aim: 'Objetivo',
   'Experiments running and finished.': 'Experimentos en marcha y terminados.',
   'More experiments': 'Más experimentos',
   'No clear result yet': 'Aún sin resultado claro',

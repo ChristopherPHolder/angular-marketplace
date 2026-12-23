@@ -124,6 +124,7 @@ export const blocks: AreaBlocks = {
       module: 'advertising/boosts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'advertising/creatives/ad-preview',

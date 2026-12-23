@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/home/my-open-purchases',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/home/buying-shortcuts',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/guided-buying',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/guided-buying/off-contract-warning',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/punchout',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/punchout/connected-buyers',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/punchout',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'procurement/punchout/last-session',
@@ -664,6 +669,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/hosted-catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/hosted-catalogs/price-changes',
@@ -671,6 +677,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/hosted-catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/hosted-catalogs/upload-state',
@@ -678,6 +685,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/hosted-catalogs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'procurement/purchase-lists/my-usual-items',
@@ -720,6 +728,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/blanket-orders',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/goods-receipt/arriving-today',
@@ -727,6 +736,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/goods-receipt',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/goods-receipt/unconfirmed-receipts',
@@ -734,6 +744,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/goods-receipt',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/goods-receipt/damaged-goods',
@@ -748,6 +759,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/invoice-matching',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'procurement/invoice-matching/discount-deadlines',
@@ -762,6 +774,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/invoice-matching',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'procurement/purchase-cards/card-balance',
@@ -776,6 +789,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/purchase-cards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/purchase-cards/declined-payments',
@@ -783,6 +797,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/purchase-cards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/delivery-points/my-delivery-point',
@@ -790,6 +805,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/delivery-points',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/delivery-points/gate-instructions',
@@ -804,6 +820,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/delivery-points',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'procurement/buyer-intake/request-status',
@@ -811,6 +828,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/buyer-intake',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/buyer-intake/stuck-requests',
@@ -818,6 +836,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/buyer-intake',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'procurement/buyer-intake/request-types',
@@ -846,6 +865,7 @@ export const blocks: AreaBlocks = {
       module: 'procurement/savings',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},

@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-claim-pipeline](feature-claim-pipeline/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "claim pipeline" page.
 - [feature-record-a-settlement](feature-record-a-settlement/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "record a settlement" page.
 - [widget-new-losses](widget-new-losses/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "new losses" widget.
-- [widget-reserve-total](widget-reserve-total/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "reserve total" widget.
 - [widget-oldest-claim](widget-oldest-claim/README.md): Cover goods and transactions and handle what goes wrong (claims handling). The "oldest claim" widget.
 - [data-access](data-access/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Loads, keeps and changes it.
 - [testing](testing/README.md): Cover goods and transactions and handle what goes wrong (claims handling). Fakes and sample data for tests.

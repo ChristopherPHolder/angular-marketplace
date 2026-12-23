@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/home/severity-mix',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/home/actions-overdue',
@@ -615,6 +617,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/inspection-plans/uncovered-categories',
@@ -622,6 +625,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/inspection-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/inspection-plans/due-inspections',
@@ -629,6 +633,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/inspection-plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/inspection-plans/new-versions',
@@ -643,6 +648,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/incoming',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/incoming/failing-supplier',
@@ -650,6 +656,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/incoming',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/incoming/hold-area',
@@ -657,6 +664,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/incoming',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/nonconformities/cost-of-quality',
@@ -664,6 +672,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/nonconformities',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/nonconformities/top-defect',
@@ -671,6 +680,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/nonconformities',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/nonconformities/repeat-defects',
@@ -678,6 +688,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/nonconformities',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/corrective-actions/overdue-actions',
@@ -685,6 +696,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/corrective-actions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/corrective-actions/awaiting-verification',
@@ -692,6 +704,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/corrective-actions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/corrective-actions/owners',
@@ -699,6 +712,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/corrective-actions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/audits-supplier/next-audit',
@@ -713,6 +727,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/audits-supplier',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/audits-supplier/open-findings',
@@ -720,6 +735,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/audits-supplier',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/lab-tests/failed-tests',
@@ -727,6 +743,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/lab-tests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/lab-tests/expiring-reports',
@@ -741,6 +758,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/lab-tests',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/standards/changes-ahead',
@@ -755,6 +773,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/standards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/standards/owners',
@@ -762,6 +781,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/standards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/complaint-analysis/rising-complaints',
@@ -769,6 +789,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/complaint-analysis',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/complaint-analysis/worst-product',
@@ -783,6 +804,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/complaint-analysis',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/batch-tracing/expiring-batches',
@@ -790,6 +812,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/batch-tracing',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/batch-tracing/traced-units',
@@ -797,6 +820,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/batch-tracing',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quality/batch-tracing/quarantine',
@@ -804,6 +828,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/batch-tracing',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/authentication-lab/in-the-queue',
@@ -811,6 +836,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/authentication-lab',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/authentication-lab/fakes-found',
@@ -818,6 +844,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/authentication-lab',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/authentication-lab/turnaround',
@@ -832,6 +859,7 @@ export const blocks: AreaBlocks = {
       module: 'quality/photo-standards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quality/photo-standards/guideline-views',
@@ -846,28 +874,13 @@ export const blocks: AreaBlocks = {
       module: 'quality/photo-standards',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {
-    'quality/corrective-actions/owners': () =>
-      import('@marketplace/quality/corrective-actions/widget-owners').then(
-        (m) => m.ownersSettings,
-      ),
-    'quality/standards/owners': () =>
-      import('@marketplace/quality/standards/widget-owners').then(
-        (m) => m.ownersSettings,
-      ),
-    'quality/batch-tracing/quarantine': () =>
-      import('@marketplace/quality/batch-tracing/widget-quarantine').then(
-        (m) => m.quarantineSettings,
-      ),
     'quality/authentication-lab/turnaround': () =>
       import('@marketplace/quality/authentication-lab/widget-turnaround').then(
         (m) => m.turnaroundSettings,
-      ),
-    'quality/photo-standards/resubmitted': () =>
-      import('@marketplace/quality/photo-standards/widget-resubmitted').then(
-        (m) => m.resubmittedSettings,
       ),
   },
 };

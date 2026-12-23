@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-publish-new-terms](feature-publish-new-terms/README.md): Reward people for coming back (program terms). The "publish new terms" page.
 - [feature-acceptance-rate](feature-acceptance-rate/README.md): Reward people for coming back (program terms). The "acceptance rate" page.
 - [feature-notify-members-of-a-change](feature-notify-members-of-a-change/README.md): Reward people for coming back (program terms). The "notify members of a change" page.
-- [widget-unaccepted](widget-unaccepted/README.md): Reward people for coming back (program terms). The "unaccepted" widget.
 - [widget-next-change](widget-next-change/README.md): Reward people for coming back (program terms). The "next change" widget.
 - [widget-complaints](widget-complaints/README.md): Reward people for coming back (program terms). The "complaints" widget.
 - [data-access](data-access/README.md): Reward people for coming back (program terms). Loads, keeps and changes it.

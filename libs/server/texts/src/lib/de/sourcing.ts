@@ -8,6 +8,7 @@ export const sourcing: Words = {
   'First supplier': 'Erster Lieferant',
   'Losing bidders deserve a short, honest answer.':
     'Unterlegene Bieter verdienen eine kurze, ehrliche Antwort.',
+  Measure: 'Messgröße',
   'New quotes show up here by themselves.':
     'Neue Angebote erscheinen hier von selbst.',
   'Nobody was turned down': 'Niemand wurde abgelehnt',

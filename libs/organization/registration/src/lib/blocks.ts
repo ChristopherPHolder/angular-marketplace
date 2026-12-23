@@ -609,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'organization/home/setup-steps',
@@ -630,6 +631,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/units',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/units/unit-spending',
@@ -637,6 +639,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/units',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'organization/members/my-colleagues',
@@ -644,6 +647,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/members',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/members/inactive-members',
@@ -651,6 +655,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/members',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/members/invite-status',
@@ -658,6 +663,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/members',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'organization/roles/my-permissions',
@@ -665,6 +671,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/roles',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/roles/roles-without-holders',
@@ -672,6 +679,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/roles',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/roles/risky-combinations',
@@ -693,6 +701,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/approval-rules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/approval-rules/slow-approvals',
@@ -714,6 +723,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/spending-limits',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/spending-limits/raise-requests',
@@ -728,6 +738,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/delegations',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/delegations/starting-soon',
@@ -735,6 +746,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/delegations',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/delegations/my-delegation',
@@ -756,6 +768,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/payment-terms',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'organization/payment-terms/next-due-date',
@@ -770,6 +783,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/tax-exemptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/tax-exemptions/covered-regions',
@@ -777,6 +791,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/tax-exemptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'organization/tax-exemptions/review-state',
@@ -784,6 +799,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/tax-exemptions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/account-contacts/my-account-manager',
@@ -791,6 +807,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/account-contacts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/account-contacts/escalation-contact',
@@ -805,6 +822,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/account-contacts',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/standing-instructions/active-instructions',
@@ -812,6 +830,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/standing-instructions',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/standing-instructions/unread-changes',
@@ -840,6 +859,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/account-documents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'organization/account-documents/signature-requests',
@@ -847,6 +867,7 @@ export const blocks: AreaBlocks = {
       module: 'organization/account-documents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},

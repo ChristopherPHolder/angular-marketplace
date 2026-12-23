@@ -316,6 +316,7 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-bills',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/agreements/agreements-that-end-soon',
@@ -323,6 +324,7 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/agreements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/supplier-quality/supplier-score',

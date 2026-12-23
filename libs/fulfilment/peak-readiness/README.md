@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-peak-readiness](feature-peak-readiness/README.md): Decide where each order ships from and see it arrive (peak readiness). The "peak readiness" page.
 - [feature-book-extra-capacity](feature-book-extra-capacity/README.md): Decide where each order ships from and see it arrive (peak readiness). The "book extra capacity" page.
 - [widget-forecast-load](widget-forecast-load/README.md): Decide where each order ships from and see it arrive (peak readiness). The "forecast load" widget.
-- [widget-open-actions](widget-open-actions/README.md): Decide where each order ships from and see it arrive (peak readiness). The "open actions" widget.
 - [widget-capacity-gap](widget-capacity-gap/README.md): Decide where each order ships from and see it arrive (peak readiness). The "capacity gap" widget.
 - [data-access](data-access/README.md): Decide where each order ships from and see it arrive (peak readiness). Loads, keeps and changes it.
 - [testing](testing/README.md): Decide where each order ships from and see it arrive (peak readiness). Fakes and sample data for tests.

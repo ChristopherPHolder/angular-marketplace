@@ -4,7 +4,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - [home/feature-shell](home/feature-shell/README.md): Let routine work happen by itself (home). The routes.
 - [home/feature-automation-home](home/feature-automation-home/README.md): Let routine work happen by itself (home). The "automation home" page.
-- [home/widget-time-saved](home/widget-time-saved/README.md): Let routine work happen by itself (home). The "time saved" widget.
 - [home/data-access](home/data-access/README.md): Let routine work happen by itself (home). Loads, keeps and changes it.
 - [home/testing](home/testing/README.md): Let routine work happen by itself (home). Fakes and sample data for tests.
 - [workflows/util](workflows/util/README.md): Let routine work happen by itself (workflows). Types and plain functions.
@@ -38,7 +37,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [schedules/feature-shell](schedules/feature-shell/README.md): Let routine work happen by itself (schedules). The routes.
 - [schedules/feature-schedules](schedules/feature-schedules/README.md): Let routine work happen by itself (schedules). The "schedules" page.
 - [schedules/feature-schedule-editor](schedules/feature-schedule-editor/README.md): Let routine work happen by itself (schedules). The "schedule editor" page.
-- [schedules/widget-next-runs](schedules/widget-next-runs/README.md): Let routine work happen by itself (schedules). The "next runs" widget.
 - [schedules/data-access](schedules/data-access/README.md): Let routine work happen by itself (schedules). Loads, keeps and changes it.
 - [schedules/testing](schedules/testing/README.md): Let routine work happen by itself (schedules). Fakes and sample data for tests.
 - [decision-tables/util](decision-tables/util/README.md): Let routine work happen by itself (decision tables). Types and plain functions.
@@ -51,7 +49,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [connectors/feature-connectors](connectors/feature-connectors/README.md): Let routine work happen by itself (connectors). The "connectors" page.
 - [connectors/feature-connector](connectors/feature-connector/README.md): Let routine work happen by itself (connectors). The "connector" page.
 - [connectors/feature-connect-an-account](connectors/feature-connect-an-account/README.md): Let routine work happen by itself (connectors). The "connect an account" page.
-- [connectors/widget-connector-health](connectors/widget-connector-health/README.md): Let routine work happen by itself (connectors). The "connector health" widget.
 - [connectors/data-access](connectors/data-access/README.md): Let routine work happen by itself (connectors). Loads, keeps and changes it.
 - [connectors/testing](connectors/testing/README.md): Let routine work happen by itself (connectors). Fakes and sample data for tests.
 - [data-flows/util](data-flows/util/README.md): Let routine work happen by itself (data flows). Types and plain functions.

@@ -9,7 +9,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-roadmap](feature-roadmap/README.md): Plan work across teams and see it done (milestones). The "roadmap" page.
 - [feature-move-a-milestone](feature-move-a-milestone/README.md): Plan work across teams and see it done (milestones). The "move a milestone" page.
 - [widget-next-milestone](widget-next-milestone/README.md): Plan work across teams and see it done (milestones). The "next milestone" widget.
-- [widget-slipping](widget-slipping/README.md): Plan work across teams and see it done (milestones). The "slipping" widget.
 - [widget-completed](widget-completed/README.md): Plan work across teams and see it done (milestones). The "completed" widget.
 - [data-access](data-access/README.md): Plan work across teams and see it done (milestones). Loads, keeps and changes it.
 - [testing](testing/README.md): Plan work across teams and see it done (milestones). Fakes and sample data for tests.

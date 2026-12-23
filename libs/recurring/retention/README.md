@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-record-why-they-left](feature-record-why-they-left/README.md): Sell by subscription and keep subscribers (retention). The "record why they left" page.
 - [widget-save-rate](widget-save-rate/README.md): Sell by subscription and keep subscribers (retention). The "save rate" widget.
 - [widget-cancel-reasons](widget-cancel-reasons/README.md): Sell by subscription and keep subscribers (retention). The "cancel reasons" widget.
-- [widget-offers-running](widget-offers-running/README.md): Sell by subscription and keep subscribers (retention). The "offers running" widget.
 - [data-access](data-access/README.md): Sell by subscription and keep subscribers (retention). Loads, keeps and changes it.
 - [testing](testing/README.md): Sell by subscription and keep subscribers (retention). Fakes and sample data for tests.

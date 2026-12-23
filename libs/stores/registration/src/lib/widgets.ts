@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { preset } from '@marketplace/core/widgets/util';
 
 export const loads: WidgetLoads = {
   'today/store-sales': () =>
@@ -14,18 +15,33 @@ export const loads: WidgetLoads = {
     import('@marketplace/stores/counter/widget-last-receipts').then(
       (m) => m.LastReceiptsWidget,
     ),
-  'tills/cash-difference': () =>
-    import('@marketplace/stores/tills/widget-cash-difference').then(
-      (m) => m.CashDifferenceWidget,
-    ),
-  'pickup-desk/waiting-pickups': () =>
-    import('@marketplace/stores/pickup-desk/widget-waiting-pickups').then(
-      (m) => m.WaitingPickupsWidget,
-    ),
-  'store-stock/stock-in-stores': () =>
-    import('@marketplace/stores/store-stock/widget-stock-in-stores').then(
-      (m) => m.StockInStoresWidget,
-    ),
+  'tills/cash-difference': preset('records/explorer/record-list', {
+    kind: 'till',
+    title: 'Tills',
+    empty: 'There are no tills',
+    as: 'rows',
+    filters: [],
+    link: 'stores/tills/till',
+    whenEmpty: 'say',
+  }),
+  'pickup-desk/waiting-pickups': preset('records/explorer/record-list', {
+    kind: 'order',
+    title: 'Waiting to be picked up',
+    empty: 'Nobody has an order waiting',
+    as: 'rows',
+    sort: 'placedAt',
+    filters: [{ name: 'status', value: 'ready' }],
+    whenEmpty: 'say',
+  }),
+  'store-stock/stock-in-stores': preset('records/explorer/record-list', {
+    kind: 'stock-item',
+    title: 'In stock',
+    empty: 'The shelves are empty',
+    as: 'table',
+    sort: '-quantity',
+    filters: [],
+    whenEmpty: 'say',
+  }),
   'appointments/next-appointments': () =>
     import('@marketplace/stores/appointments/widget-next-appointments').then(
       (m) => m.NextAppointmentsWidget,

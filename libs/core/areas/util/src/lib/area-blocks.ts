@@ -40,6 +40,8 @@ export interface WidgetBlock {
   readonly isForStaff: boolean;
   /** Missing for a widget that keeps to itself. */
   readonly onPage?: SharedOnPage;
+  /** The widget it is a preset of. What can be chosen is the same as there. */
+  readonly like?: string;
 }
 
 /** What the studio offers of an area: names and words, and where more is. */

@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-validate-a-saving](feature-validate-a-saving/README.md): Buy for a company under its rules (savings). The "validate a saving" page.
 - [widget-savings-this-year](widget-savings-this-year/README.md): Buy for a company under its rules (savings). The "savings this year" widget.
 - [widget-target-gap](widget-target-gap/README.md): Buy for a company under its rules (savings). The "target gap" widget.
-- [widget-top-categories](widget-top-categories/README.md): Buy for a company under its rules (savings). The "top categories" widget.
 - [data-access](data-access/README.md): Buy for a company under its rules (savings). Loads, keeps and changes it.
 - [testing](testing/README.md): Buy for a company under its rules (savings). Fakes and sample data for tests.

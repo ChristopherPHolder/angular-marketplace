@@ -5,6 +5,7 @@
     "@angular/router": "^22.3.0",
     "@marketplace/core/areas": "0.0.1",
     "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1",
     "@marketplace/rewards/birthdays": "0.0.1",
     "@marketplace/rewards/catalog-of-rewards": "0.0.1",
     "@marketplace/rewards/challenges": "0.0.1",

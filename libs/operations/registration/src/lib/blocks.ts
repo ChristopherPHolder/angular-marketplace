@@ -298,6 +298,7 @@ export const blocks: AreaBlocks = {
       module: 'operations/support-desk',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'operations/people/person-summary',
@@ -305,6 +306,7 @@ export const blocks: AreaBlocks = {
       module: 'operations/people',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'operations/support-access/support-access-banner',

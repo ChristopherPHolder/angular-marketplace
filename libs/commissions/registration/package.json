@@ -16,7 +16,8 @@
     "@marketplace/commissions/seller-plans": "0.0.1",
     "@marketplace/commissions/tax-collection": "0.0.1",
     "@marketplace/core/areas": "0.0.1",
-    "@marketplace/core/modules": "0.0.1"
+    "@marketplace/core/modules": "0.0.1",
+    "@marketplace/core/widgets": "0.0.1"
   },
   "sideEffects": false,
   "private": true

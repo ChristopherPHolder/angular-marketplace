@@ -526,6 +526,7 @@ export const blocks: AreaBlocks = {
       module: 'studio/broadcasts',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'studio/experiments/experiment-result',
@@ -575,6 +576,7 @@ export const blocks: AreaBlocks = {
       module: 'studio/sources',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'studio/imports/import-status',
@@ -582,6 +584,7 @@ export const blocks: AreaBlocks = {
       module: 'studio/imports',
       designs: [],
       isForStaff: true,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'studio/modules/module-status',

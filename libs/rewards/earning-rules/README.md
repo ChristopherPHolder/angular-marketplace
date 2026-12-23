@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-run-a-double-points-day](feature-run-a-double-points-day/README.md): Reward people for coming back (earning rules). The "run a double points day" page.
 - [widget-cost-of-points](widget-cost-of-points/README.md): Reward people for coming back (earning rules). The "cost of points" widget.
 - [widget-top-action](widget-top-action/README.md): Reward people for coming back (earning rules). The "top action" widget.
-- [widget-upcoming-bonus](widget-upcoming-bonus/README.md): Reward people for coming back (earning rules). The "upcoming bonus" widget.
 - [data-access](data-access/README.md): Reward people for coming back (earning rules). Loads, keeps and changes it.
 - [testing](testing/README.md): Reward people for coming back (earning rules). Fakes and sample data for tests.

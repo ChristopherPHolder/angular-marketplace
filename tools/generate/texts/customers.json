@@ -53,7 +53,7 @@
     "Follow ups": "registration",
     "Follow ups due": "registration",
     "Follow-ups": "follow-ups/feature-follow-ups",
-    "Follow-ups due": "follow-ups/widget-follow-ups-due",
+    "Follow-ups due": "registration",
     "Follow-ups that are due, calls to make and who is new.": "today/feature-customers-today",
     "Free delivery": "goodwill/feature-offer-goodwill",
     "From": "portfolios/feature-hand-over-customers",
@@ -116,7 +116,7 @@
     "No answer": "calls/feature-log-a-call",
     "No companies yet": "key-accounts/feature-key-accounts",
     "No documents yet": "letters/feature-letters",
-    "No follow-up is due": "follow-ups/widget-follow-ups-due",
+    "No follow-up is due": "registration",
     "No people yet": "portfolios/feature-my-customers",
     "No segments yet": "segments/feature-segments",
     "No tasks yet": "follow-ups/feature-follow-ups",
@@ -180,7 +180,7 @@
     "That didn’t work for all of them. Try again in a moment.": "follow-ups/feature-follow-ups",
     "The details": "letters/feature-write-a-letter",
     "The newest": "today/feature-customers-today",
-    "There are no key accounts": "key-accounts/widget-key-account-health",
+    "There are no key accounts": "registration",
     "There are no orders yet": "timelines/widget-customer-summary",
     "There are no segments yet": "segments/widget-segment-size",
     "Timelines": "registration",
@@ -239,8 +239,8 @@
     "“{name}” is gone.": "calls/feature-call-list"
   },
   "studio": {
-    "Heading": "follow-ups/widget-follow-ups-due",
-    "How many at most": "follow-ups/widget-follow-ups-due",
-    "When there is nothing to show": "follow-ups/widget-follow-ups-due"
+    "Heading": "goodwill/widget-goodwill-this-month",
+    "How many at most": "today/widget-new-customers",
+    "When there is nothing to show": "goodwill/widget-goodwill-this-month"
   }
 }

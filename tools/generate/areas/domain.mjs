@@ -104,7 +104,8 @@ function readDomain(path) {
       ? []
       : content.verbs.filter(
           (verb) =>
-            !main?.statuses || main.statuses.some(({ value }) => value === verb),
+            !main?.statuses ||
+            main.statuses.some(({ value }) => value === verb),
         ),
     pages,
     /** Only those with a store to tell: a domain may have none, or one by hand with its own name. */

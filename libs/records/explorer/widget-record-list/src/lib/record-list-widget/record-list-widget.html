@@ -1,0 +1,43 @@
+@if (items(); as items) {
+  @if (!items.length) {
+    <ds-empty-state [heading]="options.empty | text" [level]="3" />
+  } @else if (kind.hasValue()) {
+    @let known = kind.value();
+    @if (!label) {
+      <h2>{{ options.title | text }}</h2>
+    }
+    @if (options.as === 'table') {
+      <records-record-table
+        [kind]="known"
+        [records]="items"
+        [label]="options.title"
+        [link]="options.link"
+      />
+    } @else {
+      <core-arrangement
+        [like]="options.as"
+        [even]="options.as === 'grid'"
+        [label]="options.title | text"
+      >
+        <records-view
+          *coreEach="let record of items"
+          [view]="options.as === 'rows' ? known.views.row : known.views.card"
+          [values]="valuesOf(known, record)"
+        />
+      </core-arrangement>
+    }
+  }
+} @else if (kind.error()) {
+  <core-error-message (retry)="kind.reload()" />
+} @else if (kind.hasValue() && records()?.error()) {
+  <core-error-message
+    [message]="kind.value().data.failed"
+    (retry)="records()?.reload()"
+  />
+} @else {
+  <ds-loading-state
+    [like]="options.as === 'rows' ? 'list' : 'tile'"
+    [count]="options.as === 'rows' ? 1 : 4"
+    [label]="'Loading' | text"
+  />
+}

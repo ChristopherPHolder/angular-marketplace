@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-set-business-hours](feature-set-business-hours/README.md): Answer every question and keep the promise on time (sla). The "set business hours" page.
 - [widget-clock-running](widget-clock-running/README.md): Answer every question and keep the promise on time (sla). The "clock running" widget.
 - [widget-attainment-today](widget-attainment-today/README.md): Answer every question and keep the promise on time (sla). The "attainment today" widget.
-- [widget-paused-clocks](widget-paused-clocks/README.md): Answer every question and keep the promise on time (sla). The "paused clocks" widget.
 - [data-access](data-access/README.md): Answer every question and keep the promise on time (sla). Loads, keeps and changes it.
 - [testing](testing/README.md): Answer every question and keep the promise on time (sla). Fakes and sample data for tests.

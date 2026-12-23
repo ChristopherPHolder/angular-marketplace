@@ -15,7 +15,6 @@
     "@marketplace/core/modules": "0.0.1",
     "@marketplace/core/navigation": "0.0.1",
     "@marketplace/core/processes": "0.0.1",
-    "@marketplace/core/reporting": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
     "@marketplace/core/session": "0.0.1",
     "@marketplace/core/tables": "0.0.1",

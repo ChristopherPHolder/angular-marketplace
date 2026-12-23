@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-evaluate-a-proposal](feature-evaluate-a-proposal/README.md): Find suppliers and make them compete (requests for proposal). The "evaluate a proposal" page.
 - [widget-weighted-ranking](widget-weighted-ranking/README.md): Find suppliers and make them compete (requests for proposal). The "weighted ranking" widget.
 - [widget-evaluator-progress](widget-evaluator-progress/README.md): Find suppliers and make them compete (requests for proposal). The "evaluator progress" widget.
-- [widget-clarification-queue](widget-clarification-queue/README.md): Find suppliers and make them compete (requests for proposal). The "clarification queue" widget.
 - [data-access](data-access/README.md): Find suppliers and make them compete (requests for proposal). Loads, keeps and changes it.
 - [testing](testing/README.md): Find suppliers and make them compete (requests for proposal). Fakes and sample data for tests.

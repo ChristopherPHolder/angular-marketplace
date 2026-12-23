@@ -8,7 +8,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-write-an-information-request](feature-write-an-information-request/README.md): Find suppliers and make them compete (requests for information). The "write an information request" page.
 - [feature-response-rate](feature-response-rate/README.md): Find suppliers and make them compete (requests for information). The "response rate" page.
 - [feature-score-the-answers](feature-score-the-answers/README.md): Find suppliers and make them compete (requests for information). The "score the answers" page.
-- [widget-answers-pending](widget-answers-pending/README.md): Find suppliers and make them compete (requests for information). The "answers pending" widget.
 - [widget-top-respondents](widget-top-respondents/README.md): Find suppliers and make them compete (requests for information). The "top respondents" widget.
 - [widget-closing-date](widget-closing-date/README.md): Find suppliers and make them compete (requests for information). The "closing date" widget.
 - [data-access](data-access/README.md): Find suppliers and make them compete (requests for information). Loads, keeps and changes it.

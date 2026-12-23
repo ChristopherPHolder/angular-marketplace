@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/home/waiting-parts',
@@ -608,6 +609,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/home/technicians-out',
@@ -615,6 +617,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/equipment/warranty-ending',
@@ -629,6 +632,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/equipment',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/equipment/downtime',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/preventive/next-month-load',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/contractors/on-site-now',
@@ -664,6 +670,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/contractors/expiring-insurance',
@@ -678,6 +685,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/spaces/free-now',
@@ -685,6 +693,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spaces/my-booking',
@@ -699,6 +708,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/energy/use-today',
@@ -706,6 +716,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/energy/unusual-use',
@@ -713,6 +724,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/energy/cost-forecast',
@@ -720,6 +732,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/safety-walks/open-findings',
@@ -727,6 +740,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/safety-walks/next-inspection',
@@ -741,6 +755,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/keys-and-badges/unreturned',
@@ -748,6 +763,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/keys-and-badges/expiring',
@@ -762,6 +778,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/expected-today',
@@ -769,6 +786,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/still-inside',
@@ -776,6 +794,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/hosts-to-tell',
@@ -783,6 +802,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/cleaning/next-round',
@@ -804,6 +824,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/cleaning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/running-out',
@@ -811,6 +832,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/pending-requests',
@@ -818,6 +840,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/monthly-spend',
@@ -825,6 +848,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/building-incidents/open-incidents',
@@ -832,6 +856,7 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/building-incidents/days-since',
@@ -846,20 +871,13 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {
     'facilities/equipment/downtime': () =>
       import('@marketplace/facilities/equipment/widget-downtime').then(
         (m) => m.downtimeSettings,
-      ),
-    'facilities/preventive/overdue': () =>
-      import('@marketplace/facilities/preventive/widget-overdue').then(
-        (m) => m.overdueSettings,
-      ),
-    'facilities/keys-and-badges/unreturned': () =>
-      import('@marketplace/facilities/keys-and-badges/widget-unreturned').then(
-        (m) => m.unreturnedSettings,
       ),
     'facilities/keys-and-badges/expiring': () =>
       import('@marketplace/facilities/keys-and-badges/widget-expiring').then(

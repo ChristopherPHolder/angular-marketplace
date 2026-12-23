@@ -274,6 +274,7 @@ export const blocks: AreaBlocks = {
       module: 'fleet/today',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/routes/late-stops',
@@ -302,6 +303,7 @@ export const blocks: AreaBlocks = {
       module: 'fleet/maintenance',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/time-windows/bookable-times',
@@ -316,6 +318,7 @@ export const blocks: AreaBlocks = {
       module: 'fleet/failed-deliveries',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/costs/delivery-cost-trend',

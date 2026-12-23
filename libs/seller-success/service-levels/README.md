@@ -10,6 +10,5 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [feature-set-handling-times](feature-set-handling-times/README.md): Help sellers start well and stay in good standing (service levels). The "set handling times" page.
 - [widget-ship-on-time](widget-ship-on-time/README.md): Help sellers start well and stay in good standing (service levels). The "ship on time" widget.
 - [widget-response-time](widget-response-time/README.md): Help sellers start well and stay in good standing (service levels). The "response time" widget.
-- [widget-cancellation-rate](widget-cancellation-rate/README.md): Help sellers start well and stay in good standing (service levels). The "cancellation rate" widget.
 - [data-access](data-access/README.md): Help sellers start well and stay in good standing (service levels). Loads, keeps and changes it.
 - [testing](testing/README.md): Help sellers start well and stay in good standing (service levels). Fakes and sample data for tests.

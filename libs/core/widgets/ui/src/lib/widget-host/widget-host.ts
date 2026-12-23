@@ -152,6 +152,7 @@ export class WidgetHost {
     const { widget: name, design } = placement;
     const label = placement.label ?? this.placement().label;
     const options = {
+      ...this.registry.optionsOf(name),
       ...(label && SPOKEN_FOR),
       ...placement.options,
       ...(JSON.parse(this.overrides()) as object),
