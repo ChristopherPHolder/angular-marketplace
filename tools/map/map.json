@@ -1466,7 +1466,7 @@
           "pages": [],
           "uses": [],
           "entities": ["listing"],
-          "needs": ["storage"],
+          "needs": ["storage", "documents", "localization"],
           "widgets": [
             "not found",
             "maintenance",

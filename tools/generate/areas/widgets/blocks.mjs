@@ -4,6 +4,7 @@ import { CALLS_TO_ACTION } from './blocks-calls-to-action.mjs';
 import { HEROES } from './blocks-heroes.mjs';
 import { LISTINGS } from './blocks-listings.mjs';
 import { MEDIA } from './blocks-media.mjs';
+import { NOTICES } from './blocks-notices.mjs';
 import { SHOWCASES } from './blocks-showcases.mjs';
 import { SOCIAL_PROOF } from './blocks-social-proof.mjs';
 import { TEXT } from './blocks-text.mjs';
@@ -14,6 +15,7 @@ const DOMAINS = {
   heroes: HEROES,
   listings: LISTINGS,
   media: MEDIA,
+  notices: NOTICES,
   showcases: SHOWCASES,
   'social-proof': SOCIAL_PROOF,
   text: TEXT,
