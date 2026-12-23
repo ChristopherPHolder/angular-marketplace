@@ -36,7 +36,7 @@ const FILTERS: readonly ListFilter[] = [
   { name: 'reason', label: 'What is wrong', options: CLAIM_REASON_OPTIONS },
 ];
 
-/** Everything that went wrong, the one that waits the longest first. */
+/** Everything that went wrong. On each page first what the seller has to answer, the one that waits the longest at the top. */
 @Component({
   selector: 'selling-returns-to-handle-page',
   imports: [
@@ -77,10 +77,9 @@ export class ReturnsToHandlePage {
     return { ...asked, filters: { ...others, ...(status && { status }) } };
   });
   protected readonly rows = computed(() =>
-    (this.list.hasValue() ? this.list.value().items : []).map((claim) => ({
-      claim,
-      isMine: whoseTurn(claim) === 'seller',
-    })),
+    (this.list.hasValue() ? this.list.value().items : [])
+      .map((claim) => ({ claim, isMine: whoseTurn(claim) === 'seller' }))
+      .sort((one, other) => Number(other.isMine) - Number(one.isMine)),
   );
   protected readonly tabs: readonly StageTab[] = CLAIM_STAGES.map(
     ({ name, label, statuses }) => ({
