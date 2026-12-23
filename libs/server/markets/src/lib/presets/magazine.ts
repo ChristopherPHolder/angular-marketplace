@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const magazine: Preset = {
   name: 'magazine',
@@ -14,6 +15,7 @@ export const magazine: Preset = {
   configuration: {
     frame: 'magazine',
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'magazine',
         slots: {

@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import { CHECKOUT, DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const luxury: Preset = {
   name: 'luxury',
@@ -8,6 +9,7 @@ export const luxury: Preset = {
     frame: 'immersive',
     theme: { motion: '600ms' },
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'shop-window',
         options: { heroHeight: 'full' },

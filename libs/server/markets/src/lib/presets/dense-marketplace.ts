@@ -7,6 +7,7 @@ import {
   labelled,
   section,
 } from '../page-parts';
+import { WORK_PAGES } from '../work-pages';
 
 export const denseMarketplace: Preset = {
   name: 'dense marketplace',
@@ -14,6 +15,7 @@ export const denseMarketplace: Preset = {
   configuration: {
     frame: 'header-and-footer',
     pages: {
+      ...WORK_PAGES,
       [LANDING]: {
         template: 'search-first',
         slots: {
