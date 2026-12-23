@@ -3663,8 +3663,11 @@
           "name": "holds",
           "pages": ["held places", "hold places"],
           "widgets": [],
-          "uses": ["events"],
-          "entities": ["venue-event"]
+          "uses": ["halls", "events"],
+          "entities": ["venue-event", "venue"],
+          "util": true,
+          "shows": ["halls", "events"],
+          "needs": ["localization", "forms", "charts"]
         },
         {
           "name": "guest-lists",
