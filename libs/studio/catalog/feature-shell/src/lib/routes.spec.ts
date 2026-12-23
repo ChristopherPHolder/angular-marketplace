@@ -15,6 +15,8 @@ describe('routes of studio/catalog', () => {
       'listing-page': 'studio-listing-page-page',
       attributes: 'studio-attributes-page',
       categories: 'studio-categories-page',
+      things: 'studio-things-page',
+      thing: 'studio-thing-page',
     });
   });
 

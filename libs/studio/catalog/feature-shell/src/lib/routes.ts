@@ -52,6 +52,21 @@ export const routes: Routes = [
           (await import('@marketplace/studio/catalog/feature-categories'))
             .CategoriesPage,
       },
+      {
+        path: 'things',
+        title: 'What people own',
+        resolve: { page: pageLayout('studio/catalog/things') },
+        loadComponent: async () =>
+          (await import('@marketplace/studio/catalog/feature-things'))
+            .ThingsPage,
+      },
+      {
+        path: 'thing',
+        title: 'Something people own',
+        resolve: { page: pageLayout('studio/catalog/thing') },
+        loadComponent: async () =>
+          (await import('@marketplace/studio/catalog/feature-thing')).ThingPage,
+      },
     ],
   },
 ];

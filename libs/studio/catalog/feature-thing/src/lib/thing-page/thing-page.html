@@ -1,0 +1,49 @@
+<core-page-layout page="studio/catalog/thing"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      [heading]="thing()?.label ?? 'Something people own'"
+      intro="What people say about theirs, and what it is held against. A listing fits when both say the same."
+    /><studio-draft-editor [editing]="editing" [ready]="store.isReady()"
+      ><ng-template>
+        @if (thing(); as thing) {
+          <ds-form-field [label]="'What it is called' | text">
+            <input
+              dsInput
+              maxlength="80"
+              [value]="thing.label"
+              (change)="rename($any($event.target).value)"
+            />
+          </ds-form-field>
+          <studio-goes-with
+            [chosen]="thing.goesWith"
+            [kinds]="catalog.kinds()"
+            [locked]="!editing.canManage()"
+            (changed)="store.goWith(thing.name, $event)"
+          />
+          <studio-comparison-list [comparisons]="store.comparisons()" />
+          <studio-question-editor
+            [about]="thing.name"
+            [questions]="thing.attributes"
+            [fieldTypes]="store.fieldTypes()"
+            [known]="known()"
+            why="Only what a listing says as well can be compared, so ask it in the same way."
+            [locked]="!editing.canManage()"
+            emptyHeading="People can’t say anything about it yet"
+            emptyText="Start with what decides whether something fits, such as a size or a model."
+            (changed)="ask(thing.name, $event)"
+          />
+        } @else {
+          <ds-empty-state
+            icon="tag"
+            [heading]="'Nobody is asked what they own' | text"
+          />
+        }
+        <p>
+          <a coreMarketLink="studio/catalog/things">{{
+            'Everything people own' | text
+          }}</a>
+        </p>
+      </ng-template></studio-draft-editor
+    ></ng-template
+  ></core-page-layout
+>

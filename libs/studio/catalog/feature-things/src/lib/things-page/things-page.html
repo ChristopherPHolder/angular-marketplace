@@ -1,0 +1,84 @@
+<core-page-layout page="studio/catalog/things"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="What people own"
+      intro="What people here have and buy for, such as a bike or a printer. They say what theirs is like, and see what fits." /><studio-draft-editor
+      [editing]="editing"
+      [ready]="store.isReady()"
+      ><ng-template>
+        <ul role="list">
+          @for (line of lines(); track line.thing.name) {
+            <li>
+              <div>
+                <a
+                  coreMarketLink="studio/catalog/thing"
+                  [marketLinkParams]="{ thingName: line.thing.name }"
+                  >{{ line.thing.label | text }}</a
+                >
+                <small>{{
+                  '{count} questions'
+                    | text: { count: line.thing.attributes.length }
+                }}</small>
+              </div>
+              <p>{{ line.goesWith }}</p>
+              @if (editing.canManage()) {
+                <div class="actions">
+                  <button
+                    dsButton
+                    type="button"
+                    variant="ghost"
+                    size="small"
+                    [attr.aria-label]="
+                      'Copy {kind}' | text: { kind: line.thing.label }
+                    "
+                    (click)="start('thing:' + line.thing.name)"
+                  >
+                    {{ 'Copy' | text }}
+                  </button>
+                  <button
+                    dsButton
+                    type="button"
+                    variant="ghost"
+                    size="small"
+                    [attr.aria-label]="
+                      'Remove {kind}' | text: { kind: line.thing.label }
+                    "
+                    (click)="store.remove(line.thing.name)"
+                  >
+                    {{ 'Remove' | text }}
+                  </button>
+                </div>
+              }
+            </li>
+          } @empty {
+            <li>
+              <ds-empty-state
+                icon="tag"
+                [heading]="'Nobody is asked what they own' | text"
+                >{{
+                  'Worth it when what you sell has to fit something: tyres a bike, ink a printer, a sofa a room.'
+                    | text
+                }}</ds-empty-state
+              >
+            </li>
+          }
+        </ul>
+        @if (editing.canManage()) {
+          <button
+            dsButton
+            type="button"
+            variant="secondary"
+            (click)="start('')"
+          >
+            {{ 'Add something people own' | text }}
+          </button>
+          <studio-new-kind
+            heading="Something people own"
+            help="In the words of whoever has one, such as “My bike”."
+            [models]="models()"
+            [like]="like()"
+            [(open)]="isAdding"
+            (made)="add($event)"
+          />
+        }</ng-template></studio-draft-editor></ng-template
+></core-page-layout>

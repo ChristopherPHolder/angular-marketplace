@@ -3704,10 +3704,17 @@
             "listing type",
             "listing page",
             "attributes",
-            "categories"
+            "categories",
+            "things",
+            "thing"
           ],
-          "widgets": ["kind preview", "listing page preview", "catalog gaps"],
-          "parts": ["attribute traits"],
+          "widgets": [
+            "kind preview",
+            "listing page preview",
+            "thing preview",
+            "catalog gaps"
+          ],
+          "parts": ["attribute traits", "question editor", "new kind"],
           "uses": ["markets", "layouts"],
           "needs": [
             "catalog",
