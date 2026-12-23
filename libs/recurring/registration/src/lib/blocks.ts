@@ -601,6 +601,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/home/new-this-week',
@@ -615,6 +616,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/home',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/plans/popular-plan',
@@ -622,6 +624,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/plans',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/plans/trial-conversion',
@@ -643,6 +646,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/usage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/usage/unbilled-usage',
@@ -650,6 +654,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/usage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/usage/meter-status',
@@ -657,6 +662,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/usage',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/billing-runs/next-run',
@@ -671,6 +677,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/billing-runs',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/billing-runs/run-duration',
@@ -685,6 +692,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/dunning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/dunning/retry-queue',
@@ -692,6 +700,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/dunning',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/dunning/expiring-cards',
@@ -713,6 +722,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/delivery-schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/delivery-schedules/paused-schedules',
@@ -720,6 +730,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/delivery-schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/boxes/this-month-s-box',
@@ -727,6 +738,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/boxes',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/boxes/swap-deadline',
@@ -762,6 +774,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/retention',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/entitlements/seats-in-use',
@@ -776,6 +789,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/entitlements',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/entitlements/over-used',
@@ -790,6 +804,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/trials',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/trials/activation-rate',
@@ -797,6 +812,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/trials',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/trials/extension-requests',
@@ -811,6 +827,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/memberships',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/memberships/benefit-use',
@@ -825,6 +842,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/memberships',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'recurring/revenue-schedules/recognised-this-month',
@@ -839,6 +857,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/revenue-schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'recurring/revenue-schedules/unposted-lines',
@@ -846,6 +865,7 @@ export const blocks: AreaBlocks = {
       module: 'recurring/revenue-schedules',
       designs: [],
       isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
   widgetSettings: {},
