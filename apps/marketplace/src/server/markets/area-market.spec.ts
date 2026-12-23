@@ -2,14 +2,17 @@
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { AreaMarket } from '@marketplace/server/plugins';
 import { visitorOf, SessionStore } from '@marketplace/server/session';
-import { createAccounts, people } from '@marketplace/server/testing';
+import {
+  MemorySource,
+  createAccounts,
+  people,
+} from '@marketplace/server/testing';
 import { EntityChange } from '@marketplace/server/entities';
 import {
   History,
   MarketData,
   OpenMarket,
 } from '@marketplace/server/open-market';
-import { MemorySource } from '../testing/memory-source';
 import { createAreaMarket } from './area-market';
 
 const BEN = visitorOf(new SessionStore().open(people.ben, 'sneakers'));
