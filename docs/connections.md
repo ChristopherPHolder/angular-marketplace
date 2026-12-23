@@ -138,6 +138,23 @@ flowchart LR
   season --> venue-event
   ticket --> venue-event
   ticket --> season
+  asset --> store
+  approval-rule --> company
+  catalog --> listing
+  catalog --> company
+  certificate --> company
+  certificate --> document
+  contract --> company
+  contract --> document
+  cover --> listing
+  experiment --> metric
+  goal --> metric
+  price-list --> company
+  rate-card --> carrier
+  rental --> asset
+  report --> metric
+  subscription --> plan
+  sync-run --> source-connection
 ```
 
 The chart leaves out `user`, `price`, `address`, `media-asset`, which many others use, and entities with no other links.
@@ -229,16 +246,39 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `venue-event`        | venues                                                                                                                                                                                        |
 | `season`             | venues                                                                                                                                                                                        |
 | `ticket`             | venues                                                                                                                                                                                        |
+| `plan`               |                                                                                                                                                                                               |
+| `asset`              |                                                                                                                                                                                               |
+| `carrier`            |                                                                                                                                                                                               |
+| `approval-rule`      |                                                                                                                                                                                               |
+| `business-rule`      |                                                                                                                                                                                               |
+| `catalog`            |                                                                                                                                                                                               |
+| `certificate`        |                                                                                                                                                                                               |
+| `contract`           |                                                                                                                                                                                               |
+| `cover`              |                                                                                                                                                                                               |
+| `experiment`         |                                                                                                                                                                                               |
+| `goal`               |                                                                                                                                                                                               |
+| `incident`           |                                                                                                                                                                                               |
+| `policy`             |                                                                                                                                                                                               |
+| `price-list`         |                                                                                                                                                                                               |
+| `project`            |                                                                                                                                                                                               |
+| `rate-card`          |                                                                                                                                                                                               |
+| `release`            |                                                                                                                                                                                               |
+| `rental`             |                                                                                                                                                                                               |
+| `report`             |                                                                                                                                                                                               |
+| `reward`             |                                                                                                                                                                                               |
+| `role`               |                                                                                                                                                                                               |
+| `subscription`       |                                                                                                                                                                                               |
+| `sync-run`           |                                                                                                                                                                                               |
 
 ## What a change reaches
 
-How many of the 3,739 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
+How many of the 3,877 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
 | `core/api/data-access`                  |          2,174 |
 | `core/session/data-access`              |          2,128 |
-| `entities/listing/ui`                   |            818 |
+| `entities/listing/ui`                   |            820 |
 | `core/reporting/ui`                     |            133 |
 | `entities/order/data-access`            |            274 |
 | `purchase/bag/data-access`              |              8 |

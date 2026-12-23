@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 81 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 104 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 37 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -77,8 +77,8 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |         1 |        39 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      29 |       7 |         1 |        84 |        138 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |         1 |        35 |         46 |
-| [Entities](connections.md#entities)                         |                      |      85 |         |         |        85 |       423 |        254 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        17 |       146 |            |
+| [Entities](connections.md#entities)                         |                      |     108 |         |         |       108 |       538 |        323 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |        17 |       169 |            |
 | [Core](core.md)                                             |                      |      40 |         |         |        40 |       127 |        128 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |         1 |        35 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |         1 |        62 |        119 |
@@ -87,22 +87,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |         |         |         |         1 |        13 |            |
 | Shell                                                       |                      |         |         |         |         1 |        10 |         11 |
 | Server                                                      |                      |         |         |         |         1 |        32 |            |
-| **Total**                                                   |                      | **628** | **875** | **562** |   **225** | **3,739** |  **5,505** |
+| **Total**                                                   |                      | **651** | **875** | **562** |   **248** | **3,877** |  **5,574** |
 
-The parts import each other 50,595 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 51,376 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |   846 | A page opened by a route, or a few that always change together                   |
 | `widget`       |   562 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   360 | Presentational components                                                        |
-| `data-access`  |   532 | State and API calls                                                              |
-| `testing`      |   509 | Fakes and sample data for the tests of other parts                               |
+| `ui`           |   383 | Presentational components                                                        |
+| `data-access`  |   555 | State and API calls                                                              |
+| `testing`      |   532 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   422 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    42 | The names of what an area has, and where to load it                              |
-| `util`         |   199 | Types and plain functions                                                        |
-| `server`       |   177 | Runs on the server only: its own parts, what an area does there, and the sources |
-| `contract`     |    90 | What the app needs from a source, as an interface                                |
+| `util`         |   222 | Types and plain functions                                                        |
+| `server`       |   200 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`     |   113 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 

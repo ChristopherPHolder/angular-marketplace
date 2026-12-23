@@ -4957,6 +4957,121 @@
       "name": "ticket",
       "uses": ["venue-event", "season", "user", "price"],
       "views": ["row"]
+    },
+    {
+      "name": "plan",
+      "uses": ["price"],
+      "views": ["row"]
+    },
+    {
+      "name": "asset",
+      "uses": ["store", "media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "carrier",
+      "uses": ["address"],
+      "views": ["row"]
+    },
+    {
+      "name": "approval-rule",
+      "uses": ["user", "company"],
+      "views": ["row"]
+    },
+    {
+      "name": "business-rule",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "catalog",
+      "uses": ["listing", "company"],
+      "views": ["row"]
+    },
+    {
+      "name": "certificate",
+      "uses": ["company", "document"],
+      "views": ["row"]
+    },
+    {
+      "name": "contract",
+      "uses": ["company", "document"],
+      "views": ["row"]
+    },
+    {
+      "name": "cover",
+      "uses": ["user", "listing", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "experiment",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "goal",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "incident",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "policy",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "price-list",
+      "uses": ["company", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "project",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "rate-card",
+      "uses": ["carrier", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "release",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "rental",
+      "uses": ["asset", "user", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "report",
+      "uses": ["user", "metric"],
+      "views": ["row"]
+    },
+    {
+      "name": "reward",
+      "uses": ["user", "media-asset"],
+      "views": ["row"]
+    },
+    {
+      "name": "role",
+      "uses": ["user"],
+      "views": ["row"]
+    },
+    {
+      "name": "subscription",
+      "uses": ["user", "plan", "price"],
+      "views": ["row"]
+    },
+    {
+      "name": "sync-run",
+      "uses": ["source-connection"],
+      "views": ["row"]
     }
   ],
   "core": [
@@ -6909,7 +7024,30 @@
         "entities/venue",
         "entities/venue-event",
         "entities/season",
-        "entities/ticket"
+        "entities/ticket",
+        "entities/plan",
+        "entities/asset",
+        "entities/carrier",
+        "entities/approval-rule",
+        "entities/business-rule",
+        "entities/catalog",
+        "entities/certificate",
+        "entities/contract",
+        "entities/cover",
+        "entities/experiment",
+        "entities/goal",
+        "entities/incident",
+        "entities/policy",
+        "entities/price-list",
+        "entities/project",
+        "entities/rate-card",
+        "entities/release",
+        "entities/rental",
+        "entities/report",
+        "entities/reward",
+        "entities/role",
+        "entities/subscription",
+        "entities/sync-run"
       ]
     },
     {
