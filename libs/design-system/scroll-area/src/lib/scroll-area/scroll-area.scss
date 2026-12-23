@@ -5,10 +5,6 @@
 }
 
 .viewport {
-  --fade: calc(var(--space) * 6);
-  --before: 0px;
-  --after: 0px;
-
   flex: 1;
   min-inline-size: 0;
   overflow: hidden auto;
@@ -16,14 +12,6 @@
   scrollbar-color: color-mix(in srgb, var(--color-text) 30%, transparent)
     transparent;
   scrollbar-width: thin;
-  // Only how solid the mask is matters, not its color.
-  mask-image: linear-gradient(
-    var(--towards, to bottom),
-    transparent,
-    black var(--before),
-    black calc(100% - var(--after)),
-    transparent
-  );
 
   &:focus-visible {
     border-radius: var(--radius);
@@ -32,23 +20,9 @@
   }
 }
 
-.more-before {
-  --before: var(--fade);
-}
-
-.more-after {
-  --after: var(--fade);
-}
-
 :host(.horizontal) {
   .viewport {
-    --towards: to right;
-
     overflow: auto hidden;
-
-    &:dir(rtl) {
-      --towards: to left;
-    }
   }
 
   .content {
