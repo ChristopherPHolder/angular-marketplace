@@ -363,4 +363,5 @@ export const purchase: Words = {
     'Ya no se puede añadir nada a este contrato',
   Between: 'Entre',
   And: 'Y',
+  '({percent}% off)': '({percent} % de descuento)',
 };

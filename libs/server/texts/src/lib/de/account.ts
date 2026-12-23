@@ -476,4 +476,8 @@ export const account: Words = {
   '{points} more points until “{level}”': 'Noch {points} Punkte bis „{level}“',
   '{points} of them are lost after': '{points} davon verfallen nach dem',
   '{points} points': '{points} Punkte',
+  Spacing: 'Abstände',
+  Comfortable: 'Luftig',
+  Compact: 'Kompakt',
+  'Follows you to your other devices': 'Gilt auch auf Ihren anderen Geräten',
 };
