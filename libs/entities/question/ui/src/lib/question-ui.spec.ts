@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { QuestionCard } from './question-card/question-card';
 import { QuestionLabel } from './question-label/question-label';
 import { QuestionRow } from './question-row/question-row';
-import { QuestionSkeleton } from './question-skeleton/question-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a question', () => {
@@ -36,21 +35,6 @@ describe('the views of a question', () => {
     mount(QuestionLabel);
 
     expect(await screen.findByText('Waiting for an answer')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(QuestionSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading questions');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -5,7 +5,6 @@ import { notificationMother } from '@marketplace/entities/notification/testing';
 import { screen } from '@testing-library/dom';
 import { NotificationCard } from './notification-card/notification-card';
 import { NotificationLabel } from './notification-label/notification-label';
-import { NotificationSkeleton } from './notification-skeleton/notification-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a notification', () => {
@@ -22,21 +21,6 @@ describe('the views of a notification', () => {
     mount(NotificationLabel);
 
     expect(await screen.findByText('New')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(NotificationSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading notifications');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

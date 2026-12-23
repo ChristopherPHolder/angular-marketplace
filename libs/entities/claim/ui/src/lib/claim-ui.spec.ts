@@ -5,7 +5,6 @@ import { claimMother } from '@marketplace/entities/claim/testing';
 import { screen } from '@testing-library/dom';
 import { ClaimCard } from './claim-card/claim-card';
 import { ClaimLabel } from './claim-label/claim-label';
-import { ClaimSkeleton } from './claim-skeleton/claim-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a claim', () => {
@@ -22,21 +21,6 @@ describe('the views of a claim', () => {
     mount(ClaimLabel);
 
     expect(await screen.findByText('Open')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ClaimSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading claims');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

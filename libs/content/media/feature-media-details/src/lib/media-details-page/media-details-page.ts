@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { MediaStore } from '@marketplace/content/media/data-access';
+import { MediaPlayer } from '@marketplace/content/media/ui';
 import { LeaveQuestion } from '@marketplace/core/editor/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
@@ -12,16 +14,12 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   MediaAsset,
   MediaAssetDraft,
 } from '@marketplace/entities/media-asset/model';
-import {
-  MediaAssetLabel,
-  MediaAssetSkeleton,
-} from '@marketplace/entities/media-asset/ui';
-import { MediaStore } from '@marketplace/content/media/data-access';
-import { MediaPlayer } from '@marketplace/content/media/ui';
+import { MediaAssetLabel } from '@marketplace/entities/media-asset/ui';
 import { FileForm } from '../file-form/file-form';
 import { FileSteps } from '../file-steps/file-steps';
 import { FileUse } from '../file-use/file-use';
@@ -36,9 +34,9 @@ import { FileUse } from '../file-use/file-use';
     FileUse,
     LeaveQuestion,
     LoadFailure,
+    LoadingState,
     MarketLink,
     MediaAssetLabel,
-    MediaAssetSkeleton,
     MediaPlayer,
     PageHeading,
     PageLayout,

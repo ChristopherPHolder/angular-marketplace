@@ -8,8 +8,6 @@ export const automation: Words = {
   'It can run between 1 and 1,000 times an hour':
     'Puede ejecutarse entre 1 y 1.000 veces por hora',
   'It can’t save less than nothing': 'No puede ahorrar menos que nada',
-  'Loading runs': 'Cargando ejecuciones',
-  'Loading workflows': 'Cargando flujos',
   'Publish it before you switch it on': 'Publíquelo antes de activarlo',
   'Runs so far': 'Ejecuciones hasta ahora',
   Workflow: 'Flujo de trabajo',

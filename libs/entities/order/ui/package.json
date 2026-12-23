@@ -10,7 +10,6 @@
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/image": "0.0.1",
     "@marketplace/design-system/list": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/order/model": "0.0.1"
   },
   "sideEffects": false,

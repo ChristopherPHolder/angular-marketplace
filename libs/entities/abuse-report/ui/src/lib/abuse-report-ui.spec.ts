@@ -5,7 +5,6 @@ import { abuseReportMother } from '@marketplace/entities/abuse-report/testing';
 import { screen } from '@testing-library/dom';
 import { AbuseReportCard } from './abuse-report-card/abuse-report-card';
 import { AbuseReportLabel } from './abuse-report-label/abuse-report-label';
-import { AbuseReportSkeleton } from './abuse-report-skeleton/abuse-report-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a report', () => {
@@ -22,21 +21,6 @@ describe('the views of a report', () => {
     mount(AbuseReportLabel);
 
     expect(await screen.findByText('Open')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(AbuseReportSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading reports');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

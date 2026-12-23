@@ -7,13 +7,13 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { MediaStore } from '@marketplace/content/media/data-access';
+import { MediaTile } from '@marketplace/content/media/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { ListEmpty, ListPages, ListToolbar } from '@marketplace/core/tables/ui';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MediaAsset } from '@marketplace/entities/media-asset/model';
-import { MediaAssetSkeleton } from '@marketplace/entities/media-asset/ui';
-import { MediaStore } from '@marketplace/content/media/data-access';
-import { MediaTile } from '@marketplace/content/media/ui';
 
 /** Finds files and shows them. What a file does, its owner says. */
 @Component({
@@ -23,7 +23,7 @@ import { MediaTile } from '@marketplace/content/media/ui';
     ListEmpty,
     ListPages,
     ListToolbar,
-    MediaAssetSkeleton,
+    LoadingState,
     MediaTile,
     TextPipe,
   ],
@@ -71,7 +71,7 @@ import { MediaTile } from '@marketplace/content/media/ui';
         (retry)="files.reload()"
       />
     } @else {
-      <entity-media-asset-skeleton like="card" [count]="4" />
+      <ds-loading-state like="card" [count]="4" [label]="'Loading' | text" />
     }
   `,
   styles: `

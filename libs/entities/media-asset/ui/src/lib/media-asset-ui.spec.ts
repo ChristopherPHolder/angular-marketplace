@@ -5,7 +5,6 @@ import { mediaAssetMother } from '@marketplace/entities/media-asset/testing';
 import { screen } from '@testing-library/dom';
 import { MediaAssetCard } from './media-asset-card/media-asset-card';
 import { MediaAssetLabel } from './media-asset-label/media-asset-label';
-import { MediaAssetSkeleton } from './media-asset-skeleton/media-asset-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a file', () => {
@@ -22,21 +21,6 @@ describe('the views of a file', () => {
     mount(MediaAssetLabel);
 
     expect(await screen.findByText('Processing')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(MediaAssetSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading files');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

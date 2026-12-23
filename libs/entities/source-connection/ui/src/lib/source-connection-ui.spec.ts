@@ -5,7 +5,6 @@ import { sourceConnectionMother } from '@marketplace/entities/source-connection/
 import { screen } from '@testing-library/dom';
 import { SourceConnectionCard } from './source-connection-card/source-connection-card';
 import { SourceConnectionLabel } from './source-connection-label/source-connection-label';
-import { SourceConnectionSkeleton } from './source-connection-skeleton/source-connection-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a connected source', () => {
@@ -22,21 +21,6 @@ describe('the views of a connected source', () => {
     mount(SourceConnectionLabel);
 
     expect(await screen.findByText('Being set up')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(SourceConnectionSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading connected sources');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -433,6 +433,9 @@ export function planLibraries() {
       ui: [
         at(name, 'model'),
         core('localization', 'ui'),
+        ...describedBy
+          .filter((one) => find(map.core, one).libraries.includes('ui'))
+          .map((one) => core(one, 'ui')),
         ...uses.map((used) => at(used, 'ui')),
         ...uses.map((used) => at(used, 'model')),
         core('localization', 'util'),

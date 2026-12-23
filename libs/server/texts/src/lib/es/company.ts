@@ -19,10 +19,6 @@ export const company: Words = {
   'Is not': 'No es',
   'It can’t end before it starts': 'No puede terminar antes de empezar',
   'It is open twice at the same time': 'Está abierta dos veces a la misma hora',
-  'Loading items': 'Cargando artículos',
-  'Loading segments': 'Cargando segmentos',
-  'Loading stores': 'Cargando tiendas',
-  'Loading tasks': 'Cargando tareas',
   'Nobody can approve it without a description':
     'Nadie puede aprobarlo sin una descripción',
   'One of the conditions has no value':

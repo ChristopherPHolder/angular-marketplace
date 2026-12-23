@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { ItemCard } from './item-card/item-card';
 import { ItemLabel } from './item-label/item-label';
 import { ItemRow } from './item-row/item-row';
-import { ItemSkeleton } from './item-skeleton/item-skeleton';
 import { ItemTile } from './item-tile/item-tile';
 import { provideRouter } from '@angular/router';
 
@@ -35,21 +34,6 @@ describe('the views of an item', () => {
     mount(ItemLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ItemSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading items');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

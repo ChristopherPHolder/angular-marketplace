@@ -5,7 +5,6 @@ import { offerMother } from '@marketplace/entities/offer/testing';
 import { screen } from '@testing-library/dom';
 import { OfferCard } from './offer-card/offer-card';
 import { OfferLabel } from './offer-label/offer-label';
-import { OfferSkeleton } from './offer-skeleton/offer-skeleton';
 import { OfferTile } from './offer-tile/offer-tile';
 import { provideRouter } from '@angular/router';
 
@@ -36,21 +35,6 @@ describe('the views of an offer', () => {
     mount(OfferLabel);
 
     expect(await screen.findByText('Waiting for an answer')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(OfferSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading offers');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/core": "^22.3.0",
     "@marketplace/core/catalog/ui": "0.0.1",
+    "@marketplace/core/catalog/util": "0.0.1",
     "@marketplace/core/configuration/util": "0.0.1",
     "@marketplace/core/layout/ui": "0.0.1",
     "@marketplace/core/localization/ui": "0.0.1",
@@ -13,8 +14,8 @@
     "@marketplace/design-system/card": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/image": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
     "@marketplace/design-system/rating": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/listing/model": "0.0.1",
     "@marketplace/entities/price/ui": "0.0.1",
     "@marketplace/interactions/opening-a-listing": "0.0.1"

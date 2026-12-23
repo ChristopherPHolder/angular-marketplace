@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { ArticleCard } from './article-card/article-card';
 import { ArticleLabel } from './article-label/article-label';
 import { ArticleRow } from './article-row/article-row';
-import { ArticleSkeleton } from './article-skeleton/article-skeleton';
 import { ArticleTile } from './article-tile/article-tile';
 import { provideRouter } from '@angular/router';
 
@@ -44,21 +43,6 @@ describe('the views of an article', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-article-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ArticleSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading articles');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

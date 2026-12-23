@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { WebhookCard } from './webhook-card/webhook-card';
 import { WebhookLabel } from './webhook-label/webhook-label';
 import { WebhookRow } from './webhook-row/webhook-row';
-import { WebhookSkeleton } from './webhook-skeleton/webhook-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a webhook', () => {
@@ -43,21 +42,6 @@ describe('the views of a webhook', () => {
 
     // Not by its word: a date can be called "Published" as well.
     expect(document.querySelector('entity-webhook-label')).toBeNull();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(WebhookSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading webhooks');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

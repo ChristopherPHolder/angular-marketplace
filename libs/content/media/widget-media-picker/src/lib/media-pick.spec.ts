@@ -1,16 +1,16 @@
 import { EnvironmentInjector, runInInjectionContext } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { Actions } from '@marketplace/core/actions/util';
-import { MediaChoice, MediaWish } from '@marketplace/core/media/data-access';
-import { UPLOADED } from '@marketplace/core/media/testing';
 import {
   film,
   image,
   provideMediaFakes,
 } from '@marketplace/content/media/testing';
+import { Actions } from '@marketplace/core/actions/util';
+import { MediaChoice, MediaWish } from '@marketplace/core/media/data-access';
+import { UPLOADED } from '@marketplace/core/media/testing';
+import { screen, within } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { mediaPick } from './media-pick';
 
 const boat = { src: '/boat.jpg', alt: 'A boat', width: 4, height: 3 };

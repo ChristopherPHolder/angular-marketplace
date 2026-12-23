@@ -5,7 +5,6 @@ import { conversationMother } from '@marketplace/entities/conversation/testing';
 import { screen } from '@testing-library/dom';
 import { ConversationCard } from './conversation-card/conversation-card';
 import { ConversationLabel } from './conversation-label/conversation-label';
-import { ConversationSkeleton } from './conversation-skeleton/conversation-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a conversation', () => {
@@ -22,21 +21,6 @@ describe('the views of a conversation', () => {
     mount(ConversationLabel);
 
     expect(await screen.findByText('Open')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ConversationSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading conversations');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

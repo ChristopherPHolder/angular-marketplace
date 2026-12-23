@@ -1,0 +1,72 @@
+<h2>{{ 'At a glance' | text }}</h2>
+@let shown = listing();
+<dl>
+  @for (fact of details(); track fact.attribute.name) {
+    <div>
+      <dt>{{ fact.attribute.label | text }}</dt>
+      <dd>
+        <core-field
+          surface="table-cell"
+          [attribute]="fact.attribute"
+          [value]="fact.value"
+        />
+      </dd>
+    </div>
+  }
+  @if (shown.previousPrice?.amount) {
+    <div>
+      <dt>{{ 'Before' | text }}</dt>
+      <dd>{{ shown.previousPrice | money }}</dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Seller' | text }}</dt>
+    <dd>
+      <a dsLink [coreMarketLink]="'listing/sellers/' + shown.sellerId">{{
+        shown.sellerName
+      }}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Category' | text }}</dt>
+    <dd>
+      <a
+        dsLink
+        [coreMarketLink]="'discovery/categories/category/' + shown.categoryId"
+        >{{ shown.categoryName }}</a
+      >
+    </dd>
+  </div>
+  <div>
+    <dt>{{ 'Location' | text }}</dt>
+    <dd>{{ shown.location.city }}</dd>
+  </div>
+  @if (shown.quantity) {
+    <div>
+      <dt>{{ 'Available' | text }}</dt>
+      <dd>{{ shown.quantity | number }}</dd>
+    </div>
+  }
+  @if (shown.rating) {
+    <div>
+      <dt>{{ 'Rating' | text }}</dt>
+      <dd>{{ shown.rating | number }} / 5</dd>
+    </div>
+  }
+  @if (shown.endsAt) {
+    <div>
+      <dt>{{ 'Ends' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="shown.endsAt">{{ shown.endsAt | date }}</time>
+      </dd>
+    </div>
+  }
+  <div>
+    <dt>{{ 'Published' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="shown.publishedAt">{{
+        shown.publishedAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>

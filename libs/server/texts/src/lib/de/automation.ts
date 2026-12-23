@@ -9,8 +9,6 @@ export const automation: Words = {
     'Er kann 1- bis 1.000-mal pro Stunde laufen',
   'It can’t save less than nothing':
     'Weniger als nichts kann er nicht einsparen',
-  'Loading runs': 'Läufe werden geladen',
-  'Loading workflows': 'Abläufe werden geladen',
   'Publish it before you switch it on':
     'Veröffentlichen Sie ihn, bevor Sie ihn einschalten',
   'Runs so far': 'Bisherige Läufe',

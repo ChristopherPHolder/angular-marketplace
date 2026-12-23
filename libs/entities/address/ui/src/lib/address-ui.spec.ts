@@ -5,7 +5,6 @@ import { addressMother } from '@marketplace/entities/address/testing';
 import { screen } from '@testing-library/dom';
 import { AddressCard } from './address-card/address-card';
 import { AddressLabel } from './address-label/address-label';
-import { AddressSkeleton } from './address-skeleton/address-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an address', () => {
@@ -21,21 +20,6 @@ describe('the views of an address', () => {
     mount(AddressLabel, 'somewhere');
 
     expect(await screen.findByText('Comet, Eastmere')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(AddressSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading addresses');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

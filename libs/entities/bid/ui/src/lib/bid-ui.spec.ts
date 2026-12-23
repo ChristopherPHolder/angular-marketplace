@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { BidCard } from './bid-card/bid-card';
 import { BidLabel } from './bid-label/bid-label';
 import { BidRow } from './bid-row/bid-row';
-import { BidSkeleton } from './bid-skeleton/bid-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a bid', () => {
@@ -34,21 +33,6 @@ describe('the views of a bid', () => {
     mount(BidLabel);
 
     expect(await screen.findByText('Highest bid')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(BidSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading bids');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

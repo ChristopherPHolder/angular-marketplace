@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { JobApplicationCard } from './job-application-card/job-application-card';
 import { JobApplicationLabel } from './job-application-label/job-application-label';
 import { JobApplicationRow } from './job-application-row/job-application-row';
-import { JobApplicationSkeleton } from './job-application-skeleton/job-application-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of an applicant', () => {
@@ -34,21 +33,6 @@ describe('the views of an applicant', () => {
     mount(JobApplicationLabel);
 
     expect(await screen.findByText('New')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(JobApplicationSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading applicants');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

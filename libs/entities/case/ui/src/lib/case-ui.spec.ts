@@ -5,7 +5,6 @@ import { caseMother } from '@marketplace/entities/case/testing';
 import { screen } from '@testing-library/dom';
 import { CaseCard } from './case-card/case-card';
 import { CaseLabel } from './case-label/case-label';
-import { CaseSkeleton } from './case-skeleton/case-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a case', () => {
@@ -22,21 +21,6 @@ describe('the views of a case', () => {
     mount(CaseLabel);
 
     expect(await screen.findByText('New')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(CaseSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading cases');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

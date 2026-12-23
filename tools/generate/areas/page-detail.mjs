@@ -67,7 +67,8 @@ export function detailParts({ domain, page }) {
       .length > 1;
   const long = entity.fields.filter(({ kind }) => kind === 'long-text');
   const progress = isMain && hasWay(domain);
-  const hasHighlight = !isListing && !INSIDES[entity.name];
+  const hasHighlight =
+    !HAS_PARTS.includes(entity.name) && !INSIDES[entity.name];
   const at = {
     domain,
     page,
@@ -101,14 +102,33 @@ export function detailParts({ domain, page }) {
   );
   at.hasFacts = isListing || at.facts.length > 0;
   at.prefix = tag(at);
+  // Several pages show the same of these, so the entity has it.
+  at.parts = HAS_PARTS.includes(entity.name)
+    ? {
+        media: `entity-${entity.name}-pictures`,
+        facts: `entity-${entity.name}-facts`,
+        story: `entity-${entity.name}-story`,
+      }
+    : {
+        media: `${at.prefix}-media`,
+        facts: `${at.prefix}-facts`,
+        story: `${at.prefix}-story`,
+      };
   return [
     pagePart(at),
-    ...(at.media ? [mediaPart(at)] : []),
-    ...(at.hasFacts ? [factsPart(at)] : []),
-    ...(at.hasStory ? [storyPart(at)] : []),
+    ...(HAS_PARTS.includes(entity.name)
+      ? []
+      : [
+          ...(at.media ? [mediaPart(at)] : []),
+          ...(at.hasFacts ? [factsPart(at)] : []),
+          ...(at.hasStory ? [storyPart(at)] : []),
+        ]),
     specPart(at),
   ];
 }
+
+/** What their pages are made of is written by hand, in `entities/<name>/ui`. */
+const HAS_PARTS = ['guide', 'listing'];
 
 const pictureField = (entity) =>
   entity.fields.find(({ kind }) => kind === 'picture' || kind === 'pictures');
@@ -164,7 +184,7 @@ function pagePart({
   entity,
   isMain,
   name,
-  prefix,
+  parts,
   steps,
   related,
   actions,
@@ -212,7 +232,7 @@ function pagePart({
     ${
       media
         ? `<ng-template coreSlot="media" use="default">
-      <${prefix}-media [${variable}]="shown" />
+      <${parts.media} [${variable}]="shown" />
     </ng-template>`
         : ''
     }
@@ -233,7 +253,7 @@ function pagePart({
     ${
       hasStory || dates.length
         ? `<ng-template coreSlot="main"${story}>
-      ${hasStory ? `<${prefix}-story [${variable}]="shown" />` : ''}
+      ${hasStory ? `<${parts.story} [${variable}]="shown" />` : ''}
       ${
         dates.length
           ? `<section>
@@ -248,7 +268,7 @@ function pagePart({
     ${
       hasFacts
         ? `<ng-template coreSlot="${factsSlot}" use="default">
-      <${prefix}-facts [${variable}]="shown" />
+      <${parts.facts} [${variable}]="shown" />
     </ng-template>`
         : ''
     }
@@ -399,7 +419,7 @@ function headingContent({ entity, isStaff, isListing, hasHighlight }) {
   return [state, says].filter(Boolean).join('\n        ');
 }
 
-const factsPart = ({ name, domain, entity, facts, isListing, isStaff }) => {
+const factsPart = ({ name, domain, entity, facts, isStaff }) => {
   const { variable, typeName } = entity;
   const rows = facts.map((field) => factRow(entity, field, domain, 'shown'));
   return component({
@@ -410,16 +430,6 @@ const factsPart = ({ name, domain, entity, facts, isListing, isStaff }) => {
     template: `<h2>{{ 'At a glance' | text }}</h2>
 @let shown = ${variable}();
 <dl>
-  ${
-    isListing
-      ? `@for (fact of details(); track fact.attribute.name) {
-    <div>
-      <dt>{{ fact.attribute.label | text }}</dt>
-      <dd><core-field surface="table-cell" [attribute]="fact.attribute" [value]="fact.value" /></dd>
-    </div>
-  }`
-      : ''
-  }
   ${rows.join('\n')}
 </dl>`,
     styles: `:host { display: block; }
@@ -429,29 +439,13 @@ dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16r
 div { display: flex; justify-content: space-between; gap: calc(var(--space) * 4); padding-block: calc(var(--space) * 2); border-block-end: 1px solid var(--color-border); }
 dt { color: var(--color-text-muted); }
 dd { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; text-align: end; }`,
-    members: `${isListing ? '  private readonly market = inject(MarketStore);\n' : ''}  readonly ${variable} = input.required<${typeName}>();
-${optionConstants(entity, facts)}${
-      isListing
-        ? `
-  /** What the catalog of the market knows about this type of listing. */
-  protected readonly details = computed(() => {
-    const { type, attributes } = this.${variable}();
-    const known = this.market.configuration().catalog[type];
-    return known ? groupAttributes(known, attributes).flatMap((group) => group.attributes) : [];
-  });`
-        : ''
-    }`,
+    members: `  readonly ${variable} = input.required<${typeName}>();
+${optionConstants(entity, facts)}`,
   });
 };
 
-/** What is inside some of them: the text of a guide, the messages of a conversation. */
+/** What is inside some of them, such as the messages of a conversation. */
 const INSIDES = {
-  guide: `@for (section of guide().sections; track $index) {
-  <section>
-    <h2>{{ section.heading }}</h2>
-    <p>{{ section.text }}</p>
-  </section>
-}`,
   order: `<section>
   <h2>{{ 'What was ordered' | text }}</h2>
   <ul class="lines">

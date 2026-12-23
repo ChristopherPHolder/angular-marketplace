@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { MetricCard } from './metric-card/metric-card';
 import { MetricLabel } from './metric-label/metric-label';
 import { MetricRow } from './metric-row/metric-row';
-import { MetricSkeleton } from './metric-skeleton/metric-skeleton';
 import { MetricTile } from './metric-tile/metric-tile';
 import { provideRouter } from '@angular/router';
 
@@ -34,21 +33,6 @@ describe('the views of a number', () => {
     mount(MetricLabel, 'somewhere');
 
     expect(await screen.findByText('Comet')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(MetricSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading numbers');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

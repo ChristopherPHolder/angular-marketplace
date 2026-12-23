@@ -5,7 +5,6 @@ import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { screen } from '@testing-library/dom';
 import { PromotionCard } from './promotion-card/promotion-card';
 import { PromotionLabel } from './promotion-label/promotion-label';
-import { PromotionSkeleton } from './promotion-skeleton/promotion-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a promotion', () => {
@@ -22,21 +21,6 @@ describe('the views of a promotion', () => {
     mount(PromotionLabel);
 
     expect(await screen.findByText('Draft')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(PromotionSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading promotions');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

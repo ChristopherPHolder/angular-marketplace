@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { WebhookDeliveryCard } from './webhook-delivery-card/webhook-delivery-card';
 import { WebhookDeliveryLabel } from './webhook-delivery-label/webhook-delivery-label';
 import { WebhookDeliveryRow } from './webhook-delivery-row/webhook-delivery-row';
-import { WebhookDeliverySkeleton } from './webhook-delivery-skeleton/webhook-delivery-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a message', () => {
@@ -36,21 +35,6 @@ describe('the views of a message', () => {
     mount(WebhookDeliveryLabel);
 
     expect(await screen.findByText('Waiting')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(WebhookDeliverySkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading messages');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

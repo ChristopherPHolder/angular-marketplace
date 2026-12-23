@@ -6,7 +6,6 @@ import { screen } from '@testing-library/dom';
 import { ApiRequestCard } from './api-request-card/api-request-card';
 import { ApiRequestLabel } from './api-request-label/api-request-label';
 import { ApiRequestRow } from './api-request-row/api-request-row';
-import { ApiRequestSkeleton } from './api-request-skeleton/api-request-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a request', () => {
@@ -33,21 +32,6 @@ describe('the views of a request', () => {
     mount(ApiRequestLabel, 'somewhere');
 
     expect(await screen.findByText('Comet')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(ApiRequestSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading requests');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

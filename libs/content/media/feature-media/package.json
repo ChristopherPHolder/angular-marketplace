@@ -23,8 +23,8 @@
     "@marketplace/design-system/input": "0.0.1",
     "@marketplace/design-system/scroll-area": "0.0.1",
     "@marketplace/design-system/select": "0.0.1",
-    "@marketplace/entities/media-asset/model": "0.0.1",
-    "@marketplace/entities/media-asset/ui": "0.0.1"
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/media-asset/model": "0.0.1"
   },
   "sideEffects": false,
   "private": true

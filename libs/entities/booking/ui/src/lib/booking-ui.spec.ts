@@ -5,7 +5,6 @@ import { bookingMother } from '@marketplace/entities/booking/testing';
 import { screen } from '@testing-library/dom';
 import { BookingCard } from './booking-card/booking-card';
 import { BookingLabel } from './booking-label/booking-label';
-import { BookingSkeleton } from './booking-skeleton/booking-skeleton';
 import { provideRouter } from '@angular/router';
 
 describe('the views of a booking', () => {
@@ -22,21 +21,6 @@ describe('the views of a booking', () => {
     mount(BookingLabel);
 
     expect(await screen.findByText('Requested')).toBeTruthy();
-  });
-
-  it('says once that they are loading', async () => {
-    TestBed.createComponent(BookingSkeleton, {
-      bindings: [
-        inputBinding('count', () => 3),
-        inputBinding('like', () => 'row'),
-      ],
-    });
-
-    const text = await screen.findByText('Loading bookings');
-
-    expect(screen.getAllByRole('status')).toEqual([
-      text.closest('[role=status]'),
-    ]);
   });
 });
 

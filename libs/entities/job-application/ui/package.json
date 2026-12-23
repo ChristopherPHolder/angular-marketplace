@@ -9,7 +9,6 @@
     "@marketplace/design-system/card": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
     "@marketplace/design-system/rating": "0.0.1",
-    "@marketplace/design-system/skeleton": "0.0.1",
     "@marketplace/entities/job-application/model": "0.0.1"
   },
   "sideEffects": false,
