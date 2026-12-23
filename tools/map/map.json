@@ -3540,7 +3540,8 @@
           "uses": [],
           "entities": ["venue", "venue-event"],
           "util": true,
-          "needs": ["editor", "localization", "forms", "modules"]
+          "needs": ["editor", "localization", "forms", "modules"],
+          "parts": ["hall details", "hall numbers", "number field"]
         },
         {
           "name": "price-plans",
