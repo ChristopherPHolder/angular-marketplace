@@ -25,22 +25,34 @@
         }
       ]
     },
-    "@nx/angular:unit-test": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^production",
-        "{workspaceRoot}/tools/testing/setup.ts"
-      ],
-      "options": {
-        "isolate": true,
-        "setupFiles": ["tools/testing/setup.ts"]
-      }
-    },
     "@nx/angular:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
+    },
+    "test": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run",
+        "env": {
+          "TEST_PROJECT": "{projectRoot}"
+        }
+      },
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/vitest.config.mts",
+        "{workspaceRoot}/tools/testing/*.ts",
+        {
+          "externalDependencies": [
+            "vitest",
+            "vite",
+            "@push-based/vite-plugin-ngp",
+            "jsdom"
+          ]
+        }
+      ]
     }
   },
   "plugins": [
