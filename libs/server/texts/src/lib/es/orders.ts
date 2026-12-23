@@ -337,4 +337,116 @@ export const orders: Words = {
   'Tax rate': 'Tipo de impuesto',
   Currency: 'Moneda',
   'Paid on': 'Pagado el',
+  'Order {number}, with {carrier}': 'Pedido {number}, con {carrier}',
+  'Where it was': 'Dónde ha estado',
+  'The neighbours, also those across the street':
+    'Los vecinos, también los de enfrente',
+  'Behind the bins, in the shed, under the stairs':
+    'Detrás de los cubos, en el cobertizo, debajo de la escalera',
+  'Somebody you live with already took it': 'Alguien de tu casa ya lo recogió',
+  'The mailbox, for a card from the driver':
+    'El buzón, por si hay una tarjeta del repartidor',
+  'It says delivered, but it isn’t there?':
+    '¿Dice que está entregado, pero no está?',
+  'Look here first. It turns up nearly every time.':
+    'Mira primero aquí. Casi siempre aparece.',
+  'Report that it is missing': 'Avisar de que falta',
+  '{count} parcels': '{count} paquetes',
+  'What the driver reads': 'Lo que lee el repartidor',
+  'Change it': 'Cambiarlo',
+  'More deliveries': 'Más entregas',
+  'Track a delivery': 'Seguir una entrega',
+  'It hasn’t left yet': 'Todavía no ha salido',
+  'Nothing is on its way': 'No hay nada en camino',
+  'It should be with you on {day}. You can follow it as soon as the seller packed it.':
+    'Debería llegarte el {day}. Podrás seguirlo en cuanto el vendedor lo prepare.',
+  'The carrier hasn’t told us anything yet.':
+    'El transportista todavía no nos ha dicho nada.',
+  'Pick it up nearby': 'Recógelo cerca',
+  'Harlow Station': 'Estación de Harlow',
+  'Lockers, open day and night': 'Taquillas, abiertas día y noche',
+  'Tidewater Books': 'Librería Tidewater',
+  'Monday to Saturday, nine to seven': 'De lunes a sábado, de nueve a siete',
+  'Eastmere Market Hall': 'Mercado de Eastmere',
+  'Every day until nine': 'Todos los días hasta las nueve',
+  'Lower Quay Kiosk': 'Quiosco del muelle bajo',
+  'Every day, seven to eleven': 'Todos los días, de siete a once',
+  'Nobody there? Give it to {where}.': '¿No hay nadie? Déjaselo a {where}.',
+  'Nobody there? Give it to any neighbour.':
+    '¿No hay nadie? Déjaselo a cualquier vecino.',
+  'Nobody there? Put it here: {where}': '¿No hay nadie? Déjalo aquí: {where}',
+  'Nobody there? Take it to the nearest pickup point.':
+    '¿No hay nadie? Llévalo al punto de recogida más cercano.',
+  'Nobody there? Come again the next day.':
+    '¿No hay nadie? Vuelve al día siguiente.',
+  'The seller packs it': 'El vendedor lo prepara',
+  'As soon as the carrier has it, you can follow it here.':
+    'En cuanto lo tenga el transportista, podrás seguirlo aquí.',
+  'It should be here on {day}': 'Debería llegar el {day}',
+  'It travels to a depot near you now.':
+    'Ahora viaja a un almacén cerca de ti.',
+  'It comes later than planned': 'Llega más tarde de lo previsto',
+  'You don’t have to do anything. We watch it for you.':
+    'No tienes que hacer nada. Lo vigilamos por ti.',
+  'It comes today': 'Llega hoy',
+  'It is in the van. Drivers come until eight in the evening.':
+    'Está en la furgoneta. Los repartidores vienen hasta las ocho de la tarde.',
+  'It is there': 'Ya está ahí',
+  'Not with you? Look at the help below.':
+    '¿No lo tienes? Mira la ayuda de abajo.',
+  'It went back to the seller': 'Volvió al vendedor',
+  'Nobody could take it. Ask the seller to send it again.':
+    'Nadie pudo recogerlo. Pide al vendedor que lo envíe otra vez.',
+  'The carrier can’t find it': 'El transportista no lo encuentra',
+  'Tell us, and you get your money back or another one.':
+    'Avísanos y te devolvemos el dinero o te enviamos otro.',
+  'It isn’t sent any more': 'Ya no se envía',
+  'The order was cancelled before the parcel left.':
+    'El pedido se canceló antes de que saliera el paquete.',
+  'It should have been here on {day}': 'Debería haber llegado el {day}',
+  'Nobody told us why. If it isn’t here tomorrow, report it.':
+    'Nadie nos ha dicho por qué. Si mañana no está, avísanos.',
+  'It is on its way': 'Está en camino',
+  'Delivery preferences': 'Preferencias de entrega',
+  'The seller packs it now.': 'El vendedor lo está preparando.',
+  'It is on its way to a depot near you.':
+    'Va de camino a un almacén cerca de ti.',
+  'It takes a little longer. We watch it for you.':
+    'Tarda un poco más. Lo vigilamos por ti.',
+  'It is in the van. It comes before eight tonight.':
+    'Está en la furgoneta. Llega hoy antes de las ocho.',
+  'It is with you, or with a neighbour.': 'Está contigo o con un vecino.',
+  'Nobody was there, so it went back. Write to the seller.':
+    'No había nadie, así que volvió. Escribe al vendedor.',
+  'We can’t find it. Your money is on its way back.':
+    'No lo encontramos. Tu dinero va de vuelta.',
+  'Follow it': 'Seguirlo',
+  Expected: 'Previsto',
+  'We couldn’t load the deliveries': 'No hemos podido cargar las entregas',
+  'Your next parcel': 'Tu próximo paquete',
+  'They go on the label of everything you order from now on.':
+    'Aparecen en la etiqueta de todo lo que pidas a partir de ahora.',
+  'Say where the driver should put it': 'Di dónde debe dejarlo el repartidor',
+  'A neighbour': 'Un vecino',
+  'You find a card with their name.': 'Encontrarás una tarjeta con su nombre.',
+  'Which neighbour? Leave it empty for any.':
+    '¿Qué vecino? Déjalo vacío si te da igual.',
+  'A safe place': 'Un lugar seguro',
+  'It counts as delivered once it lies there.':
+    'Cuenta como entregado en cuanto está allí.',
+  'Where is it?': '¿Dónde está?',
+  'A pickup point': 'Un punto de recogida',
+  'It waits there for seven days.': 'Espera allí siete días.',
+  Nobody: 'Nadie',
+  'The driver tries again on the next day, twice.':
+    'El repartidor lo intenta los dos días siguientes.',
+  'When is somebody at home?': '¿Cuándo hay alguien en casa?',
+  'Leave it with': 'Dejarlo con',
+  'The shop around the corner': 'La tienda de la esquina',
+  'Ring the bell': 'Llama al timbre',
+  'Best day': 'Mejor día',
+  Weekdays: 'Entre semana',
+  Saturday: 'Sábado',
+  'Any day': 'Cualquier día',
+  'Not before': 'No antes de',
 };

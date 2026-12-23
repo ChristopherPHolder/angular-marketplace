@@ -346,4 +346,121 @@ export const orders: Words = {
   'Tax rate': 'Steuersatz',
   Currency: 'Währung',
   'Paid on': 'Bezahlt am',
+  'Order {number}, with {carrier}': 'Bestellung {number}, mit {carrier}',
+  'Where it was': 'Wo es war',
+  'The neighbours, also those across the street':
+    'Bei den Nachbarn, auch gegenüber',
+  'Behind the bins, in the shed, under the stairs':
+    'Hinter den Tonnen, im Schuppen, unter der Treppe',
+  'Somebody you live with already took it':
+    'Jemand aus dem Haushalt hat es schon angenommen',
+  'The mailbox, for a card from the driver':
+    'Im Briefkasten: Liegt dort eine Karte des Fahrers?',
+  'It says delivered, but it isn’t there?':
+    'Es gilt als zugestellt, ist aber nicht da?',
+  'Look here first. It turns up nearly every time.':
+    'Sehen Sie zuerst hier nach. Fast immer taucht es auf.',
+  'Report that it is missing': 'Melden, dass es fehlt',
+  '{count} parcels': '{count} Pakete',
+  'What the driver reads': 'Das liest der Fahrer',
+  'Change it': 'Ändern',
+  'More deliveries': 'Weitere Lieferungen',
+  'Track a delivery': 'Lieferung verfolgen',
+  'It hasn’t left yet': 'Es ist noch nicht unterwegs',
+  'Nothing is on its way': 'Nichts ist unterwegs',
+  'It should be with you on {day}. You can follow it as soon as the seller packed it.':
+    'Es soll am {day} bei Ihnen sein. Sie können es verfolgen, sobald es gepackt ist.',
+  'The carrier hasn’t told us anything yet.':
+    'Der Paketdienst hat noch nichts gemeldet.',
+  'Pick it up nearby': 'In der Nähe abholen',
+  'Harlow Station': 'Bahnhof Harlow',
+  'Lockers, open day and night': 'Schließfächer, Tag und Nacht offen',
+  'Tidewater Books': 'Buchhandlung Tidewater',
+  'Monday to Saturday, nine to seven':
+    'Montag bis Samstag, neun bis neunzehn Uhr',
+  'Eastmere Market Hall': 'Markthalle Eastmere',
+  'Every day until nine': 'Täglich bis einundzwanzig Uhr',
+  'Lower Quay Kiosk': 'Kiosk am unteren Kai',
+  'Every day, seven to eleven': 'Täglich, sieben bis dreiundzwanzig Uhr',
+  'Nobody there? Give it to {where}.': 'Niemand da? Bitte bei {where} abgeben.',
+  'Nobody there? Give it to any neighbour.':
+    'Niemand da? Bitte bei irgendeinem Nachbarn abgeben.',
+  'Nobody there? Put it here: {where}':
+    'Niemand da? Bitte hier ablegen: {where}',
+  'Nobody there? Take it to the nearest pickup point.':
+    'Niemand da? Bitte zur nächsten Abholstelle bringen.',
+  'Nobody there? Come again the next day.':
+    'Niemand da? Bitte am nächsten Tag wiederkommen.',
+  'The seller packs it': 'Es wird gepackt',
+  'As soon as the carrier has it, you can follow it here.':
+    'Sobald der Paketdienst es hat, können Sie es hier verfolgen.',
+  'It should be here on {day}': 'Es soll am {day} da sein',
+  'It travels to a depot near you now.':
+    'Es fährt jetzt zu einem Depot in Ihrer Nähe.',
+  'It comes later than planned': 'Es kommt später als geplant',
+  'You don’t have to do anything. We watch it for you.':
+    'Sie müssen nichts tun. Wir behalten es im Blick.',
+  'It comes today': 'Es kommt heute',
+  'It is in the van. Drivers come until eight in the evening.':
+    'Es ist im Lieferwagen. Die Fahrer kommen bis zwanzig Uhr.',
+  'It is there': 'Es ist da',
+  'Not with you? Look at the help below.':
+    'Nicht bei Ihnen? Unten finden Sie Hilfe.',
+  'It went back to the seller': 'Es ging an den Verkäufer zurück',
+  'Nobody could take it. Ask the seller to send it again.':
+    'Niemand konnte es annehmen. Bitten Sie darum, es noch einmal zu schicken.',
+  'The carrier can’t find it': 'Der Paketdienst findet es nicht',
+  'Tell us, and you get your money back or another one.':
+    'Sagen Sie uns Bescheid, dann bekommen Sie Ihr Geld zurück oder Ersatz.',
+  'It isn’t sent any more': 'Es wird nicht mehr verschickt',
+  'The order was cancelled before the parcel left.':
+    'Die Bestellung wurde storniert, bevor das Paket unterwegs war.',
+  'It should have been here on {day}': 'Es sollte am {day} da sein',
+  'Nobody told us why. If it isn’t here tomorrow, report it.':
+    'Den Grund kennen wir nicht. Ist es morgen nicht da, melden Sie es bitte.',
+  'It is on its way': 'Es ist unterwegs',
+  'Delivery preferences': 'Lieferwünsche',
+  'The seller packs it now.': 'Es wird gerade gepackt.',
+  'It is on its way to a depot near you.':
+    'Es ist auf dem Weg zu einem Depot in Ihrer Nähe.',
+  'It takes a little longer. We watch it for you.':
+    'Es dauert etwas länger. Wir behalten es im Blick.',
+  'It is in the van. It comes before eight tonight.':
+    'Es ist im Lieferwagen und kommt heute vor zwanzig Uhr.',
+  'It is with you, or with a neighbour.': 'Es ist bei Ihnen oder bei Nachbarn.',
+  'Nobody was there, so it went back. Write to the seller.':
+    'Niemand war da, deshalb ging es zurück. Schreiben Sie dem Verkäufer.',
+  'We can’t find it. Your money is on its way back.':
+    'Wir finden es nicht. Ihr Geld ist auf dem Rückweg.',
+  'Follow it': 'Verfolgen',
+  Expected: 'Erwartet',
+  'We couldn’t load the deliveries':
+    'Die Lieferungen konnten nicht geladen werden',
+  'Your next parcel': 'Ihr nächstes Paket',
+  'They go on the label of everything you order from now on.':
+    'Sie stehen ab jetzt auf dem Etikett von allem, was Sie bestellen.',
+  'Say where the driver should put it':
+    'Sagen Sie, wo der Fahrer es ablegen soll',
+  'A neighbour': 'Nachbarn',
+  'You find a card with their name.': 'Sie finden eine Karte mit dem Namen.',
+  'Which neighbour? Leave it empty for any.':
+    'Wer genau? Leer lassen, wenn es egal ist.',
+  'A safe place': 'Ein sicherer Ort',
+  'It counts as delivered once it lies there.':
+    'Es gilt als zugestellt, sobald es dort liegt.',
+  'Where is it?': 'Wo ist das?',
+  'A pickup point': 'Eine Abholstelle',
+  'It waits there for seven days.': 'Dort liegt es sieben Tage.',
+  Nobody: 'Niemand',
+  'The driver tries again on the next day, twice.':
+    'Der Fahrer versucht es an den nächsten zwei Tagen wieder.',
+  'When is somebody at home?': 'Wann ist jemand zu Hause?',
+  'Leave it with': 'Abgeben bei',
+  'The shop around the corner': 'Der Laden um die Ecke',
+  'Ring the bell': 'Bitte klingeln',
+  'Best day': 'Bester Tag',
+  Weekdays: 'Werktags',
+  Saturday: 'Samstag',
+  'Any day': 'Jeder Tag',
+  'Not before': 'Nicht vor',
 };
