@@ -81,6 +81,8 @@ export const content: Words = {
   'It can only be removed when nothing shows it anymore.':
     'Solo se puede borrar cuando ya nada lo muestra.',
   'It can’t close before it opens': 'No puede cerrar antes de abrir',
+  'It has no picture for cards and for sharing':
+    'Le falta una imagen para tarjetas y para compartir',
   'It needs a subject': 'Necesita un asunto',
   'It needs a title': 'Necesita un título',
   'JPEG: works everywhere': 'JPEG: funciona en todas partes',
@@ -117,7 +119,10 @@ export const content: Words = {
   'Name of column {column}': 'Nombre de la columna {column}',
   'No article shows it.': 'Ningún artículo lo muestra.',
   'No description': 'Sin descripción',
+  'No files here': 'Aquí no hay archivos',
   'Nobody has read this yet': 'Nadie lo ha leído todavía',
+  'Nothing changes for anybody until you save.':
+    'Nada cambia para nadie hasta que guardes.',
   'Nothing in it yet': 'Todavía no hay nada',
   'Nothing is called that': 'Nada se llama así',
   'On a card': 'En una tarjeta',
@@ -182,6 +187,8 @@ export const content: Words = {
   'The address can only have small letters, numbers and dashes':
     'La dirección solo admite minúsculas, números y guiones',
   'The color of the market': 'El color del mercado',
+  'The file stays as it is. People only see the part you choose.':
+    'El archivo se queda como está. Solo se ve la parte que elijas.',
   'The picture': 'La imagen',
   'There is nothing in it yet': 'Todavía no tiene nada',
   'This film can’t be played here. Its file may be gone.':
@@ -200,6 +207,8 @@ export const content: Words = {
   'Use these ({count})': 'Usar estas ({count})',
   'Use this moment as its picture': 'Usar este momento como imagen',
   Warmth: 'Calidez',
+  'We couldn’t load the files': 'No hemos podido cargar los archivos',
+  'We couldn’t load the picture': 'No hemos podido cargar la imagen',
   'WebP: small, for the web': 'WebP: pequeño, para la web',
   'What a file shows, and who uses it.':
     'Qué muestra un archivo y quién lo usa.',

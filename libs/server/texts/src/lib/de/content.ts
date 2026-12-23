@@ -80,6 +80,8 @@ export const content: Words = {
   'It can only be removed when nothing shows it anymore.':
     'Sie lässt sich erst löschen, wenn nichts sie mehr zeigt.',
   'It can’t close before it opens': 'Es kann nicht enden, bevor es beginnt',
+  'It has no picture for cards and for sharing':
+    'Es fehlt ein Bild für Karten und zum Teilen',
   'It needs a subject': 'Es braucht einen Betreff',
   'It needs a title': 'Es braucht einen Titel',
   'JPEG: works everywhere': 'JPEG: geht überall',
@@ -116,7 +118,10 @@ export const content: Words = {
   'Name of column {column}': 'Name von Spalte {column}',
   'No article shows it.': 'Kein Artikel zeigt sie.',
   'No description': 'Keine Beschreibung',
+  'No files here': 'Hier sind keine Dateien',
   'Nobody has read this yet': 'Das hat noch niemand gelesen',
+  'Nothing changes for anybody until you save.':
+    'Bis Sie speichern, ändert sich für niemanden etwas.',
   'Nothing in it yet': 'Noch nichts drin',
   'Nothing is called that': 'So heißt nichts',
   'On a card': 'Auf einer Karte',
@@ -181,6 +186,8 @@ export const content: Words = {
   'The address can only have small letters, numbers and dashes':
     'In der Adresse gehen nur Kleinbuchstaben, Ziffern und Bindestriche',
   'The color of the market': 'Die Farbe des Marktplatzes',
+  'The file stays as it is. People only see the part you choose.':
+    'Die Datei bleibt, wie sie ist. Zu sehen ist nur der Teil, den Sie wählen.',
   'The picture': 'Das Bild',
   'There is nothing in it yet': 'Da ist noch nichts drin',
   'This film can’t be played here. Its file may be gone.':
@@ -199,6 +206,8 @@ export const content: Words = {
   'Use these ({count})': 'Diese verwenden ({count})',
   'Use this moment as its picture': 'Diesen Moment als Bild verwenden',
   Warmth: 'Wärme',
+  'We couldn’t load the files': 'Wir konnten die Dateien nicht laden',
+  'We couldn’t load the picture': 'Wir konnten das Bild nicht laden',
   'WebP: small, for the web': 'WebP: klein, für das Web',
   'What a file shows, and who uses it.':
     'Was eine Datei zeigt und wer sie verwendet.',
