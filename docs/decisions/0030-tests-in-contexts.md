@@ -8,7 +8,7 @@ Every test file got a process of its own, with a new jsdom and a new Angular. Fo
 
 ## Decision
 
-[`vitest.config.mts`](../../vitest.config.mts) runs the tests with Vitest's `vmForks`: a process stays, and each file gets a context of its own in it. Files still can't see what another one left behind.
+[`vitest.config.mts`](../../vitest.config.mts) runs the tests with Vitest's `vmForks`: a process stays, and each file gets a context of its own in it. Files still can't see what another one left on `window`, in the document or in `localStorage`. What a test changes on Node's `process` does stay for the files after it.
 
 On CI, for the design system, account and purchase, the middle of 5 runs:
 
