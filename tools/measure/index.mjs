@@ -40,7 +40,7 @@ const wanted = args.filter((arg) => !arg.startsWith('--'));
 
 /** What one edit reaches, from almost nothing to almost everything. */
 const EDITS = {
-  'the app': 'apps/marketplace/src/app/start/start-page/start-page.ts',
+  'the app': 'apps/marketplace/src/app/app.ts',
   'one domain':
     'libs/listing/questions/ui/src/lib/questions-digest/questions-digest.ts',
   'an entity': 'libs/entities/listing/ui/src/lib/listing-card/listing-card.ts',
@@ -50,9 +50,9 @@ const EDITS = {
 /** Edits that show up in the HTML of the start page. */
 const VISIBLE_EDITS = {
   'the app': {
-    file: 'apps/marketplace/src/app/start/start-page/start-page.html',
-    before: '<header>',
-    after: (mark) => `<header data-measured="${mark}">`,
+    file: 'apps/marketplace/src/app/app.ts',
+    before: '<router-outlet />',
+    after: (mark) => `<i data-measured="${mark}"></i><router-outlet />`,
   },
   'a library': {
     file: 'libs/design-system/icon/src/lib/icon/icon.ts',
