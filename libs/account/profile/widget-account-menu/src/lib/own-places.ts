@@ -24,12 +24,14 @@ const openPlace = (label: string, path: string): OwnPlace => ({
   isForAll: true,
 });
 
-/** Where people look for what is theirs, whichever area it comes from. */
+/**
+ * Where people look for what is theirs, whichever area it comes from. A test of
+ * the app opens each of them: a page joins once it is there.
+ */
 export const OWN_PLACES: readonly OwnSection[] = [
   {
     label: 'Buying',
     places: [
-      place('My purchases', 'orders/overview'),
       place('Orders', 'orders/history'),
       place('Returns', 'orders/returns'),
       place('Invoices', 'orders/invoices'),
@@ -37,20 +39,10 @@ export const OWN_PLACES: readonly OwnSection[] = [
     ],
   },
   {
-    label: 'Talking',
-    places: [
-      place('Messages', 'communication/messages'),
-      place('Notifications', 'communication/inbox'),
-      place('My cases', 'communication/cases/my-cases'),
-    ],
-  },
-  {
     label: 'About me',
     places: [
       place('Profile', 'account/profile'),
       place('Addresses', 'account/addresses'),
-      place('Identity check', 'account/verification'),
-      place('Company', 'account/organizations'),
     ],
   },
   {
@@ -58,7 +50,6 @@ export const OWN_PLACES: readonly OwnSection[] = [
     places: [
       place('Membership', 'account/loyalty'),
       place('Rewards', 'account/loyalty/rewards'),
-      place('Invite friends', 'account/referrals'),
     ],
   },
   {

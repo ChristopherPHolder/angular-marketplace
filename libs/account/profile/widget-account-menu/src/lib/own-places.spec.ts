@@ -2,12 +2,14 @@ import { ownPlaceAt, ownSections } from './own-places';
 
 describe(ownSections, () => {
   it('leaves out what a market does without', () => {
-    const points = ownSections((module) => module !== 'account/loyalty').find(
-      ({ label }) => label === 'Points',
+    const buying = ownSections((module) => module !== 'orders/returns').find(
+      ({ label }) => label === 'Buying',
     );
 
-    expect(points?.places.map(({ label }) => label)).toEqual([
-      'Invite friends',
+    expect(buying?.places.map(({ label }) => label)).toEqual([
+      'Orders',
+      'Invoices',
+      'Favourites',
     ]);
   });
 

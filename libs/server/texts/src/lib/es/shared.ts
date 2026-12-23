@@ -1031,7 +1031,6 @@ export const shared: Words = {
   'Taken today': 'Ocupado hoy',
   Takes: 'Tarda',
   'Takes two people to carry': 'Hacen falta dos personas para cargarlo',
-  Talking: 'Conversar',
   Target: 'Objetivo',
   Tax: 'Impuestos',
   'Tax included': 'Impuestos incluidos',
