@@ -5,11 +5,7 @@
     "@angular/core": "^22.3.0",
     "@marketplace/core/localization/ui": "0.0.1",
     "@marketplace/core/navigation/ui": "0.0.1",
-    "@marketplace/core/processes/ui": "0.0.1",
     "@marketplace/design-system/icon": "0.0.1",
-    "@marketplace/design-system/segmented-control": "0.0.1",
-    "@marketplace/entities/order/model": "0.0.1",
-    "@marketplace/entities/order/ui": "0.0.1",
     "@marketplace/orders/overview/util": "0.0.1"
   },
   "sideEffects": false,
