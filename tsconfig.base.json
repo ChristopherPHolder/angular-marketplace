@@ -497,9 +497,6 @@
       "@marketplace/core/session/util": [
         "./libs/core/session/util/src/index.ts"
       ],
-      "@marketplace/core/sources/data-access": [
-        "./libs/core/sources/data-access/src/index.ts"
-      ],
       "@marketplace/core/sources/testing": [
         "./libs/core/sources/testing/src/index.ts"
       ],
@@ -3052,13 +3049,20 @@
       "@marketplace/selling/sales/testing": [
         "./libs/selling/sales/testing/src/index.ts"
       ],
+      "@marketplace/server/domains": ["./libs/server/domains/src/index.ts"],
+      "@marketplace/server/entities": ["./libs/server/entities/src/index.ts"],
       "@marketplace/server/http": ["./libs/server/http/src/index.ts"],
       "@marketplace/server/kinds": ["./libs/server/kinds/src/index.ts"],
       "@marketplace/server/markets": ["./libs/server/markets/src/index.ts"],
+      "@marketplace/server/open-market": [
+        "./libs/server/open-market/src/index.ts"
+      ],
       "@marketplace/server/plugins": ["./libs/server/plugins/src/index.ts"],
       "@marketplace/server/session": ["./libs/server/session/src/index.ts"],
+      "@marketplace/server/sources": ["./libs/server/sources/src/index.ts"],
       "@marketplace/server/testing": ["./libs/server/testing/src/index.ts"],
       "@marketplace/server/texts": ["./libs/server/texts/src/index.ts"],
+      "@marketplace/server/versions": ["./libs/server/versions/src/index.ts"],
       "@marketplace/services/finance/data-access": [
         "./libs/services/finance/data-access/src/index.ts"
       ],
