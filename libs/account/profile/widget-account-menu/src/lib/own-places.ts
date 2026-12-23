@@ -8,7 +8,7 @@ export interface OwnPlace extends MenuPlace {
   readonly isForAll?: boolean;
 }
 
-interface OwnSection extends MenuSection {
+export interface OwnSection extends MenuSection {
   readonly label: string;
   readonly places: readonly OwnPlace[];
 }
