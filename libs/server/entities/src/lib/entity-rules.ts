@@ -88,6 +88,7 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.people.manage'],
     look: [
       'operations.people.view',
+      'operations.fraud.view',
       'operations.roles.view',
       'operations.verification-queue.view',
       'operations.support-access.view',
