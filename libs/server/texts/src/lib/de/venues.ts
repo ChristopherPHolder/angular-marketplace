@@ -153,7 +153,7 @@ export const venues: Words = {
   Seated: 'Sitzplätze',
   'Seating plan': 'Saalplan',
   'Seating plan editor': 'Saalplan bearbeiten',
-  Seats: 'Plätze',
+  Seats: 'Sitze',
   'Seats count': 'Plätze zählen',
   'Seats in row {row}': 'Plätze in Reihe {row}',
   'Seats to mark': 'Plätze zum Markieren',
