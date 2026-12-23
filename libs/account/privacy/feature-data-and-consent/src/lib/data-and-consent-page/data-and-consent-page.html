@@ -1,0 +1,70 @@
+<core-page-layout page="account/privacy/data-and-consent">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Data and consent"
+      intro="What we do with your data, how long we keep it, and what you decide."
+    />
+    <core-page-sections>
+      <core-page-section name="visit" heading="What we may use your visit for">
+        @if (consent.browserRefuses && !consent.answer()) {
+          <ds-alert>{{
+            'Your browser asks us not to follow you, and we don’t. You can still allow something here.'
+              | text
+          }}</ds-alert>
+        }
+        <account-purpose-choices
+          [purposes]="consent.purposes()"
+          [allowed]="allowed()"
+          (allowedChange)="choose($event)"
+        />
+        <p class="note" role="status">
+          @if (consent.answer(); as answer) {
+            {{ 'You decided this on' | text }} {{ answer.at | date }}.
+          } @else {
+            {{ 'You haven’t decided yet.' | text }}
+          }
+          {{ 'It counts for this browser.' | text }}
+        </p>
+      </core-page-section>
+      <core-page-section name="kept" heading="What we keep, and for how long">
+        <account-what-we-keep />
+      </core-page-section>
+      <core-page-section name="yours" heading="Your data belongs to you">
+        <ul class="doors">
+          <li>
+            <a dsLink coreMarketLink="account/privacy/download-my-data">{{
+              'Download my data' | text
+            }}</a>
+            <p>
+              {{
+                'Everything we know about you, as files for you or another program.'
+                  | text
+              }}
+            </p>
+          </li>
+          <li>
+            <a dsLink coreMarketLink="account/preferences">{{
+              'Decide what we write to you' | text
+            }}</a>
+            <p>
+              {{ 'About what, where and at which times.' | text }}
+            </p>
+          </li>
+          <li>
+            <a dsLink coreMarketLink="account/privacy/delete-account">{{
+              'Delete my account' | text
+            }}</a>
+            <p>
+              {{ 'You have thirty days to change your mind.' | text }}
+            </p>
+          </li>
+        </ul>
+        @if (!isSignedIn()) {
+          <p class="note">
+            {{ 'You have to sign in for these, so nobody else can.' | text }}
+          </p>
+        }
+      </core-page-section>
+    </core-page-sections>
+  </ng-template>
+</core-page-layout>

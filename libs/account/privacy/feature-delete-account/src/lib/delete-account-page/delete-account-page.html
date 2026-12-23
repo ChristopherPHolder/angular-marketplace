@@ -1,0 +1,88 @@
+<core-page-layout page="account/privacy/delete-account">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Delete my account" />
+    @if (state.hasValue()) {
+      @let known = state.value();
+      @if (working.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (closing(); as closing) {
+        <ds-alert tone="warning" role="status">
+          {{ 'Your account closes on' | text }}
+          <strong>{{ closing.closesAt | date }}</strong
+          >.
+          {{ 'Until then everything stays as it is.' | text }}
+        </ds-alert>
+        <button
+          dsButton
+          type="button"
+          [loading]="working.isBusy()"
+          (click)="keep()"
+        >
+          {{ 'Keep my account' | text }}
+        </button>
+      } @else if (known?.open?.length) {
+        <section>
+          <h2>{{ 'Something is still open' | text }}</h2>
+          <p>
+            {{
+              'Others are waiting for you, or you for them. Finish these first, then come back.'
+                | text
+            }}
+          </p>
+          <account-unfinished-list [open]="known?.open ?? []" />
+        </section>
+      } @else {
+        <section>
+          <h2>{{ 'What goes' | text }}</h2>
+          <ul>
+            <li>{{ 'Your profile, addresses and saved things' | text }}</li>
+            <li>{{ 'Your points and vouchers' | text }}</li>
+            <li>
+              {{
+                'Your conversations. The others keep their side of them.' | text
+              }}
+            </li>
+            <li>
+              {{
+                'Your reviews stay, without your name. Invoices stay as long as the law says.'
+                  | text
+              }}
+            </li>
+          </ul>
+          <p>
+            {{ 'Maybe one of these is enough:' | text }}
+            <a dsLink coreMarketLink="account/preferences">{{
+              'fewer messages' | text
+            }}</a
+            >,
+            <a dsLink coreMarketLink="account/privacy/download-my-data">{{
+              'a copy of your data' | text
+            }}</a>
+          </p>
+        </section>
+        @if (gate.isOpen()) {
+          <core-schema-form
+            [schema]="schema"
+            submitLabel="Delete my account"
+            busyLabel="One moment…"
+            [busy]="working.isBusy()"
+            (submitted)="close($event)"
+          />
+        } @else {
+          <account-confirm-first
+            message="Only you can do this, so we ask for your password first."
+            (asked)="gate.ask()"
+          />
+        }
+      }
+    } @else if (state.error()) {
+      <core-error-message
+        message="We couldn’t look up your account"
+        (retry)="state.reload()"
+      />
+    } @else {
+      <ds-loading-state like="form" [count]="3" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

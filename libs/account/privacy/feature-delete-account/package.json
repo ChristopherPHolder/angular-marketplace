@@ -1,0 +1,26 @@
+{
+  "name": "@marketplace/account/privacy/feature-delete-account",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/account/access/data-access": "0.0.1",
+    "@marketplace/account/access/ui": "0.0.1",
+    "@marketplace/account/privacy/data-access": "0.0.1",
+    "@marketplace/account/privacy/util": "0.0.1",
+    "@marketplace/core/api/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/forms/ui": "0.0.1",
+    "@marketplace/core/forms/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/link": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

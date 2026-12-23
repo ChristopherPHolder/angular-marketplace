@@ -1,0 +1,79 @@
+<core-page-layout page="account/privacy/download-my-data">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Download my data"
+      intro="Everything we know about you. Keep it, look at it, or take it somewhere else."
+    />
+    @if (counts.hasValue()) {
+      <core-with-summary>
+        <fieldset [disabled]="collecting.isBusy()">
+          <legend>{{ 'What you want to have' | text }}</legend>
+          @for (one of kinds(); track one.kind) {
+            <ds-checkbox
+              [checked]="chosen().includes(one.kind)"
+              [hint]="one.help ? (one.help | text) : ''"
+              (checkedChange)="choose(one.kind, $event)"
+              >{{ one.label | text }}
+              <span class="count">{{ one.count | number }}</span></ds-checkbox
+            >
+          }
+        </fieldset>
+        <div slot="summary" class="start">
+          <ds-radio
+            [(value)]="format"
+            [label]="'As' | text"
+            [disabled]="collecting.isBusy()"
+          >
+            <ds-radio-option
+              value="json"
+              [description]="'JSON, all of it together' | text"
+              >{{ 'One file for other programs' | text }}</ds-radio-option
+            >
+            <ds-radio-option
+              value="csv"
+              [description]="'CSV, one file for each kind' | text"
+              >{{ 'Tables for a spreadsheet' | text }}</ds-radio-option
+            >
+          </ds-radio>
+          <button
+            dsButton
+            type="button"
+            [disabled]="!chosen().length"
+            [loading]="collecting.isBusy()"
+            (click)="start()"
+          >
+            {{ 'Download' | text }}
+          </button>
+          @if (collecting.isBusy()) {
+            <ds-progress
+              [value]="done()"
+              [max]="chosen().length"
+              [label]="'Collecting your data' | text"
+              [valueText]="
+                '{done} of {all}' | text: { done: done(), all: chosen().length }
+              "
+            />
+          }
+          <div role="status">
+            @if (isSaved()) {
+              <ds-alert tone="success">{{
+                'It is with your downloads. Anybody who can open the file can read it, so keep it safe.'
+                  | text
+              }}</ds-alert>
+            }
+          </div>
+          @if (collecting.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        </div>
+      </core-with-summary>
+    } @else if (counts.error()) {
+      <core-error-message
+        message="We couldn’t look up your data"
+        (retry)="counts.reload()"
+      />
+    } @else {
+      <ds-loading-state like="list" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>
