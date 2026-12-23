@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 49 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 50 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 34 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -54,7 +54,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`product`](#product)                                       | For everyone         |      25 |      31 |      89 |       150 |        261 |
 | [`content`](#content)                                       | Running the company  |      10 |      26 |       6 |        65 |        121 |
 | [`marketing`](#marketing)                                   | Running the company  |       8 |      22 |       5 |        51 |         99 |
-| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      13 |        49 |         91 |
+| [`company-site`](#company-site)                             | For everyone         |       7 |      19 |      17 |        50 |         83 |
 | [`developers`](#developers)                                 | Running the platform |       8 |      19 |       5 |        48 |         84 |
 | [`automation`](#automation)                                 | Running the company  |       6 |      14 |       4 |        42 |         69 |
 | [`venues`](#venues)                                         | Running the company  |       8 |      18 |       3 |        50 |         92 |
@@ -62,8 +62,8 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`analytics`](#analytics)                                   | Running a market     |      11 |      16 |      12 |        52 |         40 |
 | [`operations`](#operations)                                 | Running a market     |      14 |      27 |       7 |        80 |        124 |
 | [`platform`](#platform)                                     | Running the platform |       6 |      10 |       6 |        34 |         46 |
-| [Entities](connections.md#entities)                         |                      |      53 |         |         |       263 |        207 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       114 |            |
+| [Entities](connections.md#entities)                         |                      |      54 |         |         |       268 |        211 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |      16 |         |         |       115 |            |
 | [Core](core.md)                                             |                      |      37 |         |         |       123 |        122 |
 | [Fields](components.md#fields)                              |                      |      34 |         |         |        34 |        238 |
 | [Layouts](layouts.md)                                       |                      |       8 |         |         |        61 |        122 |
@@ -71,21 +71,21 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |         |         |         |        93 |        279 |
 | Toolkit                                                     |                      |         |         |         |        13 |            |
 | Server                                                      |                      |         |         |         |        27 |            |
-| **Total**                                                   |                      | **410** | **471** | **414** | **2,389** |  **3,533** |
+| **Total**                                                   |                      | **411** | **471** | **418** | **2,396** |  **3,529** |
 
-These libraries import each other 30,483 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
+These libraries import each other 30,549 times, before counting the design system and toolkit. [Decision 13](decisions/0013-size.md) explains the target, and [Components](components.md) how the last column is counted.
 
 | Type          | Libraries | Holds                                                                            |
 | ------------- | --------: | -------------------------------------------------------------------------------- |
-| `feature`     |       448 | A page opened by a route, or a few that always change together                   |
-| `widget`      |       414 | A self-contained piece that a layout can place on any page                       |
-| `ui`          |       313 | Presentational components                                                        |
-| `data-access` |       322 | State and API calls                                                              |
-| `testing`     |       316 | Fakes and sample data for the tests of other libraries                           |
+| `feature`     |       445 | A page opened by a route, or a few that always change together                   |
+| `widget`      |       418 | A self-contained piece that a layout can place on any page                       |
+| `ui`          |       314 | Presentational components                                                        |
+| `data-access` |       323 | State and API calls                                                              |
+| `testing`     |       317 | Fakes and sample data for the tests of other libraries                           |
 | `shell`       |       238 | A domain's routes                                                                |
-| `util`        |       140 | Types and plain functions                                                        |
-| `server`      |       140 | Runs on the server only: its own parts, what an area does there, and the sources |
-| `contract`    |        58 | What the app needs from a source, as an interface                                |
+| `util`        |       141 | Types and plain functions                                                        |
+| `server`      |       141 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`    |        59 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 
@@ -810,7 +810,7 @@ flowchart LR
   company-site_about_pages --- company-site_about_widgets["principles<br/>where the money goes<br/>milestones<br/>leadership team<br/>who decides what"]:::widgets
   company-site --- company-site_press["<b>press</b>"]
   company-site_press --- company-site_press_pages["press room<br/>press release<br/>press pictures"]:::pages
-  company-site_press_pages --- company-site_press_widgets["latest press releases"]:::widgets
+  company-site_press_pages --- company-site_press_widgets["latest press releases<br/>press releases<br/>press release text<br/>press pictures<br/>press contact"]:::widgets
   company-site --- company-site_careers["<b>careers</b>"]
   company-site_careers --- company-site_careers_pages["open jobs<br/>job<br/>apply<br/>life at the company"]:::pages
   company-site_careers_pages --- company-site_careers_widgets["jobs near you"]:::widgets

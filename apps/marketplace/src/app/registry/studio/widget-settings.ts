@@ -233,6 +233,26 @@ export const widgetSettings: Readonly<
     import('@marketplace/company-site/about/widget-who-decides-what').then(
       (m) => m.whoDecidesWhatSettings,
     ),
+  'company-site/press/latest-press-releases': () =>
+    import('@marketplace/company-site/press/widget-latest-press-releases').then(
+      (m) => m.latestPressReleasesSettings,
+    ),
+  'company-site/press/press-releases': () =>
+    import('@marketplace/company-site/press/widget-press-releases').then(
+      (m) => m.pressReleasesSettings,
+    ),
+  'company-site/press/press-release-text': () =>
+    import('@marketplace/company-site/press/widget-press-release-text').then(
+      (m) => m.pressReleaseTextSettings,
+    ),
+  'company-site/press/press-pictures': () =>
+    import('@marketplace/company-site/press/widget-press-pictures').then(
+      (m) => m.pressPicturesSettings,
+    ),
+  'company-site/press/press-contact': () =>
+    import('@marketplace/company-site/press/widget-press-contact').then(
+      (m) => m.pressContactSettings,
+    ),
   'studio/themes/theme-preview': () =>
     import('@marketplace/studio/themes/widget-theme-preview').then(
       (m) => m.themePreviewSettings,

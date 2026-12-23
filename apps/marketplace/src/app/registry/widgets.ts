@@ -239,6 +239,13 @@ export const widgets: readonly WidgetDefinition[] = [
         'leadership-team',
         'who-decides-what',
       ],
+      press: [
+        'latest-press-releases',
+        'press-releases',
+        'press-release-text',
+        'press-pictures',
+        'press-contact',
+      ],
     },
     () => import('./widgets/company-site').then((m) => m.loads),
   ),
