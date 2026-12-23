@@ -33,7 +33,7 @@ export const services: Words = {
   'A visit or a video call': 'Una visita o una videollamada',
   'A week': 'Una semana',
   'A weekend': 'Un fin de semana',
-  'A year': 'Un año',
+  'For a year': 'Por un año',
   'About what does it cost?': '¿Cuánto cuesta más o menos?',
   'Accidents that were your own fault': 'Accidentes por culpa propia',
   'Add it to the price': 'Sumarlo al precio',

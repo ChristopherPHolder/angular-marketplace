@@ -30,7 +30,7 @@ const TIMES: Readonly<
     { label: 'A month', to: addMonths(FROM, 1) },
     { label: 'Three months', to: addMonths(FROM, 3) },
     { label: 'Half a year', to: addMonths(FROM, 6) },
-    { label: 'A year', to: addMonths(FROM, 12) },
+    { label: 'For a year', to: addMonths(FROM, 12) },
   ],
 };
 
