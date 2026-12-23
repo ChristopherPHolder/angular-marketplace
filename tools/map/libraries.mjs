@@ -780,6 +780,8 @@ export function planLibraries() {
             ...rules,
             ...entities('ui'),
             ...entities('model'),
+            // A records explorer loads each kind of thing on its own page.
+            ...(area.records ? entities('data-access') : []),
             core('localization', 'ui'),
             core('layout', 'ui'),
             core('seo', 'data-access'),

@@ -35,6 +35,7 @@ export const STAFF_AREAS: readonly StaffArea[] = [
   { path: 'content', label: 'Content', icon: 'edit', group: MARKET },
   { path: 'analytics', label: 'Analytics', icon: 'chart', group: MARKET },
   { path: 'operations', label: 'Operations', icon: 'shield', group: MARKET },
+  { path: 'records', label: 'Records', icon: 'search', group: MARKET },
   { path: 'automation', label: 'Automation', icon: 'refresh', group: MARKET },
   { path: 'warehouse', label: 'Warehouse', icon: 'package', group: GOODS },
   { path: 'fleet', label: 'Fleet', icon: 'truck', group: GOODS },
