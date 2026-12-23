@@ -37,6 +37,14 @@ function withoutLater({ areas, links, entities, sources, ...others }) {
     now.some(({ name, domains }) =>
       domains.some((domain) => `${name}/${domain.name}` === path),
     );
+  const isLaterWidget = (path, name) =>
+    now.some((area) =>
+      area.domains.some(
+        (domain) =>
+          `${area.name}/${domain.name}` === path &&
+          domain.laterWidgets?.includes(name),
+      ),
+    );
   const waiting = new Set(
     entities.filter(({ later }) => later).map(({ name }) => `entities/${name}`),
   );
@@ -48,7 +56,12 @@ function withoutLater({ areas, links, entities, sources, ...others }) {
       provides: source.provides.filter((path) => !waiting.has(path)),
     })),
     areas: now,
-    links: links.filter(({ from, to }) => isPlanned(from) && isPlanned(to)),
+    // An action works without the button that waits, and news without who reads it.
+    links: links.filter(({ via, name, from, to }) =>
+      via === 'widget'
+        ? isPlanned(from) && isPlanned(to) && !isLaterWidget(from, name)
+        : isPlanned(via === 'action' ? to : from),
+    ),
   };
 }
 
@@ -540,7 +553,8 @@ export function planLibraries() {
     // Only where an area does more than read and write its entities.
     if (!server) continue;
     const entities = new Set([
-      ...domains.flatMap((domain) => domain.entities),
+      // It acts on what the known ones are about, too, such as a task to approve.
+      ...[...domains, ...known].flatMap((domain) => domain.entities),
       ...(server.entities ?? []),
     ]);
     add(`${name}/server`, 'server', 'server', [
@@ -570,9 +584,11 @@ export function planLibraries() {
     const isLean = isBlocks || area.lean || area.basics;
     // What everybody shares loads the listing already.
     const loadsSomething = ({ asks, entities }) =>
-      !isLean ||
-      Boolean(asks) ||
-      entities.some((one) => !area.basics || one !== 'listing');
+      // Reports, and pages that show what another domain loads: "asks": false.
+      asks !== false &&
+      (!isLean ||
+        Boolean(asks) ||
+        entities.some((one) => !area.basics || one !== 'listing'));
     /** What nearly every page and widget of an area draws with, by its name in core. */
     const drawnWith = (names, libraries) =>
       names.flatMap((name) =>
@@ -649,8 +665,9 @@ export function planLibraries() {
         domain.entities
           .filter((entity) => entityHas(entity, library))
           .map((entity) => `entities/${entity}/${library}`);
+      // Also with somebody who waits: this side of it can exist already.
       const sends = (via, side) =>
-        map.links.some(
+        wholeMap.links.some(
           (link) =>
             link.via === via && link[side] === `${area.name}/${domain.name}`,
         );
@@ -942,7 +959,8 @@ export function planLibraries() {
         ...basics.filter((path) => !path.endsWith('/ui')),
       ]);
       // What only this browser keeps needs no fake of its own: "asks": "browser".
-      if (domain.asks === 'browser') continue;
+      // Others are tested with the fakes of a domain they build on: "testedWith": "markets".
+      if (domain.asks === 'browser' || domain.testedWith) continue;
       add(at('testing'), 'area', 'testing', [
         at('data-access'),
         ...entities('testing'),
@@ -1145,10 +1163,14 @@ export function findProblems(libraries) {
 
   for (const path of families.widgets.keys()) {
     const [area, domain, widget] = path.split('/');
-    const widgets = wholeMap.areas
+    const known = wholeMap.areas
       .find(({ name }) => name === area)
-      ?.domains.find(({ name }) => name === domain)?.widgets;
-    if (!widgets?.includes(widget)) {
+      ?.domains.find(({ name }) => name === domain);
+    if (
+      ![...(known?.widgets ?? []), ...(known?.laterWidgets ?? [])].includes(
+        widget,
+      )
+    ) {
       problems.push(`widget-families.txt names ${path}, which doesn't exist`);
     }
   }
@@ -1226,7 +1248,7 @@ export function findProblems(libraries) {
   for (const { via, name, from, to } of map.links) {
     for (const end of [from, to]) {
       const [area, domain] = end.split('/');
-      if (!find(find(map.areas, area)?.domains ?? [], domain)) {
+      if (!find(find(wholeMap.areas, area)?.domains ?? [], domain)) {
         problems.push(`The ${via} "${name}" names ${end}, which doesn't exist`);
       }
     }
