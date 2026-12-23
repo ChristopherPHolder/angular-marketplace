@@ -1,0 +1,13 @@
+{
+  "name": "@marketplace/venues/events/util",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@marketplace/core/charts/util": "0.0.1",
+    "@marketplace/entities/ticket/model": "0.0.1",
+    "@marketplace/entities/venue-event/model": "0.0.1",
+    "@marketplace/toolkit/dates": "0.0.1",
+    "@marketplace/toolkit/hall-plan": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}
