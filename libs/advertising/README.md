@@ -12,7 +12,6 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [boosts/feature-shell](boosts/feature-shell/README.md): Pay to be seen (boosts). The routes.
 - [boosts/feature-boost-a-listing](boosts/feature-boost-a-listing/README.md): Pay to be seen (boosts). The "boost a listing" page.
 - [boosts/widget-sponsored-listings](boosts/widget-sponsored-listings/README.md): Pay to be seen (boosts). The "sponsored listings" widget.
-- [boosts/widget-sponsored-sellers](boosts/widget-sponsored-sellers/README.md): Pay to be seen (boosts). The "sponsored sellers" widget.
 - [boosts/data-access](boosts/data-access/README.md): Pay to be seen (boosts). Loads, keeps and changes it.
 - [boosts/testing](boosts/testing/README.md): Pay to be seen (boosts). Fakes and sample data for tests.
 - [creatives/feature-shell](creatives/feature-shell/README.md): Pay to be seen (creatives). The routes.
