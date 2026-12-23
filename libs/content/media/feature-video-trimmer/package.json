@@ -1,0 +1,30 @@
+{
+  "name": "@marketplace/content/media/feature-video-trimmer",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.3.0",
+    "@marketplace/content/media/data-access": "0.0.1",
+    "@marketplace/content/media/ui": "0.0.1",
+    "@marketplace/content/media/util": "0.0.1",
+    "@marketplace/core/editor/ui": "0.0.1",
+    "@marketplace/core/editor/util": "0.0.1",
+    "@marketplace/core/errors/ui": "0.0.1",
+    "@marketplace/core/errors/util": "0.0.1",
+    "@marketplace/core/layout/ui": "0.0.1",
+    "@marketplace/core/localization/ui": "0.0.1",
+    "@marketplace/core/media/data-access": "0.0.1",
+    "@marketplace/core/navigation/data-access": "0.0.1",
+    "@marketplace/core/navigation/ui": "0.0.1",
+    "@marketplace/core/permissions/util": "0.0.1",
+    "@marketplace/core/seo/data-access": "0.0.1",
+    "@marketplace/design-system/alert": "0.0.1",
+    "@marketplace/design-system/button": "0.0.1",
+    "@marketplace/design-system/empty-state": "0.0.1",
+    "@marketplace/design-system/icon": "0.0.1",
+    "@marketplace/design-system/range-slider": "0.0.1",
+    "@marketplace/design-system/skeleton": "0.0.1",
+    "@marketplace/entities/media-asset/model": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

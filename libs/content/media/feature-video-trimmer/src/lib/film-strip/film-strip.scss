@@ -1,0 +1,48 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.frames {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  block-size: 4.5rem;
+
+  > * {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-inline-end: 1px solid var(--color-border);
+  }
+
+  img {
+    pointer-events: none;
+  }
+}
+
+.cut {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: color-mix(in srgb, var(--color-background) 78%, transparent);
+  pointer-events: none;
+
+  &.end {
+    inset-inline: auto 0;
+  }
+}
+
+.now {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 3px;
+  margin-inline-start: -1px;
+  background: var(--color-primary);
+  pointer-events: none;
+}

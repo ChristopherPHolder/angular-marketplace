@@ -1,0 +1,32 @@
+.trimmer,
+.parts {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 4);
+  min-inline-size: 0;
+}
+
+.ends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+.stays {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (width >= 64rem) {
+  .trimmer {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: calc(var(--space) * 6);
+  }
+}

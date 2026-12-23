@@ -1,0 +1,140 @@
+<core-page-layout page="content/media/video-trimmer">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Cut a film"
+      intro="The file stays as it is. People only see the part you choose."
+    >
+      <a
+        dsButton
+        variant="ghost"
+        [coreMarketLink]="'content/media/media-details/' + id()"
+      >
+        <ds-icon name="arrow-left" /> {{ 'Back to the file' | text }}
+      </a>
+    </core-page-heading>
+    @if (file.hasValue()) {
+      @let one = file.value();
+      @if (one.kind === 'video') {
+        <div class="trimmer">
+          <content-film-view
+            [address]="one.address"
+            [label]="one.alt || one.name"
+            [poster]="one.picture?.src"
+            [part]="part()"
+            [(now)]="now"
+            (measured)="measure($event)"
+          />
+          <div class="parts">
+            @if (length()) {
+              <content-film-strip
+                [address]="one.address"
+                [length]="length()"
+                [part]="part()"
+                [now]="now()"
+                (pointed)="view()?.seek($event)"
+              />
+              <ds-range-slider
+                [label]="'What stays' | text"
+                [fromLabel]="'Start' | text"
+                [toLabel]="'End' | text"
+                [highest]="length()"
+                [step]="0.1"
+                [format]="clock"
+                [value]="part()"
+                (valueChange)="pull($event)"
+              />
+              <div class="ends">
+                <button
+                  type="button"
+                  dsButton
+                  variant="secondary"
+                  (click)="cut({ from: now(), to: part().to }, 'from')"
+                >
+                  {{ 'Start here' | text }}
+                </button>
+                <button
+                  type="button"
+                  dsButton
+                  variant="secondary"
+                  (click)="cut({ from: part().from, to: now() }, 'to')"
+                >
+                  {{ 'Stop here' | text }}
+                </button>
+              </div>
+            }
+            <p class="stays">
+              {{
+                '{part} of {all} stay'
+                  | text: { part: clock(stays()), all: clock(length()) }
+              }}
+            </p>
+            @if (canSave()) {
+              <div class="steps">
+                <button
+                  type="button"
+                  dsButton
+                  [loading]="work.isBusy()"
+                  [disabled]="!isChanged()"
+                  (click)="save(one)"
+                >
+                  {{ 'Save' | text }}
+                </button>
+                @if (!isWhole()) {
+                  <button
+                    type="button"
+                    dsButton
+                    variant="ghost"
+                    (click)="cut({ from: 0, to: length() }, 'to')"
+                  >
+                    {{ 'Show all of it' | text }}
+                  </button>
+                }
+                <button
+                  type="button"
+                  dsButton
+                  variant="ghost"
+                  [disabled]="work.isBusy()"
+                  (click)="usePicture(one)"
+                >
+                  <ds-icon name="image" />
+                  {{ 'Use this moment as its picture' | text }}
+                </button>
+              </div>
+            }
+            @if (work.problem(); as problem) {
+              <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+            }
+            @switch (done()) {
+              @case ('part') {
+                <ds-alert tone="success">{{
+                  'Saved. This part plays everywhere from now on.' | text
+                }}</ds-alert>
+              }
+              @case ('picture') {
+                <ds-alert tone="success">{{
+                  'This moment is the picture of the film now.' | text
+                }}</ds-alert>
+              }
+            }
+          </div>
+        </div>
+      } @else {
+        <ds-empty-state
+          icon="video"
+          [heading]="'Only films can be cut here' | text"
+        >
+          <a
+            dsButton
+            [coreMarketLink]="'content/media/media-details/' + one.id"
+            >{{ 'Back to the file' | text }}</a
+          >
+        </ds-empty-state>
+      }
+    } @else if (file.error()) {
+      <core-load-failure [error]="file.error()" (retry)="file.reload()" />
+    } @else {
+      <ds-skeleton height="24rem" />
+    }
+    <core-leave-question />
+  </ng-template>
+</core-page-layout>
