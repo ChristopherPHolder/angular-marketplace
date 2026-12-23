@@ -6,7 +6,8 @@ The app is thin and almost all code lives in libraries, following Nx's guidance 
 
 ```mermaid
 flowchart TB
-  app["<b>App</b><br/>apps/marketplace: page and server"]
+  app["<b>App</b><br/>apps/marketplace: configuration and routes"]
+  shell["<b>Shell</b><br/>around the pages: header, menu, staff frame"]
   areas["<b>Areas</b><br/>what people do: listing, search, purchase"]
   entities["<b>Entities</b><br/>what it is about: listing, order, seller"]
   core["<b>Core</b><br/>how it works: configuration, widgets, permissions<br/>with its fields, layouts and interactions"]
@@ -14,23 +15,46 @@ flowchart TB
   toolkit["<b>Toolkit</b><br/>money, dates, ids"]
   sources["<b>Sources</b>, on the server<br/>where the data comes from"]
   server["<b>Server</b><br/>sessions, answers, what an area does there"]
+  app --> shell --> core
   app --> areas --> entities --> core --> ds --> toolkit
   app --> server --> sources --> entities
 ```
 
 Arrows are imports. A layer may import itself and every layer below it, never one above.
 
-| Layer           | Folder                                             | Knows about                                                                                 |
-| --------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `app`           | `apps/marketplace`                                 | Everything. It mounts the areas, provides the services and holds the server                 |
-| `area`          | `libs/<area>/<domain>/<type>`                      | One thing people do. Never another area                                                     |
-| `entities`      | `libs/entities/<entity>/<type>`                    | One business object: its shape, how to load it and how to show it                           |
-| `core`          | `libs/core/<mechanism>/<type>`                     | How the app works. It has no idea what a bag or a review is. See [core](core.md)            |
-| `core`          | `libs/fields`, `libs/layouts`, `libs/interactions` | Pieces a market picks from: kinds of input, [layouts and behavior](layouts.md)              |
-| `design-system` | `libs/design-system/<component>`                   | How things look. No markets, no translations: it takes every text as an input               |
-| `toolkit`       | `libs/toolkit/<name>`                              | Small helpers without any look: money, dates, ids                                           |
-| `server`        | `libs/server/<name>`, `libs/<area>/server`         | What only the server may know or decide. The browser asks it over HTTP and never imports it |
-| `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits         |
+| Layer           | Folder                                             | Knows about                                                                                           |
+| --------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `app`           | `apps/marketplace`                                 | Everything. It lists the areas, provides the services and starts the server                           |
+| `shell`         | `libs/shell/<name>`                                | What stands around the pages, and how areas get an address. No area: the app tells it which there are |
+| `area`          | `libs/<area>/<domain>/<type>`                      | One thing people do. Never another area                                                               |
+| `entities`      | `libs/entities/<entity>/<type>`                    | One business object: its shape, how to load it and how to show it                                     |
+| `core`          | `libs/core/<mechanism>/<type>`                     | How the app works. It has no idea what a bag or a review is. See [core](core.md)                      |
+| `core`          | `libs/fields`, `libs/layouts`, `libs/interactions` | Pieces a market picks from: kinds of input, [layouts and behavior](layouts.md)                        |
+| `design-system` | `libs/design-system/<component>`                   | How things look. No markets, no translations: it takes every text as an input                         |
+| `toolkit`       | `libs/toolkit/<name>`                              | Small helpers without any look: money, dates, ids                                                     |
+| `server`        | `libs/server/<name>`, `libs/<area>/server`         | What only the server may know or decide. The browser asks it over HTTP and never imports it           |
+| `sources`       | `libs/sources/<source>/<entity>`                   | One outside system. Only the server loads them, and the design system is off limits                   |
+
+## The app and its shell
+
+`apps/marketplace` has the files that start it, its configuration, its routes, its styles and the tests that need everything. Nothing else: a page or a service goes into a library, even if only the app uses it.
+
+What isn't about any area is in `libs/shell/<name>`:
+
+| Library                  | Holds                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `areas`                  | `mountArea`: gives an area and its domains an address, and an end where a page is missing or may not be opened |
+| `market`                 | Header, menu and footer around every page of a market                                                          |
+| `staff`, `staff-look`    | The same for the people who run a market, and the switch between both looks                                    |
+| `account-menu`           | Signing in, or the places of whoever is signed in. Both frames show it                                         |
+| `start`                  | The list of all markets                                                                                        |
+| `not-found`, `no-access` | What stands there instead of a page                                                                            |
+| `backend`                | How the app asks our server: its market, its token, and what happens when the answer is no                     |
+| `preview`                | A draft of the studio on top of what is published                                                              |
+
+**The address of an area**, such as `/market/orders`, leads to its first domain that the market has and the person may open. `overview` or `home` comes first if there is one.
+
+**An area for staff** is one whose group in [`map.json`](../tools/map/map.json) is `company`, `market` or `platform`, and that takes a permission. It gets the staff frame, and its icon and place in the menu come from `staff-areas.ts` in `shell/staff`.
 
 ## Areas meet without importing each other
 
@@ -106,18 +130,18 @@ flowchart TB
   data-access --> util
 ```
 
-| Type           | Holds                                                                               | May use                                        |
-| -------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `registration` | The names of what an area has, and where to load it. Written by `npm run libraries` | `shell`, `widget`, `ui`, `data-access`, `util` |
-| `shell`        | A domain's routes, in a library named `feature-shell`                               | `feature`, `data-access`, `util`               |
-| `feature`      | One page, or a few that always change together                                      | `ui`, `data-access`, `util`                    |
-| `widget`       | One block a market can place on a page, in all its designs                          | `ui`, `data-access`, `util`                    |
-| `ui`           | Components, directives and pipes. Never `HttpClient`                                | `ui`, `util`                                   |
-| `data-access`  | State, requests and guards                                                          | `data-access`, `contract`, `util`              |
-| `contract`     | What a source has to deliver. Only types                                            | `util`                                         |
-| `server`       | What runs on the server only: Fastify plugins, sessions and rules, and the sources  | `server`, `contract`, `util`                   |
-| `util`         | Types, abstract services and plain functions. For entities: `model`                 | `util`                                         |
-| `testing`      | Fakes and sample data, for specs                                                    | `testing`, `data-access`, `contract`, `util`   |
+| Type           | Holds                                                                                        | May use                                        |
+| -------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `registration` | The names of what an area has, and where to load it. Written by `npm run libraries`          | `shell`, `widget`, `ui`, `data-access`, `util` |
+| `shell`        | A domain's routes, in a library named `feature-shell`. Also `shell/areas`, which mounts them | `feature`, `data-access`, `util`               |
+| `feature`      | One page, or a few that always change together                                               | `ui`, `data-access`, `util`                    |
+| `widget`       | One block a market can place on a page, in all its designs                                   | `ui`, `data-access`, `util`                    |
+| `ui`           | Components, directives and pipes. Never `HttpClient`                                         | `ui`, `util`                                   |
+| `data-access`  | State, requests and guards                                                                   | `data-access`, `contract`, `util`              |
+| `contract`     | What a source has to deliver. Only types                                                     | `util`                                         |
+| `server`       | What runs on the server only: Fastify plugins, sessions and rules, and the sources           | `server`, `contract`, `util`                   |
+| `util`         | Types, abstract services and plain functions. For entities: `model`                          | `util`                                         |
+| `testing`      | Fakes and sample data, for specs                                                             | `testing`, `data-access`, `contract`, `util`   |
 
 A feature may not import another feature. Nx's docs differ on this: one page allows it, [another](https://nx.dev/docs/guides/enforce-module-boundaries/tag-multiple-dimensions) doesn't. We take the strict version, because features that import each other can't be lazy-loaded or rebuilt separately.
 
@@ -149,6 +173,8 @@ The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs
 - `peerDependencies` out of step with a library's imports
 - reading the user agent, or a variable that all visitors on the server would share
 
+That no code of the server ends up in what visitors download is also checked after a build, in [`browser-files.test.mjs`](../apps/marketplace/ssr-tests/browser-files.test.mjs).
+
 `npm run libraries -- --check` is stricter: the import also has to be [in the plan](map.md). It is how we know that the plan and the code still agree.
 
 A library's public API is its `src/index.ts`. Everything else is private to it.
@@ -178,6 +204,6 @@ We follow it in most things: folders by business domain and not by type, a shell
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | **We differ.** The design system has a library per component, because this repo measures what incremental builds do with many small libraries                   |
 | The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | **We test it.** Every library can be built on its own, and the app can also be [built from source](builds.md#building-from-source), so that we can compare both |
-| "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have nine.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)        |
+| "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)         |
 | "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                      |
 | "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it since pages can share a library. We still split [finer than most teams would](decisions/0013-size.md)                                              |
