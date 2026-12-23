@@ -66,7 +66,7 @@ const testimonials = block((at, { heading, to }) => {
 </ul>
 ${chosen}`,
         styles: `blocks-block-heading { margin-block-end: s(5); color: var(--color-text); }
-ul { columns: 17rem; column-gap: s(4); margin: 0; padding: 0; list-style: none; }
+ul { columns: 17rem 3; column-gap: s(4); margin: 0; padding: 0; list-style: none; }
 li { display: grid; gap: s(3); break-inside: avoid; margin-block-end: s(4); padding: s(5); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); }
 li:nth-child(4n + 2) { background: var(--color-primary); color: var(--color-on-primary); --color-text: var(--color-on-primary); --color-warning: var(--color-on-primary); }
 blockquote { margin: 0; font: 400 1rem / 1.55 var(--font-body); overflow-wrap: anywhere; }
