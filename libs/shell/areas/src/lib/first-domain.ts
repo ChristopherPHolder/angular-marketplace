@@ -56,5 +56,7 @@ const first = (isLikeThis: (domain: Route) => boolean, domains: Routes) => [
 /** Some domains only have pages about one thing, with its id in the address. */
 const hasStart = (routes: Routes): boolean =>
   routes.some(
-    ({ path, children }) => path === '' && (!children || hasStart(children)),
+    ({ path, children, component, loadComponent }) =>
+      path === '' &&
+      (!children || component || loadComponent || hasStart(children)),
   );

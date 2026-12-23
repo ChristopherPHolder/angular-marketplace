@@ -104,7 +104,9 @@ describe('the address of an area itself', () => {
   ) {
     const start: Routes = [{ path: '', component: Landing }];
     const domains = [
-      domain('parcel', [{ path: ':id', component: Landing }]),
+      domain('parcel', [
+        { path: '', children: [{ path: ':id', component: Landing }] },
+      ]),
       {
         ...domain('desk', start),
         data: { domainPermission: 'orders.desk.view' },
