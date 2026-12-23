@@ -22,7 +22,9 @@ export function provideAnchors(): EnvironmentProviders {
         if (!(event instanceof Scroll) || !event.anchor || event.position) {
           return;
         }
-        document.getElementById(event.anchor)?.scrollIntoView();
+        const part = document.getElementById(event.anchor);
+        // The router hears of this event later, and what scrolls last counts.
+        queueMicrotask(() => part?.scrollIntoView());
       });
   });
 }
