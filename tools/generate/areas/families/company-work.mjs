@@ -31,7 +31,7 @@ function fieldOf(entity, names = [], kinds = []) {
 /** The first of the named statuses the entity has, or else its first one. */
 const statusOf = (entity, names = []) =>
   names.find((name) => entity.statuses?.some(({ value }) => value === name)) ??
-  entity.statuses?.[0].value;
+  entity.statuses?.[0]?.value;
 
 /** The field that says whose it is, when there is one. */
 const ownerOf = (entity, names) =>
@@ -71,8 +71,18 @@ export const worklist = (say) => (at) => {
     .find(({ field }) => entity.fields.some((one) => one.name === field));
   const title = entity.title ?? 'title';
   const [, firstOfPattern] = /^\{(\w+)\}/.exec(title) ?? [];
+  // A test can't say which come first when they are ordered by words.
+  const sortedBy = (by?.name ?? entity.sort)?.replace('-', '');
+  const isOrderKnown = [
+    'date',
+    'number',
+    'money',
+    'percentage',
+    'rating',
+  ].includes(entity.fields.find((one) => one.name === sortedBy)?.kind);
   const make = collection({
     ...say,
+    ...(!isOrderKnown && { tests: [] }),
     sort: by?.name ?? entity.sort,
     filters:
       [status && `status: '${status}'`, mine?.filter]
@@ -247,7 +257,10 @@ export const meter = family((at, say) => {
     say.filters,
     sum &&
       `${sum.name}: ${sum.kind === 'money' ? "{ amount: 7, currency: 'EUR' }" : each}`,
-    whole && `${whole.name}: { amount: 10, currency: 'EUR' }`,
+    // The same field is already there when the whole is the sum of them all.
+    whole &&
+      whole.name !== sum?.name &&
+      `${whole.name}: { amount: 10, currency: 'EUR' }`,
     from && `${from}: '2026-03-02T00:00:00Z', ${until}: '2026-03-08T00:00:00Z'`,
     mine?.seed,
   ]
