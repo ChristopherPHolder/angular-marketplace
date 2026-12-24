@@ -24,18 +24,18 @@ Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,80
 
 Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
 
-The Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) against Vite, on December 24, 2026 with 707 libraries. The laptop has 16 cores and 64 GB, a CI machine 4 cores and 16 GB. These are the middle of 3 rounds on the laptop, and of 4 or 5 on CI:
+The Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) against Vite, on December 24, 2026 with 707 libraries. The laptop has 16 cores and 64 GB, a CI machine 4 cores and 16 GB. These are the middle of 3 rounds on the laptop, and of 5 on CI, or 3 for all tests:
 
 |                                       | CLI, laptop | Vite, laptop | CLI, CI | Vite, CI |
 | ------------------------------------- | ----------: | -----------: | ------: | -------: |
 | Dev server, until the page works      |        85 s |         21 s |   296 s |     44 s |
-| Dev server again                      |        85 s |         13 s |   281 s |     21 s |
-| After editing a template              |        21 s |        0.1 s |   226 s |    0.1 s |
-| After editing styles                  |        20 s |        0.1 s |   308 s |   0.04 s |
-| After editing a class                 |        22 s |        1.4 s |   243 s |    4.9 s |
-| After editing the icon                |        29 s |        0.3 s |   335 s |    0.3 s |
-| Until a type error is in the terminal |        20 s |        3.2 s |   298 s |    8.7 s |
-| Opening a second page                 |      0.18 s |       0.39 s |   0.3 s |    0.9 s |
+| Dev server again                      |        85 s |         13 s |   284 s |     22 s |
+| After editing a template              |        21 s |        0.1 s |   240 s |    0.1 s |
+| After editing styles                  |        20 s |        0.1 s |   331 s |   0.05 s |
+| After editing a class                 |        22 s |        1.4 s |   257 s |    4.9 s |
+| After editing the icon                |        29 s |        0.3 s |   340 s |    0.3 s |
+| Until a type error is in the terminal |        20 s |        3.2 s |   299 s |    8.9 s |
+| Opening a second page                 |      0.18 s |       0.39 s |   0.3 s |    1.0 s |
 | Build                                 |        88 s |         56 s |   339 s |    179 s |
 | Build when nothing changed            |        94 s |         40 s |   309 s |    119 s |
 | All tests, on one machine             |             |              |  29 min |   16 min |
@@ -44,8 +44,8 @@ What they hold in memory, on average and at most. Nothing on the laptop had to b
 
 |                                |   CLI, laptop | Vite, laptop |       CLI, CI |     Vite, CI |
 | ------------------------------ | ------------: | -----------: | ------------: | -----------: |
-| Dev server while it starts     | 15.7, 27.1 GB |  4.6, 7.4 GB | 17.0, 22.7 GB |  2.5, 4.5 GB |
-| Dev server when nobody uses it | 21.4, 21.5 GB |  5.0, 5.0 GB | 21.8, 22.1 GB |  4.0, 4.2 GB |
+| Dev server while it starts     | 15.7, 27.1 GB |  4.6, 7.4 GB | 17.3, 22.9 GB |  2.5, 4.5 GB |
+| Dev server when nobody uses it | 21.4, 21.5 GB |  5.0, 5.0 GB | 21.4, 21.5 GB |  4.0, 4.2 GB |
 | Build                          | 12.0, 19.7 GB | 8.6, 15.6 GB | 11.0, 15.8 GB | 6.9, 12.7 GB |
 | All tests, each machine        |               |              |  4.2, 15.0 GB |  3.5, 5.9 GB |
 
