@@ -42,6 +42,22 @@ input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
 }
+/* Questions stand in a box of their own each, and below each other on a phone. */
+.asking {
+  flex-wrap: wrap;
+  border-radius: min(var(--search-radius, 99px), calc(var(--radius) * 2));
+  padding: calc(var(--space) * 3);
+  --search-radius: var(--radius);
+}
+.asking select {
+  flex: 1 1 11rem;
+  min-inline-size: 0;
+}
+@container (width < 36rem) {
+  .asking > * {
+    flex: 1 0 100%;
+  }
+}
 button {
   flex: none;
   display: grid;

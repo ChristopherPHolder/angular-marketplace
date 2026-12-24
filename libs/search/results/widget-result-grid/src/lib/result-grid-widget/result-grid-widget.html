@@ -10,6 +10,8 @@
     </p>
     <entity-listing-collection
       [like]="like"
+      [card]="options.card === 'with-facts' ? 'card' : undefined"
+      [buttons]="options.card === 'with-facts'"
       [label]="'What we found' | text"
       link="listing/details"
       [listings]="search.shown().items"

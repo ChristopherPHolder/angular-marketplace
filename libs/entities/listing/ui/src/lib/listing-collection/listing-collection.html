@@ -23,7 +23,11 @@
         <entity-listing-detailed-card [listing]="listing" [link]="path" />
       }
       @default {
-        <entity-listing-card [listing]="listing" [link]="path" />
+        <entity-listing-card [listing]="listing" [link]="path">
+          @if (buttons()) {
+            <entity-listing-buttons slot="actions" [listing]="listing" />
+          }
+        </entity-listing-card>
       }
     }
   </ng-container>

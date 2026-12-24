@@ -13,6 +13,7 @@ import {
 } from '@marketplace/entities/listing/model';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 
+import { ListingPricePipe } from '../listing-price-pipe';
 import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Up to four listings next to each other, with what differs and what is highest. */
@@ -20,6 +21,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   selector: 'entity-listing-comparison',
   imports: [
     DatePipe,
+    ListingPricePipe,
     ListingTitlePipe,
     MarketLink,
     MoneyPipe,

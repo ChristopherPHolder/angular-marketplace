@@ -182,6 +182,17 @@ describe(makeWorld, () => {
     );
   });
 
+  it('asks in every currency sellers can choose', () => {
+    const { now } = fixedClock();
+    const selling = { currencies: ['CHF', 'USD'] };
+
+    const { listings } = makeWorld({ ...homes, selling }, now());
+
+    expect(new Set(listings.map(({ price }) => price.currency))).toEqual(
+      new Set(['CHF', 'USD']),
+    );
+  });
+
   it('only sells in ways that are switched on', () => {
     const { listings } = makeWorld(homes, fixedClock().now());
 

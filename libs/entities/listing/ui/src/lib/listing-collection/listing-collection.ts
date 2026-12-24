@@ -5,6 +5,7 @@ import {
   Each,
 } from '@marketplace/core/layout/ui';
 import { Listing } from '@marketplace/entities/listing/model';
+import { ListingButtons } from '../listing-buttons/listing-buttons';
 import { ListingCard } from '../listing-card/listing-card';
 import { ListingDetailedCard } from '../listing-detailed-card/listing-detailed-card';
 import { ListingHorizontalCard } from '../listing-horizontal-card/listing-horizontal-card';
@@ -50,6 +51,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
   imports: [
     Arrangement,
     Each,
+    ListingButtons,
     ListingCard,
     ListingDetailedCard,
     ListingHorizontalCard,
@@ -73,6 +75,8 @@ export class ListingCollection {
   readonly card = input<ListingCardName>();
   /** The page of a listing without its id. Nothing leads anywhere without it. */
   readonly link = input<string>();
+  /** Whether a full card has buttons to save and compare it. */
+  readonly buttons = input(false, { transform: booleanAttribute });
   /** For a fixed number of listings, see `<core-arrangement even>`. */
   readonly even = input(false, { transform: booleanAttribute });
 

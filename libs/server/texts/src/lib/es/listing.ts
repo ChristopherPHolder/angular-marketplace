@@ -32,6 +32,7 @@ export const listing: Words = {
   'Choose yours': 'Elige el tuyo',
   'Come and see it': 'Ven a verlo',
   'Condition report': 'Informe de estado',
+  'Contact on WhatsApp': 'Contactar por WhatsApp',
   Documents: 'Documentos',
   'Does it come to you?': '¿Llega hasta ti?',
   'Doesn’t work, or not all of it': 'No funciona, o no del todo',
@@ -55,6 +56,8 @@ export const listing: Words = {
   'Hardly used. You have to look for marks':
     'Casi sin uso. Hay que buscar las marcas',
   'Have a look at this:': 'Mira esto:',
+  'Hello, I saw your listing and would like to know more:':
+    'Hola, he visto tu anuncio y me gustaría saber más:',
   'High price': 'Precio alto',
   'How good is this price?': '¿Qué tal es este precio?',
   'How we compare': 'Cómo comparamos',
@@ -106,6 +109,7 @@ export const listing: Words = {
   'Press the first day, then the last':
     'Pulsa el primer día y después el último',
   'Price guide': 'Guía de precios',
+  'Price on request': 'Precio a consultar',
   'Price so far': 'Precio hasta ahora',
   'Questions and answers': 'Preguntas y respuestas',
   'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.':
@@ -128,6 +132,7 @@ export const listing: Words = {
   'Show in full screen': 'Ver a pantalla completa',
   'Show picture {number} in full screen':
     'Ver la foto {number} a pantalla completa',
+  'Show the phone number': 'Ver el teléfono',
   'Side {number} of {count}': 'Lado {number} de {count}',
   Since: 'Desde',
   'Sold by: any': 'Vendido por: todos',

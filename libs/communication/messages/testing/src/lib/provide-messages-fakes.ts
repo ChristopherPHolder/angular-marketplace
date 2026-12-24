@@ -71,7 +71,7 @@ export function provideMessagesFakes(
         seed.conversations ?? conversationMother.list(5),
       );
       inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
+        seed.listings ?? listingMother.list(5, { sellerId: 'demo:1' }),
       );
       inject(OfferRepositoryFake).setOffers(seed.offers ?? []);
       inject(SellerRepositoryFake).setSellers(

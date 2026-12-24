@@ -4,6 +4,9 @@
       heading="Conversations"
       intro="Everything you wrote about, with the newest on top."
     />
+    @if (listingId(); as about) {
+      <core-widget-host [placement]="form" [context]="{ listingId: about }" />
+    }
     <core-list-toolbar
       searchLabel="Search in conversations"
       [orders]="orders"

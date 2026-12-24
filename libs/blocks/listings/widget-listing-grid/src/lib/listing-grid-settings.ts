@@ -19,6 +19,12 @@ export const listinggridSettings = widgetSettings(readListingGridOptions, [
   { name: 'count', label: 'How many', type: 'number', min: 3, max: 24 },
   { name: 'link', label: 'Where all of them are', type: 'text' },
   {
+    name: 'card',
+    label: 'What a card says',
+    type: 'choice',
+    options: toOptions(['small', 'with-facts']),
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

@@ -5,6 +5,12 @@ export interface SellingRules {
    * chosen. Without any of them, every way is open.
    */
   readonly ways?: Readonly<Record<string, WayToSell>>;
+  /**
+   * What sellers can ask a price in, with the currency of the market among
+   * them. Missing means only that one. Nothing is converted: a search by price
+   * compares the numbers.
+   */
+  readonly currencies?: readonly string[];
   /** The first that fits a sale counts, so the special ones stand before the usual one. */
   readonly fees?: readonly FeeRule[];
   readonly limits?: SellingLimits;

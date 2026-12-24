@@ -5,6 +5,12 @@ import { readResultGridOptions } from './result-grid-options';
 /** What the studio asks about “Result grid”. */
 export const resultgridSettings = widgetSettings(readResultGridOptions, [
   {
+    name: 'card',
+    label: 'What a card says',
+    type: 'choice',
+    options: toOptions(['small', 'with-facts']),
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

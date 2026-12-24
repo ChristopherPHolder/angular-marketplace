@@ -5,7 +5,7 @@ import { canSellThisWay } from './ways-to-sell';
 export interface OfferedListing {
   readonly type?: string;
   readonly saleMode?: string;
-  readonly price?: { readonly amount: number };
+  readonly price?: { readonly amount: number; readonly currency?: string };
   readonly pictures?: readonly unknown[];
 }
 
@@ -33,6 +33,11 @@ export function problemsWithListing(
   const problems: LimitProblem[] = [];
   if (saleMode && !canSellThisWay(rules, saleMode, type))
     problems.push({ field: 'saleMode', text: 'Not possible in this market' });
+  const { currencies } = rules;
+  if (price?.currency && currencies?.length) {
+    if (!currencies.includes(price.currency))
+      problems.push({ field: 'price', text: 'Not possible in this market' });
+  }
   if (price && saleMode !== 'contact') {
     if (price.amount < lowestPrice)
       problems.push({

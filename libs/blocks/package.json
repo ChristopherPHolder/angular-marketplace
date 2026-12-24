@@ -19,6 +19,7 @@
     "@marketplace/core/media": "0.0.1",
     "@marketplace/core/motion": "0.0.1",
     "@marketplace/core/navigation": "0.0.1",
+    "@marketplace/core/search": "0.0.1",
     "@marketplace/core/storage": "0.0.1",
     "@marketplace/core/widgets": "0.0.1",
     "@marketplace/design-system": "0.0.1",

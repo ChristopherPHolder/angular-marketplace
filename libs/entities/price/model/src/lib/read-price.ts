@@ -13,6 +13,7 @@ const read = object<Price>(
   },
   {
     before: money,
+    onRequest: flag,
     taxRate: number,
     validUntil: moment,
   },

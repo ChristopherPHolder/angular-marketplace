@@ -10,6 +10,8 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 
 - Only Farwharf and Lot & Linden have messages. Elsewhere every "Write a message" button is hidden, so whoever wants a home can only ask for a viewing where the seller offers one.
 - Checking out the bag sends the form and ends there: no order comes of it. Only an accepted offer becomes one.
+- A guest who writes to a seller gets no e-mail with the answer. The seller sees the address and the phone number in the conversation, and answers there.
+- Prices in several currencies (`selling.currencies`) aren't converted: a search by price and its order compare the numbers.
 - Shipping profiles can be saved, but the listing editor doesn't offer them and buyers don't see where a seller ships to.
 - Buying a ticket online doesn't confirm the places somebody held. Only the box office does.
 - Halls have no time zone. "Today" and "on sale" follow UTC.
@@ -17,6 +19,7 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 ## Content
 
 - The address, tags and figures of an online article change without approval. Its text doesn't.
+- Guides have one topic each and no tags, so an imported article keeps only its first category.
 - Ads don't count who saw or clicked them, and no demo market shows one.
 - Uploads take pictures only.
 

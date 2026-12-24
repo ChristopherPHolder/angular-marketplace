@@ -5,7 +5,10 @@
       [text]="options().text"
       [level]="1"
     />
-    <blocks-block-search [placeholder]="options().placeholder" />
+    <blocks-block-search
+      [placeholder]="options().placeholder"
+      [asks]="options().asks"
+    />
   </div>
   @if (listings()[0]; as listing) {
     <a class="picture" [coreMarketLink]="'listing/details/' + listing.id">

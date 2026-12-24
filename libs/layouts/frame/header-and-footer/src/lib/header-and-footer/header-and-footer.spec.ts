@@ -32,6 +32,20 @@ describe(HeaderAndFooter, () => {
     expect(button.getAttribute('popovertarget')).toBe(menu.id);
   });
 
+  it('takes the colors of the market for its header where the market wants that', async () => {
+    mountTemplate(HeaderAndFooter, 'frame', {
+      options: { header: 'coloured' },
+    });
+
+    await expect
+      .poll(
+        () =>
+          document.querySelector<HTMLElement>('layout-frame-header-and-footer')
+            ?.dataset['header'],
+      )
+      .toBe('coloured');
+  });
+
   it('skips to the content', async () => {
     mountTemplate(HeaderAndFooter, 'frame');
 

@@ -99,8 +99,16 @@ export class PriceForm {
   readonly changed = output<Partial<EditorValues>>();
 
   protected readonly currency = computed(
-    () => this.market.configuration().currency,
+    () => this.values().currency || this.market.configuration().currency,
   );
+  /** Nothing to pick where there is only one. */
+  protected readonly currencies = computed(() => {
+    const { selling } = this.market.configuration();
+    const allowed = new Set([...(selling?.currencies ?? []), this.currency()]);
+    return allowed.size > 1
+      ? [...allowed].map((value) => ({ value, label: value }))
+      : [];
+  });
   protected readonly ways = computed(() =>
     WAYS.filter(
       ({ module, value }) =>

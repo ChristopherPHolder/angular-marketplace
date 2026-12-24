@@ -44,6 +44,20 @@ describe(changedPart, () => {
     expect(changesBetween(before, before)).toEqual([]);
   });
 
+  it('keeps the currency of a price, and sends another one with it', () => {
+    const before = {
+      ...editorValuesOf(LAMP),
+      currency: 'USD',
+    };
+
+    expect(changedPart(before, { ...before, amount: 35 }, OWNER)).toEqual({
+      price: { amount: 35, currency: 'USD' },
+    });
+    expect(changedPart(before, { ...before, currency: 'EUR' }, OWNER)).toEqual({
+      price: { amount: 40, currency: 'EUR' },
+    });
+  });
+
   it('empties what somebody took away', () => {
     const before = {
       ...editorValuesOf(LAMP),

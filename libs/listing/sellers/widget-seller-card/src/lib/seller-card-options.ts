@@ -1,9 +1,21 @@
 /** What a market can choose about this widget. */
 export interface SellerCardOptions {
+  /**
+   * How to reach somebody besides a message: their number behind a button, or
+   * WhatsApp as well. Only sellers who gave a number have it.
+   */
+  readonly contact: 'message' | 'phone' | 'phone-and-whatsapp';
+  /** Of the country, such as `52`, for numbers without one. WhatsApp needs it. */
+  readonly callingCode: string;
+  /** What a WhatsApp message starts with. The listing comes after it. */
+  readonly greeting: string;
   readonly whenEmpty: 'hide' | 'say';
 }
 
 export const SELLER_CARD_DEFAULTS: SellerCardOptions = {
+  contact: 'message',
+  callingCode: '',
+  greeting: 'Hello, I saw your listing and would like to know more:',
   whenEmpty: 'hide',
 };
 

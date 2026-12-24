@@ -61,4 +61,11 @@
       {{ 'Write a message' | text }}
     </button>
   }
+  @if (options().contact !== 'message' && seller().contactPhone; as phone) {
+    <listing-seller-card-phone
+      [phone]="phone"
+      [options]="options()"
+      [title]="about()"
+    />
+  }
 </article>

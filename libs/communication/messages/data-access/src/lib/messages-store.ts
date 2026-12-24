@@ -11,6 +11,7 @@ import {
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { NextStep } from '@marketplace/core/processes/util';
 import { LiveChanges } from '@marketplace/core/realtime/util';
+import { Session } from '@marketplace/core/session/util';
 import {
   ConversationLoader,
   ConversationRepository,
@@ -22,9 +23,15 @@ import {
   ConversationStatus,
   nextConversationStatuses,
 } from '@marketplace/entities/conversation/model';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import {
+  ListingLoader,
+  ListingRepository,
+} from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { SellerLoader } from '@marketplace/entities/seller/data-access';
+import {
+  SellerLoader,
+  SellerRepository,
+} from '@marketplace/entities/seller/data-access';
 import { Seller } from '@marketplace/entities/seller/model';
 
 /** What can be done here. Others may do more elsewhere. */
@@ -41,6 +48,9 @@ export class MessagesStore {
   private readonly listingsLoader = inject(ListingLoader);
   private readonly sellersLoader = inject(SellerLoader);
   private readonly repository = inject(ConversationRepository);
+  private readonly listings = inject(ListingRepository);
+  private readonly sellers = inject(SellerRepository);
+  private readonly session = inject(Session);
   private readonly changes = inject(LiveChanges);
   private readonly version = signal(0);
 
@@ -87,6 +97,30 @@ export class MessagesStore {
     const conversation = await this.repository.create(draft);
     this.refresh();
     return conversation;
+  }
+
+  /** Writes to whoever sells it. Only for people who are signed in. */
+  async askSeller(listingId: string, text: string): Promise<Conversation> {
+    const user = this.session.user();
+    if (!user) throw new Error('Nobody is signed in');
+    const { sellerId } = await this.listings.get(listingId);
+    const { userId } = await this.sellers.get(sellerId);
+    return this.start({
+      subject: 'Question about a listing',
+      kind: 'private',
+      listingId,
+      startedById: user.id,
+      withId: userId,
+      messages: [
+        {
+          id: '1',
+          authorId: user.id,
+          authorName: user.name,
+          text,
+          sentAt: new Date().toISOString(),
+        },
+      ],
+    });
   }
 
   /** Adds one more message. The backend signs it, and keeps what was said before. */

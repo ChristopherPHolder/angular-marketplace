@@ -17,6 +17,6 @@ export interface Shared {
 }
 
 export interface ShareTarget {
-  readonly name: 'email' | 'sms' | 'whatsapp' | 'telegram' | 'facebook';
+  readonly name: 'email' | 'sms' | 'whatsapp' | 'telegram' | 'facebook' | 'x';
   readonly url: string;
 }

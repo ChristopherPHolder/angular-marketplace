@@ -4,7 +4,11 @@
   @if (!label) {
     <h2>{{ options.title | text }}</h2>
   }
-  @if (isSent()) {
+  @if (!isKnown()) {
+    <button type="button" dsButton variant="secondary" (click)="signIn()">
+      {{ 'Sign in to write a message' | text }}
+    </button>
+  } @else if (isSent()) {
     <core-form-success
       [heading]="options.thanks | text"
       (again)="isSent.set(false)"

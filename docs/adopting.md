@@ -53,6 +53,14 @@ MARKETS_DIR=markets MARKETS=boats node dist/apps/marketplace/server/server.js
 
 This writes `markets/boats.json`. A market looks like its **preset** (`--preset`, such as `"clean shop"`) and does business like a market that exists (`--like`): the same modules, catalog, menu, colors and sources. To differ, add a `configuration` to the file. Each section in it replaces the whole section, see [white label](white-label.md) for what there is.
 
+[`markets/mexico-marino.json`](../markets/mexico-marino.json) is a complete example: a classifieds market for boats that follows a site which exists, with its catalog, menu, pages and colors. Its listings and people are made up. The tests check every file in `markets/` like the demo markets.
+
+```sh
+MARKETS_DIR=markets MARKETS=mexico-marino node dist/apps/marketplace/server/server.mjs
+```
+
+Where a widget asks for the id of a category, such as `demo:2`, that is an id of the made-up data. With data of your own it is another one.
+
 Staff can also open a market in the studio. With `DATA_FILE` it is still there after a restart, as is what they publish. A published version then wins over what the code or the file says.
 
 A new market is filled with made-up listings and people, like every other. See [data](#data-and-outside-systems).

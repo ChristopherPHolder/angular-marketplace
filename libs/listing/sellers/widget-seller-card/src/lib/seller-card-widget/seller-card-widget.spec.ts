@@ -52,6 +52,75 @@ describe(SellerCardWidget, () => {
       .toBe('/wheels/listing/sellers/demo:1');
   });
 
+  it('keeps the phone number to itself unless the market wants it', async () => {
+    mountSellerCard({ seed: withPhone('+52 999 555 0100') });
+
+    await screen.findByRole('link', { name: 'Harbour & Pine' });
+    expect(
+      screen.queryByRole('button', { name: 'Show the phone number' }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole('link', { name: 'Contact on WhatsApp' }),
+    ).toBeNull();
+  });
+
+  it.each(['detailed', 'banner'])(
+    'shows the number once somebody asks, as “%s”',
+    async (design) => {
+      mountSellerCard({
+        design,
+        seed: withPhone('+52 999 555 0100'),
+        options: { contact: 'phone' },
+      });
+
+      const button = await screen.findByRole('button', {
+        name: 'Show the phone number',
+      });
+      expect(screen.queryByText('+52 999 555 0100')).toBeNull();
+      await userEvent.click(button);
+
+      const number = await screen.findByRole('link', {
+        name: '+52 999 555 0100',
+      });
+      expect(number.getAttribute('href')).toBe('tel:+529995550100');
+      expect(
+        screen.queryByRole('link', { name: 'Contact on WhatsApp' }),
+      ).toBeNull();
+    },
+  );
+
+  it('begins a WhatsApp message about this listing', async () => {
+    mountSellerCard({
+      seed: withPhone('999 555 0100'),
+      options: {
+        contact: 'phone-and-whatsapp',
+        callingCode: '52',
+        greeting: 'Hello, is it still there?',
+      },
+    });
+
+    const link = await screen.findByRole<HTMLAnchorElement>('link', {
+      name: 'Contact on WhatsApp',
+    });
+    const { host, pathname, searchParams } = new URL(link.href);
+    expect(host + pathname).toBe('wa.me/529995550100');
+    expect(searchParams.get('text')).toContain(
+      `Hello, is it still there? ${listing.title}`,
+    );
+  });
+
+  it('offers no WhatsApp for a number from an unknown country', async () => {
+    mountSellerCard({
+      seed: withPhone('999 555 0100'),
+      options: { contact: 'phone-and-whatsapp' },
+    });
+
+    await screen.findByRole('button', { name: 'Show the phone number' });
+    expect(
+      screen.queryByRole('link', { name: 'Contact on WhatsApp' }),
+    ).toBeNull();
+  });
+
   it('needs a page that is about one', async () => {
     mountSellerCard({ context: {} });
 
@@ -82,6 +151,11 @@ describe(SellerCardWidget, () => {
       ).toBeGreaterThan(0);
     },
   );
+
+  const withPhone = (contactPhone: string): SellersSeed => ({
+    listings: [listing],
+    sellers: [{ ...seller, contactPhone }],
+  });
 
   function mountSellerCard({
     seed = { listings: [listing], sellers: [seller] },

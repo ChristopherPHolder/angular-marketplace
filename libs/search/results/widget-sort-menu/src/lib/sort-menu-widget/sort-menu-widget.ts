@@ -15,9 +15,12 @@ export interface ResultOrder {
   readonly label: string;
 }
 
+const OLDEST = 'publishedAt';
+
 const ORDERS: readonly ResultOrder[] = [
   { value: '', label: 'Best match' },
   { value: '-publishedAt', label: 'Newest first' },
+  { value: OLDEST, label: 'Oldest first' },
   { value: 'price', label: 'Cheapest first' },
   { value: '-price', label: 'Most expensive first' },
 ];
@@ -57,5 +60,7 @@ export class SortMenuWidget {
   private readonly widget = injectWidget<SortMenuOptions>();
   protected readonly search = injectSearch<Listing>();
   protected readonly options = readSortMenuOptions(this.widget.options);
-  protected readonly orders = ORDERS;
+  protected readonly orders = ORDERS.filter(
+    ({ value }) => this.options.oldest || value !== OLDEST,
+  );
 }

@@ -10,4 +10,9 @@ export const searchheroSettings = widgetSettings(readSearchHeroOptions, [
     label: 'What the field says while it is empty',
     type: 'text',
   },
+  {
+    name: 'asks',
+    label: 'Questions to pick an answer to instead, by name, one per line',
+    type: 'long-text',
+  },
 ]);

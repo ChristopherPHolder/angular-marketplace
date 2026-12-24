@@ -29,7 +29,10 @@ import { SearchHeroOptions } from '../search-hero-options';
         centred
         [level]="1"
       />
-      <blocks-block-search [placeholder]="options().placeholder" />
+      <blocks-block-search
+        [placeholder]="options().placeholder"
+        [asks]="options().asks"
+      />
     </div>
   </div>`,
   styleUrl: './search-hero-centred.scss',

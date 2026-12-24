@@ -49,12 +49,15 @@ describe(Sharing, () => {
     const { press } = mountButton('system-menu', { canShare: undefined });
 
     await press();
-    await expect.poll(readTargets).toHaveLength(5);
+    await expect.poll(readTargets).toHaveLength(6);
     expect(readTargets()).toContain(
       'mailto:?body=Seats%20six%20%26%20more%20https%3A%2F%2Fshop.example%2Foak-table&subject=Oak%20table',
     );
     expect(readTargets()).toContain(
       'https://wa.me/?text=Seats+six+%26+more+https%3A%2F%2Fshop.example%2Foak-table',
+    );
+    expect(readTargets()).toContain(
+      'https://x.com/intent/post?text=Seats+six+%26+more&url=https%3A%2F%2Fshop.example%2Foak-table',
     );
 
     await press();
@@ -79,7 +82,7 @@ describe(Sharing, () => {
 
     await press();
 
-    await expect.poll(readTargets).toHaveLength(5);
+    await expect.poll(readTargets).toHaveLength(6);
   });
 
   const readTargets = () =>

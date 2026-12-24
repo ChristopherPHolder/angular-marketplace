@@ -122,7 +122,23 @@
         "buildTarget": "marketplace:build-legacy:development,incremental"
       }
     },
-    "test": {},
+    "test": {
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/vitest.config.mts",
+        "{workspaceRoot}/tools/testing/*.ts",
+        {
+          "externalDependencies": [
+            "vitest",
+            "vite",
+            "@push-based/vite-plugin-ngp",
+            "jsdom"
+          ]
+        },
+        "{workspaceRoot}/markets/**/*.json"
+      ]
+    },
     "test-legacy": {
       "options": {
         "buildTarget": "marketplace:build-legacy:development",

@@ -28,6 +28,17 @@ describe(SaleForm, () => {
     expect(screen.queryByText('Sizes, colours and versions')).toBeNull();
   });
 
+  it('asks for the currency only where there are several', async () => {
+    const values = mountForm({ currencies: ['EUR', 'USD'] });
+
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Currency' }),
+      'USD',
+    );
+
+    expect(values().currency).toBe('USD');
+  });
+
   it('says where it is sent, and what that costs there', async () => {
     const values = mountForm();
 
@@ -58,8 +69,10 @@ describe(SaleForm, () => {
 
   function mountForm({
     modules = [],
+    currencies = [],
     start = {},
   }: {
+    currencies?: readonly string[];
     modules?: readonly string[];
     start?: Partial<EditorValues>;
   } = {}) {
@@ -68,6 +81,7 @@ describe(SaleForm, () => {
         provideMarket({
           market: 'wheels',
           currency: 'EUR',
+          selling: { currencies },
           modules: ['selling/editor', ...modules],
         }),
       ],

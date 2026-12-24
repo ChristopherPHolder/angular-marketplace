@@ -115,5 +115,9 @@ function targetsFor({ title, text = title, url }: Shared): ShareTarget[] {
       name: 'facebook',
       url: `https://www.facebook.com/sharer/sharer.php?${buildQuery({ u: url })}`,
     },
+    {
+      name: 'x',
+      url: `https://x.com/intent/post?${buildQuery({ url, text })}`,
+    },
   ];
 }

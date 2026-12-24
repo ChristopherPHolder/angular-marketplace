@@ -3,6 +3,7 @@ import { Words } from '../words';
 /** What only `communication` says, in German. */
 export const communication: Words = {
   Dismiss: 'Verwerfen',
+  'Sign in to write a message': 'Zum Schreiben anmelden',
   'Report a listing': 'Angebot melden',
   'Report a person': 'Person melden',
   'Report this listing': 'Dieses Angebot melden',

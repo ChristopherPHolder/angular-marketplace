@@ -266,6 +266,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
         ),
         40,
       ),
+      currencies: list({ type: 'string', pattern: '^[A-Z]{3}$' }, 40),
       limits: only(
         {
           lowestPrice: money,

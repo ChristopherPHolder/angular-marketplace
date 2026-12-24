@@ -51,6 +51,17 @@ describe('the views of a listing', () => {
     expect(document.querySelector('entity-listing-label')).toBeNull();
   });
 
+  it.each<[string, Type<unknown>]>([
+    ['card', ListingCard],
+    ['tile', ListingTile],
+    ['row', ListingRow],
+  ])('has a %s that says to ask for the price', async (_, view) => {
+    mount(view, 'somewhere', { isOnRequest: true });
+
+    expect(await screen.findByText('Price on request')).toBeTruthy();
+    expect(document.body.textContent).not.toContain('€');
+  });
+
   it.each<[string, Type<unknown>, string]>([
     ['overlay card', ListingOverlayCard, '€120'],
     ['horizontal card', ListingHorizontalCard, 'Fennel & Finch'],
@@ -69,11 +80,16 @@ describe('the views of a listing', () => {
   });
 });
 
-function mount(view: Type<unknown>, link?: string, { isUsual = false } = {}) {
+function mount(
+  view: Type<unknown>,
+  link?: string,
+  { isUsual = false, isOnRequest = false } = {},
+) {
   const listing = listingMother.build({
     ...{ id: 'demo:1', title: 'Comet', status: 'draft' },
     ...(isUsual && { status: 'live' }),
-    price: { amount: 120, currency: 'EUR' },
+    price: { amount: isOnRequest ? 0 : 120, currency: 'EUR' },
+    ...(isOnRequest && { saleMode: 'contact', previousPrice: undefined }),
     publishedAt: '2026-03-09T12:00:00Z',
   });
   TestBed.configureTestingModule({

@@ -5,6 +5,8 @@ export interface ListingGridOptions {
   readonly category: string;
   readonly count: number;
   readonly link: string;
+  /** `with-facts` also says who sells it and has buttons to save and compare it. */
+  readonly card: 'small' | 'with-facts';
   readonly whenEmpty: 'hide' | 'say';
 }
 
@@ -14,6 +16,7 @@ export const LISTING_GRID_DEFAULTS: ListingGridOptions = {
   category: '',
   count: 8,
   link: 'search/results',
+  card: 'small',
   whenEmpty: 'hide',
 };
 

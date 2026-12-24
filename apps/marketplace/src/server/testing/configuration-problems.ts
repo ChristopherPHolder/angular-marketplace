@@ -71,8 +71,10 @@ export function problemsOf(configuration: MarketConfiguration) {
     }
   }
   for (const { path, module } of configuration.navigation) {
-    // The first page of a domain is at the address of the domain itself.
-    const isPage = [...plan.pages, ...plan.modules, ''].includes(path);
+    // The first page of a domain is at the address of the domain itself. What
+    // stands after it, such as `?f.kind=Boats`, is for the page to read.
+    const [page] = path.split('?');
+    const isPage = [...plan.pages, ...plan.modules, ''].includes(page);
     if (!isPage) problems.push(`Menu item "${path}" leads nowhere`);
     if (module) check('Module', module, plan.modules);
   }

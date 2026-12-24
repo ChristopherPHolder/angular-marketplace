@@ -12,7 +12,10 @@
       [text]="options().text"
       [level]="1"
     />
-    <blocks-block-search [placeholder]="options().placeholder" />
+    <blocks-block-search
+      [placeholder]="options().placeholder"
+      [asks]="options().asks"
+    />
   </div>
   @if (chosen(); as listing) {
     <a class="chosen" [coreMarketLink]="'listing/details/' + listing.id">

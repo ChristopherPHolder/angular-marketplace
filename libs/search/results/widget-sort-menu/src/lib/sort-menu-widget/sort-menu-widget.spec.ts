@@ -70,6 +70,19 @@ describe(SortMenuWidget, () => {
       .toBe('Most expensive first');
   });
 
+  it('starts with the oldest only where a market wants that', async () => {
+    mountSortMenu({ options: { oldest: true } });
+
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Order' }),
+      'Oldest first',
+    );
+
+    await expect
+      .poll(() => TestBed.inject(Router).url)
+      .toBe('/?sort=publishedAt');
+  });
+
   it('says what matters', async () => {
     mountSortMenu();
 

@@ -63,7 +63,7 @@
             <th scope="row">{{ 'Price' | text }}</th>
             @for (one of compared(); track one.id) {
               <td [class.best]="one.id === highest().price">
-                {{ one.price | money }}
+                {{ one | listingPrice }}
               </td>
             }
           </tr>

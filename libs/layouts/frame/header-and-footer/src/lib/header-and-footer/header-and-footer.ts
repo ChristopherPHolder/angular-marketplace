@@ -20,6 +20,7 @@ import { HEADER_AND_FOOTER_OPTIONS } from '../header-and-footer-options';
   styleUrl: './header-and-footer.scss',
   host: {
     '[attr.data-width]': 'options().width',
+    '[attr.data-header]': 'options().header',
     '[attr.data-navigation]': 'options().navigation',
     '[attr.data-header-look]': 'options().header',
     '[attr.data-footer]': 'options().footer',

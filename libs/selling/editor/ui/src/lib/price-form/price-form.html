@@ -13,7 +13,10 @@
 </ds-radio>
 <div class="row">
   @if (now.saleMode !== 'contact') {
-    <ds-form-field [label]="priceLabel() | text" [note]="currency()">
+    <ds-form-field
+      [label]="priceLabel() | text"
+      [note]="currencies().length ? '' : currency()"
+    >
       <ds-number-input
         [min]="0"
         [step]="1"
@@ -23,6 +26,16 @@
         (valueChange)="changed.emit({ amount: $event })"
       />
     </ds-form-field>
+    @if (currencies().length) {
+      <ds-form-field [label]="'Currency' | text">
+        <select
+          dsSelect
+          [options]="currencies()"
+          [value]="currency()"
+          (valueChange)="changed.emit({ currency: $event })"
+        ></select>
+      </ds-form-field>
+    }
   }
   @if (now.saleMode === 'rental') {
     <ds-form-field [label]="'For each' | text">

@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/core": "^22.3.0",
+    "@marketplace/core/actions": "0.0.1",
     "@marketplace/core/api": "0.0.1",
     "@marketplace/core/catalog": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",

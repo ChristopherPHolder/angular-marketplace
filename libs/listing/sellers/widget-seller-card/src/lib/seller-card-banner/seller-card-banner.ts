@@ -8,6 +8,8 @@ import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
 import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
+import { SellerCardOptions } from '../seller-card-options';
+import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
 
 /** Their own picture across the whole width, with the name on top. */
 @Component({
@@ -19,6 +21,7 @@ import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
     Link,
     MarketLink,
     Rating,
+    SellerCardPhone,
     SellerTitlePipe,
     TextPipe,
   ],
@@ -50,6 +53,13 @@ import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
         <button type="button" dsButton (click)="asked.emit()">
           {{ 'Write a message' | text }}
         </button>
+      }
+      @if (options().contact !== 'message' && seller().contactPhone; as phone) {
+        <listing-seller-card-phone
+          [phone]="phone"
+          [options]="options()"
+          [title]="about()"
+        />
       }
     </div>
   </article>`,
@@ -93,5 +103,8 @@ import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 export class SellerCardBanner {
   readonly seller = input.required<Seller>();
   readonly canWrite = input.required<boolean>();
+  readonly options = input.required<SellerCardOptions>();
+  /** What they sell on this page. */
+  readonly about = input<string>();
   readonly asked = output<void>();
 }

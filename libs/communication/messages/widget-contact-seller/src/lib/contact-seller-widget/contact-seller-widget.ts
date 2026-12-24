@@ -1,14 +1,18 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { MessagesStore } from '@marketplace/communication/messages/data-access';
 import { quickQuestions } from '@marketplace/communication/messages/ui';
 import { Actions } from '@marketplace/core/actions/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { Attempt } from '@marketplace/core/errors/util';
 import { FormSuccess } from '@marketplace/core/forms/ui';
 import { FormValues } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { marketUrl } from '@marketplace/core/navigation/util';
 import { Session } from '@marketplace/core/session/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
+import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { ContactSellerChat } from '../contact-seller-chat/contact-seller-chat';
 import { ContactSellerForm } from '../contact-seller-form/contact-seller-form';
@@ -23,6 +27,7 @@ import { ContactSellerPhoneNumber } from '../contact-seller-phone-number/contact
   selector: 'communication-contact-seller-widget',
   imports: [
     Alert,
+    Button,
     ContactSellerChat,
     ContactSellerForm,
     ContactSellerPhoneNumber,
@@ -51,12 +56,24 @@ export class ContactSellerWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(MessagesStore);
   private readonly session = inject(Session);
+  private readonly market = inject(MarketStore);
+  private readonly router = inject(Router);
   private readonly actions = inject(Actions);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'form';
   protected readonly options = readContactSellerOptions(this.widget.options);
   protected readonly sending = new Attempt();
   protected readonly isSent = signal(false);
+
+  /** Whoever isn't signed in does that first, so that no words get lost. */
+  protected readonly isKnown = this.session.isSignedIn;
+
+  protected signIn(): void {
+    const { market } = this.market.configuration();
+    void this.router.navigate([marketUrl(market, 'sign-in')], {
+      queryParams: { returnTo: this.router.url },
+    });
+  }
 
   private readonly listing = this.store.listing(() => this.listingId);
   private readonly seller = this.store.seller(() => {
@@ -79,24 +96,10 @@ export class ContactSellerWidget {
   }
 
   protected async send(answers: FormValues): Promise<void> {
+    const text = String(answers['text'] ?? answers['phone']);
     this.isSent.set(
       await this.sending.run(() =>
-        this.store.start({
-          subject: 'Question about a listing',
-          kind: 'private',
-          listingId: this.listingId ?? '',
-          startedById: this.session.user()?.id ?? '',
-          withId: '',
-          messages: [
-            {
-              id: '1',
-              authorId: this.session.user()?.id ?? '',
-              authorName: this.session.user()?.name ?? '',
-              text: String(answers['text'] ?? answers['phone']),
-              sentAt: new Date().toISOString(),
-            },
-          ],
-        }),
+        this.store.askSeller(this.listingId ?? '', text),
       ),
     );
   }

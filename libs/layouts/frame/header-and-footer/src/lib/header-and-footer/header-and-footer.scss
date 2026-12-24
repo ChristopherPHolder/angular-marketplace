@@ -31,6 +31,29 @@ header {
   background: var(--color-surface);
 }
 
+/* What stands in it takes its colors from the market, so those swap in here. */
+:host([data-header='coloured']) {
+  --header-color: var(--color-primary);
+  --header-text: var(--color-on-primary);
+
+  header {
+    border-block-end-color: transparent;
+    background: var(--header-color);
+    color: var(--header-text);
+  }
+
+  header > * {
+    --color-background: var(--header-color);
+    --color-surface: var(--header-color);
+    --color-text: var(--header-text);
+    --color-text-muted: var(--header-text);
+    --color-primary: var(--header-text);
+    --color-on-primary: var(--header-color);
+    --color-border: color-mix(in srgb, var(--header-text) 45%, transparent);
+    --color-focus: var(--header-text);
+  }
+}
+
 .sticky {
   position: sticky;
   inset-block-start: 0;
