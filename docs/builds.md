@@ -53,9 +53,9 @@ The CLI doesn't fit into a CI machine: its dev server had 9 to 11 GB on the disk
 
 Visitors get a page that works sooner, and shows later. On a slow phone that Chrome pretends to be on the laptop, Vite's works after 4.3 s and the CLI's after 4.8 s, but it shows after 1.0 s instead of 0.3 s. The CLI writes the most important styles into the HTML, and with Vite the browser waits for a stylesheet first.
 
-Measure again with `npm run compare`, in a clone: a git worktree shares the cache of the CLI with the main checkout, so nothing would be cold.
+Measure again [on CI or on your own machine](#comparing-with-the-setup-from-before).
 
-CI spreads lint over 2 machines and the tests over 4, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
+CI only checks the setup with Vite: lint on 2 machines and the tests on 4, spread by [`tools/ci/shard.mjs`](../tools/ci/shard.mjs), and the build with its server and browser tests on one. Each run shows the seconds of every job in its summary, and nothing is shared between the jobs. What still uses the Angular CLI, such as building the libraries first, only runs in the benchmarks.
 
 So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
 
@@ -104,6 +104,31 @@ Two settings hold this together:
 
 - `apps/marketplace/tsconfig.app.incremental.json` points `@marketplace/*` at `dist/libs`.
 - Every library's `ng-package.json` sets `deleteDestPath: false`. Without it, a rebuild empties the library's output first and the server fails with "Cannot find module".
+
+## Comparing with the setup from before
+
+The workflow [Benchmarks](../.github/workflows/benchmarks.yml) only starts by hand: on GitHub under Actions, Benchmarks, Run workflow, or with
+
+```sh
+gh workflow run benchmarks.yml                                # the build with both, 3 rounds
+gh workflow run benchmarks.yml -f what=serve -f rounds=5
+gh workflow run benchmarks.yml -f what=build -f setups=vite -f rounds=10
+```
+
+| `what`        | Measures                                                               | A round takes |
+| ------------- | ---------------------------------------------------------------------- | ------------- |
+| `serve`       | The dev server: cold, again, edits, a type error, a second page        | 1 to 2 hours  |
+| `build`       | The build: cold, unchanged, after an edit, and how fast its page shows | 17 to 27 min  |
+| `one`         | One test file, and watching it                                         | 3 min         |
+| `test`        | The tests of three projects                                            | 6 to 9 min    |
+| `suite`       | All tests, on 4 machines                                               | up to 19 min  |
+| `pools`       | [Ways to run the tests](decisions/0030-tests-in-contexts.md) with Vite | 13 to 18 min  |
+| `incremental` | Every library on its own and then the app, with the CLI                | about 25 min  |
+| `everything`  | The first five                                                         | 1 to 2 hours  |
+
+Every round has a machine of its own, and both setups take turns on it. The table is in the summary of the run, and the logs of what failed are with its artifacts. Some tests sometimes fail with the CLI, and then that part has no time.
+
+On your own machine, `npm run compare` does the same. Run it in a clone: a git worktree shares the cache of the CLI with the main checkout, so nothing would be cold.
 
 ## Measuring
 
