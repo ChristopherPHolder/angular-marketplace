@@ -9,6 +9,7 @@
  *   npm run compare -- test --projects=design-system,account
  *   npm run compare -- build --only=legacy       the baseline by itself
  *   npm run compare -- suite --part=2/8          every test once, or a part of it
+ *   npm run compare -- incremental               every library first, then the app
  *   npm run compare -- test --variants=legacy,jsdom,vmForks
  *                                                ways to run the tests with Vite
  *   npm run compare -- report results/*.json     one table from several runs
@@ -144,6 +145,9 @@ const tools =
         },
     ) ?? [legacy, vite].filter(({ id }) => !only || id === only);
 
+/** These take long, so only when asked for. */
+const LONG = ['suite', 'incremental'];
+
 /** Longer than anything here should take, so what hangs doesn't hold up the rest. */
 const LIMIT = 45 * 60_000;
 /** Runs in the page. `ngh` is what the server leaves for Angular to take over. */
@@ -252,7 +256,7 @@ const scenarios = {
     }
   },
 
-  /** Takes long, so only when asked for. The parts are those of tools/ci/shard.mjs. */
+  /** The parts are those of tools/ci/shard.mjs. */
   async suite(turns) {
     for (const tool of turns) {
       await attempt(tool, `whole suite, part ${part}`, async () => {
@@ -266,6 +270,16 @@ const scenarios = {
         });
       });
     }
+  },
+
+  /** Only the CLI builds the app from its built libraries, so nobody takes turns. */
+  async incremental() {
+    const what = 'production build, libraries first';
+    await attempt(legacy, what, async () => {
+      const command = [NX, 'build-legacy-incremental', 'marketplace'];
+      command.push(`--parallel=${parallel}`);
+      record(legacy, what, await done(legacy, command));
+    });
   },
 };
 
@@ -288,7 +302,7 @@ async function measure() {
       const first = (round - 1) % tools.length;
       const turns = [...tools.slice(first), ...tools.slice(0, first)];
       for (const [name, scenario] of Object.entries(scenarios)) {
-        if (wanted.length ? wanted.includes(name) : name !== 'suite')
+        if (wanted.length ? wanted.includes(name) : !LONG.includes(name))
           await scenario(turns);
       }
     }

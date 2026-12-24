@@ -60,8 +60,6 @@ A second one for `@angular/build:unit-test` could bring the test setup of step 1
 
 What stays for people is steps 1, 8, 9, 12 and 13: measuring, and code that depended on the old tools. Step 8 mostly goes away with [this fix in the plugin](https://github.com/push-based/vite-plugin-ngp/pull/190).
 
-Nobody has built this yet. Three things to decide first:
+There is a prototype of this on the branch [`feat/vite-builders`](https://github.com/ChristopherPHolder/angular-marketplace/tree/feat/vite-builders/tools/vite-builders), for `build`, `serve` and `test`. They are builders of the Angular CLI, which Nx runs as well, so one implementation serves both. All tests and the build pass with it, and a `vite.config.mts` can still be added to what they do. Only steps 8 and 9 were left to do by hand.
 
-- **An executor, or a generator that writes a `vite.config.mts` once.** The executor is less to read and easy to undo. But then the Vite config is hidden, and somebody who wants another Vite plugin needs a way in. Reading an optional `vite.config.mts` and adding it to the rest solves that.
-- **For Nx, or for `ng` as well.** Nx also runs builders of the Angular CLI, so one builder can serve both.
-- **Where it lives.** The plugin [decided](https://github.com/push-based/vite-plugin-ngp/blob/main/docs/decisions.md) not to read `angular.json` (36), and to look again at a helper for people who keep both setups side by side. That is this case. A package of its own keeps the plugin as it is.
+Whether they become part of the plugin is discussed in [its issue 272](https://github.com/push-based/vite-plugin-ngp/issues/272): in which package they would live, whether they are meant to stay or only help while moving, and how the tests tell the plugin that they are tests.
