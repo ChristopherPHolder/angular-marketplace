@@ -111,7 +111,7 @@ export default await libraryConfig('${prefixOf(path)}');
         ...(tested
           ? {
               test: {
-                executor: '@nx/angular:unit-test',
+                executor: './tools/vite-builders:unit-test',
                 options: { watch: false },
               },
             }

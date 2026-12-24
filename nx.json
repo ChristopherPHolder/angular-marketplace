@@ -25,7 +25,7 @@
         }
       ]
     },
-    "@nx/angular:unit-test": {
+    "./tools/vite-builders:unit-test": {
       "cache": true,
       "inputs": [
         "default",
@@ -37,7 +37,7 @@
         "setupFiles": ["tools/testing/setup.ts"]
       }
     },
-    "@nx/angular:application": {
+    "./tools/vite-builders:application": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
