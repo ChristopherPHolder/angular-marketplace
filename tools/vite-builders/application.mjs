@@ -3,11 +3,13 @@ import { createBuilder } from 'vite';
 import { readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { failed } from './failed.mjs';
+import { warnAboutIgnored } from './ignored.mjs';
 import { viteOptionsOf } from './vite-options.mjs';
 
 export default createAngularBuilder(async (options, context) => {
   const { root } = await context.getProjectMetadata(context.target);
   try {
+    warnAboutIgnored('application', options, context.logger);
     const config = await viteOptionsOf(options, {
       workspace: context.workspaceRoot,
       project: context.target.project,

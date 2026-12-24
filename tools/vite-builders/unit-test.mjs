@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ngp } from '@push-based/vite-plugin-ngp';
 import { failed } from './failed.mjs';
+import { warnAboutIgnored } from './ignored.mjs';
 import { startVitest } from 'vitest/node';
 
 export default createAngularBuilder((options, context) =>
@@ -10,6 +11,7 @@ export default createAngularBuilder((options, context) =>
 );
 
 async function runTests(options, context) {
+  warnAboutIgnored('unit-test', options, context.logger);
   const { workspaceRoot: workspace, target } = context;
   const metadata = await context.getProjectMetadata(target);
   const project = resolve(workspace, metadata.root);
@@ -66,7 +68,8 @@ async function runTests(options, context) {
       ],
     },
   );
-  if (vitest?.shouldKeepServer()) await new Promise(() => {});
+  if (vitest?.shouldKeepServer())
+    await new Promise((stop) => vitest.onClose(stop));
   await vitest?.close();
   return { success: !process.exitCode };
 }

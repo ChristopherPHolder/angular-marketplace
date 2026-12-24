@@ -6,9 +6,11 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { createServer, mergeConfig } from 'vite';
+import { warnAboutIgnored } from './ignored.mjs';
 import { viteOptionsOf } from './vite-options.mjs';
 
 export default createAngularBuilder(async function* (options, context) {
+  warnAboutIgnored('dev-server', options, context.logger);
   const target = targetFromTargetString(
     options.buildTarget,
     context.target.project,
