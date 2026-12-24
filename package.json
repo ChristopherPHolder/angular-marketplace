@@ -10,7 +10,8 @@
     "duplicates": "node tools/duplicates/index.mjs",
     "measure": "node tools/measure/index.mjs",
     "compare": "node tools/measure/compare.mjs",
-    "new-market": "node tools/new-market/index.mjs"
+    "new-market": "node tools/new-market/index.mjs",
+    "import-listivo": "node tools/import-listivo/index.mjs"
   },
   "private": true,
   "dependencies": {

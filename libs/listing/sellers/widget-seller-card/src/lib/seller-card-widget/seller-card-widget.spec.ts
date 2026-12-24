@@ -109,6 +109,23 @@ describe(SellerCardWidget, () => {
     );
   });
 
+  it('offers no WhatsApp to a seller who takes no chats', async () => {
+    mountSellerCard({
+      seed: {
+        listings: [listing],
+        sellers: [
+          { ...seller, contactPhone: '+52 999 555 0100', contactByChat: false },
+        ],
+      },
+      options: { contact: 'phone-and-whatsapp' },
+    });
+
+    await screen.findByRole('button', { name: 'Show the phone number' });
+    expect(
+      screen.queryByRole('link', { name: 'Contact on WhatsApp' }),
+    ).toBeNull();
+  });
+
   it('offers no WhatsApp for a number from an unknown country', async () => {
     mountSellerCard({
       seed: withPhone('999 555 0100'),

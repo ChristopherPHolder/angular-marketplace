@@ -36,6 +36,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   audiences: 'audience-rules',
   tests: 'experiments',
   loyalty: 'markets',
+  identity: 'markets',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -73,6 +74,23 @@ const options = byName(
   40,
 );
 
+/** Within the market. Empty for its first page, and never another website. */
+const place = text(300, {
+  pattern: '^(?!https?:)([a-z0-9][A-Za-z0-9/_:?=&.%|+,-]*)?$',
+});
+const menuItem = (depth: number): object =>
+  only(
+    {
+      label: text(60, { minLength: 1 }),
+      path: place,
+      icon: text(40),
+      module: path,
+      permission: text(100),
+      ...(depth > 1 && { children: list(menuItem(depth - 1), 30) }),
+    },
+    ['label', 'path'],
+  );
+
 /** Who sees something, and when. */
 const when = only(
   {
@@ -104,6 +122,30 @@ const widget = (depth: number): object =>
     },
     ['widget'],
   );
+/** A file of the market itself, so nothing on a page comes from somebody else. */
+const ownFile = (endings: string) =>
+  text(300, { pattern: `^/[A-Za-z0-9][A-Za-z0-9/_.-]*\\.(${endings})$` });
+const ownPicture = ownFile('svg|png|jpg|jpeg|webp|avif');
+const look = only(
+  {
+    ground: { type: 'string', enum: ['soft', 'tinted', 'strong', 'picture'] },
+    picture: ownPicture,
+    badge: text(80),
+    title: text(120),
+    text: text(400),
+    heading: { type: 'string', enum: ['above', 'beside', 'centred'] },
+    link: only(
+      {
+        label: text(60, { minLength: 1 }),
+        path: place,
+        as: { type: 'string', enum: ['link', 'button'] },
+        at: { type: 'string', enum: ['title', 'end'] },
+      },
+      ['label', 'path'],
+    ),
+  },
+  [],
+);
 const section = (depth: number): object =>
   only(
     {
@@ -111,6 +153,7 @@ const section = (depth: number): object =>
       options,
       widgets: list(widget(4), 30),
       label: text(80),
+      look,
       when,
       onPhone: { type: 'string', enum: ['first', 'last'] },
       ...(depth > 1 && { sections: list(section(depth - 1), 20) }),
@@ -143,17 +186,6 @@ const attribute = only(
   },
   ['name', 'label', 'type'],
 );
-const menuItem = only(
-  {
-    label: text(60, { minLength: 1 }),
-    // Empty for the first page of the market. Never another website.
-    path: text(200, { pattern: '^([a-z0-9][A-Za-z0-9/_:-]*)?$' }),
-    icon: text(40),
-    module: path,
-    permission: text(100),
-  },
-  ['label', 'path'],
-);
 
 const money = { type: 'number', minimum: 0, maximum: 1_000_000_000 };
 const share = { type: 'number', minimum: 0, maximum: 100 };
@@ -162,8 +194,6 @@ const whole = (maximum: number) => ({ type: 'integer', minimum: 0, maximum });
 const listed = list(path, 60);
 const countries = list(text(2, { pattern: '^[A-Z]{2}$' }), 250);
 const day = text(10, { pattern: '^\\d{4}-\\d{2}-\\d{2}$' });
-/** Within the market. */
-const place = text(300, { pattern: '^([a-z0-9][A-Za-z0-9/_:?=&.-]*)?$' });
 
 /** Lines, and groups of lines inside: only so deep that people still get them. */
 const conditions = (depth: number): object =>
@@ -209,7 +239,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   name: text(60, { minLength: 1 }),
   language: text(20, { pattern: '^[a-z]{2}(-[A-Z]{2})?$' }),
   currency: text(3, { pattern: '^[A-Z]{3}$' }),
-  theme: byName(text(200), 40),
+  theme: byName(text(200), 60),
   texts: byName(text(2000), 3000),
   translations: byName(byName(text(2000), 3000), 20),
   modules: list(path, 500),
@@ -217,7 +247,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   rules: byName(options, 500),
   catalog: kinds({ slots }),
   things: kinds({ goesWith: list(path, 60) }),
-  navigation: list(menuItem, 30),
+  navigation: list(menuItem(2), 30),
   frame: path,
   frameOptions: options,
   pages: byName(page, 400),
@@ -413,7 +443,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
               label: text(80, { minLength: 1 }),
               changes: only(
                 {
-                  theme: byName(text(200), 40),
+                  theme: byName(text(200), 60),
                   texts: byName(text(2000), 100),
                   pages: byName(page, 20),
                   interactions: byName(text(60), 40),
@@ -466,6 +496,72 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
           ['id', 'name', 'points', 'kind'],
         ),
         40,
+      ),
+    },
+    [],
+  ),
+  identity: only(
+    {
+      logo: ownPicture,
+      phone: text(40, { pattern: '^[0-9+() .-]*$' }),
+      email: text(200, { pattern: '^[^\\s@<>]+@[^\\s@<>]+$' }),
+      profiles: list(
+        only(
+          {
+            label: text(40, { minLength: 1 }),
+            address: text(300, { pattern: '^https://[^\\s"<>]+$' }),
+            icon: text(40),
+          },
+          ['label', 'address'],
+        ),
+        12,
+      ),
+      header: only(
+        {
+          search: { type: 'boolean' },
+          profiles: { type: 'boolean' },
+          signUp: { type: 'boolean' },
+          action: only({ label: text(40, { minLength: 1 }), path: place }, [
+            'label',
+            'path',
+          ]),
+        },
+        [],
+      ),
+      footer: only(
+        {
+          text: text(600),
+          columns: list(
+            only(
+              {
+                title: text(60, { minLength: 1 }),
+                links: list(
+                  only({ label: text(60, { minLength: 1 }), path: place }, [
+                    'label',
+                    'path',
+                  ]),
+                  20,
+                ),
+              },
+              ['title', 'links'],
+            ),
+            6,
+          ),
+          widgets: list(widget(1), 4),
+        },
+        [],
+      ),
+      languages: list(text(20, { pattern: '^[a-z]{2}(-[A-Z]{2})?$' }), 40),
+      fonts: list(
+        only(
+          {
+            family: text(60, { pattern: '^[\\w -]+$' }),
+            file: ownFile('woff2'),
+            weights: text(9, { pattern: '^[1-9]\\d{2,3}( [1-9]\\d{2,3})?$' }),
+          },
+          ['family', 'file'],
+        ),
+        12,
       ),
     },
     [],

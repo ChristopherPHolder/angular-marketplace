@@ -100,6 +100,27 @@ footer {
   color: var(--color-text-muted);
 }
 
+/* A dark one. What stands in it draws with the same variables, so they change places. */
+:host([data-footer='strong']) footer {
+  --ground: var(--color-strong, var(--color-text));
+  --ink: var(--color-on-strong, var(--color-background));
+
+  border-block-start: 0;
+  background: var(--ground);
+  color: var(--ink);
+
+  > * {
+    --color-background: var(--ground);
+    --color-surface: color-mix(in srgb, var(--ink) 10%, var(--ground));
+    --color-text: var(--ink);
+    --color-text-muted: color-mix(in srgb, var(--ink) 80%, var(--ground));
+    --color-primary: var(--ink);
+    --color-on-primary: var(--ground);
+    --color-border: color-mix(in srgb, var(--ink) 25%, var(--ground));
+    --color-focus: var(--ink);
+  }
+}
+
 @media (width < 48rem) {
   .body {
     flex-direction: column;
@@ -127,6 +148,18 @@ footer {
   }
   .sticky ~ .body {
     --frame-top: 73px;
+  }
+  /* The name and the tools stand in the header themselves, with the menu in between. */
+  :host([data-navigation='between']) {
+    .brand {
+      display: contents;
+      --header-display: contents;
+      --header-tools-order: 2;
+    }
+    nav {
+      flex: 1;
+      order: 1;
+    }
   }
   :host([data-navigation='below']) nav {
     flex: 1 0 100%;

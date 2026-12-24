@@ -8,6 +8,7 @@ import {
 } from '@marketplace/sources/made-up/world';
 import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { DemoTable } from './demo-table';
+import { OwnRecords, STILL_MADE_UP, thingsIn } from './own-records';
 
 export interface DemoOptions {
   /** What time it is. Everything in the demo happened shortly before. */
@@ -15,6 +16,8 @@ export interface DemoOptions {
   /** Where changes are kept. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly signIn?: DemoSignIn;
+  /** What a market starts with, by its address. Without it, all is made up. */
+  readonly recordsOf?: (market: string) => OwnRecords | undefined;
 }
 
 export interface DemoSignIn {
@@ -56,6 +59,8 @@ export class DemoStart {
     readonly configuration: MarketConfiguration,
     readonly world: World,
     readonly now: () => Date,
+    /** What this market brought itself. */
+    readonly own?: OwnRecords,
   ) {}
 
   /** In what this market is paid in, without halves of a cent. */
@@ -93,10 +98,12 @@ export class DemoMarket extends DemoStart {
     configuration: MarketConfiguration,
     now: () => Date,
     private readonly storage: Storage = memoryStorage(),
+    own?: OwnRecords,
   ) {
     const firstDay = now();
-    super(configuration, makeWorld(configuration, firstDay), now);
-    this.start = new DemoStart(configuration, this.world, () => firstDay);
+    const things = own && thingsIn(own, configuration);
+    super(configuration, makeWorld(configuration, firstDay, things), now, own);
+    this.start = new DemoStart(configuration, this.world, () => firstDay, own);
   }
 
   /**
@@ -110,7 +117,9 @@ export class DemoMarket extends DemoStart {
   ): DemoTable<T> {
     let drawer = this.drawers.get(kind);
     if (!drawer) {
-      const items = fill(this.start, this.chanceFor(kind));
+      // Nobody should find made-up reviews or orders next to real things.
+      const isEmpty = this.own && !STILL_MADE_UP.has(kind);
+      const items = isEmpty ? [] : fill(this.start, this.chanceFor(kind));
       const table = new DemoTable(items, this.savedOf<T>(kind));
       drawer = { table, nameOf } as unknown as Drawer;
       this.drawers.set(kind, drawer);
@@ -156,6 +165,7 @@ export class DemoConnection {
     private readonly now: () => Date,
     readonly storage: Storage = memoryStorage(),
     readonly signIn: DemoSignIn = { isOpen: true },
+    private readonly recordsOf: DemoOptions['recordsOf'] = () => undefined,
   ) {}
 
   /** Two sources that name the same market share what is in it. */
@@ -163,7 +173,12 @@ export class DemoConnection {
     const { market } = configuration;
     const known = this.markets.get(market);
     if (known) return known;
-    const made = new DemoMarket(configuration, this.now, this.storage);
+    const made = new DemoMarket(
+      configuration,
+      this.now,
+      this.storage,
+      this.recordsOf?.(market),
+    );
     this.markets.set(market, made);
     return made;
   }
@@ -174,6 +189,7 @@ export function createDemoConnection({
   now = () => new Date(),
   storage,
   signIn,
+  recordsOf,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(now, storage, signIn);
+  return new DemoConnection(now, storage, signIn, recordsOf);
 }

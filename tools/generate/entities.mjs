@@ -506,6 +506,7 @@ const DESCRIPTIONS = {
         ...optional,
         examples: ['+43 1 5550143', '+49 30 5550172'],
       }),
+      flag('contactByChat', 'Takes chats on that phone', optional),
       reference('addressId', 'Address', 'address', { ...optional }),
       text('city', 'City', { examples: CITIES }),
       rating('rating', 'Rating', { ...system, range: [3.4, 5] }),

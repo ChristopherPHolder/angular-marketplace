@@ -3,6 +3,46 @@
   font-family: var(--font-body);
 }
 
+li {
+  position: relative;
+}
+
+/* The link with its button, and below them what belongs to it. */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  > a {
+    flex: 1;
+    padding-inline-end: 0;
+  }
+
+  > button {
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+}
+
+.inside {
+  display: none;
+  flex: 1 0 100%;
+  flex-direction: column;
+  padding-inline-start: calc(var(--space) * 4);
+
+  &.open {
+    display: flex;
+  }
+}
+
 ul {
   display: flex;
   gap: var(--space);

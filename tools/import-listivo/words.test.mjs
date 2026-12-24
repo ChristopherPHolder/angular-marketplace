@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { toNumber, toText, withoutContacts } from './words.mjs';
+
+test('leaves out how to reach somebody', () => {
+  assert.equal(
+    withoutContacts('Informes al 999 123 4567 o +52 1 (999) 123-45-67.'),
+    'Informes al o .',
+  );
+  assert.equal(
+    withoutContacts(
+      'Escribe a ana.ruiz@mail.example o https://wa.me/529991234567',
+    ),
+    'Escribe a o',
+  );
+});
+
+test('keeps prices, years and sizes', () => {
+  const text = 'Precio $1,150,000 MXN, modelo 2018, 27 pies, 300 HP';
+  assert.equal(withoutContacts(text), text);
+});
+
+test('reads what people see', () => {
+  assert.equal(
+    toText('<p>Uno &amp; dos</p>\n<ul><li>Radar</li><li>GPS</li></ul>'),
+    'Uno & dos\n• Radar\n• GPS',
+  );
+});
+
+test('finds the number in an answer', () => {
+  assert.equal(toNumber(' $27,000'), 27000);
+  assert.equal(toNumber('300 por motor'), 300);
+  assert.equal(toNumber('8.5 MH'), 8.5);
+  assert.equal(toNumber('consultar'), undefined);
+});

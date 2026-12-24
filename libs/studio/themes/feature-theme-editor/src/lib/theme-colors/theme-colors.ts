@@ -2,8 +2,10 @@ import { Component, computed, input, output } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   COLOR_NAMES,
-  STANDARD_COLORS,
   Theme,
+  atNight,
+  byDay,
+  colorsOf,
   findContrastProblems,
   nightNameOf,
 } from '@marketplace/core/theming/util';
@@ -40,16 +42,17 @@ export class ThemeColors {
   readonly changed = output<ThemeChange>();
 
   protected readonly colors = computed(() => {
-    const [theme, atNight] = [this.theme(), this.atNight()];
+    const [theme, isNight] = [this.theme(), this.atNight()];
+    const shown = colorsOf(isNight ? atNight(theme) : byDay(theme));
     const problems = findContrastProblems(theme).filter(
-      (problem) => !!problem.atNight === atNight,
+      (problem) => !!problem.atNight === isNight,
     );
     return COLOR_NAMES.map((color) => {
-      const name = atNight ? nightNameOf(color) : color;
+      const name = isNight ? nightNameOf(color) : color;
       return {
         name,
         label: COLOR_LABELS[color],
-        value: theme[name] ?? theme[color] ?? STANDARD_COLORS[color],
+        value: shown[color],
         swatches: color === 'color-primary' ? MAIN_COLORS : [],
         isHard: problems.some((problem) => problem.color === color),
       };

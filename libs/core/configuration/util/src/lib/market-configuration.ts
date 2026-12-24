@@ -1,6 +1,7 @@
 import type { Audience } from './rules/audience';
 import type { LegalRules } from './rules/legal-rules';
 import type { LoyaltyRules } from './rules/loyalty-rules';
+import type { MarketIdentity } from './rules/market-identity';
 import type { MarketTest } from './rules/market-test';
 import type { SearchTuning } from './rules/search-tuning';
 import type { SellingRules } from './rules/selling-rules';
@@ -59,6 +60,8 @@ export interface MarketConfiguration {
   readonly tests?: readonly MarketTest[];
   /** Points for what people buy. What is missing is the usual, see `account/loyalty`. */
   readonly loyalty?: LoyaltyRules;
+  /** Its logo, how to reach it, and what stands around every page. */
+  readonly identity?: MarketIdentity;
 }
 
 /**
@@ -102,6 +105,8 @@ export interface Section {
   readonly sections?: readonly Section[];
   /** What a section around it calls it, such as on a tab. */
   readonly label?: string;
+  /** Words around it and something behind it. */
+  readonly look?: SectionLook;
   /** Without it, everybody sees it all the time. */
   readonly when?: Condition;
   /**
@@ -109,6 +114,28 @@ export interface Section {
    * people see changes, so use it where the order says nothing.
    */
   readonly onPhone?: 'first' | 'last';
+}
+
+/** What makes a part of a page stand out: a heading, and a ground across the whole window. */
+export interface SectionLook {
+  /** The colors come from the theme: `--color-surface`, `--color-tint`, `--color-strong`. */
+  readonly ground?: 'soft' | 'tinted' | 'strong' | 'picture';
+  /** For `picture`: its address on the market's own server. */
+  readonly picture?: string;
+  /** A few words in a pill above the title. */
+  readonly badge?: string;
+  readonly title?: string;
+  readonly text?: string;
+  /** Where all of that stands. Above, without it. */
+  readonly heading?: 'above' | 'beside' | 'centred';
+  /** Where there is more of it. */
+  readonly link?: {
+    readonly label: string;
+    readonly path: string;
+    readonly as?: 'link' | 'button';
+    /** Next to the title, or after everything else. */
+    readonly at?: 'title' | 'end';
+  };
 }
 
 /**
@@ -164,6 +191,8 @@ export interface NavigationItem {
   readonly icon?: string;
   readonly module?: string;
   readonly permission?: string;
+  /** More of the same, which open below it. */
+  readonly children?: readonly NavigationItem[];
 }
 
 export interface NotificationRule {

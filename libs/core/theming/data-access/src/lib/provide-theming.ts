@@ -10,7 +10,7 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { readTheme, toCss } from '@marketplace/core/theming/util';
+import { fontFaces, readTheme, toCss } from '@marketplace/core/theming/util';
 import { OwnReading } from './own-reading';
 
 /** The server's stylesheet and the browser's are the same element. */
@@ -32,7 +32,8 @@ export function provideTheming(): EnvironmentProviders {
       const reading = computed(() => readTheme(market.configuration().theme));
       effect(() => {
         const { theme, rejected } = reading();
-        const css = toCss(theme);
+        const css =
+          fontFaces(market.configuration().identity?.fonts) + toCss(theme);
         if (element.textContent !== css) element.textContent = css;
         if (rejected.length && isDevMode()) {
           console.warn(`The theme can't use: ${rejected.join(', ')}`);

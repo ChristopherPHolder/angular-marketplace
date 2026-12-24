@@ -1,9 +1,9 @@
 import {
   ContrastProblem,
-  STANDARD_COLORS,
   Theme,
   atNight,
   byDay,
+  colorsOf,
   findContrastProblems,
   nightNameOf,
 } from '@marketplace/core/theming/util';
@@ -13,7 +13,7 @@ import { makeReadable } from '@marketplace/toolkit/colors';
 export function fixContrast(theme: Theme, problem: ContrastProblem): Theme {
   const { color, on, needed } = problem;
   const shown = problem.atNight ? atNight(theme) : byDay(theme);
-  const colors = { ...STANDARD_COLORS, ...shown };
+  const colors = colorsOf(shown);
   const readable = makeReadable(colors[color], colors[on], needed);
   return { ...theme, [problem.atNight ? nightNameOf(color) : color]: readable };
 }

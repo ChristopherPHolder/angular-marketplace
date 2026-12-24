@@ -58,6 +58,7 @@ import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
         <listing-seller-card-phone
           [phone]="phone"
           [options]="options()"
+          [takesChats]="seller().contactByChat !== false"
           [title]="about()"
         />
       }

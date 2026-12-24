@@ -38,3 +38,4 @@ export { MADE_UP_MESSAGES, messageAbout } from './lib/message-about';
 export type { MadeUpMessage } from './lib/message-about';
 export * from './lib/world';
 export * from './lib/finance-names';
+export { goodsOf } from './lib/goods';

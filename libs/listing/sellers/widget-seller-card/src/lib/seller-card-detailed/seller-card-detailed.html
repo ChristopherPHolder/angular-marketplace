@@ -65,6 +65,7 @@
     <listing-seller-card-phone
       [phone]="phone"
       [options]="options()"
+      [takesChats]="seller().contactByChat !== false"
       [title]="about()"
     />
   }

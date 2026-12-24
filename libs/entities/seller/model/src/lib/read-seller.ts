@@ -37,6 +37,7 @@ const read = object<Seller>(
     registrationNumber: text,
     contactEmail: text,
     contactPhone: text,
+    contactByChat: flag,
     addressId: text,
     addressName: text,
   },

@@ -19,6 +19,8 @@ export interface Seller {
   readonly registrationNumber?: string;
   readonly contactEmail?: string;
   readonly contactPhone?: string;
+  /** Whether that phone takes chats, such as WhatsApp. Yes, when nobody said. */
+  readonly contactByChat?: boolean;
   readonly addressId?: string;
   readonly addressName?: string;
   readonly city: string;

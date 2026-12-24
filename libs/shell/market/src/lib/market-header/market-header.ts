@@ -22,6 +22,7 @@ import { ScrollingHeader } from '@marketplace/interactions/scrolling';
 import { AccountMenu } from '@marketplace/shell/account-menu';
 import { SignOut } from '@marketplace/shell/backend';
 import { BAG, HEADER_TOOLS } from '../market-tools';
+import { SocialLinks } from '../social-links/social-links';
 
 /** The market's name, a way to search, and what belongs to the person. */
 @Component({
@@ -33,6 +34,7 @@ import { BAG, HEADER_TOOLS } from '../market-tools';
     Icon,
     MarketLink,
     SearchField,
+    SocialLinks,
     TextPipe,
     WidgetHost,
   ],
@@ -45,6 +47,8 @@ export class MarketHeader {
   private readonly navigation = inject(Navigation);
   protected readonly signOut = inject(SignOut);
   protected readonly market = inject(MarketStore).configuration;
+  protected readonly identity = computed(() => this.market().identity ?? {});
+  protected readonly choices = computed(() => this.identity().header ?? {});
 
   /** Where things fly to when somebody adds them. */
   protected readonly bag = BAG;

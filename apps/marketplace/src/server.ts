@@ -14,6 +14,7 @@ import { createServer } from './server/create-server';
 import { markets } from '@marketplace/server/markets';
 import { plannedSources } from './server/markets/planned-sources';
 import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
+import { recordsIn } from './server/markets/own-records';
 import { readEnvironment } from './server/environment';
 import { sqliteStorage } from '@marketplace/server/storage';
 import { memoryStorage } from '@marketplace/toolkit/storage';
@@ -34,6 +35,7 @@ const app = createServer({
   markets: environment.isDemo ? chosen : withOwnAccounts(chosen),
   sourcesFor: plannedSources({
     storage,
+    recordsOf: recordsIn(environment.marketsFolder),
     signIn: {
       isOpen: environment.isDemo,
       admin: environment.admin,
@@ -43,6 +45,7 @@ const app = createServer({
     },
   }),
   storage,
+  marketsFolder: environment.marketsFolder,
   sessions: environment.sessions,
   trustProxy: environment.trustProxy,
   demoPeople: environment.isDemo

@@ -1,0 +1,273 @@
+import { decode, toNumber, toText, withoutContacts } from './words.mjs';
+
+const DAY = 86_400_000;
+/** In Spanish, as the site says how long somebody is a member. */
+const SPANS = { día: 1, semana: 7, mes: 30.4, año: 365.25 };
+
+/**
+ * What the site shows, in the words of this app.
+ * @param plan which of the site's fields means what
+ */
+export function toRecords(plan, site, now = new Date()) {
+  const pictures = new Map();
+  /** Remembers to fetch it, and says where it will be. */
+  const picture = (address, alt, size) => {
+    const { pathname } = new URL(address);
+    const name = pathname.replace(/^\/wp-content\/uploads\//, '');
+    const { width, height } = size;
+    const [, stem, end] = /^(.*?)(?:-scaled)?(\.\w+)$/.exec(address) ?? [];
+    const sized = `${stem}-${width}x${height}${end}`;
+    pictures.set(name, size.isOriginal ? [address] : [sized, address]);
+    return { src: `${plan.filesAt}/${name}`, alt, width, height };
+  };
+  const [width, height] = plan.photoSize;
+  const people = new Map(site.authors.map((one) => [one.id, one]));
+  const sellers = new Map();
+
+  const sellerOf = (listing, page) => {
+    const known = sellers.get(listing.author);
+    if (known) return known;
+    const { name, slug } = people.get(listing.author);
+    const group = Object.keys(plan.groups).find((one) =>
+      plan.groups[one].includes(slug),
+    );
+    const isFirst = slug === plan.signInAs;
+    const about = /Tipo de cuenta:\s*(?:<[^>]+>\s*)*([^<]+)/.exec(page)?.[1];
+    const avatar =
+      avatarIn(page, slug) ?? avatarIn(site.profiles, slug) ?? undefined;
+    const title = decode(name);
+    const seller = {
+      // The first one belongs to whoever tries the demo as a seller.
+      id: isFirst ? 'demo:1' : `demo:${listing.author}`,
+      userId: isFirst ? 'demo:2' : `demo:${1000 + listing.author}`,
+      name: title,
+      slug,
+      kind: about?.trim() === 'Empresarial' ? 'professional' : 'private',
+      status: 'active',
+      logo: avatar && picture(avatar, title, { width: 100, height: 100 }),
+      specialties: group ? [group] : [],
+      city: '',
+      rating: 0,
+      reviews: 0,
+      sales: 0,
+      answersWithin: 24,
+      verified: false,
+      joinedAt: memberSince(page, now),
+      // Nobody has this number. The real one stays on the site.
+      contactPhone: `+${plan.callingCode} 000 000 ${String(1000 + sellers.size)}`,
+      contactByChat: page.includes('Contactar por WhatsApp'),
+    };
+    sellers.set(listing.author, seller);
+    return seller;
+  };
+
+  const listings = site.listings.map((listing) => {
+    const first = (field) => {
+      const [value] = [listing[field] ?? []].flat();
+      return typeof value === 'string'
+        ? decode(value).trim() || undefined
+        : undefined;
+    };
+    const page = site.pages.get(listing.link) ?? '';
+    const type = plan.types[first(plan.fields.type)];
+    const seller = sellerOf(listing, page);
+    const title = decode(listing.title.rendered).trim();
+    const amount = toNumber(first(plan.fields.price));
+    const state = first(plan.fields.state);
+    const city = first(plan.fields.place) ?? state ?? '';
+    seller.city ||= state ?? '';
+    const attributes = {};
+    for (const [name, { from, as, unit }] of Object.entries(type.attributes)) {
+      const all = [from]
+        .flat()
+        .flatMap((field) => listing[field] ?? [])
+        .map((one) => decode(String(one)).trim())
+        .filter(Boolean);
+      if (!all.length) continue;
+      const number = toNumber(all[0]);
+      const value =
+        as === 'list'
+          ? [...new Set(all)]
+          : as === 'number'
+            ? number
+            : as === 'measurement'
+              ? number && { value: number, unit }
+              : all[0];
+      if (value !== undefined) attributes[name] = value;
+    }
+    return {
+      id: `demo:${listing.id}`,
+      slug: listing.slug,
+      status: first(plan.fields.offer) === plan.soldWord ? 'sold' : 'live',
+      type: type.type,
+      title,
+      description:
+        withoutContacts(toText(listing.content.rendered)) || undefined,
+      price: {
+        amount: amount ?? 0,
+        currency:
+          /[A-Z]{3}/.exec(first(plan.fields.currency) ?? '')?.[0] ??
+          plan.currency,
+      },
+      per: 'once',
+      saleMode: amount ? 'fixed-price' : 'contact',
+      sellerId: seller.id,
+      categoryId: categoryOf(type, attributes),
+      attributes,
+      pictures: (listing[plan.fields.photos] ?? []).map((one, index) =>
+        picture(one, index ? `${title}, foto ${index + 1}` : title, {
+          width,
+          height,
+        }),
+      ),
+      location: {
+        city,
+        country: plan.country,
+        coordinates: plan.places[state] ?? plan.places[''],
+      },
+      quantity: 1,
+      reviews: 0,
+      views: toNumber(/([\d,.]+)\s*Vistas/.exec(page)?.[1]) ?? 0,
+      favorites: 0,
+      bids: 0,
+      sponsored: isFeatured(site.featured, listing.slug),
+      publishedAt: `${listing.date_gmt}.000Z`,
+    };
+  });
+
+  const categories = Object.values(plan.types).flatMap(
+    ({ type, label, id, below = {} }) =>
+      [[label, id], ...Object.entries(below)].map(([name, own]) => ({
+        id: own,
+        name,
+        type,
+        parentId: own === id ? undefined : id,
+      })),
+  );
+
+  const guides = site.posts.map((post) => toGuide(post, { people, picture }));
+  return {
+    listings,
+    sellers: [...sellers.values()],
+    categories,
+    guides,
+    pictures: withFiles(pictures, plan),
+  };
+}
+
+function categoryOf({ id, below = {}, kind }, attributes) {
+  return below[attributes[kind]] ?? id;
+}
+
+function toGuide(post, { people, picture }) {
+  const media = post._embedded?.['wp:featuredmedia']?.[0];
+  const title = decode(post.title.rendered);
+  const of = media?.media_details;
+  const { sections, body } = partsOf(post, picture);
+  const [summary = title] = sections.map(({ text }) => text).filter(Boolean);
+  return {
+    id: `demo:${post.id}`,
+    slug: post.slug,
+    status: 'published',
+    title,
+    summary:
+      summary.length > 200 ? `${summary.slice(0, 197).trim()}…` : summary,
+    sections,
+    body,
+    cover:
+      media?.source_url &&
+      picture(media.source_url, title, {
+        width: of.width,
+        height: of.height,
+        isOriginal: true,
+      }),
+    topic: 'Blog',
+    kind: 'article',
+    authorName: decode(people.get(post.author)?.name ?? ''),
+    minutes: Math.max(
+      1,
+      Math.round(toText(post.content.rendered).split(/\s+/).length / 200),
+    ),
+    views: 0,
+    publishedAt: `${post.date_gmt}.000Z`,
+  };
+}
+
+/** Headings, texts and pictures, in their order. */
+function partsOf(post, picture) {
+  const html = post.content.rendered.replace(
+    /<(style|script|svg)[\s\S]*?<\/\1>/g,
+    '',
+  );
+  const body = [];
+  const sections = [];
+  const pieces = html.matchAll(
+    /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>|<img[^>]*?src="(https?:[^"]+)"[^>]*>|<(p|ul|ol)[^>]*>([\s\S]*?)<\/\4>/g,
+  );
+  for (const [whole, , heading, , , text] of pieces) {
+    const id = `${post.id}-${body.length + 1}`;
+    if (heading !== undefined) {
+      const title = toText(heading);
+      if (!title) continue;
+      body.push({ id, kind: 'heading', title, level: 2 });
+      sections.push({ heading: title, text: '' });
+      continue;
+    }
+    for (const [tag, src] of whole.matchAll(
+      /<img[^>]*?src="(https?:[^"]+)"[^>]*>/g,
+    )) {
+      const width = Number(/ width="(\d+)"/.exec(tag)?.[1] ?? 640);
+      const height = Number(/ height="(\d+)"/.exec(tag)?.[1] ?? 400);
+      body.push({
+        id: `${id}-picture`,
+        kind: 'picture',
+        picture: picture(src, '', { width, height, isOriginal: true }),
+        caption: '',
+        width: 'text',
+      });
+    }
+    const said = text === undefined ? '' : withoutContacts(toText(text));
+    if (!said) continue;
+    body.push({
+      id,
+      kind: 'text',
+      text: {
+        lines: said
+          .split('\n')
+          .map((line) => ({ kind: 'paragraph', text: [{ text: line }] })),
+      },
+    });
+    const last = sections.at(-1);
+    if (last) last.text = [last.text, said].filter(Boolean).join('\n\n');
+    else sections.push({ heading: '', text: said });
+  }
+  return { body, sections };
+}
+
+function memberSince(page, now) {
+  const [, count, word] =
+    /Miembro hace:\s*(\d+)\s*([a-zñáéíóú]+)/.exec(page) ?? [];
+  const days = Object.entries(SPANS).find(([one]) => word?.startsWith(one));
+  const span = days ? Number(count) * days[1] * DAY : 0;
+  // A day more, so it says the same as the site.
+  return new Date(now.getTime() - span - DAY).toISOString();
+}
+
+function avatarIn(page, slug) {
+  const at = page.indexOf(`/user/${slug}/`);
+  if (at < 0) return undefined;
+  const [, address] =
+    /<img[^>]*?data-srcset="([^" ]+)/.exec(page.slice(at, at + 1200)) ?? [];
+  return address?.replace(/-\d+x\d+(\.\w+)$/, '$1');
+}
+
+const isFeatured = (page, slug) =>
+  new RegExp(`card-v\\d--featured"[^>]*href="[^"]*/${slug}/"`).test(page);
+
+/** The logo, the photo behind the title and the like. */
+function withFiles(pictures, { site, files = {} }) {
+  for (const [name, path] of Object.entries(files)) {
+    pictures.set(name, [new URL(path, site).href]);
+  }
+  return pictures;
+}

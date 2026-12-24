@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
 import { frameLayout } from '@marketplace/core/layout/data-access';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 
 export const BAG = 'purchase/bag/bag-button';
@@ -17,8 +18,10 @@ export const HEADER_TOOLS = [
 /** The frame and its tools, loaded together before the first page is drawn. */
 export const frameLayoutWithTools: ResolveFn<void> = async (...route) => {
   const widgets = inject(WidgetRegistry);
+  const { identity } = inject(MarketStore).configuration();
+  const placed = [...HEADER_TOOLS, ...(identity?.footer?.widgets ?? [])];
   await Promise.all([
     frameLayout(...route),
-    widgets.preload(HEADER_TOOLS.map(({ widget }) => widget)),
+    widgets.preload(placed.map(({ widget }) => widget)),
   ]);
 };

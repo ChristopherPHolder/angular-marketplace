@@ -1,0 +1,137 @@
+:host {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* Painted over both sides of the window, which moves nothing and can't scroll. */
+:host([data-ground='soft']) {
+  --ground: var(--color-surface);
+}
+
+:host([data-ground='tinted']) {
+  --ground: var(--color-tint, var(--color-surface));
+}
+
+:host([data-ground='strong']) {
+  --ground: var(--color-strong, var(--color-text));
+}
+
+:host([data-ground]) {
+  border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+/* What stands on a dark ground draws with the same variables, so they change places. */
+:host([data-ground='strong']),
+:host([data-ground='picture']) {
+  --ground: var(--color-strong, var(--color-text));
+  --ink: var(--color-on-strong, var(--color-background));
+  color: var(--ink);
+
+  h2,
+  .text,
+  .link {
+    color: inherit;
+  }
+}
+
+:host([data-ground='picture']) {
+  isolation: isolate;
+}
+
+img {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 50vw);
+  inline-size: 100vw;
+  block-size: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3) calc(var(--space) * 6);
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+
+p,
+h2 {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  text-wrap: balance;
+}
+
+.badge {
+  padding: var(--space) calc(var(--space) * 3);
+  border-radius: 99px;
+  background: var(--color-strong, var(--color-primary));
+  color: var(--color-button, var(--color-on-primary));
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.text {
+  max-inline-size: 60ch;
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 44px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.end {
+  text-align: center;
+}
+
+:host([data-heading='centred']) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .words {
+    justify-items: center;
+  }
+}
+
+@media (width >= 48rem) {
+  :host([data-heading='beside']) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    column-gap: calc(var(--space) * 12);
+
+    header {
+      flex-direction: column;
+      align-items: start;
+    }
+
+    .end {
+      grid-column: 1 / -1;
+    }
+  }
+}

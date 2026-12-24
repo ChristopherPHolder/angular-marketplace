@@ -3,6 +3,7 @@ const SOURCE = 'demo:';
 import type { Records } from '@marketplace/toolkit/storage';
 
 /** Asked with `12` or `demo:12`, it is the same thing. */
+const numberOf = (id: string) => Number(id.slice(SOURCE.length)) || 0;
 const ownId = (id: string) => (id.startsWith(SOURCE) ? id : SOURCE + id);
 
 /**
@@ -19,12 +20,13 @@ export class DemoTable<T extends { readonly id: string }> {
     private readonly saved?: Records<T | null>,
   ) {
     this.items = new Map(items.map((item) => [item.id, item]));
-    this.last = items.length;
+    // Records of a market of its own have numbers of their own.
+    this.last = Math.max(items.length, ...items.map(({ id }) => numberOf(id)));
     for (const [id, item] of saved?.entries() ?? []) {
       if (item) this.items.set(id, item);
       else this.items.delete(id);
       // An id isn't given out again, not even after it was removed.
-      this.last = Math.max(this.last, Number(id.slice(SOURCE.length)) || 0);
+      this.last = Math.max(this.last, numberOf(id));
     }
   }
 

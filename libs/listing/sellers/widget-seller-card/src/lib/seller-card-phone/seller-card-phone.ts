@@ -36,7 +36,7 @@ import { SellerCardOptions } from '../seller-card-options';
     }
     @if (whatsApp(); as address) {
       <a dsButton wide [href]="address" target="_blank" rel="noopener">
-        <ds-icon name="message" [size]="18" />
+        <ds-icon name="whatsapp" [size]="18" />
         {{ 'Contact on WhatsApp' | text }}
       </a>
     }`,
@@ -50,6 +50,8 @@ import { SellerCardOptions } from '../seller-card-options';
 export class SellerCardPhone {
   readonly phone = input.required<string>();
   readonly options = input.required<SellerCardOptions>();
+  /** Whether the seller answers chats on that number. */
+  readonly takesChats = input(true);
   /** What it is about. Nothing on a page about the seller. */
   readonly title = input<string>();
 
@@ -70,7 +72,9 @@ export class SellerCardPhone {
   );
   protected readonly whatsApp = computed(() => {
     const number = this.international();
-    if (this.options().contact !== 'phone-and-whatsapp' || !number) return '';
+    const isOffered =
+      this.takesChats() && this.options().contact === 'phone-and-whatsapp';
+    if (!isOffered || !number) return '';
     const greeting = this.texts.text(this.options().greeting);
     const text = [greeting, this.title(), this.page.href]
       .filter(Boolean)

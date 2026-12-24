@@ -17,6 +17,11 @@ export const COLOR_LABELS: Record<ColorName, string> = {
   'color-warning': 'Warnings',
   'color-danger': 'Errors',
   'color-focus': 'Around what is selected',
+  'color-button': 'Buttons',
+  'color-on-button': 'Text on those buttons',
+  'color-strong': 'Dark areas',
+  'color-on-strong': 'Text on dark areas',
+  'color-tint': 'Tinted areas',
 };
 
 /** Which colors can't be read on which. While there is one, nothing can be published. */

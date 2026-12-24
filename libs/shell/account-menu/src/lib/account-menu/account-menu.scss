@@ -18,13 +18,18 @@
   }
 }
 
-.sign-in {
+.sign-in,
+.sign-up {
   min-block-size: 44px;
   white-space: nowrap;
 }
 
 /* The picture says enough where the market's name needs the room. */
 @media (max-width: 479px) {
+  .sign-up {
+    display: none;
+  }
+
   .sign-in span {
     position: absolute;
     inline-size: 1px;

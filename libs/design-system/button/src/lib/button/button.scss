@@ -1,6 +1,6 @@
 :host {
-  --background: var(--color-primary);
-  --foreground: var(--color-on-primary);
+  --background: var(--color-button, var(--color-primary));
+  --foreground: var(--color-on-button, var(--color-on-primary));
   --edge: transparent;
   --height: 40px;
 

@@ -10,6 +10,7 @@ import type { Guide } from '@marketplace/entities/guide/model';
 
 /** Guides on the first day, the same ones every time the server starts. */
 export function makeGuides(demo: DemoStart, chance: Chance): readonly Guide[] {
+  if (demo.own) return demo.own.guides ?? [];
   const { categories, language } = demo.world;
   const types = categories.filter(({ parentId }) => !parentId);
   return count(60, (number) => {

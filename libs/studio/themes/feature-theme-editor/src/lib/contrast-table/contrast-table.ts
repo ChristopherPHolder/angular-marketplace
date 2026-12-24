@@ -1,10 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import {
-  contrastsOf,
-  STANDARD_COLORS,
-  Theme,
-} from '@marketplace/core/theming/util';
+import { Theme, colorsOf, contrastsOf } from '@marketplace/core/theming/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { COLOR_LABELS } from '@marketplace/studio/themes/ui';
 
@@ -20,7 +16,7 @@ export class ContrastTable {
   readonly theme = input.required<Theme>();
 
   protected readonly rows = computed(() => {
-    const colors = { ...STANDARD_COLORS, ...this.theme() };
+    const colors = colorsOf(this.theme());
     return contrastsOf(this.theme()).map(({ color, on, contrast, needed }) => ({
       id: `${color} ${on}`,
       color: colors[color],

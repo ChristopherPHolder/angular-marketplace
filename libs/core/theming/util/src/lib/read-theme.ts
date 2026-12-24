@@ -48,14 +48,28 @@ const COLORS = {
   'color-focus': color,
 } as const satisfies Record<string, Reader>;
 
-export type ColorName = keyof typeof COLORS;
+/** For markets with more than one color of their own. `colorsOf()` says what they are without. */
+const FURTHER_COLORS = {
+  'color-button': color,
+  'color-on-button': color,
+  'color-strong': color,
+  'color-on-strong': color,
+  'color-tint': color,
+} as const satisfies Record<string, Reader>;
+
+export type BasicColorName = keyof typeof COLORS;
+export type ColorName = BasicColorName | keyof typeof FURTHER_COLORS;
 export type NightName = `night-${ColorName}`;
 
-export const COLOR_NAMES = Object.keys(COLORS) as readonly ColorName[];
+export const COLOR_NAMES = [
+  ...Object.keys(COLORS),
+  ...Object.keys(FURTHER_COLORS),
+] as readonly ColorName[];
 
 /** Everything a market can choose, as listed in `docs/building.md`. */
 const READERS = {
   ...COLORS,
+  ...FURTHER_COLORS,
   ...(Object.fromEntries(
     COLOR_NAMES.map((name) => [`night-${name}`, color]),
   ) as Record<NightName, Reader>),
@@ -103,8 +117,11 @@ export function readTheme(
 
 /** A market that only picks its brand color still gets buttons people can read. */
 function withReadableButtons(theme: Theme): Theme {
-  const day = readable(theme, 'color-primary', 'color-on-primary');
-  return readable(day, 'night-color-primary', 'night-color-on-primary');
+  const grounds = ['primary', 'button', 'strong'] as const;
+  return grounds.reduce((all, name) => {
+    const day = readable(all, `color-${name}`, `color-on-${name}`);
+    return readable(day, `night-color-${name}`, `night-color-on-${name}`);
+  }, theme);
 }
 
 function readable(theme: Theme, button: ThemeName, text: ThemeName): Theme {

@@ -103,12 +103,36 @@ core-section:has(core-widget-host > [hidden]):not(
 /* The menu of a market, which has one place and another form there on a large screen. */
 @media (width >= 48rem) {
   /* The attribute twice, to win from what the menu says about itself. */
-  .mkt-menu[data-when-wide][data-when-wide][data-arrange] ul {
+  .mkt-menu[data-when-wide][data-when-wide][data-arrange] > ul {
     flex-direction: var(--menu-direction);
   }
 
   .mkt-menu[data-when-wide='row'] {
     --menu-direction: row;
+  }
+
+  /* In one line there is no room for what belongs to an item, so it lies over the page. */
+  .mkt-menu[data-when-wide='row'] .group {
+    flex-wrap: nowrap;
+
+    > .inside {
+      position: absolute;
+      z-index: 4;
+      inset-block-start: 100%;
+      inset-inline-start: 0;
+      min-inline-size: 14rem;
+      padding: calc(var(--space) * 2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-background);
+      box-shadow: var(--shadow);
+    }
+
+    @media (hover: hover) {
+      &:hover > .inside {
+        display: flex;
+      }
+    }
   }
 
   .mkt-menu[data-when-wide='rail'] {

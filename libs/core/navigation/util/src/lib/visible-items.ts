@@ -8,10 +8,17 @@ export interface NavigationSituation {
 /** The links that lead somewhere: its module is on, and this person may open it. */
 export function visibleItems(
   items: readonly NavigationItem[],
-  { isOn, can }: NavigationSituation,
+  situation: NavigationSituation,
 ): readonly NavigationItem[] {
-  return items.filter(
-    ({ module, permission }) =>
-      (!module || isOn(module)) && (!permission || can(permission)),
-  );
+  const { isOn, can } = situation;
+  return items
+    .filter(
+      ({ module, permission }) =>
+        (!module || isOn(module)) && (!permission || can(permission)),
+    )
+    .map((item) =>
+      item.children
+        ? { ...item, children: visibleItems(item.children, situation) }
+        : item,
+    );
 }

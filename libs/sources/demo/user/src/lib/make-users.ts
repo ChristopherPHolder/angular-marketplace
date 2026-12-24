@@ -12,7 +12,9 @@ const ABOUT = [
 
 /** People on the first day, the same ones every time the server starts. */
 export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
-  return demo.world.people.map(({ id, name, email, role, city }, index) => ({
+  const { people } = demo.world;
+  if (demo.own) return ownUsers(demo);
+  return people.map(({ id, name, email, role, city }, index) => ({
     id,
     name,
     email,
@@ -30,4 +32,25 @@ export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
     joinedAt: demo.at(-chance.between(40, 1_500)),
     lastSeenAt: demo.at(-chance.mostlyLow(0, 30)),
   }));
+}
+
+/** Who can be signed in as, and whoever sells there. Nothing about them is made up. */
+function ownUsers(demo: DemoStart): readonly User[] {
+  const { people, sellers } = demo.world;
+  const selling = new Set(sellers.map(({ userId }) => userId));
+  return people
+    .filter(({ id }, index) => index < 3 || selling.has(id))
+    .map(({ id, name, email, role, city }) => ({
+      id,
+      name,
+      email,
+      role,
+      status: 'active',
+      city: city.name,
+      language: demo.configuration.language,
+      verified: false,
+      joinedAt:
+        demo.own?.sellers.find(({ userId }) => userId === id)?.joinedAt ??
+        demo.at(-40),
+    }));
 }

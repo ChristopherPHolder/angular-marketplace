@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
-import { STANDARD_COLORS, Theme } from '@marketplace/core/theming/util';
+import { Theme, colorsOf } from '@marketplace/core/theming/util';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Icon } from '@marketplace/design-system/icon';
 import { Select } from '@marketplace/design-system/select';
@@ -41,7 +41,7 @@ export class TellingColors {
   protected readonly kinds = KINDS;
   protected readonly vision = signal<string>('deuteranopia');
   protected readonly seen = computed(() => {
-    const colors = { ...STANDARD_COLORS, ...this.theme() };
+    const colors = colorsOf(this.theme());
     return TELLING.map((name) => ({
       name,
       label: COLOR_LABELS[name],

@@ -50,6 +50,8 @@ export const shared: Words = {
   Afternoon: 'Nachmittag',
   Age: 'Alter',
   All: 'Alle',
+  'Follow us': 'Folge uns',
+  'More of {what}': 'Mehr von {what}',
   'All demo markets': 'Alle Demo-Märkte',
   'All the details': 'Alle Details',
   'All the digits under the stripes': 'Alle Ziffern unter den Strichen',

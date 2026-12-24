@@ -1,0 +1,47 @@
+@if (picture(); as picture) {
+  <img alt="" loading="lazy" [src]="picture" />
+}
+@if (hasHeading()) {
+  <header>
+    <div class="words">
+      @if (look().badge; as badge) {
+        <p class="badge">{{ badge | text }}</p>
+      }
+      @if (look().title; as title) {
+        <h2 [id]="titleId">{{ title | text }}</h2>
+      }
+      @if (look().text; as text) {
+        <p class="text">{{ text | text }}</p>
+      }
+    </div>
+    @if (look().link; as link) {
+      @if (link.at !== 'end') {
+        <p class="more">
+          @if (link.as === 'button') {
+            <a dsButton [coreMarketLink]="link.path">{{ link.label | text }}</a>
+          } @else {
+            <a class="link" [coreMarketLink]="link.path"
+              >{{ link.label | text }} <ds-icon name="arrow-right" [size]="18"
+            /></a>
+          }
+        </p>
+      }
+    }
+  </header>
+}
+<div class="content"><ng-content /></div>
+@if (look().link; as link) {
+  @if (link.at === 'end') {
+    <p class="end">
+      @if (link.as === 'button') {
+        <a dsButton size="large" [coreMarketLink]="link.path"
+          >{{ link.label | text }} <ds-icon name="chevron-right" [size]="18"
+        /></a>
+      } @else {
+        <a class="link" [coreMarketLink]="link.path"
+          >{{ link.label | text }} <ds-icon name="arrow-right" [size]="18"
+        /></a>
+      }
+    </p>
+  }
+}
