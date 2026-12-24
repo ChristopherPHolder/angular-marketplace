@@ -28,6 +28,7 @@ folder. The builder names the ones it finds.
   that knows them by name needs to learn the new ones. Ours did, and no test noticed.
 - Critical CSS isn't inlined, so the first paint waits for the stylesheet.
 - The dev server answers 404 for a page rendered on the server if there is a `baseHref`.
-- `serve-incremental` and `build-incremental` weren't tried: with Vite the libraries come from source.
+- `buildLibsFromSource: false` does nothing. `build-incremental` builds the libraries and then
+  compiles their source anyway. `serve-incremental` wasn't tried.
 - `unit-test` ignores `buildTarget`, and runs in jsdom only.
 - For any other option, such as `namedChunks` or `ssl`, the builders say that it does nothing.
