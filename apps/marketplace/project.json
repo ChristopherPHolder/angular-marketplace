@@ -7,7 +7,7 @@
   "tags": ["layer:app", "type:app"],
   "targets": {
     "build": {
-      "executor": "@nx/angular:application",
+      "executor": "./tools/vite-builders:application",
       "dependsOn": [],
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
@@ -70,7 +70,7 @@
       "readyWhen": {
         "signal": true
       },
-      "executor": "@angular/build:dev-server",
+      "executor": "./tools/vite-builders:dev-server",
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
@@ -87,13 +87,13 @@
         "signal": true
       },
       "dependsOn": ["^build", "watch-libs"],
-      "executor": "@angular/build:dev-server",
+      "executor": "./tools/vite-builders:dev-server",
       "options": {
         "buildTarget": "marketplace:build:development,incremental"
       }
     },
     "test": {
-      "executor": "@nx/angular:unit-test",
+      "executor": "./tools/vite-builders:unit-test",
       "options": {
         "buildTarget": "marketplace:build:development",
         "tsConfig": "apps/marketplace/tsconfig.spec.json",
