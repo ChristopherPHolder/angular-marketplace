@@ -11,8 +11,8 @@ has for the Angular CLI. To move a project, change the names of its builders:
 | `@angular/build:unit-test` or `@nx/angular:unit-test`     | `./tools/vite-builders:unit-test`   |
 
 They are Angular CLI builders, so both `ng` and `nx` run them. The project also needs `vite`,
-`vitest` 5 and the plugin. Everything else stays where it is: `index.html`, `server.ts` and
-the names in the output folder.
+`vitest` 5 and the plugin. `index.html`, `server.ts` and the output folder stay where
+they are.
 
 `viteConfig`, an option of `application`, names a Vite config to add to what the options say.
 
@@ -24,6 +24,8 @@ folder. The builder names the ones it finds.
 
 ## What is different
 
+- Files with a hash are called `assets/index-xc_ZG-Yc.js`, not `chunk-ABCD1234.js`. A server or a CDN
+  that knows them by name needs to learn the new ones. Ours did, and no test noticed.
 - Critical CSS isn't inlined, so the first paint waits for the stylesheet.
 - The dev server answers 404 for a page rendered on the server if there is a `baseHref`.
 - `serve-incremental` and `build-incremental` weren't tried: with Vite the libraries come from source.
