@@ -11,9 +11,9 @@ const workspace = join(import.meta.dirname, '../..');
 const project = process.env['TEST_PROJECT'] ?? '';
 const variant = process.env['VARIANT'] ?? '';
 
-/** What each does differently from the `test` target. */
+/** The `test` target runs most projects like vmForks, and the others like jsdom. */
 const variants = {
-  /** The same as the target. */
+  /** A process for every file, with an Angular that Node loads. */
   jsdom: {},
   /** What the plugin does unless told otherwise: Angular goes through Vite. */
   inlined: { externalLibraries: false },
@@ -72,6 +72,7 @@ export default defineConfig({
     fsModuleCache,
     pool,
     css: true,
+    expect: { poll: { timeout: 5000 } },
     include: ['**/*.{spec,test}.ts'],
     setupFiles: [
       join(workspace, 'tools', init),

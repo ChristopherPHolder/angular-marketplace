@@ -7,7 +7,7 @@ npx nx build marketplace
 npx nx serve marketplace
 ```
 
-`serve` uses Angular's own `@angular/build:dev-server`, which is esbuild and Vite with no webpack. Don't switch to `@nx/angular:dev-server`. It needs `@angular-devkit/build-angular`, which brings in webpack.
+Both use Vite with vite-plugin-ngp: [Migrating to Vite](migrating-to-vite.md) says how that came about. The setup from before is `build-legacy` and `serve-legacy`, which uses Angular's own `@angular/build:dev-server`. Don't switch that to `@nx/angular:dev-server`. It needs `@angular-devkit/build-angular`, which brings in webpack.
 
 ## How long everything takes
 
@@ -24,9 +24,38 @@ Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,80
 
 Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
 
-On CI, with 4 cores and nothing cached, a build takes 43 s from source and 4 min 26 s with libraries first. Lint takes 2 minutes and the tests 25.
+The Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) against Vite, on December 24, 2026 with 707 libraries. The laptop has 16 cores and 64 GB, a CI machine 4 cores and 16 GB. These are the middle of 3 rounds on the laptop, and of 5 on CI, or 3 for all tests:
 
-CI spreads lint over 2 machines and the tests over 8, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
+|                                       | CLI, laptop | Vite, laptop | CLI, CI | Vite, CI |
+| ------------------------------------- | ----------: | -----------: | ------: | -------: |
+| Dev server, until the page works      |        85 s |         21 s |   296 s |     44 s |
+| Dev server again                      |        85 s |         13 s |   284 s |     22 s |
+| After editing a template              |        21 s |        0.1 s |   240 s |    0.1 s |
+| After editing styles                  |        20 s |        0.1 s |   331 s |   0.05 s |
+| After editing a class                 |        22 s |        1.4 s |   257 s |    4.9 s |
+| After editing the icon                |        29 s |        0.3 s |   340 s |    0.3 s |
+| Until a type error is in the terminal |        20 s |        3.2 s |   299 s |    8.9 s |
+| Opening a second page                 |      0.18 s |       0.39 s |   0.3 s |    1.0 s |
+| Build                                 |        88 s |         56 s |   339 s |    179 s |
+| Build when nothing changed            |        94 s |         40 s |   309 s |    119 s |
+| All tests, on one machine             |             |              |  29 min |   16 min |
+
+What they hold in memory, on average and at most. Nothing on the laptop had to be swapped to the disk:
+
+|                                |   CLI, laptop | Vite, laptop |       CLI, CI |     Vite, CI |
+| ------------------------------ | ------------: | -----------: | ------------: | -----------: |
+| Dev server while it starts     | 15.7, 27.1 GB |  4.6, 7.4 GB | 17.3, 22.9 GB |  2.5, 4.5 GB |
+| Dev server when nobody uses it | 21.4, 21.5 GB |  5.0, 5.0 GB | 21.4, 21.5 GB |  4.0, 4.2 GB |
+| Build                          | 12.0, 19.7 GB | 8.6, 15.6 GB | 11.0, 15.8 GB | 6.9, 12.7 GB |
+| All tests, each machine        |               |              |  4.2, 15.0 GB |  3.5, 5.9 GB |
+
+The CLI doesn't fit into a CI machine: its dev server had 9 to 11 GB on the disk there, so those times are about too little memory as well. All tests with the CLI are one run. The others failed on tests that sometimes fail there.
+
+Visitors get a page that works sooner, and shows later. On a slow phone that Chrome pretends to be on the laptop, Vite's works after 4.3 s and the CLI's after 4.8 s, but it shows after 1.0 s instead of 0.3 s. The CLI writes the most important styles into the HTML, and with Vite the browser waits for a stylesheet first.
+
+Measure again with `npm run compare`, in a clone: a git worktree shares the cache of the CLI with the main checkout, so nothing would be cold.
+
+CI spreads lint over 2 machines and the tests over 4, with [`tools/ci/shard.mjs`](../tools/ci/shard.mjs). Each run shows the seconds of every job in its summary, and nothing is shared between the jobs.
 
 So neither way is always faster. From source is the default because it takes the same time whatever you change, starts sooner on an empty machine such as CI, and needs no second process next to the dev server. [Decision 28](decisions/0028-one-library-per-area.md) has the numbers from when there were 1,819 libraries.
 

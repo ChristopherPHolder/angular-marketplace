@@ -155,7 +155,7 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "node dist/apps/marketplace/server/server.mjs"
+        "command": "node dist/apps/marketplace/server/server.js"
       }
     }
   }
