@@ -1,0 +1,19 @@
+{
+  "builders": {
+    "application": {
+      "implementation": "./application.mjs",
+      "schema": "./schemas/application.json",
+      "description": "Builds an app with Vite, from the options of @angular/build:application."
+    },
+    "dev-server": {
+      "implementation": "./dev-server.mjs",
+      "schema": "./schemas/dev-server.json",
+      "description": "Serves an app with Vite, from the options of @angular/build:dev-server."
+    },
+    "unit-test": {
+      "implementation": "./unit-test.mjs",
+      "schema": "./schemas/unit-test.json",
+      "description": "Runs tests with Vitest, from the options of @angular/build:unit-test."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "The options of @angular/build:unit-test",
+  "type": "object",
+  "properties": {
+    "tsConfig": { "type": "string" },
+    "setupFiles": { "type": "array", "items": { "type": "string" } },
+    "include": { "type": "array", "items": { "type": "string" } },
+    "exclude": { "type": "array", "items": { "type": "string" } },
+    "filter": { "type": "string" },
+    "isolate": { "type": "boolean", "default": true },
+    "coverage": { "type": "boolean", "default": false },
+    "watch": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

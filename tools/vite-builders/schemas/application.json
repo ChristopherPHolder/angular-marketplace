@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "The options of @angular/build:application, and `viteConfig`",
+  "type": "object",
+  "properties": {
+    "browser": { "type": "string" },
+    "tsConfig": { "type": "string" },
+    "viteConfig": {
+      "type": "string",
+      "description": "A Vite config to add to what the other options say, from the root of the workspace."
+    }
+  },
+  "additionalProperties": true,
+  "required": ["browser", "tsConfig"]
+}

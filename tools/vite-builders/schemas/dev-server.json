@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "The options of @angular/build:dev-server",
+  "type": "object",
+  "properties": {
+    "buildTarget": { "type": "string" },
+    "port": { "type": "number", "default": 4200 },
+    "host": { "type": "string", "default": "localhost" },
+    "open": { "type": "boolean", "default": false }
+  },
+  "additionalProperties": true,
+  "required": ["buildTarget"]
+}

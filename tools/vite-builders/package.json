@@ -1,0 +1,7 @@
+{
+  "name": "@marketplace/vite-builders",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "builders": "./builders.json"
+}
