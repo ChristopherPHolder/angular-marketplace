@@ -25,6 +25,10 @@
   transition-property: background-color, border-color, scale;
 }
 
+:host([hidden]) {
+  display: none;
+}
+
 :host([data-variant='secondary']) {
   --background: var(--color-surface);
   --foreground: var(--color-text);

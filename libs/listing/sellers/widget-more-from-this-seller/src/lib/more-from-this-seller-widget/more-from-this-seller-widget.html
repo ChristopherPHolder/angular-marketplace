@@ -15,6 +15,9 @@
     }
     <entity-listing-collection
       [like]="like"
+      [card]="options.card === 'with-chips' ? 'chips' : undefined"
+      [buttons]="options.card === 'with-chips'"
+      [quickView]="options.card === 'with-chips'"
       [label]="options.title | text"
       link="listing/details"
       [listings]="others()"

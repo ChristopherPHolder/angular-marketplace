@@ -7,6 +7,7 @@ import { Listing } from '@marketplace/entities/listing/model';
 import {
   ListingButtons,
   ListingCard,
+  ListingCollection,
   ListingMinimalCard,
 } from '@marketplace/entities/listing/ui';
 import { ListingGridOptions } from '../listing-grid-options';
@@ -19,30 +20,46 @@ import { ListingGridOptions } from '../listing-grid-options';
     Link,
     ListingButtons,
     ListingCard,
+    ListingCollection,
     ListingMinimalCard,
     MarketLink,
     TextPipe,
   ],
-  template: `<div class="top">
-      <blocks-block-heading [heading]="options().title" />
-      @if (options().link) {
-        <a dsLink [coreMarketLink]="options().link">{{ 'See all' | text }}</a>
-      }
-    </div>
-    <ul class="items">
-      @for (one of listings(); track one.id) {
-        <li>
-          @let path = 'listing/details/' + one.id;
-          @if (options().card === 'with-facts') {
-            <entity-listing-card [listing]="one" [link]="path">
-              <entity-listing-buttons slot="actions" [listing]="one" />
-            </entity-listing-card>
-          } @else {
-            <entity-listing-minimal-card [listing]="one" [link]="path" />
-          }
-        </li>
-      }
-    </ul>`,
+  template: `@if (options().title || options().link) {
+      <div class="top">
+        <blocks-block-heading [heading]="options().title" />
+        @if (options().link) {
+          <a dsLink [coreMarketLink]="options().link">{{ 'See all' | text }}</a>
+        }
+      </div>
+    }
+    @if (options().card === 'with-chips') {
+      <entity-listing-collection
+        card="chips"
+        link="listing/details"
+        buttons
+        even
+        quickView
+        [columns]="options().columns"
+        [label]="options().title || 'Listings' | text"
+        [listings]="listings()"
+      />
+    } @else {
+      <ul class="items">
+        @for (one of listings(); track one.id) {
+          <li>
+            @let path = 'listing/details/' + one.id;
+            @if (options().card === 'with-facts') {
+              <entity-listing-card [listing]="one" [link]="path">
+                <entity-listing-buttons slot="actions" [listing]="one" />
+              </entity-listing-card>
+            } @else {
+              <entity-listing-minimal-card [listing]="one" [link]="path" />
+            }
+          </li>
+        }
+      </ul>
+    }`,
   styleUrl: './listing-grid-even.scss',
 })
 export class ListingGridEven {

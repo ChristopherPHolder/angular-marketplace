@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { OptionCounts } from '@marketplace/core/catalog/ui';
 import { FilterValues, isFilterSet } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { FilterFields } from '@marketplace/core/search/ui';
@@ -64,6 +65,7 @@ import { FilterPanelOptions } from '../filter-panel-options';
 export class FilterPanelTopBar {
   readonly options = input.required<FilterPanelOptions>();
   readonly filters = input.required<FilterValues>();
+  readonly counts = input<OptionCounts>({});
   readonly applied = output<FilterValues>();
 
   protected readonly id = inject(UniqueIds).next('search-filters');

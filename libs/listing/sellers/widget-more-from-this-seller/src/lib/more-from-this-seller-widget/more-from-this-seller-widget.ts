@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { ArrangementName } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
@@ -10,6 +11,13 @@ import {
   MoreFromThisSellerOptions,
   readMoreFromThisSellerOptions,
 } from '../more-from-this-seller-options';
+
+/** The arrangement of each design. */
+const LIKE: Readonly<Record<string, ArrangementName>> = {
+  rows: 'rows',
+  carousel: 'carousel',
+  grid: 'grid',
+};
 
 /** What else whoever sells this has to offer. */
 @Component({
@@ -72,5 +80,5 @@ export class MoreFromThisSellerWidget {
       .filter(({ id }) => id !== this.widget.context['listingId'])
       .slice(0, this.options.count),
   );
-  protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
+  protected readonly like = LIKE[this.design] ?? 'rows';
 }

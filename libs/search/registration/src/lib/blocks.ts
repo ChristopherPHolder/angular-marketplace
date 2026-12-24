@@ -219,6 +219,7 @@ export const blocks: AreaBlocks = {
       module: 'search/results',
       designs: [],
       isForStaff: false,
+      onPage: { shares: ['RESULT_LOOK'] },
     },
     {
       name: 'search/results/result-grid',
@@ -226,6 +227,7 @@ export const blocks: AreaBlocks = {
       module: 'search/results',
       designs: ['small-tiles', 'large-tiles', 'masonry'],
       isForStaff: false,
+      onPage: { reads: ['RESULT_LOOK'] },
     },
     {
       name: 'search/results/result-calendar',
@@ -251,6 +253,13 @@ export const blocks: AreaBlocks = {
     {
       name: 'search/results/no-results',
       label: 'No results',
+      module: 'search/results',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'search/results/search-trail',
+      label: 'Search trail',
       module: 'search/results',
       designs: [],
       isForStaff: false,

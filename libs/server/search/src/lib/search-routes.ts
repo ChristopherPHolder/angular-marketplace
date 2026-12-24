@@ -102,7 +102,9 @@ function facetsOf({ configuration }: OpenMarket): readonly string[] {
   const attributes = Object.values(configuration.catalog).flatMap(
     (type) => type.attributes,
   );
-  const lists = attributes.filter(({ filter }) => filter === 'list');
+  const lists = attributes.filter(
+    ({ filter }) => filter === 'list' || filter === 'menu',
+  );
   return [...new Set(lists.map(({ name }) => name))];
 }
 

@@ -39,6 +39,20 @@ describe(KeyFactsWidget, () => {
     expect(await screen.findAllByRole('term')).toHaveLength(2);
   });
 
+  it('shows the facts a market asks for in chips, some with their label', async () => {
+    mountKeyFacts({
+      design: 'chips',
+      options: { attributes: ['heating', 'rooms'], labelled: ['rooms'] },
+    });
+
+    const chips = await screen.findAllByRole('listitem');
+
+    expect(chips).toHaveLength(2);
+    expect(chips[0].textContent).toContain('Heating');
+    expect(chips[0].querySelector('.unseen')).not.toBeNull();
+    expect(chips[1].querySelector('.unseen')).toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountKeyFacts({ seed: { listings: [{ ...listing, attributes: {} }] } });
 
@@ -82,11 +96,14 @@ describe(KeyFactsWidget, () => {
       .toBeNull();
   });
 
-  it.each(['icons', 'table'])('says what matters as “%s”', async (design) => {
-    mountKeyFacts({ design });
+  it.each(['icons', 'table', 'chips'])(
+    'says what matters as “%s”',
+    async (design) => {
+      mountKeyFacts({ design });
 
-    expect((await screen.findAllByText(/^82/)).length).toBeGreaterThan(0);
-  });
+      expect((await screen.findAllByText(/^82/)).length).toBeGreaterThan(0);
+    },
+  );
 
   function mountKeyFacts({
     seed = { listings: [listing] },

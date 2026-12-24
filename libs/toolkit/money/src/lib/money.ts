@@ -9,10 +9,13 @@ export interface Money {
 export function formatMoney(
   { amount, currency }: Money,
   language = 'en',
+  /** `narrow` is only `$`, for where the currency is said next to it. */
+  symbol: 'usual' | 'narrow' = 'usual',
 ): string {
   return new Intl.NumberFormat(language, {
     style: 'currency',
     currency,
+    currencyDisplay: symbol === 'narrow' ? 'narrowSymbol' : 'symbol',
     trailingZeroDisplay: 'stripIfInteger',
   }).format(amount);
 }

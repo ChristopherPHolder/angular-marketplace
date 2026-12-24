@@ -73,9 +73,20 @@
           "name": "guides",
           "needs": ["editor"],
           "pages": ["guide index", "guide", "guide topic"],
-          "widgets": ["guide teaser", "related guides"],
+          "widgets": [
+            "guide teaser",
+            "related guides",
+            "guide finder",
+            "guide article",
+            "guide comments",
+            "guide tags"
+          ],
           "uses": [],
-          "entities": ["guide"]
+          "entities": ["guide", "comment"],
+          "core": ["navigation", "session"],
+          "designs": {
+            "related guides": ["rows", "carousel", "magazine", "panel"]
+          }
         },
         {
           "name": "saved",
@@ -137,8 +148,10 @@
             "result calendar",
             "result comparison",
             "grouped results",
-            "no results"
+            "no results",
+            "search trail"
           ],
+          "needs": ["page-state"],
           "uses": ["query", "filters"],
           "entities": ["listing"],
           "alwaysOn": true,
@@ -270,16 +283,27 @@
             "description",
             "specifications",
             "documents",
-            "share menu"
+            "share menu",
+            "listing heading",
+            "price box",
+            "way back",
+            "quick actions"
           ],
           "uses": ["media"],
           "entities": ["listing", "seller"],
           "needs": ["storage"],
           "alwaysOn": true,
           "designs": {
-            "gallery": ["thumbnails beside", "grid", "full bleed", "scroller"],
-            "key facts": ["icons", "table"],
-            "specifications": ["table", "accordion"]
+            "gallery": [
+              "thumbnails beside",
+              "grid",
+              "full bleed",
+              "scroller",
+              "one by one"
+            ],
+            "key facts": ["icons", "table", "chips"],
+            "specifications": ["table", "accordion", "checklist"],
+            "listing heading": ["plain", "in a band"]
           }
         },
         {
@@ -316,7 +340,14 @@
           "entities": ["seller", "listing"],
           "alwaysOn": true,
           "designs": {
-            "seller card": ["detailed", "banner"]
+            "seller card": [
+              "detailed",
+              "banner",
+              "contact box",
+              "centred",
+              "form"
+            ],
+            "more from this seller": ["rows", "carousel", "grid"]
           }
         },
         {
@@ -1036,7 +1067,7 @@
           "uses": ["campaigns"],
           "entities": ["campaign", "listing", "seller"],
           "designs": {
-            "sponsored listings": ["in a grid", "carousel"]
+            "sponsored listings": ["in a grid", "carousel", "one by one"]
           },
           "presets": ["sponsored sellers"]
         },
@@ -1226,6 +1257,7 @@
           "entities": ["user"],
           "access": "anyone",
           "core": ["authentication", "session", "forms"],
+          "needs": ["notifications"],
           "parts": ["access card", "code step", "confirm first"],
           "alwaysOn": true
         },
@@ -1346,7 +1378,7 @@
           "uses": [],
           "entities": ["conversation", "offer", "listing", "seller"],
           "core": ["session"],
-          "needs": ["localization", "notifications"],
+          "needs": ["localization", "notifications", "widgets"],
           "designs": {
             "contact seller": ["form", "chat", "phone number"],
             "unread messages": ["button", "compact"]
@@ -1496,7 +1528,7 @@
             "event hero"
           ],
           "designs": {
-            "search hero": ["centred", "split", "with map"],
+            "search hero": ["centred", "split", "with map", "with picture"],
             "product hero": ["single", "trio", "stage", "turning"],
             "editorial hero": ["magazine", "portrait"]
           }
@@ -1509,7 +1541,7 @@
           "widgets": ["listing carousel", "listing grid"],
           "designs": {
             "listing carousel": ["peek", "coverflow", "full bleed"],
-            "listing grid": ["even", "masonry", "featured first"]
+            "listing grid": ["even", "masonry", "featured first", "small rows"]
           }
         },
         {
@@ -1521,6 +1553,7 @@
           "designs": {
             "brand wall": ["logos", "cards"],
             "lookbook": ["hotspots", "collage"],
+            "seller grid": ["cards", "logos"],
             "video reel": ["vertical", "horizontal"]
           }
         },
@@ -1589,7 +1622,8 @@
           "pages": [],
           "uses": [],
           "entities": [],
-          "widgets": ["button row", "contact card", "download card"]
+          "widgets": ["button row", "contact card", "download card"],
+          "designs": { "button row": ["in a box", "centred"] }
         },
         {
           "name": "questionnaires",
@@ -11261,6 +11295,11 @@
       "views": ["row", "highlight", "tile"]
     },
     {
+      "name": "comment",
+      "uses": ["user", "guide"],
+      "views": ["row"]
+    },
+    {
       "name": "question",
       "uses": ["user"],
       "views": ["row"]
@@ -11910,7 +11949,13 @@
       "group": "page",
       "purpose": "Form fields and validation, drawn from a schema",
       "libraries": ["ui", "data-access", "util", "testing"],
-      "uses": ["storage", "errors", "localization", "notifications"]
+      "uses": [
+        "storage",
+        "errors",
+        "localization",
+        "navigation",
+        "notifications"
+      ]
     },
     {
       "name": "search",
@@ -12097,7 +12142,7 @@
       "group": "base",
       "purpose": "Signs people in and out, and confirms it's them before something sensitive",
       "libraries": ["contract", "data-access", "util", "testing"],
-      "uses": ["api", "session"],
+      "uses": ["api", "session", "configuration"],
       "onlyUsedBy": ["account", "shell"]
     },
     {
@@ -13663,6 +13708,7 @@
         "entities/collection",
         "entities/guide",
         "entities/review",
+        "entities/comment",
         "entities/question",
         "entities/booking",
         "entities/offer",

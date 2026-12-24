@@ -93,6 +93,12 @@ export interface PageConfiguration {
   readonly template: string;
   readonly options?: Options;
   readonly slots: Slots;
+  /**
+   * The slots where the market's own sections stand instead of what the page
+   * itself brings, and not next to it. Something in them has to say what the
+   * page is about, and be its heading.
+   */
+  readonly replaces?: readonly string[];
   /** Wins from the market's own choices on this page. */
   readonly interactions?: Readonly<Record<string, string>>;
 }
@@ -125,9 +131,21 @@ export interface SectionLook {
   /** A few words in a pill above the title. */
   readonly badge?: string;
   readonly title?: string;
+  /** Words of the title that have the color of the buttons. */
+  readonly mark?: string;
   readonly text?: string;
-  /** Where all of that stands. Above, without it. */
-  readonly heading?: 'above' | 'beside' | 'centred';
+  /** The room above and below. */
+  readonly space?: 'none' | 'little' | 'much';
+  /**
+   * Where all of that stands. Above, without it. `beside-tabs` is on one line
+   * with the tabs of the section, `beside-arrows` with those of a carousel.
+   */
+  readonly heading?:
+    | 'above'
+    | 'beside'
+    | 'centred'
+    | 'beside-tabs'
+    | 'beside-arrows';
   /** Where there is more of it. */
   readonly link?: {
     readonly label: string;
@@ -224,8 +242,13 @@ export interface AttributeDefinition {
   readonly unit?: string;
   readonly options?: readonly string[];
   readonly group?: string;
-  readonly filter?: 'range' | 'list' | 'yes-no';
+  /** How people narrow results down by it. `menu` takes one answer from a list that opens. */
+  readonly filter?: 'range' | 'list' | 'menu' | 'yes-no';
+  /** The name of an icon that stands for it where there is no room for its label. */
+  readonly icon?: string;
   readonly onCard?: boolean;
+  /** Its answer stands on the picture of a card, such as `For sale`. */
+  readonly onPicture?: boolean;
   readonly required?: boolean;
   /** What only this type of field knows, such as the columns of a table. It reads them itself. */
   readonly settings?: Options;

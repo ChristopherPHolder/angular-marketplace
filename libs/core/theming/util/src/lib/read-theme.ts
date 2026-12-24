@@ -22,6 +22,12 @@ const textSize: Reader = (value) => {
   return share && +share >= 85 && +share <= 130 ? value : undefined;
 };
 
+/** Between letters, and never so close that they run into each other. */
+const tracking: Reader = (value) => {
+  const em = /^(-?0?\.\d+|0)em$/.exec(value)?.[1];
+  return em && Math.abs(+em) <= 0.1 ? value : undefined;
+};
+
 const time = matching(/^\d*\.?\d+m?s$/);
 
 /** Names only. A font has to be on the page already; a theme can't load one. */
@@ -55,6 +61,7 @@ const FURTHER_COLORS = {
   'color-strong': color,
   'color-on-strong': color,
   'color-tint': color,
+  'color-heading': color,
 } as const satisfies Record<string, Reader>;
 
 export type BasicColorName = keyof typeof COLORS;
@@ -80,6 +87,7 @@ const READERS = {
   space: length,
   'font-body': fonts,
   'font-heading': fonts,
+  'heading-tracking': tracking,
   'text-size': textSize,
   motion: time,
 } as const satisfies Record<string, Reader>;

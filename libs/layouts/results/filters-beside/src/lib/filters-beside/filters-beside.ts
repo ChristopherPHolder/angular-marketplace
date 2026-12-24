@@ -19,7 +19,9 @@ import { FILTERS_BESIDE_OPTIONS } from '../filters-beside-options';
   host: {
     '[attr.data-summary]': 'options().summary',
     '[attr.data-side]': 'options().side',
-    '[class.folded]': '!filtersOpen()',
+    '[attr.data-filters]': 'options().filters',
+    '[attr.data-top]': 'options().top',
+    '[class.folded]': "options().filters === 'in-view' && !filtersOpen()",
   },
 })
 export class FiltersBeside {

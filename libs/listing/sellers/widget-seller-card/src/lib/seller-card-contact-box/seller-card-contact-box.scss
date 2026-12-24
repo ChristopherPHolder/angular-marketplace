@@ -1,0 +1,105 @@
+article {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.who {
+  display: flex;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 5);
+
+  > div {
+    display: grid;
+    gap: calc(var(--space) * 1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font: 700 1rem / 1.3 var(--font-heading);
+  }
+
+  span {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  a {
+    justify-self: start;
+    padding-block: calc(var(--space) * 1);
+    border-block-end: 1px solid currentcolor;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+}
+
+.phone,
+.chat {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3) calc(var(--space) * 5);
+  font: 700 1rem / 1.3 var(--font-heading);
+
+  a {
+    color: inherit;
+  }
+}
+
+.phone {
+  background: var(--color-tint, var(--color-background));
+}
+
+.number {
+  flex: 1;
+}
+
+.dots {
+  letter-spacing: 0.1em;
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+button.round {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  cursor: pointer;
+}
+
+.buttons {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 5);
+}
+
+/* The green of WhatsApp, which only dark words can be read on. */
+.chat {
+  background: #25d366;
+  color: #06210f;
+  text-decoration: none;
+
+  .round {
+    border: 1px solid currentcolor;
+    background: none;
+    color: inherit;
+  }
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

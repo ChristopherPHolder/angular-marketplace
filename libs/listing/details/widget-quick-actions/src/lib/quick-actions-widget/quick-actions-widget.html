@@ -1,0 +1,18 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (listing.hasValue()) {
+  <entity-listing-buttons [listing]="listing.value()!" />
+  @if (options.print) {
+    <button
+      type="button"
+      dsButton
+      iconOnly
+      variant="secondary"
+      [title]="'Print' | text"
+      [attr.aria-label]="'Print' | text"
+      (click)="print()"
+    >
+      <ds-icon name="printer" [size]="18" />
+    </button>
+  }
+}

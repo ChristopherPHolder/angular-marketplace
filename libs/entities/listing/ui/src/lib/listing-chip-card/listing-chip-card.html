@@ -1,0 +1,68 @@
+<ds-card>
+  <div slot="media" class="media">
+    <entity-listing-picture [listing]="listing()" ratio="3 / 2" plain />
+    <div class="labels">
+      @if (listing().sponsored) {
+        <span class="label featured">{{ 'Featured' | text }}</span>
+      }
+      @for (label of labels(); track label.attribute.name) {
+        <span class="label"
+          ><core-field
+            surface="card-label"
+            [attribute]="label.attribute"
+            [value]="label.value"
+        /></span>
+      }
+      @if (listing().status !== 'live') {
+        <entity-listing-label [listing]="listing()" />
+      }
+    </div>
+  </div>
+  <div slot="header" class="name">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ listing() | listingTitle }}</a
+      >
+    } @else {
+      <span>{{ listing() | listingTitle }}</span>
+    }
+  </div>
+  <p class="price">
+    @if (price().onRequest) {
+      {{ 'Price on request' | text }}
+    } @else {
+      {{ price().amount | money: (currency() ? 'narrow' : 'usual') }}
+    }
+  </p>
+  <ul>
+    @if (currency(); as currency) {
+      <li>({{ currency }})</li>
+    }
+    @for (fact of facts(); track fact.attribute.name) {
+      <li>
+        <core-field
+          surface="card-label"
+          [attribute]="fact.attribute"
+          [value]="fact.value"
+        />
+      </li>
+    }
+  </ul>
+  <div slot="footer" class="foot">
+    @if (seller()) {
+      <span class="seller"
+        ><ds-avatar
+          size="small"
+          [name]="listing().sellerName"
+          aria-hidden="true"
+        />
+        {{ listing().sellerName }}</span
+      >
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

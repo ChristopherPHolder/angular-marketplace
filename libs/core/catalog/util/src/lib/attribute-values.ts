@@ -44,6 +44,19 @@ export function cardAttributes(
     .map((attribute) => ({ attribute, value: values[attribute.name] }));
 }
 
+/** Those a market asked for by their name, in that order. Leaves out what isn't filled in. */
+export function chosenAttributes(
+  type: ListingType,
+  values: AttributeValues,
+  names: readonly string[],
+): AttributeWithValue[] {
+  return names.flatMap((name) => {
+    const attribute = type.attributes.find((one) => one.name === name);
+    const value = values[name];
+    return attribute && hasValue(value) ? [{ attribute, value }] : [];
+  });
+}
+
 /** Zero and "no" say something; an empty text or list doesn't. */
 export function hasValue(value: unknown): boolean {
   if (Array.isArray(value)) return value.length > 0;

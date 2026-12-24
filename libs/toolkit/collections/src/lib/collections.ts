@@ -93,3 +93,17 @@ function compare(
   // Numbers inside texts count too: "Size 9" comes before "Size 10".
   return String(one).localeCompare(String(other), undefined, { numeric: true });
 }
+
+/** In an order that looks like chance, and is the same one for the same seed. */
+export function shuffle<Item>(items: readonly Item[], seed: number): Item[] {
+  const shuffled = [...items];
+  let state = seed | 0;
+  for (let last = shuffled.length - 1; last > 0; last--) {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    const other = ((mixed ^ (mixed >>> 14)) >>> 0) % (last + 1);
+    [shuffled[last], shuffled[other]] = [shuffled[other], shuffled[last]];
+  }
+  return shuffled;
+}

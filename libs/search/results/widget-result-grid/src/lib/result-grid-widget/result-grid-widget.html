@@ -5,13 +5,16 @@
       [level]="3"
     />
   } @else {
-    <p class="found" role="status">
-      {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
-    </p>
+    @if (options.count === 'above') {
+      <p class="found" role="status">
+        {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
+      </p>
+    }
     <entity-listing-collection
-      [like]="like"
-      [card]="options.card === 'with-facts' ? 'card' : undefined"
-      [buttons]="options.card === 'with-facts'"
+      [like]="isList() ? 'rows' : like"
+      [card]="isList() ? 'horizontal' : card"
+      [buttons]="options.card !== 'small'"
+      [quickView]="options.card === 'with-chips'"
       [label]="'What we found' | text"
       link="listing/details"
       [listings]="search.shown().items"
@@ -29,13 +32,20 @@
     >
       {{ 'Show more' | text }}
     </button>
-    @if (more.choice() === 'pages') {
-      <core-list-pages
-        [count]="search.pages()"
-        [page]="search.query().page"
-        (pageChange)="search.goToPage($event)"
-      />
-    }
+    <div class="end">
+      @if (options.count === 'below' && !search.isLoading()) {
+        <p class="range" role="status">
+          {{ '{from} to {to} of {total} results' | text: range() }}
+        </p>
+      }
+      @if (more.choice() === 'pages') {
+        <core-list-pages
+          [count]="search.pages()"
+          [page]="search.query().page"
+          (pageChange)="search.goToPage($event)"
+        />
+      }
+    </div>
   }
 } @else if (search.error()) {
   <core-error-message

@@ -44,6 +44,7 @@ export function selectListings(
       values: (listing) => ({
         ...listing.attributes,
         ...listing.location,
+        currency: listing.price.currency,
         ...listing,
       }),
       pageSize,

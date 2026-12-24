@@ -1398,4 +1398,5 @@ export const shared: Words = {
   'Back to the usual': 'Zurück zum Üblichen',
   'Columns and searches': 'Spalten und Suchen',
   'Save this search as': 'Diese Suche speichern als',
+  'Search in {filter}': 'In {filter} suchen',
 };

@@ -8,6 +8,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { Avatar } from '@marketplace/design-system/avatar';
 import { SellerCard } from '@marketplace/entities/seller/ui';
 import {
   SellerGridOptions,
@@ -18,6 +19,7 @@ import {
 @Component({
   selector: 'blocks-seller-grid-widget',
   imports: [
+    Avatar,
     BlockHeading,
     EmptyState,
     ErrorMessage,
@@ -36,9 +38,15 @@ import {
 export class SellerGridWidget {
   private readonly widget = injectWidget<SellerGridOptions>();
   private readonly store = inject(ShowcasesStore);
+  protected readonly design = this.widget.design ?? 'cards';
   protected readonly options = readSellerGridOptions(this.widget.options);
   protected readonly sellers = this.store.sellers(() => ({
-    filters: { status: 'active' },
+    filters: {
+      status: 'active',
+      ...(this.options.specialties.length && {
+        specialties: this.options.specialties.join(','),
+      }),
+    },
     sort: '-rating',
     pageSize: this.options.count,
   }));

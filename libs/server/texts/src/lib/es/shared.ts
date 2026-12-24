@@ -1387,4 +1387,5 @@ export const shared: Words = {
   'Back to the usual': 'Volver a lo habitual',
   'Columns and searches': 'Columnas y búsquedas',
   'Save this search as': 'Guardar esta búsqueda como',
+  'Search in {filter}': 'Buscar en {filter}',
 };

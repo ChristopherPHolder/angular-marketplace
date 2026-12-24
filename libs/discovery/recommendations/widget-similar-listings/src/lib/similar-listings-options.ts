@@ -5,6 +5,8 @@ export interface SimilarListingsOptions {
   /** `simple` is the picture, the name and the price. */
   readonly card: 'full' | 'simple';
   readonly whenEmpty: 'hide' | 'say';
+  /** `with-chips` has a chip for every fact, and buttons. */
+  readonly card: 'small' | 'with-chips';
 }
 
 export const SIMILAR_LISTINGS_DEFAULTS: SimilarListingsOptions = {
@@ -12,6 +14,7 @@ export const SIMILAR_LISTINGS_DEFAULTS: SimilarListingsOptions = {
   count: 6,
   card: 'full',
   whenEmpty: 'hide',
+  card: 'small',
 };
 
 /** Fills the gaps, and keeps numbers within what makes sense. */

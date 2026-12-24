@@ -5,18 +5,23 @@
     } @else {
       <strong>{{ market().name }}</strong>
     }
-    @if (footer.text; as text) {
-      <p>{{ text | text }}</p>
-    }
     @if (identity().phone; as phone) {
       <a [href]="'tel:' + dialled()"
         ><ds-icon name="phone" [size]="18" /> {{ phone }}</a
+      >
+    }
+    @if (identity().place; as place) {
+      <span class="place"
+        ><ds-icon name="map-pin" [size]="18" /> {{ place | text }}</span
       >
     }
     @if (identity().email; as email) {
       <a [href]="'mailto:' + email"
         ><ds-icon name="mail" [size]="18" /> {{ email }}</a
       >
+    }
+    @if (footer.text; as text) {
+      <p>{{ text | text }}</p>
     }
     <mkt-social-links />
   </div>

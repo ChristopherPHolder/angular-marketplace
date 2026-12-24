@@ -14,6 +14,9 @@
       @case ('accordion') {
         <listing-specifications-accordion [groups]="groups()" />
       }
+      @case ('checklist') {
+        <listing-specifications-checklist [groups]="groups()" />
+      }
       @default {
         <listing-specifications-table [groups]="groups()" />
       }

@@ -7,7 +7,15 @@
       [level]="3"
     />
   } @else {
-    <listing-key-facts-list [facts]="facts()" [look]="look" />
+    @if (look === 'chips') {
+      <h2>{{ options.title | text }}</h2>
+      <listing-key-facts-chips
+        [facts]="facts()"
+        [labelled]="options.labelled"
+      />
+    } @else {
+      <listing-key-facts-list [facts]="facts()" [look]="look" />
+    }
   }
 } @else if (listing.error()) {
   <core-error-message

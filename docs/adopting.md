@@ -53,11 +53,15 @@ MARKETS_DIR=markets MARKETS=boats node dist/apps/marketplace/server/server.js
 
 This writes `markets/boats.json`. A market looks like its **preset** (`--preset`, such as `"clean shop"`) and does business like a market that exists (`--like`): the same modules, catalog, menu, colors and sources. To differ, add a `configuration` to the file. Each section in it replaces the whole section, see [white label](white-label.md) for what there is.
 
-[`markets/mexico-marino.json`](../markets/mexico-marino.json) is a complete example: a classifieds market for boats that follows a site which exists, with its catalog, menu, pages and colors. Its listings and people are made up. The tests check every file in `markets/` like the demo markets.
+The tests check every file in `markets/` like the demo markets.
+
+A site that runs on WordPress with the Listivo theme can be copied into a folder next to the file, and the market starts with that instead of made-up data. Write a plan like [`example.json`](../tools/import-listivo/example.json) first:
 
 ```sh
-MARKETS_DIR=markets MARKETS=mexico-marino node dist/apps/marketplace/server/server.mjs
+npm run import-listivo -- markets/boats/import.json markets/boats
 ```
+
+Folders in `markets/` are not in git, because what was copied belongs to real people. Keep the market file out of it as well if it names a real business.
 
 Where a widget asks for the id of a category, such as `demo:2`, that is an id of the made-up data. With data of your own it is another one.
 

@@ -4,6 +4,7 @@ import {
   booleanAttribute,
   contentChild,
   input,
+  numberAttribute,
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
@@ -53,6 +54,12 @@ export class Arrangement {
   readonly small = input(false, { transform: booleanAttribute });
   /** For a fixed number of them: a grid with columns that leave nobody alone in the last row. */
   readonly even = input(false, { transform: booleanAttribute });
+
+  /** For a grid: how many columns it has where there is room. Without it, as many as fit. */
+  readonly columns = input(0, { transform: numberAttribute });
+
+  /** For a carousel in a narrow place: one at a time, and nothing of the next. */
+  readonly single = input(false, { transform: booleanAttribute });
 
   protected readonly each =
     contentChild.required<Each<{ readonly id: string }>>(Each);

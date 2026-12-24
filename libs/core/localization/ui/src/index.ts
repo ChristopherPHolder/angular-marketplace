@@ -7,3 +7,4 @@ export * from './lib/number-pipe';
 export * from './lib/phrase-pipe';
 export * from './lib/text-pipe';
 export * from './lib/time-pipe';
+export * from './lib/time-since-pipe';

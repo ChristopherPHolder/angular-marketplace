@@ -46,3 +46,43 @@ li {
     --columns: 4;
   }
 }
+
+/* Their mark says who they are, and the name below it. */
+.logo {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 700 1.25rem / 1.1 var(--font-heading);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+
+  img {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  ds-avatar {
+    place-self: center;
+    margin-block: 25% 0;
+  }
+
+  span {
+    padding: calc(var(--space) * 4) calc(var(--space) * 3);
+    overflow-wrap: anywhere;
+  }
+}
+
+.items.logos {
+  --columns: 2;
+}
+
+@container (width >= 34rem) {
+  .items.logos {
+    grid-template-columns: repeat(var(--wanted, 4), minmax(0, 1fr));
+  }
+}

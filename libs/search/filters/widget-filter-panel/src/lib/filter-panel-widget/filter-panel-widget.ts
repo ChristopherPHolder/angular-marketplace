@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
+import { OptionCounts } from '@marketplace/core/catalog/ui';
 import {
   injectSearch,
   provideSharedSearch,
@@ -24,6 +25,7 @@ import { FilterPanelTopBar } from '../filter-panel-top-bar/filter-panel-top-bar'
       <search-filter-panel-top-bar
         [options]="options"
         [filters]="search.query().filters"
+        [counts]="counts()"
         (applied)="search.filter($event)"
       />
     }
@@ -31,6 +33,7 @@ import { FilterPanelTopBar } from '../filter-panel-top-bar/filter-panel-top-bar'
       <search-filter-panel-sidebar
         [options]="options"
         [filters]="search.query().filters"
+        [counts]="counts()"
         (applied)="search.filter($event)"
       />
     }
@@ -47,4 +50,13 @@ export class FilterPanelWidget {
   protected readonly search = injectSearch<unknown>();
   protected readonly design = this.widget.design ?? 'sidebar';
   protected readonly options = readFilterPanelOptions(this.widget.options);
+  protected readonly counts = computed((): OptionCounts => {
+    const facets = this.options.counts ? this.search.result()?.facets : [];
+    return Object.fromEntries(
+      (facets ?? []).map(({ name, options }) => [
+        name,
+        new Map(options.map(({ value, count }) => [value, count])),
+      ]),
+    );
+  });
 }

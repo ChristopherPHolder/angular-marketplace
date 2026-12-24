@@ -16,6 +16,15 @@ describe(SectionFrame, () => {
     expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();
   });
 
+  it('gives some words of the title another color, and stays one title', () => {
+    mountFrame({ title: 'Ask us with pleasure!', mark: 'with pleasure' });
+
+    expect(
+      screen.getByRole('heading', { name: 'Ask us with pleasure!' }),
+    ).toBeTruthy();
+    expect(document.querySelector('mark')?.textContent).toBe('with pleasure');
+  });
+
   it('is no region without a title', () => {
     mountFrame({ ground: 'soft' });
 

@@ -15,6 +15,7 @@
     "@marketplace/core/widgets": "0.0.1",
     "@marketplace/design-system": "0.0.1",
     "@marketplace/interactions": "0.0.1",
+    "@marketplace/toolkit": "0.0.1",
     "@testing-library/dom": "^10.4.2"
   },
   "sideEffects": false,

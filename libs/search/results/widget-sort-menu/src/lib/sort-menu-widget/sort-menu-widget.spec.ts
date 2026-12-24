@@ -83,6 +83,23 @@ describe(SortMenuWidget, () => {
       .toBe('/?sort=publishedAt');
   });
 
+  it('lets people switch to a list, and says how many there are', async () => {
+    mountSortMenu({ options: { looks: true, count: 'heading' } });
+
+    await userEvent.click(await screen.findByRole('button', { name: 'List' }));
+
+    await expect
+      .poll(() =>
+        screen
+          .getByRole('button', { name: 'List' })
+          .getAttribute('aria-pressed'),
+      )
+      .toBe('true');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /\d+ results/ }),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   it('says what matters', async () => {
     mountSortMenu();
 

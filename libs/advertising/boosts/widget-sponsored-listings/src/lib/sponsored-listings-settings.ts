@@ -20,5 +20,17 @@ export const sponsoredlistingsSettings = widgetSettings(
       type: 'choice',
       options: toOptions(['hide', 'say']),
     },
+    {
+      name: 'order',
+      label: 'In which order',
+      type: 'choice',
+      options: toOptions(['newest', 'by-chance']),
+    },
+    {
+      name: 'card',
+      label: 'What a card says',
+      type: 'choice',
+      options: toOptions(['small', 'with-chips']),
+    },
   ],
 );

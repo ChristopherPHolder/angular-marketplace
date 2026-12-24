@@ -38,6 +38,12 @@ aside {
     order: 1;
     padding: calc(var(--space) * 6) calc(var(--space) * 4);
   }
+  :host([data-aside='above']) aside {
+    order: -2;
+    margin: 0 calc(var(--space) * 4);
+    padding: 0;
+    border: 0;
+  }
   aside {
     order: 2;
     margin: 0 calc(var(--space) * 4) calc(var(--space) * 6);
@@ -111,6 +117,38 @@ aside {
   aside {
     padding: calc(var(--space) * 6) calc(var(--space) * 7);
     font-size: 0.9375rem;
+  }
+  :host([data-card='none']) {
+    .travel {
+      position: static;
+      max-block-size: none;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .card {
+      gap: calc(var(--space) * 5);
+      padding: 0;
+      border: 0;
+    }
+    .columns {
+      gap: calc(var(--space) * 7);
+    }
+    .long {
+      gap: calc(var(--space) * 8);
+    }
+    .related {
+      margin-block-start: 0;
+      border-block-start: 0;
+    }
+  }
+  :host([data-aside='above']) {
+    padding-block-start: 0;
+
+    aside {
+      margin-block-end: calc(var(--space) * 6);
+      padding: 0;
+    }
   }
   .related {
     margin-block-start: calc(var(--space) * 16);

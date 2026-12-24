@@ -58,6 +58,23 @@ describe(FilterFields, () => {
     );
     expect(screen.queryByLabelText('What')).toBeNull();
   });
+
+  it('asks in the order of the market, and in which currency', async () => {
+    const { changes } = mountFields({
+      catalog: { apartment },
+      asks: ['heating', 'currency', 'price', 'rooms'],
+      currencies: ['EUR', 'USD'],
+    });
+    await screen.findByRole('group', { name: 'Heating' });
+
+    const names = screen
+      .getAllByRole('group')
+      .map((group) => group.querySelector('legend')?.textContent);
+    expect(names).toEqual(['Heating', 'Price', 'Rooms']);
+
+    await userEvent.selectOptions(screen.getByLabelText('Currency'), 'USD');
+    expect(changes).toEqual([{ currency: ['USD'] }]);
+  });
 });
 
 const choose = async (name: string) =>
@@ -69,17 +86,26 @@ const choose = async (name: string) =>
 function mountFields({
   draft = {},
   catalog = { apartment, bike },
+  asks = [],
+  currencies,
 }: {
+  readonly asks?: readonly string[];
+  readonly currencies?: readonly string[];
   readonly draft?: FilterValues;
   readonly catalog?: Record<string, ListingType>;
 }) {
   const current = signal(draft);
   const changes: FilterValues[] = [];
   TestBed.configureTestingModule({ providers: [provideFieldRegistryFake()] });
-  useMarket({ market: 'wheels', catalog });
+  useMarket({
+    market: 'wheels',
+    catalog,
+    ...(currencies && { selling: { currencies } }),
+  });
   TestBed.createComponent(FilterFields, {
     bindings: [
       inputBinding('draft', current),
+      inputBinding('asks', () => asks),
       outputBinding<FilterValues>('changed', (change) => {
         changes.push(change);
         current.update((before) => ({ ...before, ...change }));

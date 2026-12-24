@@ -184,6 +184,7 @@ export class PageLayout {
     const alone = this.brought().filter(({ use }) => use === 'alone');
     const brought = alone.length ? alone : this.brought();
     const slots = alone.length ? {} : this.plan().slots;
+    const replaced = this.arranged().replaces ?? [];
     const names = [...brought.map(({ name }) => name), ...Object.keys(slots)];
     return [...new Set(names)]
       .map((name) => {
@@ -197,7 +198,8 @@ export class PageLayout {
         const mine = brought.filter(
           (slot) =>
             slot.name === name &&
-            (slot.use !== 'default' ||
+            (slot.use === 'alone' ||
+              (slot.use !== 'default' && !replaced.includes(name)) ||
               sections.every(({ plan }) => plan.isOfTheListing)),
         );
         return {

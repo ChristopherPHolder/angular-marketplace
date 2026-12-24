@@ -11,6 +11,10 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [details/widget-specifications](details/widget-specifications/README.md): Decide whether this is the one (details). The "specifications" widget.
 - [details/widget-documents](details/widget-documents/README.md): Decide whether this is the one (details). The "documents" widget.
 - [details/widget-share-menu](details/widget-share-menu/README.md): Decide whether this is the one (details). The "share menu" widget.
+- [details/widget-listing-heading](details/widget-listing-heading/README.md): Decide whether this is the one (details). The "listing heading" widget.
+- [details/widget-price-box](details/widget-price-box/README.md): Decide whether this is the one (details). The "price box" widget.
+- [details/widget-way-back](details/widget-way-back/README.md): Decide whether this is the one (details). The "way back" widget.
+- [details/widget-quick-actions](details/widget-quick-actions/README.md): Decide whether this is the one (details). The "quick actions" widget.
 - [details/data-access](details/data-access/README.md): Decide whether this is the one (details). Loads, keeps and changes it.
 - [details/testing](details/testing/README.md): Decide whether this is the one (details). Fakes and sample data for tests.
 - [history/feature-shell](history/feature-shell/README.md): Decide whether this is the one (history). The routes.

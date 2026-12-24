@@ -261,4 +261,10 @@ export const listing: Words = {
   'Where it is.': 'Wo es ist.',
   'Whether a price is a good one.': 'Ob ein Preis gut ist.',
   'Who is behind a listing.': 'Wer hinter einem Angebot steht.',
+  'Account: {kind}': 'Konto: {kind}',
+  'Currency: {currency}': 'Währung: {currency}',
+  'Member for {time}': 'Dabei seit {time}',
+  'Seen {count} times': '{count} Mal angesehen',
+  'Share on {name}': 'Auf {name} teilen',
+  'Where exactly: {place}': 'Genauer Ort: {place}',
 };

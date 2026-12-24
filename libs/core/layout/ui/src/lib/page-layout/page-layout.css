@@ -13,6 +13,13 @@ core-page-layout :not(summary, h2) + core-section {
   margin-top: calc(var(--space, 4px) * 8);
 }
 
+/* Those with a heading or a ground of their own bring their room themselves. */
+core-page-layout
+  core-section:has(> core-section-frame)
+  + core-section:has(> core-section-frame) {
+  margin-top: 0;
+}
+
 /*
  * What comes first or last on a phone. The keyboard and a screen reader follow
  * where the browser can do that.

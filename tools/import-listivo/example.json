@@ -1,12 +1,12 @@
 {
-  "site": "https://mexicomarino.com",
-  "filesAt": "/market-files/mexico-marino",
+  "site": "https://boats.example",
+  "filesAt": "/market-files/boats",
   "country": "MX",
   "callingCode": "52",
   "currency": "MXN",
   "photoSize": [750, 500],
   "soldWord": "Vendido",
-  "signInAs": "marina-silcer",
+  "signInAs": "harbour-demo",
   "featuredOn": "/clasificados/embarcaciones-venta/",
   "profilesOn": "/brokers/",
   "fields": {
@@ -145,26 +145,12 @@
     }
   },
   "groups": {
-    "Distribuidor": [
-      "eduardono-mexico",
-      "marina-silcer",
-      "gulfmarine",
-      "imemsa-yamaha-mkt",
-      "export-water-sports"
-    ],
-    "Broker": [
-      "marina-palmeras",
-      "pablo-silveira",
-      "marcelo-peon",
-      "moisesmedina"
-    ]
+    "Dealer": ["first-dealer", "second-dealer"],
+    "Broker": ["first-broker"]
   },
   "files": {
-    "logo.svg": "/wp-content/uploads/2023/11/mm-logo.svg",
-    "badge.svg": "/wp-content/uploads/2023/11/logo-redondo-amarillo.svg",
-    "hero.jpg": "/wp-content/uploads/2023/12/velero-2-scaled.jpg",
-    "hero-small.jpg": "/wp-content/uploads/2022/06/yates-en-cancun-1.jpg",
-    "brokers.jpg": "/wp-content/uploads/2023/12/boat-3-scaled.jpg"
+    "logo.svg": "/wp-content/uploads/logo.svg",
+    "hero.jpg": "/wp-content/uploads/hero.jpg"
   },
   "places": {
     "Aguascalientes": {

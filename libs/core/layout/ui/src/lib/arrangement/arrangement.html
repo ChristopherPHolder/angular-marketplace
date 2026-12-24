@@ -4,8 +4,8 @@
     [label]="label()"
     [previousLabel]="'Previous' | text"
     [nextLabel]="'Next' | text"
-    [itemsPerView]="small() ? 2.3 : 1.4"
-    [itemsPerViewWide]="small() ? 5 : 4"
+    [itemsPerView]="single() ? 1 : small() ? 2.3 : 1.4"
+    [itemsPerViewWide]="single() ? 1 : small() ? 5 : 4"
   >
     @for (item of one.coreEachOf(); track item.id) {
       <ds-swiper-slide>
@@ -22,6 +22,8 @@
     [class]="like()"
     [class.small]="small()"
     [class.even]="even()"
+    [class.wanted]="columns()"
+    [style.--wanted]="columns() || null"
   >
     @for (item of one.coreEachOf(); track item.id) {
       <li>

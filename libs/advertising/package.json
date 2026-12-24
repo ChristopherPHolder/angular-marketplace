@@ -16,6 +16,7 @@
     "@marketplace/core/modules": "0.0.1",
     "@marketplace/core/navigation": "0.0.1",
     "@marketplace/core/notifications": "0.0.1",
+    "@marketplace/core/page-state": "0.0.1",
     "@marketplace/core/permissions": "0.0.1",
     "@marketplace/core/processes": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
@@ -27,7 +28,8 @@
     "@marketplace/entities/campaign": "0.0.1",
     "@marketplace/entities/listing": "0.0.1",
     "@marketplace/entities/media-asset": "0.0.1",
-    "@marketplace/entities/seller": "0.0.1"
+    "@marketplace/entities/seller": "0.0.1",
+    "@marketplace/toolkit": "0.0.1"
   },
   "sideEffects": false,
   "private": true

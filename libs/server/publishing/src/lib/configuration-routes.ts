@@ -38,6 +38,7 @@ const configuration = {
     selling: anyObject,
     legal: anyObject,
     addresses: anyObject,
+    identity: anyObject,
     tests: list,
   },
 } as const;

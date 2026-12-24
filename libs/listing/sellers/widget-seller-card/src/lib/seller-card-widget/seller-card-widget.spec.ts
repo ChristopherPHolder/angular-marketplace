@@ -52,6 +52,30 @@ describe(SellerCardWidget, () => {
       .toBe('/wheels/listing/sellers/demo:1');
   });
 
+  it('shows the start of a number until somebody asks for all of it', async () => {
+    mountSellerCard({
+      design: 'contact-box',
+      options: { contact: 'phone-and-whatsapp' },
+      seed: withPhone('+52 999 555 0100'),
+    });
+    expect(await screen.findByText(/^999/)).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText('+52 999 555 0100')).toBeNull();
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Show the phone number' }),
+    );
+
+    const number = await screen.findByRole('link', {
+      name: '+52 999 555 0100',
+    });
+    expect(number.getAttribute('href')).toBe('tel:+529995550100');
+    expect(
+      screen
+        .getByRole('link', { name: 'Contact on WhatsApp' })
+        .getAttribute('href'),
+    ).toContain('https://wa.me/529995550100?text=');
+  });
+
   it('keeps the phone number to itself unless the market wants it', async () => {
     mountSellerCard({ seed: withPhone('+52 999 555 0100') });
 

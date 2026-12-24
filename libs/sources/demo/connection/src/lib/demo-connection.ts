@@ -45,6 +45,9 @@ export interface ListingFacts {
   readonly categoryName: string;
   readonly attributes: Readonly<Record<string, unknown>>;
   readonly status?: string;
+  readonly publishedAt?: string;
+  /** Its seller pays for a better place. */
+  readonly sponsored?: boolean;
 }
 
 type Named = { readonly id: string };

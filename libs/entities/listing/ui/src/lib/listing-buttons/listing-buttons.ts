@@ -1,4 +1,11 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
@@ -14,19 +21,33 @@ const BUTTONS = [
 @Component({
   selector: 'entity-listing-buttons',
   imports: [Button, Icon, TextPipe],
-  template: `@for (button of buttons(); track button.name) {
-    <button
-      type="button"
-      dsButton
-      iconOnly
-      variant="secondary"
-      [title]="button.label | text"
-      [attr.aria-label]="(button.label | text) + ': ' + listing().title"
-      (click)="run(button.name)"
-    >
-      <ds-icon [name]="button.icon" [size]="18" />
-    </button>
-  }`,
+  template: `@if (canView()) {
+      <button
+        type="button"
+        dsButton
+        iconOnly
+        variant="secondary"
+        aria-haspopup="dialog"
+        [title]="'Quick view' | text"
+        [attr.aria-label]="('Quick view' | text) + ': ' + listing().title"
+        (click)="viewed.emit()"
+      >
+        <ds-icon name="eye" [size]="18" />
+      </button>
+    }
+    @for (button of buttons(); track button.name) {
+      <button
+        type="button"
+        dsButton
+        iconOnly
+        variant="secondary"
+        [title]="button.label | text"
+        [attr.aria-label]="(button.label | text) + ': ' + listing().title"
+        (click)="run(button.name)"
+      >
+        <ds-icon [name]="button.icon" [size]="18" />
+      </button>
+    }`,
   styles: `
     :host {
       /* Above the link that covers the whole card. */
@@ -42,6 +63,10 @@ const BUTTONS = [
 })
 export class ListingButtons {
   readonly listing = input.required<Listing>();
+  /** Set it when `viewed` is handled. */
+  readonly canView = input(false, { transform: booleanAttribute });
+  /** Somebody wants to see more of it without leaving the page. */
+  readonly viewed = output<void>();
   private readonly actions = inject(Actions);
 
   protected readonly buttons = computed(() =>

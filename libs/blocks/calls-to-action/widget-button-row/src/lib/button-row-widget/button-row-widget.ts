@@ -4,14 +4,21 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
-import { ButtonRowOptions, readButtonRowOptions } from '../button-row-options';
+import { Icon, isIconName } from '@marketplace/design-system/icon';
+import {
+  ButtonRowOptions,
+  RowButton,
+  readButtonRowOptions,
+} from '../button-row-options';
 
 /** A few buttons next to each other, the most important one first. */
 @Component({
   selector: 'blocks-button-row-widget',
-  imports: [BlockHeading, Button, MarketLink, TextPipe],
-  template: `<div class="row">
-    <blocks-block-heading [heading]="options.title" [text]="options.text" />
+  imports: [BlockHeading, Button, Icon, MarketLink, TextPipe],
+  template: `<div class="row" [class.centred]="design === 'centred'">
+    @if (options.title || options.text) {
+      <blocks-block-heading [heading]="options.title" [text]="options.text" />
+    }
     <ul>
       @for (one of options.buttons; track $index) {
         <li>
@@ -21,8 +28,11 @@ import { ButtonRowOptions, readButtonRowOptions } from '../button-row-options';
             wide
             [variant]="$first ? 'primary' : 'secondary'"
             [coreMarketLink]="one.link"
-            >{{ one.label | text }}</a
-          >
+            >{{ one.label | text }}
+            @if (iconOf(one); as icon) {
+              <ds-icon [name]="icon" [size]="18" />
+            }
+          </a>
         </li>
       }
     </ul>
@@ -47,6 +57,12 @@ import { ButtonRowOptions, readButtonRowOptions } from '../button-row-options';
       );
       color: var(--color-text);
     }
+    .centred {
+      flex-direction: column;
+      padding: 0;
+      background: none;
+      text-align: center;
+    }
     ul {
       display: flex;
       flex: 1 1 auto;
@@ -56,6 +72,9 @@ import { ButtonRowOptions, readButtonRowOptions } from '../button-row-options';
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+    .centred ul {
+      justify-content: center;
     }
     @container (width < 40rem) {
       ul {
@@ -67,5 +86,10 @@ import { ButtonRowOptions, readButtonRowOptions } from '../button-row-options';
 })
 export class ButtonRowWidget {
   private readonly widget = injectWidget<ButtonRowOptions>();
+  protected readonly design = this.widget.design ?? 'in-a-box';
   protected readonly options = readButtonRowOptions(this.widget.options);
+
+  protected iconOf({ icon = '' }: RowButton) {
+    return isIconName(icon) ? icon : undefined;
+  }
 }

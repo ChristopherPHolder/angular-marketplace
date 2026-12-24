@@ -45,6 +45,10 @@
   border-block-end: 3px solid var(--color-primary);
 }
 
+.filled [role='tab'] {
+  background: var(--tabs-ground, transparent);
+}
+
 .filled [aria-selected='true'] {
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -68,6 +72,16 @@
 @container (width >= 40rem) {
   .list {
     flex-wrap: wrap;
+    justify-content: var(--tabs-justify, start);
+  }
+
+  /* Where the heading of the section stands on the same line. */
+  .bar {
+    display: grid;
+    align-items: end;
+    min-block-size: var(--tabs-height, 0px);
+    padding-inline-end: var(--tabs-end, 0px);
+    border-block-end-color: var(--tabs-line, var(--color-border));
   }
 
   .at-side {

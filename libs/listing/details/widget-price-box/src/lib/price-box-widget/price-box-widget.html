@@ -1,0 +1,30 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else if (price(); as price) {
+  <p>
+    @if (currency() && !price.before && price.per === 'once') {
+      <strong>{{ price.amount | money: 'narrow' }}</strong>
+    } @else {
+      <entity-price-label [price]="price" />
+    }
+  </p>
+  <ul>
+    @if (currency(); as currency) {
+      <li class="plain">
+        {{ 'Currency: {currency}' | text: { currency: currency } }}
+      </li>
+    }
+    @for (fact of facts(); track fact.attribute.name) {
+      <li>
+        <core-field
+          surface="card-label"
+          [attribute]="fact.attribute"
+          [value]="fact.value"
+        />
+      </li>
+    }
+    @if (place(); as place) {
+      <li>{{ 'Where exactly: {place}' | text: { place } }}</li>
+    }
+  </ul>
+}

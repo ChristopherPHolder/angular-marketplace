@@ -106,6 +106,14 @@ describe(ResultGridWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
+  it('says which of all results these are', async () => {
+    mountResultGrid({ options: { count: 'below' } });
+
+    expect(
+      await screen.findByText(`1 to 2 of ${listings.length} results`),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   it.each(['small-tiles', 'large-tiles', 'masonry'])(
     'says what matters as “%s”',
     async (design) => {

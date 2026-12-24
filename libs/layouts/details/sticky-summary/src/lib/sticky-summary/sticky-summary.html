@@ -1,3 +1,6 @@
+@if (options().aside === 'above') {
+  <ng-container [ngTemplateOutlet]="aside" />
+}
 <div class="columns">
   <div class="travel">
     @if (slots()['summary'] || slots()['actions']) {
@@ -18,8 +21,8 @@
         }
       </div>
     }
-    @if (slots()['side']; as side) {
-      <aside><ng-container [ngTemplateOutlet]="side.content" /></aside>
+    @if (options().aside === 'below') {
+      <ng-container [ngTemplateOutlet]="aside" />
     }
   </div>
   <div class="long">
@@ -35,6 +38,11 @@
     }
   </div>
 </div>
+<ng-template #aside>
+  @if (slots()['side']; as side) {
+    <aside><ng-container [ngTemplateOutlet]="side.content" /></aside>
+  }
+</ng-template>
 @if (slots()['related']; as related) {
   <section class="related">
     <ng-container [ngTemplateOutlet]="related.content" />

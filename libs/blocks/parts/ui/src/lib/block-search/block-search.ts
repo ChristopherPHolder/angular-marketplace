@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -26,6 +32,7 @@ interface Ask {
     role="search"
     method="get"
     [class.asking]="questions().length"
+    [class.with-icon]="withIcon()"
     [action]="address()"
     (submit)="search($event)"
   >
@@ -51,7 +58,7 @@ interface Ask {
     }
     <button type="submit">
       <span>{{ 'Search' | text }}</span
-      ><ds-icon name="arrow-right" />
+      ><ds-icon [name]="withIcon() ? 'search' : 'arrow-right'" />
     </button>
   </form>`,
   styleUrl: './block-search.scss',
@@ -63,6 +70,8 @@ export class BlockSearch {
   readonly placeholder = input('What are you looking for?');
   /** Questions of the catalog by name. Those without choices are left out. */
   readonly asks = input<readonly string[]>([]);
+  /** The button shows a magnifying glass instead of its word. */
+  readonly withIcon = input(false, { transform: booleanAttribute });
 
   protected readonly address = computed(() =>
     marketUrl(this.market.configuration().market, 'search/results'),

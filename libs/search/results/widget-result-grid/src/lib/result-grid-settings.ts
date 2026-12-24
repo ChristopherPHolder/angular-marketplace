@@ -8,7 +8,13 @@ export const resultgridSettings = widgetSettings(readResultGridOptions, [
     name: 'card',
     label: 'What a card says',
     type: 'choice',
-    options: toOptions(['small', 'with-facts']),
+    options: toOptions(['small', 'with-facts', 'with-chips']),
+  },
+  {
+    name: 'count',
+    label: 'Where it says how many there are',
+    type: 'choice',
+    options: toOptions(['above', 'below']),
   },
   {
     name: 'whenEmpty',

@@ -2,6 +2,8 @@ import { Words } from '../words';
 
 /** What the area `entities` says, in Spanish. */
 export const entities: Words = {
+  Featured: 'Destacado',
+  'Quick view': 'Vista rápida',
   Absence: 'Ausencia',
   Absences: 'Ausencias',
   Activity: 'Actividad',

@@ -58,7 +58,7 @@ export class Sharing {
    * Plain links for a menu of our own. Nothing is loaded from these companies,
    * so they learn about somebody only when that person picks them.
    */
-  readonly targets = computed(() => targetsFor(this.interactionSharing()));
+  readonly targets = computed(() => shareTargets(this.interactionSharing()));
 
   close(): void {
     this.menu.set(false);
@@ -93,7 +93,12 @@ export class Sharing {
   }
 }
 
-function targetsFor({ title, text = title, url }: Shared): ShareTarget[] {
+/** For links that stand on the page by themselves, without a menu. */
+export function shareTargets({
+  title,
+  text = title,
+  url,
+}: Shared): ShareTarget[] {
   const message = `${text} ${url}`;
   // Mail and text messages take %20 for a space, not the + of web addresses.
   const spaces = (query: string) => query.replace(/\+/g, '%20');

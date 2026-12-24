@@ -2,7 +2,10 @@
  * Copies a marketplace built with WordPress and the Listivo theme into a folder
  * a market can start with. See docs/adopting.md.
  *
- *   npm run import-listivo -- tools/import-listivo/mexico-marino.json markets/mexico-marino
+ *   npm run import-listivo -- markets/boats/import.json markets/boats
+ *
+ * The first is a plan like example.json: where the site keeps what. It names
+ * real people, so it stays with what was copied, out of git.
  *
  * It asks the site's public API and reads its public pages. Phone numbers and
  * e-mail addresses are never copied, also not out of descriptions.

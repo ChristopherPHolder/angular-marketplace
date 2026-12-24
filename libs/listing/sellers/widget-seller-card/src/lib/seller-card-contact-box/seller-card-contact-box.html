@@ -1,0 +1,59 @@
+<article>
+  <div class="who">
+    <ds-avatar
+      size="large"
+      [name]="seller() | sellerTitle"
+      [image]="seller().logo?.src ?? ''"
+    />
+    <div>
+      <strong>{{ seller() | sellerTitle }}</strong>
+      <span>{{
+        'Member for {time}' | text: { time: (seller().joinedAt | timeSince) }
+      }}</span>
+      <span>{{ 'Account: {kind}' | text: { kind: (kind() | text) } }}</span>
+      <a [coreMarketLink]="'listing/sellers/' + seller().id">{{
+        'See everything' | text
+      }}</a>
+    </div>
+  </div>
+  @if (phone(); as phone) {
+    <div class="phone">
+      <span class="round"><ds-icon name="smartphone" [size]="20" /></span>
+      @if (isShown()) {
+        <a [href]="'tel:' + contact.dialled()">{{ phone }}</a>
+      } @else {
+        <span class="number" aria-hidden="true"
+          >{{ start() }} <span class="dots">•••••••</span></span
+        >
+        <button
+          type="button"
+          class="round"
+          [attr.aria-label]="'Show the phone number' | text"
+          (click)="isShown.set(true)"
+        >
+          <ds-icon name="eye" [size]="20" />
+        </button>
+      }
+    </div>
+  }
+  @if (canWrite() || seller().contactEmail) {
+    <div class="buttons">
+      @if (canWrite()) {
+        <button type="button" dsButton wide (click)="asked.emit()">
+          <ds-icon name="message" [size]="18" /> {{ 'Contact' | text }}
+        </button>
+      }
+      @if (seller().contactEmail; as email) {
+        <a dsButton wide [href]="'mailto:' + email">
+          <ds-icon name="mail" [size]="18" /> {{ 'Email' | text }}
+        </a>
+      }
+    </div>
+  }
+  @if (contact.whatsApp(); as address) {
+    <a class="chat" [href]="address" target="_blank" rel="noopener">
+      <span class="round"><ds-icon name="whatsapp" [size]="20" /></span>
+      {{ 'Contact on WhatsApp' | text }}
+    </a>
+  }
+</article>

@@ -54,10 +54,36 @@ legend {
   }
 }
 
-button {
+.look,
+select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  margin-block: calc(var(--space, 4px) * 2);
+  padding-inline: calc(var(--space, 4px) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 16px var(--font-body);
+}
+
+small,
+p {
+  color: var(--color-text-muted);
+}
+
+small {
+  margin-inline-start: auto;
+}
+
+.clear {
   position: absolute;
   inset-block-start: calc(var(--space, 4px) * -3);
   inset-inline-end: 0;
+}
+
+button {
   min-block-size: 44px;
   border: 0;
   background: none;
@@ -67,7 +93,7 @@ button {
   cursor: pointer;
 }
 
-:is(button, input):focus-visible {
+:is(button, input, select):focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }

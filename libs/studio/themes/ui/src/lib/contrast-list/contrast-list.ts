@@ -22,6 +22,7 @@ export const COLOR_LABELS: Record<ColorName, string> = {
   'color-strong': 'Dark areas',
   'color-on-strong': 'Text on dark areas',
   'color-tint': 'Tinted areas',
+  'color-heading': 'Headings',
 };
 
 /** Which colors can't be read on which. While there is one, nothing can be published. */

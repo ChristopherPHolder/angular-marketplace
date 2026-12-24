@@ -1,4 +1,7 @@
-import { mergeConfiguration } from '@marketplace/core/configuration/util';
+import {
+  SearchTuning,
+  mergeConfiguration,
+} from '@marketplace/core/configuration/util';
 import { EMPTY_QUERY } from '@marketplace/core/search/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -56,6 +59,45 @@ describe(createDemoSearchSource, () => {
     expect(facets).toEqual([
       { name: 'brand', options: [{ value: 'Pellworth & Sons', count: 1 }] },
     ]);
+  });
+
+  it('puts what a seller pays for first, then what is new', async () => {
+    const source = setup({ ranking: { sponsored: 1, newListings: 1 } });
+    source.feed([
+      { ...boat, id: 'old', publishedAt: '2026-01-01T00:00:00Z' },
+      { ...boat, id: 'new', publishedAt: '2026-03-01T00:00:00Z' },
+      { ...boat, id: 'paid', sponsored: true },
+    ]);
+
+    expect((await source.search(request)).items).toEqual([
+      'paid',
+      'new',
+      'old',
+    ]);
+  });
+
+  it('finds what is sold only where the market shows it', async () => {
+    const sold = { ...boat, id: 'sold', status: 'sold' };
+    const hiding = setup();
+    hiding.feed([boat, sold]);
+    const showing = setup({ findsSold: true });
+    showing.feed([boat, sold]);
+
+    expect((await hiding.search(request)).total).toBe(1);
+    expect((await showing.search(request)).total).toBe(2);
+  });
+
+  it('finds what is sold for one currency', async () => {
+    const source = setup();
+    const abroad = { amount: 480, currency: 'USD' };
+    source.feed([boat, { ...boat, id: 'abroad', price: abroad }]);
+
+    const { items } = await source.search({
+      ...request,
+      filters: { currency: ['USD'] },
+    });
+
+    expect(items).toEqual(['abroad']);
   });
 
   it('leaves out what costs more, cheapest first', async () => {
@@ -131,9 +173,10 @@ describe(createDemoSearchSource, () => {
   });
 });
 
-function setup() {
+function setup(search?: SearchTuning) {
   const harbour = mergeConfiguration({
     market: 'harbour',
+    search,
     catalog: {
       bicycle: {
         label: 'Bicycle',

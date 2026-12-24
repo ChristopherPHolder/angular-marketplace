@@ -2,6 +2,8 @@
 export interface RowButton {
   readonly label: string;
   readonly link: string;
+  /** Behind the words, such as `plus`. */
+  readonly icon?: string;
 }
 
 /** What a market can choose about this widget. */

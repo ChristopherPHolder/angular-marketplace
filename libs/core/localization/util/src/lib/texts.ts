@@ -28,8 +28,8 @@ export class Texts {
     return this.text(text, Object.fromEntries(known));
   }
 
-  money(money: Money): string {
-    return formatMoney(money, this.language());
+  money(money: Money, symbol?: 'usual' | 'narrow'): string {
+    return formatMoney(money, this.language(), symbol);
   }
 
   date(

@@ -252,4 +252,8 @@ export const search: Words = {
   'What people are looking for themselves.': 'Was Menschen selbst suchen.',
   'What somebody asks for.': 'Was jemand verlangt.',
   'What was found.': 'Was gefunden wurde.',
+  'Show as': 'Zeigen als',
+  '{count} results': '{count} Ergebnisse',
+  '{from} to {to} of {total} results':
+    '{from} bis {to} von {total} Ergebnissen',
 };

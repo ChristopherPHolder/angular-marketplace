@@ -18,6 +18,12 @@
           [listings]="listings.value().items"
         />
       }
+      @case ('small-rows') {
+        <blocks-listing-grid-small-rows
+          [options]="options"
+          [listings]="listings.value().items"
+        />
+      }
       @default {
         <blocks-listing-grid-even
           [options]="options"

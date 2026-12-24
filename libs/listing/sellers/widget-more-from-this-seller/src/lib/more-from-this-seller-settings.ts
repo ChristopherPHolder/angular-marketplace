@@ -20,5 +20,11 @@ export const morefromthissellerSettings = widgetSettings(
       type: 'choice',
       options: toOptions(['hide', 'say']),
     },
+    {
+      name: 'card',
+      label: 'What a card says',
+      type: 'choice',
+      options: toOptions(['small', 'with-chips']),
+    },
   ],
 );

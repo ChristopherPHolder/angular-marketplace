@@ -6,6 +6,8 @@ export interface MarketIdentity {
   readonly logo?: string;
   readonly phone?: string;
   readonly email?: string;
+  /** Where to find it, such as a street and a city, or `Online`. */
+  readonly place?: string;
   readonly profiles?: readonly SocialProfile[];
   readonly header?: HeaderChoices;
   readonly footer?: FooterChoices;

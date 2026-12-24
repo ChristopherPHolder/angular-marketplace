@@ -22,6 +22,7 @@ import {
 const NAMES: Readonly<Record<string, string>> = {
   type: 'What',
   price: 'Price',
+  currency: 'Currency',
   saleMode: 'How to buy',
   categoryId: 'Category',
   sellerId: 'Seller',

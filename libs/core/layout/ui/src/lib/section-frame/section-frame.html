@@ -1,5 +1,6 @@
 @if (picture(); as picture) {
   <img alt="" loading="lazy" [src]="picture" />
+  <span class="shade"></span>
 }
 @if (hasHeading()) {
   <header>
@@ -8,7 +9,14 @@
         <p class="badge">{{ badge | text }}</p>
       }
       @if (look().title; as title) {
-        <h2 [id]="titleId">{{ title | text }}</h2>
+        @if (marked(); as words) {
+          <h2 [id]="titleId">
+            {{ words.before }}<mark>{{ words.mark }}</mark
+            >{{ words.after }}
+          </h2>
+        } @else {
+          <h2 [id]="titleId">{{ title | text }}</h2>
+        }
       }
       @if (look().text; as text) {
         <p class="text">{{ text | text }}</p>
@@ -18,7 +26,9 @@
       @if (link.at !== 'end') {
         <p class="more">
           @if (link.as === 'button') {
-            <a dsButton [coreMarketLink]="link.path">{{ link.label | text }}</a>
+            <a dsButton [coreMarketLink]="link.path"
+              >{{ link.label | text }} <ds-icon name="arrow-right" [size]="16"
+            /></a>
           } @else {
             <a class="link" [coreMarketLink]="link.path"
               >{{ link.label | text }} <ds-icon name="arrow-right" [size]="18"

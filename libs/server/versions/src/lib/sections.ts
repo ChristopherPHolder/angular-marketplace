@@ -132,8 +132,13 @@ const look = only(
     picture: ownPicture,
     badge: text(80),
     title: text(120),
+    mark: text(80),
     text: text(400),
-    heading: { type: 'string', enum: ['above', 'beside', 'centred'] },
+    space: { type: 'string', enum: ['none', 'little', 'much'] },
+    heading: {
+      type: 'string',
+      enum: ['above', 'beside', 'centred', 'beside-tabs', 'beside-arrows'],
+    },
     link: only(
       {
         label: text(60, { minLength: 1 }),
@@ -167,6 +172,7 @@ const page = only(
     template: text(80, { pattern: '^[a-z0-9/-]*$' }),
     options,
     slots,
+    replaces: list(text(40), 10),
     interactions: byName(text(60), 40),
   },
   ['template', 'slots'],
@@ -179,8 +185,10 @@ const attribute = only(
     unit: text(20),
     options: list(text(80), 100),
     group: text(60),
-    filter: { type: 'string', enum: ['range', 'list', 'yes-no'] },
+    filter: { type: 'string', enum: ['range', 'list', 'menu', 'yes-no'] },
+    icon: text(30),
     onCard: { type: 'boolean' },
+    onPicture: { type: 'boolean' },
     required: { type: 'boolean' },
     settings: options,
   },
@@ -346,6 +354,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
   search: only(
     {
       ranking: byName({ type: 'number', minimum: 0, maximum: 5 }, 20),
+      findsSold: { type: 'boolean' },
       synonyms: list(
         only({ words: list(text(60), 30), from: list(text(60), 30) }, [
           'words',
@@ -505,6 +514,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
       logo: ownPicture,
       phone: text(40, { pattern: '^[0-9+() .-]*$' }),
       email: text(200, { pattern: '^[^\\s@<>]+@[^\\s@<>]+$' }),
+      place: text(120),
       profiles: list(
         only(
           {

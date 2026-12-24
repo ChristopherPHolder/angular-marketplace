@@ -8,6 +8,12 @@ export const specificationsSettings = widgetSettings(
   [
     { name: 'title', label: 'Heading', type: 'text' },
     {
+      name: 'attributes',
+      label: 'Only these answers',
+      help: 'Names from the catalog, one per line. All of them without it.',
+      type: 'long-text',
+    },
+    {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
       type: 'choice',

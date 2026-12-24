@@ -40,6 +40,7 @@ export function colorsOf(theme: Theme): Readonly<Record<ColorName, string>> {
     'color-strong': colors['color-text'],
     'color-on-strong': colors['color-background'],
     'color-tint': colors['color-surface'],
+    'color-heading': colors['color-text'],
     ...colors,
   };
 }

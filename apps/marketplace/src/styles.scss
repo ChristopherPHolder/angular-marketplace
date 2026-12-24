@@ -72,7 +72,9 @@ body {
 h1,
 h2,
 h3 {
+  color: var(--color-heading, inherit);
   font-family: var(--font-heading);
+  letter-spacing: var(--heading-tracking, normal);
   line-height: 1.2;
 }
 

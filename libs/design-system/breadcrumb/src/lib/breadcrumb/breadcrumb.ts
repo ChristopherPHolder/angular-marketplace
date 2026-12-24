@@ -8,12 +8,12 @@ import {
   linkedSignal,
   afterNextRender,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, UrlTree } from '@angular/router';
 
 export interface BreadcrumbItem {
   readonly label: string;
-  /** Where it leads, for the router. The page itself needs none. */
-  readonly link?: string | readonly string[];
+  /** Where it leads, for the router. With a query it is a `UrlTree`. The page itself needs none. */
+  readonly link?: string | readonly string[] | UrlTree;
 }
 
 /** The way back up, from the first page to this one. */

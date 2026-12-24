@@ -13,6 +13,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [results/widget-result-comparison](results/widget-result-comparison/README.md): Look for something specific, in whichever way suits (results). The "result comparison" widget.
 - [results/widget-grouped-results](results/widget-grouped-results/README.md): Look for something specific, in whichever way suits (results). The "grouped results" widget.
 - [results/widget-no-results](results/widget-no-results/README.md): Look for something specific, in whichever way suits (results). The "no results" widget.
+- [results/widget-search-trail](results/widget-search-trail/README.md): Look for something specific, in whichever way suits (results). The "search trail" widget.
 - [results/data-access](results/data-access/README.md): Look for something specific, in whichever way suits (results). Loads, keeps and changes it.
 - [results/testing](results/testing/README.md): Look for something specific, in whichever way suits (results). Fakes and sample data for tests.
 - [query/feature-shell](query/feature-shell/README.md): Look for something specific, in whichever way suits (query). The routes.
