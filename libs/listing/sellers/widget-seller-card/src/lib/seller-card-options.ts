@@ -5,6 +5,8 @@ export interface SellerCardOptions {
    * WhatsApp as well. Only sellers who gave a number have it.
    */
   readonly contact: 'message' | 'phone' | 'phone-and-whatsapp';
+  /** A form for people without an account. The seller answers by e-mail. */
+  readonly letters: boolean;
   /** Of the country, such as `52`, for numbers without one. WhatsApp needs it. */
   readonly callingCode: string;
   /** What a WhatsApp message starts with. The listing comes after it. */
@@ -14,6 +16,7 @@ export interface SellerCardOptions {
 
 export const SELLER_CARD_DEFAULTS: SellerCardOptions = {
   contact: 'message',
+  letters: false,
   callingCode: '',
   greeting: 'Hello, I saw your listing and would like to know more:',
   whenEmpty: 'hide',

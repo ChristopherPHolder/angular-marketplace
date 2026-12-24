@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -7,14 +7,19 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { GuidesStore } from '@marketplace/discovery/guides/data-access';
+import {
+  GuidesStore,
+  injectGuideAddress,
+} from '@marketplace/discovery/guides/data-access';
 import { GuideCard, GuideRow } from '@marketplace/entities/guide/ui';
+import { RelatedGuidesMagazine } from '../related-guides-magazine/related-guides-magazine';
 import {
   RelatedGuidesOptions,
   readRelatedGuidesOptions,
 } from '../related-guides-options';
+import { RelatedGuidesPanel } from '../related-guides-panel/related-guides-panel';
 
-/** More to read, the most read first. */
+/** More to read, the most read or the newest first. */
 @Component({
   selector: 'discovery-related-guides-widget',
   imports: [
@@ -27,6 +32,8 @@ import {
     Link,
     LoadingState,
     MarketLink,
+    RelatedGuidesMagazine,
+    RelatedGuidesPanel,
     TextPipe,
   ],
   templateUrl: './related-guides-widget.html',
@@ -40,13 +47,24 @@ import {
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    :host(.framed) {
+      padding: calc(var(--space) * 5) calc(var(--space) * 6);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+
+      h2 {
+        font-size: 1rem;
+      }
+    }
     a[dsLink] {
       display: inline-block;
       margin-block-start: calc(var(--space) * 4);
     }
   `,
   host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((guides.hasValue() && !guides.value().items.length))`,
+    '[hidden]': 'isHidden()',
+    '[class.framed]': "design === 'panel'",
   },
 })
 export class RelatedGuidesWidget {
@@ -55,9 +73,19 @@ export class RelatedGuidesWidget {
   private readonly store = inject(GuidesStore);
   protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readRelatedGuidesOptions(this.widget.options);
+  protected readonly address = injectGuideAddress(this.options.count);
   protected readonly guides = this.store.list(() => ({
-    sort: '-views',
-    filters: { status: 'published' },
+    ...(this.options.found && this.address.request()),
+    ...(!this.options.found && { filters: { status: 'published' } }),
+    sort: this.options.order === 'newest first' ? '-publishedAt' : '-views',
     pageSize: this.options.count,
   }));
+  /** Who looked for something hears that there is nothing. */
+  protected readonly isHidden = computed(
+    () =>
+      this.options.whenEmpty === 'hide' &&
+      !(this.options.found && this.address.isNarrowed()) &&
+      this.guides.hasValue() &&
+      !this.guides.value().items.length,
+  );
 }

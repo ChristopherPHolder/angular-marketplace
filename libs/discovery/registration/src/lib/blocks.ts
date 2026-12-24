@@ -330,7 +330,14 @@ export const blocks: AreaBlocks = {
       name: 'discovery/guides/related-guides',
       label: 'Related guides',
       module: 'discovery/guides',
-      designs: ['rows', 'carousel'],
+      designs: ['rows', 'carousel', 'magazine', 'panel'],
+      isForStaff: false,
+    },
+    {
+      name: 'discovery/guides/guide-finder',
+      label: 'Guide finder',
+      module: 'discovery/guides',
+      designs: [],
       isForStaff: false,
     },
     {

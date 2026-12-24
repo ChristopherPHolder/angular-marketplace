@@ -11,6 +11,7 @@ import {
 } from '@marketplace/entities/seller/model';
 import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 import { SellerCardOptions } from '../seller-card-options';
+import { SellerCardLetter } from '../seller-card-letter/seller-card-letter';
 import { injectContact } from '../seller-contact';
 
 /** Who it is in a few words, and every way to reach them as a button of its own. */
@@ -21,6 +22,7 @@ import { injectContact } from '../seller-contact';
     Button,
     Icon,
     MarketLink,
+    SellerCardLetter,
     SellerTitlePipe,
     TextPipe,
     TimeSincePipe,
@@ -32,6 +34,7 @@ export class SellerCardContactBox {
   readonly seller = input.required<Seller>();
   readonly canWrite = input.required<boolean>();
   readonly options = input.required<SellerCardOptions>();
+  readonly listingId = input<string>();
   /** What they sell on this page. */
   readonly about = input<string>();
   readonly asked = output<void>();

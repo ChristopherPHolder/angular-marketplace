@@ -1,6 +1,6 @@
 /** What a market can choose about this widget. */
 export interface GalleryOptions {
-  readonly ratio: '4 / 3' | '1' | '16 / 9' | '3 / 4';
+  readonly ratio: '4 / 3' | '3 / 2' | '1' | '16 / 9' | '3 / 4';
   readonly whenEmpty: 'hide' | 'say';
 }
 

@@ -56,7 +56,7 @@
         (valueChange)="changed.emit({ endsAt: $event })"
       />
     </ds-form-field>
-  } @else if (!hasVersions()) {
+  } @else if (asksHowMany() && !hasVersions()) {
     <ds-form-field [label]="'How many do you have?' | text">
       <ds-number-input
         [min]="0"

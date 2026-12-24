@@ -7,7 +7,6 @@ import {
 import {
   AccountSecurity,
   Authentication,
-  Companies,
 } from '@marketplace/core/authentication/data-access';
 import {
   AuthenticationError,
@@ -20,7 +19,7 @@ import {
 } from '@marketplace/core/authentication/util';
 
 import { AccountSecurityFake } from './account-security-fake';
-import { CompaniesFake } from './companies-fake';
+import { provideCompaniesFake } from './companies-fake';
 
 /**
  * Knows one account: `AuthenticationFake.ACCOUNT`. Everything else is wrong.
@@ -144,7 +143,6 @@ export function provideAuthenticationFake(): EnvironmentProviders {
     { provide: Authentication, useExisting: AuthenticationFake },
     AccountSecurityFake,
     { provide: AccountSecurity, useExisting: AccountSecurityFake },
-    CompaniesFake,
-    { provide: Companies, useExisting: CompaniesFake },
+    provideCompaniesFake(),
   ]);
 }

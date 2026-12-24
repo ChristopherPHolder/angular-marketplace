@@ -54,6 +54,7 @@ const read = object<Listing>(
   {
     description: text,
     previousPrice: money,
+    sellerLogo: picture,
     videoAddress: text,
     rating: number,
     endsAt: moment,

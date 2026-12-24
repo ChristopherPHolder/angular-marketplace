@@ -1,11 +1,13 @@
 import {
   Component,
   computed,
+  inject,
   input,
   linkedSignal,
   output,
 } from '@angular/core';
 import { AttributeValues } from '@marketplace/core/catalog/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   EditorValues,
@@ -33,7 +35,7 @@ const written = (attributes: AttributeValues) =>
       [hasVersions]="hasVersions()"
       (changed)="changed.emit($event)"
     />
-    @if (values().saleMode !== 'auction') {
+    @if (asks().versions !== false && values().saleMode !== 'auction') {
       <section>
         <h3>{{ 'Sizes, colours and versions' | text }}</h3>
         <selling-version-matrix
@@ -43,7 +45,7 @@ const written = (attributes: AttributeValues) =>
         />
       </section>
     }
-    @if (values().saleMode !== 'contact') {
+    @if (asks().shipping !== false && values().saleMode !== 'contact') {
       <section>
         <h3>{{ 'Where you send it' | text }}</h3>
         <selling-region-terms
@@ -71,9 +73,14 @@ const written = (attributes: AttributeValues) =>
   `,
 })
 export class SaleForm {
+  private readonly market = inject(MarketStore);
+
   readonly values = input.required<EditorValues>();
   readonly changed = output<Partial<EditorValues>>();
 
+  protected readonly asks = computed(
+    () => this.market.configuration().selling?.asks ?? {},
+  );
   /** Also what no version has yet, such as a choice that is only a name so far. */
   protected readonly versions = linkedSignal<string, Versions>({
     source: () => written(this.values().attributes),

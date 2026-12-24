@@ -13,6 +13,12 @@ export interface PagesOptions {
   ) => Promise<boolean>;
 }
 
+/** Where an old address leads now. */
+export type FindMoved = (
+  url: string,
+  host: string | undefined,
+) => string | undefined;
+
 /**
  * With a part of their content in their name, so they never change. Vite's have
  * small letters too, but a folder of their own.
@@ -26,6 +32,7 @@ const HASHED = /[\\/]assets[\\/].+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 export function servePages(
   app: FastifyInstance,
   { files, draw }: PagesOptions,
+  findMoved: FindMoved = () => undefined,
 ): void {
   // A route for each file. One for all of them compares every request with the
   // whole folder, which is slow with thousands of chunks, and it would take
@@ -48,6 +55,12 @@ export function servePages(
   app.setNotFoundHandler(async (request, reply) => {
     if (!['GET', 'HEAD'].includes(request.method)) {
       return reply.code(404).send();
+    }
+    const moved = findMoved(request.url, request.headers.host);
+    if (moved) {
+      return reply
+        .header('Cache-Control', 'public, max-age=3600')
+        .redirect(encodeURI(decodeURI(moved)), 301);
     }
     const { raw: response } = reply;
     for (const [name, value] of Object.entries({

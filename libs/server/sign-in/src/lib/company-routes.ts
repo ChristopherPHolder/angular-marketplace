@@ -1,5 +1,5 @@
 import { FastifyPluginAsync } from 'fastify';
-import { Company } from '@marketplace/core/authentication/util';
+import { Company } from '@marketplace/core/session/util';
 import { HttpError } from '@marketplace/server/http';
 import type { DoorOptions } from './session-routes';
 import { SMALL, bodyOf, user } from './session-schemas';

@@ -13,8 +13,8 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Listing } from '@marketplace/entities/listing/model';
 
 const BUTTONS = [
+  { name: 'compare.add', label: 'Compare', icon: 'repeat' },
   { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
-  { name: 'compare.add', label: 'Compare', icon: 'copy' },
 ] as const;
 
 /** What somebody can do with a listing without opening it. Empty where the market has none of it. */

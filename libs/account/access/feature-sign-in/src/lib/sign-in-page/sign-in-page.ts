@@ -1,5 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Entrance, WayBack } from '@marketplace/account/access/data-access';
+import {
+  Entrance,
+  OwnShop,
+  WayBack,
+} from '@marketplace/account/access/data-access';
 import { AccessCard, CodeStep } from '@marketplace/account/access/ui';
 import { Credentials } from '@marketplace/core/authentication/util';
 import { SchemaForm } from '@marketplace/core/forms/ui';
@@ -51,6 +55,7 @@ const SCHEMA: FormSchema = {
 })
 export class SignInPage {
   private readonly wayBack = inject(WayBack);
+  private readonly shop = inject(OwnShop);
   protected readonly entrance = inject(Entrance);
 
   /** Where somebody was, from the address. */
@@ -79,7 +84,8 @@ export class SignInPage {
     if (await this.entrance.enter(code)) await this.goOn();
   }
 
-  private goOn(): Promise<void> {
-    return this.wayBack.follow(this.returnTo());
+  private async goOn(): Promise<void> {
+    await this.shop.enter().catch(() => undefined);
+    await this.wayBack.follow(this.returnTo());
   }
 }

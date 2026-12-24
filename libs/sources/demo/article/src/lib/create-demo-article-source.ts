@@ -40,7 +40,9 @@ export function createDemoArticleSource(
         : undefined,
   });
   const table = demo.table<Article>('article', articleTitle, (start, chance) =>
-    makeArticles(start, chance).map(settle),
+    (start.own ? (start.own.pages ?? []) : makeArticles(start, chance)).map(
+      settle,
+    ),
   );
   /** Two pages can't have the same address. */
   const taken = ({ id, slug, kind }: Article) =>

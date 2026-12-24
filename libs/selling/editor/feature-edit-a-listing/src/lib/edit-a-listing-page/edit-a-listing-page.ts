@@ -116,7 +116,7 @@ export class EditAListingPage {
   protected readonly towns = inject(Maps).places(this.town);
   private readonly allCategories = this.store.categories();
   protected readonly categories = computed(() =>
-    this.allCategories.hasValue() ? this.allCategories.value().items : [],
+    this.allCategories.hasValue() ? this.allCategories.value() : [],
   );
   private readonly type = computed(
     () => this.market.configuration().catalog[this.desk.values().type],

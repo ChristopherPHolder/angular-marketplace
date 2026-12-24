@@ -90,6 +90,7 @@ flowchart LR
   listing --> category
   listing --> seller
   collection --> listing
+  comment --> guide
   booking --> listing
   offer --> listing
   bid --> listing
@@ -174,6 +175,7 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `collection`         | discovery, blocks, business, merchandising, records                                                                                                                                                                                                                                                                                                                                                    |
 | `guide`              | discovery, communication, community, blocks, records                                                                                                                                                                                                                                                                                                                                                   |
 | `review`             | listing, selling, blocks, trust-safety, field-service, records                                                                                                                                                                                                                                                                                                                                         |
+| `comment`            | discovery                                                                                                                                                                                                                                                                                                                                                                                              |
 | `question`           | listing, community, live, records                                                                                                                                                                                                                                                                                                                                                                      |
 | `booking`            | listing, purchase, services, product, stores, learning, rentals, facilities, field-service, records                                                                                                                                                                                                                                                                                                    |
 | `offer`              | purchase, selling, communication, saleroom, records                                                                                                                                                                                                                                                                                                                                                    |
@@ -272,13 +274,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 7,613 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
+How many of the 7,628 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          5,059 |
-| `core/session/data-access`              |          5,051 |
-| `entities/listing/ui`                   |          1,706 |
+| `core/api/data-access`                  |          5,067 |
+| `core/session/data-access`              |          5,059 |
+| `entities/listing/ui`                   |          1,711 |
 | `core/reporting/ui`                     |            234 |
 | `entities/order/data-access`            |            537 |
 | `purchase/bag/data-access`              |              8 |

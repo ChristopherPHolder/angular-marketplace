@@ -16,6 +16,8 @@
 
 .brand {
   flex: 0 1 auto;
+  /* A frame can put the name in the middle. */
+  margin-inline: var(--header-name-margin, 0);
   color: inherit;
   font: 700 1.25rem/1.2 var(--font-heading);
   letter-spacing: -0.01em;
@@ -132,7 +134,8 @@
 
 /* A phone needs the room. The footer has them too. */
 @media (width < 48rem) {
-  mkt-social-links {
+  mkt-social-links,
+  .action {
     display: none;
   }
 }

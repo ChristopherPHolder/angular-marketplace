@@ -31,7 +31,7 @@ export const discoveryArea: AreaRegistration = {
         'bought-together',
         'picked-for-your-group',
       ],
-      guides: ['guide-teaser', 'related-guides'],
+      guides: ['guide-teaser', 'related-guides', 'guide-finder'],
       saved: ['favourites-strip'],
       compare: ['compare-tray'],
       deals: ['deal-of-the-day', 'deal-countdown'],

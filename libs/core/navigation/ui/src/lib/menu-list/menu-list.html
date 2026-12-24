@@ -1,9 +1,11 @@
 <ul>
   @for (item of links(); track item.label) {
+    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- what is inside can have the focus -->
     <li
       [class.group]="item.children.length"
       (keydown.escape)="opened.set(undefined)"
     >
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
       <a
         [coreMarketLink]="item.path"
         routerLinkActive="active"
@@ -30,6 +32,7 @@
         <ul class="inside" [class.open]="opened() === item.label">
           @for (inside of item.children; track inside.label) {
             <li>
+              <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
               <a [coreMarketLink]="inside.path" (click)="leave($event)">{{
                 inside.label | text
               }}</a>

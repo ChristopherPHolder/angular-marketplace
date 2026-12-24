@@ -1,8 +1,14 @@
-import { ResourceRef, Service, computed, inject } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  ResourceRef,
+  Service,
+  computed,
+  inject,
+  resource,
+} from '@angular/core';
+import { ListRequest, Page, wholeList } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
-import { CategoryLoader } from '@marketplace/entities/category/data-access';
+import { CategoryRepository } from '@marketplace/entities/category/data-access';
 import { Category } from '@marketplace/entities/category/model';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -12,8 +18,8 @@ import {
 } from '@marketplace/selling/editor/util';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
-/** As many as a market has, in one go: the choice is a list to look through. */
-const ALL_CATEGORIES = 200;
+/** More than anybody looks through. */
+const MOST_CATEGORIES = 500;
 /** So many at once, and a file with a thousand rows doesn't stop the server. */
 const AT_ONCE = 4;
 
@@ -21,7 +27,7 @@ const AT_ONCE = 4;
 @Service()
 export class EditorStore {
   private readonly inventory = inject(InventoryStore);
-  private readonly categoryLoader = inject(CategoryLoader);
+  private readonly categoryRepository = inject(CategoryRepository);
   private readonly market = inject(MarketStore);
   private readonly notifications = inject(Notifications);
 
@@ -31,8 +37,17 @@ export class EditorStore {
     currency: this.market.configuration().currency,
   }));
 
-  categories(): ResourceRef<Page<Category> | undefined> {
-    return this.categoryLoader.list(() => ({ pageSize: ALL_CATEGORIES }));
+  /** Everything there is to choose from. */
+  categories(): ResourceRef<readonly Category[] | undefined> {
+    const { market } = this.market.configuration();
+    return resource({
+      id: `editor:categories:${market}`,
+      loader: () =>
+        wholeList(
+          (request) => this.categoryRepository.list(request),
+          MOST_CATEGORIES,
+        ),
+    });
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {

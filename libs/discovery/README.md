@@ -40,6 +40,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [guides/feature-guide-topic](guides/feature-guide-topic/README.md): Find something worth looking at (guides). The "guide topic" page.
 - [guides/widget-guide-teaser](guides/widget-guide-teaser/README.md): Find something worth looking at (guides). The "guide teaser" widget.
 - [guides/widget-related-guides](guides/widget-related-guides/README.md): Find something worth looking at (guides). The "related guides" widget.
+- [guides/widget-guide-finder](guides/widget-guide-finder/README.md): Find something worth looking at (guides). The "guide finder" widget.
 - [guides/data-access](guides/data-access/README.md): Find something worth looking at (guides). Loads, keeps and changes it.
 - [guides/testing](guides/testing/README.md): Find something worth looking at (guides). Fakes and sample data for tests.
 - [saved/feature-shell](saved/feature-shell/README.md): Find something worth looking at (saved). The routes.

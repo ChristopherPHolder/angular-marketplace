@@ -40,6 +40,24 @@ flowchart LR
 
 A new client starts from a blueprint and changes only what is different. Changes are drafted, previewed, published as a version, and can be rolled back.
 
+### The look of one market
+
+Colors and fonts are in `theme`. What people recognize a market by is in `identity`:
+
+| In `identity`                         | What it does                                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `logo`                                | A picture instead of the name, on the market's own server                                                                              |
+| `phone`, `email`, `place`, `profiles` | How to reach it, in the footer. `header.profiles` shows the profiles at the top too                                                    |
+| `header`                              | Without a search field (`search: false`), with an account to open (`signUp`), and one button for what the market wants most (`action`) |
+| `footer`                              | A text, columns of links and widgets, such as the newest listings                                                                      |
+| `entrance`                            | A `picture` behind the pages to sign in, and `tabs` between signing in and opening an account                                          |
+| `languages`                           | The ones to choose from. With one, there is no choice                                                                                  |
+| `fonts`                               | Files for the fonts the theme names                                                                                                    |
+
+A section of a page can have a `look`: a ground across the window (`soft`, `tinted`, `strong` or a `picture`), a badge, a title, a text and a link. With `replaces`, a page shows the market's own sections in a slot instead of what the page brings itself. One of them has to say what the page is about.
+
+`identity`, `look` and `replaces` have no page in the studio yet. They are in the market file.
+
 ## Modules: switching features off
 
 Every domain is a module. Some are always on; a market chooses the rest, within what the client's package includes.
@@ -241,6 +259,10 @@ flowchart LR
   offer --> declined["Declined"]
   accepted -->|"48 hours"| expired["Expired"]
 ```
+
+What a seller is asked fits the goods: `selling.asks` leaves out how many there are (`quantity`), sizes and colours (`versions`) or where it is sent (`shipping`).
+
+Who may sell is a choice too. Somebody looks at every new shop, unless `selling.shops.review` is `false`: then a shop is open at once. With `withAccount` as well, every new account comes with one, so whoever opens an account can put something up right away. That suits a market of small ads, and nobody has looked at what is in it.
 
 Every process pays through the same checkout, which is told what is being paid for. A market without a bag can still take a deposit or settle an auction.
 

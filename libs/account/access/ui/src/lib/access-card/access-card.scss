@@ -1,0 +1,86 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: grid;
+  gap: calc(var(--space) * 6);
+  inline-size: min(100%, 26rem);
+  margin-inline: auto;
+  padding-block: calc(var(--space) * 6);
+}
+
+.others {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+  padding-block-start: calc(var(--space) * 6);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.others:not(:has(> *)) {
+  display: none;
+}
+
+.on-picture {
+  --form-submit: stretch;
+
+  box-sizing: border-box;
+  inline-size: min(100%, 31.25rem);
+  padding: clamp(1.25rem, 5vw, 3.75rem);
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* The one that is open belongs to the form below it. */
+nav {
+  display: flex;
+  margin-block-end: calc(var(--space) * 2);
+
+  a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-block-size: 50px;
+    border-block-end: 2px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    border-block-end-color: var(--color-button, var(--color-primary));
+    font-weight: 600;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}
+
+.on-picture nav {
+  gap: calc(var(--space) * 1.5);
+  margin: calc(-1 * clamp(1.25rem, 5vw, 3.75rem));
+  margin-block-end: 0;
+
+  a {
+    border: 0;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    background: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
+  }
+
+  a[aria-current] {
+    background: none;
+  }
+}
+
+/* The tab says the same to whoever sees it. */
+.tabbed h1 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

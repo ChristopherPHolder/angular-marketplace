@@ -38,7 +38,7 @@ import {
         interactionViewedPicture
         quick
         [picture]="picture()"
-        [priority]="true"
+        [priority]="priority()"
         [ratio]="ratio()"
         [sizes]="{ phone: '100vw', desktop: '50vw' }"
       />
@@ -120,6 +120,8 @@ import {
 export class GalleryStage {
   readonly picture = input.required<Picture>();
   readonly ratio = input('4 / 3');
+  /** Loads it before everything else. Only for what somebody sees at once. */
+  readonly priority = input(true);
   /** The card somebody came from shows the same picture, which then moves here. */
   readonly listingId = input('');
   readonly opened = output<void>();

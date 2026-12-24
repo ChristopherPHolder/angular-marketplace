@@ -3,6 +3,7 @@ import { onTestFinished } from 'vitest';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { MarketDefinition, markets } from '@marketplace/server/markets';
 import { createServer } from './create-server';
 
 describe('servePages', () => {
@@ -59,6 +60,25 @@ describe('servePages', () => {
     expect([missing.statusCode, written.statusCode]).toEqual([404, 404]);
   });
 
+  it('leads from an old address to the new one', async () => {
+    const app = await setup([
+      {
+        ...sneakers,
+        configuration: {
+          ...sneakers.configuration,
+          addresses: {
+            redirects: [{ from: 'old-page', to: 'search/results?q=ñ' }],
+          },
+        },
+      },
+    ]);
+
+    const { statusCode, headers } = await app.inject('/old-page/');
+
+    expect(statusCode).toBe(301);
+    expect(headers.location).toBe('/solestead/search/results?q=%C3%B1');
+  });
+
   it('answers when a page breaks, and nobody keeps that', async () => {
     const app = await setup();
 
@@ -69,7 +89,9 @@ describe('servePages', () => {
   });
 });
 
-async function setup() {
+const [sneakers] = markets;
+
+async function setup(open: readonly MarketDefinition[] = []) {
   const files = await mkdtemp(join(tmpdir(), 'pages-'));
   await writeFile(join(files, 'chunk-ABCD1234.js'), 'chunk');
   await mkdir(join(files, 'assets'));
@@ -77,7 +99,7 @@ async function setup() {
   await writeFile(join(files, 'favicon.ico'), 'icon');
   await mkdir(join(files, 'media'));
   const app = createServer({
-    markets: [],
+    markets: open,
     sourcesFor: () => [],
     pages: {
       files,

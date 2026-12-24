@@ -20,6 +20,8 @@ export const communication: Words = {
   'It knows your orders and our rules. A person takes over whenever you say so.':
     'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
   'Try this': 'Probieren Sie es so',
+  '{name} has no account here. Answer by e-mail or phone.':
+    '{name} hat hier kein Konto. Antworte per E-Mail oder Telefon.',
   '“Where is my parcel?” or “I want to send something back.”':
     '„Wo ist mein Paket?“ oder „Ich möchte etwas zurückschicken.“',
   'A person reads it, and answers within a day.':

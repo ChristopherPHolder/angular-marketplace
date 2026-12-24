@@ -40,15 +40,6 @@ export interface Device {
   readonly lastSeenAt: string;
 }
 
-/** A company somebody may act for. */
-export interface Company {
-  readonly id: string;
-  readonly name: string;
-  /** What they do there, in the words of that company. */
-  readonly role: string;
-  readonly isCurrent: boolean;
-}
-
 /** Somebody to try a demo as. A real market has none. */
 export interface TryPerson {
   readonly name: string;

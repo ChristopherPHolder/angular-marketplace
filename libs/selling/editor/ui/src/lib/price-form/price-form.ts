@@ -123,6 +123,9 @@ export class PriceForm {
       label: this.texts.text(label),
     })),
   );
+  protected readonly asksHowMany = computed(
+    () => this.market.configuration().selling?.asks?.quantity !== false,
+  );
   protected readonly priceLabel = computed(() =>
     this.values().saleMode === 'auction' ? 'Starts at' : 'Price',
   );

@@ -45,6 +45,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
           <p>{{ description }}</p>
         }
       </div>
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
       <a
         slot="actions"
         dsButton

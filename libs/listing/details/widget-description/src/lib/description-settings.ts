@@ -7,9 +7,9 @@ export const descriptionSettings = widgetSettings(readDescriptionOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'lines',
-    label: 'Lines to show before “Read on”',
+    label: 'Lines to show before “Read on”, or 0 for all of them',
     type: 'number',
-    min: 2,
+    min: 0,
     max: 20,
   },
   {

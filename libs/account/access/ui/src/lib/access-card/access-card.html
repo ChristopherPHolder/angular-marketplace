@@ -1,0 +1,37 @@
+<ng-template #card>
+  <div class="card" [class.on-picture]="ground()" [class.tabbed]="hasTabs()">
+    @if (hasTabs()) {
+      <nav [attr.aria-label]="'Your account' | text">
+        @for (one of tabs; track one.name) {
+          <a
+            [coreMarketLink]="one.path"
+            [marketLinkParams]="tabParams()"
+            [attr.aria-current]="one.name === tab() ? 'page' : null"
+            >{{ one.label | text }}</a
+          >
+        }
+      </nav>
+      <h1>{{ heading() | text }}</h1>
+    } @else {
+      <core-page-heading [heading]="heading()" [intro]="intro()" />
+    }
+    @if (problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <ng-content />
+    <div class="others">
+      <ng-content select="[slot=others]" />
+      @if (!hasTabs()) {
+        <ng-content select="[slot=other-tab]" />
+      }
+    </div>
+  </div>
+</ng-template>
+
+@if (ground(); as look) {
+  <core-section-frame [look]="look">
+    <ng-container [ngTemplateOutlet]="card" />
+  </core-section-frame>
+} @else {
+  <ng-container [ngTemplateOutlet]="card" />
+}

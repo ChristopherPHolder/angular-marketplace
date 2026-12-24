@@ -24,6 +24,16 @@ export function toText(html) {
     .trim();
 }
 
+/**
+ * A line that goes on with a small letter, or ends in a small word such as “de”,
+ * was only wrapped, wherever somebody copied the text from.
+ */
+export const unwrap = (text) =>
+  text.replace(
+    /(?<=[^\s.:;!?])\n(?=\p{Ll})|(?<=\p{L} \p{Ll}{1,2})\n(?=\S)/gu,
+    ' ',
+  );
+
 const MAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const CHAT = /(https?:\/\/)?(wa\.me|api\.whatsapp\.com)\/\S*/gi;
 // Ten digits or more in a row, however they are grouped. Prices have commas.

@@ -21,6 +21,9 @@ footer {
   .summary {
     padding: calc(var(--space) * 4);
   }
+  :host([data-top='none']) .summary {
+    padding-block-start: 0;
+  }
   // The buttons stay in a bar above the results, never on top of a card.
   .body {
     display: flex;

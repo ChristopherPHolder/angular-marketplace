@@ -15,6 +15,11 @@ export const sellercardSettings = widgetSettings(readSellerCardOptions, [
     ],
   },
   {
+    name: 'letters',
+    label: 'A form for people without an account',
+    type: 'yes-no',
+  },
+  {
     name: 'callingCode',
     label: 'Calling code of the country',
     type: 'text',

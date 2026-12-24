@@ -2,6 +2,8 @@
   "site": "https://boats.example",
   "filesAt": "/market-files/boats",
   "country": "MX",
+  "language": "es",
+  "pages": ["terms"],
   "callingCode": "52",
   "currency": "MXN",
   "photoSize": [750, 500],

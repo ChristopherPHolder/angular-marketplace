@@ -36,8 +36,11 @@ const site = new Site(plan.site, values.cache);
 const [listings, authors, posts] = await Promise.all([
   site.all('listings'),
   site.all('users'),
-  site.all('posts', '_embed=wp:featuredmedia'),
+  site.all('posts', '_embed=wp:featuredmedia,wp:term'),
 ]);
+const texts = await Promise.all(
+  (plan.pages ?? []).map((slug) => site.all('pages', `slug=${slug}`)),
+);
 console.log(
   `${listings.length} listings, ${authors.length} people, ${posts.length} articles`,
 );
@@ -49,6 +52,7 @@ const { pictures, ...records } = toRecords(plan, {
   listings,
   authors,
   posts,
+  texts: texts.flat(),
   pages,
   featured,
   profiles,

@@ -6,7 +6,11 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
+import {
+  ApiClientFake,
+  provideApiClientFake,
+} from '@marketplace/core/api/testing';
+import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import {
@@ -160,6 +164,27 @@ describe(SellerCardWidget, () => {
     expect(
       screen.queryByRole('link', { name: 'Contact on WhatsApp' }),
     ).toBeNull();
+  });
+
+  it('takes a letter from somebody without an account', async () => {
+    mountSellerCard({ design: 'contact-box', options: { letters: true } });
+    const api = TestBed.inject(ApiClientFake);
+    api.onPost('markets/wheels/areas/selling/shops/demo%3A1/letters', {});
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Email' }));
+    await fillInForm({
+      'Your name': 'Rune',
+      'E-mail address': 'rune@mail.invalid',
+      'Your message': 'Is it still there?',
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
+
+    await screen.findByText('Your message is on its way');
+    expect(api.writes.at(-1)?.body).toMatchObject({
+      name: 'Rune',
+      listingId: 'demo:2',
+      text: 'Is it still there?',
+    });
   });
 
   it('needs a page that is about one', async () => {

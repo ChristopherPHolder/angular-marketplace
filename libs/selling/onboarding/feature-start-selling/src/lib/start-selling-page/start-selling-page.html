@@ -10,10 +10,7 @@
         (retry)="own.reload()"
       />
     } @else if (own.hasValue()) {
-      <core-page-heading
-        heading="Start selling"
-        intro="Three answers are enough. We have a look at every new shop, usually within a day."
-      />
+      <core-page-heading heading="Start selling" [intro]="intro()" />
       <selling-open-a-shop />
     } @else {
       <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />

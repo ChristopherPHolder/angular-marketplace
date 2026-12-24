@@ -1,6 +1,7 @@
 import {
   Condition,
   MarketConfiguration,
+  NavigationItem,
   OF_THE_LISTING,
   Slots,
   placementsIn,
@@ -28,8 +29,26 @@ export function problemsOf(configuration: MarketConfiguration) {
     for (const type of listingTypes)
       check('Kind of listing', type, Object.keys(configuration.catalog));
   };
+  const checkLink = (what: string, path: string) => {
+    if (/^https?:/.test(path)) return;
+    // The first page of a domain is at the address of the domain itself. What
+    // stands after it, such as `?f.kind=Boats` or an id, is for the page to read.
+    const [page] = path.split('?');
+    const isPage =
+      [...plan.pages, ...plan.modules, ''].includes(page) ||
+      plan.pages.some((name) => page.startsWith(`${name}/`));
+    if (!isPage) problems.push(`${what} "${path}" leads nowhere`);
+  };
+  const checkMenu = (items: readonly NavigationItem[]) => {
+    for (const { path, module, children = [] } of items) {
+      checkLink('Menu item', path);
+      if (module) check('Module', module, plan.modules);
+      checkMenu(children);
+    }
+  };
   const checkSlots = (slots: Slots) => {
-    for (const { arrange, when } of sectionsIn(slots)) {
+    for (const { arrange, when, look } of sectionsIn(slots)) {
+      if (look?.link) checkLink('Link of a section', look.link.path);
       checkCondition(when);
       if (arrange === OF_THE_LISTING) continue;
       check('Arrangement', arrange, plan.layouts('arrangement'));
@@ -70,13 +89,16 @@ export function problemsOf(configuration: MarketConfiguration) {
       problems.push(`${label} asks something twice`);
     }
   }
-  for (const { path, module } of configuration.navigation) {
-    // The first page of a domain is at the address of the domain itself. What
-    // stands after it, such as `?f.kind=Boats`, is for the page to read.
-    const [page] = path.split('?');
-    const isPage = [...plan.pages, ...plan.modules, ''].includes(page);
-    if (!isPage) problems.push(`Menu item "${path}" leads nowhere`);
-    if (module) check('Module', module, plan.modules);
+  checkMenu(configuration.navigation);
+  const { header, footer } = configuration.identity ?? {};
+  if (header?.action) checkLink('The button on top', header.action.path);
+  for (const { path } of (footer?.columns ?? []).flatMap(({ links }) => links))
+    checkLink('Link at the end', path);
+  if (footer?.widgets) {
+    checkSlots({ footer: [{ arrange: 'stack', widgets: footer.widgets }] });
+  }
+  for (const { to } of configuration.addresses?.redirects ?? []) {
+    checkLink('Redirect to', to);
   }
   for (const name of readTheme(configuration.theme).rejected) {
     problems.push(`Theme can't use ${name}`);

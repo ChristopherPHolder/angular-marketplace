@@ -28,6 +28,7 @@ export interface Listing {
   readonly saleMode: ListingSaleMode;
   readonly sellerId: string;
   readonly sellerName: string;
+  readonly sellerLogo?: Picture;
   readonly categoryId: string;
   readonly categoryName: string;
   /** What the market's catalog asks about this type. */
@@ -51,6 +52,7 @@ export type ListingDraft = Omit<
   Listing,
   | 'id'
   | 'sellerName'
+  | 'sellerLogo'
   | 'categoryName'
   | 'rating'
   | 'reviews'

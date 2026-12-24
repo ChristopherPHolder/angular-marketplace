@@ -36,14 +36,19 @@
       }
     </div>
   }
-  @if (canWrite() || seller().contactEmail) {
+  @if (canWrite() || options().letters || seller().contactEmail) {
     <div class="buttons">
       @if (canWrite()) {
         <button type="button" dsButton wide (click)="asked.emit()">
           <ds-icon name="message" [size]="18" /> {{ 'Contact' | text }}
         </button>
       }
-      @if (seller().contactEmail; as email) {
+      @if (options().letters) {
+        <listing-seller-card-letter
+          [sellerId]="seller().id"
+          [listingId]="listingId()"
+        />
+      } @else if (seller().contactEmail; as email) {
         <a dsButton wide [href]="'mailto:' + email">
           <ds-icon name="mail" [size]="18" /> {{ 'Email' | text }}
         </a>

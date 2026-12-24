@@ -1,4 +1,5 @@
 import fastifyStatic from '@fastify/static';
+import type { Redirect } from '@marketplace/core/configuration/util';
 import type { OwnRecords } from '@marketplace/sources/demo/connection';
 import type { FastifyInstance } from 'fastify';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -16,13 +17,29 @@ export function recordsIn(
     if (!own || !existsSync(join(own, 'listings.json'))) return undefined;
     const read = (name: string) =>
       JSON.parse(readFileSync(join(own, `${name}.json`), 'utf8'));
+    const maybe = (name: string) =>
+      existsSync(join(own, `${name}.json`)) ? read(name) : [];
     return {
       listings: read('listings'),
       sellers: read('sellers'),
       categories: read('categories'),
-      guides: existsSync(join(own, 'guides.json')) ? read('guides') : [],
+      guides: maybe('guides'),
+      pages: maybe('pages'),
+      towns: maybe('towns'),
     };
   };
+}
+
+/**
+ * Where the site it was copied from had things: `boats/addresses.json`. Apart
+ * from the configuration, which every browser gets.
+ */
+export function oldAddressesIn(
+  folder: string | undefined,
+  market: string,
+): readonly Redirect[] {
+  const file = folder && join(folder, market, 'addresses.json');
+  return file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
 }
 
 /** Pictures and the like, from `boats/files` at `/market-files/boats/`. */

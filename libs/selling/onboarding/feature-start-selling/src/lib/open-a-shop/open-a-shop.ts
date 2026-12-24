@@ -23,6 +23,7 @@ import {
 export class OpenAShop {
   private readonly store = inject(OnboardingStore);
 
+  protected readonly isReviewed = this.store.isReviewed;
   protected readonly kind = signal<SellerKind>('private');
   protected readonly name = signal('');
   protected readonly city = signal('');

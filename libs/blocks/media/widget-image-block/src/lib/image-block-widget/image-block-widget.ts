@@ -86,12 +86,14 @@ export class ImageBlockWidget {
   /** The market's own, or else those of the newest listings. */
   protected readonly pictures = computed((): readonly Picture[] =>
     this.options.pictures.length
-      ? this.options.pictures.map(({ address, shows }) => ({
-          src: address,
-          alt: shows,
-          width: 1600,
-          height: 1200,
-        }))
+      ? this.options.pictures.map(
+          ({ address, shows, width = 1600, height = 1200 }) => ({
+            src: address,
+            alt: shows,
+            width,
+            height,
+          }),
+        )
       : this.newest().flatMap(({ pictures }) => pictures.slice(0, 1)),
   );
   protected readonly ratio = RATIOS[this.options.shape];

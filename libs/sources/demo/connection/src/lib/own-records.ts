@@ -1,4 +1,6 @@
+import type { FoundPlace } from '@marketplace/core/maps/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import type { Article } from '@marketplace/entities/article/model';
 import type { Guide } from '@marketplace/entities/guide/model';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Seller } from '@marketplace/entities/seller/model';
@@ -14,6 +16,10 @@ export interface OwnRecords {
   readonly sellers: readonly Omit<Seller, 'userName' | 'addressName'>[];
   readonly categories: readonly OwnCategory[];
   readonly guides?: readonly Guide[];
+  /** Pages with only words, such as the terms. */
+  readonly pages?: readonly Article[];
+  /** Where people can say something is. Without them, where the listings are. */
+  readonly towns?: readonly FoundPlace[];
 }
 
 export interface OwnCategory {
@@ -30,6 +36,7 @@ export const STILL_MADE_UP: ReadonlySet<string> = new Set([
   'seller',
   'category',
   'guide',
+  'article',
   'user',
   'market',
 ]);

@@ -43,7 +43,7 @@
 discovery/landing: trust strip = explainer, market highlights = stat, newsletter signup = form
 discovery/categories: breadcrumbs = trail
 discovery/recommendations: recently viewed = collection
-discovery/guides: guide teaser = spotlight, related guides = collection
+discovery/guides: guide teaser = spotlight, guide finder = form
 discovery/saved: favourites strip = collection
 discovery/compare: compare tray = counter
 discovery/trends: trending now = collection, price index = chart
@@ -60,7 +60,7 @@ listing/details: documents = records
 listing/history: ownership timeline = records, service records = records
 listing/questions: questions and answers = collection, ask a question = form
 listing/reviews: review photos = pictures
-listing/sellers: more from this seller = collection, seller badges = tags
+listing/sellers: seller badges = tags
 listing/pricing: price rating = scale, price history = chart, price alert = form
 listing/viewings: viewing slots = slots, viewing reminder = progress
 listing/media: video player = player, 360 view = turn

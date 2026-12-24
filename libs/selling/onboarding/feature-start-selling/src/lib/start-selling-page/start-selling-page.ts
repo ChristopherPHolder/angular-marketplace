@@ -30,6 +30,11 @@ export class StartSellingPage {
   protected readonly shop = computed(() =>
     this.own.hasValue() ? this.own.value().items.at(0) : undefined,
   );
+  protected readonly intro = computed(() =>
+    this.store.isReviewed()
+      ? 'Three answers are enough. We have a look at every new shop, usually within a day.'
+      : 'Three answers are enough, and your shop is open.',
+  );
   protected readonly listings = this.store.listingCount(this.shop);
 
   constructor() {

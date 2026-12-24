@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { toNumber, toText, withoutContacts } from './words.mjs';
+import { toNumber, toText, unwrap, withoutContacts } from './words.mjs';
 
 test('leaves out how to reach somebody', () => {
   assert.equal(
@@ -24,6 +24,20 @@ test('reads what people see', () => {
   assert.equal(
     toText('<p>Uno &amp; dos</p>\n<ul><li>Radar</li><li>GPS</li></ul>'),
     'Uno & dos\n• Radar\n• GPS',
+  );
+});
+
+test('puts a wrapped sentence together again', () => {
+  assert.equal(
+    unwrap('No continúes\nusando el sitio.\nCookies:\nel sitio usa cookies.'),
+    'No continúes usando el sitio.\nCookies:\nel sitio usa cookies.',
+  );
+});
+
+test('knows a wrapped line by the small word at its end', () => {
+  assert.equal(
+    unwrap('Las reglas de\nMéxico Marino.\nMotor de 300 hp\nRadar'),
+    'Las reglas de México Marino.\nMotor de 300 hp\nRadar',
   );
 });
 

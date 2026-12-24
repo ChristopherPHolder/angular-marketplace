@@ -11,6 +11,8 @@ export const imageblockSettings = widgetSettings(readImageBlockOptions, [
     columns: [
       { name: 'address', label: 'Address', type: 'text', required: true },
       { name: 'shows', label: 'Shows', type: 'text', required: true },
+      { name: 'width', label: 'Width in pixels', type: 'number' },
+      { name: 'height', label: 'Height in pixels', type: 'number' },
     ],
   },
   { name: 'caption', label: 'Line below it', type: 'text' },

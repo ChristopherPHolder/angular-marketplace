@@ -24,6 +24,7 @@ import { NewMarket, marketListRoutes } from '@marketplace/server/publishing';
 import { marketRoutes } from './markets/market-routes';
 import { expandModules } from '@marketplace/server/domains';
 import {
+  OpenMarket,
   SourcesFor,
   knowMarkets,
   openMarket,
@@ -54,6 +55,8 @@ export interface ApiOptions {
   /** Keeps what people did. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
+  /** Gets every market, also those that open later. */
+  readonly onOpen?: (markets: ReadonlyMap<string, OpenMarket>) => void;
 }
 
 export interface DemoPerson {
@@ -85,6 +88,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     isLively = false,
     storage = memoryStorage(),
     sessions: sessionLimits,
+    onOpen,
   },
 ) => {
   const start = (one: MarketDefinition) =>
@@ -92,6 +96,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   const open = new Map(
     markets.map((one) => [one.configuration.market, start(one)]),
   );
+  onOpen?.(open);
   const sessions = new SessionStore(Date.now, {
     ...sessionLimits,
     saved: storage.records('sessions'),

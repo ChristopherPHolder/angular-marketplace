@@ -1,0 +1,35 @@
+@if (options.search) {
+  <form role="search" (submit)="$event.preventDefault(); look(field.value())">
+    <ds-search-field
+      #field
+      [value]="address.text()"
+      [label]="'Search in guides' | text"
+      [placeholder]="'Search in guides' | text"
+      [clearLabel]="'Clear' | text"
+      (valueChange)="$event || look('')"
+    />
+  </form>
+}
+@if (topics().length) {
+  <section>
+    @if (options.title) {
+      <h3>{{ options.title | text }}</h3>
+    }
+    <ul>
+      @for (one of topics(); track one.topic) {
+        @let isChosen = one.topic === address.filters().topic;
+        <li>
+          <a
+            dsLink
+            look="quiet"
+            coreMarketLink="discovery/guides"
+            [marketLinkParams]="{ topic: isChosen ? undefined : one.topic }"
+            [attr.aria-current]="isChosen || null"
+            >{{ one.topic }}</a
+          >
+          <span class="count">{{ one.count | number }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+}

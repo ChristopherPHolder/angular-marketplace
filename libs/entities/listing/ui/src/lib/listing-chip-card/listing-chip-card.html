@@ -56,13 +56,13 @@
     @if (seller()) {
       <span class="seller"
         ><ds-avatar
-          size="small"
           [name]="listing().sellerName"
+          [image]="listing().sellerLogo?.src ?? ''"
           aria-hidden="true"
         />
         {{ listing().sellerName }}</span
       >
     }
-    <ng-content select="[slot=actions]" />
+    <span class="actions"><ng-content select="[slot=actions]" /></span>
   </div>
 </ds-card>

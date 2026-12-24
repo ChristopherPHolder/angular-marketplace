@@ -1,6 +1,10 @@
-import { Service } from '@angular/core';
-import { Companies } from '@marketplace/core/authentication/data-access';
-import { Company } from '@marketplace/core/authentication/util';
+import {
+  EnvironmentProviders,
+  Service,
+  makeEnvironmentProviders,
+} from '@angular/core';
+import { Companies } from '@marketplace/core/session/data-access';
+import { Company, NewShop } from '@marketplace/core/session/util';
 
 /** Somebody who works for two companies, and acts for the first. */
 @Service({ autoProvided: false })
@@ -23,7 +27,21 @@ export class CompaniesFake implements Pick<Companies, keyof Companies> {
     return this.all;
   }
 
+  async open(_market: string, { name }: NewShop): Promise<void> {
+    const id = `demo:${this.all.length + 1}`;
+    const opened = { id, name, role: 'Owner', isCurrent: false };
+    this.all = [...this.all, opened];
+    await this.actFor(id);
+  }
+
   async actFor(id: string | undefined): Promise<void> {
     this.all = this.all.map((one) => ({ ...one, isCurrent: one.id === id }));
   }
+}
+
+export function provideCompaniesFake(): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    CompaniesFake,
+    { provide: Companies, useExisting: CompaniesFake },
+  ]);
 }

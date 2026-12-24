@@ -201,8 +201,9 @@ const DRAWS = [
   ],
   [
     'catalog',
-    /^(product hero|versus)$|^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
+    /^(product hero|versus|price box)$|^specifications$|^key facts$|equipment list|component list|technical sheet|data sheet|comparison/,
   ],
+  ['search', /^way back$/],
   [
     'maps',
     /^search hero$|\bmaps?\b(?! pin)|map pin ad|locator|route|nearby|neighbourhood|distance|draw an area|points|area|berth|pitch finder|directions|meeting point|location|local tips|commute|delivery area|branch|open house|footer|courier|^seller card$/,
@@ -230,10 +231,11 @@ const REACTS = [
     'loading-more',
     /result list|result grid|result gallery|mixed feed|^listing grid$/,
   ],
+  ['confirming', /^guide comments$/],
   ['opening-menus', /category menu|account menu|notification bell|mega menu/],
   ['picking-a-variant', /variant picker/],
   ['searching', /^search bar|search hero/],
-  ['sharing', /share menu/],
+  ['sharing', /share menu|^(way back|guide article)$/],
   ['swiping-a-card', /card stack/],
   ['changing-page', /^gallery$|^product hero$|^buy box$/],
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
@@ -331,6 +333,8 @@ export function planLibraries() {
           const { libraries: theirs } = find(map.core, used);
           if (theirs.includes('testing')) {
             imports.push(core(used, 'testing'), core(used, 'util'));
+            if (theirs.includes('data-access'))
+              imports.push(core(used, 'data-access'));
           }
         }
       }
@@ -490,6 +494,9 @@ export function planLibraries() {
               core('catalog', 'util'),
               core('configuration', 'util'),
               core('layout', 'ui'),
+              // Its buttons, and what a click on a card does.
+              core('actions', 'util'),
+              core('interactions', 'util'),
               core('media', 'util'),
               'interactions/changing-page',
               'interactions/opening-a-listing',
@@ -546,7 +553,19 @@ export function planLibraries() {
       core('media', 'util'),
       core('catalog', 'util'),
     ];
-    add(connection, 'sources', 'server', [MADE_UP_WORLD, ...translating]);
+    add(connection, 'sources', 'server', [
+      MADE_UP_WORLD,
+      ...translating,
+      // A market can bring records and towns of its own.
+      ...(name === 'demo'
+        ? [
+            core('maps', 'util'),
+            ...provides
+              .filter((path) => path.startsWith('entities/'))
+              .map((path) => `${path}/model`),
+          ]
+        : []),
+    ]);
     for (const provided of provides) {
       const [folder, thing] = provided.split('/');
       const { uses = [] } =
@@ -664,6 +683,8 @@ export function planLibraries() {
           core('configuration', 'util'),
           core('localization', 'ui'),
           core('navigation', 'util'),
+          // The search field of a block leads to the results.
+          ...(isBlocks ? [core('search', 'util')] : []),
           ...drawnWith(area.needs ?? [], ['ui', 'util']),
           ...(area.partsAbout ?? []).flatMap((entity) => [
             `entities/${entity}/model`,
@@ -886,6 +907,8 @@ export function planLibraries() {
               ? [
                   core('authentication', 'data-access'),
                   core('authentication', 'util'),
+                  // Which of their companies somebody acts for.
+                  core('session', 'data-access'),
                 ]
               : []),
             ...(kinds.includes('form')
@@ -982,7 +1005,7 @@ export function planLibraries() {
               : []),
             // What a seller said about a listing is in its attributes.
             ...(domain.entities.includes('listing')
-              ? [core('catalog', 'util')]
+              ? [core('catalog', 'util'), 'entities/price/ui']
               : []),
             ...(area.basics ? [core('catalog', 'ui')] : []),
             ...(area.core.includes('reporting')
@@ -1024,7 +1047,7 @@ export function planLibraries() {
               : []),
             // Pages with one question each share the card around it.
             ...((domain.core ?? []).includes('authentication')
-              ? [core('layout', 'ui')]
+              ? [core('layout', 'ui'), core('configuration', 'util')]
               : []),
             // Forms that more than one page or widget of a domain shows.
             ...((domain.core ?? []).includes('forms')
@@ -1088,6 +1111,7 @@ export function planLibraries() {
         core('configuration', 'testing'),
         core('configuration', 'util'),
         core('session', 'testing'),
+        core('session', 'data-access'),
         ...rules,
         // For what isn't about one of its entities, such as settings.
         core('api', 'testing'),

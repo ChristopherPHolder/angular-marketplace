@@ -1,4 +1,8 @@
-import type { Conversation, ConversationMessage } from './conversation';
+import type {
+  Conversation,
+  ConversationGuest,
+  ConversationMessage,
+} from './conversation';
 import {
   CONVERSATION_KIND_OPTIONS,
   CONVERSATION_STATUSES,
@@ -14,6 +18,11 @@ const readConversationMessage = object<ConversationMessage>(
     sentAt: moment,
   },
   { offerId: text },
+);
+
+const readConversationGuest = object<ConversationGuest>(
+  { name: text, email: text },
+  { phone: text },
 );
 
 const read = object<Conversation>(
@@ -33,6 +42,7 @@ const read = object<Conversation>(
   {
     listingId: text,
     listingName: text,
+    guest: readConversationGuest,
   },
 );
 

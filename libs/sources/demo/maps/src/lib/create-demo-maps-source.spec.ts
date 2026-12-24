@@ -1,5 +1,10 @@
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { createDemoConnection } from '@marketplace/sources/demo/connection';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { sellerMother } from '@marketplace/entities/seller/testing';
+import {
+  OwnRecords,
+  createDemoConnection,
+} from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoMapsSource } from './create-demo-maps-source';
 
@@ -76,9 +81,53 @@ describe(createDemoMapsSource, () => {
   });
 });
 
-function setup(market = { market: 'harbour', language: 'en' }) {
+describe('with things of its own', () => {
+  const paz = { latitude: 24.14, longitude: -110.31 };
+  const own: OwnRecords = {
+    listings: listingMother.list(1, {
+      sellerId: 'demo:1',
+      categoryId: 'demo:1',
+      location: { city: 'Loreto', country: 'MX', coordinates: paz },
+    }),
+    sellers: sellerMother.list(1),
+    categories: [{ id: 'demo:1', name: 'Boats', type: 'boat' }],
+  };
+  const towns = [
+    { id: 'town:paz', label: 'La Paz, MX', coordinates: paz },
+    {
+      id: 'town:cancun',
+      label: 'Cancún, MX',
+      coordinates: { latitude: 21.16, longitude: -86.85 },
+    },
+  ];
+
+  it('knows the towns the market brought, and no made-up ones', async () => {
+    const source = setup(undefined, { ...own, towns });
+
+    expect(
+      await source.findPlaces({ ...request, text: 'cancun' }),
+    ).toMatchObject([{ label: 'Cancún, MX' }]);
+    expect(await source.findPlaces({ ...request, text: 'eastm' })).toEqual([]);
+    expect(await source.nameOf({ ...request, coordinates: paz })).toMatchObject(
+      { label: 'La Paz, MX' },
+    );
+  });
+
+  it('knows where the listings are when it brought no towns', async () => {
+    const source = setup(undefined, own);
+
+    expect(
+      await source.findPlaces({ ...request, text: 'loreto' }),
+    ).toMatchObject([{ label: 'Loreto, MX' }]);
+  });
+});
+
+function setup(
+  market = { market: 'harbour', language: 'en' },
+  own?: OwnRecords,
+) {
   return createDemoMapsSource(
     mergeConfiguration(market),
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ now: fixedClock().now, recordsOf: () => own }),
   );
 }

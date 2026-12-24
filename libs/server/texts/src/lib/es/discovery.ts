@@ -118,6 +118,7 @@ export const discovery: Words = {
     'Este mercado aún no tiene categorías',
   'This market right now': 'Este mercado ahora mismo',
   'To compare': 'Para comparar',
+  Topics: 'Temas',
   'Usual price': 'Precio habitual',
   'Views: highest first': 'Más vistas primero',
   'We couldn’t find the way back': 'No encontramos el camino de vuelta',

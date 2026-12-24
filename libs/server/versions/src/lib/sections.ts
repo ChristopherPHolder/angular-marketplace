@@ -316,6 +316,18 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
         },
         [],
       ),
+      asks: only(
+        {
+          quantity: { type: 'boolean' },
+          versions: { type: 'boolean' },
+          shipping: { type: 'boolean' },
+        },
+        [],
+      ),
+      shops: only(
+        { review: { type: 'boolean' }, withAccount: { type: 'boolean' } },
+        [],
+      ),
       deadlines: byName(
         only(
           {
@@ -561,6 +573,7 @@ const SCHEMAS: Readonly<Record<SectionName, object>> = {
         },
         [],
       ),
+      entrance: only({ picture: ownPicture, tabs: { type: 'boolean' } }, []),
       languages: list(text(20, { pattern: '^[a-z]{2}(-[A-Z]{2})?$' }), 40),
       fonts: list(
         only(

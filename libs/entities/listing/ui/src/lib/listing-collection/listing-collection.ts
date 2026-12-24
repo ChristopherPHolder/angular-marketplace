@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   input,
+  numberAttribute,
   signal,
 } from '@angular/core';
 import {
@@ -98,6 +99,7 @@ export class ListingCollection {
   /** For a carousel in a narrow place: one at a time. */
   readonly single = input(false, { transform: booleanAttribute });
   /** For a fixed number of listings, see `<core-arrangement even>`. */
+  readonly columns = input(0, { transform: numberAttribute });
   readonly even = input(false, { transform: booleanAttribute });
 
   protected readonly shownCard = computed(

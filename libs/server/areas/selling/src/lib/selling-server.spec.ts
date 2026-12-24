@@ -2,7 +2,11 @@
 import { NewCompany, TeamSource } from '@marketplace/server/plugins';
 import { CompanyMember, CompanyRole } from '@marketplace/core/session/util';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { createPluginServer, people } from '@marketplace/server/testing';
+import {
+  Client,
+  createPluginServer,
+  people,
+} from '@marketplace/server/testing';
 import { visitorOf, SessionStore } from '@marketplace/server/session';
 import { sellingServer } from './selling-server';
 
@@ -177,8 +181,92 @@ describe('a new shop', () => {
   });
 });
 
+describe('/shops', () => {
+  const pier = { name: ' Pier 9 ', kind: 'private', contactPhone: '555 0100' };
+
+  it('opens one at once where nobody looks at it first', async () => {
+    const { signedIn, data, opened } = await setup([], { review: false });
+
+    const answer = await signedIn('ada').post('/shops', pier);
+    const again = await signedIn('ada').post('/shops', pier);
+
+    expect(answer.statusCode).toBe(201);
+    const { id } = answer.json();
+    expect(await data.findOne('seller', id)).toMatchObject({
+      name: 'Pier 9',
+      contactPhone: '555 0100',
+      userId: 'demo:ada',
+      status: 'active',
+    });
+    expect(opened).toEqual([{ id, name: 'Pier 9', ownerId: 'demo:ada' }]);
+    expect(again.statusCode).toBe(409);
+  });
+
+  it('opens none where somebody has to look at it', async () => {
+    const { signedIn, opened } = await setup();
+
+    const answer = await signedIn('ada').post('/shops', pier);
+
+    expect(answer.statusCode).toBe(403);
+    expect(opened).toEqual([]);
+  });
+});
+
+describe('/shops/:id/letters', () => {
+  const letter = {
+    name: 'Rune',
+    email: 'rune@mail.invalid',
+    phone: '555 0100',
+    text: 'Is it still there?',
+  };
+  const shop = sellerMother.build({
+    id: 'demo:9',
+    userId: 'demo:ben',
+    status: 'active',
+  });
+
+  /** A browser that opened a page before, so it has a token. */
+  const guest = (client: Client) => {
+    client.cookies['XSRF-TOKEN'] = 'token';
+    return client;
+  };
+
+  it('brings what a guest writes to the seller', async () => {
+    const { visitor, data } = await setup([shop]);
+
+    const answer = await guest(visitor()).post('/shops/demo:9/letters', letter);
+
+    expect(answer.statusCode).toBe(204);
+    expect(await data.all('conversation')).toMatchObject([
+      {
+        withId: 'demo:ben',
+        startedById: '',
+        guest: { name: 'Rune', email: 'rune@mail.invalid', phone: '555 0100' },
+        messages: [{ text: 'Is it still there?' }],
+      },
+    ]);
+  });
+
+  it('takes none without a way to answer, or for a closed shop', async () => {
+    const closedShop = { ...shop, status: 'closed' };
+    const { visitor } = await setup([closedShop]);
+    const path = '/shops/demo:9/letters';
+
+    const nowhere = await guest(visitor()).post(path, {
+      ...letter,
+      email: 'rune',
+    });
+    const closed = await guest(visitor()).post(path, letter);
+
+    expect([nowhere.statusCode, closed.statusCode]).toEqual([400, 404]);
+  });
+});
+
 /** The shop of Ben, who leads it. Rich owns it, and Ada sells. */
-async function setup(seller: readonly { readonly id: string }[] = []) {
+async function setup(
+  seller: readonly { readonly id: string }[] = [],
+  shops?: { readonly review: boolean },
+) {
   const team = {
     members: [
       member('m-ben', 'Ben', 'lead'),
@@ -222,8 +310,9 @@ async function setup(seller: readonly { readonly id: string }[] = []) {
     open: async (company: NewCompany) => void opened.push(company),
   };
   const server = await createPluginServer(sellingServer, {
-    items: { seller },
+    items: { seller, conversation: [] },
     companies,
+    configuration: shops && { selling: { shops } },
   });
   return { ...server, team, opened };
 }

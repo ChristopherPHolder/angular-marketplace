@@ -66,6 +66,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/discovery/guides/widget-related-guides').then(
       (m) => m.RelatedGuidesWidget,
     ),
+  'guides/guide-finder': () =>
+    import('@marketplace/discovery/guides/widget-guide-finder').then(
+      (m) => m.GuideFinderWidget,
+    ),
   'saved/favourites-strip': () =>
     import('@marketplace/discovery/saved/widget-favourites-strip').then(
       (m) => m.FavouritesStripWidget,

@@ -1,7 +1,9 @@
 import fastify, { FastifyInstance, FastifyServerOptions } from 'fastify';
 import { ApiOptions, api } from './api';
 import { setSecurityHeaders } from '@marketplace/server/http';
-import { serveMarketFiles } from './markets/own-records';
+import { OpenMarket } from '@marketplace/server/open-market';
+import { oldAddressesIn, serveMarketFiles } from './markets/own-records';
+import { OldAddresses } from './old-addresses';
 import { PagesOptions, servePages } from './pages';
 
 export interface ServerOptions extends ApiOptions {
@@ -30,8 +32,17 @@ export function createServer({
     ajv: { customOptions: { allowUnionTypes: true } },
   });
   app.addHook('onRequest', setSecurityHeaders);
-  app.register(api, { prefix: '/api', ...options });
+  let open: ReadonlyMap<string, OpenMarket> = new Map();
+  app.register(api, {
+    prefix: '/api',
+    ...options,
+    onOpen: (markets) => (open = markets),
+  });
   serveMarketFiles(app, marketsFolder);
-  if (pages) servePages(app, pages);
+  const old = new OldAddresses({
+    configurations: () => [...open.values()].map((one) => one.configuration),
+    copied: (market) => oldAddressesIn(marketsFolder, market),
+  });
+  if (pages) servePages(app, pages, (url, host) => old.find(url, host));
   return app;
 }

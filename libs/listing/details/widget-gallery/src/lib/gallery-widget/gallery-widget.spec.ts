@@ -87,16 +87,19 @@ describe(GalleryWidget, () => {
       .toBeNull();
   });
 
-  it.each(['thumbnails-beside', 'grid', 'full-bleed', 'scroller'])(
-    'says what matters as “%s”',
-    async (design) => {
-      mountGallery({ design });
+  it.each([
+    'thumbnails-beside',
+    'grid',
+    'full-bleed',
+    'scroller',
+    'one-by-one',
+  ])('says what matters as “%s”', async (design) => {
+    mountGallery({ design });
 
-      expect(
-        (await screen.findAllByAltText(listing.pictures[0].alt)).length,
-      ).toBeGreaterThan(0);
-    },
-  );
+    expect(
+      (await screen.findAllByAltText(listing.pictures[0].alt)).length,
+    ).toBeGreaterThan(0);
+  });
 
   function mountGallery({
     seed = { listings: [listing] },

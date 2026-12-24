@@ -61,6 +61,10 @@ A site that runs on WordPress with the Listivo theme can be copied into a folder
 npm run import-listivo -- markets/boats/import.json markets/boats
 ```
 
+It also writes `addresses.json`: where the site had each listing, seller and article. Whoever follows an old link ends up at the new page. For anything else, name it in `addresses.redirects` of the market file. An address without a market in it belongs to the market with that domain in `addresses.domains`, or to the only one the server has.
+
+Sellers say in which town something is. A `towns.json` in the same folder says which there are, each with an `id`, a `label` such as `La Paz, Baja California Sur, MX` and `coordinates`. Without it, only the places of the listings that were copied.
+
 Folders in `markets/` are not in git, because what was copied belongs to real people. Keep the market file out of it as well if it names a real business.
 
 Where a widget asks for the id of a category, such as `demo:2`, that is an id of the made-up data. With data of your own it is another one.

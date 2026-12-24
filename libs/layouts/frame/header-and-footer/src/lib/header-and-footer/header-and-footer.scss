@@ -106,6 +106,7 @@ footer {
   --ground: var(--color-strong, var(--color-text));
   --ink: var(--color-on-strong, var(--color-background));
 
+  margin-block-start: 0;
   border-block-start: 0;
   background: var(--ground);
   color: var(--ink);
@@ -126,6 +127,9 @@ footer {
 }
 
 @media (width < 48rem) {
+  :host([data-navigation='between']) .brand {
+    --header-name-margin: auto;
+  }
   .body {
     flex-direction: column;
   }

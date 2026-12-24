@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { WayBack } from '@marketplace/account/access/data-access';
 import { AccessCard } from '@marketplace/account/access/ui';
-import { Companies } from '@marketplace/core/authentication/data-access';
+import { Companies } from '@marketplace/core/session/data-access';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';

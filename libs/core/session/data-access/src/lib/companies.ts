@@ -1,8 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { ApiClient } from '@marketplace/core/api/util';
-import { Company } from '@marketplace/core/authentication/util';
-import { SessionLoader } from '@marketplace/core/session/data-access';
-import { SessionUser } from '@marketplace/core/session/util';
+import { Company, NewShop, SessionUser } from '@marketplace/core/session/util';
+import { SessionLoader } from './session-loader';
 
 /** For whom somebody acts: one of their companies, or themselves. */
 @Service()
@@ -13,6 +12,15 @@ export class Companies {
   /** Those they belong to. */
   list(): Promise<readonly Company[]> {
     return this.api.get('session/companies');
+  }
+
+  /** A shop of their own, where nobody has to look at it first. They act for it from now on. */
+  async open(market: string, shop: NewShop): Promise<void> {
+    const { id } = await this.api.post<{ readonly id: string }>(
+      `markets/${market}/areas/selling/shops`,
+      shop,
+    );
+    await this.actFor(id);
   }
 
   /**

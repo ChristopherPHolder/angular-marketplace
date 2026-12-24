@@ -8,7 +8,15 @@ export const selling: Words = {
   'Not possible in this market': 'In diesem Markt nicht möglich',
   Computer: 'Computer',
   'Late since {day}': 'Zu spät seit {day}',
+  'Open my shop': 'Meinen Shop öffnen',
+  'Somebody else keeps the companies here':
+    'Die Firmen werden woanders verwaltet',
+  'Somebody looks at every new shop here': 'Hier wird jeder neue Shop geprüft',
+  'This shop isn’t open': 'Dieser Shop ist nicht offen',
+  'Three answers are enough, and your shop is open.':
+    'Drei Antworten reichen, dann ist dein Shop offen.',
   'Within a day': 'Binnen eines Tages',
+  'You have a shop already': 'Du hast schon einen Shop',
   '{count} of {most} chosen': '{count} von {most} gewählt',
   'Find a listing': 'Angebot finden',
   'Look at it on': 'Ansehen auf',

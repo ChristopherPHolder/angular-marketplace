@@ -1,9 +1,6 @@
+import { Credentials, NewAccount } from '@marketplace/core/authentication/util';
 import {
   Company,
-  Credentials,
-  NewAccount,
-} from '@marketplace/core/authentication/util';
-import {
   CompanyInvitation,
   CompanyMember,
   CompanyRole,

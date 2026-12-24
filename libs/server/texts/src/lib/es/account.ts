@@ -136,6 +136,7 @@ export const account: Words = {
   'Keep it on': 'Mantenerlo activado',
   'Keep my account': 'Conservar mi cuenta',
   'Keep these recovery codes': 'Guarda estos códigos de recuperación',
+  'Kind of account': 'Tipo de cuenta',
   'Let me choose': 'Quiero elegir',
   'May we learn from your visit?': '¿Podemos aprender de tu visita?',
   'Maybe one of these is enough:': 'Quizá baste con una de estas cosas:',
@@ -193,6 +194,7 @@ export const account: Words = {
     'Otros te esperan, o tú a ellos. Termina esto primero y luego vuelve.',
   'Paid, on its way, arrived, or something is wrong':
     'Pagado, en camino, entregado o algo va mal',
+  'People can reach me on WhatsApp': 'Habilitar contacto vía WhatsApp',
   'People like to know who they are dealing with.':
     'A la gente le gusta saber con quién trata.',
   'Picture of you': 'Foto tuya',
@@ -315,6 +317,7 @@ export const account: Words = {
   'Until you sign out, twelve hours at most':
     'Hasta que cierres sesión, doce horas como máximo',
   'Use this part': 'Usar esta parte',
+  'User name': 'Nombre de usuario',
   'Very large': 'Muy grande',
   'Way to the next level': 'Camino al siguiente nivel',
   'We couldn’t check your account': 'No hemos podido revisar tu cuenta',

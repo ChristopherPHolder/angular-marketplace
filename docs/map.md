@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform<br/>integrations<br/>identity"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 104 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 105 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 37 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -37,20 +37,20 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              |  Domains |    Pages |  Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | -------: | -------: | -------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       23 |         1 |        70 |        114 |
-| [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         97 |
-| [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
+| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       27 |         1 |        74 |        121 |
+| [`search`](#search)                                         | Buying               |       11 |       13 |       29 |         1 |        75 |         98 |
+| [`listing`](#listing)                                       | Buying               |       12 |       14 |       34 |         1 |        83 |        128 |
 | [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        117 |
 | [`orders`](#orders)                                         | Buying               |       11 |       20 |       12 |         1 |        78 |        104 |
 | [`selling`](#selling)                                       | Selling              |       14 |       29 |       17 |        16 |       107 |        157 |
 | [`insights`](#insights)                                     | Selling              |       13 |       22 |       17 |         1 |        67 |         60 |
 | [`earnings`](#earnings)                                     | Selling              |        6 |       13 |        4 |         1 |        36 |         62 |
-| [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        29 |         37 |
+| [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        29 |         38 |
 | [`services`](#services)                                     | For everyone         |        8 |       15 |        9 |         1 |        64 |         94 |
 | [`account`](#account)                                       | For everyone         |       10 |       24 |       10 |         1 |        69 |        116 |
 | [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        51 |         82 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        32 |         53 |
-| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         88 |
+| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         92 |
 | [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
 | [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        59 |        105 |
 | [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        58 |        104 |
@@ -111,8 +111,8 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`treasury`](#treasury)                                     | Running the company  |       12 |       60 |       36 |        13 |       108 |        287 |
 | [`field-service`](#field-service)                           | For everyone         |       12 |       60 |       36 |        13 |       107 |        286 |
 | [`records`](#records)                                       | Running a market     |       12 |      214 |        2 |         1 |        19 |          2 |
-| [Entities](connections.md#entities)                         |                      |      108 |          |          |       108 |       538 |       2002 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       169 |            |
+| [Entities](connections.md#entities)                         |                      |      109 |          |          |       109 |       543 |       2015 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |       16 |          |          |        17 |       170 |            |
 | [Core](core.md)                                             |                      |       40 |          |          |        40 |       127 |        128 |
 | [Fields](components.md#fields)                              |                      |       34 |          |          |         1 |        35 |        238 |
 | [Layouts](layouts.md)                                       |                      |        8 |          |          |         1 |        62 |        119 |
@@ -121,22 +121,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        35 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,613** | **16,864** |
+| **Total**                                                   |                      | **1061** | **3072** | **1030** |   **708** | **7,628** | **16,902** |
 
-The parts import each other 115,298 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 116,914 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2830 | A page opened by a route, or a few that always change together                   |
-| `widget`       |  1021 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   387 | Presentational components                                                        |
-| `data-access`  |   976 | State and API calls                                                              |
-| `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
+| `widget`       |  1030 | A self-contained piece that a layout can place on any page                       |
+| `ui`           |   388 | Presentational components                                                        |
+| `data-access`  |   977 | State and API calls                                                              |
+| `testing`      |   953 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    76 | The names of what an area has, and where to load it                              |
-| `util`         |   225 | Types and plain functions                                                        |
-| `server`       |   203 | Runs on the server only: its own parts, what an area does there, and the sources |
-| `contract`     |   113 | What the app needs from a source, as an interface                                |
+| `util`         |   226 | Types and plain functions                                                        |
+| `server`       |   204 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `contract`     |   114 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
 
@@ -180,7 +180,7 @@ flowchart LR
   discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>because you looked<br/>picked for you<br/>bought together<br/>picked for your group"]:::widgets
   discovery --- discovery_guides["<b>guides</b>"]
   discovery_guides --- discovery_guides_pages["guide index<br/>guide<br/>guide topic"]:::pages
-  discovery_guides_pages --- discovery_guides_widgets["guide teaser<br/>related guides"]:::widgets
+  discovery_guides_pages --- discovery_guides_widgets["guide teaser<br/>related guides<br/>guide finder<br/>guide article<br/>guide comments<br/>guide tags"]:::widgets
   discovery --- discovery_saved["<b>saved</b>"]
   discovery_saved --- discovery_saved_pages["favourites<br/>saved sellers"]:::pages
   discovery_saved_pages --- discovery_saved_widgets["favourites strip"]:::widgets
@@ -211,7 +211,7 @@ flowchart LR
   search(["<b>search</b>"])
   search --- search_results["<b>results</b>"]
   search_results --- search_results_pages["results"]:::pages
-  search_results_pages --- search_results_widgets["result list<br/>result map<br/>result gallery<br/>sort menu<br/>result grid<br/>result calendar<br/>result comparison<br/>grouped results<br/>no results"]:::widgets
+  search_results_pages --- search_results_widgets["result list<br/>result map<br/>result gallery<br/>sort menu<br/>result grid<br/>result calendar<br/>result comparison<br/>grouped results<br/>no results<br/>search trail"]:::widgets
   search --- search_query["<b>query</b>"]
   search_query --- search_query_pages["advanced search"]:::pages
   search_query_pages --- search_query_widgets["search bar<br/>suggestions<br/>recent searches<br/>spelling correction"]:::widgets
@@ -256,7 +256,7 @@ flowchart LR
   listing(["<b>listing</b>"])
   listing --- listing_details["<b>details</b>"]
   listing_details --- listing_details_pages["listing details<br/>listing preview"]:::pages
-  listing_details_pages --- listing_details_widgets["gallery<br/>key facts<br/>description<br/>specifications<br/>documents<br/>share menu"]:::widgets
+  listing_details_pages --- listing_details_widgets["gallery<br/>key facts<br/>description<br/>specifications<br/>documents<br/>share menu<br/>listing heading<br/>price box<br/>way back<br/>quick actions"]:::widgets
   listing --- listing_history["<b>history</b>"]
   listing_history --- listing_history_pages["listing history"]:::pages
   listing_history_pages --- listing_history_widgets["ownership timeline<br/>service records"]:::widgets

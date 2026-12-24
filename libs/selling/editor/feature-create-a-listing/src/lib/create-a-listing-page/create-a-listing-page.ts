@@ -122,7 +122,7 @@ export class CreateAListingPage {
   protected readonly towns = inject(Maps).places(this.town);
   private readonly allCategories = this.store.categories();
   protected readonly categories = computed(() =>
-    this.allCategories.hasValue() ? this.allCategories.value().items : [],
+    this.allCategories.hasValue() ? this.allCategories.value() : [],
   );
   protected readonly type = computed(
     () => this.market.configuration().catalog[this.values().type],

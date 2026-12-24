@@ -1,14 +1,30 @@
 @if (guides.hasValue()) {
   @if (!guides.value().items.length) {
-    <ds-empty-state
-      [heading]="'There is nothing else to read yet' | text"
-      [level]="3"
-    />
+    @if (address.isNarrowed() && options.found) {
+      <ds-empty-state [heading]="'Nothing found' | text" [level]="3" />
+    } @else {
+      <ds-empty-state
+        [heading]="'There is nothing else to read yet' | text"
+        [level]="3"
+      />
+    }
   } @else {
-    @if (!label) {
+    @if (!label && options.title) {
       <h2>{{ options.title | text }}</h2>
     }
     @switch (design) {
+      @case ('magazine') {
+        <discovery-related-guides-magazine
+          [guides]="guides.value().items"
+          [label]="options.title | text"
+        />
+      }
+      @case ('panel') {
+        <discovery-related-guides-panel
+          [guides]="guides.value().items"
+          [label]="options.title | text"
+        />
+      }
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
           <entity-guide-card
@@ -28,9 +44,14 @@
         </core-arrangement>
       }
     }
-    <a dsLink look="standalone" coreMarketLink="discovery/guides/guide-index">{{
-      'All guides' | text
-    }}</a>
+    @if (options.all) {
+      <a
+        dsLink
+        look="standalone"
+        coreMarketLink="discovery/guides/guide-index"
+        >{{ 'All guides' | text }}</a
+      >
+    }
   }
 } @else if (guides.error()) {
   <core-error-message

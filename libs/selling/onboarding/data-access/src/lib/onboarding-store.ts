@@ -7,6 +7,8 @@ import {
   signal,
 } from '@angular/core';
 import { Page, reloadOn } from '@marketplace/core/api/util';
+import { Companies } from '@marketplace/core/session/data-access';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { Session } from '@marketplace/core/session/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import {
@@ -25,6 +27,8 @@ export class OnboardingStore {
   private readonly loader = inject(SellerLoader);
   private readonly listings = inject(ListingLoader);
   private readonly repository = inject(SellerRepository);
+  private readonly companies = inject(Companies);
+  private readonly market = inject(MarketStore);
   private readonly user = inject(Session).user;
   private readonly version = signal(0);
 
@@ -51,13 +55,24 @@ export class OnboardingStore {
     return computed(() => (page.hasValue() ? page.value().total : undefined));
   }
 
-  /** Somebody from the market has a look at it before anything is on sale. */
-  async apply(application: ShopApplication): Promise<Seller> {
+  /** Whether somebody from the market has a look at a shop before anything is on sale. */
+  readonly isReviewed = computed(
+    () => this.market.configuration().selling?.shops?.review !== false,
+  );
+
+  async apply(application: ShopApplication): Promise<void> {
+    if (this.isReviewed()) await this.ask(application);
+    else {
+      const { market } = this.market.configuration();
+      await this.companies.open(market, application);
+    }
+    this.refresh();
+  }
+
+  private async ask(application: ShopApplication): Promise<void> {
     const { id = '' } = this.user() ?? {};
     const draft: SellerDraft = { ...application, userId: id, specialties: [] };
-    const seller = await this.repository.create(draft);
-    this.refresh();
-    return seller;
+    await this.repository.create(draft);
   }
 
   async change(

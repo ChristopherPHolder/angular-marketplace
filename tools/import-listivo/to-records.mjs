@@ -1,4 +1,4 @@
-import { decode, toNumber, toText, withoutContacts } from './words.mjs';
+import { decode, toNumber, toText, unwrap, withoutContacts } from './words.mjs';
 
 const DAY = 86_400_000;
 /** In Spanish, as the site says how long somebody is a member. */
@@ -44,7 +44,9 @@ export function toRecords(plan, site, now = new Date()) {
       slug,
       kind: about?.trim() === 'Empresarial' ? 'professional' : 'private',
       status: 'active',
-      logo: avatar && picture(avatar, title, { width: 100, height: 100 }),
+      logo:
+        avatar &&
+        picture(avatar, title, { width: 400, height: 400, isOriginal: true }),
       specialties: group ? [group] : [],
       city: '',
       rating: 0,
@@ -112,6 +114,7 @@ export function toRecords(plan, site, now = new Date()) {
       per: 'once',
       saleMode: amount ? 'fixed-price' : 'contact',
       sellerId: seller.id,
+      sellerLogo: seller.logo,
       categoryId: categoryOf(type, attributes),
       attributes,
       pictures: (listing[plan.fields.photos] ?? []).map((one, index) =>
@@ -146,7 +149,27 @@ export function toRecords(plan, site, now = new Date()) {
   );
 
   const guides = site.posts.map((post) => toGuide(post, { people, picture }));
+  const pages = site.texts.map((text) => toPage(text, plan, picture));
+  const addresses = [
+    ...site.listings.map(({ link, id }) => [
+      link,
+      `listing/details/demo:${id}`,
+    ]),
+    ...[...sellers.values()].map(({ slug, id }) => [
+      `/user/${slug}/`,
+      `listing/sellers/${id}`,
+    ]),
+    ...site.posts.map(({ link, id }) => [
+      link,
+      `discovery/guides/guide/demo:${id}`,
+    ]),
+  ].map(([from, to]) => ({
+    from: decodeURI(new URL(from, plan.site).pathname).replace(/^\/|\/$/g, ''),
+    to,
+  }));
   return {
+    addresses,
+    pages,
     listings,
     sellers: [...sellers.values()],
     categories,
@@ -163,6 +186,12 @@ function toGuide(post, { people, picture }) {
   const media = post._embedded?.['wp:featuredmedia']?.[0];
   const title = decode(post.title.rendered);
   const of = media?.media_details;
+  const topic = post._embedded?.['wp:term']
+    ?.flat()
+    .find(
+      ({ taxonomy, slug }) =>
+        taxonomy === 'category' && slug !== 'uncategorized',
+    );
   const { sections, body } = partsOf(post, picture);
   const [summary = title] = sections.map(({ text }) => text).filter(Boolean);
   return {
@@ -181,7 +210,7 @@ function toGuide(post, { people, picture }) {
         height: of.height,
         isOriginal: true,
       }),
-    topic: 'Blog',
+    topic: decode(topic?.name ?? 'Blog'),
     kind: 'article',
     authorName: decode(people.get(post.author)?.name ?? ''),
     minutes: Math.max(
@@ -190,6 +219,35 @@ function toGuide(post, { people, picture }) {
     ),
     views: 0,
     publishedAt: `${post.date_gmt}.000Z`,
+  };
+}
+
+/** Such as the terms. */
+function toPage(text, { language }, picture) {
+  const title = toText(text.title.rendered).replace(/\s*[\u200b\ufeff]/g, '');
+  const { body } = partsOf(text, picture);
+  // The page shows its title itself.
+  const startsWithTitle =
+    body[0]?.kind === 'heading' &&
+    body[0].title.toLowerCase() === title.toLowerCase();
+  return {
+    id: `demo:${text.id}`,
+    status: 'published',
+    kind: 'page',
+    title,
+    slug: text.slug,
+    summary: '',
+    body: startsWithTitle ? body.slice(1) : body,
+    topic: '',
+    tags: [],
+    language,
+    authorId: 'demo:3',
+    translations: [],
+    figures: [],
+    unlisted: false,
+    publishedAt: `${text.date_gmt}.000Z`,
+    updatedAt: `${text.modified_gmt}.000Z`,
+    views: 0,
   };
 }
 
@@ -226,7 +284,8 @@ function partsOf(post, picture) {
         width: 'text',
       });
     }
-    const said = text === undefined ? '' : withoutContacts(toText(text));
+    const said =
+      text === undefined ? '' : withoutContacts(unwrap(toText(text)));
     if (!said) continue;
     body.push({
       id,
@@ -257,7 +316,8 @@ function avatarIn(page, slug) {
   const at = page.indexOf(`/user/${slug}/`);
   if (at < 0) return undefined;
   const [, address] =
-    /<img[^>]*?data-srcset="([^" ]+)/.exec(page.slice(at, at + 1200)) ?? [];
+    /<img[^>]*?data-src(?:set)?="([^" ]+)/.exec(page.slice(at, at + 1200)) ??
+    [];
   return address?.replace(/-\d+x\d+(\.\w+)$/, '$1');
 }
 

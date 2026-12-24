@@ -11,10 +11,19 @@ export interface MarketIdentity {
   readonly profiles?: readonly SocialProfile[];
   readonly header?: HeaderChoices;
   readonly footer?: FooterChoices;
+  readonly entrance?: EntranceChoices;
   /** The ones people can choose from. Without it, every one the app speaks. */
   readonly languages?: readonly string[];
   /** Files with letters, for a theme that names them. */
   readonly fonts?: readonly MarketFont[];
+}
+
+/** The pages to sign in, to open an account and the like. */
+export interface EntranceChoices {
+  /** Behind the form, on the market's own server. */
+  readonly picture?: string;
+  /** Signing in and opening an account side by side, instead of a link below the form. */
+  readonly tabs?: boolean;
 }
 
 /** Where a market is on other sites. */
