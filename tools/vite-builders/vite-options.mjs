@@ -92,7 +92,7 @@ export async function viteOptionsOf(options, context) {
     oxc: { decorator: { legacy: true, emitDecoratorMetadata: false } },
     server: { fs: { allow: [workspace] } },
     plugins: [
-      tagsInIndex(options, { fromRoot, command }),
+      tagsInIndex(options, { fromRoot, inWorkspace, command }),
       ngp({
         tsconfig: inWorkspace(options.tsConfig),
         entries: [options.browser, options.server, options.ssr?.entry]
@@ -128,12 +128,15 @@ export async function viteOptionsOf(options, context) {
 }
 
 /** The CLI writes them into the page it builds. Vite wants them in the page it reads. */
-function tagsInIndex({ browser, styles = [] }, { fromRoot, command }) {
+function tagsInIndex(
+  { baseHref, browser, styles = [] },
+  { fromRoot, inWorkspace, command },
+) {
   // Vite serves what is above its root at another address, and a build reads the path.
   const address = (path) => {
     const file = fromRoot(path);
     if (!file.startsWith('../')) return `/${file}`;
-    return command === 'build' ? file : `/@fs/${resolve(path)}`;
+    return command === 'build' ? file : `/@fs${inWorkspace(path)}`;
   };
   const sheets = styles.map((style) =>
     typeof style === 'string' ? { input: style } : style,
@@ -142,22 +145,32 @@ function tagsInIndex({ browser, styles = [] }, { fromRoot, command }) {
     name: 'tags-in-index',
     transformIndexHtml: {
       order: 'pre',
-      handler: () => [
-        ...sheets
-          .filter(({ inject = true }) => inject)
-          .map(({ input }) => ({
-            tag: 'link',
-            attrs: { rel: 'stylesheet', href: address(input) },
-            injectTo: 'head',
-          })),
-        {
-          tag: 'script',
-          attrs: { type: 'module', src: address(browser) },
-          injectTo: 'body',
-        },
-      ],
+      handler: (html) => ({
+        html: baseHref ? withBase(html, baseHref) : html,
+        tags: [
+          ...sheets
+            .filter(({ inject = true }) => inject)
+            .map(({ input }) => ({
+              tag: 'link',
+              attrs: { rel: 'stylesheet', href: address(input) },
+              injectTo: 'head',
+            })),
+          {
+            tag: 'script',
+            attrs: { type: 'module', src: address(browser) },
+            injectTo: 'body',
+          },
+        ],
+      }),
     },
   };
+}
+
+function withBase(html, href) {
+  const base = `<base href="${href}">`;
+  return /<base\b[^>]*>/i.test(html)
+    ? html.replace(/<base\b[^>]*>/i, base)
+    : html.replace(/<head\b[^>]*>/i, (head) => head + base);
 }
 
 /** `server.ts` and whoever starts it know these names from the CLI. */
