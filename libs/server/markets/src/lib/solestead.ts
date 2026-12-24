@@ -13,11 +13,13 @@ import {
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
+  RESULTS,
   section,
   sections,
 } from './page-parts';
 import { POINTS_PAGES } from './personal-pages';
 import { cleanShop } from './presets';
+import { SOLESTEAD_WORDS } from './solestead-words';
 
 /** Sneakers, new and worn once. */
 export const solestead: MarketDefinition = {
@@ -61,6 +63,7 @@ export const solestead: MarketDefinition = {
         'Find your size, buy at the price or make an offer. Every pair comes to us first, and to you once we know it is real.',
       'What are you looking for?': 'Model, brand or size',
     },
+    translations: SOLESTEAD_WORDS,
     modules: [
       ...BROWSING,
       ...COMPANY,
@@ -105,7 +108,7 @@ export const solestead: MarketDefinition = {
       ...POINTS_PAGES,
       [LANDING]: {
         template: 'story',
-        options: { rhythm: 'close', extra: 'tinted' },
+        options: { start: 'under', rhythm: 'close', extra: 'plain' },
         slots: {
           hero: [
             section('stack', [
@@ -178,6 +181,9 @@ export const solestead: MarketDefinition = {
           ],
         },
       },
+      [RESULTS]: {
+        options: { summary: 'beside' },
+      },
       [DETAILS]: {
         template: 'two-columns',
         options: { media: 'wide', actions: 'bar' },
@@ -188,14 +194,25 @@ export const solestead: MarketDefinition = {
             ]),
           ],
           summary: [
+            section(
+              'stack',
+              ['listing/details/key-facts', 'listing/variants/variant-picker'],
+              { gap: 'large' },
+            ),
+          ],
+          // On a phone the price and the button stay within reach.
+          actions: [
             section('stack', [
-              'listing/details/key-facts',
-              'listing/variants/variant-picker',
               { widget: 'purchase/bag/buy-box', design: 'plain' },
-              'purchase/offers/offer-button',
             ]),
           ],
           main: [
+            section('stack', [
+              {
+                widget: 'purchase/offers/offer-button',
+                options: { look: 'quiet' },
+              },
+            ]),
             sections('accordion', [
               {
                 ...section('stack', [
@@ -211,6 +228,15 @@ export const solestead: MarketDefinition = {
                 ]),
                 label: 'Reviews',
               },
+            ]),
+          ],
+          related: [
+            section('stack', [
+              {
+                widget: 'discovery/recommendations/similar-listings',
+                options: { card: 'simple' },
+              },
+              'discovery/recommendations/recently-viewed',
             ]),
           ],
         },
