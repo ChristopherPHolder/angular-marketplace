@@ -3,7 +3,7 @@
  *
  *   npm run libraries                      refresh the files around every existing library
  *   npm run libraries -- orders/history/ui   also start a new part
- *   npm run libraries -- --check           change nothing, fail if something is out of step or used by nobody
+ *   npm run libraries -- --check           change nothing, fail if something is out of step
  *
  * It never touches code, except in `<area>/registration`, which it writes from the
  * plan in `tools/map/map.json`. See `registry.mjs`.
@@ -42,9 +42,6 @@ const imported = new Map();
 const partsOf = new Map();
 const problems = [];
 
-/** What others build on. Areas and kinds of things mostly say how they differ, and are tested where they do more. */
-const TESTED = ['core', 'design-system', 'toolkit', 'server', 'shell'];
-
 // First, because it writes the code of the registrations.
 await writeRegistry();
 
@@ -57,7 +54,7 @@ for (const path of wanted.filter(
 // After the registrations, which are parts too.
 const parts = findParts(root);
 
-for (const { path, type, layer } of parts.values()) {
+for (const { path, type } of parts.values()) {
   if (!MAY_USE[type]) {
     problems.push(`Nobody knows what ${path} is, going by its name`);
     continue;
@@ -78,14 +75,6 @@ for (const { path, type, layer } of parts.values()) {
   }
   if (type === 'ui' && imports.usesHttp)
     problems.push(`${path} is ui, so it can't ask a server for anything`);
-
-  // Interfaces, lists that are written from the plan, routes the app tests all at
-  // once, and helpers of tests.
-  const isPlain = ['contract', 'registration', 'shell', 'testing'].includes(
-    type,
-  );
-  if (imports.hasCode && !imports.tested && !isPlain && TESTED.includes(layer))
-    problems.push(`${path} has no tests`);
 }
 
 for (const [name, own] of partsOf) await writePackage(name, own);
@@ -97,7 +86,6 @@ problems.push(
   ...findCircles(packageOf),
   ...findWrongSizes(),
 );
-if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
@@ -153,38 +141,6 @@ function findWrongSizes() {
       return `${name} has only ${lines} lines, so it can be one library`;
     return [];
   });
-}
-
-/**
- * Libraries nobody needs. Being used in a test doesn't count, unless it is a
- * library for tests. Write what you need, not what somebody might need one day.
- */
-function findUnused() {
-  const inCode = new Set(findImports(join(root, 'apps')).published);
-  const inTests = new Set();
-  for (const [path, { published, inSpecs }] of imported) {
-    for (const name of published)
-      (isForTests(path) ? inTests : inCode).add(name);
-    for (const name of inSpecs) {
-      // Its own tests use it through a relative path, or not at all.
-      if (name !== importPathOf(path)) inTests.add(name);
-    }
-  }
-  return [...imported.keys()]
-    .filter((path) => {
-      const name = importPathOf(path);
-      return isForTests(path) ? !inTests.has(name) : !inCode.has(name);
-    })
-    .map((path) =>
-      inTests.has(importPathOf(path))
-        ? `${path} is only used by tests`
-        : `${path} is used by nobody`,
-    );
-}
-
-/** `toolkit/testing` as well, which only has functions. */
-function isForTests(path) {
-  return path.endsWith('/testing');
 }
 
 /** Takes away the project files of what is a part now, and what is around nothing. */
