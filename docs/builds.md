@@ -17,6 +17,20 @@ The build fails when the first download is over 720 kB before compression, and w
 
 Pages, widgets and fields are downloaded when a market shows them. Their names are not: each area lists its domains, widgets and actions in `libs/<area>/registration`, and the app has all of them from the start. That is what the room is for. Anything else that grows the first download needs a reason.
 
+## How fast it is
+
+```sh
+npx nx build marketplace
+npm run audit                  # Solestead and Farwharf, on a phone and a desktop
+npm run audit -- harbour-lane  # or other markets
+```
+
+[`tools/audit`](../tools/audit/index.mjs) follows somebody through a market and measures every step with Lighthouse: the page load, and each click inside the app after it. Those are soft navigations, which Lighthouse only measures with [`@push-based/lighthouse-soft-navigation`](https://www.npmjs.com/package/@push-based/lighthouse-soft-navigation). It needs Chrome 149 or newer.
+
+It prints a table, writes the reports to `dist/audit`, and fails above a [budget](../tools/audit/budgets.mjs). Network and processor are really slowed down, not estimated, so numbers differ a little each time and don't compare with PageSpeed Insights. That is why CI doesn't run it.
+
+Each step waits until the one before has gone quiet. By then the app has prepared the pages somebody is likely to open next, so this measures a person who looks before they click.
+
 ## Server rendering
 
 Every route is rendered on the server for each request. The dev server does this as well. To run the production server:

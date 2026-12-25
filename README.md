@@ -18,6 +18,7 @@ npx nx affected -t lint test build    # only what your changes affect
 npm run map                           # check the plan and rewrite its docs
 npm run libraries -- --check          # is every part in order, and used by somebody?
 npm run duplicates                    # is anything there twice?
+npm run audit                         # how fast is each step, after a build?
 npx nx graph                          # see the projects and how they depend on each other
 ```
 
