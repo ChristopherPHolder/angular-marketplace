@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/language-display/language-display';
 export * from './lib/language-card-label/language-card-label';
 export * from './lib/language-filter/language-filter';

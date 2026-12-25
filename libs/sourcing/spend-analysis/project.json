@@ -4,22 +4,5 @@
   "sourceRoot": "libs/sourcing/spend-analysis",
   "prefix": "sourcing",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sourcing"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/sourcing/spend-analysis/ng-package.json",
-        "tsConfig": "libs/sourcing/spend-analysis/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/sourcing/spend-analysis/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:sourcing"]
 }

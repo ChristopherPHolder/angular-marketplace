@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/multiple-choice-display/multiple-choice-display';
 export * from './lib/multiple-choice-card-label/multiple-choice-card-label';
 export * from './lib/multiple-choice-filter/multiple-choice-filter';

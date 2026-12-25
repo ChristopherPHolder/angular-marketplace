@@ -4,22 +4,5 @@
   "sourceRoot": "libs/contract-pricing/registration/src",
   "prefix": "contract-pricing",
   "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:contract-pricing"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/contract-pricing/registration/ng-package.json",
-        "tsConfig": "libs/contract-pricing/registration/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/contract-pricing/registration/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:registration", "scope:contract-pricing"]
 }

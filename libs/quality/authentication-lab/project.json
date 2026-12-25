@@ -4,22 +4,5 @@
   "sourceRoot": "libs/quality/authentication-lab",
   "prefix": "quality",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:quality"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/quality/authentication-lab/ng-package.json",
-        "tsConfig": "libs/quality/authentication-lab/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/quality/authentication-lab/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:quality"]
 }

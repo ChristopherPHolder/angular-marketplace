@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/schedule-display/schedule-display';
 export * from './lib/schedule-card-label/schedule-card-label';
 export * from './lib/schedule-filter/schedule-filter';

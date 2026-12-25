@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/sync-run-activity/sync-run-activity';
 export * from './lib/sync-run-board/sync-run-board';
 export * from './lib/sync-run-breakdown/sync-run-breakdown';

@@ -4,22 +4,5 @@
   "sourceRoot": "libs/field-service/dispatch",
   "prefix": "field-service",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:field-service"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/field-service/dispatch/ng-package.json",
-        "tsConfig": "libs/field-service/dispatch/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/field-service/dispatch/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:field-service"]
 }

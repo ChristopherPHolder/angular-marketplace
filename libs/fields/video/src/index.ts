@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/video-display/video-display';
 export * from './lib/video-card-label/video-card-label';
 export * from './lib/video-filter/video-filter';

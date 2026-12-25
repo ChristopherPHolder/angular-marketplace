@@ -2,61 +2,51 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/compliance/today/feature-shell`.
 
-- [today/feature-shell](today/feature-shell/README.md): Keep the rules, and be able to prove it (today). The routes.
-- [today/feature-compliance-today](today/feature-compliance-today/README.md): Keep the rules, and be able to prove it (today). The "compliance today" page.
-- [today/data-access](today/data-access/README.md): Keep the rules, and be able to prove it (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Keep the rules, and be able to prove it (today). Fakes and sample data for tests.
-- [recalls/feature-shell](recalls/feature-shell/README.md): Keep the rules, and be able to prove it (recalls). The routes.
-- [recalls/feature-recalls](recalls/feature-recalls/README.md): Keep the rules, and be able to prove it (recalls). The "recalls" page.
-- [recalls/feature-recall](recalls/feature-recall/README.md): Keep the rules, and be able to prove it (recalls). The "recall" page.
-- [recalls/feature-start-a-recall](recalls/feature-start-a-recall/README.md): Keep the rules, and be able to prove it (recalls). The "start a recall" page.
-- [recalls/data-access](recalls/data-access/README.md): Keep the rules, and be able to prove it (recalls). Loads, keeps and changes it.
-- [recalls/testing](recalls/testing/README.md): Keep the rules, and be able to prove it (recalls). Fakes and sample data for tests.
-- [privacy-requests/feature-shell](privacy-requests/feature-shell/README.md): Keep the rules, and be able to prove it (privacy requests). The routes.
-- [privacy-requests/feature-privacy-requests](privacy-requests/feature-privacy-requests/README.md): Keep the rules, and be able to prove it (privacy requests). The "privacy requests" page.
-- [privacy-requests/feature-privacy-request](privacy-requests/feature-privacy-request/README.md): Keep the rules, and be able to prove it (privacy requests). The "privacy request" page.
-- [privacy-requests/data-access](privacy-requests/data-access/README.md): Keep the rules, and be able to prove it (privacy requests). Loads, keeps and changes it.
-- [privacy-requests/testing](privacy-requests/testing/README.md): Keep the rules, and be able to prove it (privacy requests). Fakes and sample data for tests.
-- [records/feature-shell](records/feature-shell/README.md): Keep the rules, and be able to prove it (records). The routes.
-- [records/feature-records](records/feature-records/README.md): Keep the rules, and be able to prove it (records). The "records" page.
-- [records/feature-record](records/feature-record/README.md): Keep the rules, and be able to prove it (records). The "record" page.
-- [records/feature-keep-a-record](records/feature-keep-a-record/README.md): Keep the rules, and be able to prove it (records). The "keep a record" page.
-- [records/data-access](records/data-access/README.md): Keep the rules, and be able to prove it (records). Loads, keeps and changes it.
-- [records/testing](records/testing/README.md): Keep the rules, and be able to prove it (records). Fakes and sample data for tests.
-- [retention/feature-shell](retention/feature-shell/README.md): Keep the rules, and be able to prove it (retention). The routes.
-- [retention/feature-retention-rules](retention/feature-retention-rules/README.md): Keep the rules, and be able to prove it (retention). The "retention rules" page.
-- [retention/feature-edit-a-retention-rule](retention/feature-edit-a-retention-rule/README.md): Keep the rules, and be able to prove it (retention). The "edit a retention rule" page.
-- [retention/data-access](retention/data-access/README.md): Keep the rules, and be able to prove it (retention). Loads, keeps and changes it.
-- [retention/testing](retention/testing/README.md): Keep the rules, and be able to prove it (retention). Fakes and sample data for tests.
-- [product-safety/feature-shell](product-safety/feature-shell/README.md): Keep the rules, and be able to prove it (product safety). The routes.
-- [product-safety/feature-safety-checks](product-safety/feature-safety-checks/README.md): Keep the rules, and be able to prove it (product safety). The "safety checks" page.
-- [product-safety/feature-check-an-item](product-safety/feature-check-an-item/README.md): Keep the rules, and be able to prove it (product safety). The "check an item" page.
-- [product-safety/widget-missing-certificates](product-safety/widget-missing-certificates/README.md): Keep the rules, and be able to prove it (product safety). The "missing certificates" widget.
-- [product-safety/data-access](product-safety/data-access/README.md): Keep the rules, and be able to prove it (product safety). Loads, keeps and changes it.
-- [product-safety/testing](product-safety/testing/README.md): Keep the rules, and be able to prove it (product safety). Fakes and sample data for tests.
-- [name-checks/feature-shell](name-checks/feature-shell/README.md): Keep the rules, and be able to prove it (name checks). The routes.
-- [name-checks/feature-name-checks](name-checks/feature-name-checks/README.md): Keep the rules, and be able to prove it (name checks). The "name checks" page.
-- [name-checks/feature-name-check](name-checks/feature-name-check/README.md): Keep the rules, and be able to prove it (name checks). The "name check" page.
-- [name-checks/data-access](name-checks/data-access/README.md): Keep the rules, and be able to prove it (name checks). Loads, keeps and changes it.
-- [name-checks/testing](name-checks/testing/README.md): Keep the rules, and be able to prove it (name checks). Fakes and sample data for tests.
-- [data-incidents/feature-shell](data-incidents/feature-shell/README.md): Keep the rules, and be able to prove it (data incidents). The routes.
-- [data-incidents/feature-data-incidents](data-incidents/feature-data-incidents/README.md): Keep the rules, and be able to prove it (data incidents). The "data incidents" page.
-- [data-incidents/feature-data-incident](data-incidents/feature-data-incident/README.md): Keep the rules, and be able to prove it (data incidents). The "data incident" page.
-- [data-incidents/feature-report-a-data-incident](data-incidents/feature-report-a-data-incident/README.md): Keep the rules, and be able to prove it (data incidents). The "report a data incident" page.
-- [data-incidents/data-access](data-incidents/data-access/README.md): Keep the rules, and be able to prove it (data incidents). Loads, keeps and changes it.
-- [data-incidents/testing](data-incidents/testing/README.md): Keep the rules, and be able to prove it (data incidents). Fakes and sample data for tests.
-- [policies/feature-shell](policies/feature-shell/README.md): Keep the rules, and be able to prove it (policies). The routes.
-- [policies/feature-policies](policies/feature-policies/README.md): Keep the rules, and be able to prove it (policies). The "policies" page.
-- [policies/feature-policy](policies/feature-policy/README.md): Keep the rules, and be able to prove it (policies). The "policy" page.
-- [policies/feature-confirm-a-policy](policies/feature-confirm-a-policy/README.md): Keep the rules, and be able to prove it (policies). The "confirm a policy" page.
-- [policies/widget-policies-to-confirm](policies/widget-policies-to-confirm/README.md): Keep the rules, and be able to prove it (policies). The "policies to confirm" widget.
-- [policies/data-access](policies/data-access/README.md): Keep the rules, and be able to prove it (policies). Loads, keeps and changes it.
-- [policies/testing](policies/testing/README.md): Keep the rules, and be able to prove it (policies). Fakes and sample data for tests.
-- [audits/feature-shell](audits/feature-shell/README.md): Keep the rules, and be able to prove it (audits). The routes.
-- [audits/feature-audits](audits/feature-audits/README.md): Keep the rules, and be able to prove it (audits). The "audits" page.
-- [audits/feature-audit](audits/feature-audit/README.md): Keep the rules, and be able to prove it (audits). The "audit" page.
-- [audits/feature-prepare-an-audit](audits/feature-prepare-an-audit/README.md): Keep the rules, and be able to prove it (audits). The "prepare an audit" page.
-- [audits/widget-next-audit](audits/widget-next-audit/README.md): Keep the rules, and be able to prove it (audits). The "next audit" widget.
-- [audits/data-access](audits/data-access/README.md): Keep the rules, and be able to prove it (audits). Loads, keeps and changes it.
-- [audits/testing](audits/testing/README.md): Keep the rules, and be able to prove it (audits). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `today/feature-shell`: Keep the rules, and be able to prove it (today). The routes.
+- `today/feature-compliance-today`: Keep the rules, and be able to prove it (today). The "compliance today" page.
+- `today/data-access`: Keep the rules, and be able to prove it (today). Loads, keeps and changes it.
+- `recalls/feature-shell`: Keep the rules, and be able to prove it (recalls). The routes.
+- `recalls/feature-recalls`: Keep the rules, and be able to prove it (recalls). The "recalls" page.
+- `recalls/feature-recall`: Keep the rules, and be able to prove it (recalls). The "recall" page.
+- `recalls/feature-start-a-recall`: Keep the rules, and be able to prove it (recalls). The "start a recall" page.
+- `recalls/data-access`: Keep the rules, and be able to prove it (recalls). Loads, keeps and changes it.
+- `privacy-requests/feature-shell`: Keep the rules, and be able to prove it (privacy requests). The routes.
+- `privacy-requests/feature-privacy-requests`: Keep the rules, and be able to prove it (privacy requests). The "privacy requests" page.
+- `privacy-requests/feature-privacy-request`: Keep the rules, and be able to prove it (privacy requests). The "privacy request" page.
+- `privacy-requests/data-access`: Keep the rules, and be able to prove it (privacy requests). Loads, keeps and changes it.
+- `records/feature-shell`: Keep the rules, and be able to prove it (records). The routes.
+- `records/feature-records`: Keep the rules, and be able to prove it (records). The "records" page.
+- `records/feature-record`: Keep the rules, and be able to prove it (records). The "record" page.
+- `records/feature-keep-a-record`: Keep the rules, and be able to prove it (records). The "keep a record" page.
+- `records/data-access`: Keep the rules, and be able to prove it (records). Loads, keeps and changes it.
+- `retention/feature-shell`: Keep the rules, and be able to prove it (retention). The routes.
+- `retention/feature-retention-rules`: Keep the rules, and be able to prove it (retention). The "retention rules" page.
+- `retention/feature-edit-a-retention-rule`: Keep the rules, and be able to prove it (retention). The "edit a retention rule" page.
+- `retention/data-access`: Keep the rules, and be able to prove it (retention). Loads, keeps and changes it.
+- `product-safety/feature-shell`: Keep the rules, and be able to prove it (product safety). The routes.
+- `product-safety/feature-safety-checks`: Keep the rules, and be able to prove it (product safety). The "safety checks" page.
+- `product-safety/feature-check-an-item`: Keep the rules, and be able to prove it (product safety). The "check an item" page.
+- `product-safety/widget-missing-certificates`: Keep the rules, and be able to prove it (product safety). The "missing certificates" widget.
+- `product-safety/data-access`: Keep the rules, and be able to prove it (product safety). Loads, keeps and changes it.
+- `name-checks/feature-shell`: Keep the rules, and be able to prove it (name checks). The routes.
+- `name-checks/feature-name-checks`: Keep the rules, and be able to prove it (name checks). The "name checks" page.
+- `name-checks/feature-name-check`: Keep the rules, and be able to prove it (name checks). The "name check" page.
+- `name-checks/data-access`: Keep the rules, and be able to prove it (name checks). Loads, keeps and changes it.
+- `data-incidents/feature-shell`: Keep the rules, and be able to prove it (data incidents). The routes.
+- `data-incidents/feature-data-incidents`: Keep the rules, and be able to prove it (data incidents). The "data incidents" page.
+- `data-incidents/feature-data-incident`: Keep the rules, and be able to prove it (data incidents). The "data incident" page.
+- `data-incidents/feature-report-a-data-incident`: Keep the rules, and be able to prove it (data incidents). The "report a data incident" page.
+- `data-incidents/data-access`: Keep the rules, and be able to prove it (data incidents). Loads, keeps and changes it.
+- `policies/feature-shell`: Keep the rules, and be able to prove it (policies). The routes.
+- `policies/feature-policies`: Keep the rules, and be able to prove it (policies). The "policies" page.
+- `policies/feature-policy`: Keep the rules, and be able to prove it (policies). The "policy" page.
+- `policies/feature-confirm-a-policy`: Keep the rules, and be able to prove it (policies). The "confirm a policy" page.
+- `policies/widget-policies-to-confirm`: Keep the rules, and be able to prove it (policies). The "policies to confirm" widget.
+- `policies/data-access`: Keep the rules, and be able to prove it (policies). Loads, keeps and changes it.
+- `audits/feature-shell`: Keep the rules, and be able to prove it (audits). The routes.
+- `audits/feature-audits`: Keep the rules, and be able to prove it (audits). The "audits" page.
+- `audits/feature-audit`: Keep the rules, and be able to prove it (audits). The "audit" page.
+- `audits/feature-prepare-an-audit`: Keep the rules, and be able to prove it (audits). The "prepare an audit" page.
+- `audits/widget-next-audit`: Keep the rules, and be able to prove it (audits). The "next audit" widget.
+- `audits/data-access`: Keep the rules, and be able to prove it (audits). Loads, keeps and changes it.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

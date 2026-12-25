@@ -2,62 +2,52 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/warehouse/today/feature-shell`.
 
-- [today/feature-shell](today/feature-shell/README.md): Keep goods and get them out of the door (today). The routes.
-- [today/feature-warehouse-today](today/feature-warehouse-today/README.md): Keep goods and get them out of the door (today). The "warehouse today" page.
-- [today/widget-warehouse-load](today/widget-warehouse-load/README.md): Keep goods and get them out of the door (today). The "warehouse load" widget.
-- [today/data-access](today/data-access/README.md): Keep goods and get them out of the door (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Keep goods and get them out of the door (today). Fakes and sample data for tests.
-- [receiving/feature-shell](receiving/feature-shell/README.md): Keep goods and get them out of the door (receiving). The routes.
-- [receiving/feature-expected-deliveries](receiving/feature-expected-deliveries/README.md): Keep goods and get them out of the door (receiving). The "expected deliveries" page.
-- [receiving/feature-receive-a-delivery](receiving/feature-receive-a-delivery/README.md): Keep goods and get them out of the door (receiving). The "receive a delivery" page.
-- [receiving/widget-arrivals-today](receiving/widget-arrivals-today/README.md): Keep goods and get them out of the door (receiving). The "arrivals today" widget.
-- [receiving/data-access](receiving/data-access/README.md): Keep goods and get them out of the door (receiving). Loads, keeps and changes it.
-- [receiving/testing](receiving/testing/README.md): Keep goods and get them out of the door (receiving). Fakes and sample data for tests.
-- [places/feature-shell](places/feature-shell/README.md): Keep goods and get them out of the door (places). The routes.
-- [places/feature-storage-places](places/feature-storage-places/README.md): Keep goods and get them out of the door (places). The "storage places" page.
-- [places/feature-storage-place](places/feature-storage-place/README.md): Keep goods and get them out of the door (places). The "storage place" page.
-- [places/feature-warehouse-plan](places/feature-warehouse-plan/README.md): Keep goods and get them out of the door (places). The "warehouse plan" page.
-- [places/widget-free-space](places/widget-free-space/README.md): Keep goods and get them out of the door (places). The "free space" widget.
-- [places/data-access](places/data-access/README.md): Keep goods and get them out of the door (places). Loads, keeps and changes it.
-- [places/testing](places/testing/README.md): Keep goods and get them out of the door (places). Fakes and sample data for tests.
-- [stock/feature-shell](stock/feature-shell/README.md): Keep goods and get them out of the door (stock). The routes.
-- [stock/feature-stock](stock/feature-stock/README.md): Keep goods and get them out of the door (stock). The "stock" page.
-- [stock/feature-stock-item](stock/feature-stock-item/README.md): Keep goods and get them out of the door (stock). The "stock item" page.
-- [stock/feature-correct-the-stock](stock/feature-correct-the-stock/README.md): Keep goods and get them out of the door (stock). The "correct the stock" page.
-- [stock/widget-running-low](stock/widget-running-low/README.md): Keep goods and get them out of the door (stock). The "running low" widget.
-- [stock/data-access](stock/data-access/README.md): Keep goods and get them out of the door (stock). Loads, keeps and changes it.
-- [stock/testing](stock/testing/README.md): Keep goods and get them out of the door (stock). Fakes and sample data for tests.
-- [movements/feature-shell](movements/feature-shell/README.md): Keep goods and get them out of the door (movements). The routes.
-- [movements/feature-stock-movements](movements/feature-stock-movements/README.md): Keep goods and get them out of the door (movements). The "stock movements" page.
-- [movements/feature-move-goods](movements/feature-move-goods/README.md): Keep goods and get them out of the door (movements). The "move goods" page.
-- [movements/data-access](movements/data-access/README.md): Keep goods and get them out of the door (movements). Loads, keeps and changes it.
-- [movements/testing](movements/testing/README.md): Keep goods and get them out of the door (movements). Fakes and sample data for tests.
-- [picking/feature-shell](picking/feature-shell/README.md): Keep goods and get them out of the door (picking). The routes.
-- [picking/feature-pick-lists](picking/feature-pick-lists/README.md): Keep goods and get them out of the door (picking). The "pick lists" page.
-- [picking/feature-pick-a-list](picking/feature-pick-a-list/README.md): Keep goods and get them out of the door (picking). The "pick a list" page.
-- [picking/data-access](picking/data-access/README.md): Keep goods and get them out of the door (picking). Loads, keeps and changes it.
-- [picking/testing](picking/testing/README.md): Keep goods and get them out of the door (picking). Fakes and sample data for tests.
-- [packing/feature-shell](packing/feature-shell/README.md): Keep goods and get them out of the door (packing). The routes.
-- [packing/feature-orders-to-pack](packing/feature-orders-to-pack/README.md): Keep goods and get them out of the door (packing). The "orders to pack" page.
-- [packing/feature-pack-an-order](packing/feature-pack-an-order/README.md): Keep goods and get them out of the door (packing). The "pack an order" page.
-- [packing/widget-packed-today](packing/widget-packed-today/README.md): Keep goods and get them out of the door (packing). The "packed today" widget.
-- [packing/data-access](packing/data-access/README.md): Keep goods and get them out of the door (packing). Loads, keeps and changes it.
-- [packing/testing](packing/testing/README.md): Keep goods and get them out of the door (packing). Fakes and sample data for tests.
-- [dispatch/feature-shell](dispatch/feature-shell/README.md): Keep goods and get them out of the door (dispatch). The routes.
-- [dispatch/feature-loading-dock](dispatch/feature-loading-dock/README.md): Keep goods and get them out of the door (dispatch). The "loading dock" page.
-- [dispatch/feature-hand-over-to-a-carrier](dispatch/feature-hand-over-to-a-carrier/README.md): Keep goods and get them out of the door (dispatch). The "hand over to a carrier" page.
-- [dispatch/data-access](dispatch/data-access/README.md): Keep goods and get them out of the door (dispatch). Loads, keeps and changes it.
-- [dispatch/testing](dispatch/testing/README.md): Keep goods and get them out of the door (dispatch). Fakes and sample data for tests.
-- [stocktaking/feature-shell](stocktaking/feature-shell/README.md): Keep goods and get them out of the door (stocktaking). The routes.
-- [stocktaking/feature-stock-counts](stocktaking/feature-stock-counts/README.md): Keep goods and get them out of the door (stocktaking). The "stock counts" page.
-- [stocktaking/feature-count-a-place](stocktaking/feature-count-a-place/README.md): Keep goods and get them out of the door (stocktaking). The "count a place" page.
-- [stocktaking/feature-count-differences](stocktaking/feature-count-differences/README.md): Keep goods and get them out of the door (stocktaking). The "count differences" page.
-- [stocktaking/widget-last-count](stocktaking/widget-last-count/README.md): Keep goods and get them out of the door (stocktaking). The "last count" widget.
-- [stocktaking/data-access](stocktaking/data-access/README.md): Keep goods and get them out of the door (stocktaking). Loads, keeps and changes it.
-- [stocktaking/testing](stocktaking/testing/README.md): Keep goods and get them out of the door (stocktaking). Fakes and sample data for tests.
-- [returned-goods/feature-shell](returned-goods/feature-shell/README.md): Keep goods and get them out of the door (returned goods). The routes.
-- [returned-goods/feature-returned-parcels](returned-goods/feature-returned-parcels/README.md): Keep goods and get them out of the door (returned goods). The "returned parcels" page.
-- [returned-goods/feature-check-a-returned-item](returned-goods/feature-check-a-returned-item/README.md): Keep goods and get them out of the door (returned goods). The "check a returned item" page.
-- [returned-goods/data-access](returned-goods/data-access/README.md): Keep goods and get them out of the door (returned goods). Loads, keeps and changes it.
-- [returned-goods/testing](returned-goods/testing/README.md): Keep goods and get them out of the door (returned goods). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `today/feature-shell`: Keep goods and get them out of the door (today). The routes.
+- `today/feature-warehouse-today`: Keep goods and get them out of the door (today). The "warehouse today" page.
+- `today/widget-warehouse-load`: Keep goods and get them out of the door (today). The "warehouse load" widget.
+- `today/data-access`: Keep goods and get them out of the door (today). Loads, keeps and changes it.
+- `receiving/feature-shell`: Keep goods and get them out of the door (receiving). The routes.
+- `receiving/feature-expected-deliveries`: Keep goods and get them out of the door (receiving). The "expected deliveries" page.
+- `receiving/feature-receive-a-delivery`: Keep goods and get them out of the door (receiving). The "receive a delivery" page.
+- `receiving/widget-arrivals-today`: Keep goods and get them out of the door (receiving). The "arrivals today" widget.
+- `receiving/data-access`: Keep goods and get them out of the door (receiving). Loads, keeps and changes it.
+- `places/feature-shell`: Keep goods and get them out of the door (places). The routes.
+- `places/feature-storage-places`: Keep goods and get them out of the door (places). The "storage places" page.
+- `places/feature-storage-place`: Keep goods and get them out of the door (places). The "storage place" page.
+- `places/feature-warehouse-plan`: Keep goods and get them out of the door (places). The "warehouse plan" page.
+- `places/widget-free-space`: Keep goods and get them out of the door (places). The "free space" widget.
+- `places/data-access`: Keep goods and get them out of the door (places). Loads, keeps and changes it.
+- `stock/feature-shell`: Keep goods and get them out of the door (stock). The routes.
+- `stock/feature-stock`: Keep goods and get them out of the door (stock). The "stock" page.
+- `stock/feature-stock-item`: Keep goods and get them out of the door (stock). The "stock item" page.
+- `stock/feature-correct-the-stock`: Keep goods and get them out of the door (stock). The "correct the stock" page.
+- `stock/widget-running-low`: Keep goods and get them out of the door (stock). The "running low" widget.
+- `stock/data-access`: Keep goods and get them out of the door (stock). Loads, keeps and changes it.
+- `movements/feature-shell`: Keep goods and get them out of the door (movements). The routes.
+- `movements/feature-stock-movements`: Keep goods and get them out of the door (movements). The "stock movements" page.
+- `movements/feature-move-goods`: Keep goods and get them out of the door (movements). The "move goods" page.
+- `movements/data-access`: Keep goods and get them out of the door (movements). Loads, keeps and changes it.
+- `picking/feature-shell`: Keep goods and get them out of the door (picking). The routes.
+- `picking/feature-pick-lists`: Keep goods and get them out of the door (picking). The "pick lists" page.
+- `picking/feature-pick-a-list`: Keep goods and get them out of the door (picking). The "pick a list" page.
+- `picking/data-access`: Keep goods and get them out of the door (picking). Loads, keeps and changes it.
+- `packing/feature-shell`: Keep goods and get them out of the door (packing). The routes.
+- `packing/feature-orders-to-pack`: Keep goods and get them out of the door (packing). The "orders to pack" page.
+- `packing/feature-pack-an-order`: Keep goods and get them out of the door (packing). The "pack an order" page.
+- `packing/widget-packed-today`: Keep goods and get them out of the door (packing). The "packed today" widget.
+- `packing/data-access`: Keep goods and get them out of the door (packing). Loads, keeps and changes it.
+- `dispatch/feature-shell`: Keep goods and get them out of the door (dispatch). The routes.
+- `dispatch/feature-loading-dock`: Keep goods and get them out of the door (dispatch). The "loading dock" page.
+- `dispatch/feature-hand-over-to-a-carrier`: Keep goods and get them out of the door (dispatch). The "hand over to a carrier" page.
+- `dispatch/data-access`: Keep goods and get them out of the door (dispatch). Loads, keeps and changes it.
+- `stocktaking/feature-shell`: Keep goods and get them out of the door (stocktaking). The routes.
+- `stocktaking/feature-stock-counts`: Keep goods and get them out of the door (stocktaking). The "stock counts" page.
+- `stocktaking/feature-count-a-place`: Keep goods and get them out of the door (stocktaking). The "count a place" page.
+- `stocktaking/feature-count-differences`: Keep goods and get them out of the door (stocktaking). The "count differences" page.
+- `stocktaking/widget-last-count`: Keep goods and get them out of the door (stocktaking). The "last count" widget.
+- `stocktaking/data-access`: Keep goods and get them out of the door (stocktaking). Loads, keeps and changes it.
+- `returned-goods/feature-shell`: Keep goods and get them out of the door (returned goods). The routes.
+- `returned-goods/feature-returned-parcels`: Keep goods and get them out of the door (returned goods). The "returned parcels" page.
+- `returned-goods/feature-check-a-returned-item`: Keep goods and get them out of the door (returned goods). The "check a returned item" page.
+- `returned-goods/data-access`: Keep goods and get them out of the door (returned goods). Loads, keeps and changes it.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

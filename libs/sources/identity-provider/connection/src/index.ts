@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/create-identity-provider-connection';
 export { IdentityProviderAccount } from './lib/identity-provider-account';
 export * from './lib/identity-provider-records';

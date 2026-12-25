@@ -4,22 +4,5 @@
   "sourceRoot": "libs/reporting/dashboards-studio",
   "prefix": "reporting",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:reporting"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/reporting/dashboards-studio/ng-package.json",
-        "tsConfig": "libs/reporting/dashboards-studio/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/reporting/dashboards-studio/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:reporting"]
 }

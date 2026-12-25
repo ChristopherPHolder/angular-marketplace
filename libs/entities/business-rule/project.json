@@ -4,22 +4,5 @@
   "sourceRoot": "libs/entities/business-rule",
   "prefix": "entity",
   "projectType": "library",
-  "tags": ["layer:entities", "type:domain"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/entities/business-rule/ng-package.json",
-        "tsConfig": "libs/entities/business-rule/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/entities/business-rule/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:entities", "type:domain"]
 }

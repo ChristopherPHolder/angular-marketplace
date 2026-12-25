@@ -1,6 +1,7 @@
 /** `<area>/<domain>/testing`: everything a test of the domain's pages and widgets needs around it. */
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { originOf } from '../../libraries/origin.mjs';
 import { pascal } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf } from './domain.mjs';
@@ -17,11 +18,10 @@ const libs = fileURLToPath(new URL('../../../libs', import.meta.url));
 
 /** Whether somebody wrote a library of this domain by hand. */
 const hasCodeByHand = ({ path }) =>
-  globSync(`${libs}/${path}/{data-access,feature-*,widget-*}/README.md`).some(
-    (readme) =>
+  globSync(`${path}/{data-access,feature-*,widget-*}`, { cwd: libs }).some(
+    (part) =>
       // Every shell is by hand, and asks for nothing.
-      !readme.includes('/feature-shell/') &&
-      !readFileSync(readme, 'utf8').includes('origin:generated'),
+      !part.endsWith('/feature-shell') && originOf(part) === 'handwritten',
   );
 
 /**
@@ -32,12 +32,7 @@ function canAskStore({ path, storeName }) {
   const { code } = symbolsOf(`${path}/data-access`);
   const store = code.split(`class ${storeName}`)[1];
   if (!store || !/^  list\(/m.test(store)) return false;
-  const readme = `${libs}/${path}/data-access/README.md`;
-  if (
-    !existsSync(readme) ||
-    readFileSync(readme, 'utf8').includes('origin:generated')
-  )
-    return true;
+  if (originOf(`${path}/data-access`) !== 'handwritten') return true;
   return !globSync(`${libs}/${path}/data-access/src/**/*.spec.ts`).some(
     (file) => readFileSync(file, 'utf8').includes(`${path}/testing'`),
   );

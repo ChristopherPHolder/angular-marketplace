@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/field-service/installation-jobs/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Send someone to install, fix or set up (installation jobs). The routes.
-- [feature-installations](feature-installations/README.md): Send someone to install, fix or set up (installation jobs). The "installations" page.
-- [feature-installation-job](feature-installation-job/README.md): Send someone to install, fix or set up (installation jobs). The "installation job" page.
-- [feature-plan-an-installation](feature-plan-an-installation/README.md): Send someone to install, fix or set up (installation jobs). The "plan an installation" page.
-- [feature-first-time-fix-rate](feature-first-time-fix-rate/README.md): Send someone to install, fix or set up (installation jobs). The "first time fix rate" page.
-- [feature-sign-off-an-installation](feature-sign-off-an-installation/README.md): Send someone to install, fix or set up (installation jobs). The "sign off an installation" page.
-- [data-access](data-access/README.md): Send someone to install, fix or set up (installation jobs). Loads, keeps and changes it.
-- [testing](testing/README.md): Send someone to install, fix or set up (installation jobs). Fakes and sample data for tests.
+- `feature-shell`: Send someone to install, fix or set up (installation jobs). The routes.
+- `feature-installations`: Send someone to install, fix or set up (installation jobs). The "installations" page.
+- `feature-installation-job`: Send someone to install, fix or set up (installation jobs). The "installation job" page.
+- `feature-plan-an-installation`: Send someone to install, fix or set up (installation jobs). The "plan an installation" page.
+- `feature-first-time-fix-rate`: Send someone to install, fix or set up (installation jobs). The "first time fix rate" page.
+- `feature-sign-off-an-installation`: Send someone to install, fix or set up (installation jobs). The "sign off an installation" page.
+- `data-access`: Send someone to install, fix or set up (installation jobs). Loads, keeps and changes it.

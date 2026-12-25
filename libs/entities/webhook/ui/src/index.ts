@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/webhook-activity/webhook-activity';
 export * from './lib/webhook-board/webhook-board';
 export * from './lib/webhook-breakdown/webhook-breakdown';

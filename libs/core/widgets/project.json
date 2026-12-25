@@ -6,22 +6,6 @@
   "projectType": "library",
   "tags": ["layer:core", "type:domain", "mechanism:widgets"],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/core/widgets/ng-package.json",
-        "tsConfig": "libs/core/widgets/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/core/widgets/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
-    "test": {},
-    "test-legacy": {}
+    "test": {}
   }
 }

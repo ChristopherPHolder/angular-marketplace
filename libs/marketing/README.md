@@ -2,92 +2,79 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/marketing/plan/feature-shell`.
 
-- [plan/feature-shell](plan/feature-shell/README.md): Win customers and bring them back (plan). The routes.
-- [plan/feature-marketing-calendar](plan/feature-marketing-calendar/README.md): Win customers and bring them back (plan). The "marketing calendar" page.
-- [plan/feature-marketing-budget](plan/feature-marketing-budget/README.md): Win customers and bring them back (plan). The "marketing budget" page.
-- [plan/data-access](plan/data-access/README.md): Win customers and bring them back (plan). Loads, keeps and changes it.
-- [plan/testing](plan/testing/README.md): Win customers and bring them back (plan). Fakes and sample data for tests.
-- [campaigns/feature-shell](campaigns/feature-shell/README.md): Win customers and bring them back (campaigns). The routes.
-- [campaigns/feature-campaigns](campaigns/feature-campaigns/README.md): Win customers and bring them back (campaigns). The "campaigns" page.
-- [campaigns/feature-campaign](campaigns/feature-campaign/README.md): Win customers and bring them back (campaigns). The "campaign" page.
-- [campaigns/feature-campaign-planner](campaigns/feature-campaign-planner/README.md): Win customers and bring them back (campaigns). The "campaign planner" page.
-- [campaigns/data-access](campaigns/data-access/README.md): Win customers and bring them back (campaigns). Loads, keeps and changes it.
-- [campaigns/testing](campaigns/testing/README.md): Win customers and bring them back (campaigns). Fakes and sample data for tests.
-- [landing-pages/feature-shell](landing-pages/feature-shell/README.md): Win customers and bring them back (landing pages). The routes.
-- [landing-pages/feature-landing-pages](landing-pages/feature-landing-pages/README.md): Win customers and bring them back (landing pages). The "landing pages" page.
-- [landing-pages/feature-landing-page](landing-pages/feature-landing-page/README.md): Win customers and bring them back (landing pages). The "landing page" page.
-- [landing-pages/feature-landing-page-editor](landing-pages/feature-landing-page-editor/README.md): Win customers and bring them back (landing pages). The "landing page editor" page.
-- [landing-pages/data-access](landing-pages/data-access/README.md): Win customers and bring them back (landing pages). Loads, keeps and changes it.
-- [landing-pages/testing](landing-pages/testing/README.md): Win customers and bring them back (landing pages). Fakes and sample data for tests.
-- [newsletters/feature-shell](newsletters/feature-shell/README.md): Win customers and bring them back (newsletters). The routes.
-- [newsletters/feature-newsletters](newsletters/feature-newsletters/README.md): Win customers and bring them back (newsletters). The "newsletters" page.
-- [newsletters/feature-newsletter](newsletters/feature-newsletter/README.md): Win customers and bring them back (newsletters). The "newsletter" page.
-- [newsletters/feature-write-a-newsletter](newsletters/feature-write-a-newsletter/README.md): Win customers and bring them back (newsletters). The "write a newsletter" page.
-- [newsletters/data-access](newsletters/data-access/README.md): Win customers and bring them back (newsletters). Loads, keeps and changes it.
-- [newsletters/testing](newsletters/testing/README.md): Win customers and bring them back (newsletters). Fakes and sample data for tests.
-- [customer-journeys/feature-shell](customer-journeys/feature-shell/README.md): Win customers and bring them back (customer journeys). The routes.
-- [customer-journeys/feature-customer-journeys](customer-journeys/feature-customer-journeys/README.md): Win customers and bring them back (customer journeys). The "customer journeys" page.
-- [customer-journeys/feature-journey-canvas](customer-journeys/feature-journey-canvas/README.md): Win customers and bring them back (customer journeys). The "journey canvas" page.
-- [customer-journeys/feature-journey-result](customer-journeys/feature-journey-result/README.md): Win customers and bring them back (customer journeys). The "journey result" page.
-- [customer-journeys/data-access](customer-journeys/data-access/README.md): Win customers and bring them back (customer journeys). Loads, keeps and changes it.
-- [customer-journeys/testing](customer-journeys/testing/README.md): Win customers and bring them back (customer journeys). Fakes and sample data for tests.
-- [coupons/feature-shell](coupons/feature-shell/README.md): Win customers and bring them back (coupons). The routes.
-- [coupons/feature-coupon-codes](coupons/feature-coupon-codes/README.md): Win customers and bring them back (coupons). The "coupon codes" page.
-- [coupons/feature-coupon](coupons/feature-coupon/README.md): Win customers and bring them back (coupons). The "coupon" page.
-- [coupons/feature-create-coupons](coupons/feature-create-coupons/README.md): Win customers and bring them back (coupons). The "create coupons" page.
-- [coupons/data-access](coupons/data-access/README.md): Win customers and bring them back (coupons). Loads, keeps and changes it.
-- [coupons/testing](coupons/testing/README.md): Win customers and bring them back (coupons). Fakes and sample data for tests.
-- [contests/feature-shell](contests/feature-shell/README.md): Win customers and bring them back (contests). The routes.
-- [contests/feature-contests](contests/feature-contests/README.md): Win customers and bring them back (contests). The "contests" page.
-- [contests/feature-contest](contests/feature-contest/README.md): Win customers and bring them back (contests). The "contest" page.
-- [contests/feature-set-up-a-contest](contests/feature-set-up-a-contest/README.md): Win customers and bring them back (contests). The "set up a contest" page.
-- [contests/feature-take-part](contests/feature-take-part/README.md): Win customers and bring them back (contests). The "take part" page.
-- [contests/widget-running-contest](contests/widget-running-contest/README.md): Win customers and bring them back (contests). The "running contest" widget.
-- [contests/data-access](contests/data-access/README.md): Win customers and bring them back (contests). Loads, keeps and changes it.
-- [contests/testing](contests/testing/README.md): Win customers and bring them back (contests). Fakes and sample data for tests.
-- [launches/feature-shell](launches/feature-shell/README.md): Win customers and bring them back (launches). The routes.
-- [launches/feature-product-launches](launches/feature-product-launches/README.md): Win customers and bring them back (launches). The "product launches" page.
-- [launches/feature-launch-room](launches/feature-launch-room/README.md): Win customers and bring them back (launches). The "launch room" page.
-- [launches/feature-plan-a-launch](launches/feature-plan-a-launch/README.md): Win customers and bring them back (launches). The "plan a launch" page.
-- [launches/widget-launch-countdown](launches/widget-launch-countdown/README.md): Win customers and bring them back (launches). The "launch countdown" widget.
-- [launches/data-access](launches/data-access/README.md): Win customers and bring them back (launches). Loads, keeps and changes it.
-- [launches/testing](launches/testing/README.md): Win customers and bring them back (launches). Fakes and sample data for tests.
-- [partners/feature-shell](partners/feature-shell/README.md): Win customers and bring them back (partners). The routes.
-- [partners/feature-partner-program](partners/feature-partner-program/README.md): Win customers and bring them back (partners). The "partner program" page.
-- [partners/feature-partners](partners/feature-partners/README.md): Win customers and bring them back (partners). The "partners" page.
-- [partners/feature-partner](partners/feature-partner/README.md): Win customers and bring them back (partners). The "partner" page.
-- [partners/feature-become-a-partner](partners/feature-become-a-partner/README.md): Win customers and bring them back (partners). The "become a partner" page.
-- [partners/widget-partner-link](partners/widget-partner-link/README.md): Win customers and bring them back (partners). The "partner link" widget.
-- [partners/data-access](partners/data-access/README.md): Win customers and bring them back (partners). Loads, keeps and changes it.
-- [partners/testing](partners/testing/README.md): Win customers and bring them back (partners). Fakes and sample data for tests.
-- [creators/feature-shell](creators/feature-shell/README.md): Win customers and bring them back (creators). The routes.
-- [creators/feature-creators](creators/feature-creators/README.md): Win customers and bring them back (creators). The "creators" page.
-- [creators/feature-creator](creators/feature-creator/README.md): Win customers and bring them back (creators). The "creator" page.
-- [creators/feature-creator-brief](creators/feature-creator-brief/README.md): Win customers and bring them back (creators). The "creator brief" page.
-- [creators/data-access](creators/data-access/README.md): Win customers and bring them back (creators). Loads, keeps and changes it.
-- [creators/testing](creators/testing/README.md): Win customers and bring them back (creators). Fakes and sample data for tests.
-- [recommendations/feature-shell](recommendations/feature-shell/README.md): Win customers and bring them back (recommendations). The routes.
-- [recommendations/feature-recommendation-rules](recommendations/feature-recommendation-rules/README.md): Win customers and bring them back (recommendations). The "recommendation rules" page.
-- [recommendations/feature-recommendation-editor](recommendations/feature-recommendation-editor/README.md): Win customers and bring them back (recommendations). The "recommendation editor" page.
-- [recommendations/data-access](recommendations/data-access/README.md): Win customers and bring them back (recommendations). Loads, keeps and changes it.
-- [recommendations/testing](recommendations/testing/README.md): Win customers and bring them back (recommendations). Fakes and sample data for tests.
-- [spin-and-win/feature-shell](spin-and-win/feature-shell/README.md): Win customers and bring them back (spin and win). The routes.
-- [spin-and-win/feature-games](spin-and-win/feature-games/README.md): Win customers and bring them back (spin and win). The "games" page.
-- [spin-and-win/feature-game-editor](spin-and-win/feature-game-editor/README.md): Win customers and bring them back (spin and win). The "game editor" page.
-- [spin-and-win/widget-wheel-of-offers](spin-and-win/widget-wheel-of-offers/README.md): Win customers and bring them back (spin and win). The "wheel of offers" widget.
-- [spin-and-win/widget-scratch-card](spin-and-win/widget-scratch-card/README.md): Win customers and bring them back (spin and win). The "scratch card" widget.
-- [spin-and-win/widget-advent-calendar](spin-and-win/widget-advent-calendar/README.md): Win customers and bring them back (spin and win). The "advent calendar" widget.
-- [spin-and-win/data-access](spin-and-win/data-access/README.md): Win customers and bring them back (spin and win). Loads, keeps and changes it.
-- [spin-and-win/testing](spin-and-win/testing/README.md): Win customers and bring them back (spin and win). Fakes and sample data for tests.
-- [price-comparison/feature-shell](price-comparison/feature-shell/README.md): Win customers and bring them back (price comparison). The routes.
-- [price-comparison/feature-product-feeds](price-comparison/feature-product-feeds/README.md): Win customers and bring them back (price comparison). The "product feeds" page.
-- [price-comparison/feature-feed-editor](price-comparison/feature-feed-editor/README.md): Win customers and bring them back (price comparison). The "feed editor" page.
-- [price-comparison/feature-feed-errors](price-comparison/feature-feed-errors/README.md): Win customers and bring them back (price comparison). The "feed errors" page.
-- [price-comparison/data-access](price-comparison/data-access/README.md): Win customers and bring them back (price comparison). Loads, keeps and changes it.
-- [price-comparison/testing](price-comparison/testing/README.md): Win customers and bring them back (price comparison). Fakes and sample data for tests.
-- [brand-kit/feature-shell](brand-kit/feature-shell/README.md): Win customers and bring them back (brand kit). The routes.
-- [brand-kit/feature-brand-kit](brand-kit/feature-brand-kit/README.md): Win customers and bring them back (brand kit). The "brand kit" page.
-- [brand-kit/feature-brand-guidelines](brand-kit/feature-brand-guidelines/README.md): Win customers and bring them back (brand kit). The "brand guidelines" page.
-- [brand-kit/data-access](brand-kit/data-access/README.md): Win customers and bring them back (brand kit). Loads, keeps and changes it.
-- [brand-kit/testing](brand-kit/testing/README.md): Win customers and bring them back (brand kit). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `plan/feature-shell`: Win customers and bring them back (plan). The routes.
+- `plan/feature-marketing-calendar`: Win customers and bring them back (plan). The "marketing calendar" page.
+- `plan/feature-marketing-budget`: Win customers and bring them back (plan). The "marketing budget" page.
+- `plan/data-access`: Win customers and bring them back (plan). Loads, keeps and changes it.
+- `campaigns/feature-shell`: Win customers and bring them back (campaigns). The routes.
+- `campaigns/feature-campaigns`: Win customers and bring them back (campaigns). The "campaigns" page.
+- `campaigns/feature-campaign`: Win customers and bring them back (campaigns). The "campaign" page.
+- `campaigns/feature-campaign-planner`: Win customers and bring them back (campaigns). The "campaign planner" page.
+- `campaigns/data-access`: Win customers and bring them back (campaigns). Loads, keeps and changes it.
+- `landing-pages/feature-shell`: Win customers and bring them back (landing pages). The routes.
+- `landing-pages/feature-landing-pages`: Win customers and bring them back (landing pages). The "landing pages" page.
+- `landing-pages/feature-landing-page`: Win customers and bring them back (landing pages). The "landing page" page.
+- `landing-pages/feature-landing-page-editor`: Win customers and bring them back (landing pages). The "landing page editor" page.
+- `landing-pages/data-access`: Win customers and bring them back (landing pages). Loads, keeps and changes it.
+- `newsletters/feature-shell`: Win customers and bring them back (newsletters). The routes.
+- `newsletters/feature-newsletters`: Win customers and bring them back (newsletters). The "newsletters" page.
+- `newsletters/feature-newsletter`: Win customers and bring them back (newsletters). The "newsletter" page.
+- `newsletters/feature-write-a-newsletter`: Win customers and bring them back (newsletters). The "write a newsletter" page.
+- `newsletters/data-access`: Win customers and bring them back (newsletters). Loads, keeps and changes it.
+- `customer-journeys/feature-shell`: Win customers and bring them back (customer journeys). The routes.
+- `customer-journeys/feature-customer-journeys`: Win customers and bring them back (customer journeys). The "customer journeys" page.
+- `customer-journeys/feature-journey-canvas`: Win customers and bring them back (customer journeys). The "journey canvas" page.
+- `customer-journeys/feature-journey-result`: Win customers and bring them back (customer journeys). The "journey result" page.
+- `customer-journeys/data-access`: Win customers and bring them back (customer journeys). Loads, keeps and changes it.
+- `coupons/feature-shell`: Win customers and bring them back (coupons). The routes.
+- `coupons/feature-coupon-codes`: Win customers and bring them back (coupons). The "coupon codes" page.
+- `coupons/feature-coupon`: Win customers and bring them back (coupons). The "coupon" page.
+- `coupons/feature-create-coupons`: Win customers and bring them back (coupons). The "create coupons" page.
+- `coupons/data-access`: Win customers and bring them back (coupons). Loads, keeps and changes it.
+- `contests/feature-shell`: Win customers and bring them back (contests). The routes.
+- `contests/feature-contests`: Win customers and bring them back (contests). The "contests" page.
+- `contests/feature-contest`: Win customers and bring them back (contests). The "contest" page.
+- `contests/feature-set-up-a-contest`: Win customers and bring them back (contests). The "set up a contest" page.
+- `contests/feature-take-part`: Win customers and bring them back (contests). The "take part" page.
+- `contests/widget-running-contest`: Win customers and bring them back (contests). The "running contest" widget.
+- `contests/data-access`: Win customers and bring them back (contests). Loads, keeps and changes it.
+- `launches/feature-shell`: Win customers and bring them back (launches). The routes.
+- `launches/feature-product-launches`: Win customers and bring them back (launches). The "product launches" page.
+- `launches/feature-launch-room`: Win customers and bring them back (launches). The "launch room" page.
+- `launches/feature-plan-a-launch`: Win customers and bring them back (launches). The "plan a launch" page.
+- `launches/widget-launch-countdown`: Win customers and bring them back (launches). The "launch countdown" widget.
+- `launches/data-access`: Win customers and bring them back (launches). Loads, keeps and changes it.
+- `partners/feature-shell`: Win customers and bring them back (partners). The routes.
+- `partners/feature-partner-program`: Win customers and bring them back (partners). The "partner program" page.
+- `partners/feature-partners`: Win customers and bring them back (partners). The "partners" page.
+- `partners/feature-partner`: Win customers and bring them back (partners). The "partner" page.
+- `partners/feature-become-a-partner`: Win customers and bring them back (partners). The "become a partner" page.
+- `partners/widget-partner-link`: Win customers and bring them back (partners). The "partner link" widget.
+- `partners/data-access`: Win customers and bring them back (partners). Loads, keeps and changes it.
+- `creators/feature-shell`: Win customers and bring them back (creators). The routes.
+- `creators/feature-creators`: Win customers and bring them back (creators). The "creators" page.
+- `creators/feature-creator`: Win customers and bring them back (creators). The "creator" page.
+- `creators/feature-creator-brief`: Win customers and bring them back (creators). The "creator brief" page.
+- `creators/data-access`: Win customers and bring them back (creators). Loads, keeps and changes it.
+- `recommendations/feature-shell`: Win customers and bring them back (recommendations). The routes.
+- `recommendations/feature-recommendation-rules`: Win customers and bring them back (recommendations). The "recommendation rules" page.
+- `recommendations/feature-recommendation-editor`: Win customers and bring them back (recommendations). The "recommendation editor" page.
+- `recommendations/data-access`: Win customers and bring them back (recommendations). Loads, keeps and changes it.
+- `spin-and-win/feature-shell`: Win customers and bring them back (spin and win). The routes.
+- `spin-and-win/feature-games`: Win customers and bring them back (spin and win). The "games" page.
+- `spin-and-win/feature-game-editor`: Win customers and bring them back (spin and win). The "game editor" page.
+- `spin-and-win/widget-wheel-of-offers`: Win customers and bring them back (spin and win). The "wheel of offers" widget.
+- `spin-and-win/widget-scratch-card`: Win customers and bring them back (spin and win). The "scratch card" widget.
+- `spin-and-win/widget-advent-calendar`: Win customers and bring them back (spin and win). The "advent calendar" widget.
+- `spin-and-win/data-access`: Win customers and bring them back (spin and win). Loads, keeps and changes it.
+- `spin-and-win/testing`: Win customers and bring them back (spin and win). Fakes and sample data for tests.
+- `price-comparison/feature-shell`: Win customers and bring them back (price comparison). The routes.
+- `price-comparison/feature-product-feeds`: Win customers and bring them back (price comparison). The "product feeds" page.
+- `price-comparison/feature-feed-editor`: Win customers and bring them back (price comparison). The "feed editor" page.
+- `price-comparison/feature-feed-errors`: Win customers and bring them back (price comparison). The "feed errors" page.
+- `price-comparison/data-access`: Win customers and bring them back (price comparison). Loads, keeps and changes it.
+- `brand-kit/feature-shell`: Win customers and bring them back (brand kit). The routes.
+- `brand-kit/feature-brand-kit`: Win customers and bring them back (brand kit). The "brand kit" page.
+- `brand-kit/feature-brand-guidelines`: Win customers and bring them back (brand kit). The "brand guidelines" page.
+- `brand-kit/data-access`: Win customers and bring them back (brand kit). Loads, keeps and changes it.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

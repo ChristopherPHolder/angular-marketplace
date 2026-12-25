@@ -4,22 +4,5 @@
   "sourceRoot": "libs/shipping-desk/registration/src",
   "prefix": "shipping-desk",
   "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:shipping-desk"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/shipping-desk/registration/ng-package.json",
-        "tsConfig": "libs/shipping-desk/registration/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/shipping-desk/registration/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:registration", "scope:shipping-desk"]
 }

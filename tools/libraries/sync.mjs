@@ -21,14 +21,10 @@ import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { purposeOf } from '../map/purpose.mjs';
 import { map, packageOf, planLibraries } from '../map/libraries.mjs';
-import {
-  VERSION,
-  configFiles,
-  importPathOf,
-  partFiles,
-} from './config-files.mjs';
+import { configFiles, importPathOf } from './config-files.mjs';
 import { readAhead, remember, textOf } from './files.mjs';
 import { findImports } from './imports.mjs';
+import { originOf } from './origin.mjs';
 import { REGISTRY_FOLDERS, registryFiles } from './registry.mjs';
 import { MAY_USE } from './type-rules.mjs';
 
@@ -42,7 +38,6 @@ const wanted = isMain ? args.filter((arg) => !arg.startsWith('--')) : [];
 await readAhead(join(root, 'libs'));
 
 const plan = planLibraries();
-const packages = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const prettier = await resolveConfig(join(root, 'package.json'));
 const outOfStep = [];
 const imported = new Map();
@@ -62,7 +57,7 @@ const paths = [...plan.keys()].filter(
 for (const path of paths) {
   const library = plan.get(path);
   const folder = join(root, 'libs', path);
-  const generated = isGenerated(folder);
+  const generated = originOf(path) === 'generated';
   const imports = findImports(join(folder, 'src'));
   imported.set(path, imports);
 
@@ -94,16 +89,11 @@ for (const path of paths) {
   const name = packageOf(path);
   const isPart = name !== path;
   if (isPart) partsOf.set(name, [...(partsOf.get(name) ?? []), path]);
-  const files = isPart
-    ? partFiles(path, { generated, purpose: purposeOf(path) })
-    : configFiles(library, {
-        dependencies: dependenciesOf(path, imports.published),
-        generated,
-        tested: imports.tested,
-        purpose: purposeOf(path),
-      });
-  for (const [file, content] of Object.entries(files)) {
-    await write(join(folder, file), content);
+  if (!isPart) {
+    await writeAround(library, {
+      tested: imports.tested,
+      purpose: purposeOf(path),
+    });
   }
   if (!checkOnly && !existsSync(join(folder, 'src/index.ts'))) {
     mkdirSync(join(folder, 'src'), { recursive: true });
@@ -212,31 +202,10 @@ function isForTests(path) {
   return path.endsWith('/testing');
 }
 
-/** Generated code says so in its README. Taking that line away makes it yours. */
-function isGenerated(folder) {
-  const file = join(folder, 'README.md');
-  return textOf(file)?.includes('origin:generated') ?? false;
-}
-
-/** The packages that code imports, with their versions. Never its own. */
-function dependenciesOf(path, names) {
-  const packages = [...names].map((name) =>
-    name.startsWith('@marketplace/')
-      ? importPathOf(packageOf(name.slice('@marketplace/'.length)))
-      : name,
-  );
-  return Object.fromEntries(
-    [...new Set(packages)]
-      .filter((name) => name !== importPathOf(path))
-      .sort()
-      .map((name) => [name, versionOf(name)]),
-  );
-}
-
 /** Takes away the project files of what is a part now, and what is around nothing. */
 function tidyUp() {
   const projects = new Set([...plan.keys()].map(packageOf));
-  for (const file of globSync('libs/**/{project,ng-package}.json', {
+  for (const file of globSync('libs/**/project.json', {
     cwd: root,
     exclude: ['**/node_modules'],
   })) {
@@ -247,16 +216,9 @@ function tidyUp() {
     // What isn't in the plan at all may be on its way in, or a mistake to look at.
     if (!isPart && ![...plan.keys()].some((one) => one.startsWith(`${path}/`)))
       continue;
-    const leftovers = [
-      'eslint.config.mjs',
-      'package.json',
-      'project.json',
-      'tsconfig.json',
-      'tsconfig.lib.json',
-      'tsconfig.lib.prod.json',
-      'tsconfig.spec.json',
-      ...(isPart ? [] : ['README.md', 'ng-package.json', 'src/index.ts']),
-    ].filter((name) => existsSync(join(root, folder, name)));
+    const leftovers = ['README.md', 'project.json', 'tsconfig.json'].filter(
+      (name) => existsSync(join(root, folder, name)),
+    );
     if (checkOnly) outOfStep.push(...leftovers.map((one) => join(folder, one)));
     else for (const one of leftovers) rmSync(join(root, folder, one));
   }
@@ -265,36 +227,25 @@ function tidyUp() {
 /** One library around the parts in a folder. */
 async function writePackage(name, parts) {
   const types = new Set(parts.map((path) => plan.get(path).type));
-  const inside = parts.map((path) => imported.get(path));
-  const files = configFiles(
+  await writeAround(
     {
       path: name,
       layer: plan.get(parts[0]).layer,
       type: types.size > 1 ? 'domain' : [...types][0],
     },
     {
-      dependencies: dependenciesOf(
-        name,
-        inside.flatMap(({ published }) => [...published]),
-      ),
-      generated: false,
       hasParts: true,
-      tested: inside.some(({ tested }) => tested),
-      purpose: `One library with these parts. Import each by its own path, such as \`${importPathOf(parts[0])}\`.\n\n${parts.map((path) => `- [${path.slice(name.length + 1)}](${path.slice(name.length + 1)}/README.md): ${purposeOf(path)}`).join('\n')}`,
+      tested: parts.some((path) => imported.get(path).tested),
+      purpose: `One library with these parts. Import each by its own path, such as \`${importPathOf(parts[0])}\`.\n\n${parts.map((path) => `- \`${path.slice(name.length + 1)}\`: ${purposeOf(path)}`).join('\n')}`,
     },
   );
-  files['src/index.ts'] =
-    '// Every part has an entry point of its own.\nexport {};\n';
-  for (const [file, content] of Object.entries(files)) {
-    await write(join(root, 'libs', name, file), content);
-  }
 }
 
-function versionOf(name) {
-  if (name.startsWith('@marketplace/')) return VERSION;
-  const version = packages.dependencies[name] ?? packages.devDependencies[name];
-  if (!version) throw new Error(`${name} isn't in package.json`);
-  return version.replace(/^~(\d+\.\d+)\.\d+$/, '^$1.0');
+/** Everything around the code of a library. */
+async function writeAround(library, about) {
+  for (const [file, content] of Object.entries(configFiles(library, about))) {
+    await write(join(root, 'libs', library.path, file), content);
+  }
 }
 
 async function write(file, content) {

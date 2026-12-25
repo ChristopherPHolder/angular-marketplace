@@ -4,23 +4,18 @@
  *   npm run generate -- entities/ listing/details/   everything planned that starts like this
  *   npm run generate                                 again for all that were generated before
  *
- * It only touches libraries that don't exist yet or say `origin:generated` in their README.
+ * It only touches libraries that don't exist yet or say `origin:generated` in their `index.ts`.
  * The same plan always gives the same code. The texts in it are listed in `texts/`.
  *
  * Only the tests listed in `tests.json` are written. The others repeat one of those for
  * another library, and would only find the same mistake again. A generator that gives a
  * new kind of test needs one of them on the list.
  */
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
+import { MARKER, originOf } from '../libraries/origin.mjs';
 import { map, planLibraries } from '../map/libraries.mjs';
 import { writeFirstRows } from './first-rows.mjs';
 import { writeTexts } from './texts.mjs';
@@ -56,7 +51,7 @@ for (const library of plan.values()) {
   // `npm run libraries` writes what an area registers.
   if (library.type === 'registration') continue;
   const folder = join(root, 'libs', library.path);
-  const state = stateOf(folder);
+  const state = originOf(library.path);
   if (state === 'handwritten' || !(asked || state === 'generated')) continue;
 
   const [, module] = KINDS.find(([pattern]) => pattern.test(library.path));
@@ -77,11 +72,8 @@ for (const library of plan.values()) {
     }
     const file = join(folder, 'src', name);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, await tidy(file, code));
-  }
-  if (state === 'new') {
-    // `npm run libraries` fills in the rest and keeps the line.
-    writeFileSync(join(folder, 'README.md'), '<!-- origin:generated -->\n');
+    const marked = name === 'index.ts' ? `${MARKER}${code}` : code;
+    writeFileSync(file, await tidy(file, marked));
   }
   written++;
   touched.add(library.path.split('/')[0]);
@@ -99,15 +91,6 @@ await import('../libraries/sync.mjs');
 // After the registrations, which hold the texts of presets. What a source says is
 // data, not something to translate.
 writeTexts([...touched].filter((folder) => folder !== 'sources'));
-
-/** An empty `index.ts` from `npm run libraries` counts as new. */
-function stateOf(folder) {
-  const index = join(folder, 'src/index.ts');
-  if (!existsSync(index)) return 'new';
-  if (readFileSync(index, 'utf8').trim() === 'export {};') return 'new';
-  const readme = readFileSync(join(folder, 'README.md'), 'utf8');
-  return readme.includes('origin:generated') ? 'generated' : 'handwritten';
-}
 
 async function tidy(file, code) {
   try {

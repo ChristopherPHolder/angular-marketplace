@@ -1,5 +1,5 @@
 /** Writes the libraries of the areas: what a market shows, sells and runs. */
-import { existsSync, readFileSync } from 'node:fs';
+import { originOf } from '../../libraries/origin.mjs';
 import { map } from '../../map/libraries.mjs';
 import { pascal } from '../names.mjs';
 import { pageFiles } from './pages.mjs';
@@ -63,21 +63,12 @@ const AREAS = new RegExp(
   `^(${map.areas.map((area) => area.name).join('|')})/(?!basics/)`,
 );
 
-const root = new URL('../../../libs/', import.meta.url);
-/** What somebody wrote by hand is read from the disk: nothing here replaces it. */
-function isByHand(path) {
-  const index = new URL(`${path}/src/index.ts`, root);
-  const readme = new URL(`${path}/README.md`, root);
-  return (
-    existsSync(index) &&
-    readFileSync(index, 'utf8').trim() !== 'export {};' &&
-    !readFileSync(readme, 'utf8').includes('origin:generated')
-  );
-}
-
 // A page needs to know what its store is called before anybody wrote it down.
 readGeneratedWith((path) =>
-  current && AREAS.test(path) && current.plan.has(path) && !isByHand(path)
+  current &&
+  AREAS.test(path) &&
+  current.plan.has(path) &&
+  originOf(path) !== 'handwritten'
     ? write(path)
     : undefined,
 );

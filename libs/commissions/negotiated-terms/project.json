@@ -4,22 +4,5 @@
   "sourceRoot": "libs/commissions/negotiated-terms",
   "prefix": "commissions",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:commissions"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/commissions/negotiated-terms/ng-package.json",
-        "tsConfig": "libs/commissions/negotiated-terms/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/commissions/negotiated-terms/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:commissions"]
 }

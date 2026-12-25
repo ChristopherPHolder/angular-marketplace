@@ -6,22 +6,6 @@
   "projectType": "library",
   "tags": ["layer:core", "type:util", "mechanism:selling"],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/core/selling/ng-package.json",
-        "tsConfig": "libs/core/selling/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/core/selling/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
-    "test": {},
-    "test-legacy": {}
+    "test": {}
   }
 }

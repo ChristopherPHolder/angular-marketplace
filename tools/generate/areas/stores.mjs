@@ -1,6 +1,6 @@
 /** `<area>/<domain>/data-access`: the store, and what answers its actions. */
+import { originOf } from '../../libraries/origin.mjs';
 import { planLibraries } from '../../map/libraries.mjs';
-import { existsSync, readFileSync } from 'node:fs';
 import { camel, pascal, slug } from '../names.mjs';
 import { library, plain, spec } from './code.mjs';
 import { domainOf, sideOf } from './domain.mjs';
@@ -379,16 +379,8 @@ const canRefresh = (domain, used) => {
 };
 
 /** One written by hand may work in its own way. */
-const isHandWritten = (path) => {
-  const readme = new URL(
-    `../../../libs/${path}/data-access/README.md`,
-    import.meta.url,
-  );
-  return (
-    existsSync(readme) &&
-    !readFileSync(readme, 'utf8').includes('origin:generated')
-  );
-};
+const isHandWritten = (path) =>
+  originOf(`${path}/data-access`) === 'handwritten';
 
 export const constantOf = (name) =>
   slug(name).replaceAll('-', '_').toUpperCase();

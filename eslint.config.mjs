@@ -1,4 +1,6 @@
 import nx from '@nx/eslint-plugin';
+import { readdirSync } from 'node:fs';
+import { prefixOf } from './tools/libraries/config-files.mjs';
 import { MAY_USE } from './tools/libraries/type-rules.mjs';
 
 /** The parts of the business. `npm run map` checks this list against the plan. */
@@ -158,7 +160,7 @@ const depConstraints = [
   },
 ];
 
-const eslintConfig = [
+const rules = [
   ...nx.configs['flat/base'],
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
@@ -176,8 +178,9 @@ const eslintConfig = [
       '@nx/enforce-module-boundaries': [
         'error',
         {
-          enforceBuildableLibDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
+          // Parts of a library import each other by path. `npm run libraries` checks them.
+          allowCircularSelfDependency: true,
           banTransitiveDependencies: true,
           // A domain has parts that load later and parts that don't.
           checkDynamicDependenciesExceptions: ['.*'],
@@ -203,8 +206,8 @@ const eslintConfig = [
   },
 ];
 
-const selectors = (prefix) => ({
-  files: ['**/*.ts'],
+const selectors = (prefix, files) => ({
+  files,
   rules: {
     '@angular-eslint/directive-selector': [
       'error',
@@ -217,32 +220,38 @@ const selectors = (prefix) => ({
   },
 });
 
-/** Everything with Angular code in it. */
-export const angularConfig = (prefix) => [
+/** What the selectors of a folder of `libs/` start with. */
+const FOLDERS = readdirSync(new URL('libs', import.meta.url), {
+  withFileTypes: true,
+})
+  .filter((entry) => entry.isDirectory())
+  .map(({ name }) => selectors(prefixOf(name), [`libs/${name}/**/*.ts`]));
+
+export default [
   ...nx.configs['flat/angular'],
   ...nx.configs['flat/angular-template'],
-  ...eslintConfig,
-  selectors(prefix),
-];
-
-/** A library, which also has to say what it depends on. */
-export const libraryConfig = async (prefix) => [
-  ...angularConfig(prefix),
+  ...rules,
+  ...FOLDERS,
+  selectors('mkt', ['apps/**/*.ts']),
   {
-    files: ['**/*.json'],
+    // Sources and the server know secrets, so they may never reach the browser.
+    files: ['apps/marketplace/src/app/**/*.ts', 'apps/marketplace/src/main.ts'],
     rules: {
-      '@nx/dependency-checks': [
+      'no-restricted-imports': [
         'error',
         {
-          ignoredFiles: [
-            '{projectRoot}/eslint.config.mjs',
-            '{projectRoot}/**/*.spec.ts',
+          patterns: [
+            {
+              group: [
+                '@marketplace/sources/*',
+                '@marketplace/server/*',
+                '@marketplace/*/server',
+              ],
+              message: 'This runs on the server only. Ask our API instead.',
+            },
           ],
         },
       ],
     },
-    languageOptions: { parser: await import('jsonc-eslint-parser') },
   },
 ];
-
-export default eslintConfig;

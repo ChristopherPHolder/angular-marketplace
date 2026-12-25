@@ -4,22 +4,5 @@
   "sourceRoot": "libs/insurance/reserves",
   "prefix": "insurance",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:insurance"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/insurance/reserves/ng-package.json",
-        "tsConfig": "libs/insurance/reserves/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/insurance/reserves/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:insurance"]
 }

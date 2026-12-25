@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/grade-display/grade-display';
 export * from './lib/grade-card-label/grade-card-label';
 export * from './lib/grade-filter/grade-filter';

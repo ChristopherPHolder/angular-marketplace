@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/shift-activity/shift-activity';
 export * from './lib/shift-board/shift-board';
 export * from './lib/shift-breakdown/shift-breakdown';

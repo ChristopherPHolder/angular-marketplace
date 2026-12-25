@@ -4,22 +4,5 @@
   "sourceRoot": "libs/sustainability/low-impact-delivery",
   "prefix": "sustainability",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sustainability"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/sustainability/low-impact-delivery/ng-package.json",
-        "tsConfig": "libs/sustainability/low-impact-delivery/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/sustainability/low-impact-delivery/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:sustainability"]
 }

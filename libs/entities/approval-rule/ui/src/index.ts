@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/approval-rule-board/approval-rule-board';
 export * from './lib/approval-rule-breakdown/approval-rule-breakdown';
 export * from './lib/approval-rule-bulk/approval-rule-bulk';

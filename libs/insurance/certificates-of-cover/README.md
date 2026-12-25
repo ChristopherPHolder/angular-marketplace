@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/insurance/certificates-of-cover/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The routes.
-- [feature-cover-certificates](feature-cover-certificates/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificates" page.
-- [feature-cover-certificate](feature-cover-certificate/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificate" page.
-- [feature-issue-a-certificate](feature-issue-a-certificate/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "issue a certificate" page.
-- [feature-certificate-delivery](feature-certificate-delivery/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "certificate delivery" page.
-- [feature-reissue-certificates](feature-reissue-certificates/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). The "reissue certificates" page.
-- [data-access](data-access/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Loads, keeps and changes it.
-- [testing](testing/README.md): Cover goods and transactions and handle what goes wrong (certificates of cover). Fakes and sample data for tests.
+- `feature-shell`: Cover goods and transactions and handle what goes wrong (certificates of cover). The routes.
+- `feature-cover-certificates`: Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificates" page.
+- `feature-cover-certificate`: Cover goods and transactions and handle what goes wrong (certificates of cover). The "cover certificate" page.
+- `feature-issue-a-certificate`: Cover goods and transactions and handle what goes wrong (certificates of cover). The "issue a certificate" page.
+- `feature-certificate-delivery`: Cover goods and transactions and handle what goes wrong (certificates of cover). The "certificate delivery" page.
+- `feature-reissue-certificates`: Cover goods and transactions and handle what goes wrong (certificates of cover). The "reissue certificates" page.
+- `data-access`: Cover goods and transactions and handle what goes wrong (certificates of cover). Loads, keeps and changes it.

@@ -4,22 +4,5 @@
   "sourceRoot": "libs/organization/home",
   "prefix": "organization",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:organization"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/organization/home/ng-package.json",
-        "tsConfig": "libs/organization/home/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/organization/home/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:organization"]
 }

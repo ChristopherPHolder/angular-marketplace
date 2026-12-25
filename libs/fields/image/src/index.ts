@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/image-display/image-display';
 export * from './lib/image-card-label/image-card-label';
 export * from './lib/image-filter/image-filter';

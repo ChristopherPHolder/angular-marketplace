@@ -4,22 +4,5 @@
   "sourceRoot": "libs/warehouse",
   "prefix": "warehouse",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:warehouse"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/warehouse/ng-package.json",
-        "tsConfig": "libs/warehouse/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/warehouse/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:warehouse"]
 }

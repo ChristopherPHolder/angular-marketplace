@@ -4,22 +4,5 @@
   "sourceRoot": "libs/seller-success/academy",
   "prefix": "seller-success",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:seller-success"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/seller-success/academy/ng-package.json",
-        "tsConfig": "libs/seller-success/academy/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/seller-success/academy/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:seller-success"]
 }

@@ -2,8 +2,8 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/entities/release/model`.
 
-- [model](model/README.md): Release. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Release. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Release. Loads, keeps and changes it.
-- [ui](ui/README.md): Release. How it looks.
-- [testing](testing/README.md): Release. Fakes and sample data for tests.
+- `model`: Release. What it is: types and the rules that only need its own data.
+- `contract`: Release. What the app asks of whoever provides it.
+- `data-access`: Release. Loads, keeps and changes it.
+- `ui`: Release. How it looks.
+- `testing`: Release. Fakes and sample data for tests.

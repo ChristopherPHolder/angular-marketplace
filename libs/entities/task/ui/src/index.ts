@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/task-activity/task-activity';
 export * from './lib/task-board/task-board';
 export * from './lib/task-breakdown/task-breakdown';

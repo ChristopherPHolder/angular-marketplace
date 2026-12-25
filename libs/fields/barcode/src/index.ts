@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/barcode-display/barcode-display';
 export * from './lib/barcode-card-label/barcode-card-label';
 export * from './lib/barcode-filter/barcode-filter';

@@ -4,22 +4,5 @@
   "sourceRoot": "libs/content/social-posts",
   "prefix": "content",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:content"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/content/social-posts/ng-package.json",
-        "tsConfig": "libs/content/social-posts/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/content/social-posts/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:content"]
 }

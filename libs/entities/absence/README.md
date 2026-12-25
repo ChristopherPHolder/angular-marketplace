@@ -2,8 +2,8 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/entities/absence/model`.
 
-- [model](model/README.md): Absence. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Absence. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Absence. Loads, keeps and changes it.
-- [ui](ui/README.md): Absence. How it looks.
-- [testing](testing/README.md): Absence. Fakes and sample data for tests.
+- `model`: Absence. What it is: types and the rules that only need its own data.
+- `contract`: Absence. What the app asks of whoever provides it.
+- `data-access`: Absence. Loads, keeps and changes it.
+- `ui`: Absence. How it looks.
+- `testing`: Absence. Fakes and sample data for tests.

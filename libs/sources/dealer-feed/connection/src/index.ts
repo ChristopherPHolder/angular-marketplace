@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/create-dealer-feed-connection';
 export { DealerFeedAccount } from './lib/dealer-feed-account';
 export * from './lib/dealer-feed-records';

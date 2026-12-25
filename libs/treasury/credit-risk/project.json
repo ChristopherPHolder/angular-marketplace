@@ -4,22 +4,5 @@
   "sourceRoot": "libs/treasury/credit-risk",
   "prefix": "treasury",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:treasury"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/treasury/credit-risk/ng-package.json",
-        "tsConfig": "libs/treasury/credit-risk/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/treasury/credit-risk/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:treasury"]
 }

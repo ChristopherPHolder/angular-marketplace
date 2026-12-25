@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/projects/change-requests/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Plan work across teams and see it done (change requests). The routes.
-- [feature-project-changes](feature-project-changes/README.md): Plan work across teams and see it done (change requests). The "project changes" page.
-- [feature-project-change](feature-project-change/README.md): Plan work across teams and see it done (change requests). The "project change" page.
-- [feature-request-a-change](feature-request-a-change/README.md): Plan work across teams and see it done (change requests). The "request a change" page.
-- [feature-change-impact](feature-change-impact/README.md): Plan work across teams and see it done (change requests). The "change impact" page.
-- [feature-decide-on-a-change](feature-decide-on-a-change/README.md): Plan work across teams and see it done (change requests). The "decide on a change" page.
-- [data-access](data-access/README.md): Plan work across teams and see it done (change requests). Loads, keeps and changes it.
-- [testing](testing/README.md): Plan work across teams and see it done (change requests). Fakes and sample data for tests.
+- `feature-shell`: Plan work across teams and see it done (change requests). The routes.
+- `feature-project-changes`: Plan work across teams and see it done (change requests). The "project changes" page.
+- `feature-project-change`: Plan work across teams and see it done (change requests). The "project change" page.
+- `feature-request-a-change`: Plan work across teams and see it done (change requests). The "request a change" page.
+- `feature-change-impact`: Plan work across teams and see it done (change requests). The "change impact" page.
+- `feature-decide-on-a-change`: Plan work across teams and see it done (change requests). The "decide on a change" page.
+- `data-access`: Plan work across teams and see it done (change requests). Loads, keeps and changes it.

@@ -2,13 +2,12 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/seller-success/home/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Help sellers start well and stay in good standing (home). The routes.
-- [feature-seller-tasks](feature-seller-tasks/README.md): Help sellers start well and stay in good standing (home). The "seller tasks" page.
-- [feature-seller-task](feature-seller-task/README.md): Help sellers start well and stay in good standing (home). The "seller task" page.
-- [feature-ask-for-help-with-a-task](feature-ask-for-help-with-a-task/README.md): Help sellers start well and stay in good standing (home). The "ask for help with a task" page.
-- [feature-seller-today](feature-seller-today/README.md): Help sellers start well and stay in good standing (home). The "seller today" page.
-- [feature-set-selling-goals](feature-set-selling-goals/README.md): Help sellers start well and stay in good standing (home). The "set selling goals" page.
-- [widget-health-score](widget-health-score/README.md): Help sellers start well and stay in good standing (home). The "health score" widget.
-- [widget-policy-news](widget-policy-news/README.md): Help sellers start well and stay in good standing (home). The "policy news" widget.
-- [data-access](data-access/README.md): Help sellers start well and stay in good standing (home). Loads, keeps and changes it.
-- [testing](testing/README.md): Help sellers start well and stay in good standing (home). Fakes and sample data for tests.
+- `feature-shell`: Help sellers start well and stay in good standing (home). The routes.
+- `feature-seller-tasks`: Help sellers start well and stay in good standing (home). The "seller tasks" page.
+- `feature-seller-task`: Help sellers start well and stay in good standing (home). The "seller task" page.
+- `feature-ask-for-help-with-a-task`: Help sellers start well and stay in good standing (home). The "ask for help with a task" page.
+- `feature-seller-today`: Help sellers start well and stay in good standing (home). The "seller today" page.
+- `feature-set-selling-goals`: Help sellers start well and stay in good standing (home). The "set selling goals" page.
+- `widget-health-score`: Help sellers start well and stay in good standing (home). The "health score" widget.
+- `widget-policy-news`: Help sellers start well and stay in good standing (home). The "policy news" widget.
+- `data-access`: Help sellers start well and stay in good standing (home). Loads, keeps and changes it.

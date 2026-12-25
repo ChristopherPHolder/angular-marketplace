@@ -4,22 +4,5 @@
   "sourceRoot": "libs/rewards/registration/src",
   "prefix": "rewards",
   "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:rewards"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/rewards/registration/ng-package.json",
-        "tsConfig": "libs/rewards/registration/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/rewards/registration/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:registration", "scope:rewards"]
 }

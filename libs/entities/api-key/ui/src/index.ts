@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/api-key-activity/api-key-activity';
 export * from './lib/api-key-board/api-key-board';
 export * from './lib/api-key-breakdown/api-key-breakdown';

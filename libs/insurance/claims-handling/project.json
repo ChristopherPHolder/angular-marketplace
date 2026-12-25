@@ -4,22 +4,5 @@
   "sourceRoot": "libs/insurance/claims-handling",
   "prefix": "insurance",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:insurance"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/insurance/claims-handling/ng-package.json",
-        "tsConfig": "libs/insurance/claims-handling/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/insurance/claims-handling/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:insurance"]
 }

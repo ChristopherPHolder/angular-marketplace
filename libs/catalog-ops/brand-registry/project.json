@@ -4,22 +4,5 @@
   "sourceRoot": "libs/catalog-ops/brand-registry",
   "prefix": "catalog-ops",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:catalog-ops"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/catalog-ops/brand-registry/ng-package.json",
-        "tsConfig": "libs/catalog-ops/brand-registry/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/catalog-ops/brand-registry/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:catalog-ops"]
 }

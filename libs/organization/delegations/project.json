@@ -4,22 +4,5 @@
   "sourceRoot": "libs/organization/delegations",
   "prefix": "organization",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:organization"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/organization/delegations/ng-package.json",
-        "tsConfig": "libs/organization/delegations/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/organization/delegations/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:organization"]
 }

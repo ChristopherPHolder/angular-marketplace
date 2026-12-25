@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/time-entry';
 export * from './lib/time-entry-options';
 export * from './lib/time-entry-rules';

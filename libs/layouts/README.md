@@ -2,65 +2,65 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/layouts/frame/header-and-footer`.
 
-- [frame/header-and-footer](frame/header-and-footer/README.md): The "header and footer" frame, for phones and for desktops.
-- [frame/side-menu](frame/side-menu/README.md): The "side menu" frame, for phones and for desktops.
-- [frame/bottom-tabs](frame/bottom-tabs/README.md): The "bottom tabs" frame, for phones and for desktops.
-- [frame/split-screen](frame/split-screen/README.md): The "split screen" frame, for phones and for desktops.
-- [frame/dashboard](frame/dashboard/README.md): The "dashboard" frame, for phones and for desktops.
-- [frame/distraction-free](frame/distraction-free/README.md): The "distraction free" frame, for phones and for desktops.
-- [frame/immersive](frame/immersive/README.md): The "immersive" frame, for phones and for desktops.
-- [frame/magazine](frame/magazine/README.md): The "magazine" frame, for phones and for desktops.
-- [frame/embedded](frame/embedded/README.md): The "embedded" frame, for phones and for desktops.
-- [frame/kiosk](frame/kiosk/README.md): The "kiosk" frame, for phones and for desktops.
-- [landing/shop-window](landing/shop-window/README.md): The "shop window" page template (landing), for phones and for desktops.
-- [landing/magazine](landing/magazine/README.md): The "magazine" page template (landing), for phones and for desktops.
-- [landing/search-first](landing/search-first/README.md): The "search first" page template (landing), for phones and for desktops.
-- [landing/single-product](landing/single-product/README.md): The "single product" page template (landing), for phones and for desktops.
-- [landing/endless-feed](landing/endless-feed/README.md): The "endless feed" page template (landing), for phones and for desktops.
-- [landing/link-hub](landing/link-hub/README.md): The "link hub" page template (landing), for phones and for desktops.
-- [landing/story](landing/story/README.md): The "story" page template (landing), for phones and for desktops.
-- [results/filters-beside](results/filters-beside/README.md): The "filters beside" page template (results), for phones and for desktops.
-- [results/filters-on-top](results/filters-on-top/README.md): The "filters on top" page template (results), for phones and for desktops.
-- [results/split-map](results/split-map/README.md): The "split map" page template (results), for phones and for desktops.
-- [results/full-screen-feed](results/full-screen-feed/README.md): The "full screen feed" page template (results), for phones and for desktops.
-- [results/table](results/table/README.md): The "table" page template (results), for phones and for desktops.
-- [details/two-columns](details/two-columns/README.md): The "two columns" page template (details), for phones and for desktops.
-- [details/gallery-first](details/gallery-first/README.md): The "gallery first" page template (details), for phones and for desktops.
-- [details/sticky-summary](details/sticky-summary/README.md): The "sticky summary" page template (details), for phones and for desktops.
-- [details/long-story](details/long-story/README.md): The "long story" page template (details), for phones and for desktops.
-- [details/tabs](details/tabs/README.md): The "tabs" page template (details), for phones and for desktops.
-- [details/split-screen](details/split-screen/README.md): The "split screen" page template (details), for phones and for desktops.
-- [details/compact](details/compact/README.md): The "compact" page template (details), for phones and for desktops.
-- [checkout/one-page](checkout/one-page/README.md): The "one page" page template (checkout), for phones and for desktops.
-- [checkout/steps](checkout/steps/README.md): The "steps" page template (checkout), for phones and for desktops.
-- [checkout/accordion](checkout/accordion/README.md): The "accordion" page template (checkout), for phones and for desktops.
-- [checkout/side-sheet](checkout/side-sheet/README.md): The "side sheet" page template (checkout), for phones and for desktops.
-- [checkout/conversation](checkout/conversation/README.md): The "conversation" page template (checkout), for phones and for desktops.
-- [workspace/list-and-detail](workspace/list-and-detail/README.md): The "list and detail" page template (workspace), for phones and for desktops.
-- [workspace/dashboard-grid](workspace/dashboard-grid/README.md): The "dashboard grid" page template (workspace), for phones and for desktops.
-- [workspace/board](workspace/board/README.md): The "board" page template (workspace), for phones and for desktops.
-- [workspace/table](workspace/table/README.md): The "table" page template (workspace), for phones and for desktops.
-- [workspace/form-with-preview](workspace/form-with-preview/README.md): The "form with preview" page template (workspace), for phones and for desktops.
-- [personal/side-menu](personal/side-menu/README.md): The "side menu" page template (personal), for phones and for desktops.
-- [personal/tiles](personal/tiles/README.md): The "tiles" page template (personal), for phones and for desktops.
-- [personal/tabs](personal/tabs/README.md): The "tabs" page template (personal), for phones and for desktops.
-- [personal/timeline](personal/timeline/README.md): The "timeline" page template (personal), for phones and for desktops.
-- [arrangement/stack](arrangement/stack/README.md): The "stack" arrangement, for phones and for desktops.
-- [arrangement/columns](arrangement/columns/README.md): The "columns" arrangement, for phones and for desktops.
-- [arrangement/sidebar](arrangement/sidebar/README.md): The "sidebar" arrangement, for phones and for desktops.
-- [arrangement/even-grid](arrangement/even-grid/README.md): The "even grid" arrangement, for phones and for desktops.
-- [arrangement/masonry](arrangement/masonry/README.md): The "masonry" arrangement, for phones and for desktops.
-- [arrangement/bento](arrangement/bento/README.md): The "bento" arrangement, for phones and for desktops.
-- [arrangement/free-grid](arrangement/free-grid/README.md): The "free grid" arrangement, for phones and for desktops.
-- [arrangement/swiper](arrangement/swiper/README.md): The "swiper" arrangement, for phones and for desktops.
-- [arrangement/tabs](arrangement/tabs/README.md): The "tabs" arrangement, for phones and for desktops.
-- [arrangement/accordion](arrangement/accordion/README.md): The "accordion" arrangement, for phones and for desktops.
-- [arrangement/steps](arrangement/steps/README.md): The "steps" arrangement, for phones and for desktops.
-- [arrangement/overlap](arrangement/overlap/README.md): The "overlap" arrangement, for phones and for desktops.
-- [arrangement/sticky-pair](arrangement/sticky-pair/README.md): The "sticky pair" arrangement, for phones and for desktops.
-- [arrangement/scroll-scenes](arrangement/scroll-scenes/README.md): The "scroll scenes" arrangement, for phones and for desktops.
-- [arrangement/resizable-panes](arrangement/resizable-panes/README.md): The "resizable panes" arrangement, for phones and for desktops.
-- [arrangement/drawer](arrangement/drawer/README.md): The "drawer" arrangement, for phones and for desktops.
-- [arrangement/pop-up](arrangement/pop-up/README.md): The "pop up" arrangement, for phones and for desktops.
-- [arrangement/sticky-bar](arrangement/sticky-bar/README.md): The "sticky bar" arrangement, for phones and for desktops.
-- [registration](registration/README.md): Every layout there is, by the name a configuration uses. Written by `npm run libraries`.
+- `frame/header-and-footer`: The "header and footer" frame, for phones and for desktops.
+- `frame/side-menu`: The "side menu" frame, for phones and for desktops.
+- `frame/bottom-tabs`: The "bottom tabs" frame, for phones and for desktops.
+- `frame/split-screen`: The "split screen" frame, for phones and for desktops.
+- `frame/dashboard`: The "dashboard" frame, for phones and for desktops.
+- `frame/distraction-free`: The "distraction free" frame, for phones and for desktops.
+- `frame/immersive`: The "immersive" frame, for phones and for desktops.
+- `frame/magazine`: The "magazine" frame, for phones and for desktops.
+- `frame/embedded`: The "embedded" frame, for phones and for desktops.
+- `frame/kiosk`: The "kiosk" frame, for phones and for desktops.
+- `landing/shop-window`: The "shop window" page template (landing), for phones and for desktops.
+- `landing/magazine`: The "magazine" page template (landing), for phones and for desktops.
+- `landing/search-first`: The "search first" page template (landing), for phones and for desktops.
+- `landing/single-product`: The "single product" page template (landing), for phones and for desktops.
+- `landing/endless-feed`: The "endless feed" page template (landing), for phones and for desktops.
+- `landing/link-hub`: The "link hub" page template (landing), for phones and for desktops.
+- `landing/story`: The "story" page template (landing), for phones and for desktops.
+- `results/filters-beside`: The "filters beside" page template (results), for phones and for desktops.
+- `results/filters-on-top`: The "filters on top" page template (results), for phones and for desktops.
+- `results/split-map`: The "split map" page template (results), for phones and for desktops.
+- `results/full-screen-feed`: The "full screen feed" page template (results), for phones and for desktops.
+- `results/table`: The "table" page template (results), for phones and for desktops.
+- `details/two-columns`: The "two columns" page template (details), for phones and for desktops.
+- `details/gallery-first`: The "gallery first" page template (details), for phones and for desktops.
+- `details/sticky-summary`: The "sticky summary" page template (details), for phones and for desktops.
+- `details/long-story`: The "long story" page template (details), for phones and for desktops.
+- `details/tabs`: The "tabs" page template (details), for phones and for desktops.
+- `details/split-screen`: The "split screen" page template (details), for phones and for desktops.
+- `details/compact`: The "compact" page template (details), for phones and for desktops.
+- `checkout/one-page`: The "one page" page template (checkout), for phones and for desktops.
+- `checkout/steps`: The "steps" page template (checkout), for phones and for desktops.
+- `checkout/accordion`: The "accordion" page template (checkout), for phones and for desktops.
+- `checkout/side-sheet`: The "side sheet" page template (checkout), for phones and for desktops.
+- `checkout/conversation`: The "conversation" page template (checkout), for phones and for desktops.
+- `workspace/list-and-detail`: The "list and detail" page template (workspace), for phones and for desktops.
+- `workspace/dashboard-grid`: The "dashboard grid" page template (workspace), for phones and for desktops.
+- `workspace/board`: The "board" page template (workspace), for phones and for desktops.
+- `workspace/table`: The "table" page template (workspace), for phones and for desktops.
+- `workspace/form-with-preview`: The "form with preview" page template (workspace), for phones and for desktops.
+- `personal/side-menu`: The "side menu" page template (personal), for phones and for desktops.
+- `personal/tiles`: The "tiles" page template (personal), for phones and for desktops.
+- `personal/tabs`: The "tabs" page template (personal), for phones and for desktops.
+- `personal/timeline`: The "timeline" page template (personal), for phones and for desktops.
+- `arrangement/stack`: The "stack" arrangement, for phones and for desktops.
+- `arrangement/columns`: The "columns" arrangement, for phones and for desktops.
+- `arrangement/sidebar`: The "sidebar" arrangement, for phones and for desktops.
+- `arrangement/even-grid`: The "even grid" arrangement, for phones and for desktops.
+- `arrangement/masonry`: The "masonry" arrangement, for phones and for desktops.
+- `arrangement/bento`: The "bento" arrangement, for phones and for desktops.
+- `arrangement/free-grid`: The "free grid" arrangement, for phones and for desktops.
+- `arrangement/swiper`: The "swiper" arrangement, for phones and for desktops.
+- `arrangement/tabs`: The "tabs" arrangement, for phones and for desktops.
+- `arrangement/accordion`: The "accordion" arrangement, for phones and for desktops.
+- `arrangement/steps`: The "steps" arrangement, for phones and for desktops.
+- `arrangement/overlap`: The "overlap" arrangement, for phones and for desktops.
+- `arrangement/sticky-pair`: The "sticky pair" arrangement, for phones and for desktops.
+- `arrangement/scroll-scenes`: The "scroll scenes" arrangement, for phones and for desktops.
+- `arrangement/resizable-panes`: The "resizable panes" arrangement, for phones and for desktops.
+- `arrangement/drawer`: The "drawer" arrangement, for phones and for desktops.
+- `arrangement/pop-up`: The "pop up" arrangement, for phones and for desktops.
+- `arrangement/sticky-bar`: The "sticky bar" arrangement, for phones and for desktops.
+- `registration`: Every layout there is, by the name a configuration uses. Written by `npm run libraries`.

@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/helpdesk/agents/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Answer every question and keep the promise on time (agents). The routes.
-- [feature-support-agents](feature-support-agents/README.md): Answer every question and keep the promise on time (agents). The "support agents" page.
-- [feature-support-agent](feature-support-agent/README.md): Answer every question and keep the promise on time (agents). The "support agent" page.
-- [feature-invite-an-agent](feature-invite-an-agent/README.md): Answer every question and keep the promise on time (agents). The "invite an agent" page.
-- [feature-agent-workload](feature-agent-workload/README.md): Answer every question and keep the promise on time (agents). The "agent workload" page.
-- [feature-set-agent-skills](feature-set-agent-skills/README.md): Answer every question and keep the promise on time (agents). The "set agent skills" page.
-- [data-access](data-access/README.md): Answer every question and keep the promise on time (agents). Loads, keeps and changes it.
-- [testing](testing/README.md): Answer every question and keep the promise on time (agents). Fakes and sample data for tests.
+- `feature-shell`: Answer every question and keep the promise on time (agents). The routes.
+- `feature-support-agents`: Answer every question and keep the promise on time (agents). The "support agents" page.
+- `feature-support-agent`: Answer every question and keep the promise on time (agents). The "support agent" page.
+- `feature-invite-an-agent`: Answer every question and keep the promise on time (agents). The "invite an agent" page.
+- `feature-agent-workload`: Answer every question and keep the promise on time (agents). The "agent workload" page.
+- `feature-set-agent-skills`: Answer every question and keep the promise on time (agents). The "set agent skills" page.
+- `data-access`: Answer every question and keep the promise on time (agents). Loads, keeps and changes it.

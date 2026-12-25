@@ -4,22 +4,5 @@
   "sourceRoot": "libs/trust-safety/transparency",
   "prefix": "trust-safety",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:trust-safety"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/trust-safety/transparency/ng-package.json",
-        "tsConfig": "libs/trust-safety/transparency/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/trust-safety/transparency/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:trust-safety"]
 }

@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/workflow-activity/workflow-activity';
 export * from './lib/workflow-board/workflow-board';
 export * from './lib/workflow-breakdown/workflow-breakdown';

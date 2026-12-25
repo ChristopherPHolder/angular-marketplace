@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/dimensions-display/dimensions-display';
 export * from './lib/dimensions-card-label/dimensions-card-label';
 export * from './lib/dimensions-filter/dimensions-filter';

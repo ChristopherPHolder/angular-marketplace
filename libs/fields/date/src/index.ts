@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/date-display/date-display';
 export * from './lib/date-card-label/date-card-label';
 export * from './lib/date-filter/date-filter';

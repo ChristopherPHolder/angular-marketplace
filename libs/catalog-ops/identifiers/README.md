@@ -2,12 +2,11 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/catalog-ops/identifiers/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Get many products listed, matched and kept complete (identifiers). The routes.
-- [feature-product-identifiers](feature-product-identifiers/README.md): Get many products listed, matched and kept complete (identifiers). The "product identifiers" page.
-- [feature-identifier-record](feature-identifier-record/README.md): Get many products listed, matched and kept complete (identifiers). The "identifier record" page.
-- [feature-claim-an-identifier-range](feature-claim-an-identifier-range/README.md): Get many products listed, matched and kept complete (identifiers). The "claim an identifier range" page.
-- [feature-identifier-conflicts](feature-identifier-conflicts/README.md): Get many products listed, matched and kept complete (identifiers). The "identifier conflicts" page.
-- [feature-request-an-exemption](feature-request-an-exemption/README.md): Get many products listed, matched and kept complete (identifiers). The "request an exemption" page.
-- [widget-invalid-codes](widget-invalid-codes/README.md): Get many products listed, matched and kept complete (identifiers). The "invalid codes" widget.
-- [data-access](data-access/README.md): Get many products listed, matched and kept complete (identifiers). Loads, keeps and changes it.
-- [testing](testing/README.md): Get many products listed, matched and kept complete (identifiers). Fakes and sample data for tests.
+- `feature-shell`: Get many products listed, matched and kept complete (identifiers). The routes.
+- `feature-product-identifiers`: Get many products listed, matched and kept complete (identifiers). The "product identifiers" page.
+- `feature-identifier-record`: Get many products listed, matched and kept complete (identifiers). The "identifier record" page.
+- `feature-claim-an-identifier-range`: Get many products listed, matched and kept complete (identifiers). The "claim an identifier range" page.
+- `feature-identifier-conflicts`: Get many products listed, matched and kept complete (identifiers). The "identifier conflicts" page.
+- `feature-request-an-exemption`: Get many products listed, matched and kept complete (identifiers). The "request an exemption" page.
+- `widget-invalid-codes`: Get many products listed, matched and kept complete (identifiers). The "invalid codes" widget.
+- `data-access`: Get many products listed, matched and kept complete (identifiers). Loads, keeps and changes it.

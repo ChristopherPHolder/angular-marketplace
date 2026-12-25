@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/ledger-entry-activity/ledger-entry-activity';
 export * from './lib/ledger-entry-board/ledger-entry-board';
 export * from './lib/ledger-entry-breakdown/ledger-entry-breakdown';

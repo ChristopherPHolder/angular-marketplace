@@ -8,8 +8,9 @@
  * with the page, while a preset starts again in the browser.
  */
 import { execSync } from 'node:child_process';
-import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { originOf } from '../../libraries/origin.mjs';
 import { presetOf } from '../areas/widgets.mjs';
 import { slug } from '../names.mjs';
 
@@ -34,13 +35,7 @@ const pages = globSync(
 const isPlaced = (name) => new RegExp(`['"\`]${name}['"\`]`).test(pages);
 
 /** Somebody may have changed the code since. */
-const isByHand = (path) => {
-  const readme = `${root}libs/${path}/README.md`;
-  return (
-    existsSync(readme) &&
-    !readFileSync(readme, 'utf8').includes('origin:generated')
-  );
-};
+const isByHand = (path) => originOf(path) === 'handwritten';
 
 let count = 0;
 for (const area of map.areas) {

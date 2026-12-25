@@ -4,17 +4,12 @@
   "projectType": "application",
   "prefix": "mkt",
   "sourceRoot": "apps/marketplace/src",
-  "tags": [
-    "layer:app",
-    "type:app"
-  ],
+  "tags": ["layer:app", "type:app"],
   "targets": {
     "build": {
       "cache": true,
       "executor": "nx:run-commands",
-      "outputs": [
-        "{workspaceRoot}/dist/apps/marketplace"
-      ],
+      "outputs": ["{workspaceRoot}/dist/apps/marketplace"],
       "inputs": [
         "production",
         "^production",
@@ -43,18 +38,14 @@
     },
     "test": {},
     "test-ssr": {
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
         "command": "node --test apps/marketplace/ssr-tests/*.test.mjs"
       }
     },
     "test-browser": {
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
         "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
@@ -62,9 +53,7 @@
     },
     "serve-ssr": {
       "continuous": true,
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
         "command": "node dist/apps/marketplace/server/server.js"

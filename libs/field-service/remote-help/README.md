@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/field-service/remote-help/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Send someone to install, fix or set up (remote help). The routes.
-- [feature-remote-sessions](feature-remote-sessions/README.md): Send someone to install, fix or set up (remote help). The "remote sessions" page.
-- [feature-remote-session](feature-remote-session/README.md): Send someone to install, fix or set up (remote help). The "remote session" page.
-- [feature-start-a-remote-session](feature-start-a-remote-session/README.md): Send someone to install, fix or set up (remote help). The "start a remote session" page.
-- [feature-remote-fix-rate](feature-remote-fix-rate/README.md): Send someone to install, fix or set up (remote help). The "remote fix rate" page.
-- [feature-send-setup-instructions](feature-send-setup-instructions/README.md): Send someone to install, fix or set up (remote help). The "send setup instructions" page.
-- [data-access](data-access/README.md): Send someone to install, fix or set up (remote help). Loads, keeps and changes it.
-- [testing](testing/README.md): Send someone to install, fix or set up (remote help). Fakes and sample data for tests.
+- `feature-shell`: Send someone to install, fix or set up (remote help). The routes.
+- `feature-remote-sessions`: Send someone to install, fix or set up (remote help). The "remote sessions" page.
+- `feature-remote-session`: Send someone to install, fix or set up (remote help). The "remote session" page.
+- `feature-start-a-remote-session`: Send someone to install, fix or set up (remote help). The "start a remote session" page.
+- `feature-remote-fix-rate`: Send someone to install, fix or set up (remote help). The "remote fix rate" page.
+- `feature-send-setup-instructions`: Send someone to install, fix or set up (remote help). The "send setup instructions" page.
+- `data-access`: Send someone to install, fix or set up (remote help). Loads, keeps and changes it.

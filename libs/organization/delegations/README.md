@@ -2,12 +2,11 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/organization/delegations/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Run a buying company and its people (delegations). The routes.
-- [feature-delegations](feature-delegations/README.md): Run a buying company and its people (delegations). The "delegations" page.
-- [feature-delegation](feature-delegation/README.md): Run a buying company and its people (delegations). The "delegation" page.
-- [feature-hand-over-approvals](feature-hand-over-approvals/README.md): Run a buying company and its people (delegations). The "hand over approvals" page.
-- [feature-delegation-calendar](feature-delegation-calendar/README.md): Run a buying company and its people (delegations). The "delegation calendar" page.
-- [feature-end-a-delegation](feature-end-a-delegation/README.md): Run a buying company and its people (delegations). The "end a delegation" page.
-- [widget-my-delegation](widget-my-delegation/README.md): Run a buying company and its people (delegations). The "my delegation" widget.
-- [data-access](data-access/README.md): Run a buying company and its people (delegations). Loads, keeps and changes it.
-- [testing](testing/README.md): Run a buying company and its people (delegations). Fakes and sample data for tests.
+- `feature-shell`: Run a buying company and its people (delegations). The routes.
+- `feature-delegations`: Run a buying company and its people (delegations). The "delegations" page.
+- `feature-delegation`: Run a buying company and its people (delegations). The "delegation" page.
+- `feature-hand-over-approvals`: Run a buying company and its people (delegations). The "hand over approvals" page.
+- `feature-delegation-calendar`: Run a buying company and its people (delegations). The "delegation calendar" page.
+- `feature-end-a-delegation`: Run a buying company and its people (delegations). The "end a delegation" page.
+- `widget-my-delegation`: Run a buying company and its people (delegations). The "my delegation" widget.
+- `data-access`: Run a buying company and its people (delegations). Loads, keeps and changes it.

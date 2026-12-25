@@ -4,22 +4,5 @@
   "sourceRoot": "libs/recurring/delivery-schedules",
   "prefix": "recurring",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:recurring"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/recurring/delivery-schedules/ng-package.json",
-        "tsConfig": "libs/recurring/delivery-schedules/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/recurring/delivery-schedules/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:recurring"]
 }

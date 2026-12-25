@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/create-media-host-connection';
 export { MediaHostAccount } from './lib/media-host-account';
 export * from './lib/media-host-records';

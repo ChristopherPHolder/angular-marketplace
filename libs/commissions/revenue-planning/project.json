@@ -4,22 +4,5 @@
   "sourceRoot": "libs/commissions/revenue-planning",
   "prefix": "commissions",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:commissions"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/commissions/revenue-planning/ng-package.json",
-        "tsConfig": "libs/commissions/revenue-planning/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/commissions/revenue-planning/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:commissions"]
 }

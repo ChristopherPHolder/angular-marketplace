@@ -4,22 +4,5 @@
   "sourceRoot": "libs/personalization/audiences",
   "prefix": "personalization",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:personalization"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/personalization/audiences/ng-package.json",
-        "tsConfig": "libs/personalization/audiences/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/personalization/audiences/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:personalization"]
 }

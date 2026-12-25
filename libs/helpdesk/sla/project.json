@@ -4,22 +4,5 @@
   "sourceRoot": "libs/helpdesk/sla",
   "prefix": "helpdesk",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:helpdesk"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/helpdesk/sla/ng-package.json",
-        "tsConfig": "libs/helpdesk/sla/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/helpdesk/sla/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:helpdesk"]
 }

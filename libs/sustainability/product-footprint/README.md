@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/sustainability/product-footprint/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Measure the footprint and shrink it (product footprint). The routes.
-- [feature-product-footprints](feature-product-footprints/README.md): Measure the footprint and shrink it (product footprint). The "product footprints" page.
-- [feature-product-footprint](feature-product-footprint/README.md): Measure the footprint and shrink it (product footprint). The "product footprint" page.
-- [feature-declare-a-footprint](feature-declare-a-footprint/README.md): Measure the footprint and shrink it (product footprint). The "declare a footprint" page.
-- [feature-footprint-coverage](feature-footprint-coverage/README.md): Measure the footprint and shrink it (product footprint). The "footprint coverage" page.
-- [feature-compare-materials](feature-compare-materials/README.md): Measure the footprint and shrink it (product footprint). The "compare materials" page.
-- [data-access](data-access/README.md): Measure the footprint and shrink it (product footprint). Loads, keeps and changes it.
-- [testing](testing/README.md): Measure the footprint and shrink it (product footprint). Fakes and sample data for tests.
+- `feature-shell`: Measure the footprint and shrink it (product footprint). The routes.
+- `feature-product-footprints`: Measure the footprint and shrink it (product footprint). The "product footprints" page.
+- `feature-product-footprint`: Measure the footprint and shrink it (product footprint). The "product footprint" page.
+- `feature-declare-a-footprint`: Measure the footprint and shrink it (product footprint). The "declare a footprint" page.
+- `feature-footprint-coverage`: Measure the footprint and shrink it (product footprint). The "footprint coverage" page.
+- `feature-compare-materials`: Measure the footprint and shrink it (product footprint). The "compare materials" page.
+- `data-access`: Measure the footprint and shrink it (product footprint). Loads, keeps and changes it.

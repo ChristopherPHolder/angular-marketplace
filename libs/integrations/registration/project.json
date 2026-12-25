@@ -4,22 +4,5 @@
   "sourceRoot": "libs/integrations/registration/src",
   "prefix": "integrations",
   "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:integrations"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/integrations/registration/ng-package.json",
-        "tsConfig": "libs/integrations/registration/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/integrations/registration/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:registration", "scope:integrations"]
 }

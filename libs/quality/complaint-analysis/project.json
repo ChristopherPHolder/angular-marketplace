@@ -4,22 +4,5 @@
   "sourceRoot": "libs/quality/complaint-analysis",
   "prefix": "quality",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:quality"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/quality/complaint-analysis/ng-package.json",
-        "tsConfig": "libs/quality/complaint-analysis/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/quality/complaint-analysis/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:quality"]
 }

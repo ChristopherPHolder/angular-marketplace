@@ -4,22 +4,5 @@
   "sourceRoot": "libs/merchandising/brand-stores",
   "prefix": "merchandising",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:merchandising"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/merchandising/brand-stores/ng-package.json",
-        "tsConfig": "libs/merchandising/brand-stores/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/merchandising/brand-stores/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:merchandising"]
 }

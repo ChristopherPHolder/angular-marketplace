@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/consignment-activity/consignment-activity';
 export * from './lib/consignment-board/consignment-board';
 export * from './lib/consignment-breakdown/consignment-breakdown';

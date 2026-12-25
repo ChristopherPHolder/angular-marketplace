@@ -4,22 +4,5 @@
   "sourceRoot": "libs/rentals/renter-checks",
   "prefix": "rentals",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/rentals/renter-checks/ng-package.json",
-        "tsConfig": "libs/rentals/renter-checks/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/rentals/renter-checks/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:rentals"]
 }

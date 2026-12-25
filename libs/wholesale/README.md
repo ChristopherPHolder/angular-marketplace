@@ -2,100 +2,88 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/wholesale/home/feature-shell`.
 
-- [home/feature-shell](home/feature-shell/README.md): Sell in quantity to dealers and resellers (home). The routes.
-- [home/feature-wholesale-orders](home/feature-wholesale-orders/README.md): Sell in quantity to dealers and resellers (home). The "wholesale orders" page.
-- [home/feature-wholesale-order](home/feature-wholesale-order/README.md): Sell in quantity to dealers and resellers (home). The "wholesale order" page.
-- [home/feature-key-in-a-wholesale-order](home/feature-key-in-a-wholesale-order/README.md): Sell in quantity to dealers and resellers (home). The "key in a wholesale order" page.
-- [home/feature-wholesale-today](home/feature-wholesale-today/README.md): Sell in quantity to dealers and resellers (home). The "wholesale today" page.
-- [home/feature-release-held-orders](home/feature-release-held-orders/README.md): Sell in quantity to dealers and resellers (home). The "release held orders" page.
-- [home/data-access](home/data-access/README.md): Sell in quantity to dealers and resellers (home). Loads, keeps and changes it.
-- [home/testing](home/testing/README.md): Sell in quantity to dealers and resellers (home). Fakes and sample data for tests.
-- [dealers/feature-shell](dealers/feature-shell/README.md): Sell in quantity to dealers and resellers (dealers). The routes.
-- [dealers/feature-dealers](dealers/feature-dealers/README.md): Sell in quantity to dealers and resellers (dealers). The "dealers" page.
-- [dealers/feature-dealer-profile](dealers/feature-dealer-profile/README.md): Sell in quantity to dealers and resellers (dealers). The "dealer profile" page.
-- [dealers/feature-appoint-a-dealer](dealers/feature-appoint-a-dealer/README.md): Sell in quantity to dealers and resellers (dealers). The "appoint a dealer" page.
-- [dealers/feature-dealer-network](dealers/feature-dealer-network/README.md): Sell in quantity to dealers and resellers (dealers). The "dealer network" page.
-- [dealers/feature-change-a-dealer-level](dealers/feature-change-a-dealer-level/README.md): Sell in quantity to dealers and resellers (dealers). The "change a dealer level" page.
-- [dealers/data-access](dealers/data-access/README.md): Sell in quantity to dealers and resellers (dealers). Loads, keeps and changes it.
-- [dealers/testing](dealers/testing/README.md): Sell in quantity to dealers and resellers (dealers). Fakes and sample data for tests.
-- [applications/feature-shell](applications/feature-shell/README.md): Sell in quantity to dealers and resellers (applications). The routes.
-- [applications/feature-dealer-applications](applications/feature-dealer-applications/README.md): Sell in quantity to dealers and resellers (applications). The "dealer applications" page.
-- [applications/feature-dealer-application](applications/feature-dealer-application/README.md): Sell in quantity to dealers and resellers (applications). The "dealer application" page.
-- [applications/feature-apply-as-a-dealer](applications/feature-apply-as-a-dealer/README.md): Sell in quantity to dealers and resellers (applications). The "apply as a dealer" page.
-- [applications/feature-application-funnel](applications/feature-application-funnel/README.md): Sell in quantity to dealers and resellers (applications). The "application funnel" page.
-- [applications/feature-ask-for-more-proof](applications/feature-ask-for-more-proof/README.md): Sell in quantity to dealers and resellers (applications). The "ask for more proof" page.
-- [applications/data-access](applications/data-access/README.md): Sell in quantity to dealers and resellers (applications). Loads, keeps and changes it.
-- [applications/testing](applications/testing/README.md): Sell in quantity to dealers and resellers (applications). Fakes and sample data for tests.
-- [line-sheets/feature-shell](line-sheets/feature-shell/README.md): Sell in quantity to dealers and resellers (line sheets). The routes.
-- [line-sheets/feature-line-sheets](line-sheets/feature-line-sheets/README.md): Sell in quantity to dealers and resellers (line sheets). The "line sheets" page.
-- [line-sheets/feature-line-sheet](line-sheets/feature-line-sheet/README.md): Sell in quantity to dealers and resellers (line sheets). The "line sheet" page.
-- [line-sheets/feature-compose-a-line-sheet](line-sheets/feature-compose-a-line-sheet/README.md): Sell in quantity to dealers and resellers (line sheets). The "compose a line sheet" page.
-- [line-sheets/feature-line-sheet-reach](line-sheets/feature-line-sheet-reach/README.md): Sell in quantity to dealers and resellers (line sheets). The "line sheet reach" page.
-- [line-sheets/feature-schedule-a-release](line-sheets/feature-schedule-a-release/README.md): Sell in quantity to dealers and resellers (line sheets). The "schedule a release" page.
-- [line-sheets/data-access](line-sheets/data-access/README.md): Sell in quantity to dealers and resellers (line sheets). Loads, keeps and changes it.
-- [line-sheets/testing](line-sheets/testing/README.md): Sell in quantity to dealers and resellers (line sheets). Fakes and sample data for tests.
-- [order-grids/feature-shell](order-grids/feature-shell/README.md): Sell in quantity to dealers and resellers (order grids). The routes.
-- [order-grids/feature-order-grids](order-grids/feature-order-grids/README.md): Sell in quantity to dealers and resellers (order grids). The "order grids" page.
-- [order-grids/feature-order-grid](order-grids/feature-order-grid/README.md): Sell in quantity to dealers and resellers (order grids). The "order grid" page.
-- [order-grids/feature-build-an-order-grid](order-grids/feature-build-an-order-grid/README.md): Sell in quantity to dealers and resellers (order grids). The "build an order grid" page.
-- [order-grids/feature-grid-ordering](order-grids/feature-grid-ordering/README.md): Sell in quantity to dealers and resellers (order grids). The "grid ordering" page.
-- [order-grids/feature-paste-an-order](order-grids/feature-paste-an-order/README.md): Sell in quantity to dealers and resellers (order grids). The "paste an order" page.
-- [order-grids/data-access](order-grids/data-access/README.md): Sell in quantity to dealers and resellers (order grids). Loads, keeps and changes it.
-- [order-grids/testing](order-grids/testing/README.md): Sell in quantity to dealers and resellers (order grids). Fakes and sample data for tests.
-- [allocations/feature-shell](allocations/feature-shell/README.md): Sell in quantity to dealers and resellers (allocations). The routes.
-- [allocations/feature-allocations](allocations/feature-allocations/README.md): Sell in quantity to dealers and resellers (allocations). The "allocations" page.
-- [allocations/feature-allocation](allocations/feature-allocation/README.md): Sell in quantity to dealers and resellers (allocations). The "allocation" page.
-- [allocations/feature-allocate-scarce-stock](allocations/feature-allocate-scarce-stock/README.md): Sell in quantity to dealers and resellers (allocations). The "allocate scarce stock" page.
-- [allocations/feature-allocation-fairness](allocations/feature-allocation-fairness/README.md): Sell in quantity to dealers and resellers (allocations). The "allocation fairness" page.
-- [allocations/feature-release-unused-stock](allocations/feature-release-unused-stock/README.md): Sell in quantity to dealers and resellers (allocations). The "release unused stock" page.
-- [allocations/data-access](allocations/data-access/README.md): Sell in quantity to dealers and resellers (allocations). Loads, keeps and changes it.
-- [allocations/testing](allocations/testing/README.md): Sell in quantity to dealers and resellers (allocations). Fakes and sample data for tests.
-- [pre-season/feature-shell](pre-season/feature-shell/README.md): Sell in quantity to dealers and resellers (pre season). The routes.
-- [pre-season/feature-season-orders](pre-season/feature-season-orders/README.md): Sell in quantity to dealers and resellers (pre season). The "season orders" page.
-- [pre-season/feature-season-order](pre-season/feature-season-order/README.md): Sell in quantity to dealers and resellers (pre season). The "season order" page.
-- [pre-season/feature-book-a-season-order](pre-season/feature-book-a-season-order/README.md): Sell in quantity to dealers and resellers (pre season). The "book a season order" page.
-- [pre-season/feature-booking-progress](pre-season/feature-booking-progress/README.md): Sell in quantity to dealers and resellers (pre season). The "booking progress" page.
-- [pre-season/feature-amend-before-cut-off](pre-season/feature-amend-before-cut-off/README.md): Sell in quantity to dealers and resellers (pre season). The "amend before cut off" page.
-- [pre-season/data-access](pre-season/data-access/README.md): Sell in quantity to dealers and resellers (pre season). Loads, keeps and changes it.
-- [pre-season/testing](pre-season/testing/README.md): Sell in quantity to dealers and resellers (pre season). Fakes and sample data for tests.
-- [stock-orders/feature-shell](stock-orders/feature-shell/README.md): Sell in quantity to dealers and resellers (stock orders). The routes.
-- [stock-orders/feature-replenishment-orders](stock-orders/feature-replenishment-orders/README.md): Sell in quantity to dealers and resellers (stock orders). The "replenishment orders" page.
-- [stock-orders/feature-replenishment-order](stock-orders/feature-replenishment-order/README.md): Sell in quantity to dealers and resellers (stock orders). The "replenishment order" page.
-- [stock-orders/feature-set-auto-replenishment](stock-orders/feature-set-auto-replenishment/README.md): Sell in quantity to dealers and resellers (stock orders). The "set auto replenishment" page.
-- [stock-orders/feature-dealer-stock-levels](stock-orders/feature-dealer-stock-levels/README.md): Sell in quantity to dealers and resellers (stock orders). The "dealer stock levels" page.
-- [stock-orders/feature-upload-dealer-stock](stock-orders/feature-upload-dealer-stock/README.md): Sell in quantity to dealers and resellers (stock orders). The "upload dealer stock" page.
-- [stock-orders/data-access](stock-orders/data-access/README.md): Sell in quantity to dealers and resellers (stock orders). Loads, keeps and changes it.
-- [stock-orders/testing](stock-orders/testing/README.md): Sell in quantity to dealers and resellers (stock orders). Fakes and sample data for tests.
-- [consigned-stock/feature-shell](consigned-stock/feature-shell/README.md): Sell in quantity to dealers and resellers (consigned stock). The routes.
-- [consigned-stock/feature-stock-at-dealers](consigned-stock/feature-stock-at-dealers/README.md): Sell in quantity to dealers and resellers (consigned stock). The "stock at dealers" page.
-- [consigned-stock/feature-dealer-consignment](consigned-stock/feature-dealer-consignment/README.md): Sell in quantity to dealers and resellers (consigned stock). The "dealer consignment" page.
-- [consigned-stock/feature-place-consigned-stock](consigned-stock/feature-place-consigned-stock/README.md): Sell in quantity to dealers and resellers (consigned stock). The "place consigned stock" page.
-- [consigned-stock/feature-consignment-turnover](consigned-stock/feature-consignment-turnover/README.md): Sell in quantity to dealers and resellers (consigned stock). The "consignment turnover" page.
-- [consigned-stock/feature-report-consigned-sales](consigned-stock/feature-report-consigned-sales/README.md): Sell in quantity to dealers and resellers (consigned stock). The "report consigned sales" page.
-- [consigned-stock/data-access](consigned-stock/data-access/README.md): Sell in quantity to dealers and resellers (consigned stock). Loads, keeps and changes it.
-- [consigned-stock/testing](consigned-stock/testing/README.md): Sell in quantity to dealers and resellers (consigned stock). Fakes and sample data for tests.
-- [territory-rules/feature-shell](territory-rules/feature-shell/README.md): Sell in quantity to dealers and resellers (territory rules). The routes.
-- [territory-rules/feature-dealer-territories](territory-rules/feature-dealer-territories/README.md): Sell in quantity to dealers and resellers (territory rules). The "dealer territories" page.
-- [territory-rules/feature-dealer-territory](territory-rules/feature-dealer-territory/README.md): Sell in quantity to dealers and resellers (territory rules). The "dealer territory" page.
-- [territory-rules/feature-grant-a-territory](territory-rules/feature-grant-a-territory/README.md): Sell in quantity to dealers and resellers (territory rules). The "grant a territory" page.
-- [territory-rules/feature-territory-overlap](territory-rules/feature-territory-overlap/README.md): Sell in quantity to dealers and resellers (territory rules). The "territory overlap" page.
-- [territory-rules/feature-request-an-exclusive-area](territory-rules/feature-request-an-exclusive-area/README.md): Sell in quantity to dealers and resellers (territory rules). The "request an exclusive area" page.
-- [territory-rules/data-access](territory-rules/data-access/README.md): Sell in quantity to dealers and resellers (territory rules). Loads, keeps and changes it.
-- [territory-rules/testing](territory-rules/testing/README.md): Sell in quantity to dealers and resellers (territory rules). Fakes and sample data for tests.
-- [marketing-support/feature-shell](marketing-support/feature-shell/README.md): Sell in quantity to dealers and resellers (marketing support). The routes.
-- [marketing-support/feature-co-marketing-funds](marketing-support/feature-co-marketing-funds/README.md): Sell in quantity to dealers and resellers (marketing support). The "co marketing funds" page.
-- [marketing-support/feature-co-marketing-request](marketing-support/feature-co-marketing-request/README.md): Sell in quantity to dealers and resellers (marketing support). The "co marketing request" page.
-- [marketing-support/feature-claim-marketing-funds](marketing-support/feature-claim-marketing-funds/README.md): Sell in quantity to dealers and resellers (marketing support). The "claim marketing funds" page.
-- [marketing-support/feature-fund-usage](marketing-support/feature-fund-usage/README.md): Sell in quantity to dealers and resellers (marketing support). The "fund usage" page.
-- [marketing-support/feature-share-dealer-materials](marketing-support/feature-share-dealer-materials/README.md): Sell in quantity to dealers and resellers (marketing support). The "share dealer materials" page.
-- [marketing-support/data-access](marketing-support/data-access/README.md): Sell in quantity to dealers and resellers (marketing support). Loads, keeps and changes it.
-- [marketing-support/testing](marketing-support/testing/README.md): Sell in quantity to dealers and resellers (marketing support). Fakes and sample data for tests.
-- [dealer-finance/feature-shell](dealer-finance/feature-shell/README.md): Sell in quantity to dealers and resellers (dealer finance). The routes.
-- [dealer-finance/feature-dealer-accounts](dealer-finance/feature-dealer-accounts/README.md): Sell in quantity to dealers and resellers (dealer finance). The "dealer accounts" page.
-- [dealer-finance/feature-dealer-statement](dealer-finance/feature-dealer-statement/README.md): Sell in quantity to dealers and resellers (dealer finance). The "dealer statement" page.
-- [dealer-finance/feature-request-a-credit-extension](dealer-finance/feature-request-a-credit-extension/README.md): Sell in quantity to dealers and resellers (dealer finance). The "request a credit extension" page.
-- [dealer-finance/feature-receivable-ageing](dealer-finance/feature-receivable-ageing/README.md): Sell in quantity to dealers and resellers (dealer finance). The "receivable ageing" page.
-- [dealer-finance/feature-record-a-dealer-payment](dealer-finance/feature-record-a-dealer-payment/README.md): Sell in quantity to dealers and resellers (dealer finance). The "record a dealer payment" page.
-- [dealer-finance/data-access](dealer-finance/data-access/README.md): Sell in quantity to dealers and resellers (dealer finance). Loads, keeps and changes it.
-- [dealer-finance/testing](dealer-finance/testing/README.md): Sell in quantity to dealers and resellers (dealer finance). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `home/feature-shell`: Sell in quantity to dealers and resellers (home). The routes.
+- `home/feature-wholesale-orders`: Sell in quantity to dealers and resellers (home). The "wholesale orders" page.
+- `home/feature-wholesale-order`: Sell in quantity to dealers and resellers (home). The "wholesale order" page.
+- `home/feature-key-in-a-wholesale-order`: Sell in quantity to dealers and resellers (home). The "key in a wholesale order" page.
+- `home/feature-wholesale-today`: Sell in quantity to dealers and resellers (home). The "wholesale today" page.
+- `home/feature-release-held-orders`: Sell in quantity to dealers and resellers (home). The "release held orders" page.
+- `home/data-access`: Sell in quantity to dealers and resellers (home). Loads, keeps and changes it.
+- `dealers/feature-shell`: Sell in quantity to dealers and resellers (dealers). The routes.
+- `dealers/feature-dealers`: Sell in quantity to dealers and resellers (dealers). The "dealers" page.
+- `dealers/feature-dealer-profile`: Sell in quantity to dealers and resellers (dealers). The "dealer profile" page.
+- `dealers/feature-appoint-a-dealer`: Sell in quantity to dealers and resellers (dealers). The "appoint a dealer" page.
+- `dealers/feature-dealer-network`: Sell in quantity to dealers and resellers (dealers). The "dealer network" page.
+- `dealers/feature-change-a-dealer-level`: Sell in quantity to dealers and resellers (dealers). The "change a dealer level" page.
+- `dealers/data-access`: Sell in quantity to dealers and resellers (dealers). Loads, keeps and changes it.
+- `applications/feature-shell`: Sell in quantity to dealers and resellers (applications). The routes.
+- `applications/feature-dealer-applications`: Sell in quantity to dealers and resellers (applications). The "dealer applications" page.
+- `applications/feature-dealer-application`: Sell in quantity to dealers and resellers (applications). The "dealer application" page.
+- `applications/feature-apply-as-a-dealer`: Sell in quantity to dealers and resellers (applications). The "apply as a dealer" page.
+- `applications/feature-application-funnel`: Sell in quantity to dealers and resellers (applications). The "application funnel" page.
+- `applications/feature-ask-for-more-proof`: Sell in quantity to dealers and resellers (applications). The "ask for more proof" page.
+- `applications/data-access`: Sell in quantity to dealers and resellers (applications). Loads, keeps and changes it.
+- `line-sheets/feature-shell`: Sell in quantity to dealers and resellers (line sheets). The routes.
+- `line-sheets/feature-line-sheets`: Sell in quantity to dealers and resellers (line sheets). The "line sheets" page.
+- `line-sheets/feature-line-sheet`: Sell in quantity to dealers and resellers (line sheets). The "line sheet" page.
+- `line-sheets/feature-compose-a-line-sheet`: Sell in quantity to dealers and resellers (line sheets). The "compose a line sheet" page.
+- `line-sheets/feature-line-sheet-reach`: Sell in quantity to dealers and resellers (line sheets). The "line sheet reach" page.
+- `line-sheets/feature-schedule-a-release`: Sell in quantity to dealers and resellers (line sheets). The "schedule a release" page.
+- `line-sheets/data-access`: Sell in quantity to dealers and resellers (line sheets). Loads, keeps and changes it.
+- `order-grids/feature-shell`: Sell in quantity to dealers and resellers (order grids). The routes.
+- `order-grids/feature-order-grids`: Sell in quantity to dealers and resellers (order grids). The "order grids" page.
+- `order-grids/feature-order-grid`: Sell in quantity to dealers and resellers (order grids). The "order grid" page.
+- `order-grids/feature-build-an-order-grid`: Sell in quantity to dealers and resellers (order grids). The "build an order grid" page.
+- `order-grids/feature-grid-ordering`: Sell in quantity to dealers and resellers (order grids). The "grid ordering" page.
+- `order-grids/feature-paste-an-order`: Sell in quantity to dealers and resellers (order grids). The "paste an order" page.
+- `order-grids/data-access`: Sell in quantity to dealers and resellers (order grids). Loads, keeps and changes it.
+- `allocations/feature-shell`: Sell in quantity to dealers and resellers (allocations). The routes.
+- `allocations/feature-allocations`: Sell in quantity to dealers and resellers (allocations). The "allocations" page.
+- `allocations/feature-allocation`: Sell in quantity to dealers and resellers (allocations). The "allocation" page.
+- `allocations/feature-allocate-scarce-stock`: Sell in quantity to dealers and resellers (allocations). The "allocate scarce stock" page.
+- `allocations/feature-allocation-fairness`: Sell in quantity to dealers and resellers (allocations). The "allocation fairness" page.
+- `allocations/feature-release-unused-stock`: Sell in quantity to dealers and resellers (allocations). The "release unused stock" page.
+- `allocations/data-access`: Sell in quantity to dealers and resellers (allocations). Loads, keeps and changes it.
+- `pre-season/feature-shell`: Sell in quantity to dealers and resellers (pre season). The routes.
+- `pre-season/feature-season-orders`: Sell in quantity to dealers and resellers (pre season). The "season orders" page.
+- `pre-season/feature-season-order`: Sell in quantity to dealers and resellers (pre season). The "season order" page.
+- `pre-season/feature-book-a-season-order`: Sell in quantity to dealers and resellers (pre season). The "book a season order" page.
+- `pre-season/feature-booking-progress`: Sell in quantity to dealers and resellers (pre season). The "booking progress" page.
+- `pre-season/feature-amend-before-cut-off`: Sell in quantity to dealers and resellers (pre season). The "amend before cut off" page.
+- `pre-season/data-access`: Sell in quantity to dealers and resellers (pre season). Loads, keeps and changes it.
+- `stock-orders/feature-shell`: Sell in quantity to dealers and resellers (stock orders). The routes.
+- `stock-orders/feature-replenishment-orders`: Sell in quantity to dealers and resellers (stock orders). The "replenishment orders" page.
+- `stock-orders/feature-replenishment-order`: Sell in quantity to dealers and resellers (stock orders). The "replenishment order" page.
+- `stock-orders/feature-set-auto-replenishment`: Sell in quantity to dealers and resellers (stock orders). The "set auto replenishment" page.
+- `stock-orders/feature-dealer-stock-levels`: Sell in quantity to dealers and resellers (stock orders). The "dealer stock levels" page.
+- `stock-orders/feature-upload-dealer-stock`: Sell in quantity to dealers and resellers (stock orders). The "upload dealer stock" page.
+- `stock-orders/data-access`: Sell in quantity to dealers and resellers (stock orders). Loads, keeps and changes it.
+- `consigned-stock/feature-shell`: Sell in quantity to dealers and resellers (consigned stock). The routes.
+- `consigned-stock/feature-stock-at-dealers`: Sell in quantity to dealers and resellers (consigned stock). The "stock at dealers" page.
+- `consigned-stock/feature-dealer-consignment`: Sell in quantity to dealers and resellers (consigned stock). The "dealer consignment" page.
+- `consigned-stock/feature-place-consigned-stock`: Sell in quantity to dealers and resellers (consigned stock). The "place consigned stock" page.
+- `consigned-stock/feature-consignment-turnover`: Sell in quantity to dealers and resellers (consigned stock). The "consignment turnover" page.
+- `consigned-stock/feature-report-consigned-sales`: Sell in quantity to dealers and resellers (consigned stock). The "report consigned sales" page.
+- `consigned-stock/data-access`: Sell in quantity to dealers and resellers (consigned stock). Loads, keeps and changes it.
+- `territory-rules/feature-shell`: Sell in quantity to dealers and resellers (territory rules). The routes.
+- `territory-rules/feature-dealer-territories`: Sell in quantity to dealers and resellers (territory rules). The "dealer territories" page.
+- `territory-rules/feature-dealer-territory`: Sell in quantity to dealers and resellers (territory rules). The "dealer territory" page.
+- `territory-rules/feature-grant-a-territory`: Sell in quantity to dealers and resellers (territory rules). The "grant a territory" page.
+- `territory-rules/feature-territory-overlap`: Sell in quantity to dealers and resellers (territory rules). The "territory overlap" page.
+- `territory-rules/feature-request-an-exclusive-area`: Sell in quantity to dealers and resellers (territory rules). The "request an exclusive area" page.
+- `territory-rules/data-access`: Sell in quantity to dealers and resellers (territory rules). Loads, keeps and changes it.
+- `marketing-support/feature-shell`: Sell in quantity to dealers and resellers (marketing support). The routes.
+- `marketing-support/feature-co-marketing-funds`: Sell in quantity to dealers and resellers (marketing support). The "co marketing funds" page.
+- `marketing-support/feature-co-marketing-request`: Sell in quantity to dealers and resellers (marketing support). The "co marketing request" page.
+- `marketing-support/feature-claim-marketing-funds`: Sell in quantity to dealers and resellers (marketing support). The "claim marketing funds" page.
+- `marketing-support/feature-fund-usage`: Sell in quantity to dealers and resellers (marketing support). The "fund usage" page.
+- `marketing-support/feature-share-dealer-materials`: Sell in quantity to dealers and resellers (marketing support). The "share dealer materials" page.
+- `marketing-support/data-access`: Sell in quantity to dealers and resellers (marketing support). Loads, keeps and changes it.
+- `dealer-finance/feature-shell`: Sell in quantity to dealers and resellers (dealer finance). The routes.
+- `dealer-finance/feature-dealer-accounts`: Sell in quantity to dealers and resellers (dealer finance). The "dealer accounts" page.
+- `dealer-finance/feature-dealer-statement`: Sell in quantity to dealers and resellers (dealer finance). The "dealer statement" page.
+- `dealer-finance/feature-request-a-credit-extension`: Sell in quantity to dealers and resellers (dealer finance). The "request a credit extension" page.
+- `dealer-finance/feature-receivable-ageing`: Sell in quantity to dealers and resellers (dealer finance). The "receivable ageing" page.
+- `dealer-finance/feature-record-a-dealer-payment`: Sell in quantity to dealers and resellers (dealer finance). The "record a dealer payment" page.
+- `dealer-finance/data-access`: Sell in quantity to dealers and resellers (dealer finance). Loads, keeps and changes it.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

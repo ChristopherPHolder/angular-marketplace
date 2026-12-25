@@ -4,22 +4,5 @@
   "sourceRoot": "libs/fulfilment/preorders",
   "prefix": "fulfilment",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:fulfilment"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/fulfilment/preorders/ng-package.json",
-        "tsConfig": "libs/fulfilment/preorders/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/fulfilment/preorders/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:fulfilment"]
 }

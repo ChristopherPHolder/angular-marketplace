@@ -2,12 +2,11 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/projects/meetings/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Plan work across teams and see it done (meetings). The routes.
-- [feature-meetings](feature-meetings/README.md): Plan work across teams and see it done (meetings). The "meetings" page.
-- [feature-meeting-record](feature-meeting-record/README.md): Plan work across teams and see it done (meetings). The "meeting record" page.
-- [feature-plan-a-meeting](feature-plan-a-meeting/README.md): Plan work across teams and see it done (meetings). The "plan a meeting" page.
-- [feature-meeting-load](feature-meeting-load/README.md): Plan work across teams and see it done (meetings). The "meeting load" page.
-- [feature-record-decisions](feature-record-decisions/README.md): Plan work across teams and see it done (meetings). The "record decisions" page.
-- [widget-next-meeting](widget-next-meeting/README.md): Plan work across teams and see it done (meetings). The "next meeting" widget.
-- [data-access](data-access/README.md): Plan work across teams and see it done (meetings). Loads, keeps and changes it.
-- [testing](testing/README.md): Plan work across teams and see it done (meetings). Fakes and sample data for tests.
+- `feature-shell`: Plan work across teams and see it done (meetings). The routes.
+- `feature-meetings`: Plan work across teams and see it done (meetings). The "meetings" page.
+- `feature-meeting-record`: Plan work across teams and see it done (meetings). The "meeting record" page.
+- `feature-plan-a-meeting`: Plan work across teams and see it done (meetings). The "plan a meeting" page.
+- `feature-meeting-load`: Plan work across teams and see it done (meetings). The "meeting load" page.
+- `feature-record-decisions`: Plan work across teams and see it done (meetings). The "record decisions" page.
+- `widget-next-meeting`: Plan work across teams and see it done (meetings). The "next meeting" widget.
+- `data-access`: Plan work across teams and see it done (meetings). Loads, keeps and changes it.

@@ -2,60 +2,50 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/stores/today/feature-shell`.
 
-- [today/feature-shell](today/feature-shell/README.md): Sell across the counter (today). The routes.
-- [today/feature-store-today](today/feature-store-today/README.md): Sell across the counter (today). The "store today" page.
-- [today/widget-store-sales](today/widget-store-sales/README.md): Sell across the counter (today). The "store sales" widget.
-- [today/data-access](today/data-access/README.md): Sell across the counter (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Sell across the counter (today). Fakes and sample data for tests.
-- [directory/feature-shell](directory/feature-shell/README.md): Sell across the counter (directory). The routes.
-- [directory/feature-stores](directory/feature-stores/README.md): Sell across the counter (directory). The "stores" page.
-- [directory/feature-store](directory/feature-store/README.md): Sell across the counter (directory). The "store" page.
-- [directory/feature-edit-a-store](directory/feature-edit-a-store/README.md): Sell across the counter (directory). The "edit a store" page.
-- [directory/widget-store-status](directory/widget-store-status/README.md): Sell across the counter (directory). The "store status" widget.
-- [directory/data-access](directory/data-access/README.md): Sell across the counter (directory). Loads, keeps and changes it.
-- [directory/testing](directory/testing/README.md): Sell across the counter (directory). Fakes and sample data for tests.
-- [counter/feature-shell](counter/feature-shell/README.md): Sell across the counter (counter). The routes.
-- [counter/feature-counter](counter/feature-counter/README.md): Sell across the counter (counter). The "counter" page.
-- [counter/feature-take-a-payment](counter/feature-take-a-payment/README.md): Sell across the counter (counter). The "take a payment" page.
-- [counter/feature-receipt](counter/feature-receipt/README.md): Sell across the counter (counter). The "receipt" page.
-- [counter/widget-last-receipts](counter/widget-last-receipts/README.md): Sell across the counter (counter). The "last receipts" widget.
-- [counter/data-access](counter/data-access/README.md): Sell across the counter (counter). Loads, keeps and changes it.
-- [counter/testing](counter/testing/README.md): Sell across the counter (counter). Fakes and sample data for tests.
-- [tills/feature-shell](tills/feature-shell/README.md): Sell across the counter (tills). The routes.
-- [tills/feature-tills](tills/feature-tills/README.md): Sell across the counter (tills). The "tills" page.
-- [tills/feature-till](tills/feature-till/README.md): Sell across the counter (tills). The "till" page.
-- [tills/feature-close-the-till](tills/feature-close-the-till/README.md): Sell across the counter (tills). The "close the till" page.
-- [tills/data-access](tills/data-access/README.md): Sell across the counter (tills). Loads, keeps and changes it.
-- [tills/testing](tills/testing/README.md): Sell across the counter (tills). Fakes and sample data for tests.
-- [pickup-desk/feature-shell](pickup-desk/feature-shell/README.md): Sell across the counter (pickup desk). The routes.
-- [pickup-desk/feature-orders-to-pick-up](pickup-desk/feature-orders-to-pick-up/README.md): Sell across the counter (pickup desk). The "orders to pick up" page.
-- [pickup-desk/feature-hand-over-an-order](pickup-desk/feature-hand-over-an-order/README.md): Sell across the counter (pickup desk). The "hand over an order" page.
-- [pickup-desk/data-access](pickup-desk/data-access/README.md): Sell across the counter (pickup desk). Loads, keeps and changes it.
-- [pickup-desk/testing](pickup-desk/testing/README.md): Sell across the counter (pickup desk). Fakes and sample data for tests.
-- [counter-returns/feature-shell](counter-returns/feature-shell/README.md): Sell across the counter (counter returns). The routes.
-- [counter-returns/feature-returns-at-the-counter](counter-returns/feature-returns-at-the-counter/README.md): Sell across the counter (counter returns). The "returns at the counter" page.
-- [counter-returns/feature-take-back-an-item](counter-returns/feature-take-back-an-item/README.md): Sell across the counter (counter returns). The "take back an item" page.
-- [counter-returns/data-access](counter-returns/data-access/README.md): Sell across the counter (counter returns). Loads, keeps and changes it.
-- [counter-returns/testing](counter-returns/testing/README.md): Sell across the counter (counter returns). Fakes and sample data for tests.
-- [store-stock/feature-shell](store-stock/feature-shell/README.md): Sell across the counter (store stock). The routes.
-- [store-stock/feature-stock-in-this-store](store-stock/feature-stock-in-this-store/README.md): Sell across the counter (store stock). The "stock in this store" page.
-- [store-stock/feature-ask-another-store](store-stock/feature-ask-another-store/README.md): Sell across the counter (store stock). The "ask another store" page.
-- [store-stock/data-access](store-stock/data-access/README.md): Sell across the counter (store stock). Loads, keeps and changes it.
-- [store-stock/testing](store-stock/testing/README.md): Sell across the counter (store stock). Fakes and sample data for tests.
-- [appointments/feature-shell](appointments/feature-shell/README.md): Sell across the counter (appointments). The routes.
-- [appointments/feature-store-appointments](appointments/feature-store-appointments/README.md): Sell across the counter (appointments). The "store appointments" page.
-- [appointments/feature-store-appointment](appointments/feature-store-appointment/README.md): Sell across the counter (appointments). The "store appointment" page.
-- [appointments/widget-next-appointments](appointments/widget-next-appointments/README.md): Sell across the counter (appointments). The "next appointments" widget.
-- [appointments/data-access](appointments/data-access/README.md): Sell across the counter (appointments). Loads, keeps and changes it.
-- [appointments/testing](appointments/testing/README.md): Sell across the counter (appointments). Fakes and sample data for tests.
-- [price-tags/feature-shell](price-tags/feature-shell/README.md): Sell across the counter (price tags). The routes.
-- [price-tags/feature-price-tags](price-tags/feature-price-tags/README.md): Sell across the counter (price tags). The "price tags" page.
-- [price-tags/feature-print-price-tags](price-tags/feature-print-price-tags/README.md): Sell across the counter (price tags). The "print price tags" page.
-- [price-tags/data-access](price-tags/data-access/README.md): Sell across the counter (price tags). Loads, keeps and changes it.
-- [price-tags/testing](price-tags/testing/README.md): Sell across the counter (price tags). Fakes and sample data for tests.
-- [comparison/feature-shell](comparison/feature-shell/README.md): Sell across the counter (comparison). The routes.
-- [comparison/feature-stores-compared](comparison/feature-stores-compared/README.md): Sell across the counter (comparison). The "stores compared" page.
-- [comparison/widget-best-stores](comparison/widget-best-stores/README.md): Sell across the counter (comparison). The "best stores" widget.
-- [comparison/data-access](comparison/data-access/README.md): Sell across the counter (comparison). Loads, keeps and changes it.
-- [comparison/testing](comparison/testing/README.md): Sell across the counter (comparison). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `today/feature-shell`: Sell across the counter (today). The routes.
+- `today/feature-store-today`: Sell across the counter (today). The "store today" page.
+- `today/widget-store-sales`: Sell across the counter (today). The "store sales" widget.
+- `today/data-access`: Sell across the counter (today). Loads, keeps and changes it.
+- `directory/feature-shell`: Sell across the counter (directory). The routes.
+- `directory/feature-stores`: Sell across the counter (directory). The "stores" page.
+- `directory/feature-store`: Sell across the counter (directory). The "store" page.
+- `directory/feature-edit-a-store`: Sell across the counter (directory). The "edit a store" page.
+- `directory/widget-store-status`: Sell across the counter (directory). The "store status" widget.
+- `directory/data-access`: Sell across the counter (directory). Loads, keeps and changes it.
+- `counter/feature-shell`: Sell across the counter (counter). The routes.
+- `counter/feature-counter`: Sell across the counter (counter). The "counter" page.
+- `counter/feature-take-a-payment`: Sell across the counter (counter). The "take a payment" page.
+- `counter/feature-receipt`: Sell across the counter (counter). The "receipt" page.
+- `counter/widget-last-receipts`: Sell across the counter (counter). The "last receipts" widget.
+- `counter/data-access`: Sell across the counter (counter). Loads, keeps and changes it.
+- `tills/feature-shell`: Sell across the counter (tills). The routes.
+- `tills/feature-tills`: Sell across the counter (tills). The "tills" page.
+- `tills/feature-till`: Sell across the counter (tills). The "till" page.
+- `tills/feature-close-the-till`: Sell across the counter (tills). The "close the till" page.
+- `tills/data-access`: Sell across the counter (tills). Loads, keeps and changes it.
+- `pickup-desk/feature-shell`: Sell across the counter (pickup desk). The routes.
+- `pickup-desk/feature-orders-to-pick-up`: Sell across the counter (pickup desk). The "orders to pick up" page.
+- `pickup-desk/feature-hand-over-an-order`: Sell across the counter (pickup desk). The "hand over an order" page.
+- `pickup-desk/data-access`: Sell across the counter (pickup desk). Loads, keeps and changes it.
+- `counter-returns/feature-shell`: Sell across the counter (counter returns). The routes.
+- `counter-returns/feature-returns-at-the-counter`: Sell across the counter (counter returns). The "returns at the counter" page.
+- `counter-returns/feature-take-back-an-item`: Sell across the counter (counter returns). The "take back an item" page.
+- `counter-returns/data-access`: Sell across the counter (counter returns). Loads, keeps and changes it.
+- `store-stock/feature-shell`: Sell across the counter (store stock). The routes.
+- `store-stock/feature-stock-in-this-store`: Sell across the counter (store stock). The "stock in this store" page.
+- `store-stock/feature-ask-another-store`: Sell across the counter (store stock). The "ask another store" page.
+- `store-stock/data-access`: Sell across the counter (store stock). Loads, keeps and changes it.
+- `appointments/feature-shell`: Sell across the counter (appointments). The routes.
+- `appointments/feature-store-appointments`: Sell across the counter (appointments). The "store appointments" page.
+- `appointments/feature-store-appointment`: Sell across the counter (appointments). The "store appointment" page.
+- `appointments/widget-next-appointments`: Sell across the counter (appointments). The "next appointments" widget.
+- `appointments/data-access`: Sell across the counter (appointments). Loads, keeps and changes it.
+- `price-tags/feature-shell`: Sell across the counter (price tags). The routes.
+- `price-tags/feature-price-tags`: Sell across the counter (price tags). The "price tags" page.
+- `price-tags/feature-print-price-tags`: Sell across the counter (price tags). The "print price tags" page.
+- `price-tags/data-access`: Sell across the counter (price tags). Loads, keeps and changes it.
+- `comparison/feature-shell`: Sell across the counter (comparison). The routes.
+- `comparison/feature-stores-compared`: Sell across the counter (comparison). The "stores compared" page.
+- `comparison/widget-best-stores`: Sell across the counter (comparison). The "best stores" widget.
+- `comparison/data-access`: Sell across the counter (comparison). Loads, keeps and changes it.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.

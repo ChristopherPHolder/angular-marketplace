@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/treasury/home/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Look after money, risk and credit (home). The routes.
-- [feature-bank-accounts](feature-bank-accounts/README.md): Look after money, risk and credit (home). The "bank accounts" page.
-- [feature-bank-account](feature-bank-account/README.md): Look after money, risk and credit (home). The "bank account" page.
-- [feature-open-a-bank-account](feature-open-a-bank-account/README.md): Look after money, risk and credit (home). The "open a bank account" page.
-- [feature-cash-position](feature-cash-position/README.md): Look after money, risk and credit (home). The "cash position" page.
-- [feature-move-money](feature-move-money/README.md): Look after money, risk and credit (home). The "move money" page.
-- [data-access](data-access/README.md): Look after money, risk and credit (home). Loads, keeps and changes it.
-- [testing](testing/README.md): Look after money, risk and credit (home). Fakes and sample data for tests.
+- `feature-shell`: Look after money, risk and credit (home). The routes.
+- `feature-bank-accounts`: Look after money, risk and credit (home). The "bank accounts" page.
+- `feature-bank-account`: Look after money, risk and credit (home). The "bank account" page.
+- `feature-open-a-bank-account`: Look after money, risk and credit (home). The "open a bank account" page.
+- `feature-cash-position`: Look after money, risk and credit (home). The "cash position" page.
+- `feature-move-money`: Look after money, risk and credit (home). The "move money" page.
+- `data-access`: Look after money, risk and credit (home). Loads, keeps and changes it.

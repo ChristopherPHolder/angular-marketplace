@@ -2,12 +2,11 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/trust-safety/notices/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Keep the marketplace lawful and safe (notices). The routes.
-- [feature-legal-notices](feature-legal-notices/README.md): Keep the marketplace lawful and safe (notices). The "legal notices" page.
-- [feature-legal-notice](feature-legal-notice/README.md): Keep the marketplace lawful and safe (notices). The "legal notice" page.
-- [feature-submit-a-legal-notice](feature-submit-a-legal-notice/README.md): Keep the marketplace lawful and safe (notices). The "submit a legal notice" page.
-- [feature-notice-volume](feature-notice-volume/README.md): Keep the marketplace lawful and safe (notices). The "notice volume" page.
-- [feature-answer-a-notifier](feature-answer-a-notifier/README.md): Keep the marketplace lawful and safe (notices). The "answer a notifier" page.
-- [widget-trusted-flaggers](widget-trusted-flaggers/README.md): Keep the marketplace lawful and safe (notices). The "trusted flaggers" widget.
-- [data-access](data-access/README.md): Keep the marketplace lawful and safe (notices). Loads, keeps and changes it.
-- [testing](testing/README.md): Keep the marketplace lawful and safe (notices). Fakes and sample data for tests.
+- `feature-shell`: Keep the marketplace lawful and safe (notices). The routes.
+- `feature-legal-notices`: Keep the marketplace lawful and safe (notices). The "legal notices" page.
+- `feature-legal-notice`: Keep the marketplace lawful and safe (notices). The "legal notice" page.
+- `feature-submit-a-legal-notice`: Keep the marketplace lawful and safe (notices). The "submit a legal notice" page.
+- `feature-notice-volume`: Keep the marketplace lawful and safe (notices). The "notice volume" page.
+- `feature-answer-a-notifier`: Keep the marketplace lawful and safe (notices). The "answer a notifier" page.
+- `widget-trusted-flaggers`: Keep the marketplace lawful and safe (notices). The "trusted flaggers" widget.
+- `data-access`: Keep the marketplace lawful and safe (notices). Loads, keeps and changes it.

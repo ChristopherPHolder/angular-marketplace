@@ -2,11 +2,10 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/helpdesk/calls/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Answer every question and keep the promise on time (calls). The routes.
-- [feature-call-log](feature-call-log/README.md): Answer every question and keep the promise on time (calls). The "call log" page.
-- [feature-call-record](feature-call-record/README.md): Answer every question and keep the promise on time (calls). The "call record" page.
-- [feature-log-a-call](feature-log-a-call/README.md): Answer every question and keep the promise on time (calls). The "log a call" page.
-- [feature-call-volume](feature-call-volume/README.md): Answer every question and keep the promise on time (calls). The "call volume" page.
-- [feature-schedule-a-callback](feature-schedule-a-callback/README.md): Answer every question and keep the promise on time (calls). The "schedule a callback" page.
-- [data-access](data-access/README.md): Answer every question and keep the promise on time (calls). Loads, keeps and changes it.
-- [testing](testing/README.md): Answer every question and keep the promise on time (calls). Fakes and sample data for tests.
+- `feature-shell`: Answer every question and keep the promise on time (calls). The routes.
+- `feature-call-log`: Answer every question and keep the promise on time (calls). The "call log" page.
+- `feature-call-record`: Answer every question and keep the promise on time (calls). The "call record" page.
+- `feature-log-a-call`: Answer every question and keep the promise on time (calls). The "log a call" page.
+- `feature-call-volume`: Answer every question and keep the promise on time (calls). The "call volume" page.
+- `feature-schedule-a-callback`: Answer every question and keep the promise on time (calls). The "schedule a callback" page.
+- `data-access`: Answer every question and keep the promise on time (calls). Loads, keeps and changes it.

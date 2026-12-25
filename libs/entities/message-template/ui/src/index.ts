@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/message-template-activity/message-template-activity';
 export * from './lib/message-template-board/message-template-board';
 export * from './lib/message-template-breakdown/message-template-breakdown';

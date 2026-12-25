@@ -4,22 +4,5 @@
   "sourceRoot": "libs/rules-engine/routing-rules",
   "prefix": "rules-engine",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rules-engine"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/rules-engine/routing-rules/ng-package.json",
-        "tsConfig": "libs/rules-engine/routing-rules/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/rules-engine/routing-rules/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:rules-engine"]
 }

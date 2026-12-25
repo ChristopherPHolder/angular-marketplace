@@ -1,3 +1,4 @@
+// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/email-address-display/email-address-display';
 export * from './lib/email-address-card-label/email-address-card-label';
 export * from './lib/email-address-filter/email-address-filter';

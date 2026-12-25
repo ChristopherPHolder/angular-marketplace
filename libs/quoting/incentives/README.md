@@ -2,13 +2,12 @@
 
 One library with these parts. Import each by its own path, such as `@marketplace/quoting/incentives/feature-shell`.
 
-- [feature-shell](feature-shell/README.md): Configure an offer, price it and close it (incentives). The routes.
-- [feature-sales-incentives](feature-sales-incentives/README.md): Configure an offer, price it and close it (incentives). The "sales incentives" page.
-- [feature-incentive-plan](feature-incentive-plan/README.md): Configure an offer, price it and close it (incentives). The "incentive plan" page.
-- [feature-create-an-incentive-plan](feature-create-an-incentive-plan/README.md): Configure an offer, price it and close it (incentives). The "create an incentive plan" page.
-- [feature-incentive-forecast](feature-incentive-forecast/README.md): Configure an offer, price it and close it (incentives). The "incentive forecast" page.
-- [feature-dispute-an-incentive](feature-dispute-an-incentive/README.md): Configure an offer, price it and close it (incentives). The "dispute an incentive" page.
-- [widget-earned-so-far](widget-earned-so-far/README.md): Configure an offer, price it and close it (incentives). The "earned so far" widget.
-- [widget-next-threshold](widget-next-threshold/README.md): Configure an offer, price it and close it (incentives). The "next threshold" widget.
-- [data-access](data-access/README.md): Configure an offer, price it and close it (incentives). Loads, keeps and changes it.
-- [testing](testing/README.md): Configure an offer, price it and close it (incentives). Fakes and sample data for tests.
+- `feature-shell`: Configure an offer, price it and close it (incentives). The routes.
+- `feature-sales-incentives`: Configure an offer, price it and close it (incentives). The "sales incentives" page.
+- `feature-incentive-plan`: Configure an offer, price it and close it (incentives). The "incentive plan" page.
+- `feature-create-an-incentive-plan`: Configure an offer, price it and close it (incentives). The "create an incentive plan" page.
+- `feature-incentive-forecast`: Configure an offer, price it and close it (incentives). The "incentive forecast" page.
+- `feature-dispute-an-incentive`: Configure an offer, price it and close it (incentives). The "dispute an incentive" page.
+- `widget-earned-so-far`: Configure an offer, price it and close it (incentives). The "earned so far" widget.
+- `widget-next-threshold`: Configure an offer, price it and close it (incentives). The "next threshold" widget.
+- `data-access`: Configure an offer, price it and close it (incentives). Loads, keeps and changes it.

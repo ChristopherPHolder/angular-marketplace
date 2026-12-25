@@ -4,22 +4,5 @@
   "sourceRoot": "libs/procurement/guided-buying",
   "prefix": "procurement",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:procurement"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/procurement/guided-buying/ng-package.json",
-        "tsConfig": "libs/procurement/guided-buying/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/procurement/guided-buying/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:procurement"]
 }
