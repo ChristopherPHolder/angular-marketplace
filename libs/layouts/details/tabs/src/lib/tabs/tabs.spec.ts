@@ -1,28 +1,9 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-  readVisible,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate, readVisible } from '@marketplace/core/layout/testing';
 import { Tabs } from './tabs';
 
 describe(Tabs, () => {
-  it('places every slot once', async () => {
-    mountTemplate(Tabs, 'details');
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['media', 'summary', 'actions', 'main', 'side', 'related']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(Tabs, 'details', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('opens the chosen tab first and moves on with the arrow keys', async () => {
     mountTemplate(Tabs, 'details', { options: { first: 'side' } });
     const tab = await screen.findByRole('tab', { name: 'Good to know' });

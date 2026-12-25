@@ -76,21 +76,6 @@ describe(createPaymentProviderPayoutSource, () => {
     ).toEqual([]);
   });
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
-
-    const found = await source.find([
-      second.id,
-      'payment-provider:nothing',
-      first.id,
-    ]);
-
-    expect(found).toEqual([second, first]);
-  });
-
   it('makes one that can be found afterwards', async () => {
     const source = setup();
 

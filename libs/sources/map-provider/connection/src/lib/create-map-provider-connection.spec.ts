@@ -35,15 +35,6 @@ describe(createMapProviderConnection, () => {
     expect(new URL(requests[0].url).searchParams.get('key')).toBe('secret');
   });
 
-  it('is refused with a key they don’t know', async () => {
-    const account = createMapProviderConnection({
-      now,
-      key: 'guessed',
-    }).account(harbour);
-
-    await expect(account.all('places')).rejects.toMatchObject({ status: 502 });
-  });
-
   it('waits as long as they ask for, and tries again', async () => {
     const { account, waits } = setup(
       new Response('{}', {
@@ -66,32 +57,6 @@ describe(createMapProviderConnection, () => {
       status: 422,
       message: 'Not today',
     });
-  });
-
-  it('says so when nobody answers', async () => {
-    const account = createMapProviderConnection({
-      fetch: () => Promise.reject(new TypeError('failed')),
-    }).account(harbour);
-
-    await expect(account.all('places')).rejects.toMatchObject({ status: 0 });
-  });
-
-  it('has the same in it, whatever somebody asks for first', async () => {
-    const lists = ['places'] as const;
-    const read = async (order: readonly (typeof lists)[number][]) => {
-      const clock = fixedClock();
-      const account = createMapProviderConnection({ now: clock.now }).account(
-        harbour,
-      );
-      const found = new Map<string, readonly object[]>();
-      for (const list of order) {
-        found.set(list, await account.all(list));
-        clock.advance({ minutes: 50 });
-      }
-      return lists.map((list) => found.get(list));
-    };
-
-    expect(await read(lists.toReversed())).toEqual(await read(lists));
   });
 
   it('never sees its own key in an answer', async () => {

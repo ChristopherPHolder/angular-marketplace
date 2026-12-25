@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as EmailAddressFilter } from '@marketplace/fields/shared';
 import { likelyAddress } from './email-address';
 import { EmailAddressDisplay } from './email-address-display/email-address-display';
 import { EmailAddressCardLabel } from './email-address-card-label/email-address-card-label';
@@ -9,7 +8,6 @@ import { EmailAddressFormInput } from './email-address-form-input/email-address-
 import { EmailAddressCardLabel as EmailAddressComparisonCell } from './email-address-card-label/email-address-card-label';
 import { EmailAddressTableCell } from './email-address-table-cell/email-address-table-cell';
 import { drawField } from '@marketplace/fields/testing';
-import { PlainSettings as EmailAddressSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'email-address',
@@ -106,38 +104,5 @@ describe('fields/email-address', () => {
 
     await screen.findByRole('alert');
     expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('filters out listings without one', async () => {
-    const changed = edit(EmailAddressFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', {
-        name: 'Only sellers with an email address',
-      }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', {
-        name: 'Only sellers with an email address',
-      }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(EmailAddressSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
   });
 });

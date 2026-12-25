@@ -108,19 +108,6 @@ describe('fields/single-choice', () => {
     await screen.findByLabelText('District');
   });
 
-  it('filters by some of the options', async () => {
-    const changed = edit(SingleChoiceFilter, undefined, {
-      options: ['Gas', 'Heat pump', 'Wood'],
-    });
-
-    await userEvent.click(await screen.findByLabelText('Gas'));
-    await userEvent.click(screen.getByLabelText('Wood'));
-    expect(changed).toHaveBeenLastCalledWith(['Gas', 'Wood']);
-
-    await userEvent.click(screen.getByLabelText('Gas'));
-    expect(changed).toHaveBeenLastCalledWith(['Wood']);
-  });
-
   it('lets the market write the list', async () => {
     const changed = edit(SingleChoiceSettings, undefined, { options: ['Gas'] });
 

@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { PlainSettings as BarcodeSettings } from '@marketplace/fields/shared';
 import { stripesOf } from './barcode';
 import { BarcodeDisplay } from './barcode-display/barcode-display';
 import { BarcodeCardLabel } from './barcode-card-label/barcode-card-label';
@@ -98,20 +97,5 @@ describe('fields/barcode', () => {
     await userEvent.clear(screen.getByRole('searchbox'));
     await userEvent.tab();
     expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(BarcodeSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'list',
-      onCard: true,
-    });
   });
 });

@@ -12,17 +12,6 @@ import { provideShipmentRepositoryFake } from '@marketplace/entities/shipment/te
 import { PaymentAdminStore } from './payment-admin-store';
 
 describe(PaymentAdminStore, () => {
-  it('offers only the steps that make sense now', () => {
-    const { store } = createStore();
-
-    expect(
-      store.steps(paymentMother.build({ status: 'pending' })),
-    ).toContainEqual({ value: 'paid', label: 'Mark as paid' });
-    expect(store.steps(paymentMother.build({ status: 'refunded' }))).toEqual(
-      [],
-    );
-  });
-
   it('takes a step and tells others', async () => {
     const { store, paymentFake } = createStore();
     const payment = paymentMother.build({ status: 'pending' });

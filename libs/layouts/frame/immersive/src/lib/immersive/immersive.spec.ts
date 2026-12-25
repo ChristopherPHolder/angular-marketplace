@@ -1,26 +1,8 @@
 import { screen } from '@testing-library/dom';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate } from '@marketplace/core/layout/testing';
 import { Immersive } from './immersive';
 
 describe(Immersive, () => {
-  it('places every slot once', async () => {
-    mountTemplate(Immersive, 'frame');
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['header', 'navigation', 'main', 'aside', 'footer']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(Immersive, 'frame', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('turns a clear header solid once somebody scrolls', async () => {
     mountTemplate(Immersive, 'frame');
     const header = await screen.findByRole('banner');

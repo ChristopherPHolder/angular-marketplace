@@ -14,41 +14,6 @@ import {
 import { OffersReceivedStore } from './offers-received-store';
 
 describe(OffersReceivedStore, () => {
-  it('lists again after something was removed', async () => {
-    const { store, offerFake } = createStore();
-    offerFake.set(offerMother.list(3));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(3);
-
-    await store.remove(['demo:1', 'demo:3']);
-
-    await expect
-      .poll(() => page.value()?.items.map(({ id }) => id))
-      .toEqual(['demo:2']);
-  });
-
-  it('offers only the steps that make sense now', () => {
-    const { store } = createStore();
-
-    expect(store.steps(offerMother.build({ status: 'open' }))).toContainEqual({
-      value: 'countered',
-      label: 'Ask for more',
-    });
-    expect(store.steps(offerMother.build({ status: 'accepted' }))).toEqual([]);
-  });
-
-  it('takes a step', async () => {
-    const { store, offerFake } = createStore();
-    const offer = offerMother.build({ status: 'open' });
-    offerFake.set([offer]);
-
-    await expect(store.move(offer, 'countered')).resolves.toMatchObject({
-      status: 'countered',
-    });
-
-    expect(offerFake.all()).toMatchObject([{ status: 'countered' }]);
-  });
-
   it('tells others once it is accepted', async () => {
     const { store, offerFake } = createStore();
     const offer = offerMother.build({ status: 'open' });
@@ -59,21 +24,6 @@ describe(OffersReceivedStore, () => {
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'offer.accepted' },
     ]);
-  });
-
-  it('loads again when it hears something', async () => {
-    const { store, offerFake } = createStore();
-    offerFake.set(offerMother.list(1));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(1);
-
-    offerFake.set(offerMother.list(2));
-    TestBed.inject(Notifications).push({
-      topic: 'offer.received',
-      text: 'Something happened',
-    });
-
-    await expect.poll(() => page.value()?.total).toBe(2);
   });
 
   it('sends what somebody filled in', async () => {

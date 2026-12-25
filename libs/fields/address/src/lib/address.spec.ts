@@ -8,7 +8,6 @@ import { AddressFormInput } from './address-form-input/address-form-input';
 import { AddressComparisonCell } from './address-comparison-cell/address-comparison-cell';
 import { AddressTableCell } from './address-table-cell/address-table-cell';
 import { drawField } from '@marketplace/fields/testing';
-import { PlainSettings as AddressSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'address',
@@ -104,19 +103,6 @@ describe('fields/address', () => {
       .toBe('Ringstraße 1, 8010 Graz, AT');
   });
 
-  it('filters by some of the options', async () => {
-    const changed = edit(AddressFilter, undefined, {
-      options: ['Graz', 'Linz', 'Vienna'],
-    });
-
-    await userEvent.click(await screen.findByLabelText('Graz'));
-    await userEvent.click(screen.getByLabelText('Linz'));
-    expect(changed).toHaveBeenLastCalledWith(['Graz', 'Linz']);
-
-    await userEvent.click(screen.getByLabelText('Graz'));
-    expect(changed).toHaveBeenLastCalledWith(['Linz']);
-  });
-
   it('lets people type what to filter by when the market lists nothing', async () => {
     const changed = edit(AddressFilter);
 
@@ -145,21 +131,6 @@ describe('fields/address', () => {
       postcode: '8010',
       town: 'Graz',
       country: 'AT',
-    });
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(AddressSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'list',
-      onCard: true,
     });
   });
 });

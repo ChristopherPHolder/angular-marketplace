@@ -165,26 +165,6 @@ describe(BuyBoxWidget, () => {
       .toBeInstanceOf(HTMLElement);
   });
 
-  it('needs a page that is about one', async () => {
-    mountBuyBox({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountBuyBox({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['stacked', 'sticky-bar', 'plain'])(
     'says what matters as “%s”',
     async (design) => {
@@ -234,13 +214,11 @@ describe(BuyBoxWidget, () => {
 
   function mountBuyBox({
     seed = { listings: [listing] },
-    refusal,
     page = BuyBoxWidget,
     ...placed
   }: Partial<PlacedWidget> & {
     readonly page?: Type<unknown>;
     readonly seed?: BagSeed;
-    readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -252,10 +230,7 @@ describe(BuyBoxWidget, () => {
         provideRealtimeFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(page);
-    return repository;
   }
 });
 

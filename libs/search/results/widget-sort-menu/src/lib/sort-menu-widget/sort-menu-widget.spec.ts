@@ -10,10 +10,7 @@ import { answerSearch } from '@marketplace/core/search/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  ResultsSeed,
-  provideResultsFakes,
-} from '@marketplace/search/results/testing';
+import { provideResultsFakes } from '@marketplace/search/results/testing';
 import { SortMenuWidget } from '../sort-menu-widget/sort-menu-widget';
 
 const listings = [
@@ -70,22 +67,11 @@ describe(SortMenuWidget, () => {
       .toBe('Most expensive first');
   });
 
-  it('says what matters', async () => {
-    mountSortMenu();
-
-    expect((await screen.findAllByText('Newest first')).length).toBeGreaterThan(
-      0,
-    );
-  });
-
-  function mountSortMenu({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ResultsSeed } = {}) {
+  function mountSortMenu(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideResultsFakes(seed),
+        provideResultsFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

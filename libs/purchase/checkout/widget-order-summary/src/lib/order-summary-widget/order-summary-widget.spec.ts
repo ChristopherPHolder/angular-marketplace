@@ -1,17 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  OrderRepositoryFake,
-  orderMother,
-} from '@marketplace/entities/order/testing';
-import {
-  CheckoutSeed,
-  provideCheckoutFakes,
-} from '@marketplace/purchase/checkout/testing';
+import { orderMother } from '@marketplace/entities/order/testing';
+import { provideCheckoutFakes } from '@marketplace/purchase/checkout/testing';
 import { OrderSummaryWidget } from '../order-summary-widget/order-summary-widget';
 
 const order = orderMother.build({
@@ -50,51 +43,15 @@ describe(OrderSummaryWidget, () => {
     ).toBe('Free');
   });
 
-  it('needs a page that is about one', async () => {
-    mountOrderSummary({ context: {} });
-
-    expect(await screen.findByText('Open an order to see this')).toBeInstanceOf(
-      HTMLElement,
-    );
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountOrderSummary({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountOrderSummary();
-
-    expect((await screen.findAllByText('Desk lamp')).length).toBeGreaterThan(0);
-  });
-
-  function mountOrderSummary({
-    seed = { orders: [order] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: CheckoutSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountOrderSummary(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { orderId: 'demo:1' }, ...placed }),
-        provideCheckoutFakes(seed),
+        provideCheckoutFakes({ orders: [order] }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(OrderRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(OrderSummaryWidget);
-    return repository;
   }
 });

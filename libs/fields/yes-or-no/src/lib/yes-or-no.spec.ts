@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { PlainSettings as YesOrNoSettings } from '@marketplace/fields/shared';
 import { YesOrNoDisplay } from './yes-or-no-display/yes-or-no-display';
 import { YesOrNoCardLabel } from './yes-or-no-card-label/yes-or-no-card-label';
 import { YesOrNoFilter } from './yes-or-no-filter/yes-or-no-filter';
@@ -88,20 +87,5 @@ describe('fields/yes-or-no', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: 'Any' }));
     expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(YesOrNoSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
   });
 });

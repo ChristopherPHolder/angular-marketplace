@@ -14,28 +14,6 @@ import {
 import { SupportAccessStore } from './support-access-store';
 
 describe(SupportAccessStore, () => {
-  it('lists again after something was removed', async () => {
-    const { store, userFake } = createStore();
-    userFake.set(userMother.list(3));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(3);
-
-    await store.remove(['demo:1', 'demo:3']);
-
-    await expect
-      .poll(() => page.value()?.items.map(({ id }) => id))
-      .toEqual(['demo:2']);
-  });
-
-  it('counts the ones that fit', async () => {
-    const { store, userFake } = createStore();
-    userFake.set(userMother.list(4));
-
-    const count = TestBed.runInInjectionContext(() => store.count());
-
-    await expect.poll(count).toBe(4);
-  });
-
   it('writes down why support opened an account', async () => {
     const { store, api } = createStore();
 
@@ -73,22 +51,6 @@ describe(SupportAccessStore, () => {
     ]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'support-access.requested' },
-    ]);
-  });
-
-  it('reads and keeps what belongs to a page', async () => {
-    const { store, api } = createStore();
-    const path = 'markets/wheels/settings/operations/support-access/access-log';
-    api.onGet(path, { name: 'Harbour' });
-
-    const settings = TestBed.runInInjectionContext(() =>
-      store.settings('access-log'),
-    );
-    await expect.poll(() => settings.value()).toEqual({ name: 'Harbour' });
-    await store.keep('access-log', { name: 'Orchard' });
-
-    expect(api.writes).toMatchObject([
-      { method: 'PUT', path, body: { name: 'Orchard' } },
     ]);
   });
 

@@ -2,7 +2,6 @@ import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { useMarket } from '@marketplace/core/configuration/testing';
-import { PlainSettings as TimeSettings } from '@marketplace/fields/shared';
 import { TimeDisplay } from './time-display/time-display';
 import { TimeCardLabel } from './time-card-label/time-card-label';
 import { TimeFilter } from './time-filter/time-filter';
@@ -85,20 +84,5 @@ describe('fields/time', () => {
 
     await userEvent.click(screen.getByRole('radio', { name: 'Any' }));
     expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(TimeSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'range',
-      onCard: true,
-    });
   });
 });

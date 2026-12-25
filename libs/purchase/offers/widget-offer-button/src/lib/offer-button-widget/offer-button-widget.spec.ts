@@ -63,14 +63,6 @@ describe(OfferButtonWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountOfferButton();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Make an offer' })).length,
-    ).toBeGreaterThan(0);
-  });
-
   it('steps back where another button is the first choice', async () => {
     mountOfferButton({ options: { look: 'quiet' } });
 

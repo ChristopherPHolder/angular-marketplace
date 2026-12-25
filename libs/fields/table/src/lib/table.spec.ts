@@ -1,7 +1,6 @@
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as TableFilter } from '@marketplace/fields/shared';
 import { TableDisplay } from './table-display/table-display';
 import { TableCardLabel } from './table-card-label/table-card-label';
 import { TableFormInput } from './table-form-input/table-form-input';
@@ -124,20 +123,6 @@ describe('fields/table', () => {
         .getAllByRole('cell')
         .map((cell) => cell.textContent.trim()),
     ).toEqual(['New brakes', '84,000\u00a0km']);
-  });
-
-  it('filters out listings without one', async () => {
-    const changed = edit(TableFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only with Table' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with Table' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
   it('takes one line after the other', async () => {

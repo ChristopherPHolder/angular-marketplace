@@ -13,10 +13,7 @@ import {
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  ResultsSeed,
-  provideResultsFakes,
-} from '@marketplace/search/results/testing';
+import { provideResultsFakes } from '@marketplace/search/results/testing';
 import { ResultComparisonWidget } from '../result-comparison-widget/result-comparison-widget';
 
 const listings = [
@@ -105,22 +102,11 @@ describe(ResultComparisonWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountResultComparison();
-
-    expect((await screen.findAllByText(/Harbour loft/)).length).toBeGreaterThan(
-      0,
-    );
-  });
-
-  function mountResultComparison({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ResultsSeed } = {}) {
+  function mountResultComparison(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideResultsFakes(seed),
+        provideResultsFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

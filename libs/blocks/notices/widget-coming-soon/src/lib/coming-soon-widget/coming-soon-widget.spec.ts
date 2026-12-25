@@ -2,10 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  NoticesSeed,
-  provideNoticesFakes,
-} from '@marketplace/blocks/notices/testing';
+import { provideNoticesFakes } from '@marketplace/blocks/notices/testing';
 import { FileSaver } from '@marketplace/core/documents/util';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -34,27 +31,16 @@ describe(ComingSoonWidget, () => {
     ).toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountComingSoon();
-
-    expect(
-      (await screen.findAllByText('Something new opens here')).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountComingSoon({
-    seed = {
-      listings: listingMother.list(2, {
-        status: 'live',
-        publishedAt: '2026-03-01T09:00:00Z',
-      }),
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: NoticesSeed } = {}) {
+  function mountComingSoon(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideNoticesFakes(seed),
+        provideNoticesFakes({
+          listings: listingMother.list(2, {
+            status: 'live',
+            publishedAt: '2026-03-01T09:00:00Z',
+          }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

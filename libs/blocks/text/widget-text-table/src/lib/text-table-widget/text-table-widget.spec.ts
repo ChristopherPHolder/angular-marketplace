@@ -21,14 +21,6 @@ describe(TextTableWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountTextTable();
-
-    expect(
-      (await screen.findAllByText('Behind the heart in the menu')).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountTextTable(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

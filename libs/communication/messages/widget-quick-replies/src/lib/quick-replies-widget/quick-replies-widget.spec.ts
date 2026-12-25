@@ -12,14 +12,6 @@ describe(QuickRepliesWidget, () => {
     expect(all.querySelectorAll('ds-chip')).toHaveLength(4);
   });
 
-  it('says what matters', async () => {
-    mountQuickReplies();
-
-    expect(
-      (await screen.findAllByText('Yes, it is still there')).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountQuickReplies(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

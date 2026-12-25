@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { ORDER_KIND } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
   orderMother,
@@ -69,14 +68,6 @@ describe(LatestOrderWidget, () => {
     await expect
       .poll(() => screen.queryByRole('button', { name: 'Try again' }))
       .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountLatestOrder();
-
-    expect(
-      (await screen.findAllByText(ORDER_KIND.titleOf(order))).length,
-    ).toBeGreaterThan(0);
   });
 
   it('hands over what was changed in the studio', async () => {

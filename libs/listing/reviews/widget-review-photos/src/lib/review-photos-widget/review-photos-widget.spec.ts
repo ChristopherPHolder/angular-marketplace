@@ -3,14 +3,8 @@ import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ReviewRepositoryFake,
-  reviewMother,
-} from '@marketplace/entities/review/testing';
-import {
-  ReviewsSeed,
-  provideReviewsFakes,
-} from '@marketplace/listing/reviews/testing';
+import { reviewMother } from '@marketplace/entities/review/testing';
+import { provideReviewsFakes } from '@marketplace/listing/reviews/testing';
 import { ReviewPhotosWidget } from '../review-photos-widget/review-photos-widget';
 
 describe(ReviewPhotosWidget, () => {
@@ -35,34 +29,6 @@ describe(ReviewPhotosWidget, () => {
     ).toHaveLength(8);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountReviewPhotos({ seed: { reviews: [] } });
-
-    const words = await screen.findByText('Nobody has added photos yet');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountReviewPhotos({ seed: { reviews: [] }, options: { whenEmpty: 'say' } });
-
-    const words = await screen.findByText('Nobody has added photos yet');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountReviewPhotos({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['strip', 'mosaic'])('says what matters as “%s”', async (design) => {
     mountReviewPhotos({ design });
 
@@ -71,24 +37,14 @@ describe(ReviewPhotosWidget, () => {
     );
   });
 
-  function mountReviewPhotos({
-    seed = { reviews: reviewMother.list(4) },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: ReviewsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountReviewPhotos(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideReviewsFakes(seed),
+        provideReviewsFakes({ reviews: reviewMother.list(4) }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ReviewRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(ReviewPhotosWidget);
-    return repository;
   }
 });

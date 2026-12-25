@@ -1,14 +1,12 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as VideoFilter } from '@marketplace/fields/shared';
 import { VideoDisplay } from './video-display/video-display';
 import { VideoCardLabel } from './video-card-label/video-card-label';
 import { VideoFormInput } from './video-form-input/video-form-input';
 import { VideoComparisonCell } from './video-comparison-cell/video-comparison-cell';
 import { VideoTableCell } from './video-table-cell/video-table-cell';
 import { drawField } from '@marketplace/fields/testing';
-import { PlainSettings as VideoSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'video',
@@ -86,20 +84,6 @@ describe('fields/video', () => {
     await screen.findByRole('button', { name: 'Play: First ride' });
   });
 
-  it('filters out listings without one', async () => {
-    const changed = edit(VideoFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only with a video' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with a video' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
   it('lets people watch a video before it is uploaded', async () => {
     // jsdom has no addresses for files.
     URL.createObjectURL = () => 'blob:preview';
@@ -137,20 +121,5 @@ describe('fields/video', () => {
 
     await screen.findByText('This file is larger than 200 MB');
     expect(changed).not.toHaveBeenCalled();
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(VideoSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
   });
 });

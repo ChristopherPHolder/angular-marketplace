@@ -9,14 +9,8 @@ import {
 } from '@marketplace/core/catalog/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  DetailsSeed,
-  provideDetailsFakes,
-} from '@marketplace/listing/details/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideDetailsFakes } from '@marketplace/listing/details/testing';
 import { SpecificationsWidget } from '../specifications-widget/specifications-widget';
 
 const listing = listingMother.build({
@@ -43,51 +37,6 @@ describe(SpecificationsWidget, () => {
     expect(screen.getByText('Heating')).toBeInstanceOf(HTMLElement);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountSpecifications({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-    });
-
-    const words = await screen.findByText(
-      'Nothing more is known about this one yet',
-    );
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountSpecifications({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText(
-      'Nothing more is known about this one yet',
-    );
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('needs a page that is about one', async () => {
-    mountSpecifications({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountSpecifications({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['table', 'accordion'])(
     'says what matters as “%s”',
     async (design) => {
@@ -99,26 +48,16 @@ describe(SpecificationsWidget, () => {
     },
   );
 
-  function mountSpecifications({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: DetailsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountSpecifications(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideDetailsFakes(seed),
+        provideDetailsFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
         provideFieldRegistryFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     useMarket({ market: 'wheels', catalog: { apartment } });
     TestBed.createComponent(SpecificationsWidget);
-    return repository;
   }
 });

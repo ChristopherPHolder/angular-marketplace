@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import {
-  NoticesSeed,
-  provideNoticesFakes,
-} from '@marketplace/blocks/notices/testing';
+import { provideNoticesFakes } from '@marketplace/blocks/notices/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { MaintenanceWidget } from '../maintenance-widget/maintenance-widget';
 
@@ -35,22 +32,11 @@ describe(MaintenanceWidget, () => {
     expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountMaintenance();
-
-    expect(
-      (await screen.findAllByText('We are tidying up')).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountMaintenance({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: NoticesSeed } = {}) {
+  function mountMaintenance(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideNoticesFakes(seed),
+        provideNoticesFakes({}),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

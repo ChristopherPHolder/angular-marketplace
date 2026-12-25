@@ -26,6 +26,7 @@ class PlantsStore extends KindStore<Plant> {
   protected readonly repository = inject(PlantRepositoryFake);
   protected override readonly moves = ['ready', 'sold'] as const;
   protected override readonly always = { filters: { light: 'sun' } };
+  protected override readonly hears = ['plant.delivered'];
   protected override readonly tells = [
     {
       on: 'sold',
@@ -48,6 +49,23 @@ describe(KindStore, () => {
 
     await store.add({ name: 'Mint', light: 'sun' });
 
+    await expect.poll(() => list.value()?.total).toBe(2);
+  });
+
+  it('loads again when it hears something, and keeps the old ones until then', async () => {
+    const { store, plants, run } = setup(plantMother.list(1, { light: 'sun' }));
+    const list = run(() => store.list());
+    await expect.poll(() => list.value()?.total).toBe(1);
+
+    plants.set(plantMother.list(2, { light: 'sun' }));
+    TestBed.inject(Notifications).push({
+      topic: 'plant.delivered',
+      text: 'Somebody brought another one',
+    });
+    TestBed.tick();
+
+    expect(list.isLoading()).toBe(true);
+    expect(list.value()?.total).toBe(1);
     await expect.poll(() => list.value()?.total).toBe(2);
   });
 

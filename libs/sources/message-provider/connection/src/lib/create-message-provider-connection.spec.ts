@@ -68,25 +68,6 @@ describe(createMessageProviderConnection, () => {
       message: 'Not today',
     });
   });
-
-  it('is refused with a key they don’t know', async () => {
-    const account = createMessageProviderConnection({
-      now,
-      key: 'guessed',
-    }).account(harbour);
-
-    await expect(account.deliver(hello, 'first')).rejects.toMatchObject({
-      status: 502,
-    });
-  });
-
-  it('says so when nobody answers', async () => {
-    const account = createMessageProviderConnection({
-      fetch: () => Promise.reject(new TypeError('failed')),
-    }).account(harbour);
-
-    await expect(account.sent()).rejects.toMatchObject({ status: 0 });
-  });
 });
 
 const accepted = () =>

@@ -1,14 +1,12 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as AudioFilter } from '@marketplace/fields/shared';
 import { AudioDisplay } from './audio-display/audio-display';
 import { AudioCardLabel } from './audio-card-label/audio-card-label';
 import { AudioFormInput } from './audio-form-input/audio-form-input';
 import { AudioComparisonCell } from './audio-comparison-cell/audio-comparison-cell';
 import { AudioTableCell } from './audio-table-cell/audio-table-cell';
 import { drawField } from '@marketplace/fields/testing';
-import { PlainSettings as AudioSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'audio',
@@ -84,22 +82,6 @@ describe('fields/audio', () => {
     expect(player.controls).toBe(true);
   });
 
-  it('filters out listings without one', async () => {
-    const changed = edit(AudioFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', {
-        name: 'Only with something to listen to',
-      }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with something to listen to' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
   it('makes a title of the name of the file', async () => {
     // jsdom has no addresses for files.
     URL.createObjectURL = () => 'blob:preview';
@@ -120,20 +102,5 @@ describe('fields/audio', () => {
     const player =
       await screen.findByLabelText<HTMLAudioElement>('Night train');
     expect(player.src).toBe('blob:preview');
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(AudioSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
   });
 });

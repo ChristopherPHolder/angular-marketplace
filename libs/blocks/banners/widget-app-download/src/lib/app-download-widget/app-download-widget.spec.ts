@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import {
-  BannersSeed,
-  provideBannersFakes,
-} from '@marketplace/blocks/banners/testing';
+import { provideBannersFakes } from '@marketplace/blocks/banners/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { AppDownloadWidget } from '../app-download-widget/app-download-widget';
 
@@ -29,22 +26,11 @@ describe(AppDownloadWidget, () => {
     ).toBeInstanceOf(Element);
   });
 
-  it('says what matters', async () => {
-    mountAppDownload();
-
-    expect(
-      (await screen.findAllByText('Take the market with you')).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountAppDownload({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: BannersSeed } = {}) {
+  function mountAppDownload(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideBannersFakes(seed),
+        provideBannersFakes({}),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

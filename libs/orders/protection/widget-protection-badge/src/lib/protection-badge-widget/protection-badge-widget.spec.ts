@@ -21,15 +21,6 @@ describe(ProtectionBadgeWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountProtectionBadge();
-
-    expect(
-      (await screen.findAllByText('It comes, or you get your money back'))
-        .length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountProtectionBadge(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

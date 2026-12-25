@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as PhoneNumberFilter } from '@marketplace/fields/shared';
 import { PhoneNumberDisplay } from './phone-number-display/phone-number-display';
 import { PhoneNumberCardLabel } from './phone-number-card-label/phone-number-card-label';
 import { PhoneNumberFormInput } from './phone-number-form-input/phone-number-form-input';
@@ -79,20 +78,6 @@ describe('fields/phone-number', () => {
     await userEvent.type(field, ' 1234567');
 
     expect(changed).toHaveBeenLastCalledWith('+436601234567');
-  });
-
-  it('filters out listings without one', async () => {
-    const changed = edit(PhoneNumberFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only sellers you can call' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only sellers you can call' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
   });
 
   it('starts with the country most sellers are in', async () => {

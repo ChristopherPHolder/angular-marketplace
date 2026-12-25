@@ -38,15 +38,6 @@ describe(createIdentityProviderConnection, () => {
     });
   });
 
-  it('is refused with a key they don’t know', async () => {
-    const account = createIdentityProviderConnection({
-      now,
-      key: 'guessed',
-    }).account(harbour);
-
-    await expect(account.all('users')).rejects.toMatchObject({ status: 502 });
-  });
-
   it('waits as long as they ask for, and tries again', async () => {
     const { account, waits } = setup(
       new Response('{}', { status: 429, headers: { 'Retry-After': '5' } }),
@@ -66,32 +57,6 @@ describe(createIdentityProviderConnection, () => {
       status: 422,
       message: 'Not today',
     });
-  });
-
-  it('says so when nobody answers', async () => {
-    const account = createIdentityProviderConnection({
-      fetch: () => Promise.reject(new TypeError('failed')),
-    }).account(harbour);
-
-    await expect(account.all('users')).rejects.toMatchObject({ status: 0 });
-  });
-
-  it('has the same in it, whatever somebody asks for first', async () => {
-    const lists = ['users'] as const;
-    const read = async (order: readonly (typeof lists)[number][]) => {
-      const clock = fixedClock();
-      const account = createIdentityProviderConnection({
-        now: clock.now,
-      }).account(harbour);
-      const found = new Map<string, readonly object[]>();
-      for (const list of order) {
-        found.set(list, await account.all(list));
-        clock.advance({ minutes: 50 });
-      }
-      return lists.map((list) => found.get(list));
-    };
-
-    expect(await read(lists.toReversed())).toEqual(await read(lists));
   });
 
   it('gives tokens for the right password, and takes them back', async () => {

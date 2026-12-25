@@ -1,17 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  SeasonsSeed,
-  provideSeasonsFakes,
-} from '@marketplace/product/seasons/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideSeasonsFakes } from '@marketplace/product/seasons/testing';
 import { MonthCalendarWidget } from '../month-calendar-widget/month-calendar-widget';
 
 const listing = listingMother.build({
@@ -52,67 +45,16 @@ describe(MonthCalendarWidget, () => {
     expect(document.querySelectorAll('[aria-current]')).toHaveLength(1);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountMonthCalendar({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-    });
-
-    const words = await screen.findByText('It is good all year round');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountMonthCalendar({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('It is good all year round');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('needs a page that is about one', async () => {
-    mountMonthCalendar({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountMonthCalendar({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  function mountMonthCalendar({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: SeasonsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountMonthCalendar(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideSeasonsFakes(seed),
+        provideSeasonsFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(MonthCalendarWidget);
-    return repository;
   }
 });
 

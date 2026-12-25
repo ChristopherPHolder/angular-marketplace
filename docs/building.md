@@ -60,7 +60,7 @@ There are `list`, `detail`, `overview`, `ask`, `settings`, `create`, `change`, `
 npm run map                                   # check the plan and refresh the lists in docs/
 npm run libraries                             # refresh project files, TypeScript paths and registrations
 npm run libraries -- fleet/vehicles/util      # also start an empty part
-npm run libraries -- --check                  # change nothing, fail if something is out of step or used by nobody
+npm run libraries -- --check                  # change nothing, fail if something is out of step
 ```
 
 Neither touches your code. The only code they write is `<area>/registration`, which makes the app know what an area has, apart from its `presets.ts`.
@@ -168,11 +168,11 @@ It never assumes which page, slot or neighbor it has. It asks for things to happ
 
 Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md): it is this repo's testing guide.
 
-- Handwritten code has tests. Not `contract` libraries, which hold nothing but types, and not the standard checks of routes, which [the app tests for all domains at once](decisions/0029-every-test-once.md).
-- Nothing is tested twice. What shared pages, views, stores and repositories do is tested in `core/kinds`. A domain has tests for what it does itself.
+- Test what could really break: rules, calculations, steps, forms, permissions, what somebody can do on a page. Nothing asks for a test in every folder, so a part that only puts others together has none.
+- [Nothing is tested twice.](decisions/0029-every-test-once.md) What a shared part does is tested where it is written: loading, trying again and empty states in `core/widgets/ui`, pages, stores and repositories in `core/kinds`, sources in `core/sources` and `sources/demo/connection`. The app tests at once who may see a domain, and that every layout shows all of its slots.
+- No tests of test helpers, of made-up data, or that only look whether some text appears.
 - Test what a person or caller can see: a component through the DOM, a service through its public methods.
 - Use the real thing by default. Fake only what leaves the browser, with the fakes in the `testing` libraries.
-- Three to eight tests for most libraries. Each covers one behavior that could really break. No "it creates the component" tests.
 - We run in jsdom, which has no layout, `matchMedia`, `IntersectionObserver` or `showModal()`. Check that such an API exists before calling it, so the component also survives the server and old browsers.
 - A `testing` library is only imported by specs.
 

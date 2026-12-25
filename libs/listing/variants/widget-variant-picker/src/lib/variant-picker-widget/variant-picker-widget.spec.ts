@@ -5,14 +5,8 @@ import { userEvent } from '@testing-library/user-event';
 import { PageState } from '@marketplace/core/page-state/util';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { CHOSEN_VARIANT } from '@marketplace/entities/listing/model';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  VariantsSeed,
-  provideVariantsFakes,
-} from '@marketplace/listing/variants/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideVariantsFakes } from '@marketplace/listing/variants/testing';
 import { VariantPickerWidget } from '../variant-picker-widget/variant-picker-widget';
 
 const listing = listingMother.build({
@@ -51,47 +45,6 @@ describe(VariantPickerWidget, () => {
     expect(await screen.findByText('Sold out')).toBeInstanceOf(HTMLElement);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountVariantPicker({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-    });
-
-    const words = await screen.findByText('There is only one version of this');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountVariantPicker({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('There is only one version of this');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('needs a page that is about one', async () => {
-    mountVariantPicker({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountVariantPicker({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['buttons', 'swatches', 'images', 'matrix'])(
     'says what matters as “%s”',
     async (design) => {
@@ -101,24 +54,14 @@ describe(VariantPickerWidget, () => {
     },
   );
 
-  function mountVariantPicker({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: VariantsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountVariantPicker(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideVariantsFakes(seed),
+        provideVariantsFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(VariantPickerWidget);
-    return repository;
   }
 });

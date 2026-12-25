@@ -8,7 +8,6 @@ import { DateRangeFormInput } from './date-range-form-input/date-range-form-inpu
 import { DateRangeComparisonCell } from './date-range-comparison-cell/date-range-comparison-cell';
 import { DateRangeTableCell } from './date-range-table-cell/date-range-table-cell';
 import { drawField } from '@marketplace/fields/testing';
-import { PlainSettings as DateRangeSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'date-range',
@@ -110,20 +109,5 @@ describe('fields/date-range', () => {
     await userEvent.clear(screen.getByLabelText('Starts after'));
     await userEvent.clear(screen.getByLabelText('Starts before'));
     expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(DateRangeSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'range',
-      onCard: true,
-    });
   });
 });

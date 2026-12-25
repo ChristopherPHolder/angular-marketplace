@@ -2,10 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  HeroesSeed,
-  provideHeroesFakes,
-} from '@marketplace/blocks/heroes/testing';
+import { provideHeroesFakes } from '@marketplace/blocks/heroes/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { SliderHeroWidget } from '../slider-hero-widget/slider-hero-widget';
@@ -44,24 +41,13 @@ describe(SliderHeroWidget, () => {
     expect(screen.queryByText(listingMother.list(1)[0].title)).toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountSliderHero();
-
-    expect(
-      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountSliderHero({
-    seed = {
-      listings: listingMother.list(4, { status: 'live', favorites: 12 }),
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: HeroesSeed } = {}) {
+  function mountSliderHero(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideHeroesFakes(seed),
+        provideHeroesFakes({
+          listings: listingMother.list(4, { status: 'live', favorites: 12 }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

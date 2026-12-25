@@ -12,8 +12,10 @@ Such a copy finds a mistake in the generator, and then all copies find it. The f
 
 - **What many things share is tested once, where it is written.** Whoever uses it tests only what they add.
 - **Who may see a domain is one test for all of them:** [`who-may-see.spec.ts`](../../apps/marketplace/src/app/who-may-see.spec.ts) compares what the routes of each domain ask for with the plan. It names the domain that forgets its permission.
-- **No tests for the data that fakes start with.** Tests that use a fake notice. A fake that decides something, like the server would, still has tests.
-- Handwritten code keeps its tests, also where they look alike: "places every slot once" is about another template in every layout.
+- **No tests of test helpers and made-up data.** The tests that use a fake notice when it is wrong.
+- **No tests that only look whether some text appears**, when another one looks at the same thing anyway. Drawing a widget in each of its designs stays one, because nothing else opens them.
+- **The same goes for handwritten code.** Every layout has a template of its own, but [`layouts.spec.ts`](../../apps/marketplace/src/app/layouts.spec.ts) checks all of them. A widget in a `core-widget-frame` doesn't test the frame.
+- **No tool asks for tests.** `npm run libraries -- --check` used to fail for a folder without any, which gave us tests for the sake of the folder.
 
 ## What we no longer notice
 

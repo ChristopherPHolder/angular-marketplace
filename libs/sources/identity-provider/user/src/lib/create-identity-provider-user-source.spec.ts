@@ -71,21 +71,6 @@ describe(createIdentityProviderUserSource, () => {
     ).toEqual([]);
   });
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
-
-    const found = await source.find([
-      second.id,
-      'identity-provider:nothing',
-      first.id,
-    ]);
-
-    expect(found).toEqual([second, first]);
-  });
-
   it('makes one that can be found afterwards', async () => {
     const source = setup();
 
@@ -136,25 +121,6 @@ describe(createIdentityProviderUserSource, () => {
     expect(await source.find([before.id])).toEqual([
       { ...before, name: 'Something else' },
     ]);
-  });
-
-  it('refuses a step that makes no sense', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      status: 'invited',
-      name: 'Ada Field',
-      email: 'ada@mail.invalid',
-      phone: '+00 555 0101',
-      picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-      role: 'seller',
-      city: 'Eastmere',
-      language: 'en',
-      about: 'Collects old maps and answers within a day.',
-    });
-
-    await expect(
-      source.change(id, { status: 'blocked' }),
-    ).rejects.toMatchObject({ status: 409 });
   });
 
   it('says what it can’t do, and refuses it', async () => {

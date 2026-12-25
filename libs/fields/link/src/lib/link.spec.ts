@@ -1,14 +1,12 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { OnlyWithFilter as LinkFilter } from '@marketplace/fields/shared';
 import { LinkDisplay } from './link-display/link-display';
 import { LinkCardLabel } from './link-card-label/link-card-label';
 import { LinkFormInput } from './link-form-input/link-form-input';
 import { LinkTableCell } from './link-table-cell/link-table-cell';
 import { drawField } from '@marketplace/fields/testing';
 import { LinkCardLabel as LinkComparisonCell } from './link-card-label/link-card-label';
-import { PlainSettings as LinkSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'link',
@@ -90,34 +88,5 @@ describe('fields/link', () => {
 
     expect(changed).toHaveBeenLastCalledWith({ url: 'https://example.com/' });
     expect(field.value).toBe('example.com');
-  });
-
-  it('filters out listings without one', async () => {
-    const changed = edit(LinkFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only with a link' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with a link' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(LinkSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
   });
 });
