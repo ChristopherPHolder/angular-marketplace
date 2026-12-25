@@ -7,10 +7,10 @@
  * changes its own area and nothing else.
  */
 import { dirname, join } from 'node:path';
-import { presetOf } from '../generate/areas/widgets.mjs';
-import { camel, pascal, permissionFor, slug } from '../generate/names.mjs';
-import { accessTo, isAlwaysOn, map } from '../map/libraries.mjs';
+import { accessTo, isAlwaysOn, map } from '../map/plan.mjs';
+import { presetsOf } from '../map/presets.mjs';
 import { studioBlocks } from './blocks.mjs';
+import { camel, pascal, permissionFor, slug } from './names.mjs';
 import { sharedBy } from './page-state.mjs';
 import { importPathOf } from './config-files.mjs';
 import { textOf } from './files.mjs';
@@ -66,16 +66,20 @@ export function registryFiles(root) {
     })),
   );
 
-  /** A preset is there as soon as the plan says so. There is nothing to build. */
-  const presetIn = (area, domain, widget) => {
-    if (!domain.presets?.includes(widget)) return undefined;
-    const found = presetOf(area.name, domain.name, widget);
-    if (!found)
-      problems.push(
-        `${area.name}/${domain.name}/${slug(widget)} is a preset, but does more than one can`,
-      );
-    return found;
-  };
+  /** A preset has no library of its own. */
+  const presetIn = (area, domain, widget) =>
+    presetsOf(area.name)[`${domain.name}/${slug(widget)}`];
+  for (const area of map.areas) {
+    const planned = new Set(
+      area.domains.flatMap(({ name, widgets }) =>
+        widgets.map((widget) => `${name}/${slug(widget)}`),
+      ),
+    );
+    for (const name of Object.keys(presetsOf(area.name))) {
+      if (!planned.has(name))
+        problems.push(`${area.name}/${name} is a preset that isn't in the map`);
+    }
+  }
 
   const { modules, pages, widgets, ...sharedBlocks } = studioBlocks({
     ...libraries,
@@ -112,17 +116,18 @@ export const areas: readonly AreaRegistration[] = [${registered.map(areaName).jo
         `'${domain.name}': [${found.map((widget) => `'${slug(widget)}'`)}]`,
       );
       for (const widget of found) {
-        const like = presetIn(area, domain, widget);
-        const from = like
-          ? `preset('${like.like}', ${JSON.stringify(like.options)})`
-          : load(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`);
-        loads.push(`'${domain.name}/${slug(widget)}': ${from}`);
+        if (presetIn(area, domain, widget)) continue;
+        loads.push(
+          `'${domain.name}/${slug(widget)}': ${load(`${path}/widget-${slug(widget)}`, `${pascal(widget)}Widget`)}`,
+        );
       }
     }
+    const hasPresets = Object.keys(presetsOf(area.name)).length > 0;
+    if (hasPresets) loads.unshift('...loadsOf(presets)');
     if (loads.length) {
       own[`${src}/lib/widgets.ts`] =
         `${HEADER}import { WidgetLoads } from '@marketplace/core/areas/util';
-${loads.some((one) => one.includes(': preset(')) ? "import { preset } from '@marketplace/core/widgets/util';\n" : ''}
+${hasPresets ? "import { loadsOf } from '@marketplace/core/widgets/util';\nimport { presets } from './presets';\n" : ''}
 export const loads: WidgetLoads = {${loads.join(',\n')}};
 `;
     }
@@ -175,7 +180,7 @@ export const ${areaName(area)}: AreaRegistration = {
 
 export const blocks: AreaBlocks = {
   ${Object.entries(own)
-    .map(([name, list]) => `${name}: ${JSON.stringify(list)},`)
+    .map(([name, list]) => `${name}: ${JSON.stringify(list, leaveOut)},`)
     .join('\n')}
   widgetSettings: {${settings.join(',\n')}},
 };
@@ -332,8 +337,8 @@ export const connections: Readonly<Record<string, () => unknown>> = {${connectio
 export const sharedBlocks: SharedBlocks = ${JSON.stringify(sharedBlocks)};
 `;
 
-  const plugins = map.areas.flatMap(({ name, server }) =>
-    server && has(`server/areas/${name}`, `${camel(name)}Server`)
+  const plugins = map.areas.flatMap(({ name }) =>
+    has(`server/areas/${name}`, `${camel(name)}Server`)
       ? [{ area: name, plugin: `${camel(name)}Server` }]
       : [],
   );
@@ -345,14 +350,7 @@ ${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`
 export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ area, plugin }) => `{ area: '${area}', plugin: ${plugin} }`).join(',\n')}];
 `;
 
-  const onServer = map.areas.flatMap((area) =>
-    area.onServer.map((domain) => ({
-      area,
-      domain,
-      path: `${area.name}/${domain.name}`,
-    })),
-  );
-  const facts = [...domains, ...onServer].map(({ area, domain, path }) => {
+  const facts = domains.map(({ area, domain, path }) => {
     const uses = domain.uses.map((used) => `'${area.name}/${used}'`);
     const pages = domain.pages.map((page) => `'${slug(page)}'`);
     const permission = (may) =>
@@ -458,3 +456,9 @@ function namesIn(list) {
     .filter((one) => one && !one.startsWith('type '))
     .map((one) => one.split(' as ').at(-1));
 }
+
+/** What most blocks say no to isn't worth a line in each of them. */
+const leaveOut = (key, value) =>
+  value === false || (key && Array.isArray(value) && !value.length)
+    ? undefined
+    : value;

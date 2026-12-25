@@ -5,7 +5,7 @@
  *
  *   npm run duplicates               all libraries; fails if there is a copy
  *   npm run duplicates -- orders/    only copies that touch these libraries
- *   npm run duplicates -- --similar  also those with the same template but other code
+ *   npm run duplicates -- --similar  also those with the same template but other code or styles
  */
 import { globSync, readFileSync, existsSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -24,7 +24,10 @@ const components = globSync('libs/**/src/**/*.ts', { cwd: root })
   .map(read)
   .filter((one) => one && !isOnlyASlot(one.template));
 
-const copies = groupsOf(components, ({ template, code }) => template + code);
+const copies = groupsOf(
+  components,
+  ({ template, code, styles }) => template + code + styles,
+);
 const similar = groupsOf(components, ({ template }) => template).filter(
   (group) => !copies.includes(group),
 );
@@ -55,6 +58,8 @@ function read(file) {
     source.match(/\btemplate:\s*'([^'\n]*)'/) ??
     [];
   const template = existsSync(html) ? readFileSync(html, 'utf8') : inline;
+  const scss = join(root, file.replace(/\.ts$/, '.scss'));
+  const [, inlineStyles = ''] = source.match(/\bstyles:\s*`([\s\S]*?)`/) ?? [];
   const name = basename(file, '.ts')
     .split('-')
     .map((word) => word[0].toUpperCase() + word.slice(1))
@@ -65,6 +70,10 @@ function read(file) {
       .replace(/^libs\//, '')
       .replace(/\/src(\/.*)?$/, ''),
     template: plain(template, name),
+    styles: plain(
+      existsSync(scss) ? readFileSync(scss, 'utf8') : inlineStyles,
+      name,
+    ),
     // Imports only repeat what the code and the template use.
     code: plain(source.slice(source.indexOf('export class')), name),
   };

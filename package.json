@@ -6,7 +6,6 @@
   "scripts": {
     "map": "node tools/map/write-docs.mjs",
     "libraries": "node tools/libraries/sync.mjs",
-    "generate": "node tools/generate/index.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
     "new-market": "node tools/new-market/index.mjs"
   },

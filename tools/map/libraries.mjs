@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { ENTITIES, entityOf } from '../generate/entities.mjs';
 import { waysOf } from '../generate/entities/ways.mjs';
+import { presetsOf } from './presets.mjs';
 
 /** Everything we thought of, also what isn't built for now. */
 export const wholeMap = JSON.parse(
@@ -267,6 +268,9 @@ const usedEntities = (area, { uses }) =>
   });
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const isPreset = (area, domain, widget) =>
+  `${domain.name}/${slug(widget)}` in presetsOf(area.name);
 
 /** The kinds of library each kind may import. `import()` counts too. */
 const ALLOWED_TYPES = {
@@ -905,7 +909,7 @@ export function planLibraries() {
       }
       for (const widget of domain.widgets) {
         // Another widget with options of its own: nothing to build.
-        if (domain.presets?.includes(widget)) continue;
+        if (isPreset(area, domain, widget)) continue;
         const choices = designsOf(area, domain, widget);
         const designs = choices.length ? choices : [widget];
         const family = domain.designs?.[widget]
@@ -1348,10 +1352,7 @@ export function findProblems(libraries) {
           );
         }
       }
-      for (const widget of [
-        ...Object.keys(domain.designs ?? {}),
-        ...(domain.presets ?? []),
-      ]) {
+      for (const widget of Object.keys(domain.designs ?? {})) {
         if (!domain.widgets.includes(widget)) {
           problems.push(`${area.name}/${domain.name} has no "${widget}"`);
         }
@@ -1416,13 +1417,10 @@ export function findProblems(libraries) {
         problems.push(`The ${via} "${name}" names ${end}, which doesn't exist`);
       }
     }
-    const isPreset = find(
-      find(map.areas, from.split('/')[0])?.domains ?? [],
-      from.split('/')[1],
-    )?.presets?.includes(name);
+    const [area, domain] = from.split('/');
     if (
       via === 'widget' &&
-      !isPreset &&
+      !isPreset({ name: area }, { name: domain }, name) &&
       !libraries.has(`${from}/widget-${slug(name)}`)
     ) {
       problems.push(`${from} has no widget "${name}"`);

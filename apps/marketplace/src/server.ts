@@ -78,24 +78,9 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
   process.env['INTERNAL_ORIGIN'] ??= `http://${self}:${port}`;
   await app.listen({ port, host });
   console.log(`Server listening on http://localhost:${port}`);
-  await tellNx();
 }
 
-/** Set when Nx waits for this server to be ready. */
-async function tellNx(): Promise<void> {
-  if (!process.env['NX_READY_SIGNAL_SOCKET']) return;
-  try {
-    // Function keeps TypeScript and bundlers from rewriting or bundling the import
-    const load = new Function('s', 'return import(s)') as (
-      s: string,
-    ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
-    (await load('@nx/js/ready-signal')).emitReadySignal(app.server);
-  } catch {
-    // @nx/js isn't installed
-  }
-}
-
-/** For the Angular CLI: the dev server and the build ask the same app. */
+/** What Vite's dev server passes requests on to. */
 export const reqHandler = createNodeRequestHandler(
   async (request, response) => {
     await app.ready();

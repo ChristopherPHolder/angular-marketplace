@@ -33,11 +33,10 @@ export function tagsOf({ path, layer, type }) {
 }
 
 /**
- * @param library one of `planLibraries()`
- * @param hasParts whether its code is in folders with an entry point each
+ * @param library its `path`, `layer` and `type`
  * @param tested whether it has specs; a test run without any fails
  */
-export function configFiles(library, { hasParts, purpose, tested }) {
+export function configFiles(library, { purpose, tested }) {
   const { path, layer } = library;
   const root = `libs/${path}`;
   const up = '../'.repeat(root.split('/').length);
@@ -48,7 +47,7 @@ export function configFiles(library, { hasParts, purpose, tested }) {
     'project.json': json({
       name: nameOf(path),
       $schema: `${up}node_modules/nx/schemas/project-schema.json`,
-      sourceRoot: hasParts ? root : `${root}/src`,
+      sourceRoot: root,
       prefix: prefixOf(path),
       projectType: 'library',
       tags: tagsOf(library),
@@ -63,7 +62,7 @@ export function configFiles(library, { hasParts, purpose, tested }) {
         outDir: `${up}dist/out-tsc`,
         types: ['vitest/globals', ...(layer === 'server' ? ['node'] : [])],
       },
-      include: [hasParts ? '**/*.ts' : 'src/**/*.ts'],
+      include: ['**/*.ts'],
     }),
   };
 }

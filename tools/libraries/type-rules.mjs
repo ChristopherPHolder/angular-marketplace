@@ -5,7 +5,8 @@
 export const MAY_USE = {
   // Lists what there is. Only the app may use it, which has every type.
   registration: ['shell', 'widget', 'ui', 'data-access', 'util'],
-  shell: ['feature', 'data-access', 'util', 'testing'],
+  // Most routes say how a kind of thing looks, and a shared page shows it.
+  shell: ['feature', 'ui', 'data-access', 'util', 'testing'],
   feature: ['ui', 'data-access', 'util', 'testing'],
   widget: ['ui', 'data-access', 'util', 'testing'],
   ui: ['ui', 'util', 'testing'],

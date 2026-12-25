@@ -1,12 +1,12 @@
 /**
- * Keeps the libraries in `libs/` in step with the plan in `tools/map/map.json`.
+ * Writes the files around the code in `libs/`, and checks what its parts use.
  *
  *   npm run libraries                      refresh the files around every existing library
- *   npm run libraries -- core/ toolkit/    also create the planned ones whose path starts like this
+ *   npm run libraries -- orders/history/ui   also start a new part
  *   npm run libraries -- --check           change nothing, fail if something is out of step or used by nobody
  *
- * It never touches `src` once that exists, except in `<area>/registration`,
- * which it writes itself. See `registry.mjs`.
+ * It never touches code, except in `<area>/registration`, which it writes from the
+ * plan in `tools/map/map.json`. See `registry.mjs`.
  */
 import {
   existsSync,
@@ -20,24 +20,21 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { purposeOf } from '../map/purpose.mjs';
-import { map, packageOf, planLibraries } from '../map/libraries.mjs';
+import { map } from '../map/plan.mjs';
 import { configFiles, importPathOf } from './config-files.mjs';
 import { readAhead, remember, textOf } from './files.mjs';
 import { findImports } from './imports.mjs';
-import { originOf } from './origin.mjs';
+import { findParts, packageOf } from './parts.mjs';
 import { REGISTRY_FOLDERS, registryFiles } from './registry.mjs';
 import { MAY_USE } from './type-rules.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
-// The generator runs this too, with arguments of its own.
-const isMain = process.argv[1]?.endsWith('sync.mjs');
-const wanted = isMain ? args.filter((arg) => !arg.startsWith('--')) : [];
+const wanted = args.filter((arg) => !arg.startsWith('--'));
 
 await readAhead(join(root, 'libs'));
 
-const plan = planLibraries();
 const prettier = await resolveConfig(join(root, 'package.json'));
 const outOfStep = [];
 const imported = new Map();
@@ -45,63 +42,53 @@ const imported = new Map();
 const partsOf = new Map();
 const problems = [];
 
+/** What others build on. Areas and kinds of things mostly say how they differ, and are tested where they do more. */
+const TESTED = ['core', 'design-system', 'toolkit', 'server', 'shell'];
+
 // First, because it writes the code of the registrations.
 await writeRegistry();
 
-const paths = [...plan.keys()].filter(
-  (path) =>
-    existsSync(join(root, 'libs', path, 'src')) ||
-    wanted.some((start) => path.startsWith(start)),
-);
+for (const path of wanted.filter(
+  (one) => !existsSync(join(root, 'libs', one)),
+)) {
+  mkdirSync(join(root, 'libs', path, 'src'), { recursive: true });
+  writeFileSync(join(root, 'libs', path, 'src/index.ts'), 'export {};\n');
+}
+// After the registrations, which are parts too.
+const parts = findParts(root);
 
-for (const path of paths) {
-  const library = plan.get(path);
-  const folder = join(root, 'libs', path);
-  const generated = originOf(path) === 'generated';
-  const imports = findImports(join(folder, 'src'));
+for (const { path, type, layer } of parts.values()) {
+  if (!MAY_USE[type]) {
+    problems.push(`Nobody knows what ${path} is, going by its name`);
+    continue;
+  }
+  const imports = findImports(join(root, 'libs', path, 'src'));
   imported.set(path, imports);
+  partsOf.set(packageOf(path), [...(partsOf.get(packageOf(path)) ?? []), path]);
 
   for (const name of imports.published) {
     const target = name.startsWith('@marketplace/') && name.slice(13);
     if (!target) continue;
-    const free = /^(toolkit|design-system)\//.test(target);
-    if (!plan.has(target))
-      problems.push(`${path} imports ${target}, which isn't in the map`);
-    else if (!free && !library.imports.includes(target))
-      problems.push(`${path} imports ${target}, but the map doesn't say so`);
-    else if (!MAY_USE[library.type].includes(plan.get(target).type))
+    const used = parts.get(target);
+    if (!used) problems.push(`${path} imports ${target}, which doesn't exist`);
+    else if (!MAY_USE[type].includes(used.type))
       problems.push(
-        `${path} is ${library.type}, so it can't use ${target}, which is ${plan.get(target).type}`,
+        `${path} is ${type}, so it can't use ${target}, which is ${used.type}`,
       );
   }
-  if (library.type === 'ui' && imports.usesHttp)
+  if (type === 'ui' && imports.usesHttp)
     problems.push(`${path} is ui, so it can't ask a server for anything`);
 
   // Interfaces, lists that are written from the plan, routes the app tests all at
-  // once, and helpers of tests. For generated code see `tests.json` in tools/generate.
+  // once, and helpers of tests.
   const isPlain = ['contract', 'registration', 'shell', 'testing'].includes(
-    library.type,
+    type,
   );
-  if (imports.hasCode && !imports.tested && !isPlain && !generated) {
+  if (imports.hasCode && !imports.tested && !isPlain && TESTED.includes(layer))
     problems.push(`${path} has no tests`);
-  }
-
-  const name = packageOf(path);
-  const isPart = name !== path;
-  if (isPart) partsOf.set(name, [...(partsOf.get(name) ?? []), path]);
-  if (!isPart) {
-    await writeAround(library, {
-      tested: imports.tested,
-      purpose: purposeOf(path),
-    });
-  }
-  if (!checkOnly && !existsSync(join(folder, 'src/index.ts'))) {
-    mkdirSync(join(folder, 'src'), { recursive: true });
-    writeFileSync(join(folder, 'src/index.ts'), 'export {};\n');
-  }
 }
 
-for (const [name, parts] of partsOf) await writePackage(name, parts);
+for (const [name, own] of partsOf) await writePackage(name, own);
 await writePaths();
 tidyUp();
 
@@ -114,9 +101,7 @@ if (checkOnly) problems.push(...findUnused());
 for (const problem of problems) console.error(problem);
 if (checkOnly)
   for (const file of outOfStep) console.error(`Out of step: ${file}`);
-console.log(
-  `${new Set(paths.map(packageOf)).size} libraries with ${paths.length} of ${plan.size} planned parts`,
-);
+console.log(`${partsOf.size} libraries with ${parts.size} parts`);
 if (problems.length || (checkOnly && outOfStep.length)) process.exitCode = 1;
 
 /**
@@ -204,7 +189,7 @@ function isForTests(path) {
 
 /** Takes away the project files of what is a part now, and what is around nothing. */
 function tidyUp() {
-  const projects = new Set([...plan.keys()].map(packageOf));
+  const projects = new Set(partsOf.keys());
   for (const file of globSync('libs/**/project.json', {
     cwd: root,
     exclude: ['**/node_modules'],
@@ -212,10 +197,6 @@ function tidyUp() {
     const folder = dirname(file);
     const path = folder.slice('libs/'.length);
     if (projects.has(path)) continue;
-    const isPart = plan.has(path);
-    // What isn't in the plan at all may be on its way in, or a mistake to look at.
-    if (!isPart && ![...plan.keys()].some((one) => one.startsWith(`${path}/`)))
-      continue;
     const leftovers = ['README.md', 'project.json', 'tsconfig.json'].filter(
       (name) => existsSync(join(root, folder, name)),
     );
@@ -225,26 +206,19 @@ function tidyUp() {
 }
 
 /** One library around the parts in a folder. */
-async function writePackage(name, parts) {
-  const types = new Set(parts.map((path) => plan.get(path).type));
-  await writeAround(
-    {
-      path: name,
-      layer: plan.get(parts[0]).layer,
-      type: types.size > 1 ? 'domain' : [...types][0],
-    },
-    {
-      hasParts: true,
-      tested: parts.some((path) => imported.get(path).tested),
-      purpose: `One library with these parts. Import each by its own path, such as \`${importPathOf(parts[0])}\`.\n\n${parts.map((path) => `- \`${path.slice(name.length + 1)}\`: ${purposeOf(path)}`).join('\n')}`,
-    },
-  );
-}
-
-/** Everything around the code of a library. */
-async function writeAround(library, about) {
+async function writePackage(name, own) {
+  const types = new Set(own.map((path) => parts.get(path).type));
+  const library = {
+    path: name,
+    layer: parts.get(own[0]).layer,
+    type: types.size > 1 ? 'domain' : [...types][0],
+  };
+  const about = {
+    tested: own.some((path) => imported.get(path).tested),
+    purpose: `One library with these parts. Import each by its own path, such as \`${importPathOf(own[0])}\`.\n\n${own.map((path) => `- \`${path.slice(name.length + 1)}\`: ${purposeOf(path)}`).join('\n')}`,
+  };
   for (const [file, content] of Object.entries(configFiles(library, about))) {
-    await write(join(root, 'libs', library.path, file), content);
+    await write(join(root, 'libs', name, file), content);
   }
 }
 
@@ -270,16 +244,12 @@ async function write(file, content) {
 async function writePaths() {
   const file = join(root, 'tsconfig.base.json');
   const config = JSON.parse(readFileSync(file, 'utf8'));
-  const found = globSync('libs/**/src/index.ts', {
-    cwd: root,
-    exclude: ['**/node_modules'],
-  }).map((index) => index.slice('libs/'.length, -'/src/index.ts'.length));
-  const lines = found
-    .filter((path) => !partsOf.has(path))
-    // `*` stands for any number of folders.
-    .map((path) => (packageOf(path) === path ? path : `${packageOf(path)}/*`));
+  // `*` stands for any number of folders.
+  const lines = [...partsOf].map(([name, [first]]) =>
+    first === name ? name : `${name}/*`,
+  );
   config.compilerOptions.paths = Object.fromEntries(
-    [...new Set(lines)]
+    lines
       .sort()
       .map((path) => [importPathOf(path), [`./libs/${path}/src/index.ts`]]),
   );
@@ -304,7 +274,8 @@ async function writeRegistry() {
   }
   for (const folder of REGISTRY_FOLDERS) {
     for (const file of globSync(`${folder}/**/*.ts`, { cwd: root })) {
-      if (registry.files[file]) continue;
+      // Presets are written by hand.
+      if (registry.files[file] || file.endsWith('/presets.ts')) continue;
       if (checkOnly) outOfStep.push(file);
       else rmSync(join(root, file));
     }
