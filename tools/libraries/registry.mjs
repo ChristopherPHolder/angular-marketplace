@@ -285,14 +285,19 @@ export const layoutOptions: Readonly<
   const fields = map.fields.types.flatMap((type) => {
     const library = `fields/${slug(type)}`;
     const name = pascal(type);
-    if (!surfaces.every(({ suffix }) => has(library, name + suffix))) return [];
-    return [
-      `field('${slug(type)}', '${name}', () => import('${importPathOf(library)}'))`,
-    ];
+    return surfaces.every(({ suffix }) => has(library, name + suffix))
+      ? [{ type: slug(type), name, library }]
+      : [];
   });
   files[`${FIELDS}/index.ts`] =
     `${HEADER}export { fields } from './lib/fields';\n`;
   files[`${FIELDS}/lib/fields.ts`] = fieldsFile(surfaces, fields);
+  for (const group of new Set(surfaces.map(({ surface }) => groupOf(surface))))
+    files[`${FIELDS}/lib/${group}.ts`] = fieldGroupFile(
+      group,
+      surfaces.filter(({ surface }) => groupOf(surface) === group),
+      fields,
+    );
 
   const imports = [];
   const sources = map.sources.flatMap(({ name: source, provides }) =>
@@ -379,29 +384,47 @@ export const domains: readonly Domain[] = [${facts.join(',\n')}];
   return { files, problems };
 }
 
-/**
- * All of this is in the first download, and there is one line more for every
- * type of field. So the surfaces are listed once, not once per type.
- */
-function fieldsFile(surfaces, entries) {
-  return `${HEADER}import { Type } from '@angular/core';
-import { FieldDefinition } from '@marketplace/core/catalog/util';
+/** Who only looks at a value downloads nothing to change it with. */
+const groupOf = (surface) =>
+  ({ filter: 'filtering', 'form-input': 'asking', settings: 'setting-up' })[
+    surface
+  ] ?? 'showing';
 
-/** A field's components are named by its type and the surface, such as \`TextFilter\`. */
-function field(
-  type: string,
-  name: string,
-  library: () => Promise<Record<string, unknown>>,
-): FieldDefinition {
-  const load = (surface: string) => async () =>
-    (await library())[name + surface] as Type<unknown>;
-  return {
-    type,
-    load: {${surfaces.map(({ surface, suffix }) => `'${surface}': load('${suffix}')`).join(',\n')}},
-  };
+/**
+ * This one is in the first download, so it only has names. The components come
+ * in one download for each thing people do, with all types: each is small, and
+ * a page usually needs many of them.
+ */
+function fieldsFile(surfaces, fields) {
+  const loads = surfaces.map(
+    ({ surface }) =>
+      `'${surface}': async () => (await import('./${groupOf(surface)}')).components[\`\${type}/${surface}\`]`,
+  );
+  return `${HEADER}import { FieldDefinition } from '@marketplace/core/catalog/util';
+
+const types = [${fields.map(({ type }) => `'${type}'`).join(', ')}] as const;
+
+export const fields: readonly FieldDefinition[] = types.map((type) => ({
+  type,
+  load: {${loads.join(',\n')}},
+}));
+`;
 }
 
-export const fields: readonly FieldDefinition[] = [${entries.join(',\n')}];
+function fieldGroupFile(group, surfaces, fields) {
+  const imports = fields.map(
+    ({ name, library }) =>
+      `import { ${surfaces.map(({ suffix }) => name + suffix).join(', ')} } from '${importPathOf(library)}';`,
+  );
+  const entries = fields.flatMap(({ type, name }) =>
+    surfaces.map(
+      ({ surface, suffix }) => `'${type}/${surface}': ${name}${suffix}`,
+    ),
+  );
+  return `${HEADER}${imports.join('\n')}
+
+/** What every type of field needs for ${group.replace('-', ' ')}. */
+export const components = {${entries.join(',\n')}};
 `;
 }
 

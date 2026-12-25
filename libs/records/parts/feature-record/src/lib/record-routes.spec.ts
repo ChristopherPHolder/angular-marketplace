@@ -67,7 +67,7 @@ describe(recordRoutes, () => {
     await userEvent.click(
       await screen.findByRole('tab', { name: 'Quick edit' }),
     );
-    const note = screen.getByRole('textbox', { name: 'Note' });
+    const note = await screen.findByRole('textbox', { name: 'Note' });
     await userEvent.clear(note);
     await userEvent.type(note, 'Ring twice');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));

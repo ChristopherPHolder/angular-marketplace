@@ -14,7 +14,7 @@ import { KindFlow } from '../kind-flow/kind-flow';
 import { KindPrintSheet } from '../kind-print-sheet/kind-print-sheet';
 import { KindQuickEdit } from '../kind-quick-edit/kind-quick-edit';
 
-/** More ways to look at one. Nothing is open until somebody asks. */
+/** More ways to look at one. Nothing is open, or downloaded, until somebody asks. */
 @Component({
   selector: 'core-kind-inspector',
   imports: [
