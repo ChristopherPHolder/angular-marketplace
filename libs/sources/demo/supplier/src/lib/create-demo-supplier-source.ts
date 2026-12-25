@@ -1,39 +1,30 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Supplier,
+  SUPPLIER_KIND,
+  SupplierDraft,
+  supplierProblem,
+} from '@marketplace/entities/supplier/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { SupplierSource } from '@marketplace/entities/supplier/contract';
-import {
-  Supplier,
-  SupplierDraft,
-  canSupplierBecome,
-  supplierTitle,
-  selectSuppliers,
-  supplierProblem,
-} from '@marketplace/entities/supplier/model';
-
 import { makeSuppliers } from './make-suppliers';
 
 /** Suppliers that live in memory. What people change stays until the server stops. */
 export function createDemoSupplierSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): SupplierSource {
+): DataSource<Supplier, SupplierDraft> {
   const demo = connection.market(market);
 
   const settle = (item: Supplier): Supplier => item;
-  const table = demo.table<Supplier>(
-    'supplier',
-    supplierTitle,
-    (start, chance) => makeSuppliers(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SUPPLIER_KIND, makeSuppliers, settle);
 
   return demoSource<Supplier, SupplierDraft, Supplier>({
-    label: 'supplier',
+    kind: SUPPLIER_KIND,
     table,
-    select: selectSuppliers,
     begin: (draft, id) => {
       const number = Number(id.slice('demo:'.length));
       return {
@@ -47,8 +38,6 @@ export function createDemoSupplierSource(
       };
     },
     settle,
-
-    canBecome: canSupplierBecome,
     problem: (after) => supplierProblem(after),
   });
 }

@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Picture } from '@marketplace/core/media/util';
 import type { AttributeValues } from '@marketplace/core/catalog/util';
@@ -50,19 +51,4 @@ export const toPoint = ({ latitude, longitude }: Coordinates): Point => ({
 });
 
 /** Their `812` is `partner-marketplace:812` everywhere else. */
-export const fromOwnId = (id: string): string => `partner-marketplace:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^partner-marketplace:/, '');
-
-/** Reads their word for something. What the partner marketplace invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('partner-marketplace');

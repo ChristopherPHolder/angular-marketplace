@@ -17,11 +17,11 @@ describe(createMessageProviderConnection, () => {
   it('accepts a message, and only once', async () => {
     const account = createMessageProviderConnection({ now }).account(harbour);
 
-    expect(await account.send(hello, 'first')).toEqual({
+    expect(await account.deliver(hello, 'first')).toEqual({
       message_id: 'msg_1',
       state: 'QUEUED',
     });
-    expect(await account.send(hello, 'first')).toEqual({
+    expect(await account.deliver(hello, 'first')).toEqual({
       message_id: 'msg_1',
       state: 'DUPLICATE',
     });
@@ -33,7 +33,7 @@ describe(createMessageProviderConnection, () => {
   it('shows its key the way they want it', async () => {
     const { account, requests } = setup(accepted());
 
-    await account.send(hello, 'first');
+    await account.deliver(hello, 'first');
 
     expect(Object.fromEntries(requests[0].headers)).toMatchObject({
       authorization: 'Bearer secret',
@@ -50,7 +50,7 @@ describe(createMessageProviderConnection, () => {
     });
     const { account, requests, waits } = setup(busy, accepted());
 
-    await account.send(hello, 'first');
+    await account.deliver(hello, 'first');
 
     expect(waits).toEqual([5000]);
     expect(
@@ -63,7 +63,7 @@ describe(createMessageProviderConnection, () => {
       Response.json({ error: { detail: 'Not today' } }, { status: 400 }),
     );
 
-    await expect(account.send(hello, 'first')).rejects.toMatchObject({
+    await expect(account.deliver(hello, 'first')).rejects.toMatchObject({
       status: 422,
       message: 'Not today',
     });
@@ -75,7 +75,7 @@ describe(createMessageProviderConnection, () => {
       key: 'guessed',
     }).account(harbour);
 
-    await expect(account.send(hello, 'first')).rejects.toMatchObject({
+    await expect(account.deliver(hello, 'first')).rejects.toMatchObject({
       status: 502,
     });
   });

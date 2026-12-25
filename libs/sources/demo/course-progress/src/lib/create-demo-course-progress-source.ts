@@ -1,19 +1,15 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  COURSE_PROGRESS_KIND,
+  CourseProgress,
+  CourseProgressDraft,
+  courseProgressProblem,
+} from '@marketplace/entities/course-progress/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { CourseProgressSource } from '@marketplace/entities/course-progress/contract';
-import {
-  CourseProgress,
-  CourseProgressDraft,
-  canCourseProgressBecome,
-  courseProgressTitle,
-  selectCourseProgresses,
-  courseProgressProblem,
-} from '@marketplace/entities/course-progress/model';
-
 import {
   CourseProgressRecord,
   makeCourseProgresses,
@@ -23,7 +19,7 @@ import {
 export function createDemoCourseProgressSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): CourseProgressSource {
+): DataSource<CourseProgress, CourseProgressDraft> {
   const demo = connection.market(market);
 
   const settle = (item: CourseProgressRecord): CourseProgress => ({
@@ -31,16 +27,15 @@ export function createDemoCourseProgressSource(
     courseName: demo.nameOf('course', item.courseId),
     userName: demo.nameOf('user', item.userId),
   });
-  const table = demo.table<CourseProgress>(
-    'course-progress',
-    courseProgressTitle,
-    (start, chance) => makeCourseProgresses(start, chance).map(settle),
+  const table = demo.tableOf(
+    COURSE_PROGRESS_KIND,
+    makeCourseProgresses,
+    settle,
   );
 
   return demoSource<CourseProgress, CourseProgressDraft, CourseProgressRecord>({
-    label: 'progress in a course',
+    kind: COURSE_PROGRESS_KIND,
     table,
-    select: selectCourseProgresses,
     begin: (draft, id) => ({
       status: 'started',
       startedAt: demo.at(0),
@@ -49,8 +44,6 @@ export function createDemoCourseProgressSource(
       id,
     }),
     settle,
-
-    canBecome: canCourseProgressBecome,
     problem: (after) => courseProgressProblem(after),
   });
 }

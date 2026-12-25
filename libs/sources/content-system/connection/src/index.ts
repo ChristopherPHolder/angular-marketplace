@@ -1,4 +1,3 @@
-// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/create-content-system-connection';
 export { ContentSystemAccount } from './lib/content-system-account';
 export * from './lib/content-system-records';

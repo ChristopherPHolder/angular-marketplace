@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Claim,
+  CLAIM_KIND,
+  ClaimDraft,
+} from '@marketplace/entities/claim/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ClaimSource } from '@marketplace/entities/claim/contract';
-import {
-  Claim,
-  ClaimDraft,
-  canClaimBecome,
-  claimTitle,
-  selectClaims,
-} from '@marketplace/entities/claim/model';
-
 import { ClaimRecord, makeClaims } from './make-claims';
 
 /** Claims that live in memory. What people change stays until the server stops. */
 export function createDemoClaimSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ClaimSource {
+): DataSource<Claim, ClaimDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ClaimRecord): Claim => ({
@@ -27,14 +23,11 @@ export function createDemoClaimSource(
     orderName: demo.nameOf('order', item.orderId),
     openedByName: demo.nameOf('user', item.openedById),
   });
-  const table = demo.table<Claim>('claim', claimTitle, (start, chance) =>
-    makeClaims(start, chance).map(settle),
-  );
+  const table = demo.tableOf(CLAIM_KIND, makeClaims, settle);
 
   return demoSource<Claim, ClaimDraft, ClaimRecord>({
-    label: 'claim',
+    kind: CLAIM_KIND,
     table,
-    select: selectClaims,
     begin: (draft, id) => ({
       status: 'open',
       openedAt: demo.at(0),
@@ -42,7 +35,5 @@ export function createDemoClaimSource(
       id,
     }),
     settle,
-
-    canBecome: canClaimBecome,
   });
 }

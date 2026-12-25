@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Seller,
+  SELLER_KIND,
+  SellerDraft,
+} from '@marketplace/entities/seller/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { SellerSource } from '@marketplace/entities/seller/contract';
-import {
-  Seller,
-  SellerDraft,
-  canSellerBecome,
-  sellerTitle,
-  selectSellers,
-} from '@marketplace/entities/seller/model';
-
 import { SellerRecord, makeSellers } from './make-sellers';
 
 /** Sellers that live in memory. What people change stays until the server stops. */
 export function createDemoSellerSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): SellerSource {
+): DataSource<Seller, SellerDraft> {
   const demo = connection.market(market);
 
   const settle = (item: SellerRecord): Seller => ({
@@ -29,14 +25,11 @@ export function createDemoSellerSource(
       ? demo.nameOf('address', item.addressId)
       : undefined,
   });
-  const table = demo.table<Seller>('seller', sellerTitle, (start, chance) =>
-    makeSellers(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SELLER_KIND, makeSellers, settle);
 
   return demoSource<Seller, SellerDraft, SellerRecord>({
-    label: 'seller',
+    kind: SELLER_KIND,
     table,
-    select: selectSellers,
     begin: (draft, id) => ({
       status: 'pending',
       rating: 0,
@@ -49,7 +42,5 @@ export function createDemoSellerSource(
       id,
     }),
     settle,
-
-    canBecome: canSellerBecome,
   });
 }

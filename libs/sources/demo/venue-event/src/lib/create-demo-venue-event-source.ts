@@ -1,16 +1,14 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import type { VenueEventSource } from '@marketplace/entities/venue-event/contract';
 import {
+  activeHolds,
+  isPlaceTaken,
   PlaceBooking,
+  placesTaken,
+  VENUE_EVENT_KIND,
   VenueEvent,
   VenueEventDraft,
-  activeHolds,
-  canVenueEventBecome,
-  isPlaceTaken,
-  placesTaken,
-  selectVenueEvents,
   venueEventProblem,
-  venueEventTitle,
 } from '@marketplace/entities/venue-event/model';
 import {
   DemoConnection,
@@ -39,7 +37,7 @@ interface Sale extends PlaceBooking {
 export function createDemoVenueEventSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): VenueEventSource {
+): DataSource<VenueEvent, VenueEventDraft> {
   const demo = connection.market(market);
 
   const planOf = (venueId: string): HallPlan =>
@@ -87,25 +85,20 @@ export function createDemoVenueEventSource(
       ? demo.nameOf('user', item.managerId)
       : undefined,
   });
-  const table = demo.table<VenueEvent>(
-    'venue-event',
-    venueEventTitle,
-    (start) => makeVenueEvents(start).map(settle),
-  );
+  const table = demo.tableOf(VENUE_EVENT_KIND, makeVenueEvents, settle);
   const source = demoSource<VenueEvent, VenueEventDraft, VenueEventRecord>({
-    label: 'event',
+    kind: VENUE_EVENT_KIND,
     table,
     // Counted before anything is sorted, so that the fullest one can come first.
     select: (events, request) => {
       const sales = salesByEvent();
-      return selectVenueEvents(
+      return VENUE_EVENT_KIND.select(
         events.map((event) => count(event, sales.get(event.id) ?? [])),
         request,
       );
     },
     begin: (draft, id) => ({ status: 'draft', ...draft, id }),
     settle,
-    canBecome: canVenueEventBecome,
     problem: (after, before) => {
       const sales = salesByEvent().get(after.id) ?? [];
       const taken = sales.filter((sale) => isPlaceTaken(sale, demo.now()));

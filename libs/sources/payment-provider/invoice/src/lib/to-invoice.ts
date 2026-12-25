@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   ProviderInvoice,
   ProviderInvoiceInput,
   fromOwnId,
-  ourWord,
   fromMinor,
   toMinor,
   fromSeconds,

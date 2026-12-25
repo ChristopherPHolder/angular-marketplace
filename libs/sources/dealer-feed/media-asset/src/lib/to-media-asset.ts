@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   PhotoRow,
   fromOwnId,
-  ourWord,
   fromAddress,
   fromPiped,
   fromDigits,

@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  APPROVAL_RULE_KIND,
+  ApprovalRule,
+  ApprovalRuleDraft,
+  approvalRuleProblem,
+} from '@marketplace/entities/approval-rule/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ApprovalRuleSource } from '@marketplace/entities/approval-rule/contract';
-import {
-  ApprovalRule,
-  ApprovalRuleDraft,
-  canApprovalRuleBecome,
-  approvalRuleTitle,
-  selectApprovalRules,
-  approvalRuleProblem,
-} from '@marketplace/entities/approval-rule/model';
-
 import { ApprovalRuleRecord, makeApprovalRules } from './make-approval-rules';
 
 /** Approval rules that live in memory. What people change stays until the server stops. */
 export function createDemoApprovalRuleSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ApprovalRuleSource {
+): DataSource<ApprovalRule, ApprovalRuleDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ApprovalRuleRecord): ApprovalRule => ({
@@ -31,20 +27,13 @@ export function createDemoApprovalRuleSource(
       ? demo.nameOf('company', item.companyId)
       : undefined,
   });
-  const table = demo.table<ApprovalRule>(
-    'approval-rule',
-    approvalRuleTitle,
-    (start, chance) => makeApprovalRules(start, chance).map(settle),
-  );
+  const table = demo.tableOf(APPROVAL_RULE_KIND, makeApprovalRules, settle);
 
   return demoSource<ApprovalRule, ApprovalRuleDraft, ApprovalRuleRecord>({
-    label: 'approval rule',
+    kind: APPROVAL_RULE_KIND,
     table,
-    select: selectApprovalRules,
     begin: (draft, id) => ({ status: 'draft', ...draft, id }),
     settle,
-
-    canBecome: canApprovalRuleBecome,
     problem: (after) => approvalRuleProblem(after),
   });
 }

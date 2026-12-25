@@ -1,4 +1,3 @@
-// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/create-commerce-platform-connection';
 export { CommercePlatformAccount } from './lib/commerce-platform-account';
 export * from './lib/commerce-platform-records';

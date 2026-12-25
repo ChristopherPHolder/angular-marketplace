@@ -1,16 +1,17 @@
+import type { ProviderStandIn } from '@marketplace/core/sources/util';
+import { DEMO_KEY } from '@marketplace/sources/made-up/stand-in';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { makeWorld } from '@marketplace/sources/made-up/world';
 import { answerTo } from './answer-to';
 import type { SearchQuestion } from './questions';
 import { SearchRecord, isFindable, toSearchRecord } from './search-record';
 
-export const DEMO_KEY = 'demo-key';
-
 /**
  * Stands in for the search engine as long as a client has none: answers the same
  * requests in the same way, from memory.
  */
-export class SearchEngineInMemory {
+export class SearchEngineInMemory implements ProviderStandIn {
+  readonly key = DEMO_KEY;
   private readonly indexes = new Map<string, readonly SearchRecord[]>();
   private tasks = 0;
 

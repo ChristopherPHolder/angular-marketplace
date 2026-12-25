@@ -42,14 +42,17 @@ describe(demoSource, () => {
 function setup() {
   const table = new DemoTable<Shelf>([]);
   return demoSource<Shelf, Partial<Shelf>, Shelf>({
-    label: 'shelf',
+    kind: {
+      label: 'Shelf',
+      canBecome: () => true,
+      select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
+        items,
+        total: items.length,
+        page,
+        pageSize,
+      }),
+    },
     table,
-    select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
-      items,
-      total: items.length,
-      page,
-      pageSize,
-    }),
     begin: (draft, id) => ({ status: 'open', boxes: 0, ...draft, id }),
     settle: (item) => item,
     problem: (after, before) => {

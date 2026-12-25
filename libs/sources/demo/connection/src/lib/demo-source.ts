@@ -4,6 +4,7 @@ import {
   ListRequest,
   Page,
 } from '@marketplace/core/api/util';
+import type { Kind } from '@marketplace/core/kinds/util';
 import type { DemoTable } from './demo-table';
 
 interface Kept {
@@ -13,10 +14,10 @@ interface Kept {
 
 /** What is special about one kind of thing. The rest works the same for all of them. */
 export interface DemoRules<T extends Raw, Draft, Raw extends Kept> {
-  /** For messages, such as `listing`. */
-  readonly label: string;
+  readonly kind: Pick<Kind<T>, 'label' | 'select' | 'canBecome'>;
   readonly table: DemoTable<T>;
-  readonly select: (items: readonly T[], request?: ListRequest) => Page<T>;
+  /** Only when something has to be counted before it is sorted. */
+  readonly select?: (items: readonly T[], request?: ListRequest) => Page<T>;
   /** Fills in what nobody is asked for, such as when something was made. */
   readonly begin: (draft: Draft, id: string) => Raw;
   /** Adds names and sums, every time it was made or changed. */
@@ -27,24 +28,23 @@ export interface DemoRules<T extends Raw, Draft, Raw extends Kept> {
   readonly check?: (draft: Draft) => void;
   /** Why it can't be like this, in words for people. Asked for a new one and after every change. */
   readonly problem?: (after: T, before?: T) => string | undefined;
-  readonly canBecome?: (item: T, status: NonNullable<T['status']>) => boolean;
   /** For what happens somewhere else because of it. */
   readonly made?: (item: T) => void;
 }
 
 /** Really lists, finds, makes and changes things, all of it in memory. */
 export function demoSource<T extends Raw, Draft, Raw extends Kept>({
-  label,
+  kind,
   table,
-  select,
+  select = kind.select,
   begin,
   settle,
-  canBecome = () => true,
   touch = (item) => item,
   check,
   problem = () => undefined,
   made,
 }: DemoRules<T, Draft, Raw>): DataSource<T, Draft> {
+  const label = kind.label.toLowerCase();
   const get = (id: string): T => {
     const item = table.get(id);
     if (!item) throw new ApiError(404, `There is no ${label} ${id}`);
@@ -68,10 +68,7 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
     async change(id, changes) {
       const before = get(id);
       const after: T = { ...before, ...changes, id: before.id };
-      if (
-        after.status &&
-        !canBecome(before, after.status as NonNullable<T['status']>)
-      ) {
+      if (after.status && !kind.canBecome(before, after.status)) {
         throw new ApiError(
           409,
           `This ${label} is ${before.status} and can't become ${after.status}`,

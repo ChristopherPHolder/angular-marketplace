@@ -1,19 +1,15 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  MESSAGE_TEMPLATE_KIND,
+  messageProblem,
+  MessageTemplate,
+  MessageTemplateDraft,
+} from '@marketplace/entities/message-template/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { MessageTemplateSource } from '@marketplace/entities/message-template/contract';
-import {
-  MessageTemplate,
-  MessageTemplateDraft,
-  canMessageTemplateBecome,
-  messageTemplateTitle,
-  selectMessageTemplates,
-  messageProblem,
-} from '@marketplace/entities/message-template/model';
-
 import {
   MessageTemplateRecord,
   makeMessageTemplates,
@@ -23,17 +19,17 @@ import {
 export function createDemoMessageTemplateSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): MessageTemplateSource {
+): DataSource<MessageTemplate, MessageTemplateDraft> {
   const demo = connection.market(market);
 
   const settle = (item: MessageTemplateRecord): MessageTemplate => ({
     ...item,
     ownerName: demo.nameOf('user', item.ownerId),
   });
-  const table = demo.table<MessageTemplate>(
-    'message-template',
-    messageTemplateTitle,
-    (start, chance) => makeMessageTemplates(start, chance).map(settle),
+  const table = demo.tableOf(
+    MESSAGE_TEMPLATE_KIND,
+    makeMessageTemplates,
+    settle,
   );
 
   return demoSource<
@@ -41,9 +37,8 @@ export function createDemoMessageTemplateSource(
     MessageTemplateDraft,
     MessageTemplateRecord
   >({
-    label: 'message',
+    kind: MESSAGE_TEMPLATE_KIND,
     table,
-    select: selectMessageTemplates,
     begin: (draft, id) => ({
       status: 'draft',
       sent: 0,
@@ -56,7 +51,6 @@ export function createDemoMessageTemplateSource(
     settle,
     touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
 
-    canBecome: canMessageTemplateBecome,
     problem: (after) => messageProblem(after),
   });
 }

@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   ProductQuestion,
   ProductQuestionInput,
   fromOwnId,
-  ourWord,
 } from '@marketplace/sources/review-provider/connection';
 import type {
   Question,

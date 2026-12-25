@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Quote,
+  QUOTE_KIND,
+  QuoteDraft,
+} from '@marketplace/entities/quote/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { QuoteSource } from '@marketplace/entities/quote/contract';
-import {
-  Quote,
-  QuoteDraft,
-  canQuoteBecome,
-  quoteTitle,
-  selectQuotes,
-} from '@marketplace/entities/quote/model';
-
 import { QuoteRecord, makeQuotes } from './make-quotes';
 
 /** Quotes that live in memory. What people change stays until the server stops. */
 export function createDemoQuoteSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): QuoteSource {
+): DataSource<Quote, QuoteDraft> {
   const demo = connection.market(market);
 
   const settle = (item: QuoteRecord): Quote => ({
@@ -29,14 +25,11 @@ export function createDemoQuoteSource(
       ? demo.nameOf('listing', item.listingId)
       : undefined,
   });
-  const table = demo.table<Quote>('quote', quoteTitle, (start, chance) =>
-    makeQuotes(start, chance).map(settle),
-  );
+  const table = demo.tableOf(QUOTE_KIND, makeQuotes, settle);
 
   return demoSource<Quote, QuoteDraft, QuoteRecord>({
-    label: 'quote',
+    kind: QUOTE_KIND,
     table,
-    select: selectQuotes,
     begin: (draft, id) => ({
       status: 'requested',
       createdAt: demo.at(0),
@@ -44,7 +37,5 @@ export function createDemoQuoteSource(
       id,
     }),
     settle,
-
-    canBecome: canQuoteBecome,
   });
 }

@@ -1,86 +1,47 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { ProviderPage, ProviderRecords } from '@marketplace/core/sources/util';
 import type {
   MapProviderInputs,
   MapProviderRecords,
-  MapProviderResource,
 } from './map-provider-records';
 import type { GroundFeature, PlaceFeature } from './features';
 import type { Position } from './formats';
 
-/** How to get there. Replaced in tests, and by a stand-in in the demo. */
-export interface Reach {
-  readonly fetch: typeof globalThis.fetch;
-  readonly key: string;
-  readonly wait: (milliseconds: number) => Promise<void>;
-  readonly now: () => Date;
+interface Listed {
+  readonly results: readonly unknown[];
+  readonly next: string | null;
 }
-
-const ADDRESS = 'https://maps.invalid/v3';
-/** Trying more often only makes a busy system busier. */
-const ATTEMPTS = 3;
 
 /**
  * The key stands in the address of every request. Places come as GeoJSON, which says
  * the longitude first.
  */
-export class MapProviderAccount {
-  constructor(
-    private readonly market: string,
-    private readonly reach: Reach,
-  ) {}
+export class MapProviderAccount extends ProviderRecords<
+  MapProviderRecords,
+  MapProviderInputs
+> {
+  readonly provider = 'map provider';
+  protected readonly address = 'https://maps.invalid/v3';
+  protected readonly firstPage = 'limit=50';
 
-  /** Everything of one kind, however many pages that takes. */
-  async all<R extends MapProviderResource>(
-    resource: R,
-  ): Promise<readonly MapProviderRecords[R][]> {
-    const found: MapProviderRecords[R][] = [];
-    let path: string | null = this.at(resource, { limit: '50' });
-    while (path) {
-      const response = await this.send('GET', path);
-      const answer = (await response.json()) as {
-        results: readonly MapProviderRecords[R][];
-        next: string | null;
-      };
-      found.push(...answer.results);
+  protected headersOf() {
+    return { Accept: 'application/geo+json' };
+  }
+
+  protected reasonIn({ error_message }: { error_message?: string }) {
+    return error_message;
+  }
+
+  protected pageIn({ results, next }: Listed): ProviderPage<unknown> {
+    return {
+      items: results,
       // Without our key, so nobody can read it in a log of answers.
-      path =
-        answer.next &&
-        `${answer.next.replace(ADDRESS, '')}&key=${encodeURIComponent(this.reach.key)}`;
-    }
-    return found;
+      next: next && this.withKey(next.replace(this.address, '')),
+    };
   }
 
-  async one<R extends MapProviderResource>(
-    resource: R,
-    id: string,
-  ): Promise<MapProviderRecords[R] | undefined> {
-    try {
-      return await this.read<R>(
-        await this.send('GET', this.path(resource, id)),
-      );
-    } catch (error) {
-      if (error instanceof ApiError && error.isMissing) return undefined;
-      throw error;
-    }
-  }
-
-  async create<R extends keyof MapProviderInputs>(
-    resource: R,
-    input: MapProviderInputs[R],
-  ): Promise<MapProviderRecords[R]> {
-    return this.read<R>(await this.send('POST', this.path(resource), input));
-  }
-
-  async change<R extends keyof MapProviderInputs>(
-    resource: R,
-    id: string,
-    input: MapProviderInputs[R],
-  ): Promise<MapProviderRecords[R]> {
-    return this.read<R>(await this.send('PUT', this.path(resource, id), input));
-  }
-
-  async remove(resource: keyof MapProviderInputs, id: string): Promise<void> {
-    await this.send('DELETE', this.path(resource, id));
+  protected override pauseIn({ headers }: Response): number {
+    const until = Date.parse(headers.get('Retry-After') ?? '');
+    return Math.max(1000, until - this.reach.now().getTime() || 0);
   }
 
   /** The best answer first. */
@@ -112,85 +73,21 @@ export class MapProviderAccount {
     what: string,
     query: Readonly<Record<string, string>>,
   ): Promise<readonly T[]> {
-    const response = await this.send('GET', this.at(what, query));
+    const path = this.listPath(what, `${new URLSearchParams(query)}`);
+    const response = await this.send('GET', path);
     return ((await response.json()) as { features: readonly T[] }).features;
   }
 
-  private at(
-    what: string,
-    query: Readonly<Record<string, string>> = {},
-  ): string {
-    return `/${this.market}/${what}?${new URLSearchParams({ ...query, key: this.reach.key })}`;
+  protected override path(resource: string, id?: string): string {
+    return this.withKey(super.path(resource, id));
   }
 
-  private path(resource: MapProviderResource, id?: string): string {
-    return this.at(id ? `${resource}/${encodeURIComponent(id)}` : resource);
+  protected override listPath(resource: string, query: string): string {
+    return this.withKey(`${super.path(resource)}?${query}`);
   }
 
-  private async read<R extends MapProviderResource>(
-    response: Response,
-  ): Promise<MapProviderRecords[R]> {
-    const answer = (await response.json()) as MapProviderRecords[R];
-    return answer;
+  private withKey(path: string): string {
+    const key = encodeURIComponent(this.reach.key);
+    return `${path}${path.includes('?') ? '&' : '?'}key=${key}`;
   }
-
-  /** Waits when they ask for it, and tells what went wrong in our terms. */
-  private async send(
-    method: string,
-    path: string,
-    body?: unknown,
-  ): Promise<Response> {
-    for (let attempt = 1; ; attempt++) {
-      const response = await this.ask(method, path, body);
-      if (response.ok) return response;
-
-      if (response.status === 429 && attempt < ATTEMPTS) {
-        await this.reach.wait(
-          Math.max(
-            1000,
-            Date.parse(response.headers.get('Retry-After') ?? '') -
-              this.reach.now().getTime() || 0,
-          ),
-        );
-        continue;
-      }
-      const answer = (await response.json().catch(() => ({}))) as {
-        error_message?: string;
-      };
-      throw new ApiError(
-        ourStatus(response.status),
-        answer.error_message ?? 'The map provider refused, and didn’t say why',
-      );
-    }
-  }
-
-  private async ask(
-    method: string,
-    path: string,
-    body?: unknown,
-  ): Promise<Response> {
-    return this.reachOut(path, {
-      method,
-      headers: {
-        Accept: 'application/geo+json',
-        ...(body !== undefined && { 'Content-Type': 'application/json' }),
-      },
-      ...(body !== undefined && { body: JSON.stringify(body) }),
-    });
-  }
-
-  private async reachOut(path: string, init: RequestInit): Promise<Response> {
-    try {
-      return await this.reach.fetch(ADDRESS + path, init);
-    } catch {
-      throw new ApiError(0, 'The map provider doesn’t answer');
-    }
-  }
-}
-
-/** A wrong key is our problem, and nothing a visitor could solve by signing in. */
-function ourStatus(status: number): number {
-  if (status === 401 || status === 403 || status >= 500) return 502;
-  if (status === 429) return 503;
-  return status === 400 ? 422 : status;
 }

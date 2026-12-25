@@ -1,5 +1,5 @@
 import { draw } from '@marketplace/sources/made-up/world';
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
 import { Localized, toLocalized, toAddress } from './formats';
 

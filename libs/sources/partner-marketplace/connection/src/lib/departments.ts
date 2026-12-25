@@ -1,6 +1,6 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { ownNumber } from './book';
+import { ownNumber } from '@marketplace/sources/made-up/stand-in';
 
 /** Where something belongs on their side. */
 export interface Department {

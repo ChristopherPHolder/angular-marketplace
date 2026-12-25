@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  MEDIA_ASSET_KIND,
+  MediaAsset,
+  MediaAssetDraft,
+} from '@marketplace/entities/media-asset/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { MediaAssetSource } from '@marketplace/entities/media-asset/contract';
-import {
-  MediaAsset,
-  MediaAssetDraft,
-  canMediaAssetBecome,
-  mediaAssetTitle,
-  selectMediaAssets,
-} from '@marketplace/entities/media-asset/model';
-
 import { MediaAssetRecord, makeMediaAssets } from './make-media-assets';
 
 /** Files that live in memory. What people change stays until the server stops. */
 export function createDemoMediaAssetSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): MediaAssetSource {
+): DataSource<MediaAsset, MediaAssetDraft> {
   const demo = connection.market(market);
 
   const settle = (item: MediaAssetRecord): MediaAsset => ({
@@ -28,16 +24,11 @@ export function createDemoMediaAssetSource(
     address:
       item.kind === 'image' && item.picture ? item.picture.src : item.address,
   });
-  const table = demo.table<MediaAsset>(
-    'media-asset',
-    mediaAssetTitle,
-    (start, chance) => makeMediaAssets(start, chance).map(settle),
-  );
+  const table = demo.tableOf(MEDIA_ASSET_KIND, makeMediaAssets, settle);
 
   return demoSource<MediaAsset, MediaAssetDraft, MediaAssetRecord>({
-    label: 'file',
+    kind: MEDIA_ASSET_KIND,
     table,
-    select: selectMediaAssets,
     begin: (draft, id) => ({
       status: 'processing',
       address: draft.picture?.src ?? '',
@@ -46,7 +37,5 @@ export function createDemoMediaAssetSource(
       id,
     }),
     settle,
-
-    canBecome: canMediaAssetBecome,
   });
 }

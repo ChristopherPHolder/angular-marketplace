@@ -17,12 +17,24 @@ export interface Book {
  */
 export type Books = (list: string, now?: Date) => Book;
 
-/** The same people, listings and orders as in the rest of the demo, so what is said here is about them. */
-export function openBooks(market: MarketConfiguration, firstDay: Date): Books {
-  const world = makeWorld(market, firstDay);
+/**
+ * The same people, listings and orders as in the rest of the demo, so what a provider
+ * says is about them. With `hasOwnGoods`, it has listings nobody else has.
+ */
+export function openBooks(
+  market: MarketConfiguration,
+  provider: string,
+  firstDay: Date,
+  hasOwnGoods = false,
+): Books {
+  const own = `${market.market}/${provider}`;
+  const world = makeWorld(
+    hasOwnGoods ? { ...market, market: own } : market,
+    firstDay,
+  );
   return (list, now = firstDay) => ({
     world,
-    chance: new Chance(`${market.market}/finance-provider/${list}`),
+    chance: new Chance(`${own}/${list}`),
     at: (days) => new Date(now.getTime() + days * 86_400_000).toISOString(),
     money: (amount) => ({
       amount: Math.round(amount * 100) / 100,

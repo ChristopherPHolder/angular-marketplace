@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  PRICE_LIST_KIND,
+  PriceList,
+  PriceListDraft,
+  priceListProblem,
+} from '@marketplace/entities/price-list/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { PriceListSource } from '@marketplace/entities/price-list/contract';
-import {
-  PriceList,
-  PriceListDraft,
-  canPriceListBecome,
-  priceListTitle,
-  selectPriceLists,
-  priceListProblem,
-} from '@marketplace/entities/price-list/model';
-
 import { PriceListRecord, makePriceLists } from './make-price-lists';
 
 /** Price lists that live in memory. What people change stays until the server stops. */
 export function createDemoPriceListSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): PriceListSource {
+): DataSource<PriceList, PriceListDraft> {
   const demo = connection.market(market);
 
   const settle = (item: PriceListRecord): PriceList => ({
@@ -29,20 +25,13 @@ export function createDemoPriceListSource(
       ? demo.nameOf('company', item.companyId)
       : undefined,
   });
-  const table = demo.table<PriceList>(
-    'price-list',
-    priceListTitle,
-    (start, chance) => makePriceLists(start, chance).map(settle),
-  );
+  const table = demo.tableOf(PRICE_LIST_KIND, makePriceLists, settle);
 
   return demoSource<PriceList, PriceListDraft, PriceListRecord>({
-    label: 'price list',
+    kind: PRICE_LIST_KIND,
     table,
-    select: selectPriceLists,
     begin: (draft, id) => ({ status: 'draft', ...draft, id }),
     settle,
-
-    canBecome: canPriceListBecome,
     problem: (after) => priceListProblem(after),
   });
 }

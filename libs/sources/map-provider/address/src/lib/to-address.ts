@@ -1,10 +1,10 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   SavedPlace,
   SavedPlaceInput,
   fromOwnId,
   fromPosition,
   toPosition,
-  ourWord,
 } from '@marketplace/sources/map-provider/connection';
 import type {
   Address,

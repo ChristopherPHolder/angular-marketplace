@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Discount,
   DiscountInput,
   fromOwnId,
-  ourWord,
   fromCents,
   toCents,
 } from '@marketplace/sources/commerce-platform/connection';

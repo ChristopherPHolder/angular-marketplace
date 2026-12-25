@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Picture } from '@marketplace/core/media/util';
 
@@ -31,19 +32,4 @@ export const toSeconds = (moment: string): number =>
   Math.floor(Date.parse(moment) / 1000);
 
 /** Their `812` is `payment-provider:812` everywhere else. */
-export const fromOwnId = (id: string): string => `payment-provider:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^payment-provider:/, '');
-
-/** Reads their word for something. What the payment provider invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('payment-provider');

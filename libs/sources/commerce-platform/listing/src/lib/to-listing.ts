@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Product,
   ProductInput,
   fromOwnId,
-  ourWord,
   fromCents,
   toCents,
   toOwnId,

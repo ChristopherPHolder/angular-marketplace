@@ -1,6 +1,6 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { optional } from './book';
+import { optional } from '@marketplace/sources/made-up/stand-in';
 
 /** What somebody wants to know before they buy. */
 export interface ProductQuestion {

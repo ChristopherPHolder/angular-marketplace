@@ -1,118 +1,118 @@
 # sources-demo
 
-One library with these parts. Import each by its own path, such as `@marketplace/sources/demo/connection`.
+One library with these parts. Import each by its own path, such as `@marketplace/sources/demo/absence`.
 
-- `connection`: Talks to: Made-up data, so everything runs without an account anywhere.
-- `user`: Provides user from demo. Runs on the server only.
-- `address`: Provides address from demo. Runs on the server only.
-- `metric`: Provides metric from demo. Runs on the server only.
-- `media-asset`: Provides media asset from demo. Runs on the server only.
-- `client`: Provides client from demo. Runs on the server only.
-- `market`: Provides market from demo. Runs on the server only.
-- `category`: Provides category from demo. Runs on the server only.
-- `seller`: Provides seller from demo. Runs on the server only.
-- `listing`: Provides listing from demo. Runs on the server only.
-- `collection`: Provides collection from demo. Runs on the server only.
-- `guide`: Provides guide from demo. Runs on the server only.
-- `review`: Provides review from demo. Runs on the server only.
-- `question`: Provides question from demo. Runs on the server only.
-- `booking`: Provides booking from demo. Runs on the server only.
-- `offer`: Provides offer from demo. Runs on the server only.
-- `bid`: Provides bid from demo. Runs on the server only.
-- `order`: Provides order from demo. Runs on the server only.
-- `shipment`: Provides shipment from demo. Runs on the server only.
-- `payment`: Provides payment from demo. Runs on the server only.
-- `payout`: Provides payout from demo. Runs on the server only.
-- `invoice`: Provides invoice from demo. Runs on the server only.
-- `claim`: Provides claim from demo. Runs on the server only.
-- `promotion`: Provides promotion from demo. Runs on the server only.
-- `campaign`: Provides campaign from demo. Runs on the server only.
-- `conversation`: Provides conversation from demo. Runs on the server only.
-- `notification`: Provides notification from demo. Runs on the server only.
-- `abuse-report`: Provides abuse report from demo. Runs on the server only.
-- `case`: Provides case from demo. Runs on the server only.
-- `source-connection`: Provides source connection from demo. Runs on the server only.
-- `quote`: Provides quote from demo. Runs on the server only.
-- `localization`: Provides localization from demo. Runs on the server only.
-- `search`: Provides search from demo. Runs on the server only.
-- `media`: Provides media from demo. Runs on the server only.
-- `maps`: Provides maps from demo. Runs on the server only.
-- `notifications`: Provides notifications from demo. Runs on the server only.
-- `authentication`: Provides authentication from demo. Runs on the server only.
-- `task`: Provides task from demo. Runs on the server only.
-- `document`: Provides document from demo. Runs on the server only.
-- `company`: Provides company from demo. Runs on the server only.
-- `budget`: Provides budget from demo. Runs on the server only.
-- `item`: Provides item from demo. Runs on the server only.
-- `segment`: Provides segment from demo. Runs on the server only.
-- `supplier`: Provides supplier from demo. Runs on the server only.
-- `supplier-price`: Provides supplier price from demo. Runs on the server only.
-- `purchase-order`: Provides purchase order from demo. Runs on the server only.
-- `storage-place`: Provides storage place from demo. Runs on the server only.
-- `stock-item`: Provides stock item from demo. Runs on the server only.
-- `stock-movement`: Provides stock movement from demo. Runs on the server only.
-- `vehicle`: Provides vehicle from demo. Runs on the server only.
-- `route`: Provides route from demo. Runs on the server only.
-- `delivery-area`: Provides delivery area from demo. Runs on the server only.
-- `store`: Provides store from demo. Runs on the server only.
-- `till`: Provides till from demo. Runs on the server only.
-- `shift`: Provides shift from demo. Runs on the server only.
-- `time-entry`: Provides time entry from demo. Runs on the server only.
 - `absence`: Provides absence from demo. Runs on the server only.
-- `training`: Provides training from demo. Runs on the server only.
-- `ledger-account`: Provides ledger account from demo. Runs on the server only.
-- `ledger-entry`: Provides ledger entry from demo. Runs on the server only.
-- `bank-transaction`: Provides bank transaction from demo. Runs on the server only.
-- `requisition`: Provides requisition from demo. Runs on the server only.
-- `recall`: Provides recall from demo. Runs on the server only.
-- `repair`: Provides repair from demo. Runs on the server only.
-- `auction-sale`: Provides auction sale from demo. Runs on the server only.
-- `consignment`: Provides consignment from demo. Runs on the server only.
-- `lot`: Provides lot from demo. Runs on the server only.
-- `bidder`: Provides bidder from demo. Runs on the server only.
-- `article`: Provides article from demo. Runs on the server only.
-- `message-template`: Provides message template from demo. Runs on the server only.
-- `form`: Provides form from demo. Runs on the server only.
-- `form-answer`: Provides form answer from demo. Runs on the server only.
-- `marketing-campaign`: Provides marketing campaign from demo. Runs on the server only.
-- `partner`: Provides partner from demo. Runs on the server only.
-- `job`: Provides job from demo. Runs on the server only.
-- `job-application`: Provides job application from demo. Runs on the server only.
-- `app`: Provides app from demo. Runs on the server only.
-- `workflow`: Provides workflow from demo. Runs on the server only.
-- `workflow-run`: Provides workflow run from demo. Runs on the server only.
-- `installed-app`: Provides installed app from demo. Runs on the server only.
+- `abuse-report`: Provides abuse report from demo. Runs on the server only.
+- `address`: Provides address from demo. Runs on the server only.
 - `api-key`: Provides api key from demo. Runs on the server only.
-- `webhook`: Provides webhook from demo. Runs on the server only.
-- `webhook-delivery`: Provides webhook delivery from demo. Runs on the server only.
 - `api-request`: Provides api request from demo. Runs on the server only.
+- `app`: Provides app from demo. Runs on the server only.
+- `approval-rule`: Provides approval rule from demo. Runs on the server only.
+- `article`: Provides article from demo. Runs on the server only.
+- `asset`: Provides asset from demo. Runs on the server only.
+- `auction-sale`: Provides auction sale from demo. Runs on the server only.
+- `authentication`: Provides authentication from demo. Runs on the server only.
+- `bank-transaction`: Provides bank transaction from demo. Runs on the server only.
+- `bid`: Provides bid from demo. Runs on the server only.
+- `bidder`: Provides bidder from demo. Runs on the server only.
+- `booking`: Provides booking from demo. Runs on the server only.
+- `budget`: Provides budget from demo. Runs on the server only.
+- `business-rule`: Provides business rule from demo. Runs on the server only.
+- `campaign`: Provides campaign from demo. Runs on the server only.
+- `carrier`: Provides carrier from demo. Runs on the server only.
+- `case`: Provides case from demo. Runs on the server only.
+- `catalog`: Provides catalog from demo. Runs on the server only.
+- `category`: Provides category from demo. Runs on the server only.
+- `certificate`: Provides certificate from demo. Runs on the server only.
+- `claim`: Provides claim from demo. Runs on the server only.
+- `client`: Provides client from demo. Runs on the server only.
+- `collection`: Provides collection from demo. Runs on the server only.
+- `company`: Provides company from demo. Runs on the server only.
+- `connection`: Talks to: Made-up data, so everything runs without an account anywhere.
+- `consignment`: Provides consignment from demo. Runs on the server only.
+- `contract`: Provides contract from demo. Runs on the server only.
+- `conversation`: Provides conversation from demo. Runs on the server only.
 - `course`: Provides course from demo. Runs on the server only.
 - `course-progress`: Provides course progress from demo. Runs on the server only.
-- `live-show`: Provides live show from demo. Runs on the server only.
-- `venue`: Provides venue from demo. Runs on the server only.
-- `venue-event`: Provides venue event from demo. Runs on the server only.
-- `season`: Provides season from demo. Runs on the server only.
-- `ticket`: Provides ticket from demo. Runs on the server only.
-- `plan`: Provides plan from demo. Runs on the server only.
-- `asset`: Provides asset from demo. Runs on the server only.
-- `carrier`: Provides carrier from demo. Runs on the server only.
-- `approval-rule`: Provides approval rule from demo. Runs on the server only.
-- `business-rule`: Provides business rule from demo. Runs on the server only.
-- `catalog`: Provides catalog from demo. Runs on the server only.
-- `certificate`: Provides certificate from demo. Runs on the server only.
-- `contract`: Provides contract from demo. Runs on the server only.
 - `cover`: Provides cover from demo. Runs on the server only.
+- `delivery-area`: Provides delivery area from demo. Runs on the server only.
+- `document`: Provides document from demo. Runs on the server only.
 - `experiment`: Provides experiment from demo. Runs on the server only.
+- `form`: Provides form from demo. Runs on the server only.
+- `form-answer`: Provides form answer from demo. Runs on the server only.
 - `goal`: Provides goal from demo. Runs on the server only.
+- `guide`: Provides guide from demo. Runs on the server only.
 - `incident`: Provides incident from demo. Runs on the server only.
+- `installed-app`: Provides installed app from demo. Runs on the server only.
+- `invoice`: Provides invoice from demo. Runs on the server only.
+- `item`: Provides item from demo. Runs on the server only.
+- `job`: Provides job from demo. Runs on the server only.
+- `job-application`: Provides job application from demo. Runs on the server only.
+- `ledger-account`: Provides ledger account from demo. Runs on the server only.
+- `ledger-entry`: Provides ledger entry from demo. Runs on the server only.
+- `listing`: Provides listing from demo. Runs on the server only.
+- `live-show`: Provides live show from demo. Runs on the server only.
+- `localization`: Provides localization from demo. Runs on the server only.
+- `lot`: Provides lot from demo. Runs on the server only.
+- `maps`: Provides maps from demo. Runs on the server only.
+- `market`: Provides market from demo. Runs on the server only.
+- `marketing-campaign`: Provides marketing campaign from demo. Runs on the server only.
+- `media`: Provides media from demo. Runs on the server only.
+- `media-asset`: Provides media asset from demo. Runs on the server only.
+- `message-template`: Provides message template from demo. Runs on the server only.
+- `metric`: Provides metric from demo. Runs on the server only.
+- `notification`: Provides notification from demo. Runs on the server only.
+- `notifications`: Provides notifications from demo. Runs on the server only.
+- `offer`: Provides offer from demo. Runs on the server only.
+- `order`: Provides order from demo. Runs on the server only.
+- `partner`: Provides partner from demo. Runs on the server only.
+- `payment`: Provides payment from demo. Runs on the server only.
+- `payout`: Provides payout from demo. Runs on the server only.
+- `plan`: Provides plan from demo. Runs on the server only.
 - `policy`: Provides policy from demo. Runs on the server only.
 - `price-list`: Provides price list from demo. Runs on the server only.
 - `project`: Provides project from demo. Runs on the server only.
+- `promotion`: Provides promotion from demo. Runs on the server only.
+- `purchase-order`: Provides purchase order from demo. Runs on the server only.
+- `question`: Provides question from demo. Runs on the server only.
+- `quote`: Provides quote from demo. Runs on the server only.
 - `rate-card`: Provides rate card from demo. Runs on the server only.
+- `recall`: Provides recall from demo. Runs on the server only.
 - `release`: Provides release from demo. Runs on the server only.
 - `rental`: Provides rental from demo. Runs on the server only.
+- `repair`: Provides repair from demo. Runs on the server only.
 - `report`: Provides report from demo. Runs on the server only.
+- `requisition`: Provides requisition from demo. Runs on the server only.
+- `review`: Provides review from demo. Runs on the server only.
 - `reward`: Provides reward from demo. Runs on the server only.
 - `role`: Provides role from demo. Runs on the server only.
+- `route`: Provides route from demo. Runs on the server only.
+- `search`: Provides search from demo. Runs on the server only.
+- `season`: Provides season from demo. Runs on the server only.
+- `segment`: Provides segment from demo. Runs on the server only.
+- `seller`: Provides seller from demo. Runs on the server only.
+- `shift`: Provides shift from demo. Runs on the server only.
+- `shipment`: Provides shipment from demo. Runs on the server only.
+- `source-connection`: Provides source connection from demo. Runs on the server only.
+- `stock-item`: Provides stock item from demo. Runs on the server only.
+- `stock-movement`: Provides stock movement from demo. Runs on the server only.
+- `storage-place`: Provides storage place from demo. Runs on the server only.
+- `store`: Provides store from demo. Runs on the server only.
 - `subscription`: Provides subscription from demo. Runs on the server only.
+- `supplier`: Provides supplier from demo. Runs on the server only.
+- `supplier-price`: Provides supplier price from demo. Runs on the server only.
 - `sync-run`: Provides sync run from demo. Runs on the server only.
+- `task`: Provides task from demo. Runs on the server only.
+- `ticket`: Provides ticket from demo. Runs on the server only.
+- `till`: Provides till from demo. Runs on the server only.
+- `time-entry`: Provides time entry from demo. Runs on the server only.
+- `training`: Provides training from demo. Runs on the server only.
+- `user`: Provides user from demo. Runs on the server only.
+- `vehicle`: Provides vehicle from demo. Runs on the server only.
+- `venue`: Provides venue from demo. Runs on the server only.
+- `venue-event`: Provides venue event from demo. Runs on the server only.
+- `webhook`: Provides webhook from demo. Runs on the server only.
+- `webhook-delivery`: Provides webhook delivery from demo. Runs on the server only.
+- `workflow`: Provides workflow from demo. Runs on the server only.
+- `workflow-run`: Provides workflow run from demo. Runs on the server only.

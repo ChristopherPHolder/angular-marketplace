@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Rate,
   RateInput,
   fromOwnId,
-  ourWord,
   fromDecimal,
   toDecimal,
 } from '@marketplace/sources/shipping-provider/connection';

@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 import type { Picture } from '@marketplace/core/media/util';
 import type { AttributeValues } from '@marketplace/core/catalog/util';
@@ -64,19 +65,4 @@ export const toSpecs = (values: AttributeValues): readonly Spec[] =>
   }));
 
 /** Their `812` is `commerce-platform:812` everywhere else. */
-export const fromOwnId = (id: string): string => `commerce-platform:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^commerce-platform:/, '');
-
-/** Reads their word for something. What the shop system invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('commerce-platform');

@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  WORKFLOW_RUN_KIND,
+  WorkflowRun,
+  WorkflowRunDraft,
+} from '@marketplace/entities/workflow-run/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { WorkflowRunSource } from '@marketplace/entities/workflow-run/contract';
-import {
-  WorkflowRun,
-  WorkflowRunDraft,
-  canWorkflowRunBecome,
-  workflowRunTitle,
-  selectWorkflowRuns,
-} from '@marketplace/entities/workflow-run/model';
-
 import { WorkflowRunRecord, makeWorkflowRuns } from './make-workflow-runs';
 
 /** Runs that live in memory. What people change stays until the server stops. */
 export function createDemoWorkflowRunSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): WorkflowRunSource {
+): DataSource<WorkflowRun, WorkflowRunDraft> {
   const demo = connection.market(market);
 
   const settle = (item: WorkflowRunRecord): WorkflowRun => ({
@@ -29,16 +25,11 @@ export function createDemoWorkflowRunSource(
       ? demo.nameOf('user', item.startedById)
       : undefined,
   });
-  const table = demo.table<WorkflowRun>(
-    'workflow-run',
-    workflowRunTitle,
-    (start, chance) => makeWorkflowRuns(start, chance).map(settle),
-  );
+  const table = demo.tableOf(WORKFLOW_RUN_KIND, makeWorkflowRuns, settle);
 
   return demoSource<WorkflowRun, WorkflowRunDraft, WorkflowRunRecord>({
-    label: 'run',
+    kind: WORKFLOW_RUN_KIND,
     table,
-    select: selectWorkflowRuns,
     begin: (draft, id) => {
       const number = Number(id.slice('demo:'.length));
       return {
@@ -54,7 +45,5 @@ export function createDemoWorkflowRunSource(
       };
     },
     settle,
-
-    canBecome: canWorkflowRunBecome,
   });
 }

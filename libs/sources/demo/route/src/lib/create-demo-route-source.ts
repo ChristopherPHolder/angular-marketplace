@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Route,
+  ROUTE_KIND,
+  RouteDraft,
+  routeProblem,
+} from '@marketplace/entities/route/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { RouteSource } from '@marketplace/entities/route/contract';
-import {
-  Route,
-  RouteDraft,
-  canRouteBecome,
-  routeTitle,
-  selectRoutes,
-  routeProblem,
-} from '@marketplace/entities/route/model';
-
 import { RouteRecord, makeRoutes } from './make-routes';
 
 /** Rounds that live in memory. What people change stays until the server stops. */
 export function createDemoRouteSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): RouteSource {
+): DataSource<Route, RouteDraft> {
   const demo = connection.market(market);
 
   const settle = (item: RouteRecord): Route => ({
@@ -30,18 +26,13 @@ export function createDemoRouteSource(
       : undefined,
     userName: item.userId ? demo.nameOf('user', item.userId) : undefined,
   });
-  const table = demo.table<Route>('route', routeTitle, (start, chance) =>
-    makeRoutes(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ROUTE_KIND, makeRoutes, settle);
 
   return demoSource<Route, RouteDraft, RouteRecord>({
-    label: 'round',
+    kind: ROUTE_KIND,
     table,
-    select: selectRoutes,
     begin: (draft, id) => ({ status: 'planned', ...draft, id }),
     settle,
-
-    canBecome: canRouteBecome,
     problem: (after) => routeProblem(after),
   });
 }

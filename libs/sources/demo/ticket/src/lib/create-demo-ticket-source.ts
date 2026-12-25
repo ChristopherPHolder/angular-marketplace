@@ -1,18 +1,15 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { ApiError, DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type {
   DoorDesk,
   PlaceDesk,
-  TicketSource,
 } from '@marketplace/entities/ticket/contract';
 import {
-  Ticket,
-  TicketDraft,
   admissionOf,
-  canTicketBecome,
   resaleProblem,
-  selectTickets,
-  ticketTitle,
+  Ticket,
+  TICKET_KIND,
+  TicketDraft,
 } from '@marketplace/entities/ticket/model';
 import {
   VenueEvent,
@@ -60,7 +57,7 @@ type EventFacts = Pick<
 export function createDemoTicketSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): TicketSource & PlaceDesk & DoorDesk {
+): DataSource<Ticket, TicketDraft> & PlaceDesk & DoorDesk {
   const demo = connection.market(market);
   const hall = new Hall(demo);
 
@@ -74,9 +71,7 @@ export function createDemoTicketSource(
       ? demo.nameOf('season', item.seasonId)
       : undefined,
   });
-  const table = demo.table<Ticket>('ticket', ticketTitle, (start) =>
-    makeTickets(start).map(settle),
-  );
+  const table = demo.tableOf(TICKET_KIND, makeTickets, settle);
   const bookingsOf = (eventId: string) =>
     table.all().filter((one) => one.eventId === eventId);
 
@@ -136,9 +131,8 @@ export function createDemoTicketSource(
   };
 
   const source = demoSource<Ticket, TicketDraft, TicketRecord>({
-    label: 'ticket',
+    kind: TICKET_KIND,
     table,
-    select: selectTickets,
     begin,
     settle: (item) => {
       const isIn = item.status === 'inside' || item.status === 'outside';
@@ -148,7 +142,6 @@ export function createDemoTicketSource(
         askingPrice: item.status === 'offered' ? item.askingPrice : undefined,
       });
     },
-    canBecome: canTicketBecome,
     problem: (after, before) => {
       if (after.status === 'offered') {
         const { resaleLimit } = hall.event(after.eventId);

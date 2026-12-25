@@ -1,43 +1,36 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  BANK_TRANSACTION_KIND,
+  BankTransaction,
+  BankTransactionDraft,
+  bankTransactionProblem,
+} from '@marketplace/entities/bank-transaction/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { BankTransactionSource } from '@marketplace/entities/bank-transaction/contract';
-import {
-  BankTransaction,
-  BankTransactionDraft,
-  canBankTransactionBecome,
-  bankTransactionTitle,
-  selectBankTransactions,
-  bankTransactionProblem,
-} from '@marketplace/entities/bank-transaction/model';
-
 import { makeBankTransactions } from './make-bank-transactions';
 
 /** Bank movements that live in memory. What people change stays until the server stops. */
 export function createDemoBankTransactionSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): BankTransactionSource {
+): DataSource<BankTransaction, BankTransactionDraft> {
   const demo = connection.market(market);
 
   const settle = (item: BankTransaction): BankTransaction => item;
-  const table = demo.table<BankTransaction>(
-    'bank-transaction',
-    bankTransactionTitle,
-    (start, chance) => makeBankTransactions(start, chance).map(settle),
+  const table = demo.tableOf(
+    BANK_TRANSACTION_KIND,
+    makeBankTransactions,
+    settle,
   );
 
   return demoSource<BankTransaction, BankTransactionDraft, BankTransaction>({
-    label: 'bank movement',
+    kind: BANK_TRANSACTION_KIND,
     table,
-    select: selectBankTransactions,
     begin: (draft, id) => ({ status: 'new', ...draft, id }),
     settle,
-
-    canBecome: canBankTransactionBecome,
     problem: (after) => bankTransactionProblem(after),
   });
 }

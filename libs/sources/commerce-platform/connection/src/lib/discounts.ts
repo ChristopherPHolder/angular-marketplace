@@ -1,4 +1,4 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
 import { Cents, toCents } from './formats';
 
