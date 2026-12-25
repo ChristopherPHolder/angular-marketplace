@@ -42,6 +42,8 @@ header ~ .body {
 
 .body {
   flex: 1;
+  /* The footer waits below the screen, or it would jump out of the way of each page that arrives. */
+  min-block-size: calc(100dvh - var(--frame-top, 0px));
 }
 
 main {
