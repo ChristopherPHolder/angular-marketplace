@@ -1,3 +1,5 @@
+import { finite, partsOf } from '@marketplace/fields/shared';
+
 /** Without an end it is for everything from there on, and without a start up to there. */
 export interface NumberRange {
   readonly from?: number;
@@ -30,17 +32,4 @@ function readBox(text: string): NumberRange {
     from: from ? Number(from) : undefined,
     to: to ? Number(to) : undefined,
   };
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function finite(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? value
-    : undefined;
 }

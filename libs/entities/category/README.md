@@ -1,9 +1,8 @@
 # entities-category
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/category/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/category/data-access`.
 
-- `model`: Category. What it is: types and the rules that only need its own data.
-- `contract`: Category. What the app asks of whoever provides it.
 - `data-access`: Category. Loads, keeps and changes it.
-- `ui`: Category. How it looks.
+- `model`: Category. What it is: types and the rules that only need its own data.
 - `testing`: Category. Fakes and sample data for tests.
+- `ui`: Category. How it looks.

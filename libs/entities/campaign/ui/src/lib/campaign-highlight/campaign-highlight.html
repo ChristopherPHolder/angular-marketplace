@@ -1,18 +1,16 @@
-<div class="highlight">
-  <ds-progress [value]="used()" [label]="'Budget' | text">
-    {{ campaign().spent | money }} / {{ campaign().budget | money }}
-  </ds-progress>
-  <span class="line">
-    <strong>{{
-      rate() / 100 | number: { style: 'percent', maximumFractionDigits: 1 }
-    }}</strong>
-    <span class="muted">{{
-      '{clicks} of {views} clicked'
-        | text
-          : {
-              clicks: campaign().clicks ?? 0,
-              views: campaign().impressions ?? 0,
-            }
-    }}</span>
-  </span>
-</div>
+<ds-progress [value]="used()" [label]="'Budget' | text">
+  {{ campaign().spent | money }} / {{ campaign().budget | money }}
+</ds-progress>
+<span class="line">
+  <strong>{{
+    rate() / 100 | number: { style: 'percent', maximumFractionDigits: 1 }
+  }}</strong>
+  <span class="muted">{{
+    '{clicks} of {views} clicked'
+      | text
+        : {
+            clicks: campaign().clicks ?? 0,
+            views: campaign().impressions ?? 0,
+          }
+  }}</span>
+</span>

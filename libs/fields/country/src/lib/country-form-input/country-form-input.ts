@@ -3,7 +3,7 @@ import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Combobox, ComboboxOption } from '@marketplace/design-system/combobox';
-import { countryOptions, readCountryCode } from '../country';
+import { countryOptions, readCountryCode } from '@marketplace/fields/shared';
 
 /** Country in the sell form. */
 @Component({

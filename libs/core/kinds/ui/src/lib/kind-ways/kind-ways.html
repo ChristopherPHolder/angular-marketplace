@@ -1,0 +1,64 @@
+<div role="tablist" [attr.aria-label]="'Way of looking' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'list'"
+    (click)="way.set('list')"
+  >
+    {{ 'List' | text }}
+  </button>
+  @for (option of ways(); track option.name) {
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="way() === option.name"
+      (click)="way.set(option.name)"
+    >
+      {{ option.label | text }}
+    </button>
+  }
+</div>
+@switch (way()) {
+  @case ('board') {
+    <core-kind-board [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('month') {
+    <core-kind-month [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('timeline') {
+    <core-kind-timeline [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('plot') {
+    <core-kind-plot [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('places') {
+    <core-kind-places [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('comparison') {
+    <core-kind-comparison [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('breakdown') {
+    <core-kind-breakdown [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('figures') {
+    <core-kind-figures [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('wall') {
+    <core-kind-wall [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('list-sheet') {
+    <core-kind-list-sheet [kind]="kind()" [all]="all()" [link]="link()" />
+  }
+  @case ('bulk') {
+    <core-kind-bulk
+      [kind]="kind()"
+      [all]="all()"
+      [link]="link()"
+      [editable]="editable()"
+      (moved)="moved.emit($event)"
+    />
+  }
+  @default {
+    <ng-content />
+  }
+}

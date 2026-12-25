@@ -4,7 +4,7 @@
   [small]="isSmall()"
   [even]="even()"
 >
-  <ng-container *coreEach="let listing of listings()">
+  <ng-container *coreEach="let listing of all()">
     @let path = link() && link() + '/' + listing.id;
     @switch (shownCard()) {
       @case ('minimal') {

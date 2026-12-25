@@ -1,12 +1,5 @@
 import type { Budget } from './budget';
-import {
-  budgetLeft,
-  budgetProblem,
-  budgetUsed,
-  canBudgetBecome,
-  isBudgetOpen,
-  nextBudgetStatuses,
-} from './budget-rules';
+import { budgetLeft, budgetProblem, budgetUsed } from './budget-rules';
 
 const budget: Budget = {
   id: 'demo:1',
@@ -29,19 +22,6 @@ const create = (changes: Partial<Budget> = {}): Budget => ({
 });
 
 describe('the rules of a budget', () => {
-  it('goes from planned only where it may', () => {
-    const one = create({ status: 'planned' });
-
-    expect(nextBudgetStatuses(one)).toEqual(['active', 'archived']);
-    expect(canBudgetBecome(one, 'active')).toBe(true);
-    expect(canBudgetBecome(one, 'closed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isBudgetOpen(create({ status: 'planned' }))).toBe(true);
-    expect(isBudgetOpen(create({ status: 'archived' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('shows what is used and left', () => {

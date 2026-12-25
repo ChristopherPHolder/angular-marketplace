@@ -1,11 +1,5 @@
 import type { Till } from './till';
-import {
-  canTillBecome,
-  isTillOpen,
-  nextTillStatuses,
-  tillDifference,
-  tillProblem,
-} from './till-rules';
+import { tillDifference, tillProblem } from './till-rules';
 
 const till: Till = {
   id: 'demo:1',
@@ -20,18 +14,6 @@ const till: Till = {
 const create = (changes: Partial<Till> = {}): Till => ({ ...till, ...changes });
 
 describe('the rules of a till', () => {
-  it('goes from closed only where it may', () => {
-    const one = create({ status: 'closed' });
-
-    expect(nextTillStatuses(one)).toEqual(['open']);
-    expect(canTillBecome(one, 'open')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isTillOpen(create({ status: 'open' }))).toBe(true);
-    expect(isTillOpen(create({ status: 'closed' }))).toBe(false);
-  });
-
   const money = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('says how much is missing', () => {

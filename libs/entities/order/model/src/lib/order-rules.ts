@@ -1,50 +1,6 @@
 import { Money, sumMoney } from '@marketplace/toolkit/money';
 import type { Order, OrderLine } from './order';
-import type { OrderStatus } from './order-options';
-
-/** What to call one, in a list or a page title. */
-export function orderTitle(order: Order): string {
-  return order.number;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<OrderStatus, readonly OrderStatus[]>> = {
-  placed: ['paid', 'cancelled'],
-  paid: ['preparing', 'cancelled'],
-  preparing: ['shipped', 'ready', 'cancelled'],
-  ready: ['delivered', 'cancelled'],
-  shipped: ['delivered'],
-  delivered: ['returned'],
-  returned: [],
-  cancelled: [],
-};
-
-const OPEN: readonly OrderStatus[] = [
-  'placed',
-  'paid',
-  'preparing',
-  'ready',
-  'shipped',
-];
-
-export function nextOrderStatuses({
-  status,
-}: Pick<Order, 'status'>): readonly OrderStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canOrderBecome(
-  { status }: Pick<Order, 'status'>,
-  next: OrderStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isOrderOpen({ status }: Pick<Order, 'status'>): boolean {
-  return OPEN.includes(status);
-}
+import { ORDER_KIND } from './order-kind';
 
 const RETURN_DAYS = 30;
 
@@ -66,7 +22,9 @@ export function orderSubtotal(
 }
 
 export function canCancelOrder(order: Order): boolean {
-  return canOrderBecome(order, 'cancelled') && order.status !== 'cancelled';
+  return (
+    ORDER_KIND.canBecome(order, 'cancelled') && order.status !== 'cancelled'
+  );
 }
 
 /** Thirty days from when it was due, for what can be sent back. */

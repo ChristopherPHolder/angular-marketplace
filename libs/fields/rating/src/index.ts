@@ -1,4 +1,3 @@
-// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/rating-display/rating-display';
 export * from './lib/rating-card-label/rating-card-label';
 export * from './lib/rating-filter/rating-filter';

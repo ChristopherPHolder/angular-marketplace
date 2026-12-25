@@ -3,12 +3,11 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 
 import { Season } from '@marketplace/entities/season/model';
 
-/** What people look for in a season ticket. Every larger view has it in it. */
+/** What people look for in a season ticket. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-season-highlight',
   imports: [TextPipe],
   templateUrl: './season-highlight.html',
-  styleUrl: './season-highlight.scss',
 })
 export class SeasonHighlight {
   readonly season = input.required<Season>();

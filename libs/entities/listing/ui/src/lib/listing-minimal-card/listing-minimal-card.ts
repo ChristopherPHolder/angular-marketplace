@@ -6,18 +6,16 @@ import {
   input,
   output,
 } from '@angular/core';
-
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
-import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ListingPicture } from '../listing-picture/listing-picture';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /**
  * Only the picture, the name and the price, without a frame. The slot `actions`
@@ -25,14 +23,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
  */
 @Component({
   selector: 'entity-listing-minimal-card',
-  imports: [
-    CardLink,
-    ListingPicture,
-    ListingTitlePipe,
-    MarketLink,
-    Opening,
-    PriceLabel,
-  ],
+  imports: [CardLink, ListingPicture, MarketLink, Opening, PriceLabel],
   templateUrl: './listing-minimal-card.html',
   styleUrl: './listing-minimal-card.scss',
   hostDirectives: [Pointing],

@@ -1,0 +1,21 @@
+@use '../view';
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space);
+  font-size: 0.8125rem;
+}
+.current button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.possible button {
+  border-color: var(--color-primary);
+  border-style: dashed;
+}

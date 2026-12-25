@@ -15,10 +15,16 @@ export interface WidgetPreset {
   readonly options: Options;
 }
 
+/** By `<domain>/<widget>` of the area they belong to. */
+export type WidgetPresets = Readonly<Record<string, WidgetPreset>>;
+
 /** For the list of an area, where the others say what to download. */
-export const preset =
-  (like: string, options: Options): (() => Promise<WidgetPreset>) =>
-  async () => ({ like, options });
+export const loadsOf = (
+  presets: WidgetPresets,
+): Readonly<Record<string, () => Promise<WidgetPreset>>> =>
+  Object.fromEntries(
+    Object.entries(presets).map(([name, preset]) => [name, async () => preset]),
+  );
 
 export const isPreset = (
   loaded: Type<unknown> | WidgetPreset,

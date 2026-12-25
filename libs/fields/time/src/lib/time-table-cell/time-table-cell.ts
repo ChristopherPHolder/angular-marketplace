@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { ClockPipe } from '../clock-pipe';
+import { ClockPipe } from '@marketplace/fields/shared';
 import { readTime } from '../time';
 
 /** Time in a table, one line high. */

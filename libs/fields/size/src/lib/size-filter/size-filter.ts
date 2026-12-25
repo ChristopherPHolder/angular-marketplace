@@ -6,6 +6,7 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Chip, ChipGroup } from '@marketplace/design-system/chip';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { readChosen } from '@marketplace/fields/shared';
 import { SIZE_CHARTS, sortSizes } from '../size';
 
 /** Size beside the search results. */
@@ -40,11 +41,4 @@ export class SizeFilter {
     const chosen = toggleItem(this.value(), size);
     this.valueChange.emit(chosen.length ? sortSizes(chosen) : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

@@ -1,5 +1,5 @@
 import type { Address } from './address';
-import { addressLines, addressTitle, isSameAddress } from './address-rules';
+import { addressLines, isSameAddress } from './address-rules';
 
 const address: Address = {
   id: 'demo:1',
@@ -20,10 +20,6 @@ const create = (changes: Partial<Address> = {}): Address => ({
 });
 
 describe('the rules of an address', () => {
-  it('has a readable title', () => {
-    expect(addressTitle(create())).toBe('12 Harbour Street, Eastmere');
-  });
-
   it('is written like on a parcel', () => {
     expect(addressLines(create({ extra: ' ' }))).toEqual([
       'Ada Field',

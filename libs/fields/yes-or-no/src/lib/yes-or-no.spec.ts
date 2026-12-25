@@ -1,21 +1,22 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { PlainSettings as YesOrNoSettings } from '@marketplace/fields/shared';
 import { YesOrNoDisplay } from './yes-or-no-display/yes-or-no-display';
 import { YesOrNoCardLabel } from './yes-or-no-card-label/yes-or-no-card-label';
 import { YesOrNoFilter } from './yes-or-no-filter/yes-or-no-filter';
 import { YesOrNoFormInput } from './yes-or-no-form-input/yes-or-no-form-input';
-import { YesOrNoComparisonCell } from './yes-or-no-comparison-cell/yes-or-no-comparison-cell';
+import { YesOrNoDisplay as YesOrNoComparisonCell } from './yes-or-no-display/yes-or-no-display';
 import { YesOrNoTableCell } from './yes-or-no-table-cell/yes-or-no-table-cell';
-import { YesOrNoSettings } from './yes-or-no-settings/yes-or-no-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'yes-or-no',
   label: 'Yes or no',
   type: 'yes-or-no',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/yes-or-no', () => {
   it.each([
@@ -103,44 +104,4 @@ describe('fields/yes-or-no', () => {
       onCard: true,
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

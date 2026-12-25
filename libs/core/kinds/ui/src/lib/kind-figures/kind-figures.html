@@ -1,0 +1,17 @@
+<div class="figures">
+  @for (figure of figures(); track figure.field.name) {
+    <section>
+      <h3>{{ figure.field.label | text }}</h3>
+      @if (figure.numbers.length) {
+        <dl>
+          @for (number of figure.numbers; track number.label) {
+            <dt>{{ number.label | text }}</dt>
+            <dd>{{ number.text }}</dd>
+          }
+        </dl>
+      } @else {
+        <p class="muted">{{ 'Not filled in yet' | text }}</p>
+      }
+    </section>
+  }
+</div>

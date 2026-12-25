@@ -1,4 +1,5 @@
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 /** Scales many labels have: appliances, older appliances and buildings. */
 export const SCALES: Readonly<Record<string, readonly string[]>> = {
@@ -44,15 +45,4 @@ export function depthOf(
   const place = scale.indexOf(grade);
   if (place < 0) return undefined;
   return scale.length > 1 ? place / (scale.length - 1) : 0;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

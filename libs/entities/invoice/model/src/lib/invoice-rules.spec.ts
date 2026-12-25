@@ -1,11 +1,5 @@
 import type { Invoice } from './invoice';
-import {
-  canInvoiceBecome,
-  invoiceTotals,
-  isInvoiceOpen,
-  isInvoiceOverdue,
-  nextInvoiceStatuses,
-} from './invoice-rules';
+import { invoiceTotals, isInvoiceOverdue } from './invoice-rules';
 
 const invoice: Invoice = {
   id: 'demo:1',
@@ -34,19 +28,6 @@ const create = (changes: Partial<Invoice> = {}): Invoice => ({
 });
 
 describe('the rules of an invoice', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextInvoiceStatuses(one)).toEqual(['open', 'cancelled']);
-    expect(canInvoiceBecome(one, 'open')).toBe(true);
-    expect(canInvoiceBecome(one, 'overdue')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isInvoiceOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isInvoiceOpen(create({ status: 'paid' }))).toBe(false);
-  });
-
   it('adds tax on top', () => {
     const lines = [
       { text: 'Plan', quantity: 3, price: { amount: 10.5, currency: 'EUR' } },

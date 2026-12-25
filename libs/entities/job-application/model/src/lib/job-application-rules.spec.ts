@@ -2,11 +2,8 @@ import type { JobApplication } from './job-application';
 import {
   applicationProblem,
   averageScore,
-  canJobApplicationBecome,
   daysWaiting,
   isAnswerLate,
-  isJobApplicationOpen,
-  nextJobApplicationStatuses,
 } from './job-application-rules';
 
 const jobApplication: JobApplication = {
@@ -29,23 +26,6 @@ const create = (changes: Partial<JobApplication> = {}): JobApplication => ({
 });
 
 describe('the rules of an applicant', () => {
-  it('goes from new only where it may', () => {
-    const one = create({ status: 'new' });
-
-    expect(nextJobApplicationStatuses(one)).toEqual([
-      'screening',
-      'rejected',
-      'withdrawn',
-    ]);
-    expect(canJobApplicationBecome(one, 'screening')).toBe(true);
-    expect(canJobApplicationBecome(one, 'interview')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isJobApplicationOpen(create({ status: 'new' }))).toBe(true);
-    expect(isJobApplicationOpen(create({ status: 'hired' }))).toBe(false);
-  });
-
   const now = new Date('2026-03-20T12:00:00Z');
   const score = {
     byId: 'demo:3',

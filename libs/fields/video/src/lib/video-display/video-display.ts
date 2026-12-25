@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Video } from '@marketplace/design-system/video';
-import { LengthPipe } from '../length-pipe';
+import { LengthPipe } from '@marketplace/fields/shared';
 import { VideoValue, readVideo } from '../video';
 
 /** Video on the page of a listing. */

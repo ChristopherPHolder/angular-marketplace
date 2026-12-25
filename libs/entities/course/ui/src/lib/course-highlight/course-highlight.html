@@ -1,8 +1,6 @@
-<div class="highlight">
-  <span class="line muted"
-    >{{ '{count} lessons' | text: { count: course().lessons.length } }} ·
-    {{
-      minutes() | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
-    }}</span
-  >
-</div>
+<span class="line muted"
+  >{{ '{count} lessons' | text: { count: course().lessons.length } }} ·
+  {{
+    minutes() | number: { style: 'unit', unit: 'minute', unitDisplay: 'long' }
+  }}</span
+>

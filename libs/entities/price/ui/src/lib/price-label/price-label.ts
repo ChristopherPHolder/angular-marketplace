@@ -1,11 +1,10 @@
 import { Component, computed, input } from '@angular/core';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
-
 import {
-  PRICE_PER_OPTIONS,
-  Price,
   discountOf,
-  priceOption,
+  Price,
+  PRICE_PER_OPTIONS,
 } from '@marketplace/entities/price/model';
 
 /** A price in a line of text: what it costs, what it cost before and what for. */
@@ -20,6 +19,6 @@ export class PriceLabel {
 
   protected readonly discount = computed(() => discountOf(this.price()));
   protected readonly per = computed(() =>
-    priceOption(PRICE_PER_OPTIONS, this.price().per),
+    choiceIn(PRICE_PER_OPTIONS, this.price().per),
   );
 }

@@ -1,13 +1,11 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{
-      '{count} versions' | text: { count: policy().version }
-    }}</strong>
-    <span class="muted"
-      >{{ 'Applies from' | text }}
-      <time [attr.datetime]="policy().effectiveAt">{{
-        policy().effectiveAt | date
-      }}</time></span
-    >
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{
+    '{count} versions' | text: { count: policy().version }
+  }}</strong>
+  <span class="muted"
+    >{{ 'Applies from' | text }}
+    <time [attr.datetime]="policy().effectiveAt">{{
+      policy().effectiveAt | date
+    }}</time></span
+  >
+</span>

@@ -1,5 +1,5 @@
 import type { Metric } from './metric';
-import { metricChange, metricMood, metricTitle } from './metric-rules';
+import { metricChange, metricMood } from './metric-rules';
 
 const metric: Metric = {
   id: 'demo:1',
@@ -20,10 +20,6 @@ const create = (changes: Partial<Metric> = {}): Metric => ({
 });
 
 describe('the rules of a number', () => {
-  it('has a readable title', () => {
-    expect(metricTitle(create())).toBe('Visits');
-  });
-
   it('compares with before', () => {
     expect(metricChange(create({ value: 110, before: 100 }))).toBe(10);
     expect(metricChange(create({ value: 110, before: 0 }))).toBeUndefined();

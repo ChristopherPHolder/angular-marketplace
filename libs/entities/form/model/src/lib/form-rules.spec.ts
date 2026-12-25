@@ -1,12 +1,5 @@
 import type { Form } from './form';
-import {
-  canFormBecome,
-  formProblem,
-  isFormOpen,
-  isFormOpenAt,
-  nextFormStatuses,
-  shareWhoFinished,
-} from './form-rules';
+import { formProblem, isFormOpenAt, shareWhoFinished } from './form-rules';
 
 const form: Form = {
   id: 'demo:1',
@@ -28,19 +21,6 @@ const form: Form = {
 const create = (changes: Partial<Form> = {}): Form => ({ ...form, ...changes });
 
 describe('the rules of a form', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextFormStatuses(one)).toEqual(['open', 'archived']);
-    expect(canFormBecome(one, 'open')).toBe(true);
-    expect(canFormBecome(one, 'closed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isFormOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isFormOpen(create({ status: 'open' }))).toBe(false);
-  });
-
   it('takes answers between two days, and only so many', () => {
     const now = new Date('2026-03-10T12:00:00Z');
     const open = create({

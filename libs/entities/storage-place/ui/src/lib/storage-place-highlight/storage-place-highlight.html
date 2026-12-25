@@ -1,14 +1,12 @@
-<div class="highlight">
-  <ds-meter
-    [value]="storagePlace().used"
-    [max]="storagePlace().capacity"
-    [label]="'In it' | text"
-    [valueText]="
-      '{used} of {capacity}'
-        | text: { used: storagePlace().used, capacity: storagePlace().capacity }
-    "
-  />
-  <span class="line muted">{{
-    'Room for {count} more' | text: { count: free() }
-  }}</span>
-</div>
+<ds-meter
+  [value]="storagePlace().used"
+  [max]="storagePlace().capacity"
+  [label]="'In it' | text"
+  [valueText]="
+    '{used} of {capacity}'
+      | text: { used: storagePlace().used, capacity: storagePlace().capacity }
+  "
+/>
+<span class="line muted">{{
+  'Room for {count} more' | text: { count: free() }
+}}</span>

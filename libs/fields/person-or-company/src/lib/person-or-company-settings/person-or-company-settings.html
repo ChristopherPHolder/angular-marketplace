@@ -6,37 +6,10 @@
     (valueChange)="setOwn({ who: $event })"
   ></select>
 </ds-form-field>
-<ds-form-field
-  [label]="'Names to choose from' | text"
-  [help]="
-    'Paste a list to add many at once. Without any, people type a name.' | text
-  "
->
-  <ds-tag-input
-    [label]="'Names to choose from' | text"
-    [removeLabel]="'Remove' | text"
-    [value]="settings().options ?? []"
-    (valueChange)="change({ options: $event.length ? $event : undefined })"
-  />
-</ds-form-field>
-<ds-switch
-  labelFirst
-  [checked]="settings().required ?? false"
-  (checkedChange)="change({ required: $event })"
->
-  {{ 'Sellers have to fill it in' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="settings().onCard ?? false"
-  (checkedChange)="change({ onCard: $event })"
->
-  {{ 'Show it on cards' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="!!settings().filter"
-  (checkedChange)="change({ filter: $event ? 'list' : undefined })"
->
-  {{ 'Let people filter by it' | text }}
-</ds-switch>
+<field-options-setting
+  label="Names to choose from"
+  help="Paste a list to add many at once. Without any, people type a name."
+  [value]="settings().options"
+  (changed)="choose($event)"
+/>
+<field-usage-settings [settings]="settings()" (changed)="change($event)" />

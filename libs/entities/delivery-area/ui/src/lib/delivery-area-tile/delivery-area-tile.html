@@ -1,9 +1,0 @@
-<span class="mark icon"><ds-icon name="globe" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{
-    deliveryArea() | deliveryAreaTitle
-  }}</a>
-} @else {
-  <span>{{ deliveryArea() | deliveryAreaTitle }}</span>
-}
-<span class="main">{{ deliveryArea().fee | money }}</span>

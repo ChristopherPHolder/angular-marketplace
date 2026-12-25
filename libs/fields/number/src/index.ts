@@ -1,4 +1,3 @@
-// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/number-display/number-display';
 export * from './lib/number-card-label/number-card-label';
 export * from './lib/number-filter/number-filter';

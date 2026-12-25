@@ -13,15 +13,15 @@
           [coreMarketLink]="path"
           [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
           (opened)="opened.emit($event)"
-          >{{ listing() | listingTitle }}</a
+          >{{ listing().title }}</a
         >
       } @else {
-        <span>{{ listing() | listingTitle }}</span>
+        <span>{{ listing().title }}</span>
       }
       <span class="subtitle">{{ listing().sellerName }}</span>
     </div>
     @if (listing().status !== 'live') {
-      <entity-listing-label [listing]="listing()" />
+      <core-kind-label [kind]="listingKind" [one]="listing()" />
     }
   </div>
   <entity-listing-highlight [listing]="listing()" />

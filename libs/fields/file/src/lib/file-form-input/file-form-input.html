@@ -1,47 +1,26 @@
 @if (value(); as chosen) {
-  <div class="chosen">
+  <field-chosen-file (removed)="valueChange.emit(undefined)">
     <span
       ><ds-icon name="file" /> {{ chosen.name }}
       {{ chosen.size | fileSize }}</span
     >
-    <button
-      dsButton
-      type="button"
-      variant="ghost"
-      (click)="valueChange.emit(undefined)"
-    >
-      {{ 'Remove' | text }}
-    </button>
-  </div>
+  </field-chosen-file>
 
   @if (chosen | modelUse; as use) {
     <div>{{ use }}</div>
   }
 } @else {
-  <ds-file-picker
+  <field-file-choice
     icon="file"
     [accept]="accept()"
     [maxSize]="maxSize()"
-    [language]="language()"
-    [required]="attribute().required ?? false"
-    [removeLabel]="removeLabel"
-    (valueChange)="choose($event[0])"
-    (rejected)="problem.set($event[0].reason)"
+    [required]="attribute().required"
+    (chosen)="choose($event)"
     >{{
       (isModels()
         ? 'Choose a 3D model or drop it here'
         : 'Choose a file or drop it here'
       ) | text
-    }}</ds-file-picker
+    }}</field-file-choice
   >
-}
-@if (problem(); as reason) {
-  <p role="alert">
-    {{
-      (reason === 'size'
-        ? 'This file is larger than {size}'
-        : 'This kind of file does not work here'
-      ) | text: { size: (maxSize() | fileSize) }
-    }}
-  </p>
 }

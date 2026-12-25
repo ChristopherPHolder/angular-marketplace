@@ -7,12 +7,11 @@ import {
   isRunningLow,
 } from '@marketplace/entities/stock-item/model';
 
-/** What people look for in a stock item. Every larger view has it in it. */
+/** What people look for in a stock item. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-stock-item-highlight',
   imports: [Icon, NumberPipe, TextPipe],
   templateUrl: './stock-item-highlight.html',
-  styleUrl: './stock-item-highlight.scss',
 })
 export class StockItemHighlight {
   readonly stockItem = input.required<StockItem>();

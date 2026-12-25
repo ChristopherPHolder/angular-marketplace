@@ -1,21 +1,22 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { PlainSettings as CertificateSettings } from '@marketplace/fields/shared';
 import { CertificateDisplay } from './certificate-display/certificate-display';
 import { CertificateCardLabel } from './certificate-card-label/certificate-card-label';
 import { CertificateFilter } from './certificate-filter/certificate-filter';
 import { CertificateFormInput } from './certificate-form-input/certificate-form-input';
 import { CertificateComparisonCell } from './certificate-comparison-cell/certificate-comparison-cell';
-import { CertificateTableCell } from './certificate-table-cell/certificate-table-cell';
-import { CertificateSettings } from './certificate-settings/certificate-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { CertificateComparisonCell as CertificateTableCell } from './certificate-comparison-cell/certificate-comparison-cell';
 
 const attribute: AttributeDefinition = {
   name: 'certificate',
   label: 'Certificate',
   type: 'certificate',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/certificate', () => {
   beforeEach(() => {
@@ -154,44 +155,4 @@ describe('fields/certificate', () => {
       options: ['Organic', 'Fair trade'],
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

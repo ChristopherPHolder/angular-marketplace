@@ -1,21 +1,22 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { ChoicesFilter as AddressFilter } from '@marketplace/fields/shared';
 import { AddressDisplay } from './address-display/address-display';
 import { AddressCardLabel } from './address-card-label/address-card-label';
-import { AddressFilter } from './address-filter/address-filter';
 import { AddressFormInput } from './address-form-input/address-form-input';
 import { AddressComparisonCell } from './address-comparison-cell/address-comparison-cell';
 import { AddressTableCell } from './address-table-cell/address-table-cell';
-import { AddressSettings } from './address-settings/address-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { PlainSettings as AddressSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'address',
   label: 'Address',
   type: 'address',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/address', () => {
   it.each([
@@ -161,44 +162,4 @@ describe('fields/address', () => {
       onCard: true,
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

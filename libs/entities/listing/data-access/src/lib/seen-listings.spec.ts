@@ -5,6 +5,7 @@ import {
   BrowserStorageFake,
   provideBrowserStorageFake,
 } from '@marketplace/core/storage/testing';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import { ListingRepository } from './listing-repository';
 import { SeenListings } from './seen-listings';
 
@@ -62,6 +63,7 @@ describe(SeenListings, () => {
         {
           provide: ListingRepository,
           useValue: {
+            kind: LISTING_KIND,
             find: async (ids: readonly string[]) => ids.map((id) => ({ id })),
           },
         },

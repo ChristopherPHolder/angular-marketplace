@@ -4,7 +4,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
 import { Review } from '@marketplace/entities/review/model';
 
-/** What people look for in a review. Every larger view has it in it. */
+/** What people look for in a review. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-review-highlight',
   imports: [Icon, Rating, TextPipe],

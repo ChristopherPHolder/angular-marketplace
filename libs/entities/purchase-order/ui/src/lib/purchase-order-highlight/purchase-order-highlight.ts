@@ -7,7 +7,7 @@ import {
   openQuantity,
 } from '@marketplace/entities/purchase-order/model';
 
-/** What people look for in a purchase order. Every larger view has it in it. */
+/** What people look for in a purchase order. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-purchase-order-highlight',
   imports: [Icon, MoneyPipe, TextPipe],

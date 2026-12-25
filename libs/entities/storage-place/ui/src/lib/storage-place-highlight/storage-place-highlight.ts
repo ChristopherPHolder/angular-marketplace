@@ -6,12 +6,11 @@ import {
   freeSpace,
 } from '@marketplace/entities/storage-place/model';
 
-/** What people look for in a storage place. Every larger view has it in it. */
+/** What people look for in a storage place. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-storage-place-highlight',
   imports: [Meter, TextPipe],
   templateUrl: './storage-place-highlight.html',
-  styleUrl: './storage-place-highlight.scss',
 })
 export class StoragePlaceHighlight {
   readonly storagePlace = input.required<StoragePlace>();

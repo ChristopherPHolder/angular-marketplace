@@ -1,13 +1,11 @@
-<div class="highlight">
-  <span class="line">
-    <ds-icon name="star" [size]="18" [filled]="true" />
-    {{ app().rating | number: { maximumFractionDigits: 1 } }}
-    <span class="muted">{{
-      'from {count} reviews' | text: { count: app().reviews }
-    }}</span>
-  </span>
-  <span class="line muted">{{
-    'Installed by {count}'
-      | text: { count: (app().installs | number: { notation: 'compact' }) }
+<span class="line">
+  <ds-icon name="star" [size]="18" [filled]="true" />
+  {{ app().rating | number: { maximumFractionDigits: 1 } }}
+  <span class="muted">{{
+    'from {count} reviews' | text: { count: app().reviews }
   }}</span>
-</div>
+</span>
+<span class="line muted">{{
+  'Installed by {count}'
+    | text: { count: (app().installs | number: { notation: 'compact' }) }
+}}</span>

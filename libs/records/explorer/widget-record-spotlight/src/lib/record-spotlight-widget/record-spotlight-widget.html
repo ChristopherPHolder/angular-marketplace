@@ -1,0 +1,30 @@
+<records-frame headless like="card" [feed]="feed" [options]="options">
+  <ng-template>
+    @if (shown(); as one) {
+      <div class="wide">
+        @if (options.picture) {
+          <ds-image class="picture" ratio="4 / 3" [src]="one.picture" alt="" />
+        } @else {
+          <span class="picture mark"
+            ><ds-icon [name]="$any(one.icon)" [size]="40"
+          /></span>
+        }
+        <div class="words">
+          <p class="over">{{ options.title | text }}</p>
+          <h2>{{ one.name }}</h2>
+          @if (one.words) {
+            <p>{{ one.words }}</p>
+          }
+          @if (one.small) {
+            <p class="small">{{ one.small }}</p>
+          }
+          @if (one.path) {
+            <a dsButton size="large" [coreMarketLink]="one.path">{{
+              options.linkLabel | text
+            }}</a>
+          }
+        </div>
+      </div>
+    }
+  </ng-template>
+</records-frame>

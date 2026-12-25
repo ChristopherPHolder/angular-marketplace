@@ -5,6 +5,7 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   Picture,
@@ -14,10 +15,8 @@ import {
 } from '@marketplace/core/media/util';
 import { Badge } from '@marketplace/design-system/badge';
 import { Image } from '@marketplace/design-system/image';
-import { Listing } from '@marketplace/entities/listing/model';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import { SharedPicture } from '@marketplace/interactions/changing-page';
-
-import { ListingLabel } from '../listing-label/listing-label';
 
 /**
  * The first picture, with what people have to know before they open it. It can
@@ -25,11 +24,12 @@ import { ListingLabel } from '../listing-label/listing-label';
  */
 @Component({
   selector: 'entity-listing-picture',
-  imports: [Badge, Image, ListingLabel, SharedPicture, TextPipe],
+  imports: [Badge, Image, KindLabel, SharedPicture, TextPipe],
   templateUrl: './listing-picture.html',
   styleUrl: './listing-picture.scss',
 })
 export class ListingPicture {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
 
   readonly ratio = input('4 / 3');

@@ -1,4 +1,5 @@
 import { checkEmail } from '@marketplace/toolkit/validation';
+import { textIn } from '@marketplace/fields/shared';
 
 export function readEmailAddress(value: unknown): string | undefined {
   const checked = checkEmail(textIn(value) ?? '');
@@ -37,8 +38,4 @@ function isOneSlipAway(typed: string, meant: string): boolean {
       one[1] === other[0] &&
       one.slice(2) === other.slice(2))
   );
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

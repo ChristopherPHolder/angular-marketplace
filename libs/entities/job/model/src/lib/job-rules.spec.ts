@@ -1,13 +1,5 @@
 import type { Job } from './job';
-import {
-  canJobBecome,
-  daysToApply,
-  isJobOpen,
-  isJobTaking,
-  jobProblem,
-  jobsLike,
-  nextJobStatuses,
-} from './job-rules';
+import { daysToApply, isJobTaking, jobProblem, jobsLike } from './job-rules';
 
 const job: Job = {
   id: 'demo:1',
@@ -42,19 +34,6 @@ const job: Job = {
 const create = (changes: Partial<Job> = {}): Job => ({ ...job, ...changes });
 
 describe('the rules of a job', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextJobStatuses(one)).toEqual(['open']);
-    expect(canJobBecome(one, 'open')).toBe(true);
-    expect(canJobBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isJobOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isJobOpen(create({ status: 'filled' }))).toBe(false);
-  });
-
   const now = new Date('2026-03-09T12:00:00Z');
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 

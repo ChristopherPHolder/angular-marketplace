@@ -6,17 +6,16 @@ import {
   output,
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ListingPicture } from '../listing-picture/listing-picture';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Somebody paid for this place, and that is the first thing it says. */
 @Component({
@@ -25,7 +24,6 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     Badge,
     CardLink,
     ListingPicture,
-    ListingTitlePipe,
     MarketLink,
     Opening,
     PriceLabel,

@@ -1,18 +1,16 @@
-<div class="highlight">
+<span class="line"
+  ><ds-icon name="calendar" [size]="18" />
+  {{ venueEvent().startsAt | date }}</span
+>
+@if (from(); as price) {
   <span class="line"
-    ><ds-icon name="calendar" [size]="18" />
-    {{ venueEvent().startsAt | date }}</span
+    ><strong class="figure">{{
+      'From {price}' | text: { price: (price | money) }
+    }}</strong></span
   >
-  @if (from(); as price) {
-    <span class="line"
-      ><strong class="figure">{{
-        'From {price}' | text: { price: (price | money) }
-      }}</strong></span
-    >
-  }
-  <span class="line muted">{{
-    left()
-      ? ('{count} places left' | text: { count: left() })
-      : ('Sold out' | text)
-  }}</span>
-</div>
+}
+<span class="line muted">{{
+  left()
+    ? ('{count} places left' | text: { count: left() })
+    : ('Sold out' | text)
+}}</span>

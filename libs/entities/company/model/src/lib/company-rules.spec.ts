@@ -1,11 +1,5 @@
 import type { Company } from './company';
-import {
-  canCompanyBecome,
-  companyProblem,
-  isCompanyOpen,
-  mayActForCompany,
-  nextCompanyStatuses,
-} from './company-rules';
+import { companyProblem, mayActForCompany } from './company-rules';
 
 const company: Company = {
   id: 'demo:1',
@@ -25,19 +19,6 @@ const create = (changes: Partial<Company> = {}): Company => ({
 });
 
 describe('the rules of a company', () => {
-  it('goes from prospect only where it may', () => {
-    const one = create({ status: 'prospect' });
-
-    expect(nextCompanyStatuses(one)).toEqual(['active', 'ended']);
-    expect(canCompanyBecome(one, 'active')).toBe(true);
-    expect(canCompanyBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isCompanyOpen(create({ status: 'prospect' }))).toBe(true);
-    expect(isCompanyOpen(create({ status: 'ended' }))).toBe(false);
-  });
-
   it('is spoken for by its own people', () => {
     const company = create({
       status: 'active',

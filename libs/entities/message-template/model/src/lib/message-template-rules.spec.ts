@@ -1,10 +1,7 @@
 import type { MessageTemplate } from './message-template';
 import {
-  canMessageTemplateBecome,
   fillInMessage,
-  isMessageTemplateOpen,
   messageProblem,
-  nextMessageTemplateStatuses,
   placeholdersIn,
 } from './message-template-rules';
 
@@ -48,23 +45,6 @@ const create = (changes: Partial<MessageTemplate> = {}): MessageTemplate => ({
 });
 
 describe('the rules of a message', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextMessageTemplateStatuses(one)).toEqual([
-      'review',
-      'active',
-      'archived',
-    ]);
-    expect(canMessageTemplateBecome(one, 'review')).toBe(true);
-    expect(canMessageTemplateBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isMessageTemplateOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isMessageTemplateOpen(create({ status: 'active' }))).toBe(false);
-  });
-
   it('finds the words to fill in, also in links', () => {
     const button = {
       id: 'b1',

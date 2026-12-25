@@ -2,8 +2,8 @@ import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Link } from '@marketplace/design-system/link';
+import { CountryPipe } from '@marketplace/fields/shared';
 import { Address, linesOf, mapLinkOf, readAddress } from '../address';
-import { CountryPipe } from '../country-pipe';
 
 /** Address on the page of a listing. */
 @Component({

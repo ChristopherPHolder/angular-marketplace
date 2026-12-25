@@ -4,7 +4,7 @@
   "sourceRoot": "libs/toolkit",
   "prefix": "toolkit",
   "projectType": "library",
-  "tags": ["layer:toolkit", "type:util"],
+  "tags": ["layer:toolkit", "type:domain"],
   "targets": {
     "test": {}
   }

@@ -1,25 +1,19 @@
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  output,
-} from '@angular/core';
-import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { Options } from '@marketplace/core/configuration/util';
+import { Component, computed, inject } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Select, SelectOption } from '@marketplace/design-system/select';
-import { Switch } from '@marketplace/design-system/switch';
-import { TagInput } from '@marketplace/design-system/tag-input';
+import {
+  FieldSettings,
+  OptionsSetting,
+  UsageSettings,
+} from '@marketplace/fields/shared';
 import { formatOf } from '../text';
 
 /** Text in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-text-settings',
-  imports: [FormField, Select, Switch, TagInput, TextPipe],
+  imports: [FormField, OptionsSetting, Select, TextPipe, UsageSettings],
   templateUrl: './text-settings.html',
   styles: `
     :host {
@@ -28,21 +22,8 @@ import { formatOf } from '../text';
     }
   `,
 })
-export class TextSettings {
-  readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<Partial<AttributeDefinition>, unknown>(
-    {},
-    { transform: readDraft },
-  );
-  readonly valueChange = output<AttributeDefinition>();
-
+export class TextSettings extends FieldSettings {
   private readonly texts = inject(Texts);
-
-  /** The attribute with what was changed here. `value` can hold a version that isn't saved yet. */
-  protected readonly settings = linkedSignal<AttributeDefinition>(() => ({
-    ...this.attribute(),
-    ...this.value(),
-  }));
 
   protected readonly format = computed(() =>
     formatOf(this.settings().settings),
@@ -52,25 +33,4 @@ export class TextSettings {
     { value: 'long', label: this.texts.text('Several paragraphs') },
     { value: 'code', label: this.texts.text('A number nobody should copy') },
   ]);
-
-  protected change(changes: Partial<AttributeDefinition>): void {
-    this.settings.update((settings) => ({ ...settings, ...changes }));
-    this.valueChange.emit(this.settings());
-  }
-
-  /** For what only this type of field knows. */
-  protected setOwn(changes: Options): void {
-    this.change({ settings: { ...this.settings().settings, ...changes } });
-  }
-}
-
-/** Anything but an attribute isn't a version of the settings. */
-function readDraft(value: unknown): Partial<AttributeDefinition> {
-  const isAttribute =
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    'label' in value &&
-    'type' in value;
-  return isAttribute ? (value as Partial<AttributeDefinition>) : {};
 }

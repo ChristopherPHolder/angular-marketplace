@@ -1,11 +1,5 @@
 import type { User } from './user';
-import {
-  canUserBecome,
-  firstNameOf,
-  isUserOnline,
-  isUserOpen,
-  nextUserStatuses,
-} from './user-rules';
+import { firstNameOf, isUserOnline } from './user-rules';
 
 const user: User = {
   id: 'demo:1',
@@ -19,19 +13,6 @@ const user: User = {
 const create = (changes: Partial<User> = {}): User => ({ ...user, ...changes });
 
 describe('the rules of a person', () => {
-  it('goes from active only where it may', () => {
-    const one = create({ status: 'active' });
-
-    expect(nextUserStatuses(one)).toEqual(['blocked', 'closed']);
-    expect(canUserBecome(one, 'blocked')).toBe(true);
-    expect(canUserBecome(one, 'invited')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isUserOpen(create({ status: 'active' }))).toBe(true);
-    expect(isUserOpen(create({ status: 'closed' }))).toBe(false);
-  });
-
   it('counts somebody as online for five minutes', () => {
     const user = create({ lastSeenAt: '2026-03-09T12:00:00Z' });
 

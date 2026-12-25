@@ -7,12 +7,11 @@ import {
   shipmentProgress,
 } from '@marketplace/entities/shipment/model';
 
-/** What people look for in a delivery. Every larger view has it in it. */
+/** What people look for in a delivery. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-shipment-highlight',
   imports: [DatePipe, Progress, TextPipe],
   templateUrl: './shipment-highlight.html',
-  styleUrl: './shipment-highlight.scss',
 })
 export class ShipmentHighlight {
   readonly shipment = input.required<Shipment>();

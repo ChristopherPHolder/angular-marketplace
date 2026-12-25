@@ -1,5 +1,3 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
@@ -7,15 +5,18 @@ import { NumberRangeDisplay } from './number-range-display/number-range-display'
 import { NumberRangeCardLabel } from './number-range-card-label/number-range-card-label';
 import { NumberRangeFilter } from './number-range-filter/number-range-filter';
 import { NumberRangeFormInput } from './number-range-form-input/number-range-form-input';
-import { NumberRangeComparisonCell } from './number-range-comparison-cell/number-range-comparison-cell';
+import { NumberRangeDisplay as NumberRangeComparisonCell } from './number-range-display/number-range-display';
 import { NumberRangeTableCell } from './number-range-table-cell/number-range-table-cell';
 import { NumberRangeSettings } from './number-range-settings/number-range-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'number-range',
   label: 'Number range',
   type: 'number-range',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/number-range', () => {
   it.each([
@@ -121,44 +122,4 @@ describe('fields/number-range', () => {
 
     expect(changed).toHaveBeenLastCalledWith({ ...attribute, unit: 'people' });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

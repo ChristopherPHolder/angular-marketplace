@@ -1,0 +1,18 @@
+<h3>{{ kind().titleOf(one()) }}</h3>
+<p class="muted">
+  {{ one().id }}
+  <button type="button" (click)="copy()">
+    {{ (copied() ? 'Copied' : 'Copy the id') | text }}
+  </button>
+</p>
+@for (group of groups(); track group.label) {
+  <details [open]="$first">
+    <summary>{{ group.label | text }}</summary>
+    <dl>
+      @for (field of group.fields; track field.name) {
+        <dt>{{ field.label | text }}</dt>
+        <dd>{{ one() | kindValue: field }}</dd>
+      }
+    </dl>
+  </details>
+}

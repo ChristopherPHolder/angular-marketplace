@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
+import { FileSizePipe } from '@marketplace/fields/shared';
 import { FileValue, readFile } from '../file';
 import { FileFormatPipe } from '../file-format-pipe';
-import { FileSizePipe } from '../file-size-pipe';
 import { ModelUsePipe } from '../model-use-pipe';
 
 /** File on the page of a listing. */

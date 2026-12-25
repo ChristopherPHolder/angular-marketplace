@@ -1,17 +1,15 @@
-<div class="highlight">
-  <ds-rating
-    [value]="review().rating"
-    [label]="'{rating} out of 5 stars' | text: { rating: review().rating }"
-  />
-  @if (review().verified) {
-    <span class="line good"
-      ><ds-icon name="check" [size]="18" /> {{ 'Bought here' | text }}</span
-    >
-  }
-  @if (review().answer; as answer) {
-    <blockquote>
-      <span class="muted">{{ review().sellerName }}</span>
-      {{ answer }}
-    </blockquote>
-  }
-</div>
+<ds-rating
+  [value]="review().rating"
+  [label]="'{rating} out of 5 stars' | text: { rating: review().rating }"
+/>
+@if (review().verified) {
+  <span class="line good"
+    ><ds-icon name="check" [size]="18" /> {{ 'Bought here' | text }}</span
+  >
+}
+@if (review().answer; as answer) {
+  <blockquote>
+    <span class="muted">{{ review().sellerName }}</span>
+    {{ answer }}
+  </blockquote>
+}

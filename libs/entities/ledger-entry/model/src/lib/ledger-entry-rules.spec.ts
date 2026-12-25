@@ -1,11 +1,5 @@
 import type { LedgerEntry } from './ledger-entry';
-import {
-  canLedgerEntryBecome,
-  isLedgerEntryOpen,
-  ledgerEntryProblem,
-  nextLedgerEntryStatuses,
-  signedAmount,
-} from './ledger-entry-rules';
+import { ledgerEntryProblem, signedAmount } from './ledger-entry-rules';
 
 const ledgerEntry: LedgerEntry = {
   id: 'demo:1',
@@ -23,18 +17,6 @@ const create = (changes: Partial<LedgerEntry> = {}): LedgerEntry => ({
 });
 
 describe('the rules of an entry', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextLedgerEntryStatuses(one)).toEqual(['posted', 'cancelled']);
-    expect(canLedgerEntryBecome(one, 'posted')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isLedgerEntryOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isLedgerEntryOpen(create({ status: 'cancelled' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('counts credit down', () => {

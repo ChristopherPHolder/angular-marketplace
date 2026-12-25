@@ -1,11 +1,5 @@
 import type { Case } from './case';
-import {
-  canCaseBecome,
-  isCaseLate,
-  isCaseOpen,
-  nextCaseStatuses,
-  nextCases,
-} from './case-rules';
+import { isCaseLate, nextCases } from './case-rules';
 
 const supportCase: Case = {
   id: 'demo:1',
@@ -26,19 +20,6 @@ const create = (changes: Partial<Case> = {}): Case => ({
 });
 
 describe('the rules of a case', () => {
-  it('goes from new only where it may', () => {
-    const one = create({ status: 'new' });
-
-    expect(nextCaseStatuses(one)).toEqual(['open', 'solved']);
-    expect(canCaseBecome(one, 'open')).toBe(true);
-    expect(canCaseBecome(one, 'waiting')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isCaseOpen(create({ status: 'new' }))).toBe(true);
-    expect(isCaseOpen(create({ status: 'closed' }))).toBe(false);
-  });
-
   it('is late when we are the ones to answer', () => {
     const late = { answerBy: '2026-03-08T12:00:00Z' };
     const now = new Date('2026-03-09T12:00:00Z');

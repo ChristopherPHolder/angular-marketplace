@@ -1,0 +1,26 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 6);
+}
+:host:empty {
+  display: none;
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 2);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+p {
+  max-inline-size: 68ch;
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

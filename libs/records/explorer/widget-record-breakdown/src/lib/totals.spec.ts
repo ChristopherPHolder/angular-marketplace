@@ -1,4 +1,4 @@
-import { isAboutMoney, totalsOf } from './totals';
+import { largestFirst, totalsOf } from './totals';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
 const ORDERS = [
@@ -10,7 +10,7 @@ const ORDERS = [
 
 describe(totalsOf, () => {
   it('counts them, the largest group first', () => {
-    expect(totalsOf(ORDERS, 'status', '')).toEqual([
+    expect(largestFirst(totalsOf(ORDERS, 'status', ''))).toEqual([
       { group: 'paid', value: 2 },
       { group: 'placed', value: 1 },
       { group: '–', value: 1 },
@@ -18,18 +18,13 @@ describe(totalsOf, () => {
   });
 
   it('adds up numbers and money', () => {
-    expect(totalsOf(ORDERS, 'status', 'pieces')[0]).toEqual({
+    expect(largestFirst(totalsOf(ORDERS, 'status', 'pieces'))[0]).toEqual({
       group: 'placed',
       value: 9,
     });
-    expect(totalsOf(ORDERS, 'status', 'total')[0]).toEqual({
+    expect(largestFirst(totalsOf(ORDERS, 'status', 'total'))[0]).toEqual({
       group: 'paid',
       value: 30,
     });
-  });
-
-  it('knows money when it sees it', () => {
-    expect(isAboutMoney(ORDERS, 'total')).toBe(true);
-    expect(isAboutMoney(ORDERS, 'pieces')).toBe(false);
   });
 });

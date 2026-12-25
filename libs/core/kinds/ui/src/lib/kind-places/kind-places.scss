@@ -1,0 +1,20 @@
+@use '../view';
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: calc(var(--space) * 3);
+  margin-block-start: calc(var(--space) * 3);
+}
+meter {
+  inline-size: 100%;
+}
+li.card {
+  display: grid;
+  gap: var(--space);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-surface);
+  padding: calc(var(--space) * 3);
+  overflow-wrap: anywhere;
+}

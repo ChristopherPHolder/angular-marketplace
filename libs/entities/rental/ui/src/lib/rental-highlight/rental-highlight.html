@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ rental().price | money }}</strong>
-    <span class="muted"
-      >{{ 'Until' | text }}
-      <time [attr.datetime]="rental().until">{{
-        rental().until | date
-      }}</time></span
-    >
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{ rental().price | money }}</strong>
+  <span class="muted"
+    >{{ 'Until' | text }}
+    <time [attr.datetime]="rental().until">{{
+      rental().until | date
+    }}</time></span
+  >
+</span>

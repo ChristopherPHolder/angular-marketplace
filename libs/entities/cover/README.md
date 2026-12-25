@@ -1,9 +1,7 @@
 # entities-cover
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/cover/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/cover/data-access`.
 
-- `model`: Cover. What it is: types and the rules that only need its own data.
-- `contract`: Cover. What the app asks of whoever provides it.
 - `data-access`: Cover. Loads, keeps and changes it.
+- `model`: Cover. What it is: types and the rules that only need its own data.
 - `ui`: Cover. How it looks.
-- `testing`: Cover. Fakes and sample data for tests.

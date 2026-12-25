@@ -1,74 +1,84 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface PaymentOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type PaymentStatus =
-  | 'pending'
-  | 'authorized'
-  | 'paid'
-  | 'partly-refunded'
-  | 'refunded'
-  | 'disputed'
-  | 'failed'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const PAYMENT_STATUSES: readonly PaymentOption<PaymentStatus>[] = [
-  { value: 'pending', label: 'In progress', tone: 'neutral' },
-  { value: 'authorized', label: 'Reserved', tone: 'primary' },
-  { value: 'paid', label: 'Paid', tone: 'success' },
-  { value: 'partly-refunded', label: 'Partly refunded', tone: 'warning' },
-  { value: 'refunded', label: 'Refunded', tone: 'neutral' },
-  { value: 'disputed', label: 'Disputed', tone: 'danger' },
-  { value: 'failed', label: 'Failed', tone: 'danger' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const PAYMENT_STATUSES = [
+  {
+    value: 'pending',
+    label: 'In progress',
+    tone: 'neutral',
+    next: ['authorized', 'paid', 'failed', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'authorized',
+    label: 'Reserved',
+    tone: 'primary',
+    next: ['paid', 'cancelled'],
+    isOpen: true,
+    step: 'Approve',
+  },
+  {
+    value: 'paid',
+    label: 'Paid',
+    tone: 'success',
+    next: ['partly-refunded', 'refunded', 'disputed'],
+    step: 'Mark as paid',
+  },
+  {
+    value: 'partly-refunded',
+    label: 'Partly refunded',
+    tone: 'warning',
+    next: ['refunded'],
+  },
+  {
+    value: 'refunded',
+    label: 'Refunded',
+    tone: 'neutral',
+    next: [],
+    step: 'Pay it back',
+    isFinal: true,
+  },
+  {
+    value: 'disputed',
+    label: 'Disputed',
+    tone: 'danger',
+    next: ['paid', 'refunded'],
+    isOpen: true,
+    step: 'Dispute it',
+  },
+  { value: 'failed', label: 'Failed', tone: 'danger', next: ['pending'] },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type PaymentPurpose =
-  | 'order'
-  | 'deposit'
-  | 'subscription'
-  | 'gift-card'
-  | 'auction';
+export type PaymentStatus = ChoiceIn<typeof PAYMENT_STATUSES>;
 
-export const PAYMENT_PURPOSE_OPTIONS: readonly PaymentOption<PaymentPurpose>[] =
-  [
-    { value: 'order', label: 'Order', tone: 'neutral' },
-    { value: 'deposit', label: 'Deposit', tone: 'warning' },
-    { value: 'subscription', label: 'Subscription', tone: 'neutral' },
-    { value: 'gift-card', label: 'Gift card', tone: 'success' },
-    { value: 'auction', label: 'Auction', tone: 'neutral' },
-  ];
+export const PAYMENT_PURPOSE_OPTIONS = [
+  { value: 'order', label: 'Order', tone: 'neutral' },
+  { value: 'deposit', label: 'Deposit', tone: 'warning' },
+  { value: 'subscription', label: 'Subscription', tone: 'neutral' },
+  { value: 'gift-card', label: 'Gift card', tone: 'success' },
+  { value: 'auction', label: 'Auction', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-export type PaymentMethod =
-  | 'card'
-  | 'bank-transfer'
-  | 'wallet'
-  | 'gift-card'
-  | 'installments';
+export type PaymentPurpose = ChoiceIn<typeof PAYMENT_PURPOSE_OPTIONS>;
 
-export const PAYMENT_METHOD_OPTIONS: readonly PaymentOption<PaymentMethod>[] = [
+export const PAYMENT_METHOD_OPTIONS = [
   { value: 'card', label: 'Card', tone: 'neutral' },
   { value: 'bank-transfer', label: 'Bank transfer', tone: 'neutral' },
   { value: 'wallet', label: 'Wallet', tone: 'neutral' },
   { value: 'gift-card', label: 'Gift card', tone: 'neutral' },
   { value: 'installments', label: 'Installments', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `paymentOption(PAYMENT_STATUSES, payment.status)`. */
-export function paymentOption<Value extends string>(
-  options: readonly PaymentOption<Value>[],
-  value: Value,
-): PaymentOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PaymentMethod = ChoiceIn<typeof PAYMENT_METHOD_OPTIONS>;

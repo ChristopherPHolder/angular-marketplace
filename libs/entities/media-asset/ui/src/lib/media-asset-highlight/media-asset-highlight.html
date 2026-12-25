@@ -1,16 +1,14 @@
-<div class="highlight">
-  <span class="line muted">
-    {{ size().value | number: { style: 'unit', unit: size().unit } }}
-    @if (mediaAsset().seconds; as seconds) {
-      ·
-      {{
-        seconds | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
-      }}
-    }
-  </span>
-  <span class="line">
-    @for (tag of mediaAsset().tags; track tag) {
-      <ds-badge size="small" variant="outline">{{ tag }}</ds-badge>
-    }
-  </span>
-</div>
+<span class="line muted">
+  {{ size().value | number: { style: 'unit', unit: size().unit } }}
+  @if (mediaAsset().seconds; as seconds) {
+    ·
+    {{
+      seconds | number: { style: 'unit', unit: 'second', unitDisplay: 'long' }
+    }}
+  }
+</span>
+<span class="line">
+  @for (tag of mediaAsset().tags; track tag) {
+    <ds-badge size="small" variant="outline">{{ tag }}</ds-badge>
+  }
+</span>

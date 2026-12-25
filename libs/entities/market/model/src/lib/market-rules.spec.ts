@@ -1,11 +1,5 @@
 import type { Market } from './market';
-import {
-  canBeVisited,
-  canMarketBecome,
-  hasModule,
-  isMarketOpen,
-  nextMarketStatuses,
-} from './market-rules';
+import { canBeVisited, hasModule } from './market-rules';
 
 const tradingMarket: Market = {
   id: 'demo:1',
@@ -28,19 +22,6 @@ const create = (changes: Partial<Market> = {}): Market => ({
 });
 
 describe('the rules of a market', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextMarketStatuses(one)).toEqual(['live', 'closed']);
-    expect(canMarketBecome(one, 'live')).toBe(true);
-    expect(canMarketBecome(one, 'maintenance')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isMarketOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isMarketOpen(create({ status: 'closed' }))).toBe(false);
-  });
-
   it('can only be visited after it opened', () => {
     expect(canBeVisited(create({ status: 'draft' }))).toBe(false);
     expect(canBeVisited(create({ status: 'maintenance' }))).toBe(true);

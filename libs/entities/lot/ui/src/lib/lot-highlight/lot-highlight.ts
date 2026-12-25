@@ -3,12 +3,11 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 
 import { Lot, nextLotBid } from '@marketplace/entities/lot/model';
 
-/** What people look for in a lot. Every larger view has it in it. */
+/** What people look for in a lot. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-lot-highlight',
   imports: [TextPipe],
   templateUrl: './lot-highlight.html',
-  styleUrl: './lot-highlight.scss',
 })
 export class LotHighlight {
   readonly lot = input.required<Lot>();

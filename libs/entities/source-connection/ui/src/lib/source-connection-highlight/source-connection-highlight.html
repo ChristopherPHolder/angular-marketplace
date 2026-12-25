@@ -1,23 +1,21 @@
-<div class="highlight">
-  <span class="line">
-    <span class="light" [attr.data-health]="health()"></span>
-    <strong>{{
-      sourceConnection().successRate / 100
-        | number: { style: 'percent', maximumFractionDigits: 1 }
-    }}</strong>
-    <span class="muted">{{
-      sourceConnection().milliseconds
-        | number: { style: 'unit', unit: 'millisecond' }
-    }}</span>
-  </span>
-  <span class="line">
-    @for (kind of sourceConnection().provides; track kind) {
-      <ds-badge size="small" variant="outline">{{ kind }}</ds-badge>
-    }
-  </span>
-  @if (sourceConnection().lastError; as problem) {
-    <span class="line warn"
-      ><ds-icon name="warning" [size]="18" /> {{ problem }}</span
-    >
+<span class="line">
+  <span class="light" [attr.data-health]="health()"></span>
+  <strong>{{
+    sourceConnection().successRate / 100
+      | number: { style: 'percent', maximumFractionDigits: 1 }
+  }}</strong>
+  <span class="muted">{{
+    sourceConnection().milliseconds
+      | number: { style: 'unit', unit: 'millisecond' }
+  }}</span>
+</span>
+<span class="line">
+  @for (kind of sourceConnection().provides; track kind) {
+    <ds-badge size="small" variant="outline">{{ kind }}</ds-badge>
   }
-</div>
+</span>
+@if (sourceConnection().lastError; as problem) {
+  <span class="line warn"
+    ><ds-icon name="warning" [size]="18" /> {{ problem }}</span
+  >
+}

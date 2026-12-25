@@ -1,13 +1,11 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ syncRun().changed | number }}</strong>
-    <span class="muted">{{
-      '{count} read' | text: { count: syncRun().read }
-    }}</span>
-  </span>
-  @if (syncRun().failed) {
-    <span class="line warn">{{
-      '{count} failed' | text: { count: syncRun().failed }
-    }}</span>
-  }
-</div>
+<span class="line">
+  <strong class="figure">{{ syncRun().changed | number }}</strong>
+  <span class="muted">{{
+    '{count} read' | text: { count: syncRun().read }
+  }}</span>
+</span>
+@if (syncRun().failed) {
+  <span class="line warn">{{
+    '{count} failed' | text: { count: syncRun().failed }
+  }}</span>
+}

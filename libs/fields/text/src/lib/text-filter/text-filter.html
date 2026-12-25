@@ -24,24 +24,12 @@
     />
   }
   @default {
-    @for (option of attribute().options; track option) {
-      <ds-checkbox
-        [checked]="chosen().includes(option)"
-        (checkedChange)="toggle(option)"
-        >{{ option | text }}</ds-checkbox
-      >
-    } @empty {
-      <input
-        dsInput
-        #name
-        type="search"
-        enterkeyhint="search"
-        autocomplete="off"
-        [attr.aria-label]="attribute().label | text"
-        [placeholder]="'Exactly as it is written' | text"
-        value="{{ chosen()[0] }}"
-        (change)="search(name.value())"
-      />
-    }
+    <field-choices
+      [label]="attribute().label"
+      [options]="attribute().options"
+      placeholder="Exactly as it is written"
+      [value]="chosen()"
+      (chosen)="valueChange.emit($event)"
+    />
   }
 }

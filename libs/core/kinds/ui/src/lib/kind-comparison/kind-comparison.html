@@ -1,0 +1,54 @@
+<fieldset>
+  <legend>
+    {{ 'Choose up to four {things}' | text: { things: kind() | things } }}
+  </legend>
+  @for (one of all(); track one.id) {
+    <label
+      ><input
+        type="checkbox"
+        [checked]="picked().includes(one.id)"
+        [disabled]="!picked().includes(one.id) && picked().length >= 4"
+        (change)="pick(one.id)"
+      />
+      {{ kind().titleOf(one) }}</label
+    >
+  }
+</fieldset>
+<label class="differs"
+  ><input
+    type="checkbox"
+    [checked]="onlyDifferent()"
+    (change)="onlyDifferent.set(!onlyDifferent())"
+  />
+  {{ 'Only what differs' | text }}</label
+>
+@if (compared().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ kind().label | text }}</th>
+          @for (one of compared(); track one.id) {
+            <th scope="col">
+              <core-kind-name [kind]="kind()" [one]="one" [link]="link()" />
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.field.name) {
+          <tr>
+            <th scope="row">{{ row.field.label | text }}</th>
+            @for (one of compared(); track one.id) {
+              <td [class.best]="one.id === row.highest">
+                {{ one | kindValue: row.field }}
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="muted">{{ 'Choose some to see them side by side' | text }}</p>
+}

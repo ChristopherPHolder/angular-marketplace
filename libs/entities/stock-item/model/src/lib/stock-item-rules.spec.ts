@@ -1,10 +1,7 @@
 import type { StockItem } from './stock-item';
 import {
   availableQuantity,
-  canStockItemBecome,
   isRunningLow,
-  isStockItemOpen,
-  nextStockItemStatuses,
   quantityToReorder,
   stockItemProblem,
   stockValue,
@@ -32,19 +29,6 @@ const create = (changes: Partial<StockItem> = {}): StockItem => ({
 });
 
 describe('the rules of a stock item', () => {
-  it('goes from available only where it may', () => {
-    const one = create({ status: 'available' });
-
-    expect(nextStockItemStatuses(one)).toEqual(['checking', 'blocked']);
-    expect(canStockItemBecome(one, 'checking')).toBe(true);
-    expect(canStockItemBecome(one, 'written-off')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isStockItemOpen(create({ status: 'checking' }))).toBe(true);
-    expect(isStockItemOpen(create({ status: 'written-off' }))).toBe(false);
-  });
-
   const stock = {
     status: 'available',
     quantity: 10,

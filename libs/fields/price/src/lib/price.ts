@@ -1,4 +1,5 @@
 import { Money } from '@marketplace/toolkit/money';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 export interface Price extends Money {
   /** What it cost before, when it is on sale. */
@@ -108,15 +109,4 @@ function amountIn(value: unknown): number | undefined {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
     ? value
     : undefined;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

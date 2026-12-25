@@ -1,30 +1,29 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface RoleOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type RoleStatus = 'draft' | 'active' | 'retired';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const ROLE_STATUSES: readonly RoleOption<RoleStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'active', label: 'In use', tone: 'success' },
-  { value: 'retired', label: 'Retired', tone: 'neutral' },
-];
+export const ROLE_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['active'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'active',
+    label: 'In use',
+    tone: 'success',
+    next: ['retired'],
+    step: 'Make active',
+  },
+  {
+    value: 'retired',
+    label: 'Retired',
+    tone: 'neutral',
+    next: ['active'],
+    step: 'Retire',
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `roleOption(ROLE_STATUSES, role.status)`. */
-export function roleOption<Value extends string>(
-  options: readonly RoleOption<Value>[],
-  value: Value,
-): RoleOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type RoleStatus = ChoiceIn<typeof ROLE_STATUSES>;

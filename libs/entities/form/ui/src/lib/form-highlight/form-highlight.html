@@ -1,8 +1,6 @@
-<div class="highlight">
-  @if (form().answers) {
-    <ds-progress [value]="share()" [label]="'Got to the end' | text" />
-  }
-  <span class="line muted">{{
-    '{count} questions' | text: { count: form().questions.length }
-  }}</span>
-</div>
+@if (form().answers) {
+  <ds-progress [value]="share()" [label]="'Got to the end' | text" />
+}
+<span class="line muted">{{
+  '{count} questions' | text: { count: form().questions.length }
+}}</span>

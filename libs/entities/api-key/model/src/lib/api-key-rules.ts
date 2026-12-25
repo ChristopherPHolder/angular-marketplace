@@ -1,37 +1,4 @@
 import type { ApiKey } from './api-key';
-import type { ApiKeyStatus } from './api-key-options';
-
-/** What to call one, in a list or a page title. */
-export function apiKeyTitle(apiKey: ApiKey): string {
-  return apiKey.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<ApiKeyStatus, readonly ApiKeyStatus[]>> = {
-  active: ['revoked'],
-  revoked: [],
-};
-
-const OPEN: readonly ApiKeyStatus[] = [];
-
-export function nextApiKeyStatuses({
-  status,
-}: Pick<ApiKey, 'status'>): readonly ApiKeyStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canApiKeyBecome(
-  { status }: Pick<ApiKey, 'status'>,
-  next: ApiKeyStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isApiKeyOpen({ status }: Pick<ApiKey, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 const DAY = 86_400_000;
 

@@ -1,48 +1,56 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface CertificateOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type CertificateStatus =
-  | 'pending'
-  | 'valid'
-  | 'expired'
-  | 'revoked'
-  | 'rejected';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const CERTIFICATE_STATUSES: readonly CertificateOption<CertificateStatus>[] =
-  [
-    { value: 'pending', label: 'To check', tone: 'warning' },
-    { value: 'valid', label: 'Valid', tone: 'success' },
-    { value: 'expired', label: 'Expired', tone: 'danger' },
-    { value: 'revoked', label: 'Withdrawn', tone: 'danger' },
-    { value: 'rejected', label: 'Refused', tone: 'neutral' },
-  ];
+export const CERTIFICATE_STATUSES = [
+  {
+    value: 'pending',
+    label: 'To check',
+    tone: 'warning',
+    next: ['valid', 'rejected'],
+    isOpen: true,
+  },
+  {
+    value: 'valid',
+    label: 'Valid',
+    tone: 'success',
+    next: ['expired', 'revoked'],
+    step: 'Accept as valid',
+  },
+  {
+    value: 'expired',
+    label: 'Expired',
+    tone: 'danger',
+    next: ['pending'],
+    step: 'Mark as expired',
+  },
+  {
+    value: 'revoked',
+    label: 'Withdrawn',
+    tone: 'danger',
+    next: [],
+    step: 'Revoke',
+  },
+  {
+    value: 'rejected',
+    label: 'Refused',
+    tone: 'neutral',
+    next: [],
+    step: 'Reject',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type CertificateKind = 'safety' | 'tax' | 'origin' | 'authenticity';
+export type CertificateStatus = ChoiceIn<typeof CERTIFICATE_STATUSES>;
 
-export const CERTIFICATE_KIND_OPTIONS: readonly CertificateOption<CertificateKind>[] =
-  [
-    { value: 'safety', label: 'Safety', tone: 'warning' },
-    { value: 'tax', label: 'Tax', tone: 'neutral' },
-    { value: 'origin', label: 'Origin', tone: 'primary' },
-    { value: 'authenticity', label: 'Authenticity', tone: 'success' },
-  ];
+export const CERTIFICATE_KIND_OPTIONS = [
+  { value: 'safety', label: 'Safety', tone: 'warning' },
+  { value: 'tax', label: 'Tax', tone: 'neutral' },
+  { value: 'origin', label: 'Origin', tone: 'primary' },
+  { value: 'authenticity', label: 'Authenticity', tone: 'success' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `certificateOption(CERTIFICATE_STATUSES, certificate.status)`. */
-export function certificateOption<Value extends string>(
-  options: readonly CertificateOption<Value>[],
-  value: Value,
-): CertificateOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type CertificateKind = ChoiceIn<typeof CERTIFICATE_KIND_OPTIONS>;

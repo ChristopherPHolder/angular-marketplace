@@ -1,11 +1,5 @@
 import type { Booking } from './booking';
-import {
-  bookingNights,
-  bookingsClash,
-  canBookingBecome,
-  isBookingOpen,
-  nextBookingStatuses,
-} from './booking-rules';
+import { bookingNights, bookingsClash } from './booking-rules';
 
 const booking: Booking = {
   id: 'demo:1',
@@ -27,23 +21,6 @@ const create = (changes: Partial<Booking> = {}): Booking => ({
 });
 
 describe('the rules of a booking', () => {
-  it('goes from requested only where it may', () => {
-    const one = create({ status: 'requested' });
-
-    expect(nextBookingStatuses(one)).toEqual([
-      'confirmed',
-      'declined',
-      'cancelled',
-    ]);
-    expect(canBookingBecome(one, 'confirmed')).toBe(true);
-    expect(canBookingBecome(one, 'completed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isBookingOpen(create({ status: 'requested' }))).toBe(true);
-    expect(isBookingOpen(create({ status: 'completed' }))).toBe(false);
-  });
-
   const march = (from: number, to: number) => ({
     startsAt: `2026-03-${from}T15:00:00Z`,
     endsAt: `2026-03-${to}T10:00:00Z`,

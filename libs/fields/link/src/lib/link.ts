@@ -1,4 +1,5 @@
 import { safeWebsite } from '@marketplace/toolkit/urls';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 export interface WebLink {
   readonly url: string;
@@ -15,15 +16,4 @@ export function readLink(value: unknown): WebLink | undefined {
   if (!address) return undefined;
   const text = textIn(label);
   return text ? { url: address, label: text } : { url: address };
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

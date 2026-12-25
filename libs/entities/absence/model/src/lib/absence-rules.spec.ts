@@ -1,11 +1,5 @@
 import type { Absence } from './absence';
-import {
-  absenceDays,
-  absenceProblem,
-  canAbsenceBecome,
-  isAbsenceOpen,
-  nextAbsenceStatuses,
-} from './absence-rules';
+import { absenceDays, absenceProblem } from './absence-rules';
 
 const absence: Absence = {
   id: 'demo:1',
@@ -24,22 +18,6 @@ const create = (changes: Partial<Absence> = {}): Absence => ({
 });
 
 describe('the rules of an absence', () => {
-  it('goes from asked only where it may', () => {
-    const one = create({ status: 'asked' });
-
-    expect(nextAbsenceStatuses(one)).toEqual([
-      'approved',
-      'declined',
-      'withdrawn',
-    ]);
-    expect(canAbsenceBecome(one, 'approved')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isAbsenceOpen(create({ status: 'asked' }))).toBe(true);
-    expect(isAbsenceOpen(create({ status: 'declined' }))).toBe(false);
-  });
-
   it('counts working days only', () => {
     // A Friday to the Monday after it.
     const away = create({

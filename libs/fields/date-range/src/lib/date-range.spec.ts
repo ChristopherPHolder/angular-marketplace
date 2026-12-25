@@ -1,21 +1,22 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { fireEvent, screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { DayFilter as DateRangeFilter } from '@marketplace/fields/shared';
 import { DateRangeDisplay } from './date-range-display/date-range-display';
 import { DateRangeCardLabel } from './date-range-card-label/date-range-card-label';
-import { DateRangeFilter } from './date-range-filter/date-range-filter';
 import { DateRangeFormInput } from './date-range-form-input/date-range-form-input';
 import { DateRangeComparisonCell } from './date-range-comparison-cell/date-range-comparison-cell';
 import { DateRangeTableCell } from './date-range-table-cell/date-range-table-cell';
-import { DateRangeSettings } from './date-range-settings/date-range-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { PlainSettings as DateRangeSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'date-range',
   label: 'Date range',
   type: 'date-range',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/date-range', () => {
   it.each([
@@ -125,44 +126,4 @@ describe('fields/date-range', () => {
       onCard: true,
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

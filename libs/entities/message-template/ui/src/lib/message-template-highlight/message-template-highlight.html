@@ -1,12 +1,10 @@
-<div class="highlight">
-  @if (messageTemplate().sent) {
-    <span class="line">{{
-      '{opened} % opened, {clicked} % clicked'
-        | text
-          : {
-              opened: messageTemplate().opened,
-              clicked: messageTemplate().clicked,
-            }
-    }}</span>
-  }
-</div>
+@if (messageTemplate().sent) {
+  <span class="line">{{
+    '{opened} % opened, {clicked} % clicked'
+      | text
+        : {
+            opened: messageTemplate().opened,
+            clicked: messageTemplate().clicked,
+          }
+  }}</span>
+}

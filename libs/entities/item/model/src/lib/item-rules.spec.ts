@@ -1,12 +1,9 @@
 import type { Item } from './item';
 import {
-  canItemBecome,
   isBarcodeValid,
-  isItemOpen,
   itemCompleteness,
   itemProblem,
   missingItemDetails,
-  nextItemStatuses,
 } from './item-rules';
 
 const item: Item = {
@@ -26,19 +23,6 @@ const item: Item = {
 const create = (changes: Partial<Item> = {}): Item => ({ ...item, ...changes });
 
 describe('the rules of an item', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextItemStatuses(one)).toEqual(['review']);
-    expect(canItemBecome(one, 'review')).toBe(true);
-    expect(canItemBecome(one, 'approved')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isItemOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isItemOpen(create({ status: 'approved' }))).toBe(false);
-  });
-
   it('says what is missing', () => {
     const known = create({
       description: 'It glows.',

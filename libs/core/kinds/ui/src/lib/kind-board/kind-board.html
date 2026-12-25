@@ -1,0 +1,40 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+      @if (column.sum; as sum) {
+        <p class="muted">
+          {{
+            sum.isMoney
+              ? ({ amount: sum.amount, currency: sum.currency } | money)
+              : (sum.amount | number)
+          }}
+        </p>
+      }
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong
+              ><core-kind-name [kind]="kind()" [one]="one" [link]="link()"
+            /></strong>
+            @if (amount(); as field) {
+              <span class="amount">{{ one | kindValue: field }}</span>
+            }
+            @for (field of facts(); track field.name) {
+              @if (one | kindValue: field; as value) {
+                <span class="muted">{{ field.label | text }}: {{ value }}</span>
+              }
+            }
+          </li>
+        } @empty {
+          <li class="muted">
+            {{ 'No {things} here' | text: { things: kind() | things } }}
+          </li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

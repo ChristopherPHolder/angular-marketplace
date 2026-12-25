@@ -1,9 +1,7 @@
-<div class="highlight">
-  @let sold = recall().sold;
-  @if (sold !== undefined) {
-    <ds-progress [value]="progress()" [label]="'Came back' | text" />
-    <span class="line muted">{{
-      '{used} of {capacity}' | text: { used: recall().returned, capacity: sold }
-    }}</span>
-  }
-</div>
+@let sold = recall().sold;
+@if (sold !== undefined) {
+  <ds-progress [value]="progress()" [label]="'Came back' | text" />
+  <span class="line muted">{{
+    '{used} of {capacity}' | text: { used: recall().returned, capacity: sold }
+  }}</span>
+}

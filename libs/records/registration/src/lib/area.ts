@@ -20,7 +20,15 @@ export const recordsArea: AreaRegistration = {
   load: () => import('./routes').then((m) => m.domains),
   widgets: widgetsOf(
     'records',
-    { explorer: ['record-list', 'record-breakdown'] },
+    {
+      explorer: [
+        'record-list',
+        'record-breakdown',
+        'record-progress',
+        'record-countdown',
+        'record-spotlight',
+      ],
+    },
     () => import('./widgets').then((m) => m.loads),
   ),
   actions: [],

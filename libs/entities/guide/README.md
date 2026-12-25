@@ -1,9 +1,8 @@
 # entities-guide
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/guide/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/guide/data-access`.
 
-- `model`: Guide. What it is: types and the rules that only need its own data.
-- `contract`: Guide. What the app asks of whoever provides it.
 - `data-access`: Guide. Loads, keeps and changes it.
-- `ui`: Guide. How it looks.
+- `model`: Guide. What it is: types and the rules that only need its own data.
 - `testing`: Guide. Fakes and sample data for tests.
+- `ui`: Guide. How it looks.

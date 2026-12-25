@@ -8,12 +8,11 @@ import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 
-/** What people look for in a listing. Every larger view has it in it. */
+/** What people look for in a listing. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-listing-highlight',
   imports: [CardAttributes, Icon, PriceLabel],
   templateUrl: './listing-highlight.html',
-  styleUrl: './listing-highlight.scss',
 })
 export class ListingHighlight {
   readonly listing = input.required<Listing>();

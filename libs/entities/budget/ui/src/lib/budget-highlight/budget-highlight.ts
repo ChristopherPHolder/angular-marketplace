@@ -11,12 +11,11 @@ import {
   budgetUsed,
 } from '@marketplace/entities/budget/model';
 
-/** What people look for in a budget. Every larger view has it in it. */
+/** What people look for in a budget. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-budget-highlight',
   imports: [Meter, MoneyPipe, NumberPipe, TextPipe],
   templateUrl: './budget-highlight.html',
-  styleUrl: './budget-highlight.scss',
 })
 export class BudgetHighlight {
   readonly budget = input.required<Budget>();

@@ -1,10 +1,7 @@
 import type { SupplierPrice } from './supplier-price';
 import {
   bestSupplierPrice,
-  canSupplierPriceBecome,
-  isSupplierPriceOpen,
   isSupplierPriceValid,
-  nextSupplierPriceStatuses,
   supplierPriceProblem,
 } from './supplier-price-rules';
 
@@ -27,19 +24,6 @@ const create = (changes: Partial<SupplierPrice> = {}): SupplierPrice => ({
 });
 
 describe('the rules of a supplier price', () => {
-  it('goes from asked only where it may', () => {
-    const one = create({ status: 'asked' });
-
-    expect(nextSupplierPriceStatuses(one)).toEqual(['offered', 'ended']);
-    expect(canSupplierPriceBecome(one, 'offered')).toBe(true);
-    expect(canSupplierPriceBecome(one, 'agreed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isSupplierPriceOpen(create({ status: 'asked' }))).toBe(true);
-    expect(isSupplierPriceOpen(create({ status: 'agreed' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('picks the cheapest for that many', () => {

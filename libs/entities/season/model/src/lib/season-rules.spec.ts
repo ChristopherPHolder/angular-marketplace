@@ -1,11 +1,5 @@
 import type { Season } from './season';
-import {
-  canSeasonBecome,
-  isSeasonOpen,
-  nextSeasonStatuses,
-  seasonProblem,
-  seasonsLeft,
-} from './season-rules';
+import { seasonProblem, seasonsLeft } from './season-rules';
 
 const season: Season = {
   id: 'demo:1',
@@ -25,19 +19,6 @@ const create = (changes: Partial<Season> = {}): Season => ({
 });
 
 describe('the rules of a season ticket', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextSeasonStatuses(one)).toEqual(['on-sale']);
-    expect(canSeasonBecome(one, 'on-sale')).toBe(true);
-    expect(canSeasonBecome(one, 'ended')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isSeasonOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isSeasonOpen(create({ status: 'on-sale' }))).toBe(false);
-  });
-
   it('needs more than one event', () => {
     const season = create({
       status: 'on-sale',

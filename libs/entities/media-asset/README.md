@@ -1,9 +1,8 @@
 # entities-media-asset
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/media-asset/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/media-asset/data-access`.
 
-- `model`: Media asset. What it is: types and the rules that only need its own data.
-- `contract`: Media asset. What the app asks of whoever provides it.
 - `data-access`: Media asset. Loads, keeps and changes it.
-- `ui`: Media asset. How it looks.
+- `model`: Media asset. What it is: types and the rules that only need its own data.
 - `testing`: Media asset. Fakes and sample data for tests.
+- `ui`: Media asset. How it looks.

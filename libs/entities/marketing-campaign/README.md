@@ -1,9 +1,7 @@
 # entities-marketing-campaign
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/marketing-campaign/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/marketing-campaign/data-access`.
 
-- `model`: Marketing campaign. What it is: types and the rules that only need its own data.
-- `contract`: Marketing campaign. What the app asks of whoever provides it.
 - `data-access`: Marketing campaign. Loads, keeps and changes it.
+- `model`: Marketing campaign. What it is: types and the rules that only need its own data.
 - `ui`: Marketing campaign. How it looks.
-- `testing`: Marketing campaign. Fakes and sample data for tests.

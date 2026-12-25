@@ -1,42 +1,4 @@
 import type { Notification } from './notification';
-import type { NotificationStatus } from './notification-options';
-
-/** What to call one, in a list or a page title. */
-export function notificationTitle(notification: Notification): string {
-  return notification.title;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<
-  Record<NotificationStatus, readonly NotificationStatus[]>
-> = {
-  unread: ['read', 'archived'],
-  read: ['unread', 'archived'],
-  archived: ['read'],
-};
-
-const OPEN: readonly NotificationStatus[] = ['unread'];
-
-export function nextNotificationStatuses({
-  status,
-}: Pick<Notification, 'status'>): readonly NotificationStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canNotificationBecome(
-  { status }: Pick<Notification, 'status'>,
-  next: NotificationStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isNotificationOpen({
-  status,
-}: Pick<Notification, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 export function unreadCount(
   notifications: readonly Pick<Notification, 'status'>[],

@@ -3,12 +3,11 @@ import { DatePipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Guide } from '@marketplace/entities/guide/model';
 
-/** What people look for in a guide. Every larger view has it in it. */
+/** What people look for in a guide. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-guide-highlight',
   imports: [DatePipe, Icon],
   templateUrl: './guide-highlight.html',
-  styleUrl: './guide-highlight.scss',
 })
 export class GuideHighlight {
   readonly guide = input.required<Guide>();

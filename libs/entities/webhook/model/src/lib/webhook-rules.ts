@@ -1,38 +1,4 @@
 import type { Webhook } from './webhook';
-import type { WebhookStatus } from './webhook-options';
-
-/** What to call one, in a list or a page title. */
-export function webhookTitle(webhook: Webhook): string {
-  return webhook.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<WebhookStatus, readonly WebhookStatus[]>> = {
-  active: ['failing', 'paused'],
-  failing: ['active', 'paused'],
-  paused: ['active'],
-};
-
-const OPEN: readonly WebhookStatus[] = ['failing'];
-
-export function nextWebhookStatuses({
-  status,
-}: Pick<Webhook, 'status'>): readonly WebhookStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canWebhookBecome(
-  { status }: Pick<Webhook, 'status'>,
-  next: WebhookStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isWebhookOpen({ status }: Pick<Webhook, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** Names and numbers that lead back into our own network. */
 const INSIDE =

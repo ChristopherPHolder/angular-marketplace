@@ -1,11 +1,8 @@
 import type { VenueEvent } from './venue-event';
 import {
   activeHolds,
-  canVenueEventBecome,
   cheapestPrice,
   isOnSale,
-  isVenueEventOpen,
-  nextVenueEventStatuses,
   placesLeft,
   venueEventProblem,
   zoneAt,
@@ -42,23 +39,6 @@ const create = (changes: Partial<VenueEvent> = {}): VenueEvent => ({
 });
 
 describe('the rules of an event', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextVenueEventStatuses(one)).toEqual([
-      'announced',
-      'on-sale',
-      'cancelled',
-    ]);
-    expect(canVenueEventBecome(one, 'announced')).toBe(true);
-    expect(canVenueEventBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isVenueEventOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isVenueEventOpen(create({ status: 'over' }))).toBe(false);
-  });
-
   const zone = (id: string, amount: number, places: readonly string[]) => ({
     id,
     name: id,

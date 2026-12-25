@@ -1,0 +1,24 @@
+<core-page-layout [page]="open.configName" [context]="context()">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="open.title" [intro]="open.intro" />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (flow.isDone()) {
+      <core-form-success [heading]="page.done" (again)="flow.startAgain()">
+        @if (link) {
+          <a dsButton [coreMarketLink]="link + '/' + createdId()">{{
+            'Have a look at it' | text
+          }}</a>
+        } @else if (open.next; as next) {
+          <a dsButton [coreMarketLink]="next.path">{{ next.label | text }}</a>
+        }
+      </core-form-success>
+    } @else {
+      <core-form-flow
+        [flow]="flow"
+        [submitLabel]="page.submit"
+        (sent)="send()"
+      />
+    }
+  </ng-template>
+</core-page-layout>

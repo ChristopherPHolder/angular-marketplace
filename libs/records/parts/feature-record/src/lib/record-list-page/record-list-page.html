@@ -27,21 +27,25 @@
         @if (work.problem(); as problem) {
           <ds-alert tone="danger">{{ problem | text }}</ds-alert>
         }
-        <ng-template #usual>
+        <core-kind-ways
+          [kind]="kind"
+          [all]="found.items"
+          [link]="page"
+          [editable]="canMove()"
+          (moved)="move($event)"
+        >
           <ul>
             @for (one of found.items; track one.id) {
               <li>
-                <records-view [view]="views.row" [values]="lineOf(one)" />
+                <core-kind-row
+                  [kind]="kind"
+                  [one]="one"
+                  [link]="page + '/' + one.id"
+                />
               </li>
             }
           </ul>
-        </ng-template>
-        <records-view
-          [view]="views.ways"
-          [values]="values()"
-          [handlers]="handlers"
-          [content]="usual"
-        />
+        </core-kind-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"
@@ -56,7 +60,12 @@
         />
       }
     } @else if (list.error()) {
-      <core-error-message [message]="data.failed" (retry)="list.reload()" />
+      <core-error-message
+        [message]="
+          'We couldn’t load the {things}' | text: { things: kind | things }
+        "
+        (retry)="list.reload()"
+      />
     } @else {
       <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
     }

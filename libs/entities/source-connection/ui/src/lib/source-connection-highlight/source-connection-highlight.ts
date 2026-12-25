@@ -7,7 +7,7 @@ import {
   connectionHealth,
 } from '@marketplace/entities/source-connection/model';
 
-/** What people look for in a connected source. Every larger view has it in it. */
+/** What people look for in a connected source. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-source-connection-highlight',
   imports: [Badge, Icon, NumberPipe],

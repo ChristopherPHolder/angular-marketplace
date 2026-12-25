@@ -1,0 +1,24 @@
+<core-widget-frame
+  [of]="report()"
+  [heading]="heading()"
+  failure="We couldn’t count this"
+  like="chart"
+>
+  <ng-template>
+    <core-line-chart
+      [label]="metric().label | text"
+      [categories]="labels()"
+      [series]="series()"
+      [format]="format()"
+    />
+    <ds-stat-group>
+      @for (figure of figures(); track figure.name) {
+        <ds-stat
+          [label]="figure.name | text"
+          [value]="figure.value | number: format()"
+          [changeNote]="figure.label"
+        />
+      }
+    </ds-stat-group>
+  </ng-template>
+</core-widget-frame>

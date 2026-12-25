@@ -1,22 +1,3 @@
-:host {
-  display: block;
-}
-.highlight {
-  display: grid;
-  gap: calc(var(--space) * 2);
-}
-.line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(var(--space) * 2);
-}
-.warn {
-  color: var(--color-warning);
-}
-.figure {
-  font: 700 1.25rem / 1.2 var(--font-heading);
-}
 .decision {
   margin: 0;
   padding-inline-start: calc(var(--space) * 3);

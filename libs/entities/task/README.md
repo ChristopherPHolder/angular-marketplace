@@ -1,9 +1,8 @@
 # entities-task
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/task/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/task/data-access`.
 
-- `model`: Task. What it is: types and the rules that only need its own data.
-- `contract`: Task. What the app asks of whoever provides it.
 - `data-access`: Task. Loads, keeps and changes it.
-- `ui`: Task. How it looks.
+- `model`: Task. What it is: types and the rules that only need its own data.
 - `testing`: Task. Fakes and sample data for tests.
+- `ui`: Task. How it looks.

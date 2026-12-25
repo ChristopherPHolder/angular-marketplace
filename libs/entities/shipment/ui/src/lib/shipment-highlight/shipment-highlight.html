@@ -1,19 +1,17 @@
-<div class="highlight">
-  <ds-progress
-    [value]="progress()"
-    [label]="'On its way' | text"
-    [tone]="
-      shipment().status === 'delivered'
-        ? 'success'
-        : shipment().status === 'delayed' || shipment().status === 'lost'
-          ? 'warning'
-          : 'primary'
-    "
-  />
-  @if (last(); as event) {
-    <span class="line"
-      ><strong>{{ event.text }}</strong>
-      <span class="muted">{{ event.place }}, {{ event.at | date }}</span></span
-    >
-  }
-</div>
+<ds-progress
+  [value]="progress()"
+  [label]="'On its way' | text"
+  [tone]="
+    shipment().status === 'delivered'
+      ? 'success'
+      : shipment().status === 'delayed' || shipment().status === 'lost'
+        ? 'warning'
+        : 'primary'
+  "
+/>
+@if (last(); as event) {
+  <span class="line"
+    ><strong>{{ event.text }}</strong>
+    <span class="muted">{{ event.place }}, {{ event.at | date }}</span></span
+  >
+}

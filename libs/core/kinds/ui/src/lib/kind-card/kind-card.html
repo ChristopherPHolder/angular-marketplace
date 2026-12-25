@@ -1,0 +1,42 @@
+<ds-card>
+  @if (kind().look.image) {
+    <ds-image
+      slot="media"
+      ratio="4 / 3"
+      [src]="picture()?.src"
+      [alt]="picture()?.alt ?? ''"
+    />
+  }
+  <div slot="header" class="head">
+    @if (!kind().look.image) {
+      <core-kind-mark [kind]="kind()" [one]="one()" />
+    }
+    <div class="names">
+      @if (link(); as path) {
+        <a dsCardLink [coreMarketLink]="path">{{ kind().titleOf(one()) }}</a>
+      } @else {
+        <span>{{ kind().titleOf(one()) }}</span>
+      }
+      @if (subtitle(); as field) {
+        <span class="subtitle">{{ one() | kindValue: field }}</span>
+      }
+    </div>
+    @if (kind().statuses && one().status !== kind().look.usual) {
+      <core-kind-label [kind]="kind()" [one]="one()" />
+    }
+  </div>
+  <core-kind-highlight [views]="views()" [one]="one()" />
+  @if (text(); as field) {
+    @if (one() | kindValue: field; as text) {
+      <p class="text">{{ text }}</p>
+    }
+  }
+  <div slot="footer" class="foot">
+    @if (moment(); as field) {
+      @if (one() | kindValue: field; as moment) {
+        <span class="moment">{{ field.label | text }} {{ moment }}</span>
+      }
+    }
+    <ng-content select="[slot=actions]" />
+  </div>
+</ds-card>

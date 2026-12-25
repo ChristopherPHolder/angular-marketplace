@@ -1,40 +1,41 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface CollectionOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type CollectionStatus = 'draft' | 'published' | 'archived';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const COLLECTION_STATUSES: readonly CollectionOption<CollectionStatus>[] =
-  [
-    { value: 'draft', label: 'Draft', tone: 'neutral' },
-    { value: 'published', label: 'Published', tone: 'success' },
-    { value: 'archived', label: 'Archived', tone: 'neutral' },
-  ];
+export const COLLECTION_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['published'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'published',
+    label: 'Published',
+    tone: 'success',
+    next: ['archived'],
+    step: 'Publish',
+  },
+  {
+    value: 'archived',
+    label: 'Archived',
+    tone: 'neutral',
+    next: ['published'],
+    step: 'Archive',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type CollectionKind = 'editorial' | 'automatic' | 'seasonal';
+export type CollectionStatus = ChoiceIn<typeof COLLECTION_STATUSES>;
 
-export const COLLECTION_KIND_OPTIONS: readonly CollectionOption<CollectionKind>[] =
-  [
-    { value: 'editorial', label: 'Picked by us', tone: 'primary' },
-    { value: 'automatic', label: 'Automatic', tone: 'neutral' },
-    { value: 'seasonal', label: 'Seasonal', tone: 'success' },
-  ];
+export const COLLECTION_KIND_OPTIONS = [
+  { value: 'editorial', label: 'Picked by us', tone: 'primary' },
+  { value: 'automatic', label: 'Automatic', tone: 'neutral' },
+  { value: 'seasonal', label: 'Seasonal', tone: 'success' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `collectionOption(COLLECTION_STATUSES, collection.status)`. */
-export function collectionOption<Value extends string>(
-  options: readonly CollectionOption<Value>[],
-  value: Value,
-): CollectionOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type CollectionKind = ChoiceIn<typeof COLLECTION_KIND_OPTIONS>;

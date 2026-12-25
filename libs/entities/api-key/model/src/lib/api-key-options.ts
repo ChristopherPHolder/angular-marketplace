@@ -1,36 +1,32 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface ApiKeyOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type ApiKeyStatus = 'active' | 'revoked';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const API_KEY_STATUSES: readonly ApiKeyOption<ApiKeyStatus>[] = [
-  { value: 'active', label: 'Active', tone: 'success' },
-  { value: 'revoked', label: 'Revoked', tone: 'danger' },
-];
+export const API_KEY_STATUSES = [
+  {
+    value: 'active',
+    label: 'Active',
+    tone: 'success',
+    next: ['revoked'],
+    step: 'Make active',
+  },
+  {
+    value: 'revoked',
+    label: 'Revoked',
+    tone: 'danger',
+    next: [],
+    step: 'Revoke',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type ApiKeyMode = 'test' | 'live';
+export type ApiKeyStatus = ChoiceIn<typeof API_KEY_STATUSES>;
 
-export const API_KEY_MODE_OPTIONS: readonly ApiKeyOption<ApiKeyMode>[] = [
+export const API_KEY_MODE_OPTIONS = [
   { value: 'test', label: 'Test data', tone: 'warning' },
   { value: 'live', label: 'Real data', tone: 'success' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `apiKeyOption(API_KEY_STATUSES, apiKey.status)`. */
-export function apiKeyOption<Value extends string>(
-  options: readonly ApiKeyOption<Value>[],
-  value: Value,
-): ApiKeyOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type ApiKeyMode = ChoiceIn<typeof API_KEY_MODE_OPTIONS>;

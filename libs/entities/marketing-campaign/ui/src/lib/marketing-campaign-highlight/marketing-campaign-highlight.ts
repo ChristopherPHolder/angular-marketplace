@@ -6,12 +6,11 @@ import {
   openRate,
 } from '@marketplace/entities/marketing-campaign/model';
 
-/** What people look for in a marketing campaign. Every larger view has it in it. */
+/** What people look for in a marketing campaign. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-marketing-campaign-highlight',
   imports: [TextPipe],
   templateUrl: './marketing-campaign-highlight.html',
-  styleUrl: './marketing-campaign-highlight.scss',
 })
 export class MarketingCampaignHighlight {
   readonly marketingCampaign = input.required<MarketingCampaign>();

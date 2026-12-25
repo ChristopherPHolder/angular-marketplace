@@ -7,6 +7,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Radio, RadioOption } from '@marketplace/design-system/radio';
 import { UniqueIds } from '@marketplace/toolkit/ids';
+import { readChosen } from '@marketplace/fields/shared';
 import { hasColours, scaleOf } from '../grade';
 import { GradeStep } from '../grade-step/grade-step';
 
@@ -40,11 +41,4 @@ export class GradeFilter {
       grade ? scale.slice(0, scale.indexOf(grade) + 1) : undefined,
     );
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

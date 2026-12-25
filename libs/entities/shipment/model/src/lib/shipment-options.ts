@@ -1,51 +1,71 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface ShipmentOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type ShipmentStatus =
-  | 'preparing'
-  | 'sent'
-  | 'delayed'
-  | 'out-for-delivery'
-  | 'delivered'
-  | 'returned'
-  | 'lost'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const SHIPMENT_STATUSES: readonly ShipmentOption<ShipmentStatus>[] = [
-  { value: 'preparing', label: 'Being prepared', tone: 'neutral' },
-  { value: 'sent', label: 'On its way', tone: 'primary' },
-  { value: 'delayed', label: 'Delayed', tone: 'warning' },
-  { value: 'out-for-delivery', label: 'Arrives today', tone: 'primary' },
-  { value: 'delivered', label: 'Delivered', tone: 'success' },
-  { value: 'returned', label: 'Sent back', tone: 'warning' },
-  { value: 'lost', label: 'Lost', tone: 'danger' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const SHIPMENT_STATUSES = [
+  {
+    value: 'preparing',
+    label: 'Being prepared',
+    tone: 'neutral',
+    next: ['sent', 'cancelled'],
+    isOpen: true,
+    step: 'Start preparing',
+  },
+  {
+    value: 'sent',
+    label: 'On its way',
+    tone: 'primary',
+    next: ['out-for-delivery', 'delayed', 'returned'],
+    isOpen: true,
+    step: 'Mark as sent',
+  },
+  {
+    value: 'delayed',
+    label: 'Delayed',
+    tone: 'warning',
+    next: ['out-for-delivery', 'returned', 'lost'],
+    isOpen: true,
+  },
+  {
+    value: 'out-for-delivery',
+    label: 'Arrives today',
+    tone: 'primary',
+    next: ['delivered', 'delayed', 'returned'],
+    isOpen: true,
+  },
+  {
+    value: 'delivered',
+    label: 'Delivered',
+    tone: 'success',
+    next: [],
+    step: 'Mark as delivered',
+  },
+  {
+    value: 'returned',
+    label: 'Sent back',
+    tone: 'warning',
+    next: [],
+    step: 'Send it back',
+  },
+  { value: 'lost', label: 'Lost', tone: 'danger', next: [] },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type ShipmentDirection = 'outbound' | 'return';
+export type ShipmentStatus = ChoiceIn<typeof SHIPMENT_STATUSES>;
 
-export const SHIPMENT_DIRECTION_OPTIONS: readonly ShipmentOption<ShipmentDirection>[] =
-  [
-    { value: 'outbound', label: 'To the buyer', tone: 'neutral' },
-    { value: 'return', label: 'Coming back', tone: 'warning' },
-  ];
+export const SHIPMENT_DIRECTION_OPTIONS = [
+  { value: 'outbound', label: 'To the buyer', tone: 'neutral' },
+  { value: 'return', label: 'Coming back', tone: 'warning' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `shipmentOption(SHIPMENT_STATUSES, shipment.status)`. */
-export function shipmentOption<Value extends string>(
-  options: readonly ShipmentOption<Value>[],
-  value: Value,
-): ShipmentOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type ShipmentDirection = ChoiceIn<typeof SHIPMENT_DIRECTION_OPTIONS>;

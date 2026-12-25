@@ -1,19 +1,17 @@
-<div class="highlight">
-  @if (isWaiting()) {
-    <span class="line warn"
-      ><ds-icon name="edit" [size]="18" />
-      {{ 'Has changes nobody sees yet' | text }}</span
+@if (isWaiting()) {
+  <span class="line warn"
+    ><ds-icon name="edit" [size]="18" />
+    {{ 'Has changes nobody sees yet' | text }}</span
+  >
+}
+@if (article().publishAt; as publishAt) {
+  @if (article().status === 'scheduled') {
+    <span class="line"
+      ><ds-icon name="calendar" [size]="18" />
+      {{ 'Goes online on {day}' | text: { day: (publishAt | date) } }}</span
     >
   }
-  @if (article().publishAt; as publishAt) {
-    @if (article().status === 'scheduled') {
-      <span class="line"
-        ><ds-icon name="calendar" [size]="18" />
-        {{ 'Goes online on {day}' | text: { day: (publishAt | date) } }}</span
-      >
-    }
-  }
-  @if (article().customerName; as customer) {
-    <span class="line muted">{{ customer }}</span>
-  }
-</div>
+}
+@if (article().customerName; as customer) {
+  <span class="line muted">{{ customer }}</span>
+}

@@ -1,19 +1,17 @@
-<div class="highlight">
-  <strong class="figure">{{ item().price | money }}</strong>
-  <ds-meter
-    [value]="item().completeness"
-    [label]="'Complete' | text"
-    [valueText]="
-      item().completeness / 100
-        | number: { style: 'percent', maximumFractionDigits: 1 }
-    "
-    [low]="50"
-    [high]="90"
-    [optimum]="100"
-  />
-  @if (item().missing.length) {
-    <span class="line muted">{{
-      '{count} details are missing' | text: { count: item().missing.length }
-    }}</span>
-  }
-</div>
+<strong class="figure">{{ item().price | money }}</strong>
+<ds-meter
+  [value]="item().completeness"
+  [label]="'Complete' | text"
+  [valueText]="
+    item().completeness / 100
+      | number: { style: 'percent', maximumFractionDigits: 1 }
+  "
+  [low]="50"
+  [high]="90"
+  [optimum]="100"
+/>
+@if (item().missing.length) {
+  <span class="line muted">{{
+    '{count} details are missing' | text: { count: item().missing.length }
+  }}</span>
+}

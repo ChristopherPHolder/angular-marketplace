@@ -1,0 +1,28 @@
+@if (pictured()) {
+  <ds-image [src]="picture()?.src" alt="" />
+} @else {
+  <span class="mark"><ds-icon [name]="$any(kind().icon)" [size]="20" /></span>
+}
+<div>
+  @if (link(); as path) {
+    <a class="title" [coreMarketLink]="path + '/' + one().id">{{
+      kind().titleOf(one())
+    }}</a>
+  } @else {
+    <strong>{{ kind().titleOf(one()) }}</strong>
+  }
+  @if (around().length) {
+    <small>
+      @for (field of around(); track field.name) {
+        <core-kind-cell [kind]="kind()" [one]="one()" [field]="field" />
+      }
+    </small>
+  }
+  @if (words(); as words) {
+    @if (words.said) {
+      <p>{{ words.said }}</p>
+    } @else if (words.missing) {
+      <p class="none">{{ words.missing | text }}</p>
+    }
+  }
+</div>

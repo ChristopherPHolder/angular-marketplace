@@ -1,0 +1,41 @@
+<div role="group" [attr.aria-label]="'Size' | text">
+  <button
+    type="button"
+    [attr.aria-pressed]="!isLarge()"
+    (click)="isLarge.set(false)"
+  >
+    {{ 'Small' | text }}
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="isLarge()"
+    (click)="isLarge.set(true)"
+  >
+    {{ 'Large' | text }}
+  </button>
+</div>
+<ul [class.large]="isLarge()">
+  @for (entry of pictured(); track entry.one.id) {
+    @let one = entry.one;
+    <li>
+      <figure>
+        <img
+          [src]="entry.picture.src"
+          [alt]="entry.picture.alt ?? ''"
+          loading="lazy"
+        />
+        <figcaption>
+          <core-kind-name [kind]="kind()" [one]="one" [link]="link()" />
+        </figcaption>
+      </figure>
+    </li>
+  }
+</ul>
+@if (all().length - pictured().length; as count) {
+  <p class="muted">
+    {{
+      '{count} {things} without a picture'
+        | text: { count, things: kind() | things }
+    }}
+  </p>
+}

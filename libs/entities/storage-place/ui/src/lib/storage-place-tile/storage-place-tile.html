@@ -1,9 +1,0 @@
-<span class="mark icon"><ds-icon name="grid" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{
-    storagePlace() | storagePlaceTitle
-  }}</a>
-} @else {
-  <span>{{ storagePlace() | storagePlaceTitle }}</span>
-}
-<span class="main">{{ storagePlace().used | number }}</span>

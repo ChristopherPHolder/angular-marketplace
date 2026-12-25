@@ -1,4 +1,3 @@
-// origin:generated. Without this line the generator leaves the code alone.
 export * from './lib/duration-display/duration-display';
 export * from './lib/duration-card-label/duration-card-label';
 export * from './lib/duration-filter/duration-filter';

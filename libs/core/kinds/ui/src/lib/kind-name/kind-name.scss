@@ -1,0 +1,11 @@
+:host {
+  display: contents;
+}
+a {
+  border-radius: 2px;
+  color: var(--color-primary);
+}
+a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

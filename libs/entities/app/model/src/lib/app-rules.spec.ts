@@ -1,11 +1,5 @@
 import type { App } from './app';
-import {
-  appProblem,
-  canAppBecome,
-  isAppOpen,
-  nextAppStatuses,
-  permissionsAdded,
-} from './app-rules';
+import { appProblem, permissionsAdded } from './app-rules';
 
 const app: App = {
   id: 'demo:1',
@@ -38,19 +32,6 @@ const app: App = {
 const create = (changes: Partial<App> = {}): App => ({ ...app, ...changes });
 
 describe('the rules of an app', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextAppStatuses(one)).toEqual(['review']);
-    expect(canAppBecome(one, 'review')).toBe(true);
-    expect(canAppBecome(one, 'live')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isAppOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isAppOpen(create({ status: 'live' }))).toBe(false);
-  });
-
   it('finds what nobody agreed to', () => {
     expect(
       permissionsAdded(['orders.read', 'orders.write'], ['orders.read']),

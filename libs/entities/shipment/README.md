@@ -1,9 +1,8 @@
 # entities-shipment
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/shipment/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/shipment/data-access`.
 
-- `model`: Shipment. What it is: types and the rules that only need its own data.
-- `contract`: Shipment. What the app asks of whoever provides it.
 - `data-access`: Shipment. Loads, keeps and changes it.
-- `ui`: Shipment. How it looks.
+- `model`: Shipment. What it is: types and the rules that only need its own data.
 - `testing`: Shipment. Fakes and sample data for tests.
+- `ui`: Shipment. How it looks.

@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { Texts } from '@marketplace/core/localization/util';
 import { Coordinates } from '@marketplace/toolkit/geometry';
-import { Place, nameOfCountry, pointIn } from './place';
+import { nameOfCountry } from '@marketplace/fields/shared';
+import { Place, pointIn } from './place';
 
 /** Such as "Graz, Styria, Austria". Only the name when it is told to be short, and "48.2082° N, 16.3738° E" for a spot without one. */
 @Pipe({ name: 'place', pure: false })

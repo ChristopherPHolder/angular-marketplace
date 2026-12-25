@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 
 import { Notification } from '@marketplace/entities/notification/model';
 
-/** What people look for in a notification. Every larger view has it in it. */
+/** What people look for in a notification. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-notification-highlight',
 

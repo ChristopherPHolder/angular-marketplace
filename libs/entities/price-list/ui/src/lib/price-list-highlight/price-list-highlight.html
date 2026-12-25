@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{
-      priceList().discount / 100
-        | number: { style: 'percent', maximumFractionDigits: 0 }
-    }}</strong>
-    <span class="muted">{{
-      '{count} prices' | text: { count: priceList().entries.length }
-    }}</span>
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{
+    priceList().discount / 100
+      | number: { style: 'percent', maximumFractionDigits: 0 }
+  }}</strong>
+  <span class="muted">{{
+    '{count} prices' | text: { count: priceList().entries.length }
+  }}</span>
+</span>

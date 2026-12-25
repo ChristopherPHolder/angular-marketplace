@@ -1,11 +1,5 @@
 import type { Category } from './category';
-import {
-  canCategoryBecome,
-  categoryTrail,
-  childCategories,
-  isCategoryOpen,
-  nextCategoryStatuses,
-} from './category-rules';
+import { categoryTrail, childCategories } from './category-rules';
 
 const category: Category = {
   id: 'demo:1',
@@ -25,18 +19,6 @@ const create = (changes: Partial<Category> = {}): Category => ({
 });
 
 describe('the rules of a category', () => {
-  it('goes from visible only where it may', () => {
-    const one = create({ status: 'visible' });
-
-    expect(nextCategoryStatuses(one)).toEqual(['hidden']);
-    expect(canCategoryBecome(one, 'hidden')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isCategoryOpen(create({ status: 'visible' }))).toBe(false);
-    expect(isCategoryOpen(create({ status: 'visible' }))).toBe(false);
-  });
-
   it('finds its way up, even in a circle', () => {
     const top = create({ id: 'demo:1', parentId: 'demo:2' });
     const child = create({ id: 'demo:2', parentId: 'demo:1' });

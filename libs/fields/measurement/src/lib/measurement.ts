@@ -6,6 +6,7 @@ import {
   kindOfUnit,
   toReadable,
 } from '@marketplace/toolkit/units';
+import { finite, partsOf, textIn } from '@marketplace/fields/shared';
 
 /** Any number with a unit, also one nobody can convert, such as decibels. */
 export interface Measurement {
@@ -164,21 +165,4 @@ export function walkingTime(
   const meters = convert({ value, unit: known }, 'm').value;
   const minutes = Math.ceil(meters / WALKING);
   return minutes <= LONGEST_WALK ? minutes : undefined;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
-}
-
-function finite(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? value
-    : undefined;
 }

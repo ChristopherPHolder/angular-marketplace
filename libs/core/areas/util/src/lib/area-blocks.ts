@@ -9,9 +9,9 @@ export interface ModuleBlock {
   readonly area: string;
   readonly about: string;
   /** Switched on along with it. */
-  readonly uses: readonly string[];
+  readonly uses?: readonly string[];
   /** Nobody can switch it off. */
-  readonly isAlwaysOn: boolean;
+  readonly isAlwaysOn?: boolean;
 }
 
 export interface PageBlock {
@@ -26,7 +26,7 @@ export interface PageBlock {
   /** The template that suits it best. */
   readonly kind: PageKind;
   /** Only for the people who run the market. */
-  readonly isForStaff: boolean;
+  readonly isForStaff?: boolean;
 }
 
 export type PageKind = Exclude<LayoutKind, 'frame' | 'arrangement'>;
@@ -35,9 +35,9 @@ export interface WidgetBlock {
   readonly name: string;
   readonly label: string;
   readonly module: string;
-  /** The first one is what it looks like when nobody chooses. */
-  readonly designs: readonly string[];
-  readonly isForStaff: boolean;
+  /** The first one is what it looks like when nobody chooses. Missing when there is only one. */
+  readonly designs?: readonly string[];
+  readonly isForStaff?: boolean;
   /** Missing for a widget that keeps to itself. */
   readonly onPage?: SharedOnPage;
   /** The widget it is a preset of. What can be chosen is the same as there. */

@@ -1,38 +1,49 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface RouteOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type RouteStatus = 'planned' | 'driving' | 'finished' | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const ROUTE_STATUSES: readonly RouteOption<RouteStatus>[] = [
-  { value: 'planned', label: 'Planned', tone: 'neutral' },
-  { value: 'driving', label: 'Under way', tone: 'primary' },
-  { value: 'finished', label: 'Finished', tone: 'success' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const ROUTE_STATUSES = [
+  {
+    value: 'planned',
+    label: 'Planned',
+    tone: 'neutral',
+    next: ['driving', 'cancelled'],
+    isOpen: true,
+    step: 'Plan it',
+  },
+  {
+    value: 'driving',
+    label: 'Under way',
+    tone: 'primary',
+    next: ['finished', 'cancelled'],
+    isOpen: true,
+    step: 'Start the round',
+  },
+  {
+    value: 'finished',
+    label: 'Finished',
+    tone: 'success',
+    next: [],
+    step: 'Finish',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type RouteStopTask = 'deliver' | 'collect';
+export type RouteStatus = ChoiceIn<typeof ROUTE_STATUSES>;
 
-export const ROUTE_STOP_TASK_OPTIONS: readonly RouteOption<RouteStopTask>[] = [
+export const ROUTE_STOP_TASK_OPTIONS = [
   { value: 'deliver', label: 'Deliver', tone: 'primary' },
   { value: 'collect', label: 'Collect', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `routeOption(ROUTE_STATUSES, route.status)`. */
-export function routeOption<Value extends string>(
-  options: readonly RouteOption<Value>[],
-  value: Value,
-): RouteOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type RouteStopTask = ChoiceIn<typeof ROUTE_STOP_TASK_OPTIONS>;

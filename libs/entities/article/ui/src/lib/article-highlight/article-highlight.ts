@@ -6,12 +6,11 @@ import {
   hasUnpublishedChanges,
 } from '@marketplace/entities/article/model';
 
-/** What people look for in an article. Every larger view has it in it. */
+/** What people look for in an article. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-article-highlight',
   imports: [DatePipe, Icon, TextPipe],
   templateUrl: './article-highlight.html',
-  styleUrl: './article-highlight.scss',
 })
 export class ArticleHighlight {
   readonly article = input.required<Article>();

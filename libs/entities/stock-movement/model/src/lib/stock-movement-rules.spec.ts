@@ -1,11 +1,5 @@
 import type { StockMovement } from './stock-movement';
-import {
-  canStockMovementBecome,
-  isStockMovementOpen,
-  nextStockMovementStatuses,
-  stockChangeOf,
-  stockMovementProblem,
-} from './stock-movement-rules';
+import { stockChangeOf, stockMovementProblem } from './stock-movement-rules';
 
 const stockMovement: StockMovement = {
   id: 'demo:1',
@@ -24,18 +18,6 @@ const create = (changes: Partial<StockMovement> = {}): StockMovement => ({
 });
 
 describe('the rules of a stock movement', () => {
-  it('goes from planned only where it may', () => {
-    const one = create({ status: 'planned' });
-
-    expect(nextStockMovementStatuses(one)).toEqual(['done', 'cancelled']);
-    expect(canStockMovementBecome(one, 'done')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isStockMovementOpen(create({ status: 'planned' }))).toBe(true);
-    expect(isStockMovementOpen(create({ status: 'done' }))).toBe(false);
-  });
-
   it('adds what comes in and takes what goes out', () => {
     const done = { status: 'done', quantity: 3 } as const;
 

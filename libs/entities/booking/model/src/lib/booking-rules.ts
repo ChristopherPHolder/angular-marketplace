@@ -1,41 +1,5 @@
 import type { Booking } from './booking';
-import type { BookingStatus } from './booking-options';
-
-/** What to call one, in a list or a page title. */
-export function bookingTitle(booking: Booking): string {
-  return booking.listingName;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<BookingStatus, readonly BookingStatus[]>> = {
-  requested: ['confirmed', 'declined', 'cancelled'],
-  confirmed: ['completed', 'cancelled', 'missed'],
-  completed: [],
-  declined: [],
-  cancelled: [],
-  missed: [],
-};
-
-const OPEN: readonly BookingStatus[] = ['requested', 'confirmed'];
-
-export function nextBookingStatuses({
-  status,
-}: Pick<Booking, 'status'>): readonly BookingStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canBookingBecome(
-  { status }: Pick<Booking, 'status'>,
-  next: BookingStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isBookingOpen({ status }: Pick<Booking, 'status'>): boolean {
-  return OPEN.includes(status);
-}
+import { BOOKING_KIND } from './booking-kind';
 
 export function bookingNights({
   startsAt,
@@ -50,8 +14,8 @@ export function bookingsClash(one: Booking, other: Booking): boolean {
   return (
     one.id !== other.id &&
     one.listingId === other.listingId &&
-    isBookingOpen(one) &&
-    isBookingOpen(other) &&
+    BOOKING_KIND.isOpen(one) &&
+    BOOKING_KIND.isOpen(other) &&
     one.startsAt < other.endsAt &&
     other.startsAt < one.endsAt
   );

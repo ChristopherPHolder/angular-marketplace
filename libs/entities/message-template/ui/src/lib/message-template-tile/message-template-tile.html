@@ -1,9 +1,0 @@
-<span class="mark icon"><ds-icon name="mail" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{
-    messageTemplate() | messageTemplateTitle
-  }}</a>
-} @else {
-  <span>{{ messageTemplate() | messageTemplateTitle }}</span>
-}
-<span class="main">{{ messageTemplate().sent | number }}</span>

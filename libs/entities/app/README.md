@@ -1,9 +1,7 @@
 # entities-app
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/app/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/app/data-access`.
 
-- `model`: App. What it is: types and the rules that only need its own data.
-- `contract`: App. What the app asks of whoever provides it.
 - `data-access`: App. Loads, keeps and changes it.
+- `model`: App. What it is: types and the rules that only need its own data.
 - `ui`: App. How it looks.
-- `testing`: App. Fakes and sample data for tests.

@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { ClockPipe } from '../clock-pipe';
+import { ClockPipe } from '@marketplace/fields/shared';
 import { OpeningWeek } from '../opening-week/opening-week';
 import { ScheduleEntry, byDay, readSchedule, showsOpening } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';

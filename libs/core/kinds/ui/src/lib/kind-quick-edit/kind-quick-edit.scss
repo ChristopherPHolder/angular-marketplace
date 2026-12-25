@@ -1,0 +1,22 @@
+@use '../view';
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: calc(var(--space) * 3);
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+}
+input[type='checkbox'] {
+  justify-self: start;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  grid-column: 1 / -1;
+  gap: calc(var(--space) * 2);
+}

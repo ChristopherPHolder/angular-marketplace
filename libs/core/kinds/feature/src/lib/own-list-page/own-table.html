@@ -1,0 +1,81 @@
+<ds-table-container [label]="label()">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        @for (column of columns(); track column.name) {
+          <th
+            [dsSortHeader]="column.name"
+            [attr.data-numeric]="column.type === 'number' ? '' : null"
+          >
+            {{ column.label | text }}
+          </th>
+        }
+        @if (canEdit()) {
+          <th scope="col">
+            <span class="hidden">{{ 'Actions' | text }}</span>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sorted(); track row.id) {
+        @let name = $any(row[first().name]);
+        <tr>
+          @for (column of columns(); track column.name) {
+            @let value = $any(row[column.name]);
+            <ng-template #cell>
+              @switch (column.type) {
+                @case ('number') {
+                  {{ value | number }}
+                }
+                @case ('date') {
+                  <time [attr.datetime]="value">{{ value | date }}</time>
+                }
+                @case ('yes') {
+                  @if (canEdit() && column === flag()) {
+                    <ds-switch
+                      [checked]="value"
+                      [label]="name + ': ' + (column.label | text)"
+                      (checkedChange)="
+                        switched.emit({ id: row.id, column: column.name })
+                      "
+                    />
+                  } @else {
+                    {{ (value ? 'Yes' : 'No') | text }}
+                  }
+                }
+                @default {
+                  {{ value }}
+                }
+              }
+            </ng-template>
+            @if ($first) {
+              <th scope="row"><ng-container [ngTemplateOutlet]="cell" /></th>
+            } @else {
+              <td
+                [attr.data-label]="column.label | text"
+                [attr.data-numeric]="column.type === 'number' ? '' : null"
+              >
+                <ng-container [ngTemplateOutlet]="cell" />
+              </td>
+            }
+          }
+          @if (canEdit()) {
+            <td>
+              <button
+                type="button"
+                dsButton
+                size="small"
+                variant="ghost"
+                [attr.aria-label]="'Remove {name}' | text: { name: name }"
+                (click)="removed.emit(row.id)"
+              >
+                <ds-icon name="trash" [size]="16" />
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>
