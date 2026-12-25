@@ -23,7 +23,7 @@ What is one library, from the point of view of who works on it:
 | `design-system`, `toolkit`, `fields`, `layouts`, `interactions`, `shell` | the whole folder                                                          | One owner, and what is in them is small                                            |
 | `libs/server`                                                            | the whole server, with what each area does there in `server/areas/<area>` | It is one backend, and none of it may reach a browser                              |
 
-That makes 162. The plan says so in `"libraries"` and `"split"` of [`map.json`](../../tools/map/map.json), so whatever we add follows the same rule.
+That made 162. [`map.json`](../../tools/map/map.json) says `"split": true` for the areas with one library per domain, so whatever we add follows the same rule.
 
 - What used to be a library is a **part** of one, with an entry point of its own. It is still imported by its own path, and a widget still loads on its own.
 - `npm run libraries` checks what the parts use of each other, because ESLint only sees libraries.

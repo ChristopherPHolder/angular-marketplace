@@ -4,7 +4,7 @@ One Angular app in an [Nx](https://nx.dev) workspace that can become any marketp
 
 What it sells, how it looks, how pages are arranged and which features exist come from the backend. The same build runs a sneaker shop, a site for flats, an art auction and a wholesaler. Everything in it is made up. The server forgets it when it stops, unless it is given a file to keep it in. [Using it for a real marketplace](docs/adopting.md) says how, and what is only a stand-in.
 
-It has 162 libraries with 1,819 parts and 1,938 components, about 617,000 lines and 10,800 tests. The core, the design system, the server and the special tools are written by hand, much of the rest [is generated](tools/generate/README.md) and says so in its README. [The map](docs/map.md) shows all of it.
+[The map](docs/map.md) lists what there is, with numbers. Pages and widgets that differ only in what they show are [described, not programmed](docs/decisions/0032-describe-dont-generate.md): they are data for one shared component.
 
 ## Commands
 
@@ -16,8 +16,8 @@ npx nx build marketplace              # production build, from source
 npx nx run-many -t lint test build    # everything
 npx nx affected -t lint test build    # only what your changes affect
 npm run map                           # check the plan and rewrite its docs
-npm run libraries -- --check          # do the code and the plan still agree?
-npm run generate -- listing/questions # write the code of generated libraries again
+npm run libraries -- --check          # is every part in order, and used by somebody?
+npm run duplicates                    # is anything there twice?
 npx nx graph                          # see the projects and how they depend on each other
 ```
 

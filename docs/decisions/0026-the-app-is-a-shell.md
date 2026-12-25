@@ -34,7 +34,7 @@ Nx advises to "keep the number of library types low" and describes four. We look
 
 ### Pages that change together
 
-A list and its detail page may share one feature library, with a route each. The domain says so in the plan: `"together": { "orders": ["orders", "order"] }`. Pages that people open separately, or that are large, keep a library of their own, because a shared one is also downloaded as one.
+A list and its detail page may share one feature library, with a route each. Pages that people open separately, or that are large, keep a library of their own, because a shared one is also downloaded as one.
 
 ### Why the shell has parts
 
