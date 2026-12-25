@@ -20,7 +20,6 @@ export const advertising: Words = {
   'How much is left, and how long it lasts.':
     'Wie viel übrig ist und wie lange es reicht.',
   'No campaign is running': 'Es läuft keine Kampagne',
-  'No campaigns yet': 'Noch keine Kampagnen',
   'The budget of {what} is used up': 'Das Budget von {what} ist aufgebraucht',
   'We couldn’t load the campaigns':
     'Die Kampagnen konnten nicht geladen werden',
@@ -28,7 +27,6 @@ export const advertising: Words = {
   'Ad campaigns': 'Werbekampagnen',
   'All campaigns': 'Alle Kampagnen',
   'Create a campaign': 'Kampagne erstellen',
-  'How this one is doing.': 'Wie diese läuft.',
   'More campaigns': 'Weitere Kampagnen',
   'People see it now.': 'Man sieht sie jetzt.',
   'Send it for review': 'Zur Prüfung senden',

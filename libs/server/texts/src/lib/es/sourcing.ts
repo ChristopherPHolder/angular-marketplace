@@ -5,21 +5,26 @@ export const sourcing: Words = {
   'Award decision': 'Decisión de adjudicación',
   'Award decisions': 'Decisiones de adjudicación',
   'Award savings': 'Ahorro por adjudicaciones',
+  'below the limit': 'por debajo del límite',
+  Evaluation: 'Evaluación',
   'First supplier': 'Primer proveedor',
+  Invitees: 'Personas invitadas',
   'Losing bidders deserve a short, honest answer.':
     'Los licitadores que no ganan merecen una respuesta breve y sincera.',
   Measure: 'Medida',
-  'New quotes show up here by themselves.':
-    'Las cotizaciones nuevas aparecen aquí solas.',
   'Nobody was turned down': 'No se ha rechazado a nadie',
   'Nothing was awarded yet': 'Aún no se ha adjudicado nada',
   'Offers that were turned down': 'Ofertas rechazadas',
+  'Open the event': 'Abrir el evento',
+  'Open the questionnaire': 'Abrir el cuestionario',
   'Proposals waiting for a decision, and the ones made.':
     'Propuestas pendientes de decisión y las ya tomadas.',
   'Propose an award': 'Proponer una adjudicación',
+  Questionnaire: 'Cuestionario',
   'Recommend a winner and say why.': 'Recomienda un ganador y explica por qué.',
   'Save the split': 'Guardar el reparto',
   'Second supplier': 'Segundo proveedor',
+  'See the auction': 'Ver la subasta',
   'Send for sign-off': 'Enviar para aprobación',
   'Sent for sign-off. Nobody is told yet.':
     'Enviado para aprobación. Aún no se ha avisado a nadie.',
@@ -29,6 +34,7 @@ export const sourcing: Words = {
   'Tell everyone': 'Avisar a todos',
   'The split is saved for sign-off.':
     'El reparto está guardado para su aprobación.',
+  'to read': 'por leer',
   'Value awarded': 'Valor adjudicado',
   'What the awards save compared with last year.':
     'Lo que ahorran las adjudicaciones respecto al año pasado.',
@@ -111,8 +117,6 @@ export const sourcing: Words = {
   'How much spend is with checked suppliers.':
     'Cuánto gasto va a proveedores comprobados.',
   'Information security': 'Seguridad de la información',
-  'New suppliers show up here by themselves.':
-    'Los proveedores nuevos aparecen aquí solos.',
   'No certificate expires soon': 'Ningún certificado caduca pronto',
   'No supplier was checked yet': 'Aún no se ha comprobado ningún proveedor',
   'Not approved': 'No aprobado',
@@ -207,8 +211,6 @@ export const sourcing: Words = {
   'Publish it': 'Publicarla',
   'Published. Suppliers are invited to answer.':
     'Publicada. Se ha invitado a los proveedores a responder.',
-  "Rate one supplier's answers against what you need.":
-    'Valora las respuestas de un proveedor según lo que necesitas.',
   'Rate one supplier’s answers against what you need.':
     'Valora las respuestas de un proveedor según lo que necesitas.',
   'Requests you sent, with how many have answered.':
@@ -273,8 +275,6 @@ export const sourcing: Words = {
   'Invited. They confirm before they can bid.':
     'Invitados. Tienen que confirmar antes de poder pujar.',
   'Lowest bids so far': 'Pujas más bajas hasta ahora',
-  'New auctions show up here by themselves.':
-    'Las subastas nuevas aparecen aquí solas.',
   'No auction is planned': 'No hay subastas previstas',
   'No bid was made yet': 'Aún no se ha hecho ninguna puja',
   'Nobody has bid yet': 'Aún no ha pujado nadie',

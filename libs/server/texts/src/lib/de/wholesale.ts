@@ -9,12 +9,8 @@ export const wholesale: Words = {
   Allocations: 'Zuteilungen',
   'Equal shares': 'Gleiche Anteile',
   'Hold until': 'Reservieren bis',
-  'How much is set aside, for whom, and until when.':
-    'Wie viel reserviert ist, für wen und bis wann.',
   'Largest share per dealer in percent': 'Größter Anteil je Händler in Prozent',
   'Last year’s sales': 'Verkäufe des letzten Jahres',
-  'New stock show up here by themselves.':
-    'Neuer Bestand erscheint hier von selbst.',
   'Offer it to': 'Anbieten an',
   'Older than how many days': 'Älter als wie viele Tage',
   'Order date': 'Bestelldatum',
@@ -45,8 +41,6 @@ export const wholesale: Words = {
   'Explain why': 'Begründen',
   'Name exactly what is missing, so one reply is enough.':
     'Nennen Sie genau, was fehlt, damit eine Antwort reicht.',
-  'New forms show up here by themselves.':
-    'Neue Formulare erscheinen hier von selbst.',
   'Product groups': 'Produktgruppen',
   'Shop photos': 'Fotos des Ladens',
   'Tax certificate': 'Steuerbescheinigung',
@@ -77,8 +71,6 @@ export const wholesale: Words = {
     'Wie schnell Kommissionsware verkauft wird, Händler für Händler.',
   'Lend goods to a dealer who pays when they sell.':
     'Ware an einen Händler geben, der beim Verkauf bezahlt.',
-  'New consignments show up here by themselves.':
-    'Neue Kommissionslieferungen erscheinen hier von selbst.',
   'Pieces sold': 'Verkaufte Stücke',
   'Place consigned stock': 'Kommissionsware platzieren',
   'Report consigned sales': 'Kommissionsverkäufe melden',
@@ -98,10 +90,6 @@ export const wholesale: Words = {
   'For money that came in outside the usual way.':
     'Für Geld, das außerhalb des üblichen Wegs einging.',
   'How it came': 'Wie es einging',
-  'New invoices show up here by themselves.':
-    'Neue Rechnungen erscheinen hier von selbst.',
-  'One invoice, what was paid and what is still open.':
-    'Eine Rechnung, was bezahlt wurde und was offen ist.',
   'Open and overdue invoices of every dealer.':
     'Offene und überfällige Rechnungen aller Händler.',
   'Receivable ageing': 'Altersstruktur der Forderungen',
@@ -126,8 +114,6 @@ export const wholesale: Words = {
     'Wie das Netz wächst und wo es dünn wird.',
   'Name the business and who looks after it.':
     'Nennen Sie das Unternehmen und wer es betreut.',
-  'New companies show up here by themselves.':
-    'Neue Unternehmen erscheinen hier von selbst.',
   'New level': 'Neue Stufe',
   'Tell the dealer by e-mail': 'Händler per E-Mail informieren',
   'The new level applies from the date you chose.':
@@ -181,8 +167,6 @@ export const wholesale: Words = {
   'Line sheet': 'Orderblatt',
   'Line sheet reach': 'Reichweite der Orderblätter',
   'Line sheets': 'Orderblätter',
-  'New catalogs show up here by themselves.':
-    'Neue Kataloge erscheinen hier von selbst.',
   'Note to dealers': 'Hinweis für Händler',
   'Order by': 'Bestellen bis',
   'Pick a range and decide what dealers see.':
@@ -212,10 +196,6 @@ export const wholesale: Words = {
   'How much of the funds is used, and what it brought.':
     'Wie viel vom Budget genutzt ist und was es gebracht hat.',
   'Link to receipts and pictures': 'Link zu Belegen und Bildern',
-  'New budgets show up here by themselves.':
-    'Neue Budgets erscheinen hier von selbst.',
-  'One fund, its limit and what was claimed from it.':
-    'Ein Budget, sein Limit und was daraus beantragt wurde.',
   'Online campaign': 'Online-Kampagne',
   'Print advert': 'Printanzeige',
   Proof: 'Nachweis',
@@ -240,8 +220,6 @@ export const wholesale: Words = {
   'Copy rows from your spreadsheet instead of typing them.':
     'Kopieren Sie Zeilen aus Ihrer Tabelle, statt sie einzutippen.',
   'Grid ordering': 'Rasterbestellung',
-  'New items show up here by themselves.':
-    'Neue Artikel erscheinen hier von selbst.',
   'Order grid': 'Bestellraster',
   'Order grids': 'Bestellraster',
   'Order in full cartons only': 'Nur in vollen Kartons bestellen',
@@ -282,6 +260,7 @@ export const wholesale: Words = {
     'Die Änderung ist in Ihrer Saisonbestellung erfasst.',
   'What dealers committed to for the coming season.':
     'Wozu sich Händler für die kommende Saison verpflichtet haben.',
+  'Your lines': 'Ihre Positionen',
   'Your season order is booked. You can amend it until the cut-off.':
     'Ihre Saisonbestellung ist gebucht. Sie können sie bis zum Bestellschluss ändern.',
   'Amend before cut off': 'Vor Bestellschluss ändern',
@@ -343,8 +322,6 @@ export const wholesale: Words = {
     'Die Regel ist gespeichert. Wir bestellen, wenn der Bestand unter Ihre Marke fällt.',
   'Upload dealer stock': 'Händlerbestand hochladen',
   'Upload the counts': 'Zählungen hochladen',
-  'What runs low, what is on the way and when it arrives.':
-    'Was knapp wird, was unterwegs ist und wann es ankommt.',
   'Your file': 'Ihre Datei',
   'An exclusive region is a promise, so write down its limits.':
     'Eine exklusive Region ist ein Versprechen, also halten Sie ihre Grenzen fest.',
@@ -354,8 +331,6 @@ export const wholesale: Words = {
   'Dealer territory': 'Händlergebiet',
   Exclusivity: 'Exklusivität',
   'Grant a territory': 'Gebiet vergeben',
-  'New rules show up here by themselves.':
-    'Neue Regeln erscheinen hier von selbst.',
   'Planned investment in euro': 'Geplante Investition in Euro',
   'Postal code ranges': 'Postleitzahlbereiche',
   'Regions that are promised to a dealer.':
@@ -363,8 +338,6 @@ export const wholesale: Words = {
   'Request an exclusive area': 'Exklusivgebiet beantragen',
   Territory: 'Gebiet',
   'Territory overlap': 'Gebietsüberschneidung',
-  'The borders, the dealer and when the promise ends.':
-    'Die Grenzen, der Händler und wann die Zusage endet.',
   'The region you want': 'Die gewünschte Region',
   'The territory is granted and recorded.':
     'Das Gebiet ist vergeben und erfasst.',

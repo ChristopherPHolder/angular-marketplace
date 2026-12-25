@@ -13,23 +13,27 @@ export const rewards: Words = {
   'How many open and use their present.': 'Cuántos abren y usan su regalo.',
   'Hundredth sale': 'Venta número cien',
   'It will be sent when the day comes.': 'Se enviará cuando llegue el día.',
+  'Left: highest first': 'Restantes: de más a menos',
   'Milestone reward': 'Recompensa por hito',
   'Milestone rewards': 'Recompensas por hitos',
   'Milestone uptake': 'Aceptación de hitos',
-  'New campaigns show up here by themselves.':
-    'Las campañas nuevas aparecen aquí solas.',
   'Nobody celebrates today': 'Hoy no celebra nadie',
   'Nothing was spent': 'No se gastó nada',
+  'Open the challenge': 'Abrir el reto',
+  'Open the gift': 'Abrir el regalo',
+  'Points needed: highest first': 'Puntos necesarios: de más a menos',
+  'Points needed: lowest first': 'Puntos necesarios: de menos a más',
   Present: 'Regalo',
   'Presents for birthdays and anniversaries.':
     'Regalos para cumpleaños y aniversarios.',
+  'Read the terms': 'Leer las condiciones',
+  'Redeemed: highest first': 'Canjeadas: de más a menos',
   'Some people would rather not be reminded.':
     'Algunas personas prefieren que no se lo recuerden.',
+  'still open': 'aún abierto',
   'Tenth order': 'Décimo pedido',
   'They get no more milestone messages.': 'Ya no reciben mensajes de hitos.',
   'Voucher value': 'Valor del cupón',
-  'When it goes out, what it holds and how often it is used.':
-    'Cuándo se envía, qué incluye y con qué frecuencia se usa.',
   'Which occasion': 'Qué ocasión',
   'Add a reward': 'Añadir una recompensa',
   'Add stock': 'Añadir existencias',
@@ -40,27 +44,19 @@ export const rewards: Words = {
   'Fill up a reward that ran out.': 'Repón una recompensa agotada.',
   'How many available': 'Cuántas hay disponibles',
   'How many more': 'Cuántas más',
-  'Left: highest first': 'Restantes: de más a menos',
   'More are available now.': 'Ahora hay más disponibles.',
-  'More rewards': 'Más recompensas',
   'Most wanted': 'Las más deseadas',
   'New rewards': 'Recompensas nuevas',
-  'New rewards show up here by themselves.':
-    'Las recompensas nuevas aparecen aquí solas.',
   'No new rewards': 'No hay recompensas nuevas',
   'No rewards yet': 'Aún no hay recompensas',
-  'Points needed: highest first': 'Puntos necesarios: de más a menos',
-  'Points needed: lowest first': 'Puntos necesarios: de menos a más',
   'Put something new within reach of members.':
     'Pon algo nuevo al alcance de los miembros.',
-  'Redeemed: highest first': 'Canjeadas: de más a menos',
   'Restock a reward': 'Reponer una recompensa',
   'Reward detail': 'Detalle de la recompensa',
   'Reward popularity': 'Popularidad de las recompensas',
   'Reward title': 'Título de la recompensa',
   'The reward waits for approval.':
     'La recompensa está pendiente de aprobación.',
-  'We couldn’t load the rewards': 'No pudimos cargar las recompensas',
   'What members want, and what nobody touches.':
     'Lo que quieren los miembros y lo que nadie toca.',
   'A few words for them': 'Unas palabras para la persona',
@@ -89,8 +85,6 @@ export const rewards: Words = {
     'Reconoce a un miembro fuera de cualquier reto.',
   'The badge shows on their profile.': 'La insignia aparece en su perfil.',
   'The challenge starts on its first day.': 'El reto empieza en su primer día.',
-  'The goal, the prize and how many are on their way.':
-    'El objetivo, el premio y cuántos van en camino.',
   'Try a new category': 'Prueba una categoría nueva',
   'Visit five days': 'Visita cinco días',
   'What members can try for right now.':
@@ -125,8 +119,6 @@ export const rewards: Words = {
   'Run a double points day': 'Celebrar un día de puntos dobles',
   'Strongest way to earn': 'Forma de ganar más potente',
   'The ways members collect.': 'Las formas en que los miembros acumulan.',
-  'What counts, at what rate and until when.':
-    'Qué cuenta, a qué ritmo y hasta cuándo.',
   'Amount per person': 'Importe por persona',
   'Companies with a budget for rewarding others.':
     'Empresas con presupuesto para premiar a otros.',
@@ -369,8 +361,6 @@ export const rewards: Words = {
   'Keep this account': 'Conservar esta cuenta',
   'Merge balances': 'Unir saldos',
   'Move from this account': 'Mover desde esta cuenta',
-  'New entries show up here by themselves.':
-    'Los movimientos nuevos aparecen aquí solos.',
   'No credit is open': 'No hay saldo abierto',
   'No credit was issued': 'No se emitió saldo',
   'The balances are on one account.': 'Los saldos están en una sola cuenta.',

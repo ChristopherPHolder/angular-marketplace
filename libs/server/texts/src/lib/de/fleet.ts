@@ -2,23 +2,22 @@ import { Words } from '../words';
 
 /** What the area `fleet` says, in German. */
 export const fleet: Words = {
+  'Arrives after: highest first': 'Ankunft nach: absteigend',
+  'Carries: highest first': 'Zuladung: absteigend',
   'Cost per delivery': 'Kosten pro Lieferung',
+  'Driven: highest first': 'Gefahren: absteigend',
   'Fuel, wages and vehicles divided by what was delivered.':
     'Kraftstoff, Löhne und Fahrzeuge geteilt durch das Gelieferte.',
   'Nothing was measured yet': 'Noch nichts gemessen',
   'Only your own rounds. Parcel carriers are billed separately.':
     'Nur Ihre eigenen Touren. Paketdienste werden separat abgerechnet.',
+  'Open my tour': 'Meine Tour öffnen',
+  'Parcels: highest first': 'Pakete: absteigend',
+  'Weight: highest first': 'Gewicht: absteigend',
   'What counts': 'Was zählt',
-  'Arrives after: highest first': 'Ankunft nach: absteigend',
   'Draw a delivery area': 'Liefergebiet einzeichnen',
   'Each district, what delivery costs there, and how soon it arrives.':
     'Jeder Bezirk, was die Lieferung dort kostet und wie schnell sie ankommt.',
-  'More delivery areas': 'Weitere Liefergebiete',
-  'New delivery areas show up here by themselves.':
-    'Neue Liefergebiete erscheinen hier von selbst.',
-  'No delivery areas yet': 'Noch keine Liefergebiete',
-  'Postal codes, fee, days and lead time of one area.':
-    'Postleitzahlen, Gebühr, Tage und Vorlaufzeit eines Gebiets.',
   'Save the area': 'Gebiet speichern',
   'Saved. Buyers there can choose your own delivery.':
     'Gespeichert. Käufer dort können Ihre eigene Lieferung wählen.',
@@ -34,8 +33,6 @@ export const fleet: Words = {
   'Every parcel found somebody': 'Jedes Paket hat jemanden erreicht',
   'Failed deliveries': 'Fehlgeschlagene Lieferungen',
   'Message to the driver': 'Nachricht an den Fahrer',
-  'No deliveries yet': 'Noch keine Lieferungen',
-  'Parcels: highest first': 'Pakete: absteigend',
   'Plan another try': 'Neuen Versuch planen',
   'Planned. We tell the buyer the new day.':
     'Geplant. Wir teilen dem Käufer den neuen Tag mit.',
@@ -43,7 +40,6 @@ export const fleet: Words = {
   'Stops where nobody opened, or the address was wrong.':
     'Stopps, bei denen niemand öffnete oder die Adresse falsch war.',
   'Time of day': 'Uhrzeit',
-  'Weight: highest first': 'Gewicht: absteigend',
   'Where may we leave it?': 'Wo dürfen wir es ablegen?',
   'Describe the defect': 'Mangel beschreiben',
   'Inspections and services, with the next one first.':
@@ -74,8 +70,6 @@ export const fleet: Words = {
     'Geben Sie an, wer es angenommen hat oder wo Sie es abgelegt haben.',
   'Signature taken': 'Unterschrift erfasst',
   Stop: 'Stopp',
-  'The address, what to hand over, and what the buyer asked for.':
-    'Die Adresse, was zu übergeben ist und was der Käufer gewünscht hat.',
   'With a neighbour': 'Beim Nachbarn',
   'You have no stops left': 'Sie haben keine Stopps mehr',
   'Your next stop': 'Ihr nächster Stopp',
@@ -110,8 +104,6 @@ export const fleet: Words = {
     'Geplant. Der Fahrer sieht sie auf dem Handy.',
   Route: 'Route',
   Routes: 'Routen',
-  'The stops in order, and how far the round has come.':
-    'Die Stopps in Reihenfolge und wie weit die Tour ist.',
   'Deliveries per slot': 'Lieferungen pro Zeitfenster',
   'Edit time windows': 'Zeitfenster bearbeiten',
   'First slot starts': 'Erstes Zeitfenster beginnt',
@@ -135,17 +127,10 @@ export const fleet: Words = {
   'Add a vehicle': 'Fahrzeug hinzufügen',
   'Added. You can put it on a round now.':
     'Hinzugefügt. Sie können es jetzt einer Tour zuweisen.',
-  'Carries: highest first': 'Zuladung: absteigend',
-  'Driven: highest first': 'Gefahren: absteigend',
   'Everything with wheels, and when each has to be inspected.':
     'Alles auf Rädern und wann es jeweils zur Prüfung muss.',
-  'More vehicles': 'Weitere Fahrzeuge',
-  'New vehicles show up here by themselves.':
-    'Neue Fahrzeuge erscheinen hier von selbst.',
-  'No vehicles yet': 'Noch keine Fahrzeuge',
   'Take the figures from the registration papers.':
     'Übernehmen Sie die Werte aus den Fahrzeugpapieren.',
   'There are no vehicles': 'Es gibt keine Fahrzeuge',
   'Vehicles to look after': 'Zu betreuende Fahrzeuge',
-  'We couldn’t load the vehicles': 'Die Fahrzeuge konnten nicht geladen werden',
 };

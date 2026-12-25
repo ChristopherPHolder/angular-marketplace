@@ -2,13 +2,18 @@ import { Words } from '../words';
 
 /** What the area `recurring` says, in German. */
 export const recurring: Words = {
+  Adjustment: 'Anpassung',
   'Any failure': 'Jeder Fehler',
   'Billing calendar': 'Abrechnungskalender',
   'Billing run': 'Abrechnungslauf',
   'Billing runs': 'Abrechnungsläufe',
   'Bills held back': 'Zurückgehaltene Rechnungen',
+  'Change the box': 'Box ändern',
   'Choose when and for whom invoices are made.':
     'Legen Sie fest, wann und für wen Rechnungen erstellt werden.',
+  Edition: 'Ausgabe',
+  Extension: 'Verlängerung',
+  Grant: 'Freigabe',
   'Hold for review first': 'Erst zur Prüfung zurückhalten',
   'Invoices produced by recurring billing.':
     'Rechnungen aus der wiederkehrenden Abrechnung.',
@@ -16,10 +21,12 @@ export const recurring: Words = {
   'Month ends': 'Monatsenden',
   'Next billing run': 'Nächster Abrechnungslauf',
   'No bill is held': 'Keine Rechnung wird zurückgehalten',
+  'not offered': 'nicht angeboten',
   'Nothing is to be billed': 'Es ist nichts abzurechnen',
   'On the day it is due.': 'Am Fälligkeitstag.',
   'Only those with': 'Nur solche mit',
   'Payment refused': 'Zahlung abgelehnt',
+  'Payments so far: highest first': 'Bisherige Zahlungen: höchste zuerst',
   'Plans to bill': 'Abzurechnende Tarife',
   'Price, usage and tax.': 'Preis, Verbrauch und Steuer.',
   'Rerun failed invoices': 'Fehlgeschlagene Rechnungen erneut ausführen',
@@ -30,17 +37,15 @@ export const recurring: Words = {
   'Runs on the last days often fail at the bank.':
     'Läufe an den letzten Tagen scheitern oft bei der Bank.',
   'Schedule a billing run': 'Abrechnungslauf planen',
+  'See the subscription': 'Abo ansehen',
   'Subscriptions that are due.': 'Fällige Abonnements.',
   'Take payment': 'Zahlung einziehen',
   'The bill to the payer.': 'Die Rechnung an den Zahler.',
   'The run is scheduled.': 'Der Lauf ist geplant.',
   'They are running again.': 'Sie werden erneut ausgeführt.',
-  'We couldn’t load the subscriptions':
-    'Wir konnten die Abonnements nicht laden',
+  'to post': 'zu buchen',
   'What a billing run does': 'Was ein Abrechnungslauf macht',
   'What is billed on which day.': 'Was an welchem Tag abgerechnet wird.',
-  'What one invoice contains and whether it went through.':
-    'Was eine Rechnung enthält und ob sie durchgegangen ist.',
   'Box edition': 'Box-Ausgabe',
   'Box satisfaction': 'Zufriedenheit mit den Boxen',
   'Box subscriptions and their state.': 'Box-Abonnements und ihr Status.',
@@ -52,12 +57,8 @@ export const recurring: Words = {
   'In this month’s box': 'In der Box dieses Monats',
   'Item instead': 'Ersatzartikel',
   'Item to leave out': 'Wegzulassender Artikel',
-  'New subscriptions show up here by themselves.':
-    'Neue Abonnements erscheinen hier von selbst.',
   'No item is listed': 'Kein Artikel ist aufgeführt',
-  'No subscriptions yet': 'Noch keine Abonnements',
   'Number of boxes': 'Anzahl der Boxen',
-  'Payments so far: highest first': 'Bisherige Zahlungen: höchste zuerst',
   'Plan a box edition': 'Box-Ausgabe planen',
   'Ready to pack': 'Bereit zum Packen',
   'Repeating a favourite is fine. Repeating it twice is not.':
@@ -77,7 +78,6 @@ export const recurring: Words = {
   Variety: 'Abwechslung',
   'Change a schedule': 'Zeitplan ändern',
   'Change the frequency or day.': 'Ändern Sie Häufigkeit oder Tag.',
-  'Coming and past deliveries.': 'Kommende und vergangene Lieferungen.',
   'Delivery date': 'Lieferdatum',
   'Delivery day': 'Liefertag',
   'Delivery schedule': 'Lieferplan',
@@ -132,8 +132,6 @@ export const recurring: Words = {
     'Legen Sie fest, wann erneut versucht und wann geschrieben wird.',
   'Second retry after days': 'Zweiter neuer Versuch nach Tagen',
   'The offer is sent.': 'Das Angebot ist gesendet.',
-  'What failed, what was tried and what is next.':
-    'Was fehlschlug, was versucht wurde und was als Nächstes kommt.',
   'Write a dunning schedule': 'Mahnplan erstellen',
   'Access ending': 'Zugriff läuft aus',
   'Access is granted.': 'Zugriff ist gewährt.',
@@ -169,7 +167,6 @@ export const recurring: Words = {
   'Change a subscription in bulk': 'Abonnement gesammelt ändern',
   'Change many subscriptions at once.':
     'Ändern Sie viele Abonnements auf einmal.',
-  'More subscriptions': 'Weitere Abonnements',
   'Net change': 'Nettoveränderung',
   'New value': 'Neuer Wert',
   'Newest subscribers': 'Neueste Abonnenten',
@@ -183,8 +180,6 @@ export const recurring: Words = {
   'Sign a customer up to a plan.': 'Melden Sie Kundschaft für einen Tarif an.',
   'Start a subscription': 'Abonnement starten',
   'Subscription file': 'Abonnementakte',
-  'The plan, payments and history of one subscription.':
-    'Tarif, Zahlungen und Verlauf eines Abonnements.',
   'The subscription is active from its start date.':
     'Das Abonnement ist ab dem Startdatum aktiv.',
   'Watch new and lost together. Either alone misleads.':
@@ -332,8 +327,6 @@ export const recurring: Words = {
     'Vielen Dank. Das hilft uns, besser zu werden.',
   'The offer shows up in matching cases.':
     'Das Angebot erscheint in passenden Fällen.',
-  'Their history, reason and what was offered.':
-    'Verlauf, Grund und was angeboten wurde.',
   'Too expensive': 'Zu teuer',
   'What to offer': 'Was angeboten wird',
   'Which offers keep people, and which do not.':
@@ -349,8 +342,6 @@ export const recurring: Words = {
   'Change how the rest is spread.': 'Ändern Sie, wie der Rest verteilt wird.',
   'Close a revenue month': 'Umsatzmonat abschließen',
   'Deferred revenue': 'Abgegrenzter Umsatz',
-  'Entries that recognise revenue month by month.':
-    'Einträge, die Umsatz Monat für Monat realisieren.',
   'Every line is posted': 'Jede Zeile ist gebucht',
   'Lines to post': 'Zu buchende Zeilen',
   'Lock entries once they are checked.':

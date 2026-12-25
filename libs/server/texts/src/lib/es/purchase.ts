@@ -3,7 +3,6 @@ import { Words } from '../words';
 /** What only `purchase` says, in Spanish. */
 export const purchase: Words = {
   Company: 'Empresa',
-  'Sign in to buy here': 'Inicie sesión para comprar aquí',
   'A message with the gift': 'Un mensaje con el regalo',
   '12 months': '12 meses',
   '3 months': '3 meses',
@@ -26,10 +25,6 @@ export const purchase: Words = {
   Bag: 'Cesta',
   'Bank account': 'Cuenta bancaria',
   'Bids so far': 'Pujas hasta ahora',
-  'Both of you have signed. Each has a copy in their e-mail.':
-    'Habéis firmado los dos. Cada uno tiene una copia en su correo.',
-  'Both sides kept their word. It stays here for ten years.':
-    'Las dos partes han cumplido. Se queda aquí diez años.',
   'Buy a gift card': 'Comprar una tarjeta regalo',
   'Buy it now': 'Comprar ahora',
   'Buy the gift card': 'Comprar la tarjeta regalo',
@@ -57,17 +52,14 @@ export const purchase: Words = {
   'For what lasts a while': 'Para lo que dura un tiempo',
   'For what runs out quickly': 'Para lo que se acaba pronto',
   'For whom': 'Para quién',
-  'For: any': 'Para: todos',
   'GC-7K2M-90QX': 'GC-7K2M-90QX',
   'Go to checkout': 'Ir a pagar',
   'Guest checkout': 'Comprar sin cuenta',
   'Hand in your bid': 'Entrega tu puja',
-  'Handover: any': 'Entrega: todas',
   'How do you want to pay?': '¿Cómo quieres pagar?',
   'How many': 'Cuántos',
   'How much of it is tax?': '¿Cuánto es de impuestos?',
   'How should it come?': '¿Cómo debe llegar?',
-  'I have read the contract': 'He leído el contrato',
   'It is held for you. We told the seller.':
     'Está reservado para ti. Se lo hemos dicho al vendedor.',
   'It is in your bag': 'Está en tu cesta',
@@ -83,26 +75,13 @@ export const purchase: Words = {
   'Mark as paid': 'Marcar como pagado',
   'Money we hold until both sides are happy.':
     'Dinero que guardamos hasta que ambas partes estén contentas.',
-  'More orders': 'Más pedidos',
   'Most people take this': 'Es lo que elige la mayoría',
   'My bids': 'Mis pujas',
   'My offers': 'Mis ofertas',
   'My reservations': 'Mis reservas',
   'Name on it': 'Nombre que figura',
-  'New bids show up here by themselves.':
-    'Las nuevas pujas aparecen aquí solas.',
-  'New bookings show up here by themselves.':
-    'Las nuevas reservas aparecen aquí solas.',
-  'New offer for {what}': 'Oferta nueva por {what}',
-  'New offers show up here by themselves.':
-    'Las nuevas ofertas aparecen aquí solas.',
-  'New payments show up here by themselves.':
-    'Los nuevos pagos aparecen aquí solos.',
-  'New promotions show up here by themselves.':
-    'Las nuevas promociones aparecen aquí solas.',
   'No account needed. We only use your e-mail address for this order.':
     'Sin cuenta. Solo usamos tu correo para este pedido.',
-  'No bids yet': 'Aún no hay pujas',
   'No bookings yet': 'Aún no hay reservas',
   'No offers yet': 'Aún no hay ofertas',
   'No orders yet': 'Aún no hay pedidos',
@@ -117,7 +96,6 @@ export const purchase: Words = {
   'One less': 'Uno menos',
   'One more': 'Uno más',
   'Open an order to see this': 'Abre un pedido para ver esto',
-  'Paid with: any': 'Pagado con: todos',
   'Pay a deposit': 'Pagar una señal',
   'Pay as a guest': 'Pagar como invitado',
   'Pay in parts': 'Pagar a plazos',
@@ -133,8 +111,6 @@ export const purchase: Words = {
   'Put it in the bag': 'Añadir a la cesta',
   'Rates differ by country and by what it is. This is what to expect, not the bill.':
     'Varían según el país y el artículo. Es una orientación, no la factura.',
-  'Read it once more. Your name counts as a signature.':
-    'Léelo una vez más. Tu nombre vale como firma.',
   'Read the contract': 'Leer el contrato',
   'Redeem a gift card': 'Canjear una tarjeta regalo',
   'Remind me before it runs out': 'Avísame antes de que caduque',
@@ -151,10 +127,7 @@ export const purchase: Words = {
   'Send the offer': 'Enviar la oferta',
   'Seven percent less': 'Un siete por ciento menos',
   Sign: 'Firmar',
-  'Sign a contract': 'Firmar un contrato',
   'Sign the contract': 'Firmar el contrato',
-  'Signed. Both of you get a copy by e-mail.':
-    'Firmado. Ambos recibís una copia por correo.',
   'Six percent on top': 'Un seis por ciento más',
   'Skip one month': 'Sáltate un mes',
   'Skip one whenever you like': 'Sáltate una entrega cuando quieras',
@@ -162,7 +135,6 @@ export const purchase: Words = {
     'Alguien ha pujado más que tú por {what}',
   'Somebody was quicker, this one is gone':
     'Alguien fue más rápido, este ya no está',
-  'Something that should be added': 'Algo que habría que añadir',
   Subscribe: 'Suscribirme',
   Subscriptions: 'Suscripciones',
   'Take {title} out': 'Quitar {title}',
@@ -191,8 +163,6 @@ export const purchase: Words = {
   'The seller answers within two days. You only pay when they say yes.':
     'El vendedor responde en dos días. Solo pagas si acepta.',
   'The seller gets paid': 'El vendedor cobra',
-  'The seller has signed. Read it, and put your name below.':
-    'El vendedor ha firmado. Léelo y firma abajo.',
   'The seller has two days to answer.':
     'El vendedor tiene dos días para responder.',
   'The seller holds it for you, and nobody else can buy it meanwhile.':
@@ -252,7 +222,6 @@ export const purchase: Words = {
     'Cuando dices que todo está bien, o cuando pasan los tres días.',
   'Where you lead, and where somebody was quicker.':
     'Dónde vas ganando y dónde alguien fue más rápido.',
-  'Who leads, and how long it still takes.': 'Quién va ganando y cuánto queda.',
   'With the card or wallet you used last. You check everything before you pay.':
     'Con la última tarjeta o cartera que usaste. Lo revisas todo antes de pagar.',
   Withdraw: 'Retirar',
@@ -361,8 +330,6 @@ export const purchase: Words = {
   'This order was called off': 'Este pedido se canceló',
   'Nothing can be added to this contract any more':
     'Ya no se puede añadir nada a este contrato',
-  Between: 'Entre',
-  And: 'Y',
   '({percent}% off)': '({percent} % de descuento)',
   'Days to pay after both have signed':
     'Días para pagar después de que ambos firmen',

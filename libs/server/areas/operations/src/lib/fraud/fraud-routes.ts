@@ -1,9 +1,4 @@
-import { FastifyRequest } from 'fastify';
-import {
-  Payment,
-  canPaymentBecome,
-  isPaymentOpen,
-} from '@marketplace/entities/payment/model';
+import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import {
   FraudDecision,
   FraudRules,
@@ -17,6 +12,7 @@ import {
   requirePermission,
   requireSignedIn,
 } from '@marketplace/server/session';
+import { FastifyRequest } from 'fastify';
 import { FraudWatch } from './fraud-watch';
 
 const LOOK = 'operations.fraud.view';
@@ -168,7 +164,8 @@ async function block(
     filters: { payerId: userId },
   })) as unknown as readonly Payment[];
   const stoppable = payments.filter(
-    (one) => isPaymentOpen(one) && canPaymentBecome(one, 'cancelled'),
+    (one) =>
+      PAYMENT_KIND.isOpen(one) && PAYMENT_KIND.canBecome(one, 'cancelled'),
   );
   for (const { id } of stoppable) {
     await data.change('payment', id, { status: 'cancelled' }, by);

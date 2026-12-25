@@ -1,7 +1,5 @@
-import type { Claim } from '@marketplace/entities/claim/model';
-import { isClaimOpen } from '@marketplace/entities/claim/model';
-import type { Payment } from '@marketplace/entities/payment/model';
-import { canPaymentBecome } from '@marketplace/entities/payment/model';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
+import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import {
   DisputeDecision,
   OUTCOMES,
@@ -67,7 +65,7 @@ async function decide(
 ) {
   const found = await data.findOne('claim', claimId);
   const claim = found as unknown as Claim;
-  if (!isClaimOpen(claim)) throw tooLate();
+  if (!CLAIM_KIND.isOpen(claim)) throw tooLate();
   // First the money. If that fails, there is still something to decide.
   const { amount } = paidBack(claim.amount, outcome, share);
   if (amount) await payBack(data, claim.orderId, amount, by);
@@ -89,7 +87,9 @@ async function payBack(
   const payments = (await data.all('payment', {
     filters: { orderId },
   })) as unknown as readonly Payment[];
-  const payment = payments.find((one) => canPaymentBecome(one, 'refunded'));
+  const payment = payments.find((one) =>
+    PAYMENT_KIND.canBecome(one, 'refunded'),
+  );
   if (!payment || payment.status === 'refunded') return;
   const total = Math.min(
     payment.amount.amount,
@@ -97,7 +97,7 @@ async function payBack(
   );
   const status =
     total === payment.amount.amount ? 'refunded' : 'partly-refunded';
-  if (!canPaymentBecome(payment, status)) {
+  if (!PAYMENT_KIND.canBecome(payment, status)) {
     throw new HttpError(409, 'The bank is looking into this payment');
   }
   await data.change(

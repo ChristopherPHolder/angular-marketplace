@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What the area `commissions` says, in German. */
 export const commissions: Words = {
+  '10 January': '10. Januar',
+  '15 February': '15. Februar',
+  '19 January': '19. Januar',
   'Adjust a commission': 'Provision anpassen',
   'Adjust it': 'Anpassen',
   'After plans and waivers': 'Nach Tarifen und Erlassen',
@@ -11,6 +14,7 @@ export const commissions: Words = {
   'Billed by': 'Abrechnung nach',
   'Category concerned': 'Betroffene Kategorie',
   'Change on last month': 'Änderung zum Vormonat',
+  Collectibles: 'Sammlerstücke',
   'Commission in euro': 'Provision in Euro',
   'Commission line': 'Provisionsposten',
   'Commission lines': 'Provisionsposten',
@@ -21,28 +25,39 @@ export const commissions: Words = {
     'Jede Regel, die einen Anteil nimmt, und wofür sie gilt.',
   'Earned today': 'Heute verdient',
   'Effective rate': 'Effektiver Satz',
+  Electronics: 'Elektronik',
   Entry: 'Buchung',
+  'Euro at risk': 'Euro in Gefahr',
   'Explain the mistake': 'Erklären Sie den Fehler',
+  Fashion: 'Mode',
   'Fix one amount without touching the rule.':
     'Korrigieren Sie einen Betrag, ohne die Regel anzufassen.',
-  'How one share is worked out and when it changed.':
-    'Wie ein Anteil berechnet wird und wann er sich geändert hat.',
+  'Free to try: highest first': 'Kostenlos testen: höchste zuerst',
   'Listed rate': 'Listensatz',
+  'Millions of euro': 'Millionen Euro',
   'Mostly new waivers': 'Vor allem neue Erlasse',
   'New commission in euro': 'Neue Provision in Euro',
   'No rules yet': 'Noch keine Regeln',
+  'not running': 'läuft nicht',
   'Note for the seller': 'Notiz für den Verkäufer',
   'Nothing is disputed': 'Nichts ist strittig',
+  'Notice: highest first': 'Kündigungsfrist: höchste zuerst',
   'Order: highest first': 'Reihenfolge: höchste zuerst',
   'Order: lowest first': 'Reihenfolge: niedrigste zuerst',
+  'Orders: highest first': 'Bestellungen: höchste zuerst',
   'Right rate in percent': 'Richtiger Satz in Prozent',
+  'See the new rate': 'Neuen Satz ansehen',
+  'See the payout': 'Auszahlung ansehen',
   Side: 'Seite',
+  'So far: highest first': 'Bisher: höchste zuerst',
+  'Subscribers: highest first': 'Abonnenten: höchste zuerst',
   'Take rate overview': 'Übersicht der Take Rate',
+  'Target: highest first': 'Ziel: höchste zuerst',
+  'Tax rate: highest first': 'Steuersatz: höchste zuerst',
   'The correction is booked and shown to the seller.':
     'Die Korrektur ist gebucht und wird dem Verkäufer angezeigt.',
   'The corrections are queued. You get a summary when they are booked.':
     'Die Korrekturen sind eingereiht. Sie erhalten eine Zusammenfassung, sobald sie gebucht sind.',
-  'We couldn’t load the entries': 'Die Buchungen konnten nicht geladen werden',
   'What we keep of every hundred euro, and where it differs.':
     'Was wir von je hundert Euro behalten und wo es abweicht.',
   'When a rate was wrong, repair every sale it touched.':
@@ -59,7 +74,6 @@ export const commissions: Words = {
   'Grant it': 'Gewähren',
   'Highest amount in euro': 'Höchstbetrag in Euro',
   'Monthly plan': 'Monatstarif',
-  'More promotions': 'Weitere Aktionen',
   'Name of the offer': 'Name der Aktion',
   'No offer is running': 'Keine Aktion läuft',
   'No waiver ends soon': 'Kein Erlass endet bald',
@@ -112,7 +126,6 @@ export const commissions: Words = {
   'Save the fee': 'Gebühr speichern',
   'Set a listing fee': 'Angebotsgebühr festlegen',
   'Small shops': 'Kleine Shops',
-  'Tax rate: highest first': 'Steuersatz: höchste zuerst',
   'Technical fault': 'Technischer Fehler',
   'The fee is credited on the seller’s next invoice.':
     'Die Gebühr wird auf der nächsten Rechnung des Verkäufers gutgeschrieben.',
@@ -122,8 +135,6 @@ export const commissions: Words = {
   'Waive for new sellers': 'Neuen Verkäufern erlassen',
   'What listing fees bring in, month by month.':
     'Was Angebotsgebühren Monat für Monat einbringen.',
-  'Which listings one charge covers and when it is due.':
-    'Welche Angebote eine Berechnung abdeckt und wann sie fällig ist.',
   'Being agreed': 'In Verhandlung',
   'Commission in percent': 'Provision in Prozent',
   Contract: 'Vertrag',
@@ -134,14 +145,12 @@ export const commissions: Words = {
   'Look at what the seller did before you extend.':
     'Sehen Sie sich an, was der Verkäufer getan hat, bevor Sie verlängern.',
   'Mark as signed': 'Als unterzeichnet markieren',
-  'More contracts': 'Weitere Verträge',
   'Negotiate seller terms': 'Verkäuferkonditionen aushandeln',
   'New end date': 'Neues Enddatum',
   'No contracts yet': 'Noch keine Verträge',
   'No terms end soon': 'Keine Konditionen laufen bald aus',
   'Nothing waits for approval': 'Nichts wartet auf Freigabe',
   Notice: 'Kündigungsfrist',
-  'Notice: highest first': 'Kündigungsfrist: höchste zuerst',
   "Offer a rate that fits a seller's volume.":
     'Bieten Sie einen Satz an, der zum Volumen eines Verkäufers passt.',
   'Offer a rate that fits a seller’s volume.':
@@ -163,9 +172,6 @@ export const commissions: Words = {
   'The proposal is with the seller.': 'Der Vorschlag liegt beim Verkäufer.',
   'The renewal is prepared for signature.':
     'Die Verlängerung ist zur Unterschrift vorbereitet.',
-  'The terms, their dates and who signed.':
-    'Die Konditionen, ihre Daten und wer unterschrieben hat.',
-  'We couldn’t load the contracts': 'Die Verträge konnten nicht geladen werden',
   'What else changes': 'Was sich sonst ändert',
   'What special rates cost compared with the standard.':
     'Was Sondersätze im Vergleich zum Standard kosten.',
@@ -184,13 +190,10 @@ export const commissions: Words = {
   'Money by state': 'Geld nach Status',
   'Money in, money held and money about to leave.':
     'Eingehendes Geld, zurückgehaltenes Geld und Geld, das bald abgeht.',
-  'More payouts': 'Weitere Auszahlungen',
   'Negative balance': 'Negativer Saldo',
   'Next payout': 'Nächste Auszahlung',
   'No payout is scheduled': 'Keine Auszahlung geplant',
-  'No payouts yet': 'Noch keine Auszahlungen',
   'Open dispute': 'Offene Reklamation',
-  'Orders: highest first': 'Bestellungen: höchste zuerst',
   'Pay everybody who is due, in one go.':
     'Bezahlen Sie alle Fälligen auf einmal.',
   'Pay on': 'Auszahlen am',
@@ -217,14 +220,10 @@ export const commissions: Words = {
   'There are no payouts': 'Es gibt keine Auszahlungen',
   'We couldn’t load the payouts':
     'Die Auszahlungen konnten nicht geladen werden',
-  'What makes up one payment and where it went.':
-    'Woraus sich eine Zahlung zusammensetzt und wohin sie ging.',
   'Bank line reference': 'Referenz der Bankzeile',
   'Bank movement': 'Bankbewegung',
   'Bank says': 'Laut Bank',
   'Books say': 'Laut Büchern',
-  "Bring in the provider's daily file when it didn't arrive by itself.":
-    'Spielen Sie die Tagesdatei des Anbieters ein, wenn sie nicht von selbst angekommen ist.',
   'Bring in the provider’s daily file when it didn’t arrive by itself.':
     'Spielen Sie die Tagesdatei des Anbieters ein, wenn sie nicht von selbst angekommen ist.',
   'Card acquirer': 'Kartenakquirer',
@@ -243,11 +242,7 @@ export const commissions: Words = {
   'Match by hand': 'Von Hand zuordnen',
   'Match them': 'Zuordnen',
   Matched: 'Zugeordnet',
-  'More bank movements': 'Weitere Bankbewegungen',
-  'No bank movements yet': 'Noch keine Bankbewegungen',
   'No file has arrived': 'Keine Datei angekommen',
-  'One bank line and the payment it belongs to.':
-    'Eine Bankzeile und die Zahlung, zu der sie gehört.',
   'Our account': 'Unser Konto',
   'Payment reference': 'Zahlungsreferenz',
   'Posted entries': 'Gebuchte Einträge',
@@ -266,8 +261,6 @@ export const commissions: Words = {
   'Unmatched lines': 'Nicht zugeordnete Zeilen',
   'Unmatched money': 'Nicht zugeordnetes Geld',
   'Wallet service': 'Wallet-Dienst',
-  'We couldn’t load the bank movements':
-    'Die Bankbewegungen konnten nicht geladen werden',
   'What arrived or left that nobody can explain yet.':
     'Was kam oder ging und noch niemand erklären kann.',
   'When the reference is mangled, you decide.':
@@ -320,7 +313,6 @@ export const commissions: Words = {
     'Behalten Sie bei hohem Risiko einen Anteil zurück.',
   'Largest exposure': 'Größtes Risiko',
   'Long delivery times': 'Lange Lieferzeiten',
-  'More payments': 'Weitere Zahlungen',
   'Negative balances': 'Negative Salden',
   'No balance is below zero': 'Kein Saldo ist unter null',
   'Nothing waits for release': 'Nichts wartet auf Freigabe',
@@ -341,8 +333,6 @@ export const commissions: Words = {
     'Der Betrag fließt in die nächste Auszahlung.',
   'The reserve applies to new sales of this seller.':
     'Die Rücklage gilt für neue Verkäufe dieses Verkäufers.',
-  'What is held from one payment and when it is free.':
-    'Was von einer Zahlung zurückgehalten wird und wann es frei ist.',
   'Why it is safe now': 'Warum es jetzt sicher ist',
   'A number, a date and somebody who owns it.':
     'Eine Zahl, ein Datum und jemand, der dafür verantwortlich ist.',
@@ -360,12 +350,8 @@ export const commissions: Words = {
   'Mark as at risk': 'Als gefährdet markieren',
   'Mark as reached': 'Als erreicht markieren',
   'Model a scenario': 'Szenario modellieren',
-  'More goals': 'Weitere Ziele',
   'No figure changed': 'Keine Zahl geändert',
-  'No goals yet': 'Noch keine Ziele',
   'On track': 'Auf Kurs',
-  'One target, how close we are and why.':
-    'Ein Ziel, wie nah wir sind und warum.',
   'Raise plan prices': 'Tarifpreise erhöhen',
   Reached: 'Erreicht',
   'Revenue forecast': 'Umsatzprognose',
@@ -379,8 +365,6 @@ export const commissions: Words = {
   'Set revenue targets': 'Umsatzziele festlegen',
   'Set the target': 'Ziel festlegen',
   'So far': 'Bisher',
-  'So far: highest first': 'Bisher: höchste zuerst',
-  'Target: highest first': 'Ziel: höchste zuerst',
   'Targets and the assumptions behind them.':
     'Ziele und die Annahmen dahinter.',
   'The plan holds': 'Der Plan geht auf',
@@ -390,7 +374,6 @@ export const commissions: Words = {
     'Das Ziel ist festgelegt und wird ab heute verfolgt.',
   'Turn a few knobs and see the year.':
     'Drehen Sie an ein paar Stellschrauben und sehen Sie das Jahr.',
-  'We couldn’t load the goals': 'Die Ziele konnten nicht geladen werden',
   'Where the year ends if nothing changes.':
     'Wo das Jahr endet, wenn sich nichts ändert.',
   Whose: 'Von wem',
@@ -410,17 +393,13 @@ export const commissions: Words = {
   'Every category has a rate': 'Jede Kategorie hat einen Satz',
   'Leave out negotiated sellers':
     'Verkäufer mit ausgehandelten Konditionen auslassen',
-  'More rate cards': 'Weitere Preislisten',
   'Name the table and set its terms.':
     'Benennen Sie die Tabelle und legen Sie ihre Konditionen fest.',
   'No change is planned': 'Keine Änderung geplant',
-  'No rate cards yet': 'Noch keine Preislisten',
   'Per kilogram': 'Pro Kilogramm',
   'Per parcel': 'Pro Paket',
   'Rate card': 'Preisliste',
   'Rate coverage': 'Abdeckung der Sätze',
-  'Rates, minimums and exceptions of one table.':
-    'Sätze, Mindestbeträge und Ausnahmen einer Tabelle.',
   Retired: 'Außer Kraft',
   'Run the simulation': 'Simulation starten',
   'Schedule name': 'Name des Plans',
@@ -436,8 +415,6 @@ export const commissions: Words = {
     'Die Simulation läuft über die Verkäufe des letzten Quartals.',
   'Unrated categories': 'Kategorien ohne Satz',
   'Upcoming change': 'Anstehende Änderung',
-  'We couldn’t load the rate cards':
-    'Die Preislisten konnten nicht geladen werden',
   Zone: 'Zone',
   'Billing cycle': 'Abrechnungszyklus',
   'Correct an invoice the proper way, with a credit note.':
@@ -447,8 +424,6 @@ export const commissions: Words = {
   'Disputed lines': 'Strittige Posten',
   'Due on': 'Fällig am',
   'Every invoice is paid': 'Alle Rechnungen sind bezahlt',
-  'Every line, the tax and the payment of one invoice.':
-    'Jede Position, die Steuer und die Zahlung einer Rechnung.',
   "For charges the monthly run doesn't know about.":
     'Für Kosten, von denen der Monatslauf nichts weiß.',
   'For charges the monthly run doesn’t know about.':
@@ -462,7 +437,6 @@ export const commissions: Words = {
   'Issue it': 'Ausstellen',
   Line: 'Position',
   'Listed by mistake': 'Versehentlich eingestellt',
-  'More invoices': 'Weitere Rechnungen',
   'Net amount in euro': 'Nettobetrag in Euro',
   'Never ran': 'Nie gelaufen',
   'No invoices this cycle': 'Keine Rechnungen in diesem Zyklus',
@@ -485,9 +459,7 @@ export const commissions: Words = {
   'Design a seller plan': 'Verkäufertarif gestalten',
   'Downgrade risk': 'Downgrade-Risiko',
   'Free to try': 'Kostenlos testen',
-  'Free to try: highest first': 'Kostenlos testen: höchste zuerst',
   July: 'Juli',
-  'More plans': 'Weitere Tarife',
   'Move sellers to a plan': 'Verkäufer in einen Tarif verschieben',
   'Move them': 'Verschieben',
   'New plan': 'Neuer Tarif',
@@ -507,7 +479,6 @@ export const commissions: Words = {
   'Seller plan': 'Verkäufertarif',
   'Seller plans': 'Verkäufertarife',
   September: 'September',
-  'Subscribers: highest first': 'Abonnenten: höchste zuerst',
   'Switch on': 'Einschalten',
   'The plan is saved as a draft.': 'Der Tarif ist als Entwurf gespeichert.',
   'The plans, their price and what they include.':
@@ -516,7 +487,6 @@ export const commissions: Words = {
     'Die Verkäufer werden informiert und wechseln mit der nächsten Rechnung.',
   'There are no plans': 'Es gibt keine Tarife',
   Upgrades: 'Upgrades',
-  'We couldn’t load the plans': 'Die Tarife konnten nicht geladen werden',
   'Who is on which plan and who moved lately.':
     'Wer in welchem Tarif ist und wer kürzlich gewechselt hat.',
   'Amount declared in euro': 'Erklärter Betrag in Euro',
@@ -540,14 +510,11 @@ export const commissions: Words = {
   'Legal basis': 'Rechtsgrundlage',
   'Marketplace tax lines': 'Steuerposten des Marktplatzes',
   Missing: 'Fehlt',
-  'More entries': 'Weitere Buchungen',
   'Next filings': 'Nächste Abgaben',
   'No entries yet': 'Noch keine Buchungen',
   'Nothing is due': 'Nichts ist fällig',
   'One return per country and period.': 'Eine Erklärung pro Land und Zeitraum.',
   Posted: 'Gebucht',
-  'Rate, base and country of one entry.':
-    'Satz, Bemessungsgrundlage und Land einer Buchung.',
   'Save the responsibility': 'Verantwortung speichern',
   'Say when we, and not the seller, must collect.':
     'Legen Sie fest, wann wir und nicht der Verkäufer einziehen müssen.',

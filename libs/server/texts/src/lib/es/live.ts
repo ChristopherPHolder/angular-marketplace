@@ -6,6 +6,7 @@ export const live: Words = {
   'Audience questions': 'Preguntas del público',
   'Audience vote': 'Votación del público',
   'Nobody has asked yet': 'Nadie ha preguntado todavía',
+  'Planned length: highest first': 'Duración prevista: de mayor a menor',
   'Questions from the audience': 'Preguntas del público',
   'Questions from viewers, the most wanted first.':
     'Preguntas de los espectadores, las más pedidas primero.',
@@ -13,6 +14,7 @@ export const live: Words = {
   'Send my vote': 'Enviar mi voto',
   'Tell the host something': 'Dile algo al presentador',
   'The next offer': 'La próxima oferta',
+  'Viewers: highest first': 'Espectadores: de mayor a menor',
   'What should come next?': '¿Qué debería venir ahora?',
   'Your vote counts. The host shows the result soon.':
     'Tu voto cuenta. El presentador mostrará pronto el resultado.',
@@ -32,7 +34,6 @@ export const live: Words = {
   'No show is on': 'No hay ningún programa en emisión',
   'Shows that run now, and the ones that start soon.':
     'Programas en emisión ahora y los que empiezan pronto.',
-  'We couldn’t load the live shows': 'No hemos podido cargar los directos',
   'A video of you talking': 'Un vídeo tuyo hablando',
   'Become a host': 'Hazte presentador',
   Hosts: 'Presentadores',
@@ -57,19 +58,14 @@ export const live: Words = {
   'Listings in order, one for each line': 'Anuncios en orden, uno por línea',
   'Minutes for it': 'Minutos para ello',
   'My shows': 'Mis programas',
-  'New live shows show up here by themselves.':
-    'Los nuevos directos aparecen aquí solos.',
-  'No live shows yet': 'Aún no hay directos',
   Opening: 'Apertura',
   'Plan a show': 'Planificar un programa',
-  'Planned length: highest first': 'Duración prevista: de mayor a menor',
   'Save the script': 'Guardar el guion',
   'Show script': 'Guion del programa',
   'The script is saved. It shows on your screen while you are live.':
     'El guion se ha guardado. Aparece en tu pantalla mientras estás en directo.',
   'The title, the time and what you will sell.':
     'El título, la hora y lo que vas a vender.',
-  'Viewers: highest first': 'Espectadores: de mayor a menor',
   'What you say and show, minute by minute.':
     'Lo que dices y muestras, minuto a minuto.',
   'What you say at the end': 'Lo que dices al final',
@@ -89,7 +85,6 @@ export const live: Words = {
   'What viewers want to know.': 'Lo que quieren saber los espectadores.',
   'Where a show is watched.': 'Dónde se ve un programa.',
   'Best moments': 'Mejores momentos',
-  'More live shows': 'Más directos',
   'No replay yet': 'Aún no hay repetición',
   'Past shows, to watch whenever you like.':
     'Programas pasados, para verlos cuando quieras.',

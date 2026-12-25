@@ -75,13 +75,7 @@ export const listing: Words = {
     'Di tu precio. Te escribimos una vez, el día que cueste eso o menos.',
   'Never used, in its packaging': 'Sin usar, en su embalaje',
   'New question: {what}': 'Pregunta nueva: {what}',
-  'New questions show up here by themselves.':
-    'Las nuevas preguntas aparecen aquí solas.',
   'New review: {what}': 'Opinión nueva: {what}',
-  'New reviews show up here by themselves.':
-    'Las nuevas opiniones aparecen aquí solas.',
-  'New sellers show up here by themselves.':
-    'Los nuevos vendedores aparecen aquí solos.',
   'No questions yet': 'Todavía no hay preguntas',
   'No reviews yet': 'Todavía no hay opiniones',
   'No sellers yet': 'Aún no hay vendedores',
@@ -130,7 +124,6 @@ export const listing: Words = {
     'Ver la foto {number} a pantalla completa',
   'Side {number} of {count}': 'Lado {number} de {count}',
   Since: 'Desde',
-  'Sold by: any': 'Vendido por: todos',
   'Sold out': 'Agotado',
   Specifications: 'Ficha técnica',
   'Stop turning': 'Dejar de girar',

@@ -6,19 +6,23 @@ export const facilities: Words = {
   'Added to the incident.': 'Añadido al incidente.',
   'Building incident': 'Incidente del edificio',
   'Building incidents': 'Incidentes del edificio',
+  Departure: 'Salida',
+  'in use': 'en uso',
   'Incident title': 'Título del incidente',
   'Incident trends': 'Tendencias de incidentes',
   'Incidents by severity': 'Incidentes por gravedad',
   'Insurer informed': 'Aseguradora informada',
   'Last incident': 'Último incidente',
   'Mark as resolved': 'Marcar como resuelto',
-  'More incidents': 'Más incidentes',
   'Near misses': 'Casi accidentes',
-  'No incidents yet': 'Aún no hay incidentes',
   'Note what was done afterwards.': 'Anota lo que se hizo después.',
   'Nothing ever happened': 'Nunca ha pasado nada',
   'Nothing happened': 'No pasó nada',
+  'On time: highest first': 'Puntualidad: primero la más alta',
   'Open incidents': 'Incidentes abiertos',
+  'Open last incident': 'Abrir el último incidente',
+  'Paid within: highest first': 'Se paga en: primero el plazo más largo',
+  Reading: 'Lectura',
   'Record a follow-up': 'Registrar un seguimiento',
   'Report an incident': 'Informar de un incidente',
   'Report the close calls. They are the free warnings.':
@@ -26,10 +30,12 @@ export const facilities: Words = {
   'Save the follow-up': 'Guardar el seguimiento',
   'Say what happened while the details are clear.':
     'Cuenta lo que pasó mientras los detalles estén claros.',
+  Skip: 'Omitir',
+  Spill: 'Derrame',
   'Start work': 'Empezar el trabajo',
   'The building is safe': 'El edificio es seguro',
   'The incident is logged.': 'El incidente está registrado.',
-  'We couldn’t load the incidents': 'No hemos podido cargar los incidentes',
+  Visitor: 'Visita',
   'What happened, newest first.': 'Lo que ha pasado, lo más reciente primero.',
   'Where trouble repeats.': 'Dónde se repiten los problemas.',
   'Add a round when rooms were full. The usual one is not enough.':
@@ -71,20 +77,16 @@ export const facilities: Words = {
   Firm: 'Empresa',
   'Insurance valid until': 'Seguro válido hasta',
   'Job description': 'Descripción del trabajo',
-  'More suppliers': 'Más proveedores',
   'Next contract ending': 'Próximo fin de contrato',
   'No contract runs out': 'Ningún contrato vence',
   'No contractor is approved': 'No hay ningún contratista aprobado',
   'No suppliers yet': 'Aún no hay proveedores',
-  'On time: highest first': 'Puntualidad: primero la más alta',
-  'Paid within: highest first': 'Se paga en: primero el plazo más largo',
   'Preferred date': 'Fecha preferida',
   'The contractor may be booked.': 'Ya se puede contratar al contratista.',
   'The people who let them in know the most.':
     'Quienes les abren la puerta son los que más saben.',
   'There are no contractors': 'No hay contratistas',
   Trade: 'Oficio',
-  'We couldn’t load the suppliers': 'No hemos podido cargar los proveedores',
   'Who comes on time and fixes it first.':
     'Quién llega a tiempo y lo arregla a la primera.',
   'Who we can call, and for what.': 'A quién podemos llamar y para qué.',
@@ -96,7 +98,6 @@ export const facilities: Words = {
   'Meter number': 'Número de contador',
   'Meter readings': 'Lecturas de contadores',
   'Meters and their latest figures.': 'Contadores y sus últimas cifras.',
-  'More numbers': 'Más cifras',
   'Nights tell the truth': 'Las noches dicen la verdad',
   'No readings are in': 'No hay lecturas',
   'Reach it by': 'Alcanzarlo antes de',
@@ -128,15 +129,11 @@ export const facilities: Words = {
   'Machines and installations, with their places.':
     'Máquinas e instalaciones, con su ubicación.',
   'Make available': 'Poner disponible',
-  'Maker, age, location and service history.':
-    'Fabricante, antigüedad, ubicación e historial de mantenimiento.',
-  'More things to lend': 'Más objetos para prestar',
   'Move a machine to another room or site.':
     'Traslada una máquina a otra sala o sede.',
   'New location': 'Nueva ubicación',
   'Next service due': 'Próxima revisión pendiente',
   'No service is due': 'No hay revisiones pendientes',
-  'No things to lend yet': 'Aún no hay objetos para prestar',
   'Nothing is broken': 'Nada está roto',
   'Plan the big ones': 'Planifica los grandes',
   'Put a new machine on the books.': 'Da de alta una máquina nueva.',
@@ -147,8 +144,6 @@ export const facilities: Words = {
   'The new place is recorded.': 'La nueva ubicación está registrada.',
   'There is no equipment': 'No hay equipamiento',
   'Transfer equipment': 'Trasladar equipamiento',
-  'We couldn’t load the things to lend':
-    'No pudimos cargar las cosas en préstamo',
   'What is old and due for replacing.': 'Lo que está viejo y toca reemplazar.',
   'Anything that can hurt somebody goes to the top, whatever its age.':
     'Todo lo que pueda herir a alguien va arriba del todo, sea cual sea su antigüedad.',
@@ -192,7 +187,6 @@ export const facilities: Words = {
   'Give somebody access to the doors they need.':
     'Da a alguien acceso a las puertas que necesita.',
   'Holder name': 'Nombre del titular',
-  'Holder, doors and history.': 'Titular, puertas e historial.',
   'Holders today': 'Titulares hoy',
   'How many badges are out, and who has several.':
     'Cuántas tarjetas hay fuera y quién tiene varias.',
@@ -322,8 +316,6 @@ export const facilities: Words = {
   'Report a space problem': 'Avisar de un problema en un espacio',
   'Room name': 'Nombre de la sala',
   'Rooms and spaces': 'Salas y espacios',
-  'Seats, equipment and when it is free.':
-    'Plazas, equipamiento y cuándo está libre.',
   Space: 'Espacio',
   'Space usage': 'Uso de los espacios',
   'The facilities team has it.': 'El equipo de instalaciones ya lo tiene.',
@@ -337,7 +329,6 @@ export const facilities: Words = {
   'Keep a fortnight of the common things. More only gathers dust.':
     'Ten lo habitual para quince días. Más solo acumula polvo.',
   'Mark as ordered': 'Marcar como pedido',
-  'More requisitions': 'Más solicitudes de compra',
   'No request waits': 'No hay solicitudes en espera',
   'Nothing runs out': 'Nada se está agotando',
   'Nothing was requested': 'No se ha solicitado nada',
@@ -352,7 +343,6 @@ export const facilities: Words = {
   'Supply item': 'Artículo de suministro',
   'The order is prepared.': 'El pedido está preparado.',
   'Top up what runs low.': 'Repón lo que se esté agotando.',
-  'We couldn’t load the stock': 'No pudimos cargar las existencias',
   'What gets used up, and how fast.': 'Qué se gasta y a qué ritmo.',
   'Your request is with the approver.':
     'Tu solicitud está en manos de quien la aprueba.',

@@ -1,8 +1,4 @@
-import {
-  Claim,
-  canClaimBecome,
-  isClaimOpen,
-} from '@marketplace/entities/claim/model';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
 import type { Order } from '@marketplace/entities/order/model';
 import type { Payment } from '@marketplace/entities/payment/model';
 import { HttpError } from '@marketplace/server/http';
@@ -37,7 +33,7 @@ export async function decideReturn(
   // Somebody else's claim is as good as none.
   if (!order || !by.sellerId || order.sellerId !== by.sellerId)
     throw new HttpError(404, "This doesn't exist");
-  if (!isClaimOpen(claim) || !canClaimBecome(claim, 'decided'))
+  if (!CLAIM_KIND.isOpen(claim) || !CLAIM_KIND.canBecome(claim, 'decided'))
     throw new HttpError(409, 'This is decided already');
 
   const back = await moneyBack(data, claim, order, decision);

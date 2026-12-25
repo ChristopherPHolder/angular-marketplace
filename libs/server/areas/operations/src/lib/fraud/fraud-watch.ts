@@ -1,6 +1,6 @@
 import { Address } from '@marketplace/entities/address/model';
 import { Order } from '@marketplace/entities/order/model';
-import { Payment, isPaymentOpen } from '@marketplace/entities/payment/model';
+import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import { User } from '@marketplace/entities/user/model';
 import {
   FRAUD_RULES_DEFAULTS,
@@ -161,7 +161,7 @@ export class FraudWatch {
         scored
           .filter(
             ({ score, payment }) =>
-              score >= this.rules.lookFrom && isPaymentOpen(payment),
+              score >= this.rules.lookFrom && PAYMENT_KIND.isOpen(payment),
           )
           .map(({ payment }) => payment.amount),
         last.amount.currency,

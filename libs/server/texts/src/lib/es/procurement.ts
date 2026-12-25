@@ -12,15 +12,18 @@ export const procurement: Words = {
   'Blanket orders': 'Pedidos abiertos',
   'Blanket orders that end soon': 'Pedidos abiertos que terminan pronto',
   'Call off a quantity': 'Solicitar una entrega parcial',
+  'called off': 'solicitado',
   'Called off so far': 'Solicitado hasta ahora',
   'Deliver by': 'Entregar antes del',
   'Delivery point': 'Punto de entrega',
   'How fast each agreement is used up.': 'A qué ritmo se consume cada acuerdo.',
   'If usage runs ahead of time, renew before the quantity is gone.':
     'Si el consumo va por delante del tiempo, renueva antes de que se agote la cantidad.',
+  'left to call': 'por solicitar',
   'Next call-off': 'Próxima entrega parcial',
   'No blanket order is about to end': 'Ningún pedido abierto está por terminar',
   'No call-off is planned': 'No hay ninguna entrega parcial prevista',
+  Purchasing: 'Compras',
   'Set up a blanket order': 'Crear un pedido abierto',
   'Standing agreements, how much is used and how long they run.':
     'Acuerdos vigentes, cuánto se ha usado y cuánto duran.',
@@ -29,6 +32,7 @@ export const procurement: Words = {
     'El pedido abierto está listo para solicitar entregas.',
   'The call is sent to the supplier.': 'La solicitud se envía al proveedor.',
   'There is no blanket order': 'No hay ningún pedido abierto',
+  'to the target': 'hasta el objetivo',
   'Total quantity': 'Cantidad total',
   'Watch the pace': 'Vigila el ritmo',
   'What is ordered': 'Lo que se ha pedido',
@@ -49,8 +53,6 @@ export const procurement: Words = {
   'Kinds of requests': 'Tipos de solicitudes',
   'My requests': 'Mis solicitudes',
   'New intake request': 'Nueva solicitud',
-  'New requisitions show up here by themselves.':
-    'Las nuevas requisiciones aparecen aquí solas.',
   'New supplier': 'Proveedor nuevo',
   'New wishes waiting to be sorted and handled.':
     'Nuevas peticiones pendientes de clasificar y tramitar.',
@@ -83,7 +85,6 @@ export const procurement: Words = {
   'Goods are taken in from 7 to 15 on working days.':
     'La mercancía se recibe de 7 a 15 en días laborables.',
   'Heavy loads': 'Cargas pesadas',
-  'More addresses': 'Más direcciones',
   'My delivery point': 'Mi punto de entrega',
   'No delivery point is set up': 'No hay ningún punto de entrega configurado',
   Pallets: 'Palés',
@@ -97,8 +98,6 @@ export const procurement: Words = {
     'El punto de entrega está listo para usarse.',
   'The slot is yours. The carrier is told.':
     'La franja es tuya. Se ha avisado al transportista.',
-  'Where it is, when it is open and what drivers should know.':
-    'Dónde está, cuándo abre y qué deben saber los conductores.',
   'Where the next deliveries go': 'Adónde van las próximas entregas',
   'Where to report': 'Dónde presentarse',
   'Which points get the most deliveries.': 'Qué puntos reciben más entregas.',
@@ -139,8 +138,6 @@ export const procurement: Words = {
   'The supplier is told what is missing.':
     'Se informa al proveedor de lo que falta.',
   'What is missing': 'Lo que falta',
-  'What was sent, what arrived and what differs.':
-    'Qué se envió, qué llegó y qué difiere.',
   'When goods arrive damaged': 'Cuando la mercancía llega dañada',
   'Within two days, with the order number.':
     'En un plazo de dos días, con el número de pedido.',
@@ -266,8 +263,6 @@ export const procurement: Words = {
     'La mayoría de fallos se deben a recepciones que faltan, no a precios erróneos.',
   'Next discount deadline': 'Próximo plazo de descuento',
   'No money is held up': 'No hay dinero retenido',
-  'Order, receipt and invoice line by line, with the differences marked.':
-    'Pedido, recepción y factura línea a línea, con las diferencias marcadas.',
   'Price difference in percent': 'Diferencia de precio en porcentaje',
   'Quantity difference in percent': 'Diferencia de cantidad en porcentaje',
   'Raise the rate': 'Mejora la tasa',
@@ -314,8 +309,6 @@ export const procurement: Words = {
   'Use the unit default': 'Usar el valor predeterminado de la unidad',
   'When a field is empty': 'Cuando un campo está vacío',
   'When a transfer fails': 'Cuando falla una transferencia',
-  'Who came, what went into the cart, and what was sent back.':
-    'Quién vino, qué entró en el carrito y qué se devolvió.',
   'Add them within two weeks, while you still have the paper.':
     'Añádelos en dos semanas, mientras aún tengas el papel.',
   'Ask for the change': 'Pedir el cambio',
@@ -341,8 +334,6 @@ export const procurement: Words = {
   Receipts: 'Justificantes',
   'Request a card': 'Solicitar una tarjeta',
   'Spent on cards': 'Gastado con tarjetas',
-  'The limit, the recent purchases and missing receipts.':
-    'El límite, las compras recientes y los justificantes pendientes.',
   'The request is with the card owner.':
     'La solicitud está en manos del titular de la tarjeta.',
   'What will it be used for?': '¿Para qué se usará?',
@@ -467,8 +458,6 @@ export const procurement: Words = {
   'Savings pipeline': 'Cartera de ahorros',
   'Savings project': 'Proyecto de ahorro',
   'Savings projects': 'Proyectos de ahorro',
-  'The baseline, the new price and what is proven so far.':
-    'La referencia, el precio nuevo y lo demostrado hasta ahora.',
   'Validate a saving': 'Validar un ahorro',
   'What was negotiated?': '¿Qué se negoció?',
   'Write down a saving while the numbers are fresh.':

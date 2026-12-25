@@ -20,7 +20,9 @@ export const rulesEngine: Words = {
   Lines: 'Zeilen',
   Models: 'Modelle',
   'No traces yet': 'Noch keine Verläufe',
+  'not kept': 'nicht aufbewahrt',
   'Nothing unexpected': 'Nichts Unerwartetes',
+  'Open the release': 'Version öffnen',
   Queue: 'Warteschlange',
   'Results to look at': 'Zu prüfende Ergebnisse',
   'Say when the machine got it wrong.':
@@ -31,6 +33,7 @@ export const rulesEngine: Words = {
     'Jemand wird es sich ansehen und antworten.',
   'Traces are kept as you set.': 'Verläufe werden wie festgelegt aufbewahrt.',
   'Traces kept': 'Aufbewahrte Verläufe',
+  Uses: 'Verwendungen',
   'What should have happened': 'Was hätte passieren sollen',
   'Account older than days': 'Konto älter als (Tage)',
   'As of day': 'Stand (Tag)',
@@ -62,8 +65,6 @@ export const rulesEngine: Words = {
     'Die Regel ist bis zur Freigabe ein Entwurf.',
   'These are the rules that applied.': 'Diese Regeln wurden angewendet.',
   'Verified only': 'Nur verifizierte',
-  'What it asks, whom it lets through and how often.':
-    'Was sie verlangt, wen sie durchlässt und wie oft.',
   'What it guards': 'Was sie schützt',
   'Bring real examples to test rules against.':
     'Bringen Sie echte Beispiele mit, um Regeln zu testen.',
@@ -126,8 +127,6 @@ export const rulesEngine: Words = {
   'Surcharge income': 'Einnahmen aus Zuschlägen',
   'Surcharge rule': 'Zuschlagsregel',
   'Surcharge rules': 'Zuschlagsregeln',
-  'The amount, the trigger and the exceptions.':
-    'Der Betrag, der Auslöser und die Ausnahmen.',
   'The group no longer pays this fee.':
     'Die Gruppe zahlt diese Gebühr nicht mehr.',
   'The surcharge is drafted for approval.':
@@ -143,8 +142,6 @@ export const rulesEngine: Words = {
   'First match wins': 'Erster Treffer gewinnt',
   'How many rules run, what changed lately, and what waits.':
     'Wie viele Regeln laufen, was sich geändert hat und was wartet.',
-  'Its rules, their order and who changed them last.':
-    'Seine Regeln, ihre Reihenfolge und wer sie zuletzt geändert hat.',
   'Keep the test cases': 'Testfälle behalten',
   'Make the copy': 'Kopie erstellen',
   'Name of the copy': 'Name der Kopie',
@@ -199,8 +196,6 @@ export const rulesEngine: Words = {
   'The whole campaign': 'Die ganze Kampagne',
   'There are no orders': 'Es gibt keine Bestellungen',
   'Unblock a shopper': 'Käufer entsperren',
-  'What is capped, for how long and who hit it.':
-    'Was begrenzt ist, wie lange und wer es erreicht hat.',
   'Define when to notify': 'Festlegen, wann benachrichtigt wird',
   'Held back messages': 'Zurückgehaltene Nachrichten',
   'Messages follow this from now on.': 'Nachrichten folgen dem ab jetzt.',
@@ -222,8 +217,6 @@ export const rulesEngine: Words = {
   'Sending conditions': 'Versandbedingungen',
   'Suppression figures': 'Zahlen zu unterdrückten Nachrichten',
   'Test a condition': 'Bedingung testen',
-  'The trigger, the channel and the silences.':
-    'Der Auslöser, der Kanal und die Stillezeiten.',
   'This is who would have been written to.':
     'Diese Personen wären angeschrieben worden.',
   Trigger: 'Auslöser',
@@ -311,8 +304,6 @@ export const rulesEngine: Words = {
   'Set a fallback queue': 'Ausweich-Warteschlange festlegen',
   'Share of the queues': 'Anteil der Warteschlangen',
   'Team for unmatched cases': 'Team für nicht zugeordnete Fälle',
-  'What it matches, where it sends it and how much.':
-    'Worauf sie passt, wohin sie leitet und wie viel.',
   'Which queues are full and which sit idle.':
     'Welche Warteschlangen voll sind und welche brachliegen.',
   'Write a routing rule': 'Zuweisungsregel schreiben',
@@ -337,8 +328,6 @@ export const rulesEngine: Words = {
   'Reviews gone stale': 'Überfällige Prüfungen',
   'Rules awaiting approval': 'Regeln zur Freigabe',
   'Submit a rule change': 'Regeländerung einreichen',
-  'What was there before, what is proposed, and why.':
-    'Was vorher galt, was vorgeschlagen wird und warum.',
   'Your comment': 'Ihr Kommentar',
   'Your comment is attached to the rule.':
     'Ihr Kommentar ist an die Regel angehängt.',
@@ -374,8 +363,6 @@ export const rulesEngine: Words = {
   'Choose when approved rules start to count.':
     'Wählen Sie, ab wann freigegebene Regeln gelten.',
   'It goes live at the time you chose.': 'Es geht zur gewählten Zeit live.',
-  'New releases show up here by themselves.':
-    'Neue Releases erscheinen hier von selbst.',
   'Next rule release': 'Nächstes Regel-Release',
   'No release is planned': 'Kein Release geplant',
   'Nothing is live yet': 'Noch nichts ist live',
@@ -405,8 +392,6 @@ export const rulesEngine: Words = {
   'Compare with current rules': 'Mit aktuellen Regeln vergleichen',
   'How close past simulations came to what really happened.':
     'Wie nah frühere Simulationen an der Realität lagen.',
-  'New experiments show up here by themselves.':
-    'Neue Experimente erscheinen hier von selbst.',
   'No simulation ran yet': 'Noch keine Simulation gelaufen',
   'No simulations yet': 'Noch keine Simulationen',
   'Real time': 'Echtzeit',

@@ -361,7 +361,6 @@ export const orders: Words = {
   '{count} parcels': '{count} Pakete',
   'What the driver reads': 'Das liest der Fahrer',
   'Change it': 'Ändern',
-  'More deliveries': 'Weitere Lieferungen',
   'Track a delivery': 'Lieferung verfolgen',
   'It hasn’t left yet': 'Es ist noch nicht unterwegs',
   'Nothing is on its way': 'Nichts ist unterwegs',
@@ -453,13 +452,9 @@ export const orders: Words = {
     'Der Fahrer versucht es an den nächsten zwei Tagen wieder.',
   'When is somebody at home?': 'Wann ist jemand zu Hause?',
   'Leave it with': 'Abgeben bei',
-  'The shop around the corner': 'Der Laden um die Ecke',
   'Ring the bell': 'Bitte klingeln',
-  'Best day': 'Bester Tag',
   Weekdays: 'Werktags',
   Saturday: 'Samstag',
-  'Any day': 'Jeder Tag',
-  'Not before': 'Nicht vor',
   'Anything else for the driver?': 'Noch etwas für den Fahrer?',
   'Nothing is on its way to you': 'Nichts ist zu Ihnen unterwegs',
   'Such as the code for the gate': 'Zum Beispiel der Code für das Tor',
@@ -655,8 +650,6 @@ export const orders: Words = {
   'Every order is protected': 'Jede Bestellung ist geschützt',
   'It comes, or you get your money back':
     'Es kommt, oder Sie bekommen Ihr Geld zurück',
-  'Tell us when it isn’t there a day after it was promised.':
-    'Sagen Sie uns, wenn es einen Tag nach dem versprochenen Termin nicht da ist.',
   'It is what the seller said': 'Es ist so, wie beschrieben',
   'When it isn’t, you send it back, and we pay for the parcel.':
     'Wenn nicht, schicken Sie es zurück, und wir bezahlen das Paket.',

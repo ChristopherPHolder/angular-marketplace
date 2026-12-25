@@ -5,23 +5,36 @@ export const merchandising: Words = {
   'Assortment breadth': 'Sortimentsbreite',
   'Assortment plan': 'Sortimentsplan',
   'Assortment plans': 'Sortimentspläne',
+  'Badge rule': 'Regel für Kennzeichen',
   'Build an assortment': 'Sortiment aufbauen',
   'Drop a range': 'Warengruppe auslisten',
   'Drop the range': 'Warengruppe auslisten',
+  Fairness: 'Fairness',
   'Gaps in the data': 'Lücken in den Daten',
   'Health of the range': 'Zustand des Sortiments',
   'How many items': 'Wie viele Artikel',
   'Last order day': 'Letzter Bestelltag',
   Leftovers: 'Restbestände',
   'Mark down': 'Preis senken',
+  Matches: 'Treffer',
   'Name of the plan': 'Name des Plans',
+  'not on sale': 'nicht im Verkauf',
+  'not yet live': 'noch nicht aktiv',
+  'on sale': 'im Verkauf',
+  'Open the image': 'Bild öffnen',
+  'Open the launch': 'Einführung öffnen',
+  'Open the listing': 'Angebot öffnen',
+  'Open the plan': 'Plan öffnen',
+  'Open the promotion': 'Aktion öffnen',
   'Range to drop': 'Auszulistende Warengruppe',
   Ranges: 'Warengruppen',
   Season: 'Saison',
   'Set out the ranges you want to carry next season.':
     'Legen Sie die Warengruppen fest, die Sie nächste Saison führen wollen.',
+  'still closed': 'noch geschlossen',
   'Stop buying a range, and decide what happens to the rest.':
     'Kaufen Sie eine Warengruppe nicht mehr ein und entscheiden Sie, was mit dem Rest passiert.',
+  Synonym: 'Synonym',
   'Target margin in percent': 'Zielmarge in Prozent',
   'The long tail': 'Der Long Tail',
   'The range is empty': 'Die Warengruppe ist leer',
@@ -100,7 +113,6 @@ export const merchandising: Words = {
   'Let conditions choose the listings, instead of picking each one.':
     'Lassen Sie Bedingungen die Angebote wählen, statt jedes einzeln auszusuchen.',
   'Matching listings are being added.': 'Passende Angebote werden hinzugefügt.',
-  'More collections': 'Weitere Kollektionen',
   'Next to go live': 'Als Nächstes live',
   'No seasons yet': 'Noch keine Saisons',
   'Nothing is planned': 'Nichts ist geplant',
@@ -116,8 +128,6 @@ export const merchandising: Words = {
   'The seasons ahead, and what has to be ready for each.':
     'Die kommenden Saisons und was für jede fertig sein muss.',
   'Thin collections': 'Dünne Kollektionen',
-  'We couldn’t load the season tickets':
-    'Die Saisonkarten konnten nicht geladen werden',
   'Basket affinity': 'Warenkorbaffinität',
   'Both directions': 'Beide Richtungen',
   'Bring pairings from a spreadsheet instead of typing each.':
@@ -143,8 +153,6 @@ export const merchandising: Words = {
   'Stale pairs': 'Veraltete Paare',
   'Suggest one thing to whoever looks at another.':
     'Schlagen Sie eine Sache vor, wenn jemand eine andere ansieht.',
-  'The two sides, how often they sell together and when it applies.':
-    'Die beiden Seiten, wie oft sie zusammen verkauft werden und wann es gilt.',
   'We read the file and list what didn’t match.':
     'Wir lesen die Datei und listen auf, was nicht gepasst hat.',
   'What people buy together without being asked.':
@@ -201,8 +209,6 @@ export const merchandising: Words = {
   'Every badge, what it says and where it appears.':
     'Jedes Badge, was es sagt und wo es erscheint.',
   'Highly rated': 'Hoch bewertet',
-  'How it looks, what earns it and how many carry it.':
-    'Wie es aussieht, wodurch man es bekommt und wie viele es tragen.',
   'Let listings earn a badge, instead of handing it out.':
     'Lassen Sie Angebote ein Badge verdienen, statt es zu verteilen.',
   'Listings get the badge as they qualify.':
@@ -277,8 +283,6 @@ export const merchandising: Words = {
   'Try a search as a shopper, with your rules applied.':
     'Suchen Sie wie ein Käufer, mit Ihren Regeln angewendet.',
   'What a shopper types': 'Was ein Käufer eintippt',
-  'What it lifts, by how much, and since when.':
-    'Was es anhebt, um wie viel und seit wann.',
   'What should move up?': 'Was soll nach oben rücken?',
   'Where rules meet': 'Wo sich Regeln treffen',
   'Write a boost rule': 'Boost-Regel schreiben',
@@ -390,8 +394,6 @@ export const merchandising: Words = {
   'Synonym groups': 'Synonymgruppen',
   'Tell the search that a sofa and a couch are one thing.':
     'Sagen Sie der Suche, dass Sofa und Couch dasselbe sind.',
-  'The words in the group, and what they found.':
-    'Die Wörter der Gruppe und was sie gefunden haben.',
   'What people typed and got nothing for.':
     'Was Menschen eingegeben haben, ohne etwas zu finden.',
   'Where to send it': 'Wohin es gehen soll',

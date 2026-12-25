@@ -6,8 +6,10 @@ export const rentals: Words = {
   'Asset to clean': 'Artículo a limpiar',
   'Assets to check in': 'Artículos por registrar a la vuelta',
   'Book the cleaning': 'Reservar la limpieza',
+  Buffers: 'Márgenes',
   'Check in an asset': 'Registrar la devolución de un artículo',
   'Check it in': 'Registrar devolución',
+  'Check-in': 'Recepción',
   'Check-in record': 'Registro de devolución',
   'Cleaning is usually where assets wait. Book it at the time of the return.':
     'Los artículos suelen quedarse esperando la limpieza. Resérvala al recibirlos.',
@@ -22,22 +24,20 @@ export const rentals: Words = {
   'Look over the asset and close the rental.':
     'Revisa el artículo y cierra el alquiler.',
   'Meter at return': 'Lectura del contador al devolver',
-  'More rentals': 'Más alquileres',
   'Needs cleaning': 'Necesita limpieza',
-  'New rentals show up here by themselves.':
-    'Los nuevos alquileres aparecen aquí solos.',
-  'No rentals yet': 'Aún no hay alquileres',
   'Nothing is on its way back': 'No hay nada de camino de vuelta',
+  'Open a day rate to look at': 'Abrir una tarifa diaria que revisar',
   'Quick wipe': 'Repaso rápido',
   'Ready to rent': 'Listo para alquilar',
   'Rental being closed': 'Alquiler que se cierra',
+  Renter: 'Arrendatario',
   'Schedule cleaning': 'Programar limpieza',
   State: 'Estado',
   'The cleaning is on the list.': 'La limpieza está en la lista.',
   'The slow step': 'El paso lento',
   'To be cleaned': 'Por limpiar',
   'Turnaround time': 'Tiempo de preparación',
-  'We couldn’t load the rentals': 'No hemos podido cargar los alquileres',
+  Waiver: 'Exención',
   'What is due back and not yet looked at.':
     'Lo que debe volver y aún no se ha revisado.',
   'A single free day between two bookings seldom sells. Offer it to the renter before.':
@@ -104,8 +104,6 @@ export const rentals: Words = {
     'Asigna una ruta a alguien que esté libre y pueda conducir la furgoneta.',
   'How full the drivers and vans are this week.':
     'Lo llenos que van conductores y furgonetas esta semana.',
-  'New rounds show up here by themselves.':
-    'Las nuevas rutas aparecen aquí solas.',
   'No run is planned': 'No hay ninguna ruta planificada',
   'No run was driven': 'No se ha hecho ninguna ruta',
   'Pair the trips': 'Combina los trayectos',
@@ -121,8 +119,6 @@ export const rentals: Words = {
   'The run is planned.': 'La ruta está planificada.',
   'The runs planned for delivery and pickup.':
     'Las rutas planificadas para entregas y recogidas.',
-  'The stops, the times, and what is on board.':
-    'Las paradas, los horarios y lo que va a bordo.',
   'Vehicle plate': 'Matrícula del vehículo',
   'Waiting for a run': 'Esperando una ruta',
   'All deposits you hold right now.': 'Todas las fianzas que tienes ahora.',
@@ -137,8 +133,6 @@ export const rentals: Words = {
   'How it is paid': 'Cómo se paga',
   'How much is held, and how long it usually stays.':
     'Cuánto se retiene y cuánto suele durar.',
-  'How much, how it was paid, and when it goes back.':
-    'Cuánto, cómo se pagó y cuándo se devuelve.',
   'No deposit is disputed': 'Ninguna fianza está en disputa',
   'No deposit waits': 'No hay fianzas pendientes',
   'No deposits are held': 'No hay fianzas retenidas',
@@ -166,10 +160,6 @@ export const rentals: Words = {
     'Revisión completa tras cuántos alquileres',
   'Hours free after a return': 'Horas libres tras una devolución',
   'It can be booked now.': 'Ya se puede reservar.',
-  'Its state, where it stands, and when it is free.':
-    'Su estado, dónde está y cuándo está libre.',
-  'New things to lend show up here by themselves.':
-    'Las cosas nuevas para prestar aparecen aquí solas.',
   'Nothing is being repaired': 'No hay nada en reparación',
   'Nothing is standing around': 'No hay nada parado',
   'Rentable asset': 'Artículo de alquiler',
@@ -299,8 +289,6 @@ export const rentals: Words = {
   'Swap an asset': 'Cambiar un artículo',
   'Talk to the renter two months before the end. Later, they have usually decided.':
     'Habla con el arrendatario dos meses antes del final. Más tarde suele haber decidido ya.',
-  'Term, monthly rate, and what is included.':
-    'Duración, cuota mensual y lo que incluye.',
   'We arrange the exchange and tell you the day.':
     'Organizamos el cambio y te decimos el día.',
   'What the agreements bring each month, and when they end.':
@@ -328,8 +316,6 @@ export const rentals: Words = {
   'Rental rates': 'Tarifas de alquiler',
   'Set the price for a day, and what longer costs less.':
     'Fija el precio por día y cuánto se abarata si dura más.',
-  'The prices in it, its discounts, and since when it counts.':
-    'Sus precios, sus descuentos y desde cuándo vale.',
   'The rate is ready to use.': 'La tarifa está lista para usarse.',
   'The season is noted. It counts for new bookings.':
     'La temporada queda anotada. Cuenta para las nuevas reservas.',
@@ -423,8 +409,6 @@ export const rentals: Words = {
     'Gracias. Los revisamos en un día laborable.',
   'The rules are saved.': 'Las reglas están guardadas.',
   'Trusted renters': 'Arrendatarios de confianza',
-  'What was sent in, and whether it is enough.':
-    'Qué se ha enviado y si es suficiente.',
   'Years holding the licence': 'Años con el permiso',
   'Youngest age': 'Edad mínima',
 };

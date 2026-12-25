@@ -10,6 +10,7 @@ export const catalogOps: Words = {
   'Categories to map': 'Categorías por asignar',
   'Check unmapped values after every new feed.':
     'Revisa los valores sin asignar después de cada feed nuevo.',
+  'Complete: highest first': 'Completitud: de mayor a menor',
   'Every value is mapped': 'Todos los valores están asignados',
   'Here is what comes out.': 'Esto es lo que sale.',
   'How many values are mapped.': 'Cuántos valores están asignados.',
@@ -17,7 +18,6 @@ export const catalogOps: Words = {
   'Mapping coverage': 'Cobertura de la asignación',
   'Mapping rules live': 'Reglas de asignación activas',
   'Mappings for each category.': 'Asignaciones de cada categoría.',
-  'More rules': 'Más reglas',
   'New words': 'Palabras nuevas',
   'No rule is written': 'No hay ninguna regla escrita',
   'No rule matched yet': 'Aún no ha coincidido ninguna regla',
@@ -28,20 +28,19 @@ export const catalogOps: Words = {
   'Save mapping': 'Guardar la asignación',
   'Saved. Matching values convert now.':
     'Guardado. Los valores coincidentes ya se convierten.',
+  'Size: highest first': 'Tamaño: de mayor a menor',
   'Source name': 'Nombre de origen',
   'Source value': 'Valor de origen',
-  'Source values and what they become.':
-    'Valores de origen y en qué se convierten.',
-  "Teach us what a supplier's word means.":
-    'Enséñanos qué significa una palabra de un proveedor.',
+  Successor: 'Sucesor',
   'Teach us what a supplier’s word means.':
     'Enséñanos qué significa una palabra de un proveedor.',
   'Test a mapping': 'Probar una asignación',
   'Test it': 'Probar',
+  'to finish': 'por terminar',
+  'to fix': 'por arreglar',
   'Try a sample before it changes real data.':
     'Prueba un ejemplo antes de que cambie datos reales.',
   'Valid from': 'Válido desde',
-  'We couldn’t load the rules': 'No hemos podido cargar las reglas',
   'A brand claim': 'Una reclamación de marca',
   'Allow your resellers': 'Autoriza a tus revendedores',
   'Authorising honest sellers avoids false alarms.':
@@ -57,9 +56,7 @@ export const catalogOps: Words = {
   Industry: 'Sector',
   'Items to look into': 'Elementos por investigar',
   'Link to the listing': 'Enlace al anuncio',
-  'More companies': 'Más empresas',
   'No brand is registered': 'No hay ninguna marca registrada',
-  'No companies yet': 'Aún no hay empresas',
   'No unauthorised seller': 'No hay vendedores no autorizados',
   'Protect your brand name on this market.':
     'Protege el nombre de tu marca en este mercado.',
@@ -77,7 +74,6 @@ export const catalogOps: Words = {
   'The offer stays or goes.': 'La oferta se queda o se retira.',
   'The seller has five days.': 'El vendedor tiene cinco días.',
   'Trademark number': 'Número de marca registrada',
-  'We couldn’t load the companies': 'No hemos podido cargar las empresas',
   'We couldn’t load the items': 'No hemos podido cargar los elementos',
   'Where your brand appears.': 'Dónde aparece tu marca.',
   'Who acts for them': 'Quién actúa en su nombre',
@@ -103,7 +99,6 @@ export const catalogOps: Words = {
   'How sales change after better content.':
     'Cómo cambian las ventas con un contenido mejor.',
   'Measure it': 'Medirlo',
-  'More tasks': 'Más tareas',
   'No work is open': 'No hay trabajo pendiente',
   'Nothing waits': 'No hay nada en espera',
   'Open work by kind': 'Trabajo pendiente por tipo',
@@ -133,11 +128,8 @@ export const catalogOps: Words = {
   'Identifier field': 'Campo identificador',
   'Last imports': 'Últimas importaciones',
   'Map feed fields': 'Asignar los campos del feed',
-  "Match the feed's names to product fields.":
-    'Relaciona los nombres del feed con los campos del producto.',
   'Match the feed’s names to product fields.':
     'Relaciona los nombres del feed con los campos del producto.',
-  'More sync runs': 'Más sincronizaciones',
   'Name field': 'Campo de nombre',
   'Nothing was imported': 'No se ha importado nada',
   'Nothing was rejected': 'No se ha rechazado nada',
@@ -157,8 +149,6 @@ export const catalogOps: Words = {
   'Sync runs': 'Sincronizaciones',
   'The feed is added and will run on schedule.':
     'El feed se ha añadido y se ejecutará según lo programado.',
-  'We couldn’t load the sync runs':
-    'No hemos podido cargar las sincronizaciones',
   'Which feeds are late.': 'Qué feeds van con retraso.',
   'Add many products from one file.':
     'Añade muchos productos desde un solo archivo.',
@@ -168,7 +158,6 @@ export const catalogOps: Words = {
   'Catalog batch': 'Lote del catálogo',
   'Catalog batches': 'Lotes del catálogo',
   'Catalog health': 'Estado del catálogo',
-  'Complete: highest first': 'Completitud: de mayor a menor',
   'Fix the cause': 'Corrige la causa',
   Format: 'Formato',
   'Going through review': 'En revisión',
@@ -211,7 +200,6 @@ export const catalogOps: Words = {
   'Identifier conflicts': 'Conflictos de identificadores',
   'Identifier record': 'Registro del identificador',
   'Last number': 'Último número',
-  'More items': 'Más artículos',
   'Never reuse': 'No reutilizar nunca',
   'No duplicate found': 'No se han encontrado duplicados',
   'No licence is on file': 'No consta ninguna licencia',
@@ -228,8 +216,6 @@ export const catalogOps: Words = {
   'Sell something that has no barcode.':
     'Vende algo que no tiene código de barras.',
   'The request is with our team.': 'La solicitud la tiene nuestro equipo.',
-  'We couldn’t load the certificates':
-    'No hemos podido cargar los certificados',
   'Why is there no barcode?': '¿Por qué no hay código de barras?',
   'Your range is recorded.': 'Tu rango queda registrado.',
   'Announce a successor': 'Anunciar un sucesor',
@@ -312,19 +298,14 @@ export const catalogOps: Words = {
   'Images received and their processing state.':
     'Imágenes recibidas y su estado de procesamiento.',
   'Items to photograph': 'Artículos por fotografiar',
-  'More files': 'Más archivos',
-  'No files yet': 'Aún no hay archivos',
   'No picture was rejected': 'No se ha rechazado ninguna foto',
   'Pictures that were rejected': 'Fotos rechazadas',
   'Plain background': 'Fondo liso',
   'Products without enough pictures.': 'Productos sin suficientes fotos.',
   'Remove background': 'Quitar el fondo',
   Sharp: 'Nítida',
-  'Size: highest first': 'Tamaño: de mayor a menor',
   'Stops at': 'Se detiene en',
   'The images are being updated.': 'Las imágenes se están actualizando.',
-  'The picture, its quality and where it is used.':
-    'La imagen, su calidad y dónde se usa.',
   'Trim and label pictures in one step.':
     'Recorta y etiqueta las fotos en un solo paso.',
   Upload: 'Subir',
@@ -447,8 +428,6 @@ export const catalogOps: Words = {
   'Try a rule on samples': 'Prueba una regla con ejemplos',
   'Validation rule': 'Regla de validación',
   'Validation rules': 'Reglas de validación',
-  'What it checks and how often it fails.':
-    'Qué comprueba y con qué frecuencia falla.',
   'Which rules stop the most rows.': 'Qué reglas detienen más filas.',
   'Within a range': 'Dentro de un rango',
   'Write a validation rule': 'Escribir una regla de validación',

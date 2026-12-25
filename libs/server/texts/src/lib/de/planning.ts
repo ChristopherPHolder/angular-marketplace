@@ -2,9 +2,12 @@ import { Words } from '../words';
 
 /** What the area `planning` says, in German. */
 export const planning: Words = {
+  Adoption: 'Übernahme',
   'Allocation balance': 'Ausgewogenheit der Zuteilung',
   'Another shop may have what this one lacks.':
     'Ein anderer Shop hat vielleicht, was diesem fehlt.',
+  Commitment: 'Zusage',
+  Disruption: 'Störung',
   'Equal parts': 'Gleiche Teile',
   'How many units': 'Wie viele Einheiten',
   'Item moving': 'Umzulagernder Artikel',
@@ -13,10 +16,14 @@ export const planning: Words = {
   'No store has too much': 'Kein Shop hat zu viel',
   'No store runs dry': 'Kein Shop läuft leer',
   'No transfer is due': 'Keine Umlagerung steht an',
+  'Open best case': 'Besten Fall öffnen',
+  'Open forecast headline': 'Prognose öffnen',
+  'Open latest disruption': 'Neueste Störung öffnen',
+  'Open newest arrival': 'Neuesten Eingang öffnen',
+  'Open worst case': 'Schlechtesten Fall öffnen',
   'Order the transfer': 'Umlagerung veranlassen',
   'Past sales': 'Frühere Verkäufe',
   'Plan a store allocation': 'Zuteilung an Shops planen',
-  'Quantity, place and what is on order.': 'Menge, Ort und was bestellt ist.',
   'Receiving shop': 'Empfangender Shop',
   'Send goods from a shop with too much.':
     'Senden Sie Waren aus einem Shop, der zu viel hat.',
@@ -140,8 +147,6 @@ export const planning: Words = {
   'Target adherence': 'Zieleinhaltung',
   'Target changes': 'Zieländerungen',
   'Targets by item and place.': 'Ziele nach Artikel und Ort.',
-  'The level wanted, and the level there is.':
-    'Der gewünschte und der tatsächliche Bestand.',
   'The target is set.': 'Das Ziel ist festgelegt.',
   'The targets are applied.': 'Die Ziele sind angewendet.',
   'Too much ties up money, too little loses sales. Red in either direction.':
@@ -204,8 +209,6 @@ export const planning: Words = {
   'The markdown is planned.': 'Die Abschrift ist geplant.',
   'The new prices go live on the date.':
     'Die neuen Preise gelten ab dem Datum.',
-  'Which items, by how much, and when.':
-    'Welche Artikel, um wie viel und wann.',
   'All of these': 'Alle diese',
   'Choose the older item whose history fits best.':
     'Wählen Sie den älteren Artikel mit der passendsten Historie.',
@@ -257,7 +260,6 @@ export const planning: Words = {
   'Nothing is committed': 'Nichts gebunden',
   'Open to buy': 'Offenes Einkaufsbudget',
   Overbought: 'Überkauft',
-  'Planned, committed and still open.': 'Geplant, gebunden und noch offen.',
   'Shift money to where demand has gone.':
     'Verschieben Sie Geld dorthin, wohin die Nachfrage gewandert ist.',
   'Sum to move': 'Zu verschiebende Summe',
@@ -387,10 +389,8 @@ export const planning: Words = {
   'Let the forecast suggest what to buy.':
     'Lassen Sie die Prognose vorschlagen, was zu kaufen ist.',
   'Make a proposal': 'Vorschlag erstellen',
-  'More purchase orders': 'Weitere Einkaufsbestellungen',
   'Needed at the latest': 'Spätestens benötigt',
   'Next delivery expected': 'Nächste erwartete Lieferung',
-  'No purchase orders yet': 'Noch keine Einkaufsbestellungen',
   'Nothing was ordered': 'Nichts wurde bestellt',
   'Order value by state': 'Bestellwert nach Status',
   'Orders planned and on the way.':

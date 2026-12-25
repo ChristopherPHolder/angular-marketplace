@@ -3,16 +3,20 @@ import { Words } from '../words';
 /** What the area `warehouse` says, in German. */
 export const warehouse: Words = {
   'Bike Courier': 'Fahrradkurier',
+  'Column on the plan: highest first': 'Spalte im Plan: höchste zuerst',
   'Count the parcels together with the driver.':
     'Zählen Sie die Pakete zusammen mit dem Fahrer.',
   'Driver’s name': 'Name des Fahrers',
   'Hand over to a carrier': 'An Versanddienst übergeben',
   'Handed over. Buyers can follow their parcels now.':
     'Übergeben. Käufer können ihre Pakete jetzt verfolgen.',
+  'Holds: highest first': 'Fasst: höchste zuerst',
+  'In it: highest first': 'Belegt: höchste zuerst',
   'Loading dock': 'Laderampe',
   'Next pickups': 'Nächste Abholungen',
   'Nothing is waiting for a carrier': 'Nichts wartet auf einen Versanddienst',
   'Our own van': 'Unser eigener Lieferwagen',
+  'Row on the plan: highest first': 'Reihe im Plan: höchste zuerst',
   'Signed by the driver': 'Vom Fahrer unterschrieben',
   'Swift Parcel': 'Swift Parcel',
   'What stands ready, which carrier comes next, and what is late.':
@@ -24,8 +28,6 @@ export const warehouse: Words = {
   'Keep it cool': 'Kühl lagern',
   'Make room': 'Platz schaffen',
   'Move goods': 'Ware umlagern',
-  'New stock movements show up here by themselves.':
-    'Neue Lagerbewegungen erscheinen hier von selbst.',
   'Noted. The stock shows the new place.':
     'Notiert. Der Bestand zeigt den neuen Platz.',
   'Restock the shop': 'Laden nachfüllen',
@@ -49,8 +51,6 @@ export const warehouse: Words = {
   'Paid and waiting for a box.': 'Bezahlt und wartet auf einen Karton.',
   'Everything is picked': 'Alles ist kommissioniert',
   'Finish the list': 'Liste abschließen',
-  'New tasks show up here by themselves.':
-    'Neue Aufgaben erscheinen hier von selbst.',
   'Number of the list': 'Nummer der Liste',
   'Pick a list': 'Liste kommissionieren',
   'Pick lists': 'Picklisten',
@@ -64,30 +64,20 @@ export const warehouse: Words = {
     'Was noch geholt werden muss, das Dringendste zuerst.',
   'What was missing': 'Was fehlte',
   'Your box or trolley': 'Ihre Kiste oder Ihr Wagen',
-  'Column on the plan: highest first': 'Spalte im Plan: höchste zuerst',
   'Every shelf, bay and locked cabinet, and how full it is.':
     'Jedes Regal, Fach und jeder verschlossene Schrank und wie voll er ist.',
   'Free in this place': 'Frei an diesem Platz',
   'Free space': 'Freier Platz',
   'Full places come first. A blocked place keeps its goods, but takes nothing new.':
     'Volle Plätze stehen zuerst. Ein gesperrter Platz behält seine Ware, nimmt aber nichts Neues auf.',
-  'Holds: highest first': 'Fasst: höchste zuerst',
-  'In it: highest first': 'Belegt: höchste zuerst',
   'It is getting tight': 'Es wird eng',
-  'More storage places': 'Weitere Lagerplätze',
-  'New storage places show up here by themselves.':
-    'Neue Lagerplätze erscheinen hier von selbst.',
   'No storage places are set up yet': 'Noch keine Lagerplätze eingerichtet',
-  'No storage places yet': 'Noch keine Lagerplätze',
   'Reading the plan': 'Den Plan lesen',
-  'Row on the plan: highest first': 'Reihe im Plan: höchste zuerst',
   'There is plenty of room': 'Es ist viel Platz',
   'There is room for some more': 'Es passt noch etwas hinein',
   'Warehouse plan': 'Lagerplan',
   'We couldn’t load the storage places':
     'Die Lagerplätze konnten nicht geladen werden',
-  'What lies here, how much room is left, and what to watch out for.':
-    'Was hier liegt, wie viel Platz bleibt und worauf zu achten ist.',
   'Zone by zone, where there is room and where it is getting tight.':
     'Zone für Zone: wo Platz ist und wo es eng wird.',
   'All fine': 'Alles in Ordnung',
@@ -96,8 +86,6 @@ export const warehouse: Words = {
   'Count what arrived before you sign for it.':
     'Zählen Sie das Eingetroffene, bevor Sie dafür unterschreiben.',
   'Expected deliveries': 'Erwartete Lieferungen',
-  'New purchase orders show up here by themselves.':
-    'Neue Einkaufsbestellungen erscheinen hier von selbst.',
   'No deliveries are expected': 'Keine Lieferungen erwartet',
   'Number on the delivery note': 'Nummer auf dem Lieferschein',
   'Parcels counted': 'Gezählte Pakete',
@@ -140,8 +128,6 @@ export const warehouse: Words = {
   'Finish the check': 'Prüfung abschließen',
   'Look at it before you decide where it goes.':
     'Sehen Sie es an, bevor Sie entscheiden, wohin es kommt.',
-  'New claims show up here by themselves.':
-    'Neue Fälle erscheinen hier von selbst.',
   'Returned parcels': 'Zurückgesendete Pakete',
   'Returns to check': 'Zu prüfende Retouren',
   'What buyers sent back, waiting to be opened.':
@@ -158,8 +144,6 @@ export const warehouse: Words = {
   'Only for what you have counted yourself.':
     'Nur für das, was Sie selbst gezählt haben.',
   'The count': 'Die Zählung',
-  'Where it lies, how many are free, and when it was last counted.':
-    'Wo es liegt, wie viele frei sind und wann zuletzt gezählt wurde.',
   'Anything unusual': 'Etwas Ungewöhnliches',
   'Count a place': 'Platz zählen',
   'Count differences': 'Zählabweichungen',

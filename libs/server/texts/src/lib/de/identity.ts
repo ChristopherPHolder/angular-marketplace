@@ -2,25 +2,40 @@ import { Words } from '../words';
 
 /** What the area `identity` says, in German. */
 export const identity: Words = {
+  '12 June': '12. Juni',
+  '30 March': '30. März',
+  '9 January': '9. Januar',
   'Access request': 'Zugriffsanfrage',
   'Access requests': 'Zugriffsanfragen',
   'Approve access': 'Zugriff genehmigen',
   'Approve for less time': 'Für kürzere Zeit genehmigen',
   'Ask for access': 'Zugriff anfragen',
+  Behaviour: 'Verhalten',
+  'being made': 'wird erstellt',
+  'Changed: highest first': 'Geändert: höchste zuerst',
   'Ends on': 'Endet am',
   'Expiring grants': 'Ablaufende Berechtigungen',
+  'Failed: highest first': 'Fehlgeschlagen: höchste zuerst',
   'Grant the least that does the job.':
     'Gewähren Sie so wenig, wie die Aufgabe erfordert.',
   'How long people wait for access.': 'Wie lange Menschen auf Zugriff warten.',
+  Lima: 'Lima',
   'Needed until': 'Benötigt bis',
   'No grant ends soon': 'Keine Berechtigung läuft bald ab',
+  OpenID: 'OpenID',
+  'Pair of duties': 'Aufgabenpaar',
+  'Read: highest first': 'Gelesen: höchste zuerst',
   'Request number': 'Anfragenummer',
   'Request turnaround': 'Bearbeitungsdauer der Anfragen',
   'Requests waiting and decided.': 'Wartende und entschiedene Anfragen.',
+  Reykjavík: 'Reykjavík',
   'Role or system': 'Rolle oder System',
   'Roles you can ask for': 'Rollen, die Sie anfragen können',
+  'Rows: highest first': 'Zeilen: höchste zuerst',
+  SAML: 'SAML',
   'Say what you need and for how long.':
     'Sagen Sie, was Sie brauchen und wie lange.',
+  Singapore: 'Singapur',
   'The decision is recorded and the person is told.':
     'Die Entscheidung wird vermerkt und die Person informiert.',
   'There are no roles': 'Es gibt keine Rollen',
@@ -35,8 +50,6 @@ export const identity: Words = {
     'Verantwortliche bitten, jedes Recht zu bestätigen oder zu entfernen.',
   'Certification progress': 'Stand der Zertifizierung',
   'Due by': 'Fällig bis',
-  'More reports': 'Weitere Berichte',
-  'No reports yet': 'Noch keine Berichte',
   'No review is overdue': 'Keine Prüfung ist überfällig',
   'No review is running': 'Keine Prüfung läuft',
   'No risky grant': 'Keine riskante Berechtigung',
@@ -51,7 +64,6 @@ export const identity: Words = {
   'Revoke in a review': 'In einer Prüfung entziehen',
   'Risky grants': 'Riskante Berechtigungen',
   'Role to remove': 'Zu entfernende Rolle',
-  'Rows: highest first': 'Zeilen: höchste zuerst',
   Scope: 'Umfang',
   'Start an access review': 'Zugriffsprüfung starten',
   'Start the review': 'Prüfung starten',
@@ -59,7 +71,6 @@ export const identity: Words = {
     'Entfernen Sie, was niemand begründen kann.',
   'The right is removed and logged.':
     'Das Recht wird entfernt und protokolliert.',
-  'We couldn’t load the reports': 'Wir konnten die Berichte nicht laden',
   'Who has reviewed and who is late.': 'Wer geprüft hat und wer im Verzug ist.',
   'Activity overview': 'Aktivitätsübersicht',
   'After hours': 'Außerhalb der Arbeitszeit',
@@ -93,8 +104,6 @@ export const identity: Words = {
   'Set a retention period': 'Aufbewahrungsfrist festlegen',
   'The export is being built. We tell you when it is ready.':
     'Der Export wird erstellt. Wir sagen Ihnen Bescheid, wenn er fertig ist.',
-  "A lost phone shouldn't lock anyone out for good.":
-    'Ein verlorenes Telefon sollte niemanden dauerhaft aussperren.',
   'A lost phone shouldn’t lock anyone out for good.':
     'Ein verlorenes Telefon sollte niemanden dauerhaft aussperren.',
   Attempts: 'Versuche',
@@ -190,7 +199,6 @@ export const identity: Words = {
   'Accounts the directory knows, and orphans.':
     'Konten, die das Verzeichnis kennt, und verwaiste.',
   'Apply to existing members': 'Auf bestehende Mitglieder anwenden',
-  'Changed: highest first': 'Geändert: höchste zuerst',
   'Create missing accounts': 'Fehlende Konten anlegen',
   'Decide access by team, not one by one.':
     'Regeln Sie Zugriffe nach Team, nicht einzeln.',
@@ -199,7 +207,6 @@ export const identity: Words = {
   'Disable accounts removed there': 'Dort entfernte Konten deaktivieren',
   'Each exchange with a directory.': 'Jeder Austausch mit einem Verzeichnis.',
   'Every account has an owner': 'Jedes Konto hat einen Verantwortlichen',
-  'Failed: highest first': 'Fehlgeschlagen: höchste zuerst',
   'Last syncs': 'Letzte Synchronisierungen',
   'Map a group to a role': 'Gruppe einer Rolle zuordnen',
   'Map it': 'Zuordnen',
@@ -207,7 +214,6 @@ export const identity: Words = {
   'Members of the group get the role at the next run.':
     'Mitglieder der Gruppe erhalten die Rolle beim nächsten Lauf.',
   'No change is pending': 'Keine Änderung steht aus',
-  'No sync runs yet': 'Noch keine Synchronisierungsläufe',
   'Nothing has synced': 'Nichts wurde synchronisiert',
   'Orphan accounts': 'Verwaiste Konten',
   'Pending changes': 'Ausstehende Änderungen',
@@ -216,7 +222,6 @@ export const identity: Words = {
   'Provisioning coverage': 'Abdeckung der Bereitstellung',
   'Provisioning run': 'Bereitstellungslauf',
   'Provisioning runs': 'Bereitstellungsläufe',
-  'Read: highest first': 'Gelesen: höchste zuerst',
   'Save provisioning': 'Bereitstellung speichern',
   'Set up provisioning': 'Bereitstellung einrichten',
   'A record of who did what.': 'Eine Aufzeichnung, wer was getan hat.',
@@ -318,8 +323,6 @@ export const identity: Words = {
   'The rule is saved and checked against everyone.':
     'Die Regel ist gespeichert und wird gegen alle geprüft.',
   'Top conflicts': 'Häufigste Konflikte',
-  'What conflicts, why and who has both.':
-    'Was sich widerspricht, warum und wer beides hat.',
   'Who orders should not also approve.':
     'Wer bestellt, sollte nicht auch genehmigen.',
   'Write and publish rules': 'Regeln verfassen und veröffentlichen',
@@ -333,14 +336,10 @@ export const identity: Words = {
   'Key name': 'Schlüsselname',
   'Keys used by programs.': 'Schlüssel, die von Programmen genutzt werden.',
   'Machine access': 'Maschinenzugriff',
-  'New aPI keys show up here by themselves.':
-    'Neue API-Schlüssel erscheinen hier von selbst.',
   'No key was used': 'Kein Schlüssel wurde genutzt',
   'No secret is old': 'Kein Geheimnis ist alt',
   'Old secret valid for how many hours':
     'Wie viele Stunden das alte Geheimnis gültig bleibt',
-  'Owner, scopes and last use of one key.':
-    'Verantwortlicher, Geltungsbereiche und letzte Nutzung eines Schlüssels.',
   'Rotate a secret': 'Geheimnis rotieren',
   'Rotate it': 'Rotieren',
   'Secrets ageing': 'Alternde Geheimnisse',
@@ -352,7 +351,6 @@ export const identity: Words = {
     'Das neue Geheimnis ist aktiv. Das alte funktioniert noch eine Weile.',
   'Unowned accounts': 'Konten ohne Verantwortlichen',
   'Used lately': 'Kürzlich genutzt',
-  'We couldn’t load the api keys': 'Wir konnten die API-Schlüssel nicht laden',
   'What machines may do and how much they use it.':
     'Was Maschinen dürfen und wie viel sie es nutzen.',
   'Who gets the new secret': 'Wer das neue Geheimnis erhält',
@@ -409,8 +407,6 @@ export const identity: Words = {
   'Provider name': 'Name des Anbieters',
   'Require it for everyone there': 'Für alle dort verpflichtend machen',
   'Save the claims': 'Attribute speichern',
-  'Settings and recent failures of one provider.':
-    'Einstellungen und letzte Fehler eines Anbieters.',
   'Sign-ins through a provider': 'Anmeldungen über einen Anbieter',
   'Sign-ins with a password': 'Anmeldungen mit Passwort',
   'Sign-on success': 'Erfolgreiche Anmeldungen',

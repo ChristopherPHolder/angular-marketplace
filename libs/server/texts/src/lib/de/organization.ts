@@ -18,6 +18,7 @@ export const organization: Words = {
   'No manager is assigned yet': 'Noch kein Betreuer zugewiesen',
   'One thread': 'Ein Thema',
   'Open conversations': 'Offene Unterhaltungen',
+  'Open the bill': 'Rechnung öffnen',
   'Recent conversations and open points with your account team.':
     'Letzte Unterhaltungen und offene Punkte mit Ihrem Kontoteam.',
   'Relationship overview': 'Beziehungsübersicht',
@@ -25,6 +26,7 @@ export const organization: Words = {
   'Send the message': 'Nachricht senden',
   'Sent. The team answers within a working day.':
     'Gesendet. Das Team antwortet innerhalb eines Werktags.',
+  'Signatures needed: highest first': 'Nötige Unterschriften: höchste zuerst',
   'Tell us whom to reach for what.': 'Sagen Sie uns, wen wir wofür erreichen.',
   'The contact is added.': 'Der Kontakt wurde hinzugefügt.',
   'Then the service desk': 'Dann der Service Desk',
@@ -71,10 +73,6 @@ export const organization: Words = {
   'Every rule, what it covers and who approves.':
     'Jede Regel, was sie abdeckt und wer genehmigt.',
   'Large amounts': 'Große Beträge',
-  'More approval rules': 'Weitere Genehmigungsregeln',
-  'New approval rules show up here by themselves.':
-    'Neue Genehmigungsregeln erscheinen hier von selbst.',
-  'No approval rules yet': 'Noch keine Genehmigungsregeln',
   'No rule is slow': 'Keine Regel ist langsam',
   'No rule waits': 'Keine Regel wartet',
   'Paused and draft rules': 'Pausierte Regeln und Entwürfe',
@@ -83,11 +81,8 @@ export const organization: Words = {
   'Say when somebody has to agree, and who.':
     'Sagen Sie, wann jemand zustimmen muss und wer.',
   'Short paths': 'Kurze Wege',
-  'Signatures needed: highest first': 'Nötige Unterschriften: höchste zuerst',
   'Test an approval rule': 'Genehmigungsregel testen',
   'The buyer decides alone.': 'Der Käufer entscheidet allein.',
-  'The conditions, the steps and the approvers.':
-    'Die Bedingungen, die Schritte und die Genehmiger.',
   'The people a request passes on its way.':
     'Die Personen, die eine Anfrage unterwegs durchläuft.',
   'The rule applies to new requests.': 'Die Regel gilt für neue Anfragen.',
@@ -97,8 +92,6 @@ export const organization: Words = {
     'Probieren Sie einen erfundenen Einkauf aus, bevor echte von der Regel abhängen.',
   'Two approvals are usually enough for everyday spend.':
     'Zwei Genehmigungen reichen für Alltagsausgaben meist aus.',
-  'We couldn’t load the approval rules':
-    'Die Genehmigungsregeln konnten nicht geladen werden',
   'Who approves what': 'Wer was genehmigt',
   'Write an approval rule': 'Genehmigungsregel schreiben',
   'Avoid two approvers of one team being away without cover.':
@@ -339,8 +332,6 @@ export const organization: Words = {
   'Set a spending limit': 'Ausgabenlimit festlegen',
   'Set the limit': 'Limit festlegen',
   'Spending limits': 'Ausgabenlimits',
-  'The amount, the period and the spending so far.':
-    'Der Betrag, der Zeitraum und die bisherigen Ausgaben.',
   'The limit is in place.': 'Das Limit ist eingerichtet.',
   'You have no limit set': 'Für Sie ist kein Limit festgelegt',
   'Your limit left': 'Ihr Restlimit',
@@ -407,8 +398,6 @@ export const organization: Words = {
   'Upload a certificate': 'Zertifikat hochladen',
   'Uploaded. We check it within two days.':
     'Hochgeladen. Wir prüfen es innerhalb von zwei Tagen.',
-  'What it covers and whether it was accepted.':
-    'Was es abdeckt und ob es akzeptiert wurde.',
   'Add a business unit': 'Geschäftseinheit hinzufügen',
   'Add the unit': 'Einheit hinzufügen',
   'Belongs under': 'Gehört zu',

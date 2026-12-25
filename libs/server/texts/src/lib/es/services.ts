@@ -33,6 +33,8 @@ export const services: Words = {
   'A visit or a video call': 'Una visita o una videollamada',
   'A week': 'Una semana',
   'A weekend': 'Un fin de semana',
+  'All-round cover': 'Seguro a todo riesgo',
+  'Basics cover': 'Seguro básico',
   'For a year': 'Por un año',
   'About what does it cost?': '¿Cuánto cuesta más o menos?',
   'Accidents that were your own fault': 'Accidentes por culpa propia',
@@ -46,7 +48,6 @@ export const services: Words = {
     'Después no quedaría casi nada. Un banco probablemente dirá que no.',
   'All my services': 'Todos mis servicios',
   'All-round': 'Completo',
-  'All-round cover': 'Seguro a todo riesgo',
   'Also for people who work for themselves': 'También para autónomos',
   'An example with made-up banks, not an offer.':
     'Un ejemplo con bancos inventados, no una oferta.',
@@ -74,7 +75,6 @@ export const services: Words = {
   'Ask the bank for this': 'Pedírselo al banco',
   'Back to the listing': 'Volver al anuncio',
   Basics: 'Básico',
-  'Basics cover': 'Seguro básico',
   'Before the driver comes': 'Antes de que llegue el conductor',
   'Before we send it': 'Antes de enviarlo',
   'Before you pay for something large': 'Antes de pagar algo grande',
@@ -220,7 +220,6 @@ export const services: Words = {
   'Let us do it': 'Déjalo en nuestras manos',
   'Little now, a lot at the end': 'Poco ahora, mucho al final',
   'Loading and unloading': 'Carga y descarga',
-  'Loan over {months} months': 'Préstamo a {months} meses',
   'Look at it together when it goes and when it comes back, and both of you know where you stand.':
     'Miradlo juntos al entregarlo y al devolverlo, y los dos sabréis a qué ateneros.',
   'Marked at the start': 'Anotado al principio',
@@ -325,7 +324,6 @@ export const services: Words = {
   'See what each cover includes, and what it costs':
     'Mira qué incluye cada seguro y cuánto cuesta',
   'See what is covered': 'Ver qué está cubierto',
-  'See what you asked for': 'Ver lo que ha pedido',
   'See when it comes': 'Ver cuándo llega',
   'Sell it here': 'Venderlo aquí',
   'Send it to the bank': 'Enviarlo al banco',
@@ -368,8 +366,6 @@ export const services: Words = {
   'That day hasn’t come yet': 'Ese día aún no ha llegado',
   'The address it goes to': 'La dirección de destino',
   'The bank has an answer for you.': 'El banco tiene una respuesta para ti.',
-  'The bank has it. You hear from them within two days.':
-    'El banco ya lo tiene. Le responderán en dos días.',
   'The bank looks at your last three payslips before it pays.':
     'El banco mira tus tres últimas nóminas antes de pagar.',
   'The bank may check what I wrote':
@@ -498,7 +494,6 @@ export const services: Words = {
   'What it costs': 'Lo que cuesta',
   'What it costs a month, who lends the money, and every payment until it is yours.':
     'Lo que cuesta al mes, quién presta el dinero y cada pago hasta que sea suyo.',
-  'What it costs on top': 'Lo que cuesta de más',
   'What it costs to borrow it': 'Cuánto cuesta pedirlo prestado',
   'What it costs, what is covered, and who pays when something happens.':
     'Cuánto cuesta, qué está cubierto y quién paga cuando pasa algo.',
@@ -593,7 +588,6 @@ export const services: Words = {
   'You pay yourself each time': 'De eso pagas tú cada vez',
   'You pick it up': 'Lo recoges',
   'You probably get': 'Probablemente recibes',
-  'You said no to this one.': 'Rechazaste esta oferta.',
   'You said yes. {provider} takes it from here.':
     'Has aceptado. {provider} se encarga a partir de ahora.',
   'Your address': 'Tu dirección',
@@ -621,8 +615,6 @@ export const services: Words = {
   '{provider} has your question. The answer appears here.':
     '{provider} tiene tu consulta. La respuesta aparecerá aquí.',
   '{total} a year': '{total} al año',
-  '{total} now, paid back in {months} payments of {monthly}. That is {extra} on top.':
-    '{total} ahora, devueltos en {months} pagos de {monthly}. Son {extra} de más.',
   'Affordable price': 'Precio asequible',
   'Borrowing for money.': 'Pedir dinero prestado.',
   'Covering what somebody buys.': 'Proteger lo que alguien compra.',

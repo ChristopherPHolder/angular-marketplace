@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What only `automation` says, in German. */
 export const automation: Words = {
+  'Answers: highest first': 'Antworten: höchste zuerst',
   'Approval chain': 'Freigabekette',
   'Data flow': 'Datenfluss',
   'Decision table': 'Entscheidungstabelle',
@@ -9,9 +10,17 @@ export const automation: Words = {
     'Er kann 1- bis 1.000-mal pro Stunde laufen',
   'It can’t save less than nothing':
     'Weniger als nichts kann er nicht einsparen',
+  'Minutes one run saves: highest first':
+    'Gesparte Minuten pro Lauf: höchste zuerst',
+  'Most runs in an hour: highest first':
+    'Meiste Läufe pro Stunde: höchste zuerst',
   'Publish it before you switch it on':
     'Veröffentlichen Sie ihn, bevor Sie ihn einschalten',
   'Runs so far': 'Bisherige Läufe',
+  'Runs so far: highest first': 'Bisherige Läufe: höchste zuerst',
+  'Takes: highest first': 'Dauer: höchste zuerst',
+  'Things: highest first': 'Elemente: höchste zuerst',
+  'Version: highest first': 'Version: höchste zuerst',
   Workflow: 'Ablauf',
   'hours saved so far': 'Stunden bisher gespart',
   '{count} steps so far': '{count} Schritte bisher',
@@ -365,16 +374,7 @@ export const automation: Words = {
   'Choose who decides here': 'Wählen Sie, wer hier entscheidet',
   'First to decide': 'Entscheidet zuerst',
   'From which amount': 'Ab welchem Betrag',
-  'Minutes one run saves: highest first':
-    'Gesparte Minuten pro Lauf: höchste zuerst',
-  'Most runs in an hour: highest first':
-    'Meiste Läufe pro Stunde: höchste zuerst',
   'My approvals': 'Meine Freigaben',
-  'New workflows show up here by themselves.':
-    'Neue Workflows erscheinen hier von selbst.',
-  'No tasks yet': 'Noch keine Aufgaben',
-  'No workflows yet': 'Noch keine Workflows',
-  'Runs so far: highest first': 'Bisherige Läufe: höchste zuerst',
   'Save the chain': 'Kette speichern',
   'Say who decides, and what happens when nobody answers.':
     'Legen Sie fest, wer entscheidet und was passiert, wenn niemand antwortet.',
@@ -385,10 +385,7 @@ export const automation: Words = {
     'Die Kette ist gespeichert. Sie gilt ab der nächsten Anfrage.',
   'This level never really stops anything':
     'Diese Stufe hält nie wirklich etwas auf',
-  'Version: highest first': 'Version: höchste zuerst',
   'We couldn’t load the tasks': 'Die Aufgaben konnten nicht geladen werden',
-  'We couldn’t load the workflows':
-    'Die Workflows konnten nicht geladen werden',
   'Went well': 'Gut gelaufen',
   'What needs a yes?': 'Was braucht ein Ja?',
   'What waits for your yes, the most urgent first.':
@@ -397,7 +394,6 @@ export const automation: Words = {
     'Wenn diese Person etwas anfragt, wird es abgelehnt. Fügen Sie eine zweite hinzu',
   'Which things need a yes, and from whom.':
     'Welche Dinge ein Ja brauchen und von wem.',
-  'Answers: highest first': 'Antworten: höchste zuerst',
   Connect: 'Verbinden',
   'Connect an account': 'Konto verbinden',
   'Connect it': 'Jetzt verbinden',
@@ -406,18 +402,10 @@ export const automation: Words = {
   Connectors: 'Konnektoren',
   'It is connected. The first run starts now.':
     'Es ist verbunden. Der erste Lauf startet jetzt.',
-  'More connected sources': 'Weitere verbundene Quellen',
-  'No connected sources yet': 'Noch keine verbundenen Quellen',
   'Nothing is connected': 'Nichts ist verbunden',
   'Say which system, where it is, and how often to ask.':
     'Geben Sie an, welches System, wo es ist und wie oft abgefragt wird.',
   'Switch off': 'Ausschalten',
-  'Takes: highest first': 'Dauer: höchste zuerst',
-  'Things: highest first': 'Elemente: höchste zuerst',
-  'We couldn’t load the connected sources':
-    'Die verbundenen Quellen konnten nicht geladen werden',
-  'What it brings in, when it last ran and what went wrong.':
-    'Was sie liefert, wann sie zuletzt lief und was schiefging.',
   'Which systems are connected, and whether they answer.':
     'Welche Systeme verbunden sind und ob sie antworten.',
   'Data flow editor': 'Datenfluss-Editor',
@@ -521,7 +509,6 @@ export const automation: Words = {
   'Good starting points, for the jobs that come up every week.':
     'Gute Ausgangspunkte für die Aufgaben, die jede Woche anfallen.',
   'Minutes one run saves': 'Gesparte Minuten pro Lauf',
-  'More workflows': 'Weitere Workflows',
   'Most runs in an hour': 'Meiste Läufe pro Stunde',
   'Starts with': 'Beginnt mit',
   'Workflow template': 'Workflow-Vorlage',

@@ -6,25 +6,20 @@ export const learning: Words = {
   'All courses': 'Todos los cursos',
   'Course page': 'Página del curso',
   'Learners: highest first': 'Alumnos: de mayor a menor',
-  'More courses': 'Más cursos',
-  'No course is offered': 'No se ofrece ningún curso',
-  'No courses yet': 'Aún no hay cursos',
-  'Short courses, from the first sale to the tax return.':
-    'Cursos breves, desde la primera venta hasta la declaración de impuestos.',
-  'We couldn’t load the courses': 'No hemos podido cargar los cursos',
-  'Certificate check': 'Verificación de certificados',
   'Lessons done: highest first': 'Lecciones completadas: de mayor a menor',
   'Lessons: highest first': 'Lecciones: de mayor a menor',
+  'No course is offered': 'No se ofrece ningún curso',
+  'Open a course for you': 'Abrir un curso para ti',
+  'Open practice today': 'Abrir la práctica de hoy',
+  'Short courses, from the first sale to the tax return.':
+    'Cursos breves, desde la primera venta hasta la declaración de impuestos.',
+  'Certificate check': 'Verificación de certificados',
   'My certificates': 'Mis certificados',
-  'New progress in courses show up here by themselves.':
-    'Los nuevos avances en cursos aparecen aquí solos.',
-  'No progress in courses yet': 'Aún no hay progreso en cursos',
   'Number on the certificate': 'Número del certificado',
   'Time spent: highest first': 'Tiempo dedicado: de mayor a menor',
+  'to go': 'por hacer',
   'Type the number on a certificate to see that it is real.':
     'Escribe el número de un certificado para ver si es auténtico.',
-  'We couldn’t load the progress in courses':
-    'No hemos podido cargar el progreso en los cursos',
   'We looked it up. The answer is below.':
     'Lo hemos consultado. La respuesta está abajo.',
   'What you passed, and when.': 'Lo que has aprobado, y cuándo.',
@@ -62,7 +57,6 @@ export const learning: Words = {
   'It depends': 'Depende',
   'It is handed in. You get the result in a moment.':
     'Se ha entregado. Recibirás el resultado en un momento.',
-  'More progress in courses': 'Más progreso en cursos',
   'Part one': 'Parte uno',
   'Part two': 'Parte dos',
   'Seven days': 'Siete días',
@@ -73,8 +67,6 @@ export const learning: Words = {
   'What do you do when a parcel is lost?':
     '¿Qué haces cuando se pierde un paquete?',
   'Who pays the parcel back?': '¿Quién paga el envío de devolución?',
-  'Your score, what it takes to pass, and what comes next.':
-    'Tu puntuación, lo necesario para aprobar y lo que viene después.',
   'A few questions on the lesson. Wrong answers don’t count against you.':
     'Unas preguntas sobre la lección. Las respuestas erróneas no te restan.',
   'A price': 'Un precio',
@@ -85,14 +77,10 @@ export const learning: Words = {
   'Practice today': 'Practica hoy',
   'What comes first when you sell something?':
     '¿Qué es lo primero cuando vendes algo?',
-  'What you got right, and what to read again.':
-    'Lo que acertaste y lo que conviene releer.',
   'Your answers are checked. The result is below.':
     'Se comprueban tus respuestas. El resultado está abajo.',
   'Assign a course': 'Asignar un curso',
   'Group or person': 'Grupo o persona',
-  'How far everybody is, and who is late.':
-    'Por dónde va cada uno y quién va con retraso.',
   'It is assigned. They get a message with the date.':
     'Está asignado. Recibirán un mensaje con la fecha.',
   'Learning group': 'Grupo de aprendizaje',

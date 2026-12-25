@@ -8,17 +8,22 @@ export const projects: Words = {
     'Ein Ort, an dem ein Team seine Arbeit ordnet.',
   'Blocked cards': 'Blockierte Karten',
   'Board name': 'Name des Boards',
+  'Break: highest first': 'Aufschlüsselung: höchste zuerst',
   'Cap how much is started, so more gets finished.':
     'Begrenzen Sie das Angefangene, damit mehr fertig wird.',
   Cards: 'Karten',
   'Cards by state': 'Karten nach Status',
   'Create a board': 'Board erstellen',
   'Create the board': 'Das Board erstellen',
+  'Done: highest first': 'Erledigt: höchste zuerst',
   'Every board and its open tasks.': 'Jedes Board und seine offenen Aufgaben.',
   'Flow overview': 'Flussübersicht',
+  Forecast: 'Prognose',
   'How tasks move, and where they stick.':
     'Wie Aufgaben wandern und wo sie hängen.',
+  Mitigation: 'Gegenmaßnahmen',
   'Nobody is working on anything': 'Niemand arbeitet an etwas',
+  'Open a project to copy': 'Projekt als Vorlage öffnen',
   'Save the limits': 'Limits speichern',
   'Set work limits': 'Arbeitslimits festlegen',
   'Simple three': 'Einfache Dreiteilung',
@@ -55,7 +60,6 @@ export const projects: Words = {
     'Zehn winzige Änderungen verschieben einen Termin so sicher wie eine große.',
   'The decision is recorded.': 'Die Entscheidung ist festgehalten.',
   'Waiting for a decision': 'Wartet auf Entscheidung',
-  'We couldn’t load the projects': 'Die Projekte konnten nicht geladen werden',
   'What approved changes have added up to.':
     'Was die genehmigten Änderungen zusammen ausmachen.',
   'What should change?': 'Was soll sich ändern?',
@@ -70,16 +74,11 @@ export const projects: Words = {
   'Archive them': 'Archivieren',
   'Clear finished work out of the daily view.':
     'Räumen Sie Erledigtes aus der Tagesansicht.',
-  'Done: highest first': 'Erledigt: höchste zuerst',
   'Every project is on course': 'Jedes Projekt liegt im Plan',
   'Keep their tasks readable': 'Aufgaben lesbar halten',
-  'More projects': 'Weitere Projekte',
   'My projects': 'Meine Projekte',
   'Name it, give it a goal and an owner.':
     'Geben Sie ihm Namen, Ziel und eine verantwortliche Person.',
-  'New projects show up here by themselves.':
-    'Neue Projekte erscheinen hier von selbst.',
-  'No projects yet': 'Noch keine Projekte',
   'Project names': 'Projektnamen',
   'Project page': 'Projektseite',
   'Project portfolio': 'Projektportfolio',
@@ -101,8 +100,6 @@ export const projects: Words = {
     'Erkenntnisse aus abgeschlossenen und laufenden Projekten.',
   'Lessons learned': 'Gelernte Lektionen',
   'Lessons to review': 'Zu prüfende Erkenntnisse',
-  'New articles show up here by themselves.':
-    'Neue Artikel erscheinen hier von selbst.',
   'No lessons were written': 'Keine Erkenntnisse festgehalten',
   'Nothing was learned yet': 'Noch nichts gelernt',
   'Propose an improvement': 'Verbesserung vorschlagen',
@@ -177,8 +174,6 @@ export const projects: Words = {
   'Upcoming milestones, soonest first.':
     'Anstehende Meilensteine, die nächsten zuerst.',
   'What caused the change?': 'Was hat die Änderung verursacht?',
-  'What has to be true by then, and how far along it is.':
-    'Was bis dahin erfüllt sein muss und wie weit es ist.',
   'Budget title': 'Titel des Budgets',
   'Budgets closed': 'Abgeschlossene Budgets',
   'Budgets to watch': 'Budgets im Blick',
@@ -193,7 +188,6 @@ export const projects: Words = {
     'Halb verbraucht nach einem Drittel der Zeit: Das gehört diese Woche besprochen, nicht nächsten Monat.',
   'How fast the money goes, against the time passed.':
     'Wie schnell das Geld fließt, gemessen an der verstrichenen Zeit.',
-  'Planned, spent and still to come.': 'Geplant, ausgegeben und noch offen.',
   'Project budget': 'Projektbudget',
   'Project budgets': 'Projektbudgets',
   'Reforecast a project': 'Projektprognose anpassen',
@@ -273,8 +267,6 @@ export const projects: Words = {
   'Plan four days of five. The fifth goes on questions and surprises.':
     'Planen Sie vier von fünf Tagen ein. Der fünfte geht für Fragen und Überraschungen drauf.',
   'Request a skill': 'Kompetenz anfragen',
-  "Reserve somebody's time for a project.":
-    'Reservieren Sie die Zeit einer Person für ein Projekt.',
   'Reserve somebody’s time for a project.':
     'Reservieren Sie die Zeit einer Person für ein Projekt.',
   'Skill needed': 'Benötigte Kompetenz',
@@ -340,7 +332,6 @@ export const projects: Words = {
   'Whether projects from templates finish better.':
     'Ob Projekte aus Vorlagen besser abschließen.',
   'Approve project hours': 'Projektstunden freigeben',
-  'Break: highest first': 'Aufschlüsselung: höchste zuerst',
   'Check a week of entries before it is billed.':
     'Prüfen Sie eine Woche an Einträgen, bevor sie abgerechnet wird.',
   'Entries by person and project.': 'Einträge nach Person und Projekt.',
@@ -351,8 +342,6 @@ export const projects: Words = {
     'Täglich erfasste Stunden sind genauer als die, die freitags aufgeschrieben werden.',
   'Log project hours': 'Projektstunden erfassen',
   'Log the hours': 'Stunden erfassen',
-  'More time entries': 'Mehr Zeiteinträge',
-  'No time entries yet': 'Noch keine Zeiteinträge',
   'No time was recorded': 'Keine Zeit erfasst',
   'Note your time while you still remember it.':
     'Notieren Sie Ihre Zeit, solange Sie sich noch erinnern.',
@@ -364,8 +353,6 @@ export const projects: Words = {
   'The hours are approved.': 'Die Stunden sind freigegeben.',
   'The hours are recorded.': 'Die Stunden sind erfasst.',
   'Time approved': 'Freigegebene Zeit',
-  'We couldn’t load the time entries':
-    'Die Zeiteinträge konnten nicht geladen werden',
   'Where the time went this month.': 'Wohin die Zeit diesen Monat ging.',
   'A single vendor on every project is a risk of its own.':
     'Ein einziger Lieferant für jedes Projekt ist selbst ein Risiko.',

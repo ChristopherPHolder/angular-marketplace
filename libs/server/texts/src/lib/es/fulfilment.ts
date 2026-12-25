@@ -8,6 +8,7 @@ export const fulfilment: Words = {
   'Broken promises': 'Promesas incumplidas',
   Buffer: 'Reserva de seguridad',
   Channel: 'Canal',
+  Chase: 'Reclamar',
   'Every promise was kept': 'Todas las promesas se cumplieron',
   'Everything is available': 'Todo está disponible',
   'How often the promised day was kept.':
@@ -17,20 +18,24 @@ export const fulfilment: Words = {
   'Low availability': 'Disponibilidad baja',
   'Next promise due': 'Próxima promesa por cumplir',
   'No promise is open': 'No hay promesas pendientes',
-  'On hand, reserved, held back and free to sell.':
-    'En existencias, reservado, retenido y libre para vender.',
+  'not live': 'sin publicar',
+  'Open the order': 'Abrir el pedido',
+  'Open the parcel': 'Abrir el paquete',
   'Pieces to hold back': 'Unidades que retener',
   'Promise accuracy': 'Cumplimiento de promesas',
   'Reserve pieces for a launch or a partner.':
     'Reserva unidades para un lanzamiento o un socio.',
   'Set it': 'Definirlo',
   'Set safety stock': 'Definir el stock de seguridad',
+  'Square metres': 'Metros cuadrados',
   'Stock set aside by channel and place.':
     'Existencias apartadas por canal y lugar.',
   'The buffer is held back from now.':
     'La reserva de seguridad se retiene desde ahora.',
   'The stock is kept for that channel.':
     'Las existencias se guardan para ese canal.',
+  'to do': 'por hacer',
+  'turned down': 'rechazado',
   'Web shop': 'Tienda online',
   Backorder: 'Pedido pendiente',
   'Backorder ageing': 'Antigüedad de los pendientes',
@@ -61,8 +66,6 @@ export const fulfilment: Words = {
   'The customer is asked to choose.': 'Se pide al cliente que elija.',
   'The customer is told the new day.': 'Se avisa al cliente del nuevo día.',
   'Transport delay': 'Retraso en el transporte',
-  'We couldn’t load the purchase orders':
-    'No pudimos cargar los pedidos de compra',
   'Words to the customer': 'Unas palabras para el cliente',
   'Ask where it is before the customer does.':
     'Pregunta dónde está antes de que lo haga el cliente.',
@@ -343,8 +346,6 @@ export const fulfilment: Words = {
     'Aquí es adonde habría ido cada pedido.',
   'Try a rule on last month’s orders.':
     'Prueba una regla con los pedidos del mes pasado.',
-  'What it prefers, when it applies and what it cost.':
-    'Qué prefiere, cuándo se aplica y cuánto costó.',
   'Write a sourcing rule': 'Crear una regla de aprovisionamiento',
   'Customer pays the extra': 'El cliente paga el extra',
   'Lines for the second parcel': 'Líneas para el segundo paquete',
@@ -374,8 +375,6 @@ export const fulfilment: Words = {
     'Lo que la división ha añadido en envío y embalaje.',
   'When one place can’t send it all.':
     'Cuando un lugar no puede enviarlo todo.',
-  'Which lines go from where, and what that costs.':
-    'Qué líneas salen de dónde y cuánto cuesta.',
   'Cannot find it': 'No lo encuentro',
   'Closed today': 'Hoy cerrado',
   'Confirm handover': 'Confirmar la entrega',

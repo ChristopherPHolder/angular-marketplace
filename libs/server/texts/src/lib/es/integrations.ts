@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What the area `integrations` says, in Spanish. */
 export const integrations: Words = {
+  '18 January': '18 de enero',
+  '2 February': '2 de febrero',
+  '4 January': '4 de enero',
   'A fair limit keeps the interface quick for everybody.':
     'Un límite justo mantiene la interfaz rápida para todos.',
   'Accounting sync': 'Sincronización contable',
@@ -9,34 +12,41 @@ export const integrations: Words = {
   'Block a consumer': 'Bloquear un consumidor',
   'Block them': 'Bloquearlo',
   'Broken client': 'Cliente defectuoso',
+  'Calls today': 'Llamadas de hoy',
   'Calls, errors and response times.':
     'Llamadas, errores y tiempos de respuesta.',
+  'Changes: highest first': 'Cambios: de mayor a menor',
   Consumer: 'Consumidor',
   'Consumer usage': 'Uso por consumidor',
   Consumers: 'Consumidores',
+  Database: 'Base de datos',
+  Healthy: 'En buen estado',
   'Label printer': 'Impresora de etiquetas',
   'Leaked key': 'Clave filtrada',
   'Mobile app': 'Aplicación móvil',
   'Near their limit': 'Cerca de su límite',
-  'New requests show up here by themselves.':
-    'Las nuevas solicitudes aparecen aquí solas.',
   'No calls yet': 'Aún no hay llamadas',
   'No key is near its limit': 'Ninguna clave está cerca de su límite',
-  'One call, its answer and how long it took.':
-    'Una llamada, su respuesta y cuánto tardó.',
+  Notify: 'Notificar',
+  'Open the error': 'Abrir el error',
   'Price watcher': 'Vigilante de precios',
   'Recent calls, with who made them.':
     'Llamadas recientes, con quién las hizo.',
   'Requests per day': 'Solicitudes por día',
   'Requests per minute': 'Solicitudes por minuto',
+  'Rolled out: highest first': 'Desplegados: de mayor a menor',
+  'See the job': 'Ver el proceso',
   'Set a quota for a consumer': 'Definir una cuota para un consumidor',
   'Set the quota': 'Definir la cuota',
+  Shaky: 'Inestable',
+  Silence: 'Silenciar',
   'Stop a caller that does harm.':
     'Detén a un emisor de llamadas que hace daño.',
   'The quota applies within a minute.':
     'La cuota se aplica en menos de un minuto.',
   'Their key is refused from now.': 'Su clave se rechaza a partir de ahora.',
   'Top consumers': 'Principales consumidores',
+  Warehouse: 'Almacén',
   'Warn them at percent': 'Avisarles al llegar al porcentaje',
   'What they are told': 'Lo que se les dice',
   'Ask for it': 'Pedirlo',
@@ -50,8 +60,6 @@ export const integrations: Words = {
   'Link to the documentation': 'Enlace a la documentación',
   'Most used': 'Más usados',
   'Name of the system': 'Nombre del sistema',
-  'New apps show up here by themselves.':
-    'Las nuevas aplicaciones aparecen aquí solas.',
   'New connectors': 'Conectores nuevos',
   'No connector is used yet': 'Aún no se usa ningún conector',
   'No new connector': 'Ningún conector nuevo',
@@ -111,7 +119,6 @@ export const integrations: Words = {
   'Wholesale Nord': 'Mayorista Nord',
   'Wrong date format': 'Formato de fecha incorrecto',
   'XML invoice': 'Factura XML',
-  'Changes: highest first': 'Cambios: de mayor a menor',
   'Clone an environment': 'Clonar un entorno',
   'Clone it': 'Clonarlo',
   'Copy from': 'Copiar desde',
@@ -122,7 +129,6 @@ export const integrations: Words = {
   'Integration environment': 'Entorno de integración',
   'Integration environments': 'Entornos de integración',
   'Last releases': 'Últimas publicaciones',
-  'More releases': 'Más publicaciones',
   'Move a tested setup on, with a way back.':
     'Haz avanzar una configuración probada, con vuelta atrás.',
   'Name of the new one': 'Nombre del nuevo',
@@ -137,14 +143,12 @@ export const integrations: Words = {
     'Publicaciones de configuración, por etapa.',
   'Roll back automatically on errors':
     'Revertir automáticamente si hay errores',
-  'Rolled out: highest first': 'Desplegados: de mayor a menor',
   Secrets: 'Secretos',
   'The configuration goes live in a few minutes.':
     'La configuración estará activa en unos minutos.',
   'The copy is being built.': 'Se está creando la copia.',
   'Try changes on a copy first.': 'Prueba los cambios primero en una copia.',
   'Waiting to go live': 'Esperando para salir a producción',
-  'We couldn’t load the releases': 'No hemos podido cargar las publicaciones',
   'What has moved from test to live and what waits.':
     'Qué ha pasado de pruebas a producción y qué espera.',
   'What was tested': 'Qué se ha probado',
@@ -184,8 +188,6 @@ export const integrations: Words = {
   'Unposted orders': 'Pedidos sin contabilizar',
   'What is posted, what waits and what doesn’t add up.':
     'Qué está contabilizado, qué espera y qué no cuadra.',
-  'What one connection posted and what it couldn’t.':
-    'Lo que contabilizó una conexión y lo que no pudo.',
   'Corrected content': 'Contenido corregido',
   'Error patterns': 'Patrones de error',
   Errors: 'Errores',
@@ -217,8 +219,6 @@ export const integrations: Words = {
   'What bounced, oldest first.':
     'Lo que ha rebotado, del más antiguo al más reciente.',
   'What was wrong': 'Qué estaba mal',
-  'Address, topics and delivery record of one subscription.':
-    'Dirección, temas e historial de entregas de una suscripción.',
   'Apply the filter': 'Aplicar el filtro',
   'Dead letters': 'Mensajes no entregados',
   'Delivery lag': 'Retraso de entrega',
@@ -234,8 +234,6 @@ export const integrations: Words = {
     'Cuánto esperan los eventos antes de llegar.',
   'Lagging consumers': 'Consumidores con retraso',
   'Less noise for the receiver.': 'Menos ruido para el receptor.',
-  'New webhooks show up here by themselves.':
-    'Los nuevos webhooks aparecen aquí solos.',
   'Nothing was lost': 'No se ha perdido nada',
   'Only events about': 'Solo eventos sobre',
   'Only matching events are sent from now on.':
@@ -266,8 +264,6 @@ export const integrations: Words = {
   'Point each of their fields at one of ours.':
     'Asocia cada uno de sus campos con uno de los nuestros.',
   'Save the mapping': 'Guardar la asignación',
-  'Source field, target field and the values in between.':
-    'Campo de origen, campo de destino y los valores intermedios.',
   Systems: 'Sistemas',
   'The mapping is saved and used from the next run.':
     'La asignación se ha guardado y se usa desde la próxima ejecución.',
@@ -276,8 +272,6 @@ export const integrations: Words = {
   'Their "XL" may be our "Extra large".':
     'Su «XL» puede ser nuestro «Extragrande».',
   'Their value': 'Su valor',
-  'Their ”XL” may be our ”Extra large”.':
-    'Su «XL» puede ser nuestro «Extragrande».',
   'Translations between other systems and us.':
     'Conversiones entre otros sistemas y nosotros.',
   Warranty: 'Garantía',
@@ -335,8 +329,6 @@ export const integrations: Words = {
     'La conexión se ha guardado. Pruébala antes de la primera ejecución.',
   'The new credentials are in use. The old ones stop tonight.':
     'Las nuevas credenciales ya están en uso. Las antiguas dejan de funcionar esta noche.',
-  'What flows through one connection and what failed.':
-    'Lo que pasa por una conexión y lo que falló.',
   'A failed run at night': 'Una ejecución fallida por la noche',
   'Alert above': 'Alertar por encima de',
   'Alert name': 'Nombre de la alerta',
@@ -424,8 +416,6 @@ export const integrations: Words = {
   'Every 15 minutes': 'Cada 15 minutos',
   'First run on': 'Primera ejecución el',
   'Full catalogue import': 'Importación completa del catálogo',
-  'New sync runs show up here by themselves.':
-    'Las nuevas sincronizaciones aparecen aquí solas.',
   'Next run': 'Próxima ejecución',
   'No job is planned': 'No hay tareas previstas',
   'Nothing is running': 'No hay nada en ejecución',
