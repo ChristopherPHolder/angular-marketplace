@@ -5,6 +5,7 @@ import {
   Conditions,
   LayoutKind,
   ListingTypeLoader,
+  PageStart,
   PageStarts,
   SectionLoader,
   TemplateName,
@@ -26,8 +27,13 @@ export class PageLoader {
   private readonly listingTypes = inject(ListingTypeLoader);
   private readonly starts = inject(PageStarts);
 
-  /** Never rejects: a page is better with something missing than not at all. */
-  async open(page: string | undefined): Promise<void> {
+  /**
+   * Never rejects: a page is better with something missing than not at all.
+   *
+   * @param startWith how it is arranged until the market arranges it
+   */
+  async open(page: string | undefined, startWith?: PageStart): Promise<void> {
+    if (page && startWith) this.starts.add(page, startWith);
     const { frame } = this.market.configuration();
     const configured = page && this.starts.arrangementOf(page);
     const loading = [this.load('frame', frame)];

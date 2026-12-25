@@ -12,11 +12,13 @@ import {
 } from '@marketplace/core/actions/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import { fakeIntersectionObserver } from '@marketplace/toolkit/testing';
 import { ContactSellerWidget } from '../contact-seller-widget/contact-seller-widget';
 
 describe(ContactSellerWidget, () => {
   it('sends the answers, and thanks for them', async () => {
-    mountContactSeller();
+    const { scrollToForm } = mountContactSeller();
+    await scrollToForm();
     await screen.findByLabelText(/^Your message/);
 
     await fillInForm({ 'Your message': 'Is it still for sale?' });
@@ -28,7 +30,8 @@ describe(ContactSellerWidget, () => {
   });
 
   it('sends nothing before it has what it needs', async () => {
-    mountContactSeller();
+    const { scrollToForm } = mountContactSeller();
+    await scrollToForm();
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Send message' }),
@@ -79,6 +82,15 @@ describe(ContactSellerWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
+    const browser = fakeIntersectionObserver();
+    onTestFinished(() => browser.restore());
     TestBed.createComponent(ContactSellerWidget);
+    return {
+      /** Its questions only come once somebody gets there. */
+      scrollToForm: async () => {
+        const place = (await screen.findByRole('status')).parentElement;
+        if (place) browser.scrollTo(place);
+      },
+    };
   }
 });

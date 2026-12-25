@@ -57,27 +57,21 @@ function routeOf(
   const path = [page === pages[0] ? '' : page.name, needsId(page) ? ':id' : '']
     .filter(Boolean)
     .join('/');
+  const loadComponent = () => loadPage(page);
   const route: Route = {
     path,
     ...(!path && { pathMatch: 'full' }),
     title: titleOf(page),
     ...(page.signedIn && !access && { canMatch: [signedInGuard] }),
-    resolve: { page: pageLayout(`${domain}/${page.name}`) },
+    resolve: {
+      page: pageLayout(`${domain}/${page.name}`, undefined, loadComponent),
+    },
+    loadComponent,
   };
-  if (page.page === 'own') return { ...route, loadComponent: page.load };
-  if (page.page === 'report') {
-    return {
-      ...route,
-      data: { report: page.report },
-      loadComponent: async () =>
-        (await import('./report/report-page/report-page')).ReportPage,
-    };
-  }
-  return {
-    ...route,
-    data: { open: openPage(about, page, pages) },
-    loadComponent: () => loadPage(page),
-  };
+  if (page.page === 'own') return route;
+  if (page.page === 'report')
+    return { ...route, data: { report: page.report } };
+  return { ...route, data: { open: openPage(about, page, pages) } };
 }
 
 const titleOf = (page: PageDescription) =>
@@ -136,8 +130,12 @@ function openPage(
   };
 }
 
-async function loadPage({ page }: SharedPage): Promise<Type<unknown>> {
-  switch (page) {
+async function loadPage(description: PageDescription): Promise<Type<unknown>> {
+  switch (description.page) {
+    case 'own':
+      return description.load();
+    case 'report':
+      return (await import('./report/report-page/report-page')).ReportPage;
     case 'list':
       return (await import('./kind-list-page/kind-list-page')).KindListPage;
     case 'detail':

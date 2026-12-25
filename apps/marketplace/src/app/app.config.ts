@@ -54,6 +54,7 @@ import {
   fetchTokenBeforeWriting,
   sendMarket,
 } from '@marketplace/shell/backend';
+import { provideNextPages } from '@marketplace/shell/areas';
 import { providePreview } from '@marketplace/shell/preview';
 import { provideBuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
@@ -73,6 +74,7 @@ export const appConfig: ApplicationConfig = {
       withPageTransitions(),
     ),
     provideAnchors(),
+    provideNextPages(areas),
     providePageState(),
     provideMarketTitles(),
 

@@ -18,17 +18,25 @@
         />
       }
       @case ('phone-number') {
-        <communication-contact-seller-phone-number
-          [busy]="sending.isBusy()"
-          (submitted)="send($event)"
-        />
+        @defer (on viewport; hydrate on viewport) {
+          <communication-contact-seller-phone-number
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <ds-loading-state like="form" [label]="'Loading' | text" />
+        }
       }
       @default {
-        <communication-contact-seller-form
-          [options]="options"
-          [busy]="sending.isBusy()"
-          (submitted)="send($event)"
-        />
+        @defer (on viewport; hydrate on viewport) {
+          <communication-contact-seller-form
+            [options]="options"
+            [busy]="sending.isBusy()"
+            (submitted)="send($event)"
+          />
+        } @placeholder {
+          <ds-loading-state like="form" [label]="'Loading' | text" />
+        }
       }
     }
     @if (sending.problem(); as problem) {
