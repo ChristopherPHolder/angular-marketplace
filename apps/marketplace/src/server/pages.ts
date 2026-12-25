@@ -1,16 +1,15 @@
 import fastifyStatic from '@fastify/static';
-import { FastifyInstance } from 'fastify';
-import { IncomingMessage, ServerResponse } from 'node:http';
+import { FastifyPluginAsync } from 'fastify';
+import { IncomingMessage } from 'node:http';
+import { Readable } from 'node:stream';
+import { ReadableStream } from 'node:stream/web';
 import { SESSION_COOKIE } from '@marketplace/server/session';
 
 export interface PagesOptions {
   /** The folder with everything the browser downloads. */
   readonly files: string;
-  /** Draws a page into the response, or says that there is none. */
-  readonly draw: (
-    request: IncomingMessage,
-    response: ServerResponse,
-  ) => Promise<boolean>;
+  /** Draws a page. Nothing when there is none at this address. */
+  readonly draw: (request: IncomingMessage) => Promise<Response | null>;
 }
 
 /**
@@ -19,14 +18,11 @@ export interface PagesOptions {
  */
 const HASHED = /[\\/]assets[\\/].+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 
-/**
- * The files of the app, and a page for every other address. Not a plugin of its
- * own: whatever no route wants has to end up here.
- */
-export function servePages(
-  app: FastifyInstance,
-  { files, draw }: PagesOptions,
-): void {
+/** The files of the app, and a page for every other address. */
+export const pages: FastifyPluginAsync<PagesOptions> = async (
+  app,
+  { files, draw },
+) => {
   // A route for each file. One for all of them compares every request with the
   // whole folder, which is slow with thousands of chunks, and it would take
   // the addresses of pages.
@@ -45,33 +41,21 @@ export function servePages(
     },
   });
 
-  app.setNotFoundHandler(async (request, reply) => {
-    if (!['GET', 'HEAD'].includes(request.method)) {
-      return reply.code(404).send();
-    }
-    const { raw: response } = reply;
-    for (const [name, value] of Object.entries({
-      ...reply.getHeaders(),
-      ...pageHeaders(request.headers.cookie),
-    })) {
-      if (value !== undefined) response.setHeader(name, value);
-    }
-    // Angular writes to Node's own response, so Fastify has to let go of it.
-    reply.hijack();
+  app.get('/*', async (request, reply) => {
     try {
-      const isDrawn = await draw(request.raw, response);
-      if (!isDrawn) response.writeHead(404).end();
+      const page = await draw(request.raw);
+      if (!page) return reply.code(404).send();
+      reply.headers(pageHeaders(request.headers.cookie));
+      for (const [name, value] of page.headers) reply.header(name, value);
+      return reply
+        .code(page.status)
+        .send(page.body && Readable.fromWeb(page.body as ReadableStream));
     } catch (error) {
-      // Nobody else ends this response anymore.
       request.log.error(error, `page ${request.url}`);
-      if (!response.headersSent) {
-        response.writeHead(500, { 'Cache-Control': 'no-store' });
-      }
-      response.end();
+      return reply.code(500).header('Cache-Control', 'no-store').send();
     }
-    return reply;
   });
-}
+};
 
 /**
  * A page is the same for every visitor and every device, so a proxy may keep it

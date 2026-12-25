@@ -12,6 +12,11 @@ export const askOwnServer: HttpInterceptorFn = (request, next) => {
   if (!origin || !visited) return next(request);
   const wanted = new URL(request.url, visited);
   if (wanted.origin !== new URL(visited).origin) return next(request);
-  const url = `${origin}${wanted.pathname}${wanted.search}`;
-  return next(request.clone({ url }));
+  return next(
+    request.clone({
+      url: `${origin}${wanted.pathname}${wanted.search}`,
+      // Packing it only to unpack it here again would take longer.
+      setHeaders: { 'Accept-Encoding': 'identity' },
+    }),
+  );
 };

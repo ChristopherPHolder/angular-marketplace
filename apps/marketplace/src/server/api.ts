@@ -102,6 +102,8 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
   await knowVisitors(app, sessions);
   app.setErrorHandler(sendError);
   app.setNotFoundHandler(sendMissing);
+  // Otherwise the route of the pages takes it.
+  app.get('/*', sendMissing);
   // Only the beacon talks in plain text.
   app.removeContentTypeParser('text/plain');
 

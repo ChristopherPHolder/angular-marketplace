@@ -2,7 +2,6 @@ import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
   isMainModule,
-  writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import {
   DEMO_PASSWORD,
@@ -52,11 +51,7 @@ const app = createServer({
   logger: { level: environment.logLevel },
   pages: {
     files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-    draw: async (request, response) => {
-      const page = await angularApp.handle(request);
-      if (page) await writeResponseToNodeResponse(page, response);
-      return Boolean(page);
-    },
+    draw: (request) => angularApp.handle(request),
   },
 });
 
