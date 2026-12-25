@@ -1,3 +1,4 @@
+import { Context, Effect, Layer } from 'effect';
 import {
   PersonalLayers,
   SettingDocument,
@@ -30,99 +31,123 @@ interface Book {
 }
 
 /** What one person has set for themselves. More is a mistake or an attack. */
-export const MOST_SUBJECTS = 100;
+const MOST_SUBJECTS = 100;
 const MOST_PEOPLE = 5000;
 
 /**
  * Who belongs to which group, and what the market, the groups and people set,
  * for every market, in memory. A real one keeps it in a database.
  */
-export class PersonalBook {
-  private readonly books = new Map<string, Book>();
-
-  read(market: string): MarketBook {
-    return this.bookOf(market);
+export class PersonalBook extends Context.Service<
+  PersonalBook,
+  {
+    readonly read: (market: string) => Effect.Effect<MarketBook>;
+    /** What applies to this person, and to a visitor without an id. */
+    readonly layersFor: (
+      market: string,
+      personId?: string,
+    ) => Effect.Effect<PersonalLayers>;
+    /** A new one goes last. */
+    readonly saveGroup: (
+      market: string,
+      group: Omit<Group, 'values'>,
+    ) => Effect.Effect<void>;
+    /** @returns `false` when there is no such group */
+    readonly removeGroup: (
+      market: string,
+      id: string,
+    ) => Effect.Effect<boolean>;
+    /**
+     * Sets what an owner says about a subject, or takes it back without values.
+     *
+     * @returns `false` when there is no such group, or no room for more
+     */
+    readonly set: (
+      market: string,
+      owner: Owner,
+      subject: string,
+      values?: SettingDocument,
+    ) => Effect.Effect<boolean>;
   }
-
-  /** What applies to this person, and to a visitor without an id. */
-  layersFor(market: string, personId?: string): PersonalLayers {
-    const book = this.bookOf(market);
-    const groups = personId
-      ? book.groups.filter(({ members }) => members.includes(personId))
-      : [];
-    return {
-      market: book.market,
-      groups: groups.map(({ id, label, values }) => ({ id, label, values })),
-      person: (personId && book.people.get(personId)) || {},
+>()('marketplace/server/personalisation/PersonalBook') {
+  static readonly layer = Layer.sync(PersonalBook, () => {
+    const books = new Map<string, Book>();
+    const bookOf = (market: string): Book => {
+      const known = books.get(market);
+      if (known) return known;
+      const book: Book = {
+        market: {},
+        groups: [...firstGroups(market)],
+        people: new Map(),
+      };
+      books.set(market, book);
+      return book;
     };
-  }
 
-  /** A new one goes last. */
-  saveGroup(market: string, group: Omit<Group, 'values'>): void {
-    const book = this.bookOf(market);
-    const known = book.groups.find(({ id }) => id === group.id);
-    const saved = { ...group, values: known?.values ?? {} };
-    book.groups = known
-      ? book.groups.map((one) => (one.id === group.id ? saved : one))
-      : [...book.groups, saved];
-  }
-
-  removeGroup(market: string, id: string): boolean {
-    const book = this.bookOf(market);
-    const before = book.groups.length;
-    book.groups = book.groups.filter((one) => one.id !== id);
-    return book.groups.length < before;
-  }
-
-  /**
-   * Sets what an owner says about a subject, or takes it back without values.
-   *
-   * @returns `false` when there is no such group, or no room for more
-   */
-  set(
-    market: string,
-    owner: Owner,
-    subject: string,
-    values: SettingDocument | undefined,
-  ): boolean {
-    const book = this.bookOf(market);
-    if (owner === 'market') {
-      book.market = changed(book.market, subject, values);
-      return true;
-    }
-    const [kind, ...rest] = owner.split(':');
-    const id = rest.join(':');
-    if (kind === 'group') {
-      const known = book.groups.some((one) => one.id === id);
-      book.groups = book.groups.map((one) =>
-        one.id === id
-          ? { ...one, values: changed(one.values, subject, values) }
-          : one,
-      );
-      return known;
-    }
-    const own = book.people.get(id) ?? {};
-    const next = changed(own, subject, values);
-    if (Object.keys(next).length > MOST_SUBJECTS) return false;
-    // Whoever saved last is at the end, so the oldest is the first to go.
-    book.people.delete(id);
-    if (Object.keys(next).length) book.people.set(id, next);
-    const [oldest] = book.people.keys();
-    if (book.people.size > MOST_PEOPLE) book.people.delete(oldest);
-    return true;
-  }
-
-  private bookOf(market: string): Book {
-    const known = this.books.get(market);
-    if (known) return known;
-    const book: Book = {
-      market: {},
-      groups: [...firstGroups(market)],
-      people: new Map(),
-    };
-    this.books.set(market, book);
-    return book;
-  }
+    return PersonalBook.of({
+      read: (market) => Effect.sync(() => ({ ...bookOf(market) })),
+      layersFor: (market, personId) =>
+        Effect.sync(() => {
+          const book = bookOf(market);
+          const groups = personId
+            ? book.groups.filter(({ members }) => members.includes(personId))
+            : [];
+          return {
+            market: book.market,
+            groups: groups.map(({ id, label, values }) => ({
+              id,
+              label,
+              values,
+            })),
+            person: (personId && book.people.get(personId)) || {},
+          };
+        }),
+      saveGroup: (market, group) =>
+        Effect.sync(() => {
+          const book = bookOf(market);
+          const known = book.groups.find(({ id }) => id === group.id);
+          const saved = { ...group, values: known?.values ?? {} };
+          book.groups = known
+            ? book.groups.map((one) => (one.id === group.id ? saved : one))
+            : [...book.groups, saved];
+        }),
+      removeGroup: (market, id) =>
+        Effect.sync(() => {
+          const book = bookOf(market);
+          const before = book.groups.length;
+          book.groups = book.groups.filter((one) => one.id !== id);
+          return book.groups.length < before;
+        }),
+      set: (market, owner, subject, values) =>
+        Effect.sync(() => {
+          const book = bookOf(market);
+          if (owner === 'market') {
+            book.market = changed(book.market, subject, values);
+            return true;
+          }
+          const [kind, ...rest] = owner.split(':');
+          const id = rest.join(':');
+          if (kind === 'group') {
+            const known = book.groups.some((one) => one.id === id);
+            book.groups = book.groups.map((one) =>
+              one.id === id
+                ? { ...one, values: changed(one.values, subject, values) }
+                : one,
+            );
+            return known;
+          }
+          const own = book.people.get(id) ?? {};
+          const next = changed(own, subject, values);
+          if (Object.keys(next).length > MOST_SUBJECTS) return false;
+          // Whoever saved last is at the end, so the oldest is the first to go.
+          book.people.delete(id);
+          if (Object.keys(next).length) book.people.set(id, next);
+          const [oldest] = book.people.keys();
+          if (book.people.size > MOST_PEOPLE) book.people.delete(oldest);
+          return true;
+        }),
+    });
+  });
 }
 
 function changed(

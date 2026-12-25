@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { shiftProblem } from '@marketplace/entities/shift/model';
@@ -24,18 +26,20 @@ const harbour = mergeConfiguration({
 });
 
 describe(createDemoShiftSource, () => {
-  it('has a plan that works', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('has a plan that works', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    expect(
-      items.map((shift) => shiftProblem(shift, items)).filter(Boolean),
-    ).toEqual([]);
-  });
+      expect(
+        items.map((shift) => shiftProblem(shift, items)).filter(Boolean),
+      ).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoShiftSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

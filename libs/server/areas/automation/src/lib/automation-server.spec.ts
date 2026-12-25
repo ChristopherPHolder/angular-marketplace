@@ -65,7 +65,9 @@ describe('automationServer', () => {
       .signedIn('kian', TASKS)
       .post('/workflows/demo:1/start');
 
-    const run = await server.data.findOne('workflow-run', answer.json().id);
+    const run = await server.run(
+      server.data.findOne('workflow-run', answer.json().id),
+    );
     expect(answer.statusCode).toBe(201);
     // Kian may hand out tasks. Dora, in whose name it runs, may not.
     expect(run).toMatchObject({
@@ -91,7 +93,7 @@ describe('automationServer', () => {
 
   it('runs because of a change, and asks who has to agree', async () => {
     const server = await createServer(asksFirst('demo:2'), forKian());
-    await server.data.create('order', order(), {});
+    await server.run(server.data.create('order', order(), {}));
     const kian = server.signedIn('kian');
     const asked = async () =>
       (await kian.get('/approvals')).json().items as readonly { id: string }[];
@@ -110,11 +112,11 @@ describe('automationServer', () => {
 
   it('lets only some stop a run or try it again', async () => {
     const server = await createServer(asksFirst('demo:2'), forKian());
-    await server.data.create('order', order(), {});
+    await server.run(server.data.create('order', order(), {}));
     await expect
-      .poll(() => server.data.all('workflow-run'))
+      .poll(() => server.run(server.data.all('workflow-run')))
       .toMatchObject([{ status: 'waiting' }]);
-    const [{ id }] = await server.data.all('workflow-run');
+    const [{ id }] = await server.run(server.data.all('workflow-run'));
 
     const refused = await server.signedIn('kian').post(`/runs/${id}/stop`);
     const stopped = await server

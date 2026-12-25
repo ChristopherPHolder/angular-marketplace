@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import {
@@ -13,26 +14,24 @@ export function createMapProviderMapsSource(
 ): MapSource {
   const account = connection.account(market);
   return {
-    async findPlaces({ text, language, near }) {
+    findPlaces({ text, language, near }) {
       const wanted = text.trim();
-      if (!wanted) return [];
-      const found = await account.geocode(
-        wanted,
-        language,
-        near && toPosition(near),
+      if (!wanted) return Effect.succeed([]);
+      return Effect.map(
+        account.geocode(wanted, language, near && toPosition(near)),
+        (found) => found.map(toFoundPlace),
       );
-      return found.map(toFoundPlace);
     },
-    async nameOf({ language, coordinates }) {
-      const [closest] = await account.reverse(
-        toPosition(coordinates),
-        language,
-      );
-      // It is still about the point somebody chose, not about the middle of the street.
-      return closest && { ...toFoundPlace(closest), coordinates };
-    },
-    async shapesIn({ bounds: { west, south, east, north } }) {
-      return (await account.ground([west, south, east, north])).map(toMapShape);
-    },
+    nameOf: ({ language, coordinates }) =>
+      Effect.map(
+        account.reverse(toPosition(coordinates), language),
+        ([closest]) =>
+          // It is still about the point somebody chose, not about the middle of the street.
+          closest && { ...toFoundPlace(closest), coordinates },
+      ),
+    shapesIn: ({ bounds: { west, south, east, north } }) =>
+      Effect.map(account.ground([west, south, east, north]), (found) =>
+        found.map(toMapShape),
+      ),
   };
 }

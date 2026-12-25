@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { CompanyDraft } from '@marketplace/entities/company/model';
@@ -32,25 +34,29 @@ const draft: CompanyDraft = {
 };
 
 describe(createDemoCompanySource, () => {
-  it('needs a contact among their own people before we work together', async () => {
-    const source = setup();
-    const { id } = await source.create({ ...draft, contactId: 'demo:5' });
+  it.effect(
+    'needs a contact among their own people before we work together',
+    () =>
+      Effect.gen(function* () {
+        const source = setup();
+        const { id } = yield* source.create({ ...draft, contactId: 'demo:5' });
 
-    await expect(source.change(id, { status: 'active' })).rejects.toMatchObject(
-      { status: 409 },
-    );
-    expect(
-      await source.change(id, {
-        status: 'active',
-        memberIds: ['demo:1', 'demo:5'],
+        expect(
+          yield* Effect.flip(source.change(id, { status: 'active' })),
+        ).toMatchObject({ _tag: 'Conflict' });
+        expect(
+          yield* source.change(id, {
+            status: 'active',
+            memberIds: ['demo:1', 'demo:5'],
+          }),
+        ).toMatchObject({ status: 'active' });
       }),
-    ).toMatchObject({ status: 'active' });
-  });
+  );
 });
 
 function setup() {
   return createDemoCompanySource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

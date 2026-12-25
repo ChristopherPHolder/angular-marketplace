@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import {
   Asked,
   DEMO_KEY,
@@ -29,9 +30,11 @@ export class FinanceProviderInMemory extends StandIn {
   protected async isKnown({ request, url }: Asked) {
     return (
       request.headers.get('X-Signature') ===
-      (await signatureOf(
-        DEMO_KEY,
-        `${request.method} ${url.pathname.slice('/partner/v1'.length)}${url.search}`,
+      (await Effect.runPromise(
+        signatureOf(
+          DEMO_KEY,
+          `${request.method} ${url.pathname.slice('/partner/v1'.length)}${url.search}`,
+        ),
       ))
     );
   }

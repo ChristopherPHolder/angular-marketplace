@@ -34,7 +34,7 @@ export function makeShipments(
     const isBack = order.status === 'returned';
     const from = seller?.addressId ?? 'demo:2';
     const placed =
-      (Date.parse(order.placedAt) - demo.now().getTime()) / 86_400_000;
+      (Date.parse(order.placedAt) - demo.firstDay.getTime()) / 86_400_000;
     return {
       id: `demo:${index + 1}`,
       status,

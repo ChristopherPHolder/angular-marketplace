@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   FORM_ANSWER_KIND,
@@ -28,7 +28,7 @@ export function createDemoFormAnswerSource(
   return demoSource<FormAnswer, FormAnswerDraft, FormAnswerRecord>({
     kind: FORM_ANSWER_KIND,
     table,
-    begin: (draft, id) => ({ status: 'new', sentAt: demo.at(0), ...draft, id }),
+    begin: (draft, id, now) => ({ status: 'new', sentAt: now, ...draft, id }),
     settle,
   });
 }

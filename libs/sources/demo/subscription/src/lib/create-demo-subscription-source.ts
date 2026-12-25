@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Subscription,
@@ -29,9 +29,9 @@ export function createDemoSubscriptionSource(
   return demoSource<Subscription, SubscriptionDraft, SubscriptionRecord>({
     kind: SUBSCRIPTION_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'trial',
-      startedAt: demo.at(0),
+      startedAt: now,
       payments: 0,
       ...draft,
       id,

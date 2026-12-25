@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   SUPPLIER_PRICE_KIND,
@@ -32,14 +32,14 @@ export function createDemoSupplierPriceSource(
   return demoSource<SupplierPrice, SupplierPriceDraft, SupplierPriceRecord>({
     kind: SUPPLIER_PRICE_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'asked',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => supplierPriceProblem(after),
   });

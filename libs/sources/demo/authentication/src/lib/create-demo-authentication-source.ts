@@ -1,6 +1,8 @@
+import { Effect } from 'effect';
 import type { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import type { Credentials } from '@marketplace/core/authentication/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import type { SourceError } from '@marketplace/core/sources/util';
 import type { DemoConnection } from '@marketplace/sources/demo/connection';
 import { createDemoUserSource } from '@marketplace/sources/demo/user';
 import { DemoAccounts } from './demo-accounts';
@@ -12,8 +14,10 @@ export const DEMO_PASSWORD = 'demo';
 
 /** Knows more than an identity provider: what the three of them may do here. */
 export interface DemoAuthenticationSource extends AuthenticationSource {
-  signIn(credentials: Credentials): Promise<DemoPerson | undefined>;
-  find(personId: string): Promise<DemoPerson | undefined>;
+  signIn(
+    credentials: Credentials,
+  ): Effect.Effect<DemoPerson | undefined, SourceError>;
+  find(personId: string): Effect.Effect<DemoPerson | undefined, SourceError>;
   readonly accounts: DemoAccounts;
   readonly companies: DemoCompanies;
 }
@@ -29,7 +33,8 @@ export function createDemoAuthenticationSource(
   market: MarketConfiguration,
   connection: DemoConnection,
 ): DemoAuthenticationSource {
-  const { world, now } = connection.market(market);
+  const demo = connection.market(market);
+  const { world } = demo;
   const users = createDemoUserSource(market, connection);
   const { storage, signIn: how } = connection;
   const admin = !how.isOpen && how.admin ? adminFrom(how.admin) : undefined;
@@ -41,18 +46,17 @@ export function createDemoAuthenticationSource(
         const other = world.people.find((one) => one.email === email);
         return other && buyer(other);
       },
-      add: async ({ name, email }) =>
-        buyer({
-          ...(await users.create({
+      add: ({ name, email }) =>
+        Effect.map(
+          users.create({
             name,
             email,
             role: 'member',
             language: market.language,
-          })),
-          email,
-        }),
+          }),
+          (user) => buyer({ ...user, email }),
+        ),
     },
-    now,
     {
       saved: {
         people: storage.records(`accounts/${market.market}`),
@@ -77,26 +81,31 @@ export function createDemoAuthenticationSource(
     permissions: demoPerson('demo:2')?.permissions ?? [],
     byId: find,
     byEmail: (email) => accounts.find(email),
-    now,
+    firstDay: demo.at(0),
   });
 
   return {
     accounts,
     companies,
-    async find(personId) {
-      const person = find(personId);
-      return person && companies.atWork(person);
-    },
-    async signIn({ email, password }) {
+    find: (personId) =>
+      Effect.suspend(() => {
+        const person = find(personId);
+        return person ? companies.atWork(person) : Effect.undefined;
+      }),
+    signIn: Effect.fnUntraced(function* ({ email, password }) {
       const person = accounts.find(email.trim().toLowerCase());
-      return person && (await accounts.isPassword(person.id, password))
-        ? companies.atWork(person)
+      return person && (yield* accounts.isPassword(person.id, password))
+        ? yield* companies.atWork(person)
         : undefined;
-    },
-    confirm: async (personId, password) =>
-      Boolean(find(personId)) && accounts.isPassword(personId, password),
+    }),
+    confirm: (personId, password) =>
+      Effect.suspend(() =>
+        find(personId)
+          ? accounts.isPassword(personId, password)
+          : Effect.succeed(false),
+      ),
     // Nothing is open anywhere else, so there is nothing to end.
-    signOut: async () => undefined,
+    signOut: () => Effect.void,
   };
 }
 

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   MEDIA_ASSET_KIND,
@@ -29,10 +29,10 @@ export function createDemoMediaAssetSource(
   return demoSource<MediaAsset, MediaAssetDraft, MediaAssetRecord>({
     kind: MEDIA_ASSET_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'processing',
       address: draft.picture?.src ?? '',
-      uploadedAt: demo.at(0),
+      uploadedAt: now,
       ...draft,
       id,
     }),

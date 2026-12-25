@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
@@ -30,62 +31,65 @@ export function createDemoMapsSource(
   const { addresses, language } = connection.market(market).world;
 
   return {
-    async findPlaces({ text, near }) {
-      const words = text
-        .toLowerCase()
-        .split(/[\s,]+/)
-        .filter(Boolean);
-      if (!words.length) return [];
-      const known = [
-        ...CITIES.map(cityPlace),
-        ...CITIES.flatMap((city) => streetPlaces(city, language)),
-        ...addresses.map(({ id, street, city }) => ({
-          id,
-          label: `${street}, ${city.postalCode} ${city.name}`,
-          coordinates: onStreet(street, city, language),
-        })),
-      ];
-      const found = known.filter(({ label }) => {
-        const own = label.toLowerCase().split(/[\s,]+/);
-        return words.every((word) => own.some((one) => one.startsWith(word)));
-      });
-      const unique = [
-        ...new Map(found.map((place) => [place.label, place])).values(),
-      ];
-      return (
-        near
-          ? unique.sort(
-              (one, other) =>
-                distanceBetween(near, one.coordinates) -
-                distanceBetween(near, other.coordinates),
-            )
-          : unique
-      ).slice(0, MOST_ANSWERS);
-    },
+    findPlaces: ({ text, near }) =>
+      Effect.sync(() => {
+        const words = text
+          .toLowerCase()
+          .split(/[\s,]+/)
+          .filter(Boolean);
+        if (!words.length) return [];
+        const known = [
+          ...CITIES.map(cityPlace),
+          ...CITIES.flatMap((city) => streetPlaces(city, language)),
+          ...addresses.map(({ id, street, city }) => ({
+            id,
+            label: `${street}, ${city.postalCode} ${city.name}`,
+            coordinates: onStreet(street, city, language),
+          })),
+        ];
+        const found = known.filter(({ label }) => {
+          const own = label.toLowerCase().split(/[\s,]+/);
+          return words.every((word) => own.some((one) => one.startsWith(word)));
+        });
+        const unique = [
+          ...new Map(found.map((place) => [place.label, place])).values(),
+        ];
+        return (
+          near
+            ? unique.sort(
+                (one, other) =>
+                  distanceBetween(near, one.coordinates) -
+                  distanceBetween(near, other.coordinates),
+              )
+            : unique
+        ).slice(0, MOST_ANSWERS);
+      }),
 
-    async nameOf({ coordinates }) {
-      const city = closest(CITIES, (one) => one.coordinates, coordinates);
-      if (distanceBetween(city.coordinates, coordinates) > NEARBY)
-        return undefined;
-      return {
-        ...closest(
-          streetPlaces(city, language),
-          (one) => one.coordinates,
+    nameOf: ({ coordinates }) =>
+      Effect.sync(() => {
+        const city = closest(CITIES, (one) => one.coordinates, coordinates);
+        if (distanceBetween(city.coordinates, coordinates) > NEARBY)
+          return undefined;
+        return {
+          ...closest(
+            streetPlaces(city, language),
+            (one) => one.coordinates,
+            coordinates,
+          ),
           coordinates,
-        ),
-        coordinates,
-      };
-    },
+        };
+      }),
 
-    async shapesIn({ bounds }) {
-      const isFar = bounds.north - bounds.south > STREETS_UP_TO;
-      return CITIES.filter((city) => overlap(boundsOfCity(city), bounds))
-        .flatMap((city) => shapesOf(city, language))
-        .filter(
-          ({ kind }: MapShape) =>
-            !isFar || kind === 'district' || kind === 'water',
-        );
-    },
+    shapesIn: ({ bounds }) =>
+      Effect.sync(() => {
+        const isFar = bounds.north - bounds.south > STREETS_UP_TO;
+        return CITIES.filter((city) => overlap(boundsOfCity(city), bounds))
+          .flatMap((city) => shapesOf(city, language))
+          .filter(
+            ({ kind }: MapShape) =>
+              !isFar || kind === 'district' || kind === 'water',
+          );
+      }),
   };
 }
 

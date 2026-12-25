@@ -1,69 +1,103 @@
-import { FastifyPluginAsync } from 'fastify';
-import { Device } from '@marketplace/core/authentication/util';
-import { HttpError, nothing } from '@marketplace/server/http';
-import type { DoorOptions } from './session-routes';
-import { requireSignedIn, signedInOnly } from '@marketplace/server/session';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { NotFound, refusals } from '@marketplace/server/http';
+import {
+  Access,
+  FromVisitor,
+  Sessions,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
+import { FrontDoor } from './front-door';
 
-const device = {
-  type: 'object',
-  properties: {
-    id: { type: 'string' },
-    browser: { type: 'string' },
-    system: { type: 'string' },
-    kind: { type: 'string' },
-    isThisOne: { type: 'boolean' },
-    openedAt: { type: 'string' },
-    lastSeenAt: { type: 'string' },
-  },
-} as const;
+const Device = Schema.Struct({
+  id: Schema.String,
+  browser: Schema.String,
+  system: Schema.String,
+  kind: Schema.String,
+  isThisOne: Schema.Boolean,
+  openedAt: Schema.String,
+  lastSeenAt: Schema.String,
+});
+
+const DevicesApi = HttpApi.make('devices').add(
+  HttpApiGroup.make('devices')
+    .add(
+      HttpApiEndpoint.get('all', '/', {
+        success: Schema.Array(Device),
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('endOthers', '/', {
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('end', '/:id', {
+        params: { id: Schema.String },
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .prefix('/api/session/devices')
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  DevicesApi,
+  'devices',
+  Effect.fnUntraced(function* (all) {
+    const sessions = yield* Sessions;
+    const door = yield* FrontDoor;
+    return all
+      .handle(
+        'all',
+        Effect.fnUntraced(function* () {
+          const { session: current } = yield* signedIn;
+          return (yield* sessions.ofTheSamePerson(current)).map(
+            ({ id, device, lastSeenAt }) => ({
+              ...device,
+              isThisOne: id === current.id,
+              openedAt: new Date(device.openedAt).toISOString(),
+              lastSeenAt: new Date(lastSeenAt).toISOString(),
+            }),
+          );
+        }),
+      )
+      .handle(
+        'endOthers',
+        Effect.fnUntraced(function* () {
+          const { session: current } = yield* signedIn;
+          for (const { id } of yield* sessions.ofTheSamePerson(current)) {
+            if (id !== current.id) yield* sessions.close(id);
+          }
+        }),
+      )
+      .handle(
+        'end',
+        Effect.fnUntraced(function* ({ params }) {
+          const { session: current } = yield* signedIn;
+          const other = (yield* sessions.ofTheSamePerson(current)).find(
+            ({ device }) => device.id === params.id,
+          );
+          if (!other) {
+            return yield* new NotFound({
+              message: 'Nobody is signed in there',
+            });
+          }
+          if (other.id === current.id) yield* door.leave(other);
+          else yield* sessions.close(other.id);
+        }),
+      );
+  }),
+);
 
 /** `/session/devices`: where somebody is signed in, and ending it from here. */
-export const deviceRoutes: FastifyPluginAsync<DoorOptions> = async (
-  app,
-  { door },
-) => {
-  app.addHook('onRequest', signedInOnly);
-
-  app.get(
-    '/',
-    { schema: { response: { 200: { type: 'array', items: device } } } },
-    async ({ visitor }): Promise<readonly Device[]> => {
-      const { session: current } = requireSignedIn(visitor);
-      return door.sessions
-        .ofTheSamePerson(current)
-        .map(({ id, device, lastSeenAt }) => ({
-          ...device,
-          isThisOne: id === current.id,
-          openedAt: new Date(device.openedAt).toISOString(),
-          lastSeenAt: new Date(lastSeenAt).toISOString(),
-        }));
-    },
-  );
-
-  app.delete(
-    '/',
-    { schema: { response: { 204: nothing } } },
-    async ({ visitor }, reply) => {
-      const { session: current } = requireSignedIn(visitor);
-      for (const other of door.sessions.ofTheSamePerson(current)) {
-        if (other.id !== current.id) door.end(other);
-      }
-      reply.code(204);
-    },
-  );
-
-  app.delete<{ Params: { id: string } }>(
-    '/:id',
-    { schema: { response: { 204: nothing } } },
-    async ({ visitor, params }, reply) => {
-      const { session: current } = requireSignedIn(visitor);
-      const other = door.sessions
-        .ofTheSamePerson(current)
-        .find(({ device }) => device.id === params.id);
-      if (!other) throw new HttpError(404, 'Nobody is signed in there');
-      if (other.id === current.id) door.leave(reply, other);
-      else door.end(other);
-      reply.code(204);
-    },
-  );
-};
+export const deviceRoutes = HttpApiBuilder.layer(DevicesApi).pipe(
+  Layer.provide(handlers),
+);

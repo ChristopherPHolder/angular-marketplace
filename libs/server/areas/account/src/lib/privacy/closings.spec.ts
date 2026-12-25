@@ -1,53 +1,81 @@
 // @vitest-environment node
-import { AreaMarket } from '@marketplace/server/plugins';
-import { fixedClock } from '@marketplace/toolkit/testing';
+import { it } from '@effect/vitest';
+import { Effect, Layer } from 'effect';
+import { TestClock } from 'effect/testing';
+import { AreaMarket, AreaMarkets } from '@marketplace/server/plugins';
 import { Closings } from './closings';
 
 describe(Closings, () => {
-  it('closes an account once nobody can come back any more', async () => {
-    const { closings, clock, market, changed } = createClosings();
-    closings.ask(market, 'demo:ada', {});
+  it.effect('closes an account once nobody can come back any more', () => {
+    const { market, changed, layer } = createMarket();
+    return Effect.gen(function* () {
+      const closings = yield* Closings;
+      yield* closings.ask(market, 'demo:ada', {});
 
-    clock.advance({ days: 29 });
-    await closings.closeDue();
-    expect(changed).toEqual([]);
+      yield* TestClock.adjust('29 days');
+      yield* closings.closeDue(market);
+      expect(changed).toEqual([]);
 
-    clock.advance({ days: 1 });
-    await closings.closeDue();
-    expect(changed).toEqual([
-      ['user', 'demo:ada', { status: 'closed' }, { user: { id: 'demo:ada' } }],
-    ]);
-    expect(closings.of(market, 'demo:ada')).toBeUndefined();
+      yield* TestClock.adjust('1 day');
+      yield* closings.closeDue(market);
+      expect(changed).toEqual([
+        [
+          'user',
+          'demo:ada',
+          { status: 'closed' },
+          { user: { id: 'demo:ada' } },
+        ],
+      ]);
+      expect(yield* closings.of(market, 'demo:ada')).toBeUndefined();
+    }).pipe(Effect.provide(layer));
   });
 
-  it('keeps the first day when somebody asks twice', () => {
-    const { closings, clock, market } = createClosings();
-    const first = closings.ask(market, 'demo:ada', {});
-    clock.advance({ days: 5 });
+  it.effect('keeps the first day when somebody asks twice', () => {
+    const { market, layer } = createMarket();
+    return Effect.gen(function* () {
+      const closings = yield* Closings;
+      const first = yield* closings.ask(market, 'demo:ada', {});
+      yield* TestClock.adjust('5 days');
 
-    expect(closings.ask(market, 'demo:ada', { reason: 'other' })).toEqual(
-      first,
-    );
+      expect(
+        yield* closings.ask(market, 'demo:ada', { reason: 'other' }),
+      ).toEqual(first);
+    }).pipe(Effect.provide(layer));
   });
 
-  it('keeps an account that was wanted back', async () => {
-    const { closings, clock, market, changed } = createClosings();
-    closings.ask(market, 'demo:ada', {});
+  it.effect('keeps an account that was wanted back', () => {
+    const { market, changed, layer } = createMarket();
+    return Effect.gen(function* () {
+      const closings = yield* Closings;
+      yield* closings.ask(market, 'demo:ada', {});
 
-    closings.takeBack(market, 'demo:ada');
-    clock.advance({ days: 31 });
-    await closings.closeDue();
+      yield* closings.takeBack(market, 'demo:ada');
+      yield* TestClock.adjust('31 days');
+      yield* closings.closeDue(market);
 
-    expect(changed).toEqual([]);
+      expect(changed).toEqual([]);
+    }).pipe(Effect.provide(layer));
   });
 
-  function createClosings() {
-    const clock = fixedClock();
+  /** Only what closing an account uses of a market. */
+  function createMarket() {
     const changed: unknown[] = [];
     const market = {
-      people: { find: async (id: string) => ({ id }) },
-      data: { change: async (...change: unknown[]) => changed.push(change) },
+      name: 'sneakers',
+      people: { find: (id: string) => Effect.succeed({ id }) },
+      data: {
+        change: (...change: unknown[]) =>
+          Effect.sync(() => changed.push(change)),
+      },
     } as unknown as AreaMarket;
-    return { clock, market, changed, closings: new Closings(clock.now) };
+    const layer = Closings.layer.pipe(
+      Layer.provide(
+        Layer.succeed(AreaMarkets, {
+          all: Effect.succeed([market]),
+          named: () => Effect.succeed(market),
+        }),
+      ),
+    );
+    return { market, changed, layer };
   }
 });

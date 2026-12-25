@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   MESSAGE_TEMPLATE_KIND,
@@ -39,17 +39,17 @@ export function createDemoMessageTemplateSource(
   >({
     kind: MESSAGE_TEMPLATE_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
       sent: 0,
       opened: 0,
       clicked: 0,
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => messageProblem(after),
   });

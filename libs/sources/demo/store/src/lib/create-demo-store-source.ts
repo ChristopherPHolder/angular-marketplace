@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Store,
@@ -19,11 +19,10 @@ export function createDemoStoreSource(
 ): DataSource<Store, StoreDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: StoreRecord): Store => ({
+  const settle = (item: StoreRecord, now: string): Store => ({
     ...item,
     managerName: demo.nameOf('user', item.managerId),
-    openedAt:
-      item.openedAt ?? (item.status === 'open' ? demo.at(0) : undefined),
+    openedAt: item.openedAt ?? (item.status === 'open' ? now : undefined),
   });
   const table = demo.tableOf(STORE_KIND, makeStores, settle);
 

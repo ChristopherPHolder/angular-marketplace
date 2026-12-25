@@ -1,75 +1,80 @@
-import type { EntityChange } from '@marketplace/server/entities';
-import type { OpenMarket } from '@marketplace/server/open-market';
-import { Customers } from './customers';
-import { OthersLooking } from './others-looking';
-import { PeopleAtHome } from './people-at-home';
-import { Stage, type StageOptions } from './stage';
+import { Effect, FiberSet, Layer, Schedule } from 'effect';
+import {
+  Markets,
+  type EntityChange,
+  onEntityChanges,
+} from '@marketplace/server/open-market';
+import { makeCustomers } from './customers';
+import { noticeWhoLooks } from './notice-who-looks';
+import { makeOthersLooking } from './others-looking';
+import { makePeopleAtHome } from './people-at-home';
+import { type StageOptions, logged, makeStage } from './stage';
 
-/** How often they look whether somebody is there, in milliseconds. */
-const EVERY = 10_000;
+/** How often they look whether somebody is there. */
+const EVERY = '10 seconds';
 
-export interface MadeUpPeopleOptions extends StageOptions {
-  readonly markets: ReadonlyMap<string, OpenMarket>;
-}
+export type MadeUpPeopleOptions = StageOptions;
 
 /**
  * The rest of the market, for a demo where one person tries everything: others
  * bid, buy and make offers, and whoever is written to answers. They do it the
  * way a visitor would, so everything behind it is real. Without somebody who
- * looks, nothing happens.
+ * looks, nothing happens, and once the server stops they go home.
  */
-export class MadeUpPeople {
-  private readonly stage: Stage;
-  private readonly others: OthersLooking;
-  private readonly atHome: PeopleAtHome;
-  private readonly customers: Customers;
+export const madeUpPeople = (options: MadeUpPeopleOptions) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const markets = yield* Markets;
+      const stage = yield* makeStage(options);
+      const others = makeOthersLooking(stage);
+      const atHome = makePeopleAtHome(stage);
+      const customers = makeCustomers(stage);
+      /** Goes on after the request that led to it, and knows nothing of it. */
+      const inTheBackground = yield* FiberSet.makeRuntime();
 
-  constructor(private readonly options: MadeUpPeopleOptions) {
-    this.stage = new Stage(options);
-    this.others = new OthersLooking(this.stage);
-    this.atHome = new PeopleAtHome(this.stage);
-    this.customers = new Customers(this.stage);
-  }
-
-  /** @returns what sends them home again */
-  start(): () => void {
-    const timer = setInterval(() => {
-      for (const market of this.options.markets.values()) {
-        if (!this.stage.hub.isAnybodyIn(market.configuration.market)) continue;
-        this.try(this.customers.visit(market), 'visiting a seller');
-        if (market.configuration.modules.includes('purchase/auctions')) {
-          this.try(this.others.bidSomewhere(market), 'bidding somewhere');
+      const lookAround = Effect.gen(function* () {
+        for (const market of yield* markets.all) {
+          if (!(yield* stage.hub.isAnybodyIn(market.name))) continue;
+          yield* logged('visiting a seller', customers.visit(market));
+          const { modules } = yield* market.configuration;
+          if (modules.includes('purchase/auctions')) {
+            yield* logged('bidding somewhere', others.bidSomewhere(market));
+          }
         }
-      }
-    }, EVERY);
-    timer.unref();
-    return () => {
-      clearInterval(timer);
-      this.stage.forgetPlans();
-    };
-  }
+      });
+      yield* lookAround.pipe(
+        Effect.schedule(Schedule.spaced(EVERY)),
+        Effect.forkScoped,
+      );
 
-  /** Somebody opened this listing. */
-  seen(marketName: string, listingId: string): void {
-    const market = this.options.markets.get(marketName);
-    if (market) this.try(this.others.seen(market, listingId), 'looking too');
-  }
+      /** Somebody opened this listing. */
+      const seen = Effect.fnUntraced(function* (
+        name: string,
+        listingId: string,
+      ) {
+        const market = yield* markets.find(name);
+        if (market) yield* others.seen(market, listingId);
+      });
 
-  /** What somebody did. What they did themselves is no news to them. */
-  hear(change: EntityChange): void {
-    if (this.stage.didIt(change)) return;
-    const { kind, market, item, before } = change;
-    if (kind === 'conversation') {
-      this.try(this.atHome.hearMessage(change), 'answering a message');
-    } else if (kind === 'offer') {
-      this.try(this.atHome.hearOffer(change), 'answering an offer');
-    } else if (kind === 'bid' && !before) {
-      const listingId = String(item['listingId']);
-      this.try(this.others.bidAgainst(market, listingId), 'bidding against');
-    }
-  }
-
-  private try(work: Promise<void>, what: string): void {
-    work.catch((error: unknown) => this.options.report(error, what));
-  }
-}
+      return Layer.mergeAll(
+        noticeWhoLooks((name, listingId) =>
+          Effect.sync(
+            () =>
+              void inTheBackground(
+                logged('looking too', seen(name, listingId)),
+              ),
+          ),
+        ),
+        onEntityChanges((change: EntityChange) => {
+          // What they did themselves is no news to them.
+          if (stage.didIt(change)) return Effect.void;
+          const { kind, market, item, before } = change;
+          if (kind === 'conversation') return atHome.hearMessage(change);
+          if (kind === 'offer') return atHome.hearOffer(change);
+          return kind === 'bid' && !before
+            ? others.bidAgainst(market, String(item['listingId']))
+            : Effect.void;
+        }),
+      );
+    }),
+  );

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Consignment,
@@ -28,9 +28,9 @@ export function createDemoConsignmentSource(
   return demoSource<Consignment, ConsignmentDraft, ConsignmentRecord>({
     kind: CONSIGNMENT_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'offered',
-      receivedAt: demo.at(0),
+      receivedAt: now,
       ...draft,
       id,
     }),

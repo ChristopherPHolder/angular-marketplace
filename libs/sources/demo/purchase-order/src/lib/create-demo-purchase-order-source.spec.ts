@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { PurchaseOrderDraft } from '@marketplace/entities/purchase-order/model';
@@ -40,49 +42,58 @@ const draft: PurchaseOrderDraft = {
 };
 
 describe(createDemoPurchaseOrderSource, () => {
-  it('needs somebody else when it is large', async () => {
-    const source = setup();
-    const [line] = draft.lines;
-    const { id } = await source.create({
-      ...draft,
-      lines: [{ ...line, quantity: 50 }],
-    });
-    await source.change(id, { status: 'waiting' });
+  it.effect('needs somebody else when it is large', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const [line] = draft.lines;
+      const { id } = yield* source.create({
+        ...draft,
+        lines: [{ ...line, quantity: 50 }],
+      });
+      yield* source.change(id, { status: 'waiting' });
 
-    await expect(
-      source.change(id, { status: 'approved' }),
-    ).rejects.toMatchObject({ status: 409 });
-    await expect(
-      source.change(id, { status: 'approved', approvedById: 'demo:3' }),
-    ).rejects.toMatchObject({ status: 409 });
-    expect(
-      await source.change(id, { status: 'approved', approvedById: 'demo:27' }),
-    ).toMatchObject({ status: 'approved' });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'approved' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* Effect.flip(
+          source.change(id, { status: 'approved', approvedById: 'demo:3' }),
+        ),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* source.change(id, {
+          status: 'approved',
+          approvedById: 'demo:27',
+        }),
+      ).toMatchObject({ status: 'approved' });
+    }),
+  );
 
-  it('only orders items that exist, from who delivers them', async () => {
-    const { world } = createDemoConnection({ now: fixedClock().now }).market(
-      harbour,
-    );
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('only orders items that exist, from who delivers them', () =>
+    Effect.gen(function* () {
+      const { world } = createDemoConnection({
+        firstDay: fixedClock().now(),
+      }).market(harbour);
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    const others = items.flatMap(({ supplierId, lines }) =>
-      lines.filter(
-        ({ itemId }) =>
-          world.company.items.find(({ id }) => id === itemId)?.supplierId !==
-          supplierId,
-      ),
-    );
-    expect(others).toEqual([]);
-    expect(
-      items.map((order) => purchaseOrderProblem(order)).filter(Boolean),
-    ).toEqual([]);
-  });
+      const others = items.flatMap(({ supplierId, lines }) =>
+        lines.filter(
+          ({ itemId }) =>
+            world.company.items.find(({ id }) => id === itemId)?.supplierId !==
+            supplierId,
+        ),
+      );
+      expect(others).toEqual([]);
+      expect(
+        items.map((order) => purchaseOrderProblem(order)).filter(Boolean),
+      ).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoPurchaseOrderSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

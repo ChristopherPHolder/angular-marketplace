@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { Effect } from 'effect';
 import { ENTITY_RULES } from '@marketplace/server/entities';
 import { createTestServer } from './testing/create-test-server';
 import { readPlan } from './testing/plan';
@@ -45,10 +46,11 @@ describe('api', () => {
     const server = await createTestServer({
       services: {
         localization: {
-          translation: async () => ({
-            language: 'en',
-            texts: { Active: 'Here', Bag: 'Bag' },
-          }),
+          translation: () =>
+            Effect.succeed({
+              language: 'en',
+              texts: { Active: 'Here', Bag: 'Bag' },
+            }),
         },
       },
     });

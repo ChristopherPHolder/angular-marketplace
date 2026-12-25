@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { bookingMother } from '@marketplace/entities/booking/testing';
 import { createPluginServer } from '@marketplace/server/testing';
-import { handovers } from './handovers';
+import { servicesServer } from './services-server';
 
 describe('handovers', () => {
   it('signs the start and then the end, each of them once', async () => {
@@ -49,7 +49,7 @@ describe('handovers', () => {
       now: Date.parse('2026-03-09T12:00Z'),
     });
     onTestFinished(() => void vi.useRealTimers());
-    return createPluginServer(handovers, {
+    return createPluginServer(servicesServer, {
       items: {
         booking: [
           rental('demo:van', '2026-03-09T14:00:00Z'),

@@ -1,4 +1,4 @@
-import { ApiError, DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Bid,
@@ -32,24 +32,23 @@ export function createDemoBidSource(
   return demoSource<Bid, BidDraft, BidRecord>({
     kind: BID_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'leading',
       automatic: false,
       position: 1,
-      placedAt: demo.at(0),
+      placedAt: now,
       endsAt:
-        on(draft.listingId)[0]?.endsAt ?? demo.auctionEnd(draft.listingId),
+        on(draft.listingId)[0]?.endsAt ?? demo.auctionEnd(draft.listingId, now),
       ...draft,
       id,
     }),
     settle,
     check: (draft) => {
       const highest = highestBid(on(draft.listingId).filter(BID_KIND.isOpen));
-      if (highest && draft.amount.amount <= highest.amount.amount) {
-        throw new ApiError(409, 'Somebody already bids more than that');
-      }
+      return highest && draft.amount.amount <= highest.amount.amount
+        ? 'Somebody already bids more than that'
+        : undefined;
     },
-
     made: (bid) => {
       for (const other of on(bid.listingId)) {
         if (other.id === bid.id || other.status === 'withdrawn') continue;

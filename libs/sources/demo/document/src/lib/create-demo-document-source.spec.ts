@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { DocumentDraft } from '@marketplace/entities/document/model';
@@ -32,24 +34,26 @@ const draft: DocumentDraft = {
 };
 
 describe(createDemoDocumentSource, () => {
-  it('keeps what has to be kept', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
-    await source.change(id, { status: 'final' });
-    await source.change(id, { status: 'archived' });
+  it.effect('keeps what has to be kept', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.create(draft);
+      yield* source.change(id, { status: 'final' });
+      yield* source.change(id, { status: 'archived' });
 
-    await expect(
-      source.change(id, { status: 'deleted' }),
-    ).rejects.toMatchObject({
-      status: 409,
-      message: 'This has to be kept for longer',
-    });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'deleted' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: 'This has to be kept for longer',
+      });
+    }),
+  );
 });
 
 function setup() {
   return createDemoDocumentSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

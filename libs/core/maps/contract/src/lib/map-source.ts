@@ -1,3 +1,5 @@
+import type { Effect } from 'effect';
+import type { SourceError } from '@marketplace/core/sources/util';
 import { FoundPlace, MapShape } from '@marketplace/core/maps/util';
 import { Bounds, Coordinates } from '@marketplace/toolkit/geometry';
 
@@ -13,16 +15,18 @@ export interface PlaceRequest {
 /** Whoever knows where things are. */
 export interface MapSource {
   /** The best answer first. Empty when there is none. */
-  findPlaces(request: PlaceRequest): Promise<readonly FoundPlace[]>;
+  findPlaces(
+    request: PlaceRequest,
+  ): Effect.Effect<readonly FoundPlace[], SourceError>;
   /** The address closest to a point. */
   nameOf(request: {
     readonly market: string;
     readonly language: string;
     readonly coordinates: Coordinates;
-  }): Promise<FoundPlace | undefined>;
+  }): Effect.Effect<FoundPlace | undefined, SourceError>;
   /** Water, parks and roads to draw. Fewer of them for a larger area. */
   shapesIn(request: {
     readonly market: string;
     readonly bounds: Bounds;
-  }): Promise<readonly MapShape[]>;
+  }): Effect.Effect<readonly MapShape[], SourceError>;
 }

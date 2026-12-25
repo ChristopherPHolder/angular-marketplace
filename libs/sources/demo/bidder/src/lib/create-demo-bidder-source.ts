@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Bidder,
@@ -29,11 +29,11 @@ export function createDemoBidderSource(
   return demoSource<Bidder, BidderDraft, BidderRecord>({
     kind: BIDDER_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'registered',
       bids: 0,
       won: 0,
-      registeredAt: demo.at(0),
+      registeredAt: now,
       ...draft,
       id,
     }),

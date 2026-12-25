@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { createServer } from '../create-server';
-import { Client } from '@marketplace/server/testing';
+import { Client } from '@marketplace/server/http/testing';
 import { markets } from '@marketplace/server/markets';
+import { startServerForAll } from '../testing/start-server';
 import { plannedSources } from './planned-sources';
 
 interface Listing {
@@ -12,8 +12,11 @@ interface Listing {
 }
 
 /** One for all of them: starting it takes longer than any of these tests, and they only read. */
-const app = createServer({ markets, sourcesFor: plannedSources() });
-afterAll(() => app.close());
+const server = await startServerForAll({
+  markets,
+  sourcesFor: plannedSources(),
+});
+afterAll(server.close);
 
 /**
  * Each market as visitors get it, with the sources it really uses. One system
@@ -52,7 +55,7 @@ describe.each(markets.map(({ configuration: { market } }) => ({ market })))(
     });
 
     async function get(path: string) {
-      const client = new Client(app, { 'x-market': market });
+      const client = new Client(server, { 'x-market': market });
       const answer = await client.get(`/api/markets/${market}/${path}`);
       expect(answer.statusCode, path).toBe(200);
       return answer.json();

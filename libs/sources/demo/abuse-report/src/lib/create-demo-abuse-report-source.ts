@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   ABUSE_REPORT_KIND,
@@ -36,9 +36,9 @@ export function createDemoAbuseReportSource(
   return demoSource<AbuseReport, AbuseReportDraft, AbuseReportRecord>({
     kind: ABUSE_REPORT_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'open',
-      reportedAt: demo.at(0),
+      reportedAt: now,
       ...draft,
       id,
     }),

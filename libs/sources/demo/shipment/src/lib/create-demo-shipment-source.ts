@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Shipment,
@@ -18,12 +18,12 @@ export function createDemoShipmentSource(
 ): DataSource<Shipment, ShipmentDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: ShipmentRecord): Shipment => ({
+  const settle = (item: ShipmentRecord, now: string): Shipment => ({
     ...item,
     orderName: demo.nameOf('order', item.orderId),
     fromAddressName: demo.nameOf('address', item.fromAddressId),
     toAddressName: demo.nameOf('address', item.toAddressId),
-    sentAt: item.sentAt ?? (item.status === 'sent' ? demo.at(0) : undefined),
+    sentAt: item.sentAt ?? (item.status === 'sent' ? now : undefined),
   });
   const table = demo.tableOf(SHIPMENT_KIND, makeShipments, settle);
 

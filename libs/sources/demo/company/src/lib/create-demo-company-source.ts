@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Company,
@@ -34,12 +34,12 @@ export function createDemoCompanySource(
   return demoSource<Company, CompanyDraft, CompanyRecord>({
     kind: COMPANY_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'prospect',
         number: `K-${300 + number}`,
-        since: demo.at(0),
+        since: now,
         ...draft,
         id,
       };

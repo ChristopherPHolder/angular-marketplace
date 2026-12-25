@@ -1,29 +1,30 @@
+import { Effect, Predicate } from 'effect';
 import type { NewNotification } from '@marketplace/core/notifications/util';
 import type { AreaMarket, MarketChange } from '@marketplace/server/plugins';
 
 /** What nobody hears otherwise. The most usual news come from the market itself. */
-export async function tellAboutOrders(
+export const tellAboutOrders = Effect.fn('tellAboutOrders')(function* (
   { kind, item, before, by }: MarketChange,
   market: AreaMarket,
-): Promise<void> {
+) {
   const status = item['status'];
   if (!before || before['status'] === status) return;
-  const tell = async (personId: unknown, news: NewNotification) => {
+  const tell = (personId: unknown, news: NewNotification) =>
     // Nobody needs to hear what they did themselves.
-    if (typeof personId !== 'string' || personId === by.user?.id) return;
-    await market.people.tell(personId, news);
-  };
+    Predicate.isString(personId) && personId !== by.user?.id
+      ? market.people.tell(personId, news)
+      : Effect.void;
 
   if (kind === 'order' && status === 'delivered')
-    await tell(item['buyerId'], {
+    yield* tell(item['buyerId'], {
       topic: 'order.delivered',
       text: 'Your order is there. Is everything as it should be?',
       tone: 'success',
     });
   if (kind !== 'claim') return;
-  const seller = await sellerOf(market, item['orderId']);
+  const seller = yield* sellerOf(market, item['orderId']);
   if (status === 'waiting-for-seller' && before['status'] !== 'open')
-    await tell(seller, {
+    yield* tell(seller, {
       topic: 'claim.answered',
       text: 'Your buyer answered. It is your turn.',
     });
@@ -33,16 +34,16 @@ export async function tellAboutOrders(
       text: 'We look into a claim ourselves now',
       tone: 'warning',
     };
-    await tell(item['openedById'], news);
-    await tell(seller, news);
+    yield* tell(item['openedById'], news);
+    yield* tell(seller, news);
   }
-}
+});
 
-async function sellerOf(
+const sellerOf = Effect.fnUntraced(function* (
   { data }: AreaMarket,
   orderId: unknown,
-): Promise<unknown> {
-  const [order] = await data.find('order', [String(orderId)]);
-  const [seller] = await data.find('seller', [String(order?.['sellerId'])]);
+) {
+  const [order] = yield* data.find('order', [String(orderId)]);
+  const [seller] = yield* data.find('seller', [String(order?.['sellerId'])]);
   return seller?.['userId'];
-}
+});

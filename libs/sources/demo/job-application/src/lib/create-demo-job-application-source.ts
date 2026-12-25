@@ -1,4 +1,4 @@
-import { ApiError, DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   applicationProblem,
@@ -43,19 +43,20 @@ export function createDemoJobApplicationSource(
   return demoSource<JobApplication, JobApplicationDraft, JobApplicationRecord>({
     kind: JOB_APPLICATION_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'new',
-      appliedAt: demo.at(0),
-      updatedAt: demo.at(0),
+      appliedAt: now,
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
-    check: (draft) => {
+    touch: (item, now) => ({ ...item, updatedAt: now }),
+    check: (draft, now) => {
       const wanted = demo.opened<Job>('job')?.get(draft.jobId);
-      if (wanted && !isJobTaking(wanted, demo.now()))
-        throw new ApiError(409, 'Nobody can apply for this job any more');
+      return wanted && !isJobTaking(wanted, new Date(now))
+        ? 'Nobody can apply for this job any more'
+        : undefined;
     },
     problem: (after) => applicationProblem(after),
     made: (jobApplication) => {

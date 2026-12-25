@@ -1,3 +1,4 @@
+import { Clock, Duration, Effect } from 'effect';
 import {
   type Bid,
   highestBid,
@@ -11,7 +12,7 @@ import type { OpenMarket } from '@marketplace/server/open-market';
 import type { Stage } from './stage';
 
 /** So long after the last look, nobody is on the page any more. */
-const STILL_THERE = 10 * 60_000;
+const STILL_THERE = Duration.toMillis('10 minutes');
 /** Enough to see that it happens. Nobody should find the shelf empty. */
 const SALES = 2;
 const LEAVE = 2;
@@ -27,97 +28,80 @@ interface Interest {
  * The others who want the same thing: they bid at an auction, or buy one of
  * several. Only while somebody looks, so a market doesn't change by itself.
  */
-export class OthersLooking {
-  private readonly interests = new Map<string, Interest>();
+export function makeOthersLooking(stage: Stage) {
+  const interests = new Map<string, Interest>();
 
-  constructor(private readonly stage: Stage) {}
-
-  async seen(market: OpenMarket, listingId: string): Promise<void> {
-    const key = keyOf(market, listingId);
-    const known = this.interests.get(key);
-    if (known) known.seen = Date.now();
-    if (this.stage.isPlanned(key)) return;
-    const listing = await listingOf(market, listingId);
-    if (!listing || !isWanted(listing)) return;
-    // The limit stays, or a lot that many look at would cost more every time.
-    if (!known) {
-      this.interests.set(key, {
-        seen: Date.now(),
-        most: listing.price.amount * this.stage.between(1.25, 1.7),
-        sales: 0,
-      });
-    }
-    this.plan(market, listing, [8, 14]);
-  }
-
-  /** They answer a real bid sooner than they would have bid themselves. */
-  async bidAgainst(market: OpenMarket, listingId: string): Promise<void> {
-    await this.seen(market, listingId);
-    const listing = await listingOf(market, listingId);
-    if (listing) this.plan(market, listing, [5, 10]);
-  }
-
-  /** Where nobody looks at one lot, somebody bids for another one. */
-  async bidSomewhere(market: OpenMarket): Promise<void> {
-    const all = (await market.data.all('listing')) as readonly unknown[];
-    const lots = (all as readonly Listing[]).filter((one) =>
-      isAuctionRunning(one),
-    );
-    // The first ones are those that others bid for before.
-    const lot = this.stage.pick(lots.slice(0, 20));
-    if (lot) await this.seen(market, lot.id);
-  }
-
-  private plan(
+  const plan = (
     market: OpenMarket,
     { id, saleMode }: Listing,
     [soonest, latest]: readonly [number, number],
-  ): void {
-    this.stage.later(
-      keyOf(market, id),
-      this.stage.between(soonest, latest),
-      () =>
-        saleMode === 'auction' ? this.bid(market, id) : this.buy(market, id),
+  ): Effect.Effect<void> =>
+    Effect.flatMap(stage.between(soonest, latest), (seconds) =>
+      stage.later(
+        keyOf(market, id),
+        seconds,
+        saleMode === 'auction' ? bid(market, id) : buy(market, id),
+      ),
     );
-  }
 
-  private async bid(market: OpenMarket, listingId: string): Promise<void> {
-    const [interest, listing] = await this.stillWanted(market, listingId);
-    if (!interest || !listing || !isAuctionRunning(listing)) return;
-    const bids = await market.data.all('bid', { filters: { listingId } });
+  const stillWanted = Effect.fnUntraced(function* (
+    market: OpenMarket,
+    listingId: string,
+  ) {
+    const interest = interests.get(keyOf(market, listingId));
+    const now = yield* Clock.currentTimeMillis;
+    if (!interest || now - interest.seen >= STILL_THERE) return undefined;
+    if (!(yield* stage.hub.isAnybodyIn(market.name))) return undefined;
+    const listing = yield* listingOf(market, listingId);
+    return listing && isWanted(listing, now)
+      ? { interest, listing }
+      : undefined;
+  });
+
+  const bid = Effect.fnUntraced(function* (
+    market: OpenMarket,
+    listingId: string,
+  ) {
+    const wanted = yield* stillWanted(market, listingId);
+    if (wanted?.listing.saleMode !== 'auction') return;
+    const { interest, listing } = wanted;
+    const bids = yield* market.data.all('bid', { filters: { listingId } });
     const leading = highestBid(bids as readonly unknown[] as readonly Bid[]);
     const amount = leading
       ? lowestNextBid(higherOf(leading.amount, listing.price))
       : listing.price;
     if (amount.amount > interest.most) return;
-    const bidder = await this.stage.somebody(market, [
+    const bidder = yield* stage.somebody(market, [
       leading?.bidderId,
-      await ownerOf(market, listing),
+      yield* ownerOf(market, listing),
     ]);
     if (!bidder) return;
-    await this.stage.create(
+    yield* stage.create(
       market,
       'bid',
       { listingId, bidderId: bidder.id, amount },
       bidder,
     );
-    this.plan(market, listing, [12, 30]);
-  }
+    yield* plan(market, listing, [12, 30]);
+  });
 
-  private async buy(market: OpenMarket, listingId: string): Promise<void> {
-    const [interest, listing] = await this.stillWanted(market, listingId);
-    if (!interest || !listing || !isWanted(listing)) return;
-    if (interest.sales >= SALES) return;
-    const buyer = await this.stage.somebody(market, [
-      await ownerOf(market, listing),
+  const buy = Effect.fnUntraced(function* (
+    market: OpenMarket,
+    listingId: string,
+  ) {
+    const wanted = yield* stillWanted(market, listingId);
+    if (!wanted || wanted.interest.sales >= SALES) return;
+    const { interest, listing } = wanted;
+    const buyer = yield* stage.somebody(market, [
+      yield* ownerOf(market, listing),
     ]);
     if (!buyer) return;
-    const [address] = await market.data.all('address', {
+    const [address] = yield* market.data.all('address', {
       filters: { userId: buyer.id },
     });
     const { title, price, pictures, sellerId } = listing;
     const picture = pictures[0];
-    await this.stage.create(
+    yield* stage.create(
       market,
       'order',
       {
@@ -130,23 +114,57 @@ export class OthersLooking {
       buyer,
     );
     interest.sales++;
-    this.plan(market, listing, [35, 80]);
-  }
+    yield* plan(market, listing, [35, 80]);
+  });
 
-  private async stillWanted(market: OpenMarket, listingId: string) {
-    const interest = this.interests.get(keyOf(market, listingId));
-    const isWatched =
-      interest &&
-      Date.now() - interest.seen < STILL_THERE &&
-      this.stage.hub.isAnybodyIn(market.configuration.market);
-    if (!isWatched) return [] as const;
-    return [interest, await listingOf(market, listingId)] as const;
-  }
+  const seen = Effect.fnUntraced(function* (
+    market: OpenMarket,
+    listingId: string,
+  ) {
+    const key = keyOf(market, listingId);
+    const now = yield* Clock.currentTimeMillis;
+    const known = interests.get(key);
+    if (known) known.seen = now;
+    if (yield* stage.isPlanned(key)) return;
+    const listing = yield* listingOf(market, listingId);
+    if (!listing || !isWanted(listing, now)) return;
+    // The limit stays, or a lot that many look at would cost more every time.
+    if (!interests.has(key)) {
+      const share = yield* stage.between(1.25, 1.7);
+      const most = listing.price.amount * share;
+      interests.set(key, { seen: now, most, sales: 0 });
+    }
+    yield* plan(market, listing, [8, 14]);
+  });
+
+  return {
+    seen,
+    /** They answer a real bid sooner than they would have bid themselves. */
+    bidAgainst: Effect.fnUntraced(function* (
+      market: OpenMarket,
+      listingId: string,
+    ) {
+      yield* seen(market, listingId);
+      const listing = yield* listingOf(market, listingId);
+      if (listing) yield* plan(market, listing, [5, 10]);
+    }),
+    /** Where nobody looks at one lot, somebody bids for another one. */
+    bidSomewhere: Effect.fnUntraced(function* (market: OpenMarket) {
+      const all = (yield* market.data.all('listing')) as readonly unknown[];
+      const now = yield* Clock.currentTimeMillis;
+      const lots = (all as readonly Listing[]).filter((one) =>
+        isAuctionRunning(one, new Date(now)),
+      );
+      // The first ones are those that others bid for before.
+      const lot = yield* stage.pick(lots.slice(0, 20));
+      if (lot) yield* seen(market, lot.id);
+    }),
+  };
 }
 
-function isWanted(listing: Listing): boolean {
+function isWanted(listing: Listing, now: number): boolean {
   const { saleMode, status, per, quantity } = listing;
-  if (saleMode === 'auction') return isAuctionRunning(listing);
+  if (saleMode === 'auction') return isAuctionRunning(listing, new Date(now));
   return (
     ['fixed-price', 'offers'].includes(saleMode) &&
     status === 'live' &&
@@ -158,24 +176,21 @@ function isWanted(listing: Listing): boolean {
 const higherOf = <T extends { readonly amount: number }>(one: T, other: T) =>
   one.amount >= other.amount ? one : other;
 
-function keyOf(market: OpenMarket, listingId: string): string {
-  return `${market.configuration.market} wants ${listingId}`;
-}
+const keyOf = ({ name }: OpenMarket, listingId: string) =>
+  `${name} wants ${listingId}`;
 
-export async function listingOf(
-  market: OpenMarket,
+export const listingOf = Effect.fnUntraced(function* (
+  { data }: OpenMarket,
   id: unknown,
-): Promise<Listing | undefined> {
+) {
   if (typeof id !== 'string') return undefined;
-  const [found] = await market.data.find('listing', [id]);
+  const [found] = yield* data.find('listing', [id]);
   return found as unknown as Listing | undefined;
-}
+});
 
 /** Nobody bids for what they sell. */
-export async function ownerOf(
-  market: OpenMarket,
+export const ownerOf = (
+  { data }: OpenMarket,
   { sellerId }: Pick<Listing, 'sellerId'>,
-): Promise<unknown> {
-  const [seller] = await market.data.find('seller', [sellerId]);
-  return seller?.['userId'];
-}
+) =>
+  Effect.map(data.find('seller', [sellerId]), ([seller]) => seller?.['userId']);

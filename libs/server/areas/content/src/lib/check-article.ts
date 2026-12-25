@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import {
   Article,
   articleStamp,
@@ -9,8 +10,8 @@ import {
   canWriteArticle,
   publishRefusal,
 } from '@marketplace/content/articles/util';
-import { Body, HttpError } from '@marketplace/server/http';
-import { ChangeCheck } from '@marketplace/server/plugins';
+import { Body, Forbidden, Item, noAccess } from '@marketplace/server/http';
+import { AreaMarket, MarketWish } from '@marketplace/server/plugins';
 import { Visitor, can } from '@marketplace/server/session';
 
 const APPROVES = 'content.approvals.manage';
@@ -39,16 +40,16 @@ const REFUSED = {
  * Who may put which words online. The browser hides the buttons, but anybody
  * can send a request without one.
  */
-export const checkArticle: ChangeCheck = (
-  { before, changes, by },
-  { configuration },
-) => {
-  const was = before as unknown as Article | undefined;
+export const checkArticle = Effect.fn('checkArticle')(function* (
+  { before, changes, by }: MarketWish,
+  { configuration }: AreaMarket,
+) {
+  const was = before as (Item & Article) | undefined;
   const person = personOf(by);
-  checkKind(was, changes, person);
+  if (!mayTouch(was, changes, person)) return yield* noAccess();
   if (!changes) return undefined;
-  const asks = configuration.modules.includes(APPROVALS);
-  const next = { ...was, ...changes } as unknown as Article;
+  const asks = (yield* configuration).modules.includes(APPROVALS);
+  const next = { ...was, ...changes } as Item & Article;
   const isRewritten =
     !was ||
     articleStamp(articleToEdit(next)) !== articleStamp(articleToEdit(was));
@@ -57,12 +58,14 @@ export const checkArticle: ChangeCheck = (
     : changes;
   if (!asks) return signed;
 
-  checkTranslations(was, changes, person);
+  if (!mayTranslate(was, changes, person)) return yield* refuse('not-allowed');
   if (goesOut(was, next)) {
     // Nobody can approve what nobody has seen, and sending it along hides it.
-    if (!was || isRewritten || showsOther(was, next)) refuse('not-allowed');
+    if (!was || isRewritten || showsOther(was, next)) {
+      return yield* refuse('not-allowed');
+    }
     const refusal = publishRefusal(was, person, asks);
-    if (refusal) refuse(refusal);
+    if (refusal) return yield* refuse(refusal);
     return was.stage === 'approved'
       ? without(signed, ['stage', 'reviewerId'])
       : { ...signed, stage: 'approved', reviewerId: person.id };
@@ -77,34 +80,39 @@ export const checkArticle: ChangeCheck = (
     // What was approved isn't what would go online.
     ...(next.status === 'scheduled' && { status: 'draft' }),
   };
-};
+});
 
 /** Readers see guides, so in a market with approvals nobody writes past them. */
-export const checkGuide: ChangeCheck = ({ by }, { configuration }) => {
-  if (configuration.modules.includes(APPROVALS) && !can(by, APPROVES)) {
-    refuse('not-allowed');
+export const checkGuide = Effect.fn('checkGuide')(function* (
+  { by }: MarketWish,
+  { configuration }: AreaMarket,
+) {
+  const { modules } = yield* configuration;
+  if (modules.includes(APPROVALS) && !can(by, APPROVES)) {
+    return yield* refuse('not-allowed');
   }
-  return undefined;
-};
+});
 
 /** Whoever may build pages can't write guides because of that. */
-function checkKind(
+function mayTouch(
   was: Article | undefined,
   changes: Body | undefined,
   person: ArticlePerson,
-): void {
+): boolean {
   const kinds = [was?.kind, changes?.['kind'] as Article['kind'] | undefined];
   const isTheirs = kinds.every(
     (kind) => kind === undefined || canWriteArticle(person, kind),
   );
-  if (isTheirs) return;
+  if (isTheirs) return true;
   const names = Object.keys(changes ?? {});
   const own = Object.entries(PARTS)
     .filter(([permission]) => person.can(permission))
     .flatMap(([, fields]) => fields);
-  if (!was || !names.length || !names.every((name) => own.includes(name))) {
-    throw new HttpError(403, "You don't have access to this");
-  }
+  return (
+    was !== undefined &&
+    names.length > 0 &&
+    names.every((name) => own.includes(name))
+  );
 }
 
 /** Whether somebody would read it, now or later, who couldn't before. */
@@ -127,18 +135,20 @@ const showsOther = (was: Article, next: Article): boolean =>
   articleStamp(next) !== articleStamp(articleToEdit(was));
 
 /** Those are online at once. The desk for them has its own checks. */
-function checkTranslations(
+function mayTranslate(
   was: Article | undefined,
   { translations }: Body,
   { can }: ArticlePerson,
-): void {
+): boolean {
   const isSame =
     translations === undefined ||
     JSON.stringify(translations) === JSON.stringify(was?.translations ?? []);
-  if (isSame || was?.status !== 'published') return;
-  if (!can(APPROVES) && !can('content.translation-desk.manage')) {
-    refuse('not-allowed');
-  }
+  return (
+    isSame ||
+    was?.status !== 'published' ||
+    can(APPROVES) ||
+    can('content.translation-desk.manage')
+  );
 }
 
 const personOf = (visitor: Visitor): ArticlePerson => ({
@@ -146,9 +156,8 @@ const personOf = (visitor: Visitor): ArticlePerson => ({
   can: (permission) => can(visitor, permission),
 });
 
-function refuse(why: keyof typeof REFUSED): never {
-  throw new HttpError(403, REFUSED[why]);
-}
+const refuse = (why: keyof typeof REFUSED) =>
+  new Forbidden({ message: REFUSED[why] });
 
 const without = (body: Body, fields: readonly string[]): Body =>
   Object.fromEntries(

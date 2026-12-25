@@ -1,70 +1,102 @@
-import { FastifyPluginAsync } from 'fastify';
-import { Company } from '@marketplace/core/authentication/util';
-import { HttpError } from '@marketplace/server/http';
-import type { DoorOptions } from './session-routes';
-import { SMALL, bodyOf, user } from './session-schemas';
-import { requireSignedIn, signedInOnly } from '@marketplace/server/session';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  NotFound,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  Access,
+  FromVisitor,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
+import { Authentication } from './authentication';
+import { FrontDoor } from './front-door';
+import { SMALL, user } from './session-schemas';
 
-const company = {
-  type: 'object',
-  properties: {
-    id: { type: 'string' },
-    name: { type: 'string' },
-    role: { type: 'string' },
-    isCurrent: { type: 'boolean' },
-  },
-} as const;
+const Company = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  role: Schema.String,
+  isCurrent: Schema.Boolean,
+});
+
+const CompaniesApi = HttpApi.make('companies').add(
+  HttpApiGroup.make('companies')
+    .add(
+      HttpApiEndpoint.get('all', '/', {
+        success: Schema.Array(Company),
+        error: refusals,
+      }),
+      HttpApiEndpoint.put('actFor', '/current', {
+        payload: Schema.Struct({ id: Schema.NullOr(textUpTo(200)) }),
+        success: user.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }).annotate(BodyLimit, SMALL),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .prefix('/api/session/companies')
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  CompaniesApi,
+  'companies',
+  Effect.fnUntraced(function* (all) {
+    const door = yield* FrontDoor;
+    const authentication = yield* Authentication;
+    return (
+      all
+        .handle(
+          'all',
+          Effect.fnUntraced(function* () {
+            const { session, user } = yield* signedIn;
+            const { companies } = yield* authentication.sourceOf(
+              session.signedInAt,
+            );
+            if (!companies) return [];
+            return (yield* companies.list(session.person.id)).map((one) => ({
+              ...one,
+              isCurrent: one.name === user.organization,
+            }));
+          }),
+        )
+        // Acts for another company, or for nobody but themselves. It is a new
+        // session, so nothing they may no longer do stays open.
+        .handle(
+          'actFor',
+          Effect.fnUntraced(function* ({ payload }) {
+            const { session } = yield* signedIn;
+            const { person, signedInAt, confirmedUntil } = session;
+            const { companies } = yield* authentication.sourceOf(signedInAt);
+            const next = companies
+              ? yield* companies.actFor(person.id, payload.id ?? undefined)
+              : undefined;
+            if (!next) {
+              return yield* new NotFound({
+                message: 'You are not with that company',
+              });
+            }
+            return yield* door.open(
+              { ...next, secret: next.secret ?? person.secret },
+              signedInAt,
+              { confirmedUntil },
+            );
+          }),
+        )
+    );
+  }),
+);
 
 /** `/session/companies`: for whom somebody is here. */
-export const companyRoutes: FastifyPluginAsync<DoorOptions> = async (
-  app,
-  { door, authentication },
-) => {
-  app.addHook('onRequest', signedInOnly);
-
-  app.get(
-    '/',
-    { schema: { response: { 200: { type: 'array', items: company } } } },
-    async ({ visitor }): Promise<readonly Company[]> => {
-      const { session, user } = requireSignedIn(visitor);
-      const { companies } = authentication(session.signedInAt);
-      const all = (await companies?.list(session.person.id)) ?? [];
-      return all.map((one) => ({
-        ...one,
-        isCurrent: one.name === user.organization,
-      }));
-    },
-  );
-
-  /**
-   * Acts for another company, or for nobody but themselves. It is a new
-   * session, so nothing they may no longer do stays open.
-   */
-  app.put<{ Body: { id: string | null } }>(
-    '/current',
-    {
-      bodyLimit: SMALL,
-      schema: {
-        body: bodyOf({ id: { type: ['string', 'null'], maxLength: 200 } }),
-        response: { 201: user },
-      },
-    },
-    async (request, reply) => {
-      const { session } = requireSignedIn(request.visitor);
-      const { person, signedInAt, confirmedUntil } = session;
-      const { companies } = authentication(signedInAt);
-      const next = await companies?.actFor(
-        person.id,
-        request.body.id ?? undefined,
-      );
-      if (!next) throw new HttpError(404, 'You are not with that company');
-      return door.open(
-        request,
-        reply,
-        { ...next, secret: next.secret ?? person.secret },
-        signedInAt,
-        { confirmedUntil },
-      );
-    },
-  );
-};
+export const companyRoutes = HttpApiBuilder.layer(CompaniesApi).pipe(
+  Layer.provide(handlers),
+);

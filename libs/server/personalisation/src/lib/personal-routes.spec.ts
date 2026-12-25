@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
 import { PersonalBook } from './personal-book';
 import { personalRoutes } from './personal-routes';
@@ -7,7 +8,7 @@ const BASE = '/api/markets/sneakers/personal';
 
 describe('personalRoutes', () => {
   it('gives visitors no groups, and nothing anybody may keep', async () => {
-    const { server } = await createServer();
+    const server = await createServer();
 
     const answer = await server.visitor().get(BASE);
 
@@ -16,7 +17,7 @@ describe('personalRoutes', () => {
   });
 
   it('keeps what somebody chose, only for them', async () => {
-    const { server } = await createServer();
+    const server = await createServer();
     const ada = await server.signedIn('ada');
     const table = `${BASE}/own/${encodeURIComponent('table:orders')}`;
 
@@ -30,7 +31,7 @@ describe('personalRoutes', () => {
   });
 
   it('doesn’t let people set their own price', async () => {
-    const { server } = await createServer();
+    const server = await createServer();
     const ada = await server.signedIn('ada');
 
     const answer = await ada.put(`${BASE}/own/prices`, { percentOff: 90 });
@@ -39,7 +40,7 @@ describe('personalRoutes', () => {
   });
 
   it('lets only an operator manage groups and what they get', async () => {
-    const { server } = await createServer();
+    const server = await createServer();
     const group = `${BASE}/operator/groups/vip`;
     const price = `${BASE}/operator/settings/group:vip/prices`;
     const ben = await server.signedIn('ben');
@@ -57,11 +58,6 @@ describe('personalRoutes', () => {
     ]);
   });
 
-  async function createServer() {
-    const book = new PersonalBook();
-    const server = await createMarketServer((app) =>
-      app.register(personalRoutes, { prefix: '/personal', book }),
-    );
-    return { server, book };
-  }
+  const createServer = () =>
+    createMarketServer(personalRoutes.pipe(Layer.provide(PersonalBook.layer)));
 });

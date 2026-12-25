@@ -1,6 +1,7 @@
+import { Context, Effect, Layer } from 'effect';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Quote } from '@marketplace/entities/quote/model';
-import { AreaMarket } from '@marketplace/server/plugins';
+import { AreaMarket, forEachMarket } from '@marketplace/server/plugins';
 import { Damage, kindOfThing } from '@marketplace/services/insurance/util';
 import { HandedIn } from '@marketplace/services/paperwork/util';
 import { writePlace } from '@marketplace/services/transport/util';
@@ -17,52 +18,79 @@ export interface ServiceFile {
  * What providers know about the offers they made. In memory: a client asks the
  * systems of their providers instead.
  */
-export class ServiceFiles {
-  private readonly markets = new WeakMap<
-    AreaMarket,
-    Map<string, ServiceFile>
-  >();
-
-  open(market: AreaMarket, quoteId: string, choice: Choice): void {
-    this.of(market).set(quoteId, { choice, damages: [], handedIn: [] });
+export class ServiceFiles extends Context.Service<
+  ServiceFiles,
+  {
+    readonly open: (
+      market: AreaMarket,
+      quoteId: string,
+      choice: Choice,
+    ) => Effect.Effect<void>;
+    /** Offers that were there before get what fits them. */
+    readonly find: (
+      market: AreaMarket,
+      quote: Quote,
+    ) => Effect.Effect<ServiceFile>;
+    /** Looks and writes in one step, so nothing gets lost in between. */
+    readonly change: (
+      market: AreaMarket,
+      quote: Quote,
+      changes: (file: ServiceFile) => Partial<ServiceFile>,
+    ) => Effect.Effect<ServiceFile>;
   }
-
-  /** Offers that were there before get what fits them. */
-  async find(market: AreaMarket, quote: Quote): Promise<ServiceFile> {
-    const known = this.of(market).get(quote.id);
-    if (known) return known;
-    const [listing] = quote.listingId
-      ? await market.data.find('listing', [quote.listingId])
-      : [];
-    this.open(
-      market,
-      quote.id,
-      probableChoice(quote, listing as unknown as Listing | undefined),
-    );
-    return this.find(market, quote);
-  }
-
-  change(
-    market: AreaMarket,
-    quoteId: string,
-    changes: Partial<ServiceFile>,
-  ): ServiceFile {
-    const files = this.of(market);
-    const file = files.get(quoteId);
-    if (!file) throw new Error(`No file for ${quoteId}`);
-    const changed = { ...file, ...changes };
-    files.set(quoteId, changed);
-    return changed;
-  }
-
-  private of(market: AreaMarket): Map<string, ServiceFile> {
-    const known = this.markets.get(market);
-    if (known) return known;
-    const files = new Map<string, ServiceFile>();
-    this.markets.set(market, files);
-    return files;
-  }
+>()('marketplace/server/areas/services/ServiceFiles') {
+  static readonly layer = Layer.effect(
+    ServiceFiles,
+    Effect.gen(function* () {
+      const filesIn = yield* forEachMarket(() =>
+        Effect.sync(() => new Map<string, ServiceFile>()),
+      );
+      const find = Effect.fn('ServiceFiles.find')(function* (
+        market: AreaMarket,
+        quote: Quote,
+      ) {
+        const files = yield* filesIn(market);
+        const known = files.get(quote.id);
+        if (known) return known;
+        const [listing] = quote.listingId
+          ? yield* market.data.find('listing', [quote.listingId])
+          : [];
+        // Somebody else may have looked in the meantime.
+        const file =
+          files.get(quote.id) ??
+          newFile(
+            probableChoice(quote, listing as unknown as Listing | undefined),
+          );
+        files.set(quote.id, file);
+        return file;
+      });
+      return ServiceFiles.of({
+        find,
+        open: (market, quoteId, choice) =>
+          Effect.map(
+            filesIn(market),
+            (files) => void files.set(quoteId, newFile(choice)),
+          ),
+        change: Effect.fn('ServiceFiles.change')(
+          function* (market, quote, changes) {
+            const first = yield* find(market, quote);
+            const files = yield* filesIn(market);
+            const file = files.get(quote.id) ?? first;
+            const changed = { ...file, ...changes(file) };
+            files.set(quote.id, changed);
+            return changed;
+          },
+        ),
+      });
+    }),
+  );
 }
+
+const newFile = (choice: Choice): ServiceFile => ({
+  choice,
+  damages: [],
+  handedIn: [],
+});
 
 function probableChoice(quote: Quote, listing: Listing | undefined): Choice {
   const worth = listing?.price.amount ?? Math.round(quote.total.amount * 20);

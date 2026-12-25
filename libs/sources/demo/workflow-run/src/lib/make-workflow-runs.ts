@@ -19,7 +19,6 @@ export function makeWorkflowRuns(
   demo: DemoStart,
   chance: Chance,
 ): readonly WorkflowRunRecord[] {
-  const now = demo.now();
   const all = WORLD_WORKFLOWS.filter(
     ({ kind, runs }) => kind === 'flow' && runs > 0,
   ).flatMap((workflow) => {
@@ -39,7 +38,7 @@ export function makeWorkflowRuns(
         isTest: false,
         depth: 0,
         startedAt,
-        ...walk(workflow, values, new Date(startedAt), now, chance),
+        ...walk(workflow, values, new Date(startedAt), demo.firstDay, chance),
       };
     });
   });

@@ -1,50 +1,30 @@
-import { schemaOf } from '@marketplace/server/versions';
+import { Schema } from 'effect';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import { textUpTo } from '@marketplace/server/http';
 import { MarketDefinition, Preset } from '@marketplace/server/markets';
-import { OpenMarket } from '@marketplace/server/open-market';
-
-/** What somebody in the studio says about a market they open. */
-export interface NewMarket {
-  /** Its address. */
-  readonly market: string;
-  readonly name: string;
-  readonly description: string;
-  readonly language: string;
-  readonly currency: string;
-  readonly preset: string;
-  /** A market that is there already. */
-  readonly like: string;
-}
+import { schemaOf } from '@marketplace/server/versions';
 
 /** Below the address of the server there is more than markets. */
 const TAKEN = ['api', 'not-found'];
 
-export const newMarketSchema = {
-  type: 'object',
-  additionalProperties: false,
-  required: [
-    'market',
-    'name',
-    'description',
-    'language',
-    'currency',
-    'preset',
-    'like',
-  ],
-  properties: {
-    market: {
-      type: 'string',
-      maxLength: 40,
-      pattern: '^[a-z0-9]+(-[a-z0-9]+)*$',
-      not: { enum: TAKEN },
-    },
-    name: schemaOf('name'),
-    description: { type: 'string', maxLength: 200 },
-    language: schemaOf('language'),
-    currency: schemaOf('currency'),
-    preset: { type: 'string', maxLength: 60 },
-    like: { type: 'string', maxLength: 40 },
-  },
-} as const;
+/** What somebody in the studio says about a market they open. */
+export const NewMarket = Schema.Struct({
+  /** Its address. */
+  market: textUpTo(40).check(
+    Schema.isPattern(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+    Schema.makeFilter((address) => !TAKEN.includes(address), {
+      expected: 'an address nobody else needs',
+    }),
+  ),
+  name: schemaOf('name'),
+  description: textUpTo(200),
+  language: schemaOf('language'),
+  currency: schemaOf('currency'),
+  preset: textUpTo(60),
+  /** A market that is there already. */
+  like: textUpTo(40),
+});
+export type NewMarket = typeof NewMarket.Type;
 
 /**
  * It looks like its preset and does business like another market: the same
@@ -54,7 +34,10 @@ export const newMarketSchema = {
 export function defineMarket(
   { market, name, description, language, currency }: NewMarket,
   preset: Preset,
-  like: Pick<OpenMarket, 'configuration' | 'definition'>,
+  like: {
+    readonly configuration: MarketConfiguration;
+    readonly definition: MarketDefinition;
+  },
 ): MarketDefinition {
   const { modules, catalog, navigation, theme } = like.configuration;
   return {

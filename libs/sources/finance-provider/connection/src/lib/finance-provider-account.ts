@@ -3,6 +3,7 @@ import {
   ProviderPage,
   ProviderRecords,
   ProviderRequest,
+  ProviderResponse,
   secondsIn,
 } from '@marketplace/core/sources/util';
 import type {
@@ -28,11 +29,15 @@ export class FinanceProviderAccount extends ProviderRecords<
   protected readonly address = 'https://finance.invalid/partner/v1';
   protected readonly firstPage = 'pageToken=';
 
-  protected async headersOf({ method, path }: ProviderRequest) {
+  protected headersOf(signature: string) {
     return {
       'X-Partner': this.market,
-      'X-Signature': await signatureOf(this.reach.key, `${method} ${path}`),
+      'X-Signature': signature,
     };
+  }
+
+  protected override credential({ method, path }: ProviderRequest) {
+    return signatureOf(this.key, `${method} ${path}`);
   }
 
   protected reasonIn({ detail, title }: { detail?: string; title?: string }) {
@@ -47,7 +52,7 @@ export class FinanceProviderAccount extends ProviderRecords<
     return { items, next: next && ask(`pageToken=${next}`) };
   }
 
-  protected override pauseIn(response: Response): number {
+  protected override pauseIn(response: ProviderResponse): number {
     return secondsIn(response, 2);
   }
 }

@@ -1,211 +1,257 @@
-import { FastifyRequest } from 'fastify';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { OnServer, SourceError } from '@marketplace/core/sources/util';
 import type {
   Admission,
   DoorDesk,
-  HoldDetails,
-  HoldRequest,
+  HoldAnswer,
   PlaceDesk,
-  Scan,
 } from '@marketplace/entities/ticket/contract';
 import type { Ticket } from '@marketplace/entities/ticket/model';
 import type { VenueEvent } from '@marketplace/entities/venue-event/model';
-import { HttpError } from '@marketplace/server/http';
-import { AreaMarket, AreaPlugin } from '@marketplace/server/plugins';
-import { can, requirePermission } from '@marketplace/server/session';
-import { OpenHolds } from './open-holds';
+import {
+  Conflict,
+  NotPossible,
+  answerOf,
+  clientAddress,
+  numberBetween,
+  oneOf,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  AreaPlugin,
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  forEachMarket,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  can,
+  onlyWith,
+} from '@marketplace/server/session';
+import { makeOpenHolds } from './open-holds';
 
 /** Long enough to pay, short enough for whoever waits for these seats. */
 const HOLD_MINUTES = 10;
 const DESK = 'venues.box-office.manage';
 const DOOR = 'venues.entry.manage';
 
-const id = { type: 'string', minLength: 1, maxLength: 200 } as const;
-const codeParams = {
-  type: 'object',
-  required: ['code'],
-  properties: { code: id },
-} as const;
-interface CodeParams {
-  readonly code: string;
-}
+const id = textUpTo(200, 1);
+const listOf = <Items extends Schema.Constraint>(
+  items: Items,
+  most: number,
+  least = 0,
+) =>
+  Schema.Array(items).check(
+    Schema.isMinLength(least),
+    Schema.isMaxLength(most),
+  );
+/** `2026-03-09T18:00:00Z`: without a zone nobody knows when that was. */
+const moment = Schema.String.check(
+  Schema.makeFilter(
+    (text) =>
+      /^\d{4}-\d{2}-\d{2}[t\s]\d{2}:\d{2}:\d{2}(\.\d+)?(z|[+-]\d{2}(:?\d{2})?)$/i.test(
+        text,
+      ) && !Number.isNaN(Date.parse(text)),
+    { expected: 'a moment such as 2026-03-09T18:00:00Z' },
+  ),
+);
+const heldPlaces = { ...inMarket, code: id };
 
-interface OwnState {
-  readonly holds: OpenHolds;
-  /** What the door said to each scan. */
-  readonly scans: Map<string, Admission>;
-}
+const VenuesApi = HttpApi.make('venues').add(
+  HttpApiGroup.make('venues')
+    .add(
+      HttpApiEndpoint.post('hold', '/place-holds', {
+        params: inMarket,
+        payload: Schema.Struct({
+          eventId: id,
+          places: listOf(id, 50, 1),
+          reduced: Schema.optionalKey(listOf(id, 50)),
+          keepRest: Schema.optionalKey(Schema.Boolean),
+          buyerId: Schema.optionalKey(id),
+          minutes: Schema.optionalKey(numberBetween(1, 60)),
+        }),
+        success: answerOf<HoldAnswer>(),
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('release', '/place-holds/:code', {
+        params: heldPlaces,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+      // Only for whoever takes the money themselves. An order pays for what people buy online.
+      HttpApiEndpoint.post('sell', '/place-holds/:code/tickets', {
+        params: heldPlaces,
+        payload: Schema.Struct({
+          buyerId: Schema.optionalKey(id),
+          holderNames: Schema.optionalKey(listOf(textUpTo(120), 50)),
+          channel: Schema.optionalKey(
+            oneOf(['online', 'door', 'guest', 'season']),
+          ),
+          desk: Schema.optionalKey(textUpTo(80)),
+          paidWith: Schema.optionalKey(oneOf(['cash', 'card'])),
+        }),
+        success: answerOf<{ readonly items: readonly Ticket[] }>(),
+        error: refusals,
+      }).annotate(Access, onlyWith(DESK)),
+      // Several at once: a phone at the door sends what it read without a connection.
+      HttpApiEndpoint.post('admit', '/admissions', {
+        params: inMarket,
+        payload: Schema.Struct({
+          eventId: id,
+          scans: listOf(
+            Schema.Struct({
+              id,
+              code: id,
+              at: moment,
+              gate: Schema.optionalKey(textUpTo(80)),
+              leaves: Schema.optionalKey(Schema.Boolean),
+            }),
+            500,
+            1,
+          ),
+        }),
+        success: answerOf<{ readonly items: readonly Admission[] }>(),
+        error: refusals,
+      }).annotate(Access, onlyWith(DOOR)),
+    )
+    .prefix(areaPath('venues'))
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  VenuesApi,
+  'venues',
+  Effect.fnUntraced(function* (all) {
+    const holdsIn = yield* forEachMarket(() => makeOpenHolds);
+    /** What the door said to each scan. */
+    const scansIn = yield* forEachMarket(() =>
+      Effect.sync(
+        () => new Map<string, Effect.Effect<Admission, SourceError>>(),
+      ),
+    );
+
+    return all
+      .handle(
+        'hold',
+        Effect.fnUntraced(function* ({ payload }) {
+          const visitor = yield* CurrentVisitor;
+          const market = yield* CurrentAreaMarket;
+          const isStaff = can(visitor, DESK);
+          const { eventId, places, reduced, keepRest } = payload;
+          const minutes = isStaff
+            ? (payload.minutes ?? HOLD_MINUTES)
+            : HOLD_MINUTES;
+          const desk = yield* ticketDesk;
+          const event = (yield* market.data.findOne(
+            'venue-event',
+            eventId,
+          )) as unknown as VenueEvent;
+          const holds = yield* holdsIn(market);
+          const who = visitor.user?.id ?? (yield* clientAddress);
+          const begun = yield* holds.begin(
+            who,
+            { eventId, places: places.length },
+            { most: isStaff ? Infinity : event.ticketsEach, minutes },
+          );
+          if (!begun) {
+            return yield* new Conflict({
+              message: 'You already hold as many places as one may',
+            });
+          }
+          const answer = yield* desk
+            .hold({
+              eventId,
+              places,
+              reduced,
+              keepRest,
+              minutes,
+              // Nobody else gets to say who buys.
+              buyerId: isStaff ? payload.buyerId : visitor.user?.id,
+            })
+            .pipe(Effect.onError(() => holds.end(who, begun)));
+          yield* answer.holdCode
+            ? holds.giveCode(begun, answer.holdCode)
+            : holds.end(who, begun);
+          // The code opens the door. It isn't theirs before they paid.
+          return { ...answer, tickets: answer.tickets.map(withoutCode) };
+        }),
+      )
+      .handle(
+        'release',
+        Effect.fnUntraced(function* ({ params: { code } }) {
+          yield* (yield* ticketDesk).release(code);
+          const holds = yield* holdsIn(yield* CurrentAreaMarket);
+          yield* holds.endByCode(code);
+        }),
+      )
+      .handle(
+        'sell',
+        Effect.fnUntraced(function* ({ params: { code }, payload }) {
+          const market = yield* CurrentAreaMarket;
+          const items = yield* (yield* ticketDesk).confirm(code, payload);
+          yield* (yield* holdsIn(market)).endByCode(code);
+          yield* market.audit.add(
+            yield* CurrentVisitor,
+            'Sold tickets',
+            items.map(({ number }) => number).join(', '),
+          );
+          return { items };
+        }),
+      )
+      .handle(
+        'admit',
+        Effect.fnUntraced(function* ({ payload: { eventId, scans } }) {
+          const desk = yield* ticketDesk;
+          const known = yield* scansIn(yield* CurrentAreaMarket);
+          const items = yield* Effect.forEach(
+            scans,
+            Effect.fnUntraced(function* (scan) {
+              const key = `${eventId} ${scan.id}`;
+              const asked = yield* Effect.cached(
+                desk
+                  .admit(eventId, scan)
+                  // Whoever sends it again gets another chance.
+                  .pipe(
+                    Effect.onError(() => Effect.sync(() => known.delete(key))),
+                  ),
+              );
+              // The answer got lost on its way. A second look would say "already inside".
+              const answer = known.get(key) ?? asked;
+              known.set(key, answer);
+              return yield* answer;
+            }),
+          );
+          return { items };
+        }),
+      );
+  }),
+);
 
 /** Sells each place once, and lets each ticket in once. */
-export const venuesServer: AreaPlugin = async (app, { marketOf }) => {
-  const states = new WeakMap<AreaMarket, OwnState>();
-  const stateOf = (request: FastifyRequest): OwnState => {
-    const market = marketOf(request);
-    const state = states.get(market) ?? {
-      holds: new OpenHolds(),
-      scans: new Map(),
-    };
-    states.set(market, state);
-    return state;
-  };
-  const deskOf = (request: FastifyRequest): PlaceDesk & DoorDesk => {
-    const desk = marketOf(request).data.service<PlaceDesk & DoorDesk>('ticket');
-    if (!desk?.hold) throw new HttpError(405, 'There are no tickets here');
-    return desk;
-  };
-
-  app.post<{ Body: HoldRequest }>(
-    '/place-holds',
-    {
-      schema: {
-        body: {
-          type: 'object',
-          required: ['eventId', 'places'],
-          properties: {
-            eventId: id,
-            places: { type: 'array', minItems: 1, maxItems: 50, items: id },
-            reduced: { type: 'array', maxItems: 50, items: id },
-            keepRest: { type: 'boolean' },
-            buyerId: id,
-            minutes: { type: 'number', minimum: 1, maximum: 60 },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { visitor, body } = request;
-      const isStaff = can(visitor, DESK);
-      const { eventId, places, reduced, keepRest } = body;
-      const minutes = isStaff ? (body.minutes ?? HOLD_MINUTES) : HOLD_MINUTES;
-      const desk = deskOf(request);
-      const event = (await marketOf(request).data.findOne(
-        'venue-event',
-        eventId,
-      )) as unknown as VenueEvent;
-      const { holds } = stateOf(request);
-      const who = visitor.user?.id ?? request.ip;
-      const begun = holds.begin(
-        who,
-        { eventId, places: places.length },
-        { most: isStaff ? Infinity : event.ticketsEach, minutes },
-      );
-      if (!begun) {
-        throw new HttpError(409, 'You already hold as many places as one may');
-      }
-      try {
-        const answer = await desk.hold({
-          eventId,
-          places,
-          reduced,
-          keepRest,
-          minutes,
-          // Nobody else gets to say who buys.
-          buyerId: isStaff ? body.buyerId : visitor.user?.id,
-        });
-        if (answer.holdCode) begun.code = answer.holdCode;
-        else holds.end(who, begun);
-        // The code opens the door. It isn't theirs before they paid.
-        return { ...answer, tickets: answer.tickets.map(withoutCode) };
-      } catch (error) {
-        holds.end(who, begun);
-        throw error;
-      }
-    },
-  );
-
-  app.delete<{ Params: CodeParams }>(
-    '/place-holds/:code',
-    { schema: { params: codeParams } },
-    async (request, reply) => {
-      const { code } = request.params;
-      await deskOf(request).release(code);
-      stateOf(request).holds.endByCode(code);
-      return reply.code(204).send();
-    },
-  );
-
-  // Only for whoever takes the money themselves. An order pays for what people buy online.
-  app.post<{ Params: CodeParams; Body: HoldDetails }>(
-    '/place-holds/:code/tickets',
-    {
-      onRequest: async ({ visitor }) => requirePermission(visitor, DESK),
-      schema: {
-        params: codeParams,
-        body: {
-          type: 'object',
-          properties: {
-            buyerId: id,
-            holderNames: {
-              type: 'array',
-              maxItems: 50,
-              items: { type: 'string', maxLength: 120 },
-            },
-            channel: { enum: ['online', 'door', 'guest', 'season'] },
-            desk: { type: 'string', maxLength: 80 },
-            paidWith: { enum: ['cash', 'card'] },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { code } = request.params;
-      const items = await deskOf(request).confirm(code, request.body);
-      stateOf(request).holds.endByCode(code);
-      marketOf(request).audit.add(
-        request.visitor,
-        'Sold tickets',
-        items.map(({ number }) => number).join(', '),
-      );
-      return { items };
-    },
-  );
-
-  // Several at once: a phone at the door sends what it read without a connection.
-  app.post<{ Body: { eventId: string; scans: readonly Scan[] } }>(
-    '/admissions',
-    {
-      onRequest: async ({ visitor }) => requirePermission(visitor, DOOR),
-      schema: {
-        body: {
-          type: 'object',
-          required: ['eventId', 'scans'],
-          properties: {
-            eventId: id,
-            scans: {
-              type: 'array',
-              minItems: 1,
-              maxItems: 500,
-              items: {
-                type: 'object',
-                required: ['id', 'code', 'at'],
-                properties: {
-                  id,
-                  code: id,
-                  at: { type: 'string', format: 'date-time' },
-                  gate: { type: 'string', maxLength: 80 },
-                  leaves: { type: 'boolean' },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { eventId, scans } = request.body;
-      const desk = deskOf(request);
-      const known = stateOf(request).scans;
-      const items: Admission[] = [];
-      for (const scan of scans) {
-        const key = `${eventId} ${scan.id}`;
-        // The answer got lost on its way. A second look would say "already inside".
-        const answer = known.get(key) ?? (await desk.admit(eventId, scan));
-        known.set(key, answer);
-        items.push(answer);
-      }
-      return { items };
-    },
-  );
+export const venuesServer: AreaPlugin = {
+  area: 'venues',
+  layer: HttpApiBuilder.layer(VenuesApi).pipe(Layer.provide(handlers)),
 };
+
+const ticketDesk = Effect.gen(function* () {
+  const { data } = yield* CurrentAreaMarket;
+  const desk = data.service<OnServer<PlaceDesk & DoorDesk>>('ticket');
+  if (desk?.hold) return desk;
+  return yield* new NotPossible({ message: 'There are no tickets here' });
+});
 
 const withoutCode = (ticket: Ticket): Ticket => ({
   ...ticket,

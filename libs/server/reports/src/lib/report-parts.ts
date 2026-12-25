@@ -1,8 +1,9 @@
+import { Effect } from 'effect';
 import { WidgetPlacement } from '@marketplace/core/configuration/util';
 import { CASE_TOPIC_OPTIONS } from '@marketplace/entities/case/model';
 import { CLAIM_REASON_OPTIONS } from '@marketplace/entities/claim/model';
 import { slugify } from '@marketplace/toolkit/text';
-import { HttpError } from '@marketplace/server/http';
+import { Unreadable } from '@marketplace/server/http';
 import { Item, OpenMarket } from '@marketplace/server/open-market';
 import { Audience } from './report-access';
 
@@ -66,26 +67,31 @@ interface Asked {
 
 /** What comes from the market. A seller only finds their own listings, and no other sellers. */
 const FROM_MARKET: Readonly<
-  Record<string, (asked: Asked) => Promise<readonly Part[]> | readonly Part[]>
+  Record<string, (asked: Asked) => Effect.Effect<readonly Part[]>>
 > = {
-  listing: async (asked) =>
-    (await listingsOf(asked, 'live')).map((item) => partOf(item, 'title')),
-  // Somebody saw what is sold before, and looks for it in vain now.
-  term: async (asked) =>
-    searchesFor(
-      await listingsOf(asked, asked.metric === MISSED ? 'sold' : 'live'),
+  listing: (asked) =>
+    Effect.map(listingsOf(asked, 'live'), (items) =>
+      items.map((item) => partOf(item, 'title')),
     ),
-  category: async ({ market }) => {
-    const visible = { filters: { status: 'visible' } };
-    const categories = await market.data.all('category', visible);
-    return categories.map((item) => partOf(item, 'name'));
-  },
-  seller: async ({ market, audience }) => {
-    if (audience.sellerId) return [];
-    const sellers = await market.data.all('seller', { sort: '-sales' });
-    return sellers.map((item) => partOf(item, 'name'));
-  },
-  widget: ({ market }) => widgetsOn(market.configuration.pages),
+  // Somebody saw what is sold before, and looks for it in vain now.
+  term: (asked) =>
+    Effect.map(
+      listingsOf(asked, asked.metric === MISSED ? 'sold' : 'live'),
+      searchesFor,
+    ),
+  category: ({ market }) =>
+    Effect.map(
+      market.data.all('category', { filters: { status: 'visible' } }),
+      (categories) => categories.map((item) => partOf(item, 'name')),
+    ),
+  seller: ({ market, audience }) =>
+    audience.sellerId
+      ? Effect.succeed([])
+      : Effect.map(market.data.all('seller', { sort: '-sales' }), (sellers) =>
+          sellers.map((item) => partOf(item, 'name')),
+        ),
+  widget: ({ market }) =>
+    Effect.map(market.configuration, ({ pages }) => widgetsOn(pages)),
 };
 
 /** Everything a number can be split by. The steps to an order are numbers of their own. */
@@ -96,18 +102,13 @@ export const SPLITS: ReadonlySet<string> = new Set([
 ]);
 
 /** @param by such as `country` or `listing` */
-export async function partsBy(
-  by: string,
-  metric: string,
-  market: OpenMarket,
-  audience: Audience,
-): Promise<readonly Part[]> {
+export const partsBy = Effect.fnUntraced(function* (by: string, asked: Asked) {
   if (Object.hasOwn(FIXED, by)) return FIXED[by];
   if (!Object.hasOwn(FROM_MARKET, by)) {
-    throw new HttpError(400, "Numbers can't be split by this");
+    return yield* new Unreadable({ message: "Numbers can't be split by this" });
   }
-  return FROM_MARKET[by]({ metric, market, audience });
-}
+  return yield* FROM_MARKET[by](asked);
+});
 
 const listingsOf = ({ market, audience }: Asked, status: string) =>
   market.data.all('listing', {
@@ -122,25 +123,23 @@ const listingsOf = ({ market, audience }: Asked, status: string) =>
  * One part, and its place in the order. A listing that is sold or paused has
  * numbers as well, though it isn't among the ones that sell.
  */
-export async function findPart(
+export const findPart = Effect.fnUntraced(function* (
   by: string,
   id: string,
-  metric: string,
-  market: OpenMarket,
-  audience: Audience,
-): Promise<{ part: Part; index: number; count: number } | undefined> {
-  const parts = await partsBy(by, metric, market, audience);
+  asked: Asked,
+) {
+  const parts = yield* partsBy(by, asked);
   const index = parts.findIndex((part) => part.id === id);
   const count = parts.length;
   if (index >= 0) return { part: parts[index], index, count };
   if (by !== 'listing') return undefined;
-  const { sellerId } = audience;
-  const others = await market.data.all('listing', {
+  const { sellerId } = asked.audience;
+  const others = yield* asked.market.data.all('listing', {
     filters: sellerId ? { sellerId } : {},
   });
   const other = others.find((item) => item.id === id);
   return other && { part: partOf(other, 'title'), index: count, count };
-}
+});
 
 const partOf = (item: Item, field: string): Part => ({
   id: item.id,

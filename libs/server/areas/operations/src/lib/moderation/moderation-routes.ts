@@ -1,113 +1,148 @@
-import { FastifyRequest } from 'fastify';
-import { Desk } from '@marketplace/operations/moderation/util';
-import { HttpError, sourceId } from '@marketplace/server/http';
-import { AreaMarket, AreaPlugin } from '@marketplace/server/plugins';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  can,
-  requirePermission,
-  requireSignedIn,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { Desk } from '@marketplace/operations/moderation/util';
+import {
+  Conflict,
+  Forbidden,
+  answerOf,
+  refusals,
+  sourceId,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  forEachMarket,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
+  onlyWith,
+  signedIn,
 } from '@marketplace/server/session';
-import { ModerationDesk } from './moderation-desk';
+import { makeModerationDesk } from './moderation-desk';
 
-const LOOK = 'operations.moderation.view';
 const DECIDE = 'operations.moderation.manage';
+const mayLook = onlyWith(DECIDE, 'operations.moderation.view');
+const mayDecide = onlyWith(DECIDE);
 
-interface About {
-  readonly listingId: string;
-}
+const aboutListing = { ...inMarket, listingId: sourceId };
+const answers = { success: answerOf<Desk>(), error: refusals };
 
-const params = {
-  type: 'object',
-  properties: { listingId: sourceId },
-} as const;
+const ModerationApi = HttpApi.make('moderation').add(
+  HttpApiGroup.make('moderation')
+    .add(
+      HttpApiEndpoint.get('desk', '/desk', {
+        params: inMarket,
+        ...answers,
+      }).annotate(Access, mayLook),
+      HttpApiEndpoint.put('look', '/looks/:listingId', {
+        params: aboutListing,
+        ...answers,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.delete('leave', '/looks', {
+        params: inMarket,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.put('ask', '/second-looks/:listingId', {
+        params: aboutListing,
+        payload: Schema.Struct({ question: textUpTo(1000, 1) }),
+        ...answers,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.delete('takeBack', '/second-looks/:listingId', {
+        params: aboutListing,
+        ...answers,
+      }).annotate(Access, mayDecide),
+    )
+    .prefix(`${areaPath('operations')}/moderation`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  ModerationApi,
+  'moderation',
+  Effect.fnUntraced(function* (all) {
+    const deskOf = yield* forEachMarket(() => makeModerationDesk);
+
+    /** Whoever sent the request, at the desk of their market. */
+    const atDesk = Effect.gen(function* () {
+      const { user } = yield* signedIn;
+      const market = yield* CurrentAreaMarket;
+      return { user, market, desk: yield* deskOf(market) };
+    });
+
+    /** What is decided doesn't need a second look anymore. */
+    const seen = Effect.gen(function* () {
+      const { user, market, desk } = yield* atDesk;
+      const waiting = yield* desk.waiting;
+      const listings = yield* market.data.find('listing', waiting);
+      for (const listingId of waiting) {
+        const listing = listings.find(({ id }) => id === listingId);
+        if (listing?.['status'] !== 'review') yield* desk.takeBack(listingId);
+      }
+      return yield* desk.seenBy(user);
+    });
+
+    return all
+      .handle('desk', () => seen)
+      .handle(
+        'look',
+        Effect.fnUntraced(function* ({ params: { listingId } }) {
+          yield* checkWaits(listingId);
+          const { user, desk } = yield* atDesk;
+          yield* desk.look(user, listingId);
+          return yield* seen;
+        }),
+      )
+      .handle('leave', () =>
+        Effect.flatMap(atDesk, ({ user, desk }) => desk.leave(user)),
+      )
+      .handle(
+        'ask',
+        Effect.fnUntraced(function* ({ params: { listingId }, payload }) {
+          yield* checkWaits(listingId);
+          const { user, desk } = yield* atDesk;
+          yield* desk.ask(user, listingId, payload.question.trim());
+          return yield* seen;
+        }),
+      )
+      .handle(
+        'takeBack',
+        Effect.fnUntraced(function* ({ params: { listingId } }) {
+          const { user, desk } = yield* atDesk;
+          if ((yield* desk.askedBy(listingId))?.id !== user.id) {
+            return yield* new Forbidden({
+              message: 'Only who asked can take it back',
+            });
+          }
+          yield* desk.takeBack(listingId);
+          return yield* seen;
+        }),
+      );
+  }),
+);
+
+const checkWaits = Effect.fnUntraced(function* (listingId: string) {
+  const { data } = yield* CurrentAreaMarket;
+  const listing = yield* data.findOne('listing', listingId);
+  if (listing['status'] !== 'review') {
+    return yield* new Conflict({
+      message: 'Somebody has decided about it already',
+    });
+  }
+});
 
 /** How people who check listings share the work: `/desk`, `/looks`, `/second-looks`. */
-export const moderationRoutes: AreaPlugin = async (app, { marketOf }) => {
-  const desks = new WeakMap<AreaMarket, ModerationDesk>();
-  const deskOf = (request: FastifyRequest) => {
-    const market = marketOf(request);
-    const desk = desks.get(market) ?? new ModerationDesk();
-    desks.set(market, desk);
-    return desk;
-  };
-  const mayLook = async ({ visitor }: FastifyRequest) => {
-    if (!can(visitor, DECIDE)) requirePermission(visitor, LOOK);
-  };
-  const mayDecide = async ({ visitor }: FastifyRequest) =>
-    requirePermission(visitor, DECIDE);
-
-  /** What is decided doesn't need a second look anymore. */
-  const seenBy = async (request: FastifyRequest): Promise<Desk> => {
-    const desk = deskOf(request);
-    const waiting = await marketOf(request).data.find('listing', desk.waiting);
-    for (const listingId of desk.waiting) {
-      const listing = waiting.find(({ id }) => id === listingId);
-      if (listing?.['status'] !== 'review') desk.takeBack(listingId);
-    }
-    return desk.seenBy(requireSignedIn(request.visitor).user);
-  };
-  const checkWaits = async (request: FastifyRequest, listingId: string) => {
-    const listing = await marketOf(request).data.findOne('listing', listingId);
-    if (listing['status'] !== 'review') {
-      throw new HttpError(409, 'Somebody has decided about it already');
-    }
-  };
-
-  app.get('/desk', { onRequest: mayLook }, seenBy);
-
-  app.put<{ Params: About }>(
-    '/looks/:listingId',
-    { onRequest: mayDecide, schema: { params } },
-    async (request) => {
-      const { user } = requireSignedIn(request.visitor);
-      const { listingId } = request.params;
-      await checkWaits(request, listingId);
-      deskOf(request).look(user, listingId);
-      return seenBy(request);
-    },
-  );
-
-  app.delete('/looks', { onRequest: mayDecide }, async (request, reply) => {
-    deskOf(request).leave(requireSignedIn(request.visitor).user);
-    return reply.code(204).send();
-  });
-
-  app.put<{ Params: About; Body: { readonly question: string } }>(
-    '/second-looks/:listingId',
-    {
-      onRequest: mayDecide,
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['question'],
-          properties: {
-            question: { type: 'string', minLength: 1, maxLength: 1000 },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { user } = requireSignedIn(request.visitor);
-      const { listingId } = request.params;
-      await checkWaits(request, listingId);
-      deskOf(request).ask(user, listingId, request.body.question.trim());
-      return seenBy(request);
-    },
-  );
-
-  app.delete<{ Params: About }>(
-    '/second-looks/:listingId',
-    { onRequest: mayDecide, schema: { params } },
-    async (request) => {
-      const desk = deskOf(request);
-      const { user } = requireSignedIn(request.visitor);
-      const { listingId } = request.params;
-      if (desk.askedBy(listingId)?.id !== user.id) {
-        throw new HttpError(403, 'Only who asked can take it back');
-      }
-      desk.takeBack(listingId);
-      return seenBy(request);
-    },
-  );
-};
+export const moderationRoutes = HttpApiBuilder.layer(ModerationApi).pipe(
+  Layer.provide(handlers),
+);

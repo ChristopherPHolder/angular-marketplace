@@ -1,4 +1,6 @@
-import { describeKind } from '@marketplace/core/kinds/util';
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
+import type { ListRequest } from '@marketplace/core/api/util';
 import { providerSource } from './provider-source';
 import { ourWord, ownIds } from './provider-words';
 
@@ -14,76 +16,80 @@ interface Box {
   readonly Text: string;
 }
 
-const PARCEL_KIND = describeKind<Parcel>({
-  name: 'parcel',
-  plural: 'parcels',
+const PARCEL_KIND = {
   label: 'Parcel',
   labelMany: 'Parcels',
-  title: 'name',
-  search: ['name'],
-  sort: 'name',
-  icon: 'box',
-  look: { facts: [] },
-  statuses: [
-    { value: 'packed', label: 'Packed', tone: 'neutral', next: ['sent'] },
-    { value: 'sent', label: 'Sent', tone: 'success', next: [] },
-  ],
-  fields: [{ name: 'name', label: 'Name', kind: 'text' }],
-});
+  select(all: readonly Parcel[], { text = '' }: ListRequest = {}) {
+    const items = all.filter(({ name }) => name.toLowerCase().includes(text));
+    return { items, total: items.length, page: 1, pageSize: 24 };
+  },
+  canBecome: ({ status }: Parcel, next: string) =>
+    status === 'packed' && next === 'sent',
+};
 const STATES = { packed: 'Packed', sent: 'OnItsWay' };
 const { fromOwnId, toOwnId } = ownIds('post');
 
 describe(providerSource, () => {
-  it('searches and sorts by our terms', async () => {
-    const source = setup();
+  it.effect('chooses by our terms', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const { items } = await source.list({ text: 'lamp' });
+      const { items } = yield* source.list({ text: 'lamp' });
 
-    expect(items).toEqual([{ id: 'post:2', status: 'sent', name: 'Lamp' }]);
-  });
+      expect(items).toEqual([{ id: 'post:2', status: 'sent', name: 'Lamp' }]);
+    }),
+  );
 
-  it('finds by our ids, and leaves out what isn’t there', async () => {
-    const source = setup();
+  it.effect('finds by our ids, and leaves out what isn’t there', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const found = await source.find(['post:1', 'post:9']);
+      const found = yield* source.find(['post:1', 'post:9']);
 
-    expect(found.map(({ id }) => id)).toEqual(['post:1']);
-  });
+      expect(found.map(({ id }) => id)).toEqual(['post:1']);
+    }),
+  );
 
-  it('writes what somebody changes in their words', async () => {
-    const source = setup();
+  it.effect('writes what somebody changes in their words', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    expect(await source.change('post:1', { status: 'sent' })).toEqual({
-      id: 'post:1',
-      status: 'sent',
-      name: 'Chair',
-    });
-  });
+      expect(yield* source.change('post:1', { status: 'sent' })).toEqual({
+        id: 'post:1',
+        status: 'sent',
+        name: 'Chair',
+      });
+    }),
+  );
 
-  it('says why a change isn’t possible', async () => {
-    const source = setup();
+  it.effect('says why a change isn’t possible', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    await expect(
-      source.change('post:2', { status: 'packed' }),
-    ).rejects.toMatchObject({
-      status: 409,
-      message: "This parcel is sent and can't become packed",
-    });
-    await expect(source.change('post:9', {})).rejects.toMatchObject({
-      status: 404,
-      message: 'There is no parcel post:9',
-    });
-  });
+      expect(
+        yield* Effect.flip(source.change('post:2', { status: 'packed' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: "This parcel is sent and can't become packed",
+      });
+      expect(yield* Effect.flip(source.change('post:9', {}))).toMatchObject({
+        _tag: 'NotFound',
+        message: 'There is no parcel post:9',
+      });
+    }),
+  );
 
-  it('refuses what the provider can’t do', async () => {
-    const source = setup();
+  it.effect('refuses what the provider can’t do', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    expect(source.cannot).toEqual(['remove']);
-    await expect(source.remove('post:1')).rejects.toMatchObject({
-      status: 405,
-      message: 'Nobody can remove parcels in the post office from here',
-    });
-  });
+      expect(source.cannot).toEqual(['remove']);
+      expect(yield* Effect.flip(source.remove('post:1'))).toMatchObject({
+        _tag: 'NotPossible',
+        message: 'Nobody can remove parcels in the post office from here',
+      });
+    }),
+  );
 });
 
 function setup() {
@@ -96,11 +102,12 @@ function setup() {
     kind: PARCEL_KIND,
     account: {
       provider: 'post office',
-      all: async () => [...boxes.values()],
-      one: async (_, id) => boxes.get(id),
-      create: async (_, input) => put({ ...input, id: `${boxes.size + 1}` }),
-      change: async (_, id, input) => put({ ...input, id }),
-      remove: async (_, id) => void boxes.delete(id),
+      all: () => Effect.sync(() => [...boxes.values()]),
+      one: (_, id) => Effect.sync(() => boxes.get(id)),
+      create: (_, input) =>
+        Effect.sync(() => put({ ...input, id: `${boxes.size + 1}` })),
+      change: (_, id, input) => Effect.sync(() => put({ ...input, id })),
+      remove: (_, id) => Effect.sync(() => void boxes.delete(id)),
     },
     resource: 'boxes',
     toOwnId,

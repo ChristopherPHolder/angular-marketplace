@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ItemDraft } from '@marketplace/entities/item/model';
@@ -33,34 +35,40 @@ const draft: ItemDraft = {
 };
 
 describe(createDemoItemSource, () => {
-  it('is more complete with every detail', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
+  it.effect('is more complete with every detail', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.create(draft);
 
-    const after = await source.change(id, {
-      brand: 'Velmora',
-      description: 'It glows.',
-    });
+      const after = yield* source.change(id, {
+        brand: 'Velmora',
+        description: 'It glows.',
+      });
 
-    expect(after).toMatchObject({
-      completeness: 40,
-      missing: ['A picture', 'A barcode', 'The weight'],
-    });
-    await expect(source.change(id, { barcode: '123' })).rejects.toMatchObject({
-      status: 409,
-    });
-  });
+      expect(after).toMatchObject({
+        completeness: 40,
+        missing: ['A picture', 'A barcode', 'The weight'],
+      });
+      expect(
+        yield* Effect.flip(source.change(id, { barcode: '123' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+      });
+    }),
+  );
 
-  it('has nothing in it that breaks a rule', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('has nothing in it that breaks a rule', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    expect(items.map(itemProblem).filter(Boolean)).toEqual([]);
-  });
+      expect(items.map(itemProblem).filter(Boolean)).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoItemSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

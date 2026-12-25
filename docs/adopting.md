@@ -31,7 +31,7 @@ All from the environment. A value that makes no sense stops the server at the st
 | `PORT`, `HOST`                  | `4000`, all      | Where it listens                                                        |
 | `NG_ALLOWED_HOSTS`              | `localhost`      | The host names pages may be asked for, with commas. **Set your domain** |
 | `TRUST_PROXY`                   | `false`          | `true`, or how many proxies are in front, or their addresses            |
-| `LOG_LEVEL`                     | `warn`           | Of the request log                                                      |
+| `LOG_LEVEL`                     | `warn`           | How bad something has to be to be logged. `info` has every request      |
 | `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`              |
 | `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                  |
 | `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering      |
@@ -80,7 +80,7 @@ A new market is filled with made-up listings and people, like every other. See [
 - the stand-ins of outside systems (`commerce-platform`, `identity-provider`, `payment-provider` and the others)
 - tracked views, limits on attempts, unfinished sign-ins and e-mail codes
 
-**To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `SessionStore` a shared store.
+**To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `Sessions` a shared store.
 
 ### Sign-in
 

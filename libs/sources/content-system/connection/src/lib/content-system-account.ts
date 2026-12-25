@@ -1,4 +1,12 @@
-import { ProviderAccount } from '@marketplace/core/sources/util';
+import { Effect } from 'effect';
+import { HttpClientRequest, HttpClientResponse } from 'effect/http';
+import {
+  ProviderAccount,
+  ProviderResponse,
+  SourceError,
+  SourceUnavailable,
+  everyPage,
+} from '@marketplace/core/sources/util';
 import type {
   ContentSystemInputs,
   ContentSystemRecords,
@@ -24,8 +32,8 @@ export class ContentSystemAccount extends ProviderAccount {
   readonly provider = 'content system';
   protected readonly address = 'https://content.invalid/v4';
 
-  protected headersOf() {
-    return { Authorization: `Bearer ${this.reach.key}` };
+  protected headersOf(key: string) {
+    return { Authorization: `Bearer ${key}` };
   }
 
   protected reasonIn({ message }: { message?: string }) {
@@ -33,76 +41,84 @@ export class ContentSystemAccount extends ProviderAccount {
   }
 
   /** Everything of one kind, however many pages that takes. */
-  async all<R extends ContentSystemResource>(
+  all<R extends ContentSystemResource>(
     resource: R,
-  ): Promise<readonly ContentSystemRecords[R][]> {
-    const found: ContentSystemRecords[R][] = [];
-    let after: number | null = 0;
-    while (after !== null) {
-      const {
-        items,
-        next,
-      }: { items: readonly ContentSystemRecords[R][]; next: number | null } =
-        await this.ask({ action: 'list', type: resource, after });
-      found.push(...items);
-      after = next;
-    }
-    return found;
+  ): Effect.Effect<readonly ContentSystemRecords[R][], SourceError> {
+    return everyPage(0, (after) =>
+      this.answerTo<{
+        readonly items: readonly ContentSystemRecords[R][];
+        readonly next: number | null;
+      }>({ action: 'list', type: resource, after }),
+    );
   }
 
-  async one<R extends ContentSystemResource>(
+  one<R extends ContentSystemResource>(
     resource: R,
     id: string,
-  ): Promise<ContentSystemRecords[R] | undefined> {
-    const found = await this.ask<ContentSystemRecords[R] | null>({
-      action: 'get',
-      type: resource,
-      id,
-    });
-    return found ?? undefined;
+  ): Effect.Effect<ContentSystemRecords[R] | undefined, SourceError> {
+    return Effect.map(
+      this.answerTo<ContentSystemRecords[R] | null>({
+        action: 'get',
+        type: resource,
+        id,
+      }),
+      (found) => found ?? undefined,
+    );
   }
 
   create<R extends keyof ContentSystemInputs>(
     type: R,
     fields: ContentSystemInputs[R],
-  ): Promise<ContentSystemRecords[R]> {
-    return this.ask({ action: 'create', type, fields });
+  ): Effect.Effect<ContentSystemRecords[R], SourceError> {
+    return this.answerTo({ action: 'create', type, fields });
   }
 
   change<R extends keyof ContentSystemInputs>(
     type: R,
     id: string,
     fields: ContentSystemInputs[R],
-  ): Promise<ContentSystemRecords[R]> {
-    return this.ask({ action: 'update', type, id, fields });
+  ): Effect.Effect<ContentSystemRecords[R], SourceError> {
+    return this.answerTo({ action: 'update', type, id, fields });
   }
 
-  async remove(type: keyof ContentSystemInputs, id: string): Promise<void> {
-    await this.ask({ action: 'delete', type, id });
+  remove(
+    type: keyof ContentSystemInputs,
+    id: string,
+  ): Effect.Effect<void, SourceError> {
+    return Effect.asVoid(this.answerTo({ action: 'delete', type, id }));
   }
 
   /** What the app says in a language, by the English text. Nothing when nobody translated it. */
-  texts(language: string): Promise<Readonly<Record<string, string>> | null> {
-    return this.ask({ action: 'texts', language });
+  texts(
+    language: string,
+  ): Effect.Effect<Readonly<Record<string, string>> | null, SourceError> {
+    return this.answerTo({ action: 'texts', language });
   }
 
-  private async ask<T>(question: object): Promise<T> {
-    const response = await this.send('POST', `/${this.market}`, question);
-    return (await response.json()) as T;
+  private answerTo<T>(question: object): Effect.Effect<T, SourceError> {
+    return this.ask('POST', `/${this.market}`, question);
   }
 
   /** Brings what stands inside the answer out, where everybody else has it. */
-  protected override async reachOut(
-    path: string,
-    init: RequestInit,
-  ): Promise<Response> {
-    const response = await super.reachOut(path, init);
-    const { data, errors } = (await response.json()) as Answer;
-    if (!errors) return Response.json(data);
-    const [{ status, message, retryIn = 1 }] = errors;
-    return Response.json(
-      { message },
-      { status, headers: { 'Retry-After': String(retryIn) } },
+  protected override reachOut(
+    request: HttpClientRequest.HttpClientRequest,
+  ): Effect.Effect<ProviderResponse, SourceUnavailable> {
+    return Effect.flatMap(super.reachOut(request), (response) =>
+      // Not from the content system then, but from something on the way to it.
+      this.isFine(response)
+        ? Effect.map(this.read<Answer>(response), (answer) =>
+            HttpClientResponse.fromWeb(request, outside(answer)),
+          )
+        : Effect.succeed(response),
     );
   }
+}
+
+function outside({ data, errors }: Answer): Response {
+  if (!errors) return Response.json(data);
+  const [{ status, message, retryIn = 1 }] = errors;
+  return Response.json(
+    { message },
+    { status, headers: { 'Retry-After': String(retryIn) } },
+  );
 }

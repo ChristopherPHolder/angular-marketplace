@@ -1,7 +1,11 @@
 // @vitest-environment node
-import { EntityChange } from './entity-routes';
+import { Effect } from 'effect';
 import { followUp } from './follow-up';
-import { Item, MarketData } from '@marketplace/server/open-market';
+import {
+  Item,
+  MarketData,
+  EntityChange,
+} from '@marketplace/server/open-market';
 
 const ORDER: Item = {
   id: 'demo:1',
@@ -198,26 +202,31 @@ describe(followUp, () => {
     before: Item | null = item,
   ) {
     const data = {
-      find: async (one: string, ids: readonly string[]) =>
-        things[one].filter(({ id }) => ids.includes(id)),
-      all: async (one: string) => things[one] ?? [],
-      findOne: async (one: string) => things[one]?.[0],
-      create: async (one: string, draft: object) => {
-        const made = { ...draft, id: 'demo:new' };
-        things[one].push(made);
-        return made;
-      },
-      change: async (one: string, id: string, changes: object) => ({
-        ...things[one].find((item) => item.id === id),
-        ...changes,
-      }),
-    } as unknown as MarketData;
-    return followUp({
-      market: { data },
-      kind,
-      item,
-      before: before ?? undefined,
-      visitor: {},
-    } as unknown as EntityChange);
+      find: (one, ids) =>
+        Effect.sync(() => things[one].filter(({ id }) => ids.includes(id))),
+      all: (one) => Effect.sync(() => things[one] ?? []),
+      findOne: (one) => Effect.sync(() => things[one][0]),
+      create: (one, draft) =>
+        Effect.sync(() => {
+          const made = { ...draft, id: 'demo:new' };
+          things[one].push(made);
+          return made;
+        }),
+      change: (one, id, changes) =>
+        Effect.sync(() => ({
+          ...things[one].find((item) => item.id === id),
+          ...changes,
+          id,
+        })),
+    } satisfies Partial<MarketData>;
+    return Effect.runPromise(
+      followUp({
+        market: { data },
+        kind,
+        item,
+        before: before ?? undefined,
+        visitor: {},
+      } as unknown as EntityChange),
+    );
   }
 });

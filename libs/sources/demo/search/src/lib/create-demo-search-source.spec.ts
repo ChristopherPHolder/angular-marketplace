@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { EMPTY_QUERY } from '@marketplace/core/search/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
@@ -17,118 +19,136 @@ const boat = {
 const request = { ...EMPTY_QUERY, market: 'harbour', pageSize: 10, facets: [] };
 
 describe(createDemoSearchSource, () => {
-  it('finds everything somebody can buy, one page at a time', async () => {
-    const source = setup();
+  it.effect('finds everything somebody can buy, one page at a time', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const first = await source.search(request);
-    const second = await source.search({ ...request, page: 2 });
+      const first = yield* source.search(request);
+      const second = yield* source.search({ ...request, page: 2 });
 
-    // Of 180: the others are drafts, paused, sold or never got in.
-    expect(first.total).toBe(149);
-    expect(new Set([...first.items, ...second.items]).size).toBe(20);
-  });
+      // Of 180: the others are drafts, paused, sold or never got in.
+      expect(first.total).toBe(149);
+      expect(new Set([...first.items, ...second.items]).size).toBe(20);
+    }),
+  );
 
-  it('finds by what is said about a listing, not only by its title', async () => {
-    const { total, facets } = await setup().search({
-      ...request,
-      text: 'steel',
-      facets: ['frame'],
-    });
+  it.effect(
+    'finds by what is said about a listing, not only by its title',
+    () =>
+      Effect.gen(function* () {
+        const { total, facets } = yield* setup().search({
+          ...request,
+          text: 'steel',
+          facets: ['frame'],
+        });
 
-    expect(total).toBeGreaterThan(0);
-    expect(facets).toEqual([
-      { name: 'frame', options: [{ value: 'Steel', count: total }] },
-    ]);
-  });
+        expect(total).toBeGreaterThan(0);
+        expect(facets).toEqual([
+          { name: 'frame', options: [{ value: 'Steel', count: total }] },
+        ]);
+      }),
+  );
 
-  it('counts brands by their name, and finds one by it', async () => {
-    const source = setup();
-    const brand = { name: 'Pellworth & Sons', country: 'DE' };
-    source.feed([{ ...boat, attributes: { frame: 'Larch', brand } }]);
+  it.effect('counts brands by their name, and finds one by it', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const brand = { name: 'Pellworth & Sons', country: 'DE' };
+      source.feed([{ ...boat, attributes: { frame: 'Larch', brand } }]);
 
-    const { items, facets } = await source.search({
-      ...request,
-      filters: { brand: ['Pellworth & Sons'] },
-      facets: ['brand'],
-    });
+      const { items, facets } = yield* source.search({
+        ...request,
+        filters: { brand: ['Pellworth & Sons'] },
+        facets: ['brand'],
+      });
 
-    expect(items).toEqual(['dealer-feed:9']);
-    expect(facets).toEqual([
-      { name: 'brand', options: [{ value: 'Pellworth & Sons', count: 1 }] },
-    ]);
-  });
+      expect(items).toEqual(['dealer-feed:9']);
+      expect(facets).toEqual([
+        { name: 'brand', options: [{ value: 'Pellworth & Sons', count: 1 }] },
+      ]);
+    }),
+  );
 
-  it('leaves out what costs more, cheapest first', async () => {
-    const source = setup();
-    const oars = {
-      ...boat,
-      id: 'dealer-feed:10',
-      price: { amount: 30, currency: 'EUR' },
-    };
-    const yacht = {
-      ...boat,
-      id: 'dealer-feed:11',
-      price: { amount: 90_000, currency: 'EUR' },
-    };
-    source.feed([boat, yacht, oars]);
+  it.effect('leaves out what costs more, cheapest first', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const oars = {
+        ...boat,
+        id: 'dealer-feed:10',
+        price: { amount: 30, currency: 'EUR' },
+      };
+      const yacht = {
+        ...boat,
+        id: 'dealer-feed:11',
+        price: { amount: 90_000, currency: 'EUR' },
+      };
+      source.feed([boat, yacht, oars]);
 
-    const { items, total } = await source.search({
-      ...request,
-      sort: 'price',
-      filters: { price: { max: 600 } },
-    });
+      const { items, total } = yield* source.search({
+        ...request,
+        sort: 'price',
+        filters: { price: { max: 600 } },
+      });
 
-    expect(items).toEqual(['dealer-feed:10', 'dealer-feed:9']);
-    expect(total).toBe(2);
-  });
+      expect(items).toEqual(['dealer-feed:10', 'dealer-feed:9']);
+      expect(total).toBe(2);
+    }),
+  );
 
-  it('forgets the demo’s own listings once it is fed', async () => {
-    const source = setup();
+  it.effect('forgets the demo’s own listings once it is fed', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    source.feed([boat]);
+      source.feed([boat]);
 
-    expect(await source.search(request)).toMatchObject({
-      items: ['dealer-feed:9'],
-      total: 1,
-    });
-    expect(
-      await source.suggest({ market: 'harbour', text: 'comet', limit: 5 }),
-    ).toEqual([]);
-  });
+      expect(yield* source.search(request)).toMatchObject({
+        items: ['dealer-feed:9'],
+        total: 1,
+      });
+      expect(
+        yield* source.suggest({ market: 'harbour', text: 'comet', limit: 5 }),
+      ).toEqual([]);
+    }),
+  );
 
-  it('finds what another source brought, until it is sold', async () => {
-    const source = setup();
-    const rowing = { ...request, text: 'rowing boat' };
+  it.effect('finds what another source brought, until it is sold', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const rowing = { ...request, text: 'rowing boat' };
 
-    source.feed([boat]);
-    expect((await source.search(rowing)).items).toEqual(['dealer-feed:9']);
-    source.feed([{ ...boat, status: 'sold' }]);
+      source.feed([boat]);
+      expect((yield* source.search(rowing)).items).toEqual(['dealer-feed:9']);
+      source.feed([{ ...boat, status: 'sold' }]);
 
-    expect((await source.search(rowing)).items).toEqual([]);
-  });
+      expect((yield* source.search(rowing)).items).toEqual([]);
+    }),
+  );
 
-  it('suggests what starts like what was typed, the most common first', async () => {
-    const source = setup();
-    source.feed([
-      boat,
-      { ...boat, id: 'dealer-feed:10', title: 'Boat trailer' },
-    ]);
+  it.effect(
+    'suggests what starts like what was typed, the most common first',
+    () =>
+      Effect.gen(function* () {
+        const source = setup();
+        source.feed([
+          boat,
+          { ...boat, id: 'dealer-feed:10', title: 'Boat trailer' },
+        ]);
 
-    const suggestions = await source.suggest({
-      market: 'harbour',
-      text: 'boat',
-      limit: 5,
-    });
+        const suggestions = yield* source.suggest({
+          market: 'harbour',
+          text: 'boat',
+          limit: 5,
+        });
 
-    expect(suggestions).toEqual([
-      'Boats',
-      'Boat trailer',
-      'Pellworth rowing boat',
-    ]);
-    expect(
-      await source.suggest({ market: 'harbour', text: ' ', limit: 5 }),
-    ).toEqual([]);
-  });
+        expect(suggestions).toEqual([
+          'Boats',
+          'Boat trailer',
+          'Pellworth rowing boat',
+        ]);
+        expect(
+          yield* source.suggest({ market: 'harbour', text: ' ', limit: 5 }),
+        ).toEqual([]);
+      }),
+  );
 });
 
 function setup() {
@@ -151,6 +171,6 @@ function setup() {
   });
   return createDemoSearchSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

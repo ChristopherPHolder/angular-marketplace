@@ -1,6 +1,7 @@
 import { createHash, randomInt } from 'node:crypto';
+import { Clock, Context, Effect, Layer } from 'effect';
 import { SecondStep } from '@marketplace/core/authentication/util';
-import { Records } from '@marketplace/toolkit/storage';
+import { KeptData } from '@marketplace/server/storage';
 import { codeAt, newKey, periodOf } from './time-codes';
 
 interface Protection {
@@ -23,87 +24,114 @@ const RECOVERY_CODES = 8;
 const READABLE = 'abcdefghjkmnpqrstuvwxyz23456789';
 
 /** Who protects their account with an authenticator app. */
-export class SecondSteps {
-  private readonly on = new Map<string, Protection>();
-  /** Keys that somebody was shown, and didn't prove yet that they have them. */
-  private readonly offered = new Map<string, string>();
-
-  constructor(
-    private readonly now: () => number = Date.now,
-    private readonly saved?: Records<SavedProtection>,
-  ) {
-    for (const [account, one] of saved?.entries() ?? []) {
-      this.on.set(account, { ...one, recovery: new Set(one.recovery) });
-    }
+export class SecondSteps extends Context.Service<
+  SecondSteps,
+  {
+    readonly stateOf: (account: string) => Effect.Effect<SecondStep>;
+    /** @returns a key for their app. Nothing changes until `turnOn()` sees a code from it. */
+    readonly offer: (account: string) => Effect.Effect<string>;
+    /** @returns recovery codes, which nobody can see again, or nothing when the code is wrong */
+    readonly turnOn: (
+      account: string,
+      code: string,
+    ) => Effect.Effect<readonly string[] | undefined>;
+    /** @returns codes instead of the ones before, or nothing without a second step */
+    readonly renewCodes: (
+      account: string,
+    ) => Effect.Effect<readonly string[] | undefined>;
+    readonly turnOff: (account: string) => Effect.Effect<void>;
+    /** From the app, or one of the recovery codes. Each works once. */
+    readonly accepts: (account: string, code: string) => Effect.Effect<boolean>;
   }
+>()('marketplace/server/sign-in/SecondSteps') {
+  static readonly layer = Layer.effect(
+    SecondSteps,
+    Effect.gen(function* () {
+      const saved = (yield* KeptData).records<SavedProtection>('second-steps');
+      const on = new Map<string, Protection>(
+        saved
+          .entries()
+          .map(([account, one]) => [
+            account,
+            { ...one, recovery: new Set(one.recovery) },
+          ]),
+      );
+      /** Keys that somebody was shown, and didn't prove yet that they have them. */
+      const offered = new Map<string, string>();
 
-  stateOf(account: string): SecondStep {
-    const protection = this.on.get(account);
-    return {
-      isOn: protection !== undefined,
-      codesLeft: protection?.recovery.size ?? 0,
-    };
-  }
+      const keep = (account: string, { key, recovery, last }: Protection) =>
+        saved.set(account, { key, recovery: [...recovery], last });
 
-  /** @returns a key for their app. Nothing changes until `turnOn()` sees a code from it. */
-  offer(account: string): string {
-    const key = newKey();
-    this.offered.set(account, key);
-    return key;
-  }
+      const renewCodes = (account: string) => {
+        const protection = on.get(account);
+        if (!protection) return undefined;
+        const codes = Array.from({ length: RECOVERY_CODES }, recoveryCode);
+        protection.recovery = new Set(codes.map(hashOf));
+        keep(account, protection);
+        return codes;
+      };
 
-  /** @returns recovery codes, which nobody can see again, or nothing when the code is wrong */
-  turnOn(account: string, code: string): readonly string[] | undefined {
-    const key = this.offered.get(account);
-    const period = key && this.periodOfCode(key, code);
-    if (!key || !period) return undefined;
-    this.on.set(account, { key, recovery: new Set(), last: period });
-    this.offered.delete(account);
-    return this.renewCodes(account);
-  }
+      return SecondSteps.of({
+        stateOf: (account) =>
+          Effect.sync(() => {
+            const protection = on.get(account);
+            return {
+              isOn: protection !== undefined,
+              codesLeft: protection?.recovery.size ?? 0,
+            };
+          }),
+        offer: (account) =>
+          Effect.sync(() => {
+            const key = newKey();
+            offered.set(account, key);
+            return key;
+          }),
+        // These two look and remember in one step, so no code works twice.
+        turnOn: (account, code) =>
+          Effect.map(Clock.currentTimeMillis, (now) => {
+            const key = offered.get(account);
+            const period = key && periodOfCode(key, code, now);
+            if (!key || !period) return undefined;
+            on.set(account, { key, recovery: new Set(), last: period });
+            offered.delete(account);
+            return renewCodes(account);
+          }),
+        accepts: (account, code) =>
+          Effect.map(Clock.currentTimeMillis, (now) => {
+            const protection = on.get(account);
+            if (!protection) return false;
+            if (protection.recovery.delete(hashOf(code.trim().toLowerCase()))) {
+              keep(account, protection);
+              return true;
+            }
+            const period = periodOfCode(protection.key, code, now);
+            if (!period || period <= protection.last) return false;
+            protection.last = period;
+            keep(account, protection);
+            return true;
+          }),
+        renewCodes: (account) => Effect.sync(() => renewCodes(account)),
+        turnOff: (account) =>
+          Effect.sync(() => {
+            on.delete(account);
+            saved.delete(account);
+          }),
+      });
+    }),
+  );
+}
 
-  /** @returns codes instead of the ones before, or nothing without a second step */
-  renewCodes(account: string): readonly string[] | undefined {
-    const protection = this.on.get(account);
-    if (!protection) return undefined;
-    const codes = Array.from({ length: RECOVERY_CODES }, recoveryCode);
-    protection.recovery = new Set(codes.map(hashOf));
-    this.keep(account, protection);
-    return codes;
-  }
-
-  turnOff(account: string): void {
-    this.on.delete(account);
-    this.saved?.delete(account);
-  }
-
-  /** From the app, or one of the recovery codes. Each works once. */
-  accepts(account: string, code: string): boolean {
-    const protection = this.on.get(account);
-    if (!protection) return false;
-    if (protection.recovery.delete(hashOf(code.trim().toLowerCase()))) {
-      this.keep(account, protection);
-      return true;
-    }
-    const period = this.periodOfCode(protection.key, code);
-    if (!period || period <= protection.last) return false;
-    protection.last = period;
-    this.keep(account, protection);
-    return true;
-  }
-
-  private keep(account: string, { key, recovery, last }: Protection): void {
-    this.saved?.set(account, { key, recovery: [...recovery], last });
-  }
-
-  /** Clocks differ a little, so the one before and after are fine too. */
-  private periodOfCode(key: string, code: string): number | undefined {
-    const digits = code.replaceAll(/\s/g, '');
-    const now = periodOf(this.now());
-    return [now, now - 1, now + 1].find(
-      (period) => codeAt(key, period) === digits,
-    );
-  }
+/** Clocks differ a little, so the one before and after are fine too. */
+function periodOfCode(
+  key: string,
+  code: string,
+  time: number,
+): number | undefined {
+  const digits = code.replaceAll(/\s/g, '');
+  const now = periodOf(time);
+  return [now, now - 1, now + 1].find(
+    (period) => codeAt(key, period) === digits,
+  );
 }
 
 function recoveryCode(): string {

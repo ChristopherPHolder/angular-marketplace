@@ -1,3 +1,6 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { StoreDraft } from '@marketplace/entities/store/model';
@@ -40,25 +43,30 @@ const draft: StoreDraft = {
 };
 
 describe(createDemoStoreSource, () => {
-  it('opens once it says when', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
+  it.effect('opens once it says when', () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(Date.parse('2026-03-09T12:00:00Z'));
+      const source = setup();
+      const { id } = yield* source.create(draft);
 
-    await expect(source.change(id, { status: 'open' })).rejects.toMatchObject({
-      status: 409,
-    });
-    const open = await source.change(id, {
-      status: 'open',
-      hours: [{ weekday: 1, opens: '09:00', closes: '18:00' }],
-    });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'open' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+      });
+      const open = yield* source.change(id, {
+        status: 'open',
+        hours: [{ weekday: 1, opens: '09:00', closes: '18:00' }],
+      });
 
-    expect(open.openedAt).toBe('2026-03-09T12:00:00.000Z');
-  });
+      expect(open.openedAt).toBe('2026-03-09T12:00:00.000Z');
+    }),
+  );
 });
 
 function setup() {
   return createDemoStoreSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 
@@ -24,17 +26,19 @@ const harbour = mergeConfiguration({
 });
 
 describe(createDemoFormAnswerSource, () => {
-  it('has as many answers as each form says', async () => {
-    const connection = createDemoConnection({ now: fixedClock().now });
-    const { items } = await createDemoFormAnswerSource(
-      harbour,
-      connection,
-    ).list({ pageSize: 200 });
+  it.effect('has as many answers as each form says', () =>
+    Effect.gen(function* () {
+      const connection = createDemoConnection({ firstDay: fixedClock().now() });
+      const { items } = yield* createDemoFormAnswerSource(
+        harbour,
+        connection,
+      ).list({ pageSize: 200 });
 
-    const first = items.filter(({ formId }) => formId === 'demo:2');
-    expect(first).toHaveLength(64);
-    expect(
-      first.every(({ values }) => typeof values['recommend'] === 'number'),
-    ).toBe(true);
-  });
+      const first = items.filter(({ formId }) => formId === 'demo:2');
+      expect(first).toHaveLength(64);
+      expect(
+        first.every(({ values }) => typeof values['recommend'] === 'number'),
+      ).toBe(true);
+    }),
+  );
 });

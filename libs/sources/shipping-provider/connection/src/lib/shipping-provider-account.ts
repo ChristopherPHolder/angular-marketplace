@@ -1,7 +1,9 @@
 import {
   PageRequest,
+  Pause,
   ProviderPage,
   ProviderRecords,
+  ProviderResponse,
 } from '@marketplace/core/sources/util';
 import type {
   ShippingProviderInputs,
@@ -20,8 +22,8 @@ export class ShippingProviderAccount extends ProviderRecords<
   protected readonly address = 'https://shipping.invalid/rest/2';
   protected readonly firstPage = 'page=1&per_page=25';
 
-  protected headersOf() {
-    return { 'X-Api-Key': this.reach.key };
+  protected headersOf(key: string) {
+    return { 'X-Api-Key': key };
   }
 
   protected reasonIn({ Detail }: { Detail?: string }) {
@@ -31,15 +33,18 @@ export class ShippingProviderAccount extends ProviderRecords<
   protected pageIn(
     items: readonly unknown[],
     { before, ask }: PageRequest,
-    { headers }: Response,
+    { headers }: ProviderResponse,
   ): ProviderPage<unknown> {
     const page = before / 25 + 1;
-    const isMore = page < Number(headers.get('X-Total-Pages') ?? 1);
+    const isMore = page < Number(headers['x-total-pages'] ?? 1);
     return { items, next: isMore && ask(`page=${page + 1}&per_page=25`) };
   }
 
-  protected override pauseIn({ headers }: Response): number {
-    const reset = Number(headers.get('X-RateLimit-Reset')) * 1000;
-    return Math.max(0, reset - this.reach.now().getTime());
+  protected override pauseIn(
+    { headers }: ProviderResponse,
+    { now }: Pause,
+  ): number {
+    const reset = Number(headers['x-ratelimit-reset'] ?? 0) * 1000;
+    return Math.max(0, reset - now);
   }
 }

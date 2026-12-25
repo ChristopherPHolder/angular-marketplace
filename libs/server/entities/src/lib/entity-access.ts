@@ -1,6 +1,12 @@
+import { Effect } from 'effect';
 import { ListRequest, Side } from '@marketplace/core/api/util';
-import { Body, HttpError } from '@marketplace/server/http';
-import { Visitor, can, requireSignedIn } from '@marketplace/server/session';
+import {
+  Body,
+  Forbidden,
+  NotSignedIn,
+  noAccess,
+} from '@marketplace/server/http';
+import { Visitor, asSignedIn, can } from '@marketplace/server/session';
 import { HistorySide, Item } from '@marketplace/server/open-market';
 import { ENTITY_RULES, EntityRules } from './entity-rules';
 
@@ -8,7 +14,7 @@ import { ENTITY_RULES, EntityRules } from './entity-rules';
 export type Lookup = (
   kind: 'order' | 'listing' | 'seller',
   id: string,
-) => Promise<Item | undefined>;
+) => Effect.Effect<Item | undefined>;
 
 /** On which side of something a visitor stands. */
 interface Sides {
@@ -18,291 +24,275 @@ interface Sides {
   readonly canRead: boolean;
 }
 
+type Refused = Effect.Effect<void, NotSignedIn | Forbidden>;
+
 /** What one visitor may do with one kind of thing. */
-export class EntityAccess {
-  constructor(
-    private readonly rules: EntityRules,
-    private readonly visitor: Visitor,
-    private readonly lookup: Lookup,
-  ) {}
-
+export interface EntityAccess {
   /** Before asking anybody for a list. */
-  checkRead(): void {
-    const { read } = this.rules;
-    if (read === 'anyone') return;
-    requireSignedIn(this.visitor);
-    if (read !== 'theirs' && !this.hasOneOf(read) && !this.seesAll) refuse();
-  }
+  readonly checkRead: Refused;
+  readonly checkCreate: Refused;
+  readonly checkChange: (item: Item, changes: Body) => Refused;
+  readonly canSee: (item: Item) => Effect.Effect<boolean>;
+  /** Whether it belongs in a list that somebody only looks through. */
+  readonly canFind: (
+    item: Item,
+    request?: ListRequest,
+  ) => Effect.Effect<boolean>;
+  /** Whether they bought this, or sell it. Staff only see their own this way. */
+  readonly isOn: (side: Side, item: Item) => Effect.Effect<boolean>;
+  /** Everybody sees a listing. What happened to it is between its people. */
+  readonly canFollow: (item: Item) => Effect.Effect<boolean>;
+  /** As who somebody acts here. Nobody, for staff who only look. */
+  readonly sideOf: (item: Item) => Effect.Effect<HistorySide | undefined>;
+  readonly show: (item: Item) => Effect.Effect<Item>;
+  /** What this visitor doesn't get to know about it. */
+  readonly hiddenFields: (item: Item) => Effect.Effect<readonly string[]>;
+  /** What somebody changes, without what isn't theirs to say. */
+  readonly clean: (changes: Body) => Body;
+  /** Whoever makes something is who the session says, whatever was sent. */
+  readonly sign: (draft: Body, listingSellerId?: string) => Body;
+  readonly seesAll: boolean;
+}
 
-  checkCreate(): void {
-    const { create, seller } = this.rules;
-    if (create === 'anyone') return;
-    requireSignedIn(this.visitor);
-    if (create === 'signed-in') return;
-    if (!this.hasOneOf(create)) refuse();
-    // Without a seller it would look as if the market itself had made it.
-    if (seller && !this.visitor.sellerId && !this.isStaff) refuse();
-  }
+export function entityAccess(
+  rules: EntityRules,
+  visitor: Visitor,
+  lookup: Lookup,
+): EntityAccess {
+  const { user, sellerId } = visitor;
+  const { people = [], seller, privateFields = [], read, create } = rules;
+  const hasOneOf = (permissions: readonly string[]) =>
+    permissions.some((permission) => can(visitor, permission));
 
-  async canSee(item: Item): Promise<boolean> {
-    const { read, publicStatuses, unlistedStatuses = [] } = this.rules;
-    if (this.seesAll) return true;
+  const isStaff = hasOneOf(rules.staff);
+  const seesAll =
+    isStaff ||
+    hasOneOf([...(rules.look ?? []), ...Object.keys(rules.partly ?? {})]);
+  /** What this person may change of everybody's, without being in charge of it. */
+  const partFields = Object.entries(rules.partly ?? {})
+    .filter(([permission]) => can(visitor, permission))
+    .flatMap(([, fields]) => fields);
+
+  const find = (kind: 'order' | 'listing' | 'seller', id: unknown) =>
+    typeof id === 'string' ? lookup(kind, id) : Effect.undefined;
+
+  const isGiven = (item: Item) =>
+    Boolean(rules.givenTo && user && item[rules.givenTo.field] === user.id);
+
+  const sidesOf = Effect.fnUntraced(function* (item: Item) {
+    if (!user) return NOBODY;
+    const isMaker = people.some((field) => item[field] === user.id);
+    const sells = (one: Item | undefined, field: string) =>
+      Boolean(sellerId && one?.[field] === sellerId);
+    const order = rules.throughOrder
+      ? yield* find('order', item['orderId'])
+      : undefined;
+    const listing = rules.throughListing
+      ? yield* find('listing', item['listingId'])
+      : undefined;
+    const isSeller =
+      (seller ? sells(item, seller) : false) ||
+      sells(order, 'sellerId') ||
+      sells(listing, 'sellerId');
+    const isBuyer = order?.['buyerId'] === user.id;
+    const canRead = isMaker || isSeller || isBuyer || isGiven(item);
+    return { isMaker, isSeller, canRead } satisfies Sides;
+  });
+
+  const isOwner = (item: Item) =>
+    Effect.map(sidesOf(item), ({ isMaker, isSeller }) => isMaker || isSeller);
+
+  const isHiddenWithSeller = Effect.fnUntraced(function* (item: Item) {
+    if (!rules.hiddenWithSeller) return false;
+    const found = yield* find('seller', item[seller ?? '']);
+    // Nobody disappears because the system with the sellers doesn't answer.
+    if (!found) return false;
+    const { publicStatuses = [] } = ENTITY_RULES['seller'];
+    return !publicStatuses.includes(String(found['status']));
+  });
+
+  const canSee = Effect.fnUntraced(function* (item: Item) {
+    if (seesAll) return true;
     if (read === 'anyone') {
+      const { publicStatuses, unlistedStatuses = [] } = rules;
       const isPublic =
         !publicStatuses ||
         [...publicStatuses, ...unlistedStatuses].includes(
           String(item['status']),
         );
-      return (
-        (isPublic && !(await this.isHiddenWithSeller(item))) ||
-        (await this.sidesOf(item)).canRead
-      );
+      if (isPublic && !(yield* isHiddenWithSeller(item))) return true;
+    } else if (read !== 'theirs') {
+      return hasOneOf(read);
     }
-    if (read === 'theirs') return (await this.sidesOf(item)).canRead;
-    return this.hasOneOf(read);
-  }
+    return (yield* sidesOf(item)).canRead;
+  });
 
-  /** Whether it belongs in a list that somebody only looks through. */
-  async canFind(item: Item, request: ListRequest = {}): Promise<boolean> {
-    if (this.seesAll) return true;
-    const { unlistedStatuses = [] } = this.rules;
-    if (unlistedStatuses.includes(String(item['status']))) return false;
-    // Whoever may filter by a budget finds it out by guessing.
-    if (this.asksForPrivate(request) && !(await this.isOwner(item))) {
-      return false;
-    }
-    return this.canSee(item);
-  }
-
-  /** Whether they bought this, or sell it. Staff only see their own this way. */
-  async isOn(side: Side, item: Item): Promise<boolean> {
-    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
-    return side === 'selling' ? isSeller : isMaker || (canRead && !isSeller);
-  }
-
-  async checkChange(item: Item, changes: Body): Promise<void> {
-    requireSignedIn(this.visitor);
-    if (this.isStaff) return;
-    const { isMaker, isSeller } = await this.sidesOf(item);
-    if (!isMaker && !isSeller) {
-      if (this.isGiven(item)) this.checkGiven(changes);
-      else this.checkPartly(changes);
-      return;
-    }
-    // Others in the team may only look at what the shop sells.
-    if (!isMaker && !this.worksOnIt) refuse();
-    this.checkApproval(String(item['status']), changes);
-    // Nobody gives themselves a role, or lets their own payment through.
-    if (this.partFields.some((name) => name in changes)) refuse();
-    const { sellerFields, sellerStatuses = [], makerAnswers = {} } = this.rules;
-    if (!sellerFields || (isMaker && isSeller)) return;
-    const names = Object.keys(changes);
-    // Nothing at all means it is removed. What others say about a seller stays.
-    if (isSeller && !names.length) refuse();
-    const isAllowed = names.every((name) =>
-      isSeller
-        ? sellerFields.includes(name)
-        : name === 'status' || !sellerFields.includes(name),
+  const asksForPrivate = ({ filters = {}, sort = '' }: ListRequest) =>
+    [...Object.keys(filters), sort.replace(/^-/, '')].some((name) =>
+      privateFields.includes(name.split('.')[0]),
     );
-    if (!isAllowed) refuse();
-    if (isSeller) return;
-    const answers = makerAnswers[String(item['status'])] ?? [];
-    const status = String(changes['status']);
-    if (sellerStatuses.includes(status) && !answers.includes(status)) {
-      throw new HttpError(403, 'That is up to the seller');
-    }
-  }
 
-  /** What somebody changes, without what isn't theirs to say. */
-  clean(changes: Body): Body {
-    const { fixedFields = [] } = this.rules;
-    const own = this.withoutOthers(changes);
-    return this.isStaff ? own : without(own, fixedFields);
-  }
+  const hiddenFields = Effect.fnUntraced(function* (item: Item) {
+    if (!privateFields.length || seesAll) return [];
+    return (yield* isOwner(item)) ? [] : privateFields;
+  });
 
-  /** Whoever makes something is who the session says, whatever was sent. */
-  sign(draft: Body, listingSellerId?: string): Body {
-    const {
-      people = [],
-      seller,
-      create,
-      sellerFields = [],
-      approvals,
-    } = this.rules;
-    const [maker, other] = people;
-    const { user, sellerId } = this.visitor;
-    const isSeller = Array.isArray(create);
-    const owner = isSeller ? sellerId : listingSellerId;
-    // Nothing begins as if it had been approved, or paused after that.
-    const skipsApproval =
-      approvals &&
-      !this.isStaff &&
-      !['draft', ...Object.keys(approvals)].includes(String(draft['status']));
-    return {
-      // A new offer isn't accepted yet, and a new review has no answer.
-      ...without(
-        this.withoutOthers(draft),
-        isSeller
-          ? skipsApproval
-            ? ['status']
-            : []
-          : ['status', ...sellerFields],
-      ),
-      // Such as the person a message goes to.
-      ...(other && draft[other] ? { [other]: draft[other] } : {}),
-      ...(maker && maker !== 'id' && user ? { [maker]: user.id } : {}),
-      ...(seller && seller !== 'id' && owner ? { [seller]: owner } : {}),
-    };
-  }
-
-  async show(item: Item): Promise<Item> {
-    return without(item, await this.hiddenFields(item)) as Item;
-  }
-
-  /** What this visitor doesn't get to know about it. */
-  async hiddenFields(item: Item): Promise<readonly string[]> {
-    const { privateFields = [] } = this.rules;
-    if (!privateFields.length || this.seesAll) return [];
-    return (await this.isOwner(item)) ? [] : privateFields;
-  }
-
-  /** Everybody sees a listing. What happened to it is between its people. */
-  async canFollow(item: Item): Promise<boolean> {
-    return this.seesAll || (await this.sidesOf(item)).canRead;
-  }
-
-  /** As who somebody acts here. Nobody, for staff who only look. */
-  async sideOf(item: Item): Promise<HistorySide | undefined> {
-    const { isMaker, isSeller, canRead } = await this.sidesOf(item);
-    if (isSeller) return 'seller';
-    if (isMaker || canRead) return 'maker';
-    return this.isStaff || this.partFields.length ? 'staff' : undefined;
-  }
-
-  private asksForPrivate({ filters = {}, sort = '' }: ListRequest): boolean {
-    const { privateFields = [] } = this.rules;
-    const asked = [...Object.keys(filters), sort.replace(/^-/, '')];
-    return asked.some((name) => privateFields.includes(name.split('.')[0]));
-  }
-
-  private checkApproval(status: string, changes: Body): void {
-    const { approvals = {}, staffStatuses = [] } = this.rules;
-    const next = String(changes['status']);
-    if (approvals[status]?.includes(next) || staffStatuses.includes(next)) {
-      throw new HttpError(403, 'Somebody from the market has to approve this');
-    }
-  }
-
-  private async isOwner(item: Item): Promise<boolean> {
-    const { isMaker, isSeller } = await this.sidesOf(item);
-    return isMaker || isSeller;
-  }
-
-  private withoutOthers(draft: Body): Body {
-    const {
-      staffFields = [],
-      systemFields = [],
-      people = [],
-      seller,
-    } = this.rules;
-    if (this.isStaff) return without(draft, ['id', ...systemFields]);
+  const withoutOthers = (draft: Body): Body => {
+    const { staffFields = [], systemFields = [] } = rules;
+    if (isStaff) return without(draft, ['id', ...systemFields]);
     const theirs = seller ? [...people, seller] : people;
-    const own = this.partFields;
     return without(
       draft,
       ['id', ...systemFields, ...staffFields, ...theirs].filter(
-        (name) => !own.includes(name),
+        (name) => !partFields.includes(name),
       ),
     );
-  }
+  };
+
+  /** Whether they work on it, for a shop where others may only look. */
+  const worksOnIt = () => {
+    const needs = rules.teamNeeds ?? (typeof create === 'string' ? [] : create);
+    return !needs.length || hasOneOf(needs);
+  };
 
   /** Whoever something was given to works on it, and can't turn it into something else. */
-  private checkGiven(changes: Body): void {
-    const { changes: own = {} } = this.rules.givenTo ?? {};
+  const mayChangeGiven = (changes: Body) => {
+    const { changes: own = {} } = rules.givenTo ?? {};
     const names = Object.keys(changes);
-    const isAllowed = names.every((name) => {
-      const values = own[name] ?? [];
-      return values === 'any' || values.includes(String(changes[name]));
-    });
-    if (!names.length || !isAllowed) refuse();
-  }
-
-  private isGiven(item: Item): boolean {
-    const { givenTo } = this.rules;
-    const { user } = this.visitor;
-    return Boolean(givenTo && user && item[givenTo.field] === user.id);
-  }
+    return (
+      names.length > 0 &&
+      names.every((name) => {
+        const values = own[name] ?? [];
+        return values === 'any' || values.includes(String(changes[name]));
+      })
+    );
+  };
 
   /** Nothing at all, as when something is removed, takes more than a part. */
-  private checkPartly(changes: Body): void {
+  const mayChangePart = (changes: Body) => {
     const names = Object.keys(changes);
-    const own = this.partFields;
-    if (!names.length || !names.every((name) => own.includes(name))) refuse();
-  }
+    return names.length > 0 && names.every((name) => partFields.includes(name));
+  };
 
-  private get worksOnIt(): boolean {
-    const { create, teamNeeds } = this.rules;
-    const needs = teamNeeds ?? (typeof create === 'string' ? [] : create);
-    return !needs.length || this.hasOneOf(needs);
-  }
+  const needsApproval = (status: string, changes: Body) => {
+    const { approvals = {}, staffStatuses = [] } = rules;
+    const next = String(changes['status']);
+    return approvals[status]?.includes(next) || staffStatuses.includes(next);
+  };
 
-  private get isStaff(): boolean {
-    return this.hasOneOf(this.rules.staff);
-  }
-
-  get seesAll(): boolean {
-    const { look = [], partly = {} } = this.rules;
-    return this.isStaff || this.hasOneOf([...look, ...Object.keys(partly)]);
-  }
-
-  /** What this person may change of everybody's, without being in charge of it. */
-  private get partFields(): readonly string[] {
-    return Object.entries(this.rules.partly ?? {})
-      .filter(([permission]) => can(this.visitor, permission))
-      .flatMap(([, fields]) => fields);
-  }
-
-  private async sidesOf(item: Item): Promise<Sides> {
-    const { people = [], seller, throughOrder, throughListing } = this.rules;
-    const { user, sellerId } = this.visitor;
-    if (!user) return { isMaker: false, isSeller: false, canRead: false };
-    const isMaker = people.some((field) => item[field] === user.id);
-    const sells = (one: Item | undefined, field: string) =>
-      Boolean(sellerId && one?.[field] === sellerId);
-    const order = throughOrder && (await this.find('order', item['orderId']));
-    const listing =
-      throughListing && (await this.find('listing', item['listingId']));
-    const isSeller =
-      (seller ? sells(item, seller) : false) ||
-      (order ? sells(order, 'sellerId') : false) ||
-      (listing ? sells(listing, 'sellerId') : false);
-    const isBuyer = order ? order['buyerId'] === user.id : false;
-    const canRead = isMaker || isSeller || isBuyer || this.isGiven(item);
-    return { isMaker, isSeller, canRead };
-  }
-
-  private async isHiddenWithSeller(item: Item): Promise<boolean> {
-    const { hiddenWithSeller, seller = '' } = this.rules;
-    if (!hiddenWithSeller) return false;
-    const found = await this.find('seller', item[seller]);
-    // Nobody disappears because the system with the sellers doesn't answer.
-    if (!found) return false;
-    const { publicStatuses = [] } = ENTITY_RULES['seller'];
-    return !publicStatuses.includes(String(found['status']));
-  }
-
-  private async find(kind: 'order' | 'listing' | 'seller', id: unknown) {
-    return typeof id === 'string' ? this.lookup(kind, id) : undefined;
-  }
-
-  private hasOneOf(permissions: readonly string[]): boolean {
-    return permissions.some((permission) => can(this.visitor, permission));
-  }
+  return {
+    seesAll,
+    checkRead: Effect.gen(function* () {
+      if (read === 'anyone') return;
+      yield* asSignedIn(visitor);
+      if (read !== 'theirs' && !hasOneOf(read) && !seesAll) {
+        return yield* noAccess();
+      }
+    }),
+    checkCreate: Effect.gen(function* () {
+      if (create === 'anyone') return;
+      yield* asSignedIn(visitor);
+      if (create === 'signed-in') return;
+      // Without a seller it would look as if the market itself had made it.
+      if (!hasOneOf(create) || (seller && !sellerId && !isStaff)) {
+        return yield* noAccess();
+      }
+    }),
+    canSee,
+    canFind: Effect.fnUntraced(function* (item, request = {}) {
+      if (seesAll) return true;
+      const { unlistedStatuses = [] } = rules;
+      if (unlistedStatuses.includes(String(item['status']))) return false;
+      // Whoever may filter by a budget finds it out by guessing.
+      if (asksForPrivate(request) && !(yield* isOwner(item))) return false;
+      return yield* canSee(item);
+    }),
+    isOn: (side, item) =>
+      Effect.map(sidesOf(item), ({ isMaker, isSeller, canRead }) =>
+        side === 'selling' ? isSeller : isMaker || (canRead && !isSeller),
+      ),
+    checkChange: Effect.fnUntraced(function* (item, changes) {
+      yield* asSignedIn(visitor);
+      if (isStaff) return;
+      const { isMaker, isSeller } = yield* sidesOf(item);
+      if (!isMaker && !isSeller) {
+        const may = isGiven(item) ? mayChangeGiven : mayChangePart;
+        return may(changes) ? undefined : yield* noAccess();
+      }
+      // Others in the team may only look at what the shop sells.
+      if (!isMaker && !worksOnIt()) return yield* noAccess();
+      const before = String(item['status']);
+      if (needsApproval(before, changes)) {
+        return yield* new Forbidden({
+          message: 'Somebody from the market has to approve this',
+        });
+      }
+      // Nobody gives themselves a role, or lets their own payment through.
+      if (partFields.some((name) => name in changes)) return yield* noAccess();
+      const { sellerFields, sellerStatuses = [], makerAnswers = {} } = rules;
+      if (!sellerFields || (isMaker && isSeller)) return;
+      const names = Object.keys(changes);
+      const isAllowed = isSeller
+        ? // Nothing at all means it is removed. What others say about a seller stays.
+          names.length > 0 && names.every((name) => sellerFields.includes(name))
+        : names.every(
+            (name) => name === 'status' || !sellerFields.includes(name),
+          );
+      if (!isAllowed) return yield* noAccess();
+      if (isSeller) return;
+      const answers = makerAnswers[before] ?? [];
+      const status = String(changes['status']);
+      if (sellerStatuses.includes(status) && !answers.includes(status)) {
+        return yield* new Forbidden({ message: 'That is up to the seller' });
+      }
+    }),
+    clean: (changes) => {
+      const own = withoutOthers(changes);
+      return isStaff ? own : without(own, rules.fixedFields ?? []);
+    },
+    sign: (draft, listingSellerId) => {
+      const { sellerFields = [], approvals } = rules;
+      const [maker, other] = people;
+      const isSeller = Array.isArray(create);
+      const owner = isSeller ? sellerId : listingSellerId;
+      // Nothing begins as if it had been approved, or paused after that.
+      const skipsApproval =
+        approvals &&
+        !isStaff &&
+        !['draft', ...Object.keys(approvals)].includes(String(draft['status']));
+      return {
+        // A new offer isn't accepted yet, and a new review has no answer.
+        ...without(
+          withoutOthers(draft),
+          isSeller
+            ? skipsApproval
+              ? ['status']
+              : []
+            : ['status', ...sellerFields],
+        ),
+        // Such as the person a message goes to.
+        ...(other && draft[other] ? { [other]: draft[other] } : {}),
+        ...(maker && maker !== 'id' && user ? { [maker]: user.id } : {}),
+        ...(seller && seller !== 'id' && owner ? { [seller]: owner } : {}),
+      };
+    },
+    show: (item) =>
+      Effect.map(hiddenFields(item), (hidden) => without(item, hidden) as Item),
+    hiddenFields,
+    canFollow: (item) =>
+      seesAll
+        ? Effect.succeed(true)
+        : Effect.map(sidesOf(item), ({ canRead }) => canRead),
+    sideOf: (item) =>
+      Effect.map(sidesOf(item), ({ isMaker, isSeller, canRead }) => {
+        if (isSeller) return 'seller';
+        if (isMaker || canRead) return 'maker';
+        return isStaff || partFields.length ? 'staff' : undefined;
+      }),
+  };
 }
 
-function refuse(): never {
-  throw new HttpError(403, "You don't have access to this");
-}
+const NOBODY: Sides = { isMaker: false, isSeller: false, canRead: false };
 
 function without(item: Body, fields: readonly string[]): Body {
   return Object.fromEntries(

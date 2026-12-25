@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { User, USER_KIND, UserDraft } from '@marketplace/entities/user/model';
 import {
@@ -20,10 +20,10 @@ export function createDemoUserSource(
   return demoSource<User, UserDraft, User>({
     kind: USER_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'active',
       verified: false,
-      joinedAt: demo.at(0),
+      joinedAt: now,
       ...draft,
       id,
     }),

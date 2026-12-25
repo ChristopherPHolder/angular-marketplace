@@ -1,4 +1,11 @@
-import { ProviderPage, ProviderRecords } from '@marketplace/core/sources/util';
+import { Effect } from 'effect';
+import {
+  Pause,
+  ProviderPage,
+  ProviderRecords,
+  ProviderResponse,
+  SourceError,
+} from '@marketplace/core/sources/util';
 import type {
   MapProviderInputs,
   MapProviderRecords,
@@ -39,9 +46,12 @@ export class MapProviderAccount extends ProviderRecords<
     };
   }
 
-  protected override pauseIn({ headers }: Response): number {
-    const until = Date.parse(headers.get('Retry-After') ?? '');
-    return Math.max(1000, until - this.reach.now().getTime() || 0);
+  protected override pauseIn(
+    { headers }: ProviderResponse,
+    { now }: Pause,
+  ): number {
+    const until = Date.parse(headers['retry-after'] ?? '');
+    return Math.max(1000, until - now || 0);
   }
 
   /** The best answer first. */
@@ -49,7 +59,7 @@ export class MapProviderAccount extends ProviderRecords<
     text: string,
     language: string,
     near?: Position,
-  ): Promise<readonly PlaceFeature[]> {
+  ): Effect.Effect<readonly PlaceFeature[], SourceError> {
     return this.features('geocode', {
       text,
       language,
@@ -58,24 +68,29 @@ export class MapProviderAccount extends ProviderRecords<
   }
 
   /** What is closest to a point. */
-  reverse(point: Position, language: string): Promise<readonly PlaceFeature[]> {
+  reverse(
+    point: Position,
+    language: string,
+  ): Effect.Effect<readonly PlaceFeature[], SourceError> {
     return this.features('reverse', { point: point.join(','), language });
   }
 
   /** @param box west, south, east, north */
   ground(
     box: readonly [number, number, number, number],
-  ): Promise<readonly GroundFeature[]> {
+  ): Effect.Effect<readonly GroundFeature[], SourceError> {
     return this.features('ground', { box: box.join(',') });
   }
 
-  private async features<T>(
+  private features<T>(
     what: string,
     query: Readonly<Record<string, string>>,
-  ): Promise<readonly T[]> {
+  ): Effect.Effect<readonly T[], SourceError> {
     const path = this.listPath(what, `${new URLSearchParams(query)}`);
-    const response = await this.send('GET', path);
-    return ((await response.json()) as { features: readonly T[] }).features;
+    return Effect.map(
+      this.ask<{ readonly features: readonly T[] }>('GET', path),
+      ({ features }) => features,
+    );
   }
 
   protected override path(resource: string, id?: string): string {
@@ -87,7 +102,7 @@ export class MapProviderAccount extends ProviderRecords<
   }
 
   private withKey(path: string): string {
-    const key = encodeURIComponent(this.reach.key);
+    const key = encodeURIComponent(this.key);
     return `${path}${path.includes('?') ? '&' : '?'}key=${key}`;
   }
 }

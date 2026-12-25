@@ -1,26 +1,28 @@
+import { Effect } from 'effect';
 import type { Claim } from '@marketplace/entities/claim/model';
+import type { Item } from '@marketplace/server/http';
 import type { AreaMarket } from '@marketplace/server/plugins';
 
 /**
  * A seller has three days to answer. After that we look into it ourselves, so
  * that nobody waits for somebody who never comes back.
  */
-export async function takeOverLateClaims(
+export const takeOverLateClaims = Effect.fn('takeOverLateClaims')(function* (
   { data }: AreaMarket,
-  now = new Date(),
-): Promise<void> {
-  const waiting = await Promise.all(
-    ['open', 'waiting-for-seller'].map((status) =>
-      data.all('claim', { filters: { status } }),
-    ),
+  now: number,
+) {
+  const waiting = yield* Effect.forEach(
+    ['open', 'waiting-for-seller'],
+    (status) => data.all('claim', { filters: { status } }),
+    { concurrency: 'unbounded' },
   );
-  const late = (waiting.flat() as unknown as readonly Claim[]).filter(
-    ({ answerBy }) => Date.parse(answerBy) < now.getTime(),
-  );
-  for (const { id, status } of late) {
+  for (const item of waiting.flat()) {
+    const { id, status, answerBy } = item as Item & Claim;
+    const isLate = Date.parse(answerBy) < now;
+    if (!isLate) continue;
     // It was the seller's turn, also when nobody ever said so.
     if (status === 'open')
-      await data.change('claim', id, { status: 'waiting-for-seller' }, {});
-    await data.change('claim', id, { status: 'escalated' }, {});
+      yield* data.change('claim', id, { status: 'waiting-for-seller' }, {});
+    yield* data.change('claim', id, { status: 'escalated' }, {});
   }
-}
+});

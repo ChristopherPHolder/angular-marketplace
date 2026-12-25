@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   INSTALLED_APP_KIND,
@@ -28,12 +28,12 @@ export function createDemoInstalledAppSource(
   return demoSource<InstalledApp, InstalledAppDraft, InstalledAppRecord>({
     kind: INSTALLED_APP_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'active',
       version: 0,
       askedFor: [],
       requests: 0,
-      installedAt: demo.at(0),
+      installedAt: now,
       ...draft,
       id,
     }),

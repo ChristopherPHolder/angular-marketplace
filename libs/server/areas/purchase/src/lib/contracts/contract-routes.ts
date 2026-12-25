@@ -1,3 +1,10 @@
+import { DateTime, Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+} from 'effect/http-api';
 import type { Order } from '@marketplace/entities/order/model';
 import {
   ContractSide,
@@ -5,125 +12,127 @@ import {
   withAddition,
   withSignature,
 } from '@marketplace/purchase/contracts/util';
-import { HttpError, anyObject } from '@marketplace/server/http';
-import { AreaPlugin } from '@marketplace/server/plugins';
-import { requireSignedIn } from '@marketplace/server/session';
-import { FastifyRequest } from 'fastify';
-import { ContractDrawer } from './contract-drawer';
+import {
+  Conflict,
+  NotFound,
+  answerOf,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
+import { makeContractDrawer } from './contract-drawer';
 import { writeContract } from './write-contract';
 
-const params = {
-  type: 'object',
-  required: ['orderId'],
-  properties: { orderId: { type: 'string', maxLength: 200 } },
-} as const;
-interface OrderParams {
-  readonly orderId: string;
-}
-const words = (most: number) =>
-  ({ type: 'string', pattern: '\\S', maxLength: most }) as const;
+const params = { ...inMarket, orderId: textUpTo(200) };
+const answers = {
+  params,
+  success: answerOf<MyContract>(),
+  error: refusals,
+};
+const words = (most: number) => textUpTo(most).check(Schema.isPattern(/\S/));
+
+const ContractsApi = HttpApi.make('contracts').add(
+  HttpApiGroup.make('contracts')
+    .add(
+      HttpApiEndpoint.get('read', '/:orderId', answers),
+      HttpApiEndpoint.post('sign', '/:orderId/signatures', {
+        ...answers,
+        payload: Schema.Struct({
+          name: words(200),
+          place: words(200),
+          // A drawing, never the address of something elsewhere.
+          picture: Schema.optionalKey(
+            textUpTo(100_000).check(Schema.isPattern(/^data:image\/svg\+xml,/)),
+          ),
+        }),
+      }),
+      HttpApiEndpoint.post('add', '/:orderId/additions', {
+        ...answers,
+        payload: Schema.Struct({ text: words(2000) }),
+      }),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .prefix(`${areaPath('purchase')}/contracts`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  ContractsApi,
+  'contracts',
+  Effect.fnUntraced(function* (all) {
+    const drawer = yield* makeContractDrawer;
+
+    const findContract = Effect.fnUntraced(function* (orderId: string) {
+      const { user, sellerId } = yield* signedIn;
+      const market = yield* CurrentAreaMarket;
+      const order = (yield* market.data.findOne(
+        'order',
+        orderId,
+      )) as unknown as Order;
+      const side = sideOf(order, user.id, sellerId);
+      if (!side) return yield* new NotFound();
+      const kept = yield* drawer.find(market, order);
+      const contract = yield* writeContract(market, order, kept, side);
+      return { market, order, contract };
+    });
+
+    return all
+      .handle('read', ({ params }) =>
+        Effect.map(findContract(params.orderId), ({ contract }) => contract),
+      )
+      .handle(
+        'sign',
+        Effect.fnUntraced(function* ({ params, payload }) {
+          const { market, order, contract } = yield* findContract(
+            params.orderId,
+          );
+          const signedAt = DateTime.formatIso(yield* DateTime.now);
+          const { side } = contract;
+          const signed = yield* drawer.change(market, order, (kept) =>
+            withSignature(
+              { ...contract, ...kept },
+              { ...payload, side, signedAt },
+            ),
+          );
+          if (signed) return signed;
+          return yield* new Conflict({ message: 'This order was called off' });
+        }),
+      )
+      .handle(
+        'add',
+        Effect.fnUntraced(function* ({ params, payload }) {
+          const { market, order, contract } = yield* findContract(
+            params.orderId,
+          );
+          const addition = { side: contract.side, text: payload.text.trim() };
+          const changed = yield* drawer.change(market, order, (kept) =>
+            withAddition({ ...contract, ...kept }, addition),
+          );
+          if (changed) return changed;
+          return yield* new Conflict({
+            message: 'Nothing can be added to this contract any more',
+          });
+        }),
+      );
+  }),
+);
 
 /** Contracts between those who buy and sell. Nobody else knows they are there. */
-export const contractRoutes: AreaPlugin = async (app, { marketOf }) => {
-  const drawer = new ContractDrawer();
-  const response = { 200: anyObject };
-
-  app.get<{ Params: OrderParams }>(
-    '/contracts/:orderId',
-    { schema: { params, response } },
-    async (request) => (await findContract(request)).contract,
-  );
-
-  app.post<{
-    Params: OrderParams;
-    Body: { name: string; place: string; picture?: string };
-  }>(
-    '/contracts/:orderId/signatures',
-    {
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['name', 'place'],
-          properties: {
-            name: words(200),
-            place: words(200),
-            // A drawing, never the address of something elsewhere.
-            picture: {
-              type: 'string',
-              pattern: '^data:image/svg\\+xml,',
-              maxLength: 100_000,
-            },
-          },
-          additionalProperties: false,
-        },
-        response,
-      },
-    },
-    async (request) => {
-      const { market, contract } = await findContract(request);
-      const signed = withSignature(contract, {
-        ...request.body,
-        side: contract.side,
-        signedAt: new Date().toISOString(),
-      });
-      if (!signed) throw new HttpError(409, 'This order was called off');
-      drawer.keep(market, contract.id, signed);
-      return signed;
-    },
-  );
-
-  app.post<{ Params: OrderParams; Body: { text: string } }>(
-    '/contracts/:orderId/additions',
-    {
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['text'],
-          properties: { text: words(2000) },
-          additionalProperties: false,
-        },
-        response,
-      },
-    },
-    async (request) => {
-      const { market, contract } = await findContract(request);
-      const changed = withAddition(contract, {
-        side: contract.side,
-        text: request.body.text.trim(),
-      });
-      if (!changed) {
-        throw new HttpError(
-          409,
-          'Nothing can be added to this contract any more',
-        );
-      }
-      drawer.keep(market, contract.id, changed);
-      return changed;
-    },
-  );
-
-  async function findContract(
-    request: FastifyRequest<{ Params: OrderParams }>,
-  ) {
-    const { user, sellerId } = requireSignedIn(request.visitor);
-    const market = marketOf(request);
-    const order = (await market.data.findOne(
-      'order',
-      request.params.orderId,
-    )) as unknown as Order;
-    const side = sideOf(order, user.id, sellerId);
-    if (!side) throw new HttpError(404, "This doesn't exist");
-    const contract: MyContract = await writeContract(
-      market,
-      order,
-      drawer.find(market, order),
-      side,
-    );
-    return { market, contract };
-  }
-};
+export const contractRoutes = HttpApiBuilder.layer(ContractsApi).pipe(
+  Layer.provide(handlers),
+);
 
 function sideOf(
   { buyerId, sellerId }: Order,

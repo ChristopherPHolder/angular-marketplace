@@ -1,5 +1,7 @@
+import { it } from '@effect/vitest';
+import { Effect, Redacted } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { fixedClock } from '@marketplace/toolkit/testing';
+import { fixedClock, withoutWaiting } from '@marketplace/toolkit/testing';
 import { createPartnerMarketplaceConnection } from './create-partner-marketplace-connection';
 
 const harbour = mergeConfiguration({
@@ -16,118 +18,139 @@ const harbour = mergeConfiguration({
 const { now } = fixedClock();
 
 describe(createPartnerMarketplaceConnection, () => {
-  it('collects every page', async () => {
-    const all = await createPartnerMarketplaceConnection({ now })
-      .account(harbour)
-      .all('ads');
+  it.effect('collects every page', () =>
+    Effect.gen(function* () {
+      const all = yield* createPartnerMarketplaceConnection({ now })
+        .account(harbour)
+        .all('ads');
 
-    expect(all.length).toBeGreaterThan(60);
-    expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
-  });
+      expect(all.length).toBeGreaterThan(60);
+      expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
+    }),
+  );
 
-  it('shows its key the way they want it', async () => {
-    const { account, requests } = setup(
-      Response.json({ results: [], total: 0 }),
-    );
+  it.effect('shows its key the way they want it', () =>
+    Effect.gen(function* () {
+      const { account, requests } = setup(
+        Response.json({ results: [], total: 0 }),
+      );
 
-    await account.all('ads');
+      yield* account.all('ads');
 
-    expect(Object.fromEntries(requests[0].headers)).toMatchObject({
-      authorization: 'Bearer token-1',
-    });
-  });
+      expect(Object.fromEntries(requests[0].headers)).toMatchObject({
+        authorization: 'Bearer token-1',
+      });
+    }),
+  );
 
-  it('waits as long as they ask for, and tries again', async () => {
-    const { account, waits } = setup(
-      new Response('{}', { status: 429, headers: { 'Retry-After': '1' } }),
-      Response.json({ results: [], total: 0 }),
-    );
+  it.effect('waits as long as they ask for, and tries again', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        new Response('{}', { status: 429, headers: { 'Retry-After': '1' } }),
+        Response.json({ results: [], total: 0 }),
+      );
 
-    expect(await account.all('ads')).toEqual([]);
-    expect(waits).toEqual([1000]);
-  });
+      const { answer, waits } = yield* withoutWaiting(account.all('ads'));
 
-  it('passes on why they refused', async () => {
-    const { account } = setup(
-      Response.json(
-        { error: 'refused', errorDescription: 'Not today' },
-        { status: 400 },
-      ),
-    );
+      expect(answer).toEqual([]);
+      expect(waits).toEqual([1000]);
+    }),
+  );
 
-    await expect(account.all('ads')).rejects.toMatchObject({
-      status: 422,
-      message: 'Not today',
-    });
-  });
+  it.effect('passes on why they refused', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        Response.json(
+          { error: 'refused', errorDescription: 'Not today' },
+          { status: 400 },
+        ),
+      );
 
-  it('knows every one of shops that ads mention', async () => {
-    const account = createPartnerMarketplaceConnection({ now }).account(
-      harbour,
-    );
-    const known = new Set((await account.all('shops')).map(({ id }) => id));
+      expect(yield* Effect.flip(account.all('ads'))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'Not today',
+      });
+    }),
+  );
 
-    const mentioned = (await account.all('ads')).map((one) => one.shopId);
+  it.effect('knows every one of shops that ads mention', () =>
+    Effect.gen(function* () {
+      const account = createPartnerMarketplaceConnection({ now }).account(
+        harbour,
+      );
+      const known = new Set((yield* account.all('shops')).map(({ id }) => id));
 
-    expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
-  });
+      const mentioned = (yield* account.all('ads')).map((one) => one.shopId);
 
-  it('knows every one of departments that ads mention', async () => {
-    const account = createPartnerMarketplaceConnection({ now }).account(
-      harbour,
-    );
-    const known = new Set(
-      (await account.all('departments')).map(({ id }) => id),
-    );
+      expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
+    }),
+  );
 
-    const mentioned = (await account.all('ads')).map((one) => one.departmentId);
+  it.effect('knows every one of departments that ads mention', () =>
+    Effect.gen(function* () {
+      const account = createPartnerMarketplaceConnection({ now }).account(
+        harbour,
+      );
+      const known = new Set(
+        (yield* account.all('departments')).map(({ id }) => id),
+      );
 
-    expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
-  });
+      const mentioned = (yield* account.all('ads')).map(
+        (one) => one.departmentId,
+      );
 
-  it('knows every one of departments that departments mention', async () => {
-    const account = createPartnerMarketplaceConnection({ now }).account(
-      harbour,
-    );
-    const known = new Set(
-      (await account.all('departments')).map(({ id }) => id),
-    );
+      expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
+    }),
+  );
 
-    const mentioned = (await account.all('departments')).map(
-      (one) => one.parentId,
-    );
+  it.effect('knows every one of departments that departments mention', () =>
+    Effect.gen(function* () {
+      const account = createPartnerMarketplaceConnection({ now }).account(
+        harbour,
+      );
+      const known = new Set(
+        (yield* account.all('departments')).map(({ id }) => id),
+      );
 
-    expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
-  });
+      const mentioned = (yield* account.all('departments')).map(
+        (one) => one.parentId,
+      );
 
-  it('knows every one of ads that bids mention', async () => {
-    const account = createPartnerMarketplaceConnection({ now }).account(
-      harbour,
-    );
-    const known = new Set((await account.all('ads')).map(({ id }) => id));
+      expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
+    }),
+  );
 
-    const mentioned = (await account.all('bids')).map((one) => one.adId);
+  it.effect('knows every one of ads that bids mention', () =>
+    Effect.gen(function* () {
+      const account = createPartnerMarketplaceConnection({ now }).account(
+        harbour,
+      );
+      const known = new Set((yield* account.all('ads')).map(({ id }) => id));
 
-    expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
-  });
+      const mentioned = (yield* account.all('bids')).map((one) => one.adId);
 
-  it('fetches a new token when the old one ran out', async () => {
-    let time = now().getTime();
-    const account = createPartnerMarketplaceConnection({
-      now: () => new Date(time),
-    }).account(harbour);
-    const before = await account.all('shops');
+      expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
+    }),
+  );
 
-    time += 2 * 3_600_000;
+  it.effect('fetches a new token when the old one ran out', () =>
+    Effect.gen(function* () {
+      let time = now().getTime();
+      const account = createPartnerMarketplaceConnection({
+        now: () => new Date(time),
+      }).account(harbour);
+      const before = yield* account.all('shops');
 
-    expect(await account.all('shops')).toEqual(before);
-  });
+      time += 2 * 3_600_000;
+
+      expect(yield* account.all('shops')).toEqual(before);
+    }),
+  );
 });
 
 /** Answers in this order, whatever is asked. */
 function setup(...answers: Response[]) {
   const requests: Request[] = [];
-  const waits: number[] = [];
 
   const connection = createPartnerMarketplaceConnection({
     fetch: async (input, init) => {
@@ -136,9 +159,8 @@ function setup(...answers: Response[]) {
       requests.push(new Request(input, init));
       return answers.shift() ?? new Response(null, { status: 500 });
     },
-    key: 'secret',
+    key: Redacted.make('secret'),
     now,
-    wait: async (milliseconds) => void waits.push(milliseconds),
   });
-  return { account: connection.account(harbour), requests, waits };
+  return { account: connection.account(harbour), requests };
 }

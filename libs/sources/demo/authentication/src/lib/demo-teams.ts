@@ -1,7 +1,9 @@
+import { Effect } from 'effect';
 import type {
   SavedRole,
   TeamSource,
 } from '@marketplace/core/authentication/contract';
+import { rightNow } from '@marketplace/sources/demo/connection';
 import type { Records } from '@marketplace/toolkit/storage';
 import type {
   CompanyInvitation,
@@ -16,7 +18,6 @@ export interface DemoTeamOptions {
   /** Everything a company can do. */
   readonly permissions: readonly string[];
   readonly byEmail: (email: string) => Pick<DemoPerson, 'id'> | undefined;
-  readonly now: () => Date;
   readonly saved?: Records<DemoTeam>;
 }
 
@@ -43,9 +44,13 @@ export class DemoTeams implements TeamSource {
   }
 
   /** One that was kept from before stays as it is. */
-  add(id: string, name: string, members: readonly Newcomer[]): void {
+  add(
+    id: string,
+    name: string,
+    members: readonly Newcomer[],
+    invitedAt: string,
+  ): void {
     if (this.options.saved?.get(id)) return;
-    const invitedAt = this.today();
     this.keep({
       id,
       name,
@@ -61,6 +66,10 @@ export class DemoTeams implements TeamSource {
   private keep(team: DemoTeam): void {
     this.all.set(team.id, team);
     this.options.saved?.set(team.id, team);
+  }
+
+  has(companyId: string): boolean {
+    return this.all.has(companyId);
   }
 
   /** The companies somebody works for, or was asked to. */
@@ -79,67 +88,73 @@ export class DemoTeams implements TeamSource {
   }
 
   /** They came: from now on it isn't an invitation any more. */
-  join(companyId: string, memberId: string): void {
-    this.changeMember(companyId, memberId, ({ joinedAt }) => ({
-      joinedAt: joinedAt ?? this.today(),
+  join(companyId: string, memberId: string, now: string): void {
+    this.changeMember(companyId, memberId, ({ joinedAt = now }) => ({
+      joinedAt,
     }));
   }
 
-  async find(companyId: string): Promise<CompanyTeam | undefined> {
-    const team = this.all.get(companyId);
-    return team && { members: team.members, roles: team.roles };
+  find(companyId: string): Effect.Effect<CompanyTeam | undefined> {
+    return Effect.sync(() => {
+      const team = this.all.get(companyId);
+      return team && { members: team.members, roles: team.roles };
+    });
   }
 
-  async invite(
+  invite(
     companyId: string,
     { name, email, roleId }: CompanyInvitation,
-  ): Promise<CompanyMember> {
-    const address = email.trim().toLowerCase();
-    const member: CompanyMember = {
-      id: this.nextId(),
-      personId: this.options.byEmail(address)?.id,
-      name,
-      email: address,
-      roleId,
-      invitedAt: this.today(),
-    };
-    this.change(companyId, ({ members }) => ({
-      members: [...members, member],
-    }));
-    return member;
+  ): Effect.Effect<CompanyMember> {
+    return Effect.map(rightNow, (invitedAt) => {
+      const address = email.trim().toLowerCase();
+      const member: CompanyMember = {
+        id: this.nextId(),
+        personId: this.options.byEmail(address)?.id,
+        name,
+        email: address,
+        roleId,
+        invitedAt,
+      };
+      this.change(companyId, ({ members }) => ({
+        members: [...members, member],
+      }));
+      return member;
+    });
   }
 
-  async giveRole(
-    companyId: string,
-    memberId: string,
-    roleId: string,
-  ): Promise<void> {
-    this.changeMember(companyId, memberId, () => ({ roleId }));
+  giveRole(companyId: string, memberId: string, roleId: string) {
+    return Effect.sync(() =>
+      this.changeMember(companyId, memberId, () => ({ roleId })),
+    );
   }
 
-  async remove(companyId: string, memberId: string): Promise<void> {
-    this.change(companyId, ({ members }) => ({
-      members: members.filter(({ id }) => id !== memberId),
-    }));
+  remove(companyId: string, memberId: string) {
+    return Effect.sync(() =>
+      this.change(companyId, ({ members }) => ({
+        members: members.filter(({ id }) => id !== memberId),
+      })),
+    );
   }
 
-  async saveRole(
-    companyId: string,
-    { id = this.nextId(), name, permissions }: SavedRole,
-  ): Promise<CompanyRole> {
-    const role: CompanyRole = { id, name, permissions, isOwner: false };
-    this.change(companyId, ({ roles }) => ({
-      roles: roles.some((one) => one.id === id)
-        ? roles.map((one) => (one.id === id ? role : one))
-        : [...roles, role],
-    }));
-    return role;
+  saveRole(companyId: string, saved: SavedRole): Effect.Effect<CompanyRole> {
+    return Effect.sync(() => {
+      const { id = this.nextId(), name, permissions } = saved;
+      const role: CompanyRole = { id, name, permissions, isOwner: false };
+      this.change(companyId, ({ roles }) => ({
+        roles: roles.some((one) => one.id === id)
+          ? roles.map((one) => (one.id === id ? role : one))
+          : [...roles, role],
+      }));
+      return role;
+    });
   }
 
-  async removeRole(companyId: string, roleId: string): Promise<void> {
-    this.change(companyId, ({ roles }) => ({
-      roles: roles.filter(({ id }) => id !== roleId),
-    }));
+  removeRole(companyId: string, roleId: string) {
+    return Effect.sync(() =>
+      this.change(companyId, ({ roles }) => ({
+        roles: roles.filter(({ id }) => id !== roleId),
+      })),
+    );
   }
 
   private changeMember(
@@ -165,10 +180,6 @@ export class DemoTeams implements TeamSource {
   private nextId(): string {
     this.last++;
     return `team:${this.last}`;
-  }
-
-  private today(): string {
-    return this.options.now().toISOString();
   }
 }
 

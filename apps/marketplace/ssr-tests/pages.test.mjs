@@ -66,7 +66,7 @@ for (const address of [
     assert.equal(inOneOrder(onPhone.html), inOneOrder(onDesktop.html));
     assert.match(onPhone.headers.get('cache-control'), /public.*s-maxage/);
     // Who is asking, and how they want it packed. Never which browser.
-    assert.equal(onPhone.headers.get('vary'), 'Cookie, accept-encoding');
+    assert.equal(onPhone.headers.get('vary'), 'Cookie, Accept-Encoding');
     assert.equal(onPhone.headers.get('set-cookie'), null);
     assert.equal(titlesIn(onPhone.html), 1, 'titles of the first level');
   });

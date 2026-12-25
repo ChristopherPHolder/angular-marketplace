@@ -1,19 +1,20 @@
-import { DataSource, ListRequest, Page } from '@marketplace/core/api/util';
+import { Duration, Effect } from 'effect';
+import { ListRequest } from '@marketplace/core/api/util';
 import {
   Combined,
   SourceDefinition,
   SourceRegistry,
   combine,
 } from '@marketplace/server/sources';
-import { ErrorReporter } from '@marketplace/core/errors/util';
 import {
+  DataSource,
+  SourceError,
   SourceFacts,
   SourceRoutes,
   chooseSource,
 } from '@marketplace/core/sources/util';
-import { Body, HttpError } from '@marketplace/server/http';
+import { Body, Item, NotFound, Unavailable } from '@marketplace/server/http';
 import { familyOf } from './category-tree';
-import { Item } from './item';
 
 export type ItemSource = DataSource<Item, Body>;
 
@@ -22,198 +23,218 @@ const MOST = 2000;
 const PAGE = 100;
 
 /** Everything one market knows, wherever it comes from. */
-export class MarketData {
-  private readonly registry: SourceRegistry;
-  /** What was seen last, for when a source doesn't answer. */
-  private readonly lastKnown = new Map<string, Item>();
-
-  constructor(
-    definitions: readonly SourceDefinition[],
-    private readonly routes: SourceRoutes,
-    private readonly report: ErrorReporter['report'],
-    private readonly timeout = 2000,
-  ) {
-    this.registry = new SourceRegistry(definitions, { timeout, report });
-  }
-
+export interface MarketData {
   /** Who answers questions that aren't about one kind of thing, such as a search. */
-  service<Contract>(kind: string, facts?: SourceFacts): Contract | undefined {
-    return this.routes[kind]
-      ? this.registry.choose<Contract>(kind, this.routes, facts).implementation
-      : undefined;
-  }
-
+  service<Contract>(kind: string, facts?: SourceFacts): Contract | undefined;
   /** From every source of this market together, and in one order. */
-  async all(
+  all(
     kind: string,
-    request: ListRequest = {},
-    facts: SourceFacts = {},
-  ): Promise<readonly Item[]> {
-    const { categoryId, ...filters } = request.filters ?? {};
-    if (kind === 'listing' && categoryId) {
-      // Sources only compare. They don't know what is below a category.
-      const family = familyOf(await this.all('category'), categoryId);
-      if (family.size > 1) {
-        const all = await this.all(kind, { ...request, filters }, facts);
-        return all.filter((item) => family.has(item['categoryId'] as string));
-      }
-    }
-    const answer = await combine(
-      this.sourcesOf(kind, facts).map((source) => ({
-        source,
-        load: () => this.everyPage(kind, source, request),
-        lastKnown: () => this.knownFrom(kind, source),
-      })),
-      {
-        kind,
-        report: (error, what) => console.error(`[source] ${what}`, error),
-      },
-    );
-    this.remember(kind, answer);
-    const items = await this.withoutForeign(kind, answer.items, facts);
-    return request.sort && this.sourcesOf(kind, facts).length > 1
-      ? sortItems(items, request.sort)
-      : items;
-  }
-
+    request?: ListRequest,
+    facts?: SourceFacts,
+  ): Effect.Effect<readonly Item[]>;
   /**
    * The entry in the market's catalog that a category is about, such as
    * `tractor`. That is how a market names it when it takes it from another source.
    */
-  async catalogNameOf(categoryId: unknown): Promise<string | undefined> {
-    if (typeof categoryId !== 'string') return undefined;
-    const [category] = await this.find('category', [categoryId]);
-    return category && catalogName(category);
-  }
-
+  catalogNameOf(categoryId: unknown): Effect.Effect<string | undefined>;
   /** In the order asked for. What doesn't exist, or nobody answers for, is left out. */
-  async find(kind: string, ids: readonly string[]): Promise<readonly Item[]> {
-    return (await this.load(kind, ids)).items;
-  }
-
-  async findOne(kind: string, id: string): Promise<Item> {
-    const { items, missing } = await this.load(kind, [id]);
-    if (items[0]) return items[0];
-    // Not the same: with one of them it helps to come back later.
-    throw missing.length
-      ? new HttpError(503, "We can't reach this right now")
-      : new HttpError(404, "This doesn't exist");
-  }
-
-  create(kind: string, draft: Body, facts?: SourceFacts): Promise<Item> {
-    const found = this.registry.choose<ItemSource>(kind, this.routes, facts);
-    return found.implementation.create(draft);
-  }
-
+  find(kind: string, ids: readonly string[]): Effect.Effect<readonly Item[]>;
+  findOne(
+    kind: string,
+    id: string,
+  ): Effect.Effect<Item, NotFound | Unavailable>;
+  create(
+    kind: string,
+    draft: Body,
+    facts?: SourceFacts,
+  ): Effect.Effect<Item, SourceError>;
   /** Only the source something came from can change it. */
-  change(kind: string, sourceId: string, changes: Body): Promise<Item> {
-    const { id, implementation } = this.registry.owner<ItemSource>(
-      kind,
-      sourceId,
-    );
-    return implementation.change(id, changes);
-  }
-
-  async remove(kind: string, sourceId: string): Promise<void> {
-    const { id, implementation } = this.registry.owner<ItemSource>(
-      kind,
-      sourceId,
-    );
-    await implementation.remove(id);
-    this.lastKnown.delete(`${kind} ${sourceId}`);
-  }
-
-  private async load(
+  change(
     kind: string,
-    ids: readonly string[],
-  ): Promise<Combined<Item>> {
-    const answer = await this.registry.loadMany<ItemSource, Item>(
-      kind,
-      ids.filter((id) => this.canAnswerFor(kind, id)),
-      (source, ownIds) => source.find(ownIds),
-      (id) => this.lastKnown.get(`${kind} ${id}`),
-    );
-    this.remember(kind, answer);
-    return answer;
-  }
-
-  private sourcesOf(kind: string, facts: SourceFacts): readonly string[] {
-    const routes = this.routes[kind] ?? [];
-    const possible = routes.filter(({ for: wanted = {} }) =>
-      Object.entries(wanted).every(([fact, value]) => {
-        const given = facts[fact as keyof SourceFacts];
-        // Without a category, the answer can come from any of them.
-        return given === undefined || given === value;
-      }),
-    );
-    const first = facts.category ? possible.slice(0, 1) : possible;
-    return [...new Set(first.map(({ use }) => use))];
-  }
-
-  /**
-   * A system can know more than it is asked for here. If tractors come from
-   * the dealers, their trailers and other people's tractors stay out.
-   */
-  private async withoutForeign(
-    kind: string,
-    items: readonly Item[],
-    facts: SourceFacts,
-  ): Promise<readonly Item[]> {
-    const routes = this.routes[kind] ?? [];
-    if (facts.category || !routes.some((route) => route.for?.category)) {
-      return items;
-    }
-    const names = new Map(
-      (await this.all('category')).map((one) => [one.id, catalogName(one)]),
-    );
-    return items.filter((item) => {
-      const category = names.get(item['categoryId'] as string);
-      // Nobody can say where it belongs, so it isn't in the wrong place either.
-      if (!category) return true;
-      const source = chooseSource(routes, { ...facts, category });
-      return item.id.startsWith(`${source}:`);
-    });
-  }
-
-  private canAnswerFor(kind: string, id: string): boolean {
-    const source = id.slice(0, id.indexOf(':'));
-    return (this.routes[kind] ?? []).some(({ use }) => use === source);
-  }
-
-  private async everyPage(
-    kind: string,
-    source: string,
-    request: ListRequest,
-  ): Promise<readonly Item[]> {
-    const { implementation } = this.registry.choose<ItemSource>(kind, {
-      [kind]: [{ use: source }],
-    });
-    const items: Item[] = [];
-    let answer: Page<Item>;
-    let page = 1;
-    do {
-      answer = await implementation.list({ ...request, page, pageSize: PAGE });
-      items.push(...answer.items);
-      page++;
-    } while (
-      answer.items.length > 0 &&
-      items.length < Math.min(answer.total, MOST)
-    );
-    return items;
-  }
-
-  private remember(kind: string, { items }: Combined<Item>): void {
-    for (const item of items) this.lastKnown.set(`${kind} ${item.id}`, item);
-  }
-
-  private knownFrom(kind: string, source: string): Item[] | undefined {
-    const start = `${kind} ${source}:`;
-    const known = [...this.lastKnown]
-      .filter(([key]) => key.startsWith(start))
-      .map(([, item]) => item);
-    return known.length ? known : undefined;
-  }
+    sourceId: string,
+    changes: Body,
+  ): Effect.Effect<Item, SourceError>;
+  remove(kind: string, sourceId: string): Effect.Effect<void, SourceError>;
 }
+
+export const makeMarketData = (
+  definitions: readonly SourceDefinition[],
+  allRoutes: SourceRoutes,
+  { timeout }: { readonly timeout?: Duration.Input } = {},
+): Effect.Effect<MarketData> =>
+  Effect.sync(() => {
+    const registry = new SourceRegistry(definitions, { timeout });
+    /** What was seen last, for when a source doesn't answer. */
+    const lastKnown = new Map<string, Item>();
+    const routesOf = (kind: string) => allRoutes[kind] ?? [];
+
+    const remember =
+      (kind: string) =>
+      ({ items }: Combined<Item>) =>
+        Effect.sync(() => {
+          for (const item of items) lastKnown.set(`${kind} ${item.id}`, item);
+        });
+
+    const knownFrom = (kind: string, source: string) => {
+      const start = `${kind} ${source}:`;
+      const known = [...lastKnown]
+        .filter(([key]) => key.startsWith(start))
+        .map(([, item]) => item);
+      return known.length ? known : undefined;
+    };
+
+    const sourcesOf = (kind: string, facts: SourceFacts) => {
+      const possible = routesOf(kind).filter(({ for: wanted = {} }) =>
+        Object.entries(wanted).every(([fact, value]) => {
+          const given = facts[fact as keyof SourceFacts];
+          // Without a category, the answer can come from any of them.
+          return given === undefined || given === value;
+        }),
+      );
+      const first = facts.category ? possible.slice(0, 1) : possible;
+      return [...new Set(first.map(({ use }) => use))];
+    };
+
+    const everyPage = Effect.fnUntraced(function* (
+      kind: string,
+      source: string,
+      request: ListRequest,
+    ) {
+      const { implementation } = registry.choose<ItemSource>(kind, {
+        [kind]: [{ use: source }],
+      });
+      const items: Item[] = [];
+      for (let page = 1; ; page++) {
+        const answer = yield* implementation.list({
+          ...request,
+          page,
+          pageSize: PAGE,
+        });
+        items.push(...answer.items);
+        const wanted = Math.min(answer.total, MOST);
+        if (!answer.items.length || items.length >= wanted) return items;
+      }
+    });
+
+    /**
+     * A system can know more than it is asked for here. If tractors come from
+     * the dealers, their trailers and other people's tractors stay out.
+     */
+    const withoutForeign = Effect.fnUntraced(function* (
+      kind: string,
+      items: readonly Item[],
+      facts: SourceFacts,
+    ) {
+      const routes = routesOf(kind);
+      if (facts.category || !routes.some((route) => route.for?.category)) {
+        return items;
+      }
+      const names = new Map(
+        (yield* all('category')).map((one) => [one.id, catalogName(one)]),
+      );
+      return items.filter((item) => {
+        const category = names.get(item['categoryId'] as string);
+        // Nobody can say where it belongs, so it isn't in the wrong place either.
+        if (!category) return true;
+        const source = chooseSource(routes, { ...facts, category });
+        return item.id.startsWith(`${source}:`);
+      });
+    });
+
+    const all: MarketData['all'] = Effect.fn('MarketData.all')(function* (
+      kind,
+      request = {},
+      facts = {},
+    ) {
+      yield* Effect.annotateCurrentSpan({ kind });
+      const { categoryId, ...filters } = request.filters ?? {};
+      if (kind === 'listing' && categoryId) {
+        // Sources only compare. They don't know what is below a category.
+        const family = familyOf(yield* all('category'), categoryId);
+        if (family.size > 1) {
+          const found = yield* all(kind, { ...request, filters }, facts);
+          return found.filter((item) =>
+            family.has(item['categoryId'] as string),
+          );
+        }
+      }
+      const sources = sourcesOf(kind, facts);
+      const answer = yield* combine(
+        sources.map((source) => ({
+          source,
+          load: everyPage(kind, source, request),
+          lastKnown: () => knownFrom(kind, source),
+        })),
+        { kind },
+      ).pipe(Effect.tap(remember(kind)));
+      const items = yield* withoutForeign(kind, answer.items, facts);
+      return request.sort && sources.length > 1
+        ? sortItems(items, request.sort)
+        : items;
+    });
+
+    const load = (kind: string, ids: readonly string[]) =>
+      registry
+        .loadMany<ItemSource, Item>(
+          kind,
+          ids.filter((id) => {
+            const source = id.slice(0, id.indexOf(':'));
+            return routesOf(kind).some(({ use }) => use === source);
+          }),
+          (source, ownIds) => source.find(ownIds),
+          (id) => lastKnown.get(`${kind} ${id}`),
+        )
+        .pipe(
+          Effect.tap(remember(kind)),
+          Effect.withSpan('MarketData.find', { attributes: { kind } }),
+        );
+
+    const find = (kind: string, ids: readonly string[]) =>
+      Effect.map(load(kind, ids), ({ items }) => items);
+
+    return {
+      service: <Contract>(kind: string, facts?: SourceFacts) =>
+        allRoutes[kind]
+          ? registry.choose<Contract>(kind, allRoutes, facts).implementation
+          : undefined,
+      all,
+      catalogNameOf: Effect.fnUntraced(function* (categoryId) {
+        if (typeof categoryId !== 'string') return undefined;
+        const [category] = yield* find('category', [categoryId]);
+        return category && catalogName(category);
+      }),
+      find,
+      findOne: Effect.fnUntraced(function* (kind, id) {
+        const {
+          items: [item],
+          missing,
+        } = yield* load(kind, [id]);
+        if (item) return item;
+        // Not the same: with one of them it helps to come back later.
+        return yield* missing.length
+          ? new Unavailable({ message: "We can't reach this right now" })
+          : new NotFound();
+      }),
+      create: Effect.fn('MarketData.create')(function* (kind, draft, facts) {
+        yield* Effect.annotateCurrentSpan({ kind });
+        const found = registry.choose<ItemSource>(kind, allRoutes, facts);
+        return yield* found.implementation.create(draft);
+      }),
+      change: Effect.fn('MarketData.change')(
+        function* (kind, sourceId, changes) {
+          yield* Effect.annotateCurrentSpan({ kind });
+          const owner = registry.owner<ItemSource>(kind, sourceId);
+          return yield* owner.implementation.change(owner.id, changes);
+        },
+      ),
+      remove: Effect.fn('MarketData.remove')(function* (kind, sourceId) {
+        yield* Effect.annotateCurrentSpan({ kind });
+        const owner = registry.owner<ItemSource>(kind, sourceId);
+        yield* owner.implementation.remove(owner.id);
+        lastKnown.delete(`${kind} ${sourceId}`);
+      }),
+    };
+  });
 
 /** Nothing for a category that mixes several of them. */
 function catalogName({ types }: Item): string | undefined {

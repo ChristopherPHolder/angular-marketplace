@@ -1,6 +1,11 @@
+import { Effect } from 'effect';
 import { NewNotification } from '@marketplace/core/notifications/util';
-import { EntityChange } from '@marketplace/server/entities';
-import { Item, MarketData, OpenMarket } from '@marketplace/server/open-market';
+import {
+  Item,
+  MarketData,
+  OpenMarket,
+  EntityChange,
+} from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 
@@ -116,30 +121,19 @@ const MAKERS: Readonly<Record<string, string>> = {
 };
 
 /** Tells the other side about a change: at once, or by email if they aren't here. */
-export async function tellPeople(
-  hub: LiveHub,
-  { market, kind, item, before, visitor }: EntityChange,
-): Promise<void> {
+export const tellPeople = Effect.fn('tellPeople')(function* ({
+  market,
+  kind,
+  item,
+  before,
+  visitor,
+}: EntityChange) {
   const { data } = market;
-  const tell = async (personId: unknown, told: Told | undefined) => {
-    // Nobody needs to hear what they did themselves.
-    if (!told || typeof personId !== 'string') return;
-    if (personId === visitor.user?.id) return;
-    const { action, ...said } = told;
-    const about = { about: item.id };
-    const message = action
-      ? {
-          ...said,
-          ...about,
-          action: {
-            label: action.label,
-            name: action.name,
-            params: { [action.about]: item.id },
-          },
-        }
-      : { ...said, ...about };
-    await tellPerson(hub, personId, message, market);
-  };
+  // Nobody needs to hear what they did themselves.
+  const tell = (personId: unknown, told: Told) =>
+    typeof personId === 'string' && personId !== visitor.user?.id
+      ? tellPerson(personId, messageAbout(item, told), market)
+      : Effect.void;
 
   if (kind === 'conversation') {
     const said = newMessage(item, before);
@@ -151,17 +145,16 @@ export async function tellPeople(
       values: { name: String(said['authorName']), text: shorten(said['text']) },
       action: { label: 'Reply', name: 'message.open', about: 'conversationId' },
     };
-    await Promise.all([
-      tell(item['startedById'], told),
-      tell(item['withId'], told),
-    ]);
+    yield* Effect.all(
+      [tell(item['startedById'], told), tell(item['withId'], told)],
+      { concurrency: 'unbounded' },
+    );
     return;
   }
   if (kind === 'bid' && !before) {
-    const text = 'Somebody bid more than you';
-    await tell(await previousBidder(data, item), {
+    yield* tell(yield* previousBidder(data, item), {
       topic: 'auction.outbid',
-      text,
+      text: 'Somebody bid more than you',
       tone: 'warning',
     });
     return;
@@ -170,16 +163,32 @@ export async function tellPeople(
     const isReturn =
       kind === 'claim' && RETURNS.includes(String(item['reason']));
     const told = isReturn ? RETURN : NEW[kind];
-    if (told) await tell(await sellerBehind(data, item), told);
+    if (told) yield* tell(yield* sellerBehind(data, item), told);
     return;
   }
   if (before['status'] === item['status']) return;
   const told = NEXT[kind]?.[String(item['status'])];
   if (!told) return;
-  await tell(item[MAKERS[kind] ?? ''], told);
-  if (item['status'] === 'cancelled')
-    await tell(await sellerBehind(data, item), told);
-}
+  yield* tell(item[MAKERS[kind] ?? ''], told);
+  if (item['status'] === 'cancelled') {
+    yield* tell(yield* sellerBehind(data, item), told);
+  }
+});
+
+const messageAbout = (
+  { id }: Item,
+  { action, ...said }: Told,
+): NewNotification => ({
+  ...said,
+  about: id,
+  ...(action && {
+    action: {
+      label: action.label,
+      name: action.name,
+      params: { [action.about]: id },
+    },
+  }),
+});
 
 const LONGEST = 90;
 
@@ -199,64 +208,69 @@ function shorten(text: unknown): string {
 const BUYERS_TURN: readonly unknown[] = ['placed', 'ready'];
 
 /** A sale stands still, and somebody has to do something about it. */
-export async function remindAboutSale(
-  hub: LiveHub,
-  market: OpenMarket,
-  order: Item,
-): Promise<void> {
-  const isBuyers = BUYERS_TURN.includes(order['status']);
-  const personId = isBuyers
-    ? order['buyerId']
-    : await sellerBehind(market.data, order);
-  if (typeof personId !== 'string') return;
-  const message: NewNotification = {
-    topic: 'order.placed',
-    text: isBuyers
-      ? 'Order {number} is waiting for you'
-      : 'Order {number} is waiting for you to go on',
-    values: { number: String(order['number']) },
-    tone: 'warning',
-  };
-  await tellPerson(hub, personId, message, market);
-}
+export const remindAboutSale = Effect.fn('remindAboutSale')(
+  function* (market: OpenMarket, order: Item) {
+    const isBuyers = BUYERS_TURN.includes(order['status']);
+    const personId = isBuyers
+      ? order['buyerId']
+      : yield* sellerBehind(market.data, order);
+    if (typeof personId !== 'string') return;
+    const message: NewNotification = {
+      topic: 'order.placed',
+      text: isBuyers
+        ? 'Order {number} is waiting for you'
+        : 'Order {number} is waiting for you to go on',
+      values: { number: String(order['number']) },
+      tone: 'warning',
+    };
+    yield* tellPerson(personId, message, market);
+  },
+  Effect.catchCause((cause) =>
+    Effect.logError('Reminding somebody about a sale', cause),
+  ),
+);
 
-/** At once, or by email if they aren't here. */
-export async function tellPerson(
-  hub: LiveHub,
-  personId: string,
-  message: NewNotification,
-  market: OpenMarket,
-): Promise<void> {
-  const { market: name } = market.configuration;
-  if (hub.countFor(personId, name)) hub.notify(personId, name, message);
-  else await writeTo(personId, message, market);
-}
+/** At once, or by email if they aren't here. Nothing else fails when that does. */
+export const tellPerson = Effect.fn('tellPerson')(
+  function* (personId: string, message: NewNotification, market: OpenMarket) {
+    const hub = yield* LiveHub;
+    if (yield* hub.countFor(personId, market.name)) {
+      yield* hub.notify(personId, market.name, message);
+    } else {
+      yield* writeTo(personId, message, market);
+    }
+  },
+  Effect.catchCause((cause) => Effect.logError('Telling somebody', cause)),
+);
 
 /** The person who sells what this is about. */
-export async function sellerBehind(
+export const sellerBehind = Effect.fnUntraced(function* (
   data: MarketData,
   about: Item,
-): Promise<unknown> {
+) {
   const item =
     typeof about['orderId'] === 'string'
-      ? await data.findOne('order', about['orderId'])
+      ? yield* data.findOne('order', about['orderId'])
       : about;
   const listingId = item['listingId'];
   const listings =
     item['sellerId'] || typeof listingId !== 'string'
       ? []
-      : await data.find('listing', [listingId]);
+      : yield* data.find('listing', [listingId]);
   const sellerId = item['sellerId'] ?? listings[0]?.['sellerId'];
   if (typeof sellerId !== 'string') return undefined;
-  const [seller] = await data.find('seller', [sellerId]);
+  const [seller] = yield* data.find('seller', [sellerId]);
   return seller?.['userId'];
-}
+});
 
-async function previousBidder(data: MarketData, bid: Item): Promise<unknown> {
+const previousBidder = Effect.fnUntraced(function* (
+  data: MarketData,
+  bid: Item,
+) {
   const listingId = String(bid['listingId']);
-  const bids = await data.all('bid', {
+  const bids = yield* data.all('bid', {
     filters: { listingId },
     sort: '-amount',
   });
   return bids.find(({ id }) => id !== bid.id)?.['bidderId'];
-}
+});

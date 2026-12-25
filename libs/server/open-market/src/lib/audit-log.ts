@@ -1,3 +1,4 @@
+import { DateTime, Effect } from 'effect';
 import { Records } from '@marketplace/toolkit/storage';
 import { History, HistoryEntry } from './history';
 import { Visitor } from '@marketplace/server/session';
@@ -26,64 +27,75 @@ const MOST = 1000;
  * What staff did on one market. They add to it by doing something, and in no
  * other way. What they do as buyers or sellers is their own business.
  */
-export class AuditLog {
-  /** What isn't about one thing, such as a published version. */
-  private kept: readonly AuditLine[] = [];
-  private looked: readonly AccountLook[] = [];
-  private count = 0;
-
-  constructor(
-    private readonly history: History,
-    private readonly saved?: {
-      readonly lines: Records<AuditLine>;
-      readonly looks: Records<AccountLook>;
-    },
-  ) {
-    this.kept = (saved?.lines.entries() ?? []).map(([, one]) => one).reverse();
-    this.looked = (saved?.looks.entries() ?? [])
-      .map(([, one]) => one)
-      .reverse();
-    for (const { id } of [...this.kept, ...this.looked]) {
-      this.count = Math.max(this.count, Number(id.replace('line-', '')) || 0);
-    }
-  }
-
-  /** Every look into somebody's account, the latest first. */
-  get looks(): readonly AccountLook[] {
-    return this.looked;
-  }
-
+export interface AuditLog {
   /** The latest first. */
-  get lines(): readonly AuditLine[] {
-    const changes = this.history.entries
-      .filter(({ side, kind }) => side === 'staff' && kind !== 'noted')
-      .map(lineOf);
-    return [...this.kept, ...changes]
-      .toSorted((a, b) => b.when.localeCompare(a.when))
-      .slice(0, MOST);
-  }
-
-  addLook(visitor: Visitor, whoseAccount: string, why: string): void {
-    const look = { ...this.start(visitor), whoseAccount, why };
-    this.saved?.looks.set(look.id, look);
-    this.looked = [look, ...this.looked].slice(0, MOST);
-  }
-
-  add(visitor: Visitor, did: string, toWhat: string): void {
-    const line = { ...this.start(visitor), did, toWhat };
-    this.saved?.lines.set(line.id, line);
-    this.kept = [line, ...this.kept].slice(0, MOST);
-  }
-
-  private start({ user }: Visitor) {
-    this.count++;
-    return {
-      id: `line-${this.count}`,
-      who: user?.name ?? '',
-      when: new Date().toISOString(),
-    };
-  }
+  readonly lines: Effect.Effect<readonly AuditLine[]>;
+  /** Every look into somebody's account, the latest first. */
+  readonly looks: Effect.Effect<readonly AccountLook[]>;
+  /** For what isn't about one thing, such as a published version. */
+  readonly add: (
+    visitor: Visitor,
+    did: string,
+    toWhat: string,
+  ) => Effect.Effect<void>;
+  readonly addLook: (
+    visitor: Visitor,
+    whoseAccount: string,
+    why: string,
+  ) => Effect.Effect<void>;
 }
+
+export const makeAuditLog = (
+  history: History,
+  saved?: {
+    readonly lines: Records<AuditLine>;
+    readonly looks: Records<AccountLook>;
+  },
+): Effect.Effect<AuditLog> =>
+  Effect.sync(() => {
+    let kept = latestFirst(saved?.lines);
+    let looked = latestFirst(saved?.looks);
+    let count = [...kept, ...looked].reduce(
+      (most, { id }) => Math.max(most, Number(id.replace('line-', '')) || 0),
+      0,
+    );
+
+    const start = ({ user }: Visitor) =>
+      Effect.map(DateTime.now, (now) => ({
+        id: `line-${++count}`,
+        who: user?.name ?? '',
+        when: DateTime.formatIso(now),
+      }));
+
+    return {
+      looks: Effect.sync(() => looked),
+      lines: Effect.map(history.entries, (entries) =>
+        [
+          ...kept,
+          ...entries
+            .filter(({ side, kind }) => side === 'staff' && kind !== 'noted')
+            .map(lineOf),
+        ]
+          .toSorted((a, b) => b.when.localeCompare(a.when))
+          .slice(0, MOST),
+      ),
+      add: (visitor, did, toWhat) =>
+        Effect.map(start(visitor), (started) => {
+          const line = { ...started, did, toWhat };
+          saved?.lines.set(line.id, line);
+          kept = [line, ...kept].slice(0, MOST);
+        }),
+      addLook: (visitor, whoseAccount, why) =>
+        Effect.map(start(visitor), (started) => {
+          const look = { ...started, whoseAccount, why };
+          saved?.looks.set(look.id, look);
+          looked = [look, ...looked].slice(0, MOST);
+        }),
+    };
+  });
+
+const latestFirst = <T>(saved?: Records<T>): readonly T[] =>
+  (saved?.entries() ?? []).map(([, one]) => one).reverse();
 
 const lineOf = (entry: HistoryEntry): AuditLine => ({
   id: entry.id,

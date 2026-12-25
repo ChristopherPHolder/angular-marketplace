@@ -15,6 +15,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `domains`: What each part of the business is called on the server, who may open it, and what it needs. Runs on the server only.
 - `entities`: Reads and changes everything a market has, and decides who may. Runs on the server only.
 - `http`: Refusals, limits and shapes that every route shares. Runs on the server only.
+- `http/testing`: Refusals, limits and shapes that every route shares. Runs on the server only.
 - `kinds`: Kinds of product: what a listing of each one says, and what its page shows. Runs on the server only.
 - `live`: Tells people what happens while they are here, or writes to them. Runs on the server only.
 - `made-up-people`: Bid, buy, make offers and answer while somebody tries the demo. Runs on the server only.

@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { ListRequest } from '@marketplace/core/api/util';
 import { demoSource } from './demo-source';
 import { DemoTable } from './demo-table';
@@ -9,63 +11,87 @@ interface Shelf {
 }
 
 describe(demoSource, () => {
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const shelves = setup();
-    await shelves.create({ boxes: 1 });
-    await shelves.create({ boxes: 2 });
+  it.effect(
+    'finds them in the order asked for, and leaves out what is missing',
+    () =>
+      Effect.gen(function* () {
+        const shelves = setup();
+        yield* shelves.create({ boxes: 1 });
+        yield* shelves.create({ boxes: 2 });
 
-    const found = await shelves.find(['demo:2', '1', 'demo:9999']);
+        const found = yield* shelves.find(['demo:2', '1', 'demo:9999']);
 
-    expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
-  });
+        expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
+      }),
+  );
 
-  it('forgets what was removed', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ boxes: 2 });
+  it.effect('forgets what was removed', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ boxes: 2 });
 
-    await shelves.remove(id);
+      yield* shelves.remove(id);
 
-    await expect(shelves.remove(id)).rejects.toMatchObject({ status: 404 });
-  });
+      expect(yield* Effect.flip(shelves.remove(id))).toMatchObject({
+        _tag: 'NotFound',
+      });
+    }),
+  );
 
-  it('refuses a step that makes no sense', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ status: 'full' });
+  it.effect('refuses a step that makes no sense', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ status: 'full' });
 
-    await expect(shelves.change(id, { status: 'open' })).rejects.toMatchObject({
-      status: 409,
-      message: "This shelf is full and can't become open",
-    });
-  });
+      expect(
+        yield* Effect.flip(shelves.change(id, { status: 'open' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: "This shelf is full and can't become open",
+      });
+    }),
+  );
 
-  it('says why something can’t be like this, and leaves it as it was', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ boxes: 2 });
+  it.effect(
+    'says why something can’t be like this, and leaves it as it was',
+    () =>
+      Effect.gen(function* () {
+        const shelves = setup();
+        const { id } = yield* shelves.create({ boxes: 2 });
 
-    await expect(shelves.change(id, { boxes: -1 })).rejects.toMatchObject({
-      status: 409,
-      message: 'Nothing is less than empty',
-    });
-    await expect(shelves.create({ boxes: -1 })).rejects.toMatchObject({
-      status: 409,
-    });
+        expect(
+          yield* Effect.flip(shelves.change(id, { boxes: -1 })),
+        ).toMatchObject({
+          _tag: 'Conflict',
+          message: 'Nothing is less than empty',
+        });
+        expect(yield* Effect.flip(shelves.create({ boxes: -1 }))).toMatchObject(
+          {
+            _tag: 'Conflict',
+          },
+        );
 
-    expect(await shelves.list()).toMatchObject({
-      total: 1,
-      items: [{ boxes: 2 }],
-    });
-  });
+        expect(yield* shelves.list()).toMatchObject({
+          total: 1,
+          items: [{ boxes: 2 }],
+        });
+      }),
+  );
 
-  it('knows what it was like before', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ boxes: 2 });
+  it.effect('knows what it was like before', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ boxes: 2 });
 
-    await shelves.change(id, { status: 'full' });
+      yield* shelves.change(id, { status: 'full' });
 
-    await expect(shelves.change(id, { boxes: 3 })).rejects.toMatchObject({
-      message: 'Nothing fits in a full shelf',
-    });
-  });
+      expect(
+        yield* Effect.flip(shelves.change(id, { boxes: 3 })),
+      ).toMatchObject({
+        message: 'Nothing fits in a full shelf',
+      });
+    }),
+  );
 });
 
 function setup() {

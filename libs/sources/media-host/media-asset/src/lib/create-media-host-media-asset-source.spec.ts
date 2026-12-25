@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createMediaHostConnection } from '@marketplace/sources/media-host/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -104,92 +106,102 @@ describe(fromMediaAsset, () => {
 });
 
 describe(createMediaHostMediaAssetSource, () => {
-  it('has what is there, under ids that name the source', async () => {
-    const { items, total } = await setup().list({ pageSize: 100 });
+  it.effect('has what is there, under ids that name the source', () =>
+    Effect.gen(function* () {
+      const { items, total } = yield* setup().list({ pageSize: 100 });
 
-    expect(total).toBeGreaterThan(4);
-    expect(items.filter(({ id }) => !id.startsWith('media-host:'))).toEqual([]);
-  });
+      expect(total).toBeGreaterThan(4);
+      expect(items.filter(({ id }) => !id.startsWith('media-host:'))).toEqual(
+        [],
+      );
+    }),
+  );
 
-  it('makes one that can be found afterwards', async () => {
-    const source = setup();
+  it.effect('makes one that can be found afterwards', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const made = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
+      const made = yield* source.create({
+        status: 'ready',
+        name: 'front.jpg',
+        kind: 'video',
+        picture: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        original: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        alt: 'Seen from the front',
+        credit: 'Studio Fennel',
+        folder: 'Products',
+        tags: ['front', 'detail'],
+        bytes: 20001,
+        clipStart: 2,
+        clipEnd: 2,
+        ownerId: 'demo:7',
+      });
 
-    expect(made.id).toMatch(/^media-host:/);
-    expect(await source.find([made.id])).toEqual([made]);
-  });
+      expect(made.id).toMatch(/^media-host:/);
+      expect(yield* source.find([made.id])).toEqual([made]);
+    }),
+  );
 
-  it('dates a new one today, however long the server runs already', async () => {
-    const clock = fixedClock();
-    const source = setup(clock.now);
-    clock.advance({ days: 3 });
+  it.effect('dates a new one today, however long the server runs already', () =>
+    Effect.gen(function* () {
+      const clock = fixedClock();
+      const source = setup(clock.now);
+      clock.advance({ days: 3 });
 
-    const { uploadedAt } = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
+      const { uploadedAt } = yield* source.create({
+        status: 'ready',
+        name: 'front.jpg',
+        kind: 'video',
+        picture: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        original: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        alt: 'Seen from the front',
+        credit: 'Studio Fennel',
+        folder: 'Products',
+        tags: ['front', 'detail'],
+        bytes: 20001,
+        clipStart: 2,
+        clipEnd: 2,
+        ownerId: 'demo:7',
+      });
 
-    expect(uploadedAt).toBe('2026-03-12T12:00:00.000Z');
-  });
+      expect(uploadedAt).toBe('2026-03-12T12:00:00.000Z');
+    }),
+  );
 
-  it('changes one thing and keeps the rest', async () => {
-    const source = setup();
-    const {
-      items: [before],
-    } = await source.list();
+  it.effect('changes one thing and keeps the rest', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const {
+        items: [before],
+      } = yield* source.list();
 
-    await source.change(before.id, { name: 'Something else' });
+      yield* source.change(before.id, { name: 'Something else' });
 
-    expect(await source.find([before.id])).toEqual([
-      { ...before, name: 'Something else' },
-    ]);
-  });
+      expect(yield* source.find([before.id])).toEqual([
+        { ...before, name: 'Something else' },
+      ]);
+    }),
+  );
 });
 
 function setup(now = fixedClock().now) {

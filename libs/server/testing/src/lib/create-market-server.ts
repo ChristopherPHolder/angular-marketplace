@@ -1,23 +1,22 @@
-import fastify, { FastifyInstance } from 'fastify';
-import { onTestFinished } from 'vitest';
+import { Layer } from 'effect';
 import { SourceRoutes } from '@marketplace/core/sources/util';
-import { sendError } from '@marketplace/server/http';
 import { MarketDefinition } from '@marketplace/server/markets';
 import {
-  OpenMarket,
+  InMarket,
+  Markets,
   OpenMarketOptions,
-  knowMarkets,
-  marketInAddress,
-  openMarket,
+  ChangeChecks,
+  EntityChanges,
 } from '@marketplace/server/open-market';
 import {
+  FromVisitor,
   Person,
   SESSION_COOKIE,
-  SessionStore,
-  knowVisitors,
+  Sessions,
 } from '@marketplace/server/session';
 import { SourceDefinition } from '@marketplace/server/sources';
-import { Client } from './client';
+import { KeptData } from '@marketplace/server/storage';
+import { Client, HttpServices, serve } from '@marketplace/server/http/testing';
 import { MemorySource } from './memory-source';
 import { Name, people } from './people';
 
@@ -32,79 +31,77 @@ export interface MarketServerOptions {
   /** Sources that aren't about items, such as `search`. */
   readonly services?: Readonly<Record<string, unknown>>;
   readonly sources?: SourceRoutes;
-  /** Where the routes are, below `/api`. */
-  readonly prefix?: string;
   /** What comes with a module, where a test is about that. */
   readonly expandModules?: OpenMarketOptions['expandModules'];
 }
 
 /** What the real server shares between its parts. */
-export interface MarketServerContext {
-  readonly sessions: SessionStore;
-  readonly markets: Map<string, OpenMarket>;
-  /** Makes another market run. */
-  readonly start: (definition: MarketDefinition) => OpenMarket;
-}
+export type MarketServices =
+  | KeptData
+  | Sessions
+  | FromVisitor
+  | Markets
+  | InMarket
+  | EntityChanges
+  | ChangeChecks;
 
 /**
  * Some routes on a small server with two markets, `sneakers` and `homes`. It
  * has the sessions, checks and errors of the real one, and data that a test can
  * see through.
  */
-export async function createMarketServer(
-  routes: (
-    app: FastifyInstance,
-    context: MarketServerContext,
-  ) => PromiseLike<unknown>,
-  {
-    prefix = '/markets/:market',
-    expandModules = (chosen) => chosen,
-    ...options
-  }: MarketServerOptions = {},
+export async function createMarketServer<Own = never>(
+  routes: Layer.Layer<Own, never, MarketServices | HttpServices>,
+  { expandModules = (chosen) => chosen, ...options }: MarketServerOptions = {},
 ) {
-  const app = fastify({ ajv: { customOptions: { allowUnionTypes: true } } });
-  const sessions = new SessionStore();
   const { sourcesFor, source } = memorySources(options);
-  const start = (definition: MarketDefinition) =>
-    openMarket(definition, { sourcesFor, expandModules, log: app.log });
-  const markets = new Map(
-    madeUpMarkets(options.sources).map((one) => [
-      one.configuration.market,
-      start(one),
-    ]),
+  const server = await serve(
+    routes,
+    Layer.mergeAll(
+      FromVisitor.layer,
+      InMarket.layer,
+      EntityChanges.layer,
+      ChangeChecks.layer,
+    ).pipe(
+      Layer.provideMerge(
+        Layer.mergeAll(
+          Sessions.layer(),
+          Markets.layer({
+            definitions: madeUpMarkets(options.sources),
+            sourcesFor,
+            expandModules,
+          }),
+        ),
+      ),
+      Layer.provideMerge(KeptData.layerMemory),
+    ),
   );
-  app.setErrorHandler(sendError);
-  await knowVisitors(app, sessions);
-  knowMarkets(app, markets);
-  await app.register(
-    async (api) => {
-      if (prefix.includes(':market')) {
-        api.addHook('onRequest', marketInAddress(markets));
-      }
-      await routes(api, { sessions, markets, start });
-    },
-    { prefix: `/api${prefix}` },
-  );
-  onTestFinished(() => app.close());
-  await app.ready();
 
   /** Has a page open, so it has the token that comes with one. */
   const visitor = () => {
-    const client = new Client(app, { 'x-market': 'sneakers' });
+    const client = new Client(server, { 'x-market': 'sneakers' });
     // The server only compares it with what the page sends back.
     client.cookies['XSRF-TOKEN'] = 'token';
     return client;
   };
   return {
-    app,
-    /** They run on it, to publish something or to look inside. */
-    markets,
+    ...server,
+    /** One of the markets, to publish something or to look inside. */
+    market: async (name = 'sneakers') => {
+      const market = await server.run(
+        Markets.use((markets) => markets.find(name)),
+      );
+      if (!market) throw new Error(`There is no market ${name}`);
+      return market;
+    },
     visitor,
     signedIn: async (name: Name) => {
       const client = visitor();
       const person: Person = people[name];
-      const { token: id } = sessions.open(person, 'sneakers');
-      client.cookies[SESSION_COOKIE] = id;
+      const { token } = await server.run(
+        Sessions.use((sessions) => sessions.open(person, 'sneakers')),
+      );
+      client.cookies[SESSION_COOKIE] = token;
       return client;
     },
     source,

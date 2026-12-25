@@ -1,35 +1,80 @@
-import compress from '@fastify/compress';
-import fastify, { FastifyInstance, FastifyServerOptions } from 'fastify';
+import { createServer } from 'node:http';
+import { NodeHttpServer } from '@effect/platform-node';
+import { Effect, Layer } from 'effect';
+import { HttpMiddleware, HttpPlatform, HttpRouter } from 'effect/http';
+import { expandModules } from '@marketplace/server/domains';
+import {
+  TrustedProxies,
+  behindProxies,
+  securityHeaders,
+} from '@marketplace/server/http';
+import { LiveHub, connectionsEndFirst } from '@marketplace/server/live';
+import { MarketDefinition } from '@marketplace/server/markets';
+import { Markets, SourcesFor } from '@marketplace/server/open-market';
+import { SessionLimits, Sessions } from '@marketplace/server/session';
 import { ApiOptions, api } from './api';
-import { setSecurityHeaders } from '@marketplace/server/http';
-import { PagesOptions, pages } from './pages';
+import { PagesOptions, servePages } from './pages';
 
-export interface ServerOptions extends ApiOptions {
+export interface MarketplaceOptions extends ApiOptions {
+  readonly markets: readonly MarketDefinition[];
+  readonly sourcesFor: SourcesFor;
+  readonly sessions?: SessionLimits;
   readonly pages?: PagesOptions;
-  readonly logger?: FastifyServerOptions['logger'];
-  /** Whose word to take for who is asking, and whether over https. */
-  readonly trustProxy?: FastifyServerOptions['trustProxy'];
 }
+
+/** Pages, answers and files alike: a page is a tenth of its size after it. */
+const compressed = HttpRouter.middleware(
+  Effect.map(
+    HttpPlatform.HttpPlatform,
+    (platform) => (answer) =>
+      HttpMiddleware.compression()(answer).pipe(
+        Effect.provideService(HttpPlatform.HttpPlatform, platform),
+      ),
+  ),
+  { global: true },
+);
 
 /** The one server of this app: its data under `/api`, and its pages. */
-export function createServer({
-  pages: pagesOptions,
-  logger = false,
-  trustProxy = false,
+export const marketplace = ({
+  markets,
+  sourcesFor,
+  sessions,
+  pages,
   ...options
-}: ServerOptions): FastifyInstance {
-  const app = fastify({
-    logger,
-    trustProxy,
-    // Ids of other systems can be long.
-    routerOptions: { maxParamLength: 300 },
-    // A form can hold a text, a number or a list in the same place.
-    ajv: { customOptions: { allowUnionTypes: true } },
-  });
-  app.addHook('onRequest', setSecurityHeaders);
-  // Pages, answers and files alike: a page is a tenth of its size after it.
-  app.register(compress);
-  app.register(api, { prefix: '/api', ...options });
-  if (pagesOptions) app.register(pages, pagesOptions);
-  return app;
+}: MarketplaceOptions) =>
+  Layer.mergeAll(
+    api(options),
+    pages ? servePages(pages) : Layer.empty,
+    securityHeaders,
+    compressed,
+  ).pipe(
+    Layer.provide([
+      Markets.layer({ definitions: markets, sourcesFor, expandModules }),
+      Sessions.layer(sessions),
+    ]),
+  );
+
+/** Ids of other systems can be long. */
+export const routerConfig = { maxParamLength: 300 };
+
+export interface ListenOptions {
+  readonly port: number;
+  readonly host: string;
+  readonly trustProxy?: TrustedProxies;
 }
+
+/** Answers on a port. When it stops, it lets requests finish first. */
+export const listen = <E, R>(
+  app: Layer.Layer<LiveHub, E, R>,
+  { port, host, trustProxy = false }: ListenOptions,
+) =>
+  connectionsEndFirst.pipe(
+    Layer.provide(
+      HttpRouter.serve(app, {
+        routerConfig,
+        middleware: behindProxies(trustProxy),
+        disableListenLog: true,
+      }),
+    ),
+    Layer.provideMerge(NodeHttpServer.layer(createServer, { port, host })),
+  );

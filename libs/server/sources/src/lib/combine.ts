@@ -1,20 +1,19 @@
-import { ErrorReporter } from '@marketplace/core/errors/util';
-import { withTimeout } from '@marketplace/core/sources/util';
+import { Duration, Effect } from 'effect';
+import type { SourceError } from '@marketplace/core/sources/util';
 
 /** What one source adds to an answer. */
 export interface Part<T> {
   readonly source: string;
-  readonly load: (signal: AbortSignal) => Promise<readonly T[]>;
+  readonly load: Effect.Effect<readonly T[], SourceError>;
   /** What it said last time, for when it doesn't answer now. */
   readonly lastKnown?: () => readonly T[] | undefined;
 }
 
 export interface CombineOptions {
-  /** What is asked for, such as `listing`. Only for error reports. */
+  /** What is asked for, such as `listing`. Only for the log. */
   readonly kind: string;
-  /** In milliseconds, for each source. */
-  readonly timeout?: number;
-  readonly report?: ErrorReporter['report'];
+  /** For each source. */
+  readonly timeout?: Duration.Input;
 }
 
 export interface Combined<T> {
@@ -26,32 +25,34 @@ export interface Combined<T> {
   readonly missing: readonly string[];
 }
 
-const STANDARD_TIMEOUT = 2000;
+export const STANDARD_TIMEOUT = Duration.seconds(2);
 
 /**
  * Asks several sources at once. One that is slow or broken doesn't take the
  * others with it, but the caller hears about it and can say so.
  */
-export async function combine<T>(
+export const combine = Effect.fnUntraced(function* <T>(
   parts: readonly Part<T>[],
-  { kind, timeout = STANDARD_TIMEOUT, report }: CombineOptions,
-): Promise<Combined<T>> {
-  const answers = await Promise.all(
-    parts.map(async ({ source, load, lastKnown }) => {
-      const what = `${kind} from ${source}`;
-      try {
-        const items = await withTimeout(load, timeout, what);
-        return { source, items, status: 'fresh' };
-      } catch (error) {
-        report?.(error, what);
-        const known = lastKnown?.();
-        return {
-          source,
-          items: known ?? [],
-          status: known ? 'outdated' : 'missing',
-        };
-      }
-    }),
+  { kind, timeout = STANDARD_TIMEOUT }: CombineOptions,
+) {
+  const answers = yield* Effect.forEach(
+    parts,
+    ({ source, load, lastKnown }) =>
+      load.pipe(
+        Effect.map((items) => ({ source, items, status: 'fresh' })),
+        Effect.timeout(timeout),
+        // Also what a source should never do, such as throwing.
+        Effect.catchCause((cause) =>
+          Effect.gen(function* () {
+            yield* Effect.logWarning(`No ${kind} from ${source}`, cause);
+            const known = lastKnown?.();
+            const status = known ? 'outdated' : 'missing';
+            return { source, items: known ?? [], status };
+          }),
+        ),
+        Effect.withSpan('Sources.ask', { attributes: { kind, source } }),
+      ),
+    { concurrency: 'unbounded' },
   );
   const withStatus = (wanted: string) =>
     answers
@@ -61,5 +62,5 @@ export async function combine<T>(
     items: answers.flatMap(({ items }) => items),
     outdated: withStatus('outdated'),
     missing: withStatus('missing'),
-  };
-}
+  } satisfies Combined<T> as Combined<T>;
+});

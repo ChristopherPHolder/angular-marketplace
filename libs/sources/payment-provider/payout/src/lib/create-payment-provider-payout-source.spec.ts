@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createPaymentProviderConnection } from '@marketplace/sources/payment-provider/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -67,60 +69,68 @@ describe(fromPayout, () => {
 });
 
 describe(createPaymentProviderPayoutSource, () => {
-  it('has what is there, under ids that name the source', async () => {
-    const { items, total } = await setup().list({ pageSize: 100 });
+  it.effect('has what is there, under ids that name the source', () =>
+    Effect.gen(function* () {
+      const { items, total } = yield* setup().list({ pageSize: 100 });
 
-    expect(total).toBeGreaterThan(4);
-    expect(
-      items.filter(({ id }) => !id.startsWith('payment-provider:')),
-    ).toEqual([]);
-  });
+      expect(total).toBeGreaterThan(4);
+      expect(
+        items.filter(({ id }) => !id.startsWith('payment-provider:')),
+      ).toEqual([]);
+    }),
+  );
 
-  it('makes one that can be found afterwards', async () => {
-    const source = setup();
+  it.effect('makes one that can be found afterwards', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const made = await source.create({
-      status: 'held',
-      sellerId: 'demo:7',
-      gross: { amount: 129.5, currency: 'EUR' },
-      accountText: 'Account ending in 204',
-      speed: 'instant',
-      from: '2026-03-09T00:00:00.000Z',
-      to: '2026-03-09T00:00:00.000Z',
-      arrivesAt: '2026-03-09T00:00:00.000Z',
-    });
+      const made = yield* source.create({
+        status: 'held',
+        sellerId: 'demo:7',
+        gross: { amount: 129.5, currency: 'EUR' },
+        accountText: 'Account ending in 204',
+        speed: 'instant',
+        from: '2026-03-09T00:00:00.000Z',
+        to: '2026-03-09T00:00:00.000Z',
+        arrivesAt: '2026-03-09T00:00:00.000Z',
+      });
 
-    expect(made.id).toMatch(/^payment-provider:/);
-    expect(await source.find([made.id])).toEqual([made]);
-  });
+      expect(made.id).toMatch(/^payment-provider:/);
+      expect(yield* source.find([made.id])).toEqual([made]);
+    }),
+  );
 
-  it('dates a new one today, however long the server runs already', async () => {
-    const clock = fixedClock();
-    const source = setup(clock.now);
-    clock.advance({ days: 3 });
+  it.effect('dates a new one today, however long the server runs already', () =>
+    Effect.gen(function* () {
+      const clock = fixedClock();
+      const source = setup(clock.now);
+      clock.advance({ days: 3 });
 
-    const { createdAt } = await source.create({
-      status: 'held',
-      sellerId: 'demo:7',
-      gross: { amount: 129.5, currency: 'EUR' },
-      accountText: 'Account ending in 204',
-      speed: 'instant',
-      from: '2026-03-09T00:00:00.000Z',
-      to: '2026-03-09T00:00:00.000Z',
-      arrivesAt: '2026-03-09T00:00:00.000Z',
-    });
+      const { createdAt } = yield* source.create({
+        status: 'held',
+        sellerId: 'demo:7',
+        gross: { amount: 129.5, currency: 'EUR' },
+        accountText: 'Account ending in 204',
+        speed: 'instant',
+        from: '2026-03-09T00:00:00.000Z',
+        to: '2026-03-09T00:00:00.000Z',
+        arrivesAt: '2026-03-09T00:00:00.000Z',
+      });
 
-    expect(createdAt).toBe('2026-03-12T12:00:00.000Z');
-  });
+      expect(createdAt).toBe('2026-03-12T12:00:00.000Z');
+    }),
+  );
 
-  it('says what it can’t do, and refuses it', async () => {
-    const source = setup();
+  it.effect('says what it can’t do, and refuses it', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    expect(source.cannot).toEqual(['change', 'remove']);
-    await expect(source.change('payment-provider:1', {})).rejects.toMatchObject(
-      { status: 405 },
-    );
-  });
+      expect(source.cannot).toEqual(['change', 'remove']);
+      expect(
+        yield* Effect.flip(source.change('payment-provider:1', {})),
+      ).toMatchObject({ _tag: 'NotPossible' });
+    }),
+  );
 });
 
 function setup(now = fixedClock().now) {

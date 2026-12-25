@@ -1,6 +1,10 @@
+import { Effect } from 'effect';
 import {
+  Pause,
   ProviderAccount,
   ProviderRequest,
+  ProviderResponse,
+  SourceError,
 } from '@marketplace/core/sources/util';
 import type { AcceptedMessage, OutgoingMessage, SentMessage } from './messages';
 
@@ -13,9 +17,9 @@ export class MessageProviderAccount extends ProviderAccount {
   protected readonly address = 'https://messages.invalid/v2';
   private readonly messages = `/${encodeURIComponent(this.market)}/messages`;
 
-  protected headersOf({ method, once }: ProviderRequest) {
+  protected headersOf(key: string, { method, once }: ProviderRequest) {
     return {
-      Authorization: `Bearer ${this.reach.key}`,
+      Authorization: `Bearer ${key}`,
       ...(method === 'POST' && { 'Idempotency-Key': once }),
     };
   }
@@ -25,24 +29,30 @@ export class MessageProviderAccount extends ProviderAccount {
   }
 
   /** They say at what second they listen again, not how long that is. */
-  protected override pauseIn({ headers }: Response): number {
-    const reset = Number(headers.get('X-RateLimit-Reset') ?? 0) * 1000;
-    return Math.max(1000, reset - this.reach.now().getTime());
+  protected override pauseIn(
+    { headers }: ProviderResponse,
+    { now }: Pause,
+  ): number {
+    const reset = Number(headers['x-ratelimit-reset'] ?? 0) * 1000;
+    return Math.max(1000, reset - now);
   }
 
   /** @param once the same for the same message, however often we try */
-  async deliver(
+  deliver(
     message: OutgoingMessage,
     once: string,
-  ): Promise<AcceptedMessage> {
-    const response = await this.send('POST', this.messages, { message }, once);
-    return (await response.json()) as AcceptedMessage;
+  ): Effect.Effect<AcceptedMessage, SourceError> {
+    return this.ask('POST', this.messages, { message }, once);
   }
 
   /** The newest first. */
-  async sent(): Promise<readonly SentMessage[]> {
-    const response = await this.send('GET', this.messages);
-    return ((await response.json()) as { messages: readonly SentMessage[] })
-      .messages;
+  sent(): Effect.Effect<readonly SentMessage[], SourceError> {
+    return Effect.map(
+      this.ask<{ readonly messages: readonly SentMessage[] }>(
+        'GET',
+        this.messages,
+      ),
+      ({ messages }) => messages,
+    );
   }
 }

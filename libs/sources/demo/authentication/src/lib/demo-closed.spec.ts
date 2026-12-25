@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -15,60 +17,72 @@ const newcomer = {
 };
 
 describe('a demo that is closed', () => {
-  it('lets none of the people of the demo in', async () => {
-    const { source } = setup();
+  it.effect('lets none of the people of the demo in', () =>
+    Effect.gen(function* () {
+      const { source } = setup();
 
-    const person = await source.signIn({
-      email: 'noor.vale@mail.invalid',
-      password: 'demo',
-    });
+      const person = yield* source.signIn({
+        email: 'noor.vale@mail.invalid',
+        password: 'demo',
+      });
 
-    expect(person).toBeUndefined();
-  });
+      expect(person).toBeUndefined();
+    }),
+  );
 
-  it('lets the admin in with their password, as staff', async () => {
-    const { source } = setup();
+  it.effect('lets the admin in with their password, as staff', () =>
+    Effect.gen(function* () {
+      const { source } = setup();
 
-    expect(await source.signIn({ ...admin, password: 'demo' })).toBeUndefined();
-    expect(await source.signIn(admin)).toMatchObject({ role: 'staff' });
-  });
+      expect(
+        yield* source.signIn({ ...admin, password: 'demo' }),
+      ).toBeUndefined();
+      expect(yield* source.signIn(admin)).toMatchObject({ role: 'staff' });
+    }),
+  );
 
-  it('sends the code instead of showing it, and keeps the account', async () => {
-    const { source, codes, again } = setup();
+  it.effect('sends the code instead of showing it, and keeps the account', () =>
+    Effect.gen(function* () {
+      const { source, codes, again } = setup();
 
-    await source.accounts.register(newcomer);
+      yield* source.accounts.register(newcomer);
 
-    expect(await source.accounts.sendCode(newcomer.email)).toBeUndefined();
-    const code = codes.get(newcomer.email) ?? '';
-    await source.accounts.redeemCode(newcomer.email, code);
-    // As after a restart, with the same storage.
-    const after = again();
-    expect(await after.signIn(newcomer)).toMatchObject({ name: 'Sam Reed' });
-    expect(
-      await after.signIn({ ...newcomer, password: 'wrong' }),
-    ).toBeUndefined();
-  });
+      expect(yield* source.accounts.sendCode(newcomer.email)).toBeUndefined();
+      const code = codes.get(newcomer.email) ?? '';
+      yield* source.accounts.redeemCode(newcomer.email, code);
+      // As after a restart, with the same storage.
+      const after = again();
+      expect(yield* after.signIn(newcomer)).toMatchObject({ name: 'Sam Reed' });
+      expect(
+        yield* after.signIn({ ...newcomer, password: 'wrong' }),
+      ).toBeUndefined();
+    }),
+  );
 
-  it('sends nothing to an address nobody registered', async () => {
-    const { source, codes } = setup();
+  it.effect('sends nothing to an address nobody registered', () =>
+    Effect.gen(function* () {
+      const { source, codes } = setup();
 
-    await source.accounts.sendCode('nobody@shop.example');
+      yield* source.accounts.sendCode('nobody@shop.example');
 
-    expect(codes.size).toBe(0);
-  });
+      expect(codes.size).toBe(0);
+    }),
+  );
 });
 
 describe(hashPassword, () => {
-  it('salts each one, and only matches the right password', async () => {
-    const one = await hashPassword('secret one');
-    const other = await hashPassword('secret one');
+  it.effect('salts each one, and only matches the right password', () =>
+    Effect.gen(function* () {
+      const one = yield* hashPassword('secret one');
+      const other = yield* hashPassword('secret one');
 
-    expect(one).not.toBe(other);
-    expect(one).not.toContain('secret');
-    expect(await isPasswordOf(one, 'secret one')).toBe(true);
-    expect(await isPasswordOf(one, 'secret two')).toBe(false);
-    expect(await isPasswordOf('nonsense', 'secret one')).toBe(false);
-  });
+      expect(one).not.toBe(other);
+      expect(one).not.toContain('secret');
+      expect(yield* isPasswordOf(one, 'secret one')).toBe(true);
+      expect(yield* isPasswordOf(one, 'secret two')).toBe(false);
+      expect(yield* isPasswordOf('nonsense', 'secret one')).toBe(false);
+    }),
+  );
 });
 
 function setup() {
@@ -78,12 +92,13 @@ function setup() {
     createDemoAuthenticationSource(
       market,
       createDemoConnection({
-        now: fixedClock().now,
+        firstDay: fixedClock().now(),
         storage,
         signIn: {
           isOpen: false,
           admin,
-          sendCode: async (email, code) => void codes.set(email, code),
+          sendCode: (email, code) =>
+            Effect.sync(() => void codes.set(email, code)),
         },
       }),
     );

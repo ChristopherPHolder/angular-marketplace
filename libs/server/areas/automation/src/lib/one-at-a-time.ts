@@ -1,16 +1,23 @@
-/** Everything about one thing happens one after the other, and different things at the same time. */
-export class OneAtATime {
-  private readonly last = new Map<string, Promise<unknown>>();
+import { Effect, RcMap, Scope, Semaphore } from 'effect';
 
-  async do<T>(key: string, work: () => Promise<T>): Promise<T> {
-    const before = this.last.get(key) ?? Promise.resolve();
-    // What went wrong before is no reason not to go on.
-    const mine = before.then(work, work);
-    this.last.set(key, mine);
-    try {
-      return await mine;
-    } finally {
-      if (this.last.get(key) === mine) this.last.delete(key);
-    }
-  }
-}
+export type OneAtATime = <A, E, R>(
+  key: string,
+  work: Effect.Effect<A, E, R>,
+) => Effect.Effect<A, E, R>;
+
+/** Everything about one thing happens one after the other, and different things at the same time. */
+export const makeOneAtATime = Effect.map(
+  RcMap.make({ lookup: (_key: string) => Semaphore.make(1) }),
+  (turns): OneAtATime =>
+    (key, work) =>
+      Effect.scopedWith((scope) =>
+        RcMap.get(turns, key).pipe(
+          Effect.provideService(Scope.Scope, scope),
+          // What has begun is brought to an end, also when whoever asked for
+          // it closes their browser in the meantime.
+          Effect.flatMap((turn) =>
+            turn.withPermit(Effect.uninterruptible(work)),
+          ),
+        ),
+      ),
+);

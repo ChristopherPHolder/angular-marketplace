@@ -1,67 +1,90 @@
-import { FastifyPluginAsync } from 'fastify';
-import { LiveHub } from './live-hub';
+import { Effect, Layer, Schedule, Schema, Stream } from 'effect';
+import { HttpServerResponse } from 'effect/http';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { clientAddress, refusals, textUpTo } from '@marketplace/server/http';
+import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
+import { LiveHub, LiveMessage } from './live-hub';
 
 /** Proxies end a connection on which nothing happens. */
-const HEARTBEAT = 25_000;
-const CONNECTIONS_PER_PERSON = 8;
-/** A whole office can share one address. */
-const VISITORS_PER_ADDRESS = 60;
+const HEARTBEAT = '25 seconds';
+
+const LiveApi = HttpApi.make('live').add(
+  HttpApiGroup.make('live')
+    .add(
+      HttpApiEndpoint.get('events', '/events', {
+        query: { market: Schema.optionalKey(textUpTo(100)) },
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+    )
+    .prefix('/api')
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  LiveApi,
+  'live',
+  Effect.fnUntraced(function* (all) {
+    const hub = yield* LiveHub;
+    return all.handle(
+      'events',
+      Effect.fnUntraced(function* ({ query: { market } }) {
+        const { session, user } = yield* CurrentVisitor;
+        const address = yield* clientAddress;
+        // Until the answer is over, also when the browser just goes away.
+        const heard =
+          user || market
+            ? yield* hub.listen({
+                personId: user?.id,
+                sessionId: session?.id,
+                market,
+                address: user ? undefined : address,
+              })
+            : undefined;
+        // 204 tells a browser not to try again, unlike an error.
+        if (!heard) return HttpServerResponse.empty({ status: 204 });
+        const said = Stream.fromQueue(heard).pipe(
+          Stream.map(asEvent),
+          Stream.merge(heartbeat, { haltStrategy: 'left' }),
+        );
+        return HttpServerResponse.stream(
+          Stream.make('retry: 3000\n\n').pipe(
+            Stream.concat(said),
+            Stream.encodeText,
+          ),
+          {
+            contentType: 'text/event-stream; charset=utf-8',
+            headers: {
+              Connection: 'keep-alive',
+              'X-Accel-Buffering': 'no',
+              // Short messages, and packing would take memory for every tab.
+              'Content-Encoding': 'identity',
+            },
+          },
+        );
+      }),
+    );
+  }),
+);
 
 /**
  * `GET /events?market=…`: one connection per tab. Whoever is signed in hears
  * what is for them, and everybody what is public in the market they look at.
  */
-export const liveRoutes: FastifyPluginAsync<{ readonly hub: LiveHub }> = async (
-  app,
-  { hub },
-) => {
-  // Not `onClose`: that waits for open requests, and these never end by themselves.
-  app.addHook('preClose', async () => hub.closeAll());
+export const liveRoutes = HttpApiBuilder.layer(LiveApi).pipe(
+  Layer.provide(handlers),
+);
 
-  app.get<{ Querystring: { readonly market?: string } }>(
-    '/',
-    {
-      schema: {
-        querystring: {
-          type: 'object',
-          properties: { market: { type: 'string', maxLength: 100 } },
-        },
-      },
-    },
-    async ({ visitor: { session, user }, raw: request, query, ip }, reply) => {
-      const { market } = query;
-      const isTooMany = user
-        ? hub.countFor(user.id) >= CONNECTIONS_PER_PERSON
-        : hub.countFrom(ip) >= VISITORS_PER_ADDRESS;
-      // 204 tells a browser not to try again, unlike an error.
-      if ((!user && !market) || isTooMany) return reply.code(204).send();
-      const { raw: response } = reply.hijack();
-      response.writeHead(200, {
-        ...(reply.getHeaders() as Record<string, string>),
-        'Content-Type': 'text/event-stream; charset=utf-8',
-        Connection: 'keep-alive',
-        'X-Accel-Buffering': 'no',
-      });
-      response.write('retry: 3000\n\n');
+// JSON has no line breaks of its own, which would end the message.
+const asEvent = ({ topic, message }: LiveMessage) =>
+  `event: ${topic}\ndata: ${JSON.stringify(message)}\n\n`;
 
-      const heartbeat = setInterval(() => response.write(':\n\n'), HEARTBEAT);
-      const remove = hub.add({
-        personId: user?.id,
-        sessionId: session?.id,
-        market,
-        address: user ? undefined : ip,
-        // JSON has no line breaks of its own, which would end the message.
-        send: (topic, message) =>
-          response.write(
-            `event: ${topic}\ndata: ${JSON.stringify(message)}\n\n`,
-          ),
-        close: () => response.end(),
-      });
-      request.on('close', () => {
-        clearInterval(heartbeat);
-        remove();
-      });
-      return reply;
-    },
-  );
-};
+const heartbeat = Stream.fromSchedule(Schedule.spaced(HEARTBEAT)).pipe(
+  Stream.map(() => ':\n\n'),
+);

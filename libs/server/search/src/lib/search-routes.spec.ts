@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { Effect, Layer } from 'effect';
 import { SearchRequest, SearchSource } from '@marketplace/core/search/contract';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
@@ -11,13 +12,12 @@ import { SearchIndexes } from './search-indexes';
 import { searchRoutes } from './search-routes';
 
 const createTestServer = (options: MarketServerOptions) =>
-  createMarketServer(async (app) => {
-    const indexes = new SearchIndexes();
-    await app.register(searchRoutes, { indexes });
-    await app.register(entityRoutes, {
-      onChange: (change) => indexes.hear(change),
-    });
-  }, options);
+  createMarketServer(
+    Layer.mergeAll(searchRoutes, entityRoutes).pipe(
+      Layer.provide(SearchIndexes.layer),
+    ),
+    options,
+  );
 
 const SNEAKERS = '/api/markets/sneakers';
 const items = {
@@ -177,14 +177,16 @@ class IndexFake implements SearchSource {
 
   constructor(private readonly found: readonly string[]) {}
 
-  async search(request: SearchRequest) {
-    this.asked = request;
-    const { found } = this;
-    return { items: found, total: found.length, pageSize: 24, facets: [] };
+  search(request: SearchRequest) {
+    return Effect.sync(() => {
+      this.asked = request;
+      const { found } = this;
+      return { items: found, total: found.length, pageSize: 24, facets: [] };
+    });
   }
 
-  async suggest({ text }: { text: string }) {
-    return [`${text} shoes`];
+  suggest({ text }: { text: string }) {
+    return Effect.succeed([`${text} shoes`]);
   }
 }
 

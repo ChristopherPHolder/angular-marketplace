@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Workflow,
@@ -32,18 +32,18 @@ export function createDemoWorkflowSource(
   return demoSource<Workflow, WorkflowDraft, WorkflowRecord>({
     kind: WORKFLOW_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
       version: 0,
       versions: [],
       runs: 0,
       successRate: 0,
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => workflowProblem(after),
   });

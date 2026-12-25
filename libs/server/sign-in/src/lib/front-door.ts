@@ -1,30 +1,33 @@
 import { randomBytes } from 'node:crypto';
-import { CookieSerializeOptions } from '@fastify/cookie';
-import { FastifyReply, FastifyRequest } from 'fastify';
+import { Clock, Context, Duration, Effect, Layer, Schema } from 'effect';
+import { HttpServerRequest } from 'effect/http';
 import { SessionUser } from '@marketplace/core/session/util';
-import { HttpError, RateLimiter } from '@marketplace/server/http';
 import {
-  SESSION_COOKIE,
+  Invalid,
+  RateLimiter,
+  TooMany,
+  clearCookie,
+  makeRateLimiter,
+  setCookie,
+} from '@marketplace/server/http';
+import {
+  CurrentVisitor,
   OpenSession,
   Person,
-  SessionStore,
+  SESSION_COOKIE,
+  Sessions,
   visitorOf,
 } from '@marketplace/server/session';
 import { SecondSteps } from './second-steps';
 
-const MINUTE = 60 * 1000;
-const CONFIRMED_FOR = 10 * MINUTE;
-const TIME_FOR_THE_CODE = 5 * MINUTE;
+const CONFIRMED_FOR = Duration.minutes(10);
+const TIME_FOR_THE_CODE = Duration.minutes(5);
 
 /** Which half-finished sign-in belongs to this browser. */
 const WAITING_COOKIE = 'signing-in';
 
-const COOKIE: CookieSerializeOptions = {
-  httpOnly: true,
-  sameSite: 'lax',
-  secure: 'auto',
-  path: '/',
-};
+/** Scripts never see these. A link on another site may lead somebody here. */
+const COOKIE = { httpOnly: true, sameSite: 'lax' } as const;
 
 /** Somebody who proved the first half. */
 interface Waiting {
@@ -41,112 +44,156 @@ interface Admission {
 
 export type Admitted = SessionUser | { readonly needs: 'code' };
 
+/** The first half was too long ago, or in another browser. */
+export class StartAgain extends Schema.TaggedError<StartAgain>()('StartAgain', {
+  message: Schema.String,
+}) {}
+
+/** While somebody's request is answered: they get cookies with it. */
+type AtTheDoor<A, E = never> = Effect.Effect<
+  A,
+  E,
+  CurrentVisitor | HttpServerRequest.HttpServerRequest
+>;
+
 /** Everybody comes in here, however they proved who they are. */
-export class FrontDoor {
-  private readonly waiting = new Map<string, Waiting>();
-  /** By account, address or whatever else somebody guesses for. */
-  readonly guesses = new RateLimiter(5, 5 * MINUTE);
-  readonly perAddress = new RateLimiter(30, 5 * MINUTE);
-
-  constructor(
-    readonly sessions: SessionStore,
-    readonly secondSteps: SecondSteps,
-    private readonly onEnd: (sessionId: string) => void,
-  ) {}
-
-  /** A session, or the question for the code when they asked us to protect them. */
-  admit(
-    request: FastifyRequest,
-    reply: FastifyReply,
-    person: Person,
-    market: string | undefined,
-    { confirmedUntil = 0 }: Admission = {},
-  ): Admitted {
-    const isProtected = this.secondSteps.stateOf(
-      accountOf(person, market),
-    ).isOn;
-    if (person.isShared || !isProtected) {
-      return this.open(request, reply, person, market, { confirmedUntil });
-    }
-    this.forgetOld();
-    const id = randomBytes(32).toString('base64url');
-    const until = Date.now() + TIME_FOR_THE_CODE;
-    this.waiting.set(id, { person, market, confirmedUntil, until });
-    reply.setCookie(WAITING_COOKIE, id, {
-      ...COOKIE,
-      maxAge: TIME_FOR_THE_CODE / 1000,
-    });
-    reply.code(202);
-    return { needs: 'code' };
+export class FrontDoor extends Context.Service<
+  FrontDoor,
+  {
+    /** By account, address or whatever else somebody guesses for. */
+    readonly guesses: RateLimiter;
+    readonly perAddress: RateLimiter;
+    /** A session, or the question for the code when they asked us to protect them. */
+    readonly admit: (
+      person: Person,
+      market: string | undefined,
+      admission?: Admission,
+    ) => AtTheDoor<Admitted>;
+    /** The second half, only in the browser that did the first. */
+    readonly finish: (
+      code: string,
+    ) => AtTheDoor<Admitted, StartAgain | Invalid | TooMany>;
+    /** Always a new session, which takes the place of the one this browser had. */
+    readonly open: (
+      person: Person,
+      market: string | undefined,
+      admission?: Admission,
+    ) => AtTheDoor<SessionUser>;
+    readonly leave: (session: OpenSession) => AtTheDoor<void>;
+    /** Lets somebody guess a few times. Fails when it's wrong, or too often. */
+    readonly guard: (
+      what: string,
+      isRight: Effect.Effect<boolean>,
+    ) => Effect.Effect<void, Invalid | TooMany>;
   }
+>()('marketplace/server/sign-in/FrontDoor') {
+  static readonly layer = Layer.effect(
+    FrontDoor,
+    Effect.gen(function* () {
+      const sessions = yield* Sessions;
+      const secondSteps = yield* SecondSteps;
+      const guesses = yield* makeRateLimiter({ most: 5, period: '5 minutes' });
+      const perAddress = yield* makeRateLimiter({
+        most: 30,
+        period: '5 minutes',
+      });
+      const waiting = new Map<string, Waiting>();
 
-  /** The second half, only in the browser that did the first. */
-  finish(request: FastifyRequest, reply: FastifyReply, code: string): Admitted {
-    this.forgetOld();
-    const id = request.cookies[WAITING_COOKIE] ?? '';
-    const waiting = this.waiting.get(id);
-    if (!waiting) throw new HttpError(410, 'Start again with your password');
-    const { person, market, confirmedUntil } = waiting;
-    const account = accountOf(person, market);
-    this.guard(`code:${account}`, () =>
-      this.secondSteps.accepts(account, code),
-    );
-    this.waiting.delete(id);
-    reply.clearCookie(WAITING_COOKIE, COOKIE);
-    return this.open(request, reply, person, market, { confirmedUntil });
-  }
+      const forgetOld = Effect.map(Clock.currentTimeMillis, (now) => {
+        for (const [id, { until }] of waiting) {
+          if (until <= now) waiting.delete(id);
+        }
+      });
 
-  /** Always a new session, which takes the place of the one this browser had. */
-  open(
-    request: FastifyRequest,
-    reply: FastifyReply,
-    person: Person,
-    market: string | undefined,
-    { confirmedUntil = 0 }: Admission = {},
-  ): SessionUser {
-    const { session: before } = request.visitor;
-    if (before) this.end(before);
-    const session = this.sessions.open(
-      person,
-      market,
-      request.headers['user-agent'],
-    );
-    session.confirmedUntil = confirmedUntil;
-    reply.setCookie(SESSION_COOKIE, session.token, {
-      ...COOKIE,
-      maxAge: this.sessions.length / 1000,
-    });
-    reply.code(201);
-    return visitorOf(session).user;
-  }
+      const guard = Effect.fnUntraced(function* (
+        what: string,
+        isRight: Effect.Effect<boolean>,
+      ) {
+        yield* guesses.check(what);
+        if (yield* isRight) return yield* guesses.clear(what);
+        yield* guesses.count(what);
+        return yield* noMatch();
+      });
 
-  end(session: OpenSession): void {
-    this.sessions.close(session.id);
-    this.onEnd(session.id);
-  }
+      const open = Effect.fn('FrontDoor.open')(function* (
+        person: Person,
+        market: string | undefined,
+        { confirmedUntil = 0 }: Admission = {},
+      ) {
+        const { session: before } = yield* CurrentVisitor;
+        if (before) yield* sessions.close(before.id);
+        const { headers } = yield* HttpServerRequest.HttpServerRequest;
+        const { session, token } = yield* sessions.open(
+          person,
+          market,
+          headers['user-agent'],
+        );
+        yield* sessions.confirm(session, confirmedUntil);
+        yield* setCookie(SESSION_COOKIE, token, {
+          ...COOKIE,
+          maxAge: sessions.length,
+        });
+        return visitorOf(session).user;
+      });
 
-  leave(reply: FastifyReply, session: OpenSession): void {
-    this.end(session);
-    reply.clearCookie(SESSION_COOKIE, COOKIE);
-  }
-
-  /** Lets somebody guess a few times. Throws when it's wrong, or too often. */
-  guard(what: string, isRight: () => boolean): void {
-    if (this.guesses.isBlocked(what)) throw tooMany();
-    if (isRight()) return this.guesses.clear(what);
-    this.guesses.count(what);
-    throw new HttpError(422, "That doesn't match");
-  }
-
-  private forgetOld(): void {
-    for (const [id, { until }] of this.waiting) {
-      if (until <= Date.now()) this.waiting.delete(id);
-    }
-  }
+      return FrontDoor.of({
+        guesses,
+        perAddress,
+        guard,
+        open,
+        admit: Effect.fn('FrontDoor.admit')(function* (
+          person,
+          market,
+          { confirmedUntil = 0 } = {},
+        ) {
+          const { isOn } = yield* secondSteps.stateOf(
+            accountOf(person, market),
+          );
+          if (person.isShared || !isOn) {
+            return yield* open(person, market, { confirmedUntil });
+          }
+          yield* forgetOld;
+          const now = yield* Clock.currentTimeMillis;
+          const id = randomBytes(32).toString('base64url');
+          const until = now + Duration.toMillis(TIME_FOR_THE_CODE);
+          waiting.set(id, { person, market, confirmedUntil, until });
+          yield* setCookie(WAITING_COOKIE, id, {
+            ...COOKIE,
+            maxAge: TIME_FOR_THE_CODE,
+          });
+          return { needs: 'code' } as const;
+        }),
+        finish: Effect.fn('FrontDoor.finish')(function* (code) {
+          yield* forgetOld;
+          const { cookies } = yield* HttpServerRequest.HttpServerRequest;
+          const id = cookies[WAITING_COOKIE] ?? '';
+          const half = waiting.get(id);
+          if (!half) {
+            return yield* new StartAgain({
+              message: 'Start again with your password',
+            });
+          }
+          const { person, market, confirmedUntil } = half;
+          const account = accountOf(person, market);
+          yield* guard(`code:${account}`, secondSteps.accepts(account, code));
+          waiting.delete(id);
+          yield* clearCookie(WAITING_COOKIE, COOKIE);
+          return yield* open(person, market, { confirmedUntil });
+        }),
+        leave: Effect.fn('FrontDoor.leave')(function* (session) {
+          yield* sessions.close(session.id);
+          yield* clearCookie(SESSION_COOKIE, COOKIE);
+        }),
+      });
+    }),
+  );
 }
 
 /** How long somebody who just proved it's them doesn't have to again. */
-export const confirmedFromNow = () => Date.now() + CONFIRMED_FOR;
+export const confirmedFromNow = Effect.map(
+  Clock.currentTimeMillis,
+  (now) => now + Duration.toMillis(CONFIRMED_FOR),
+);
 
 /** The same id is somebody else in another market. */
 const accountOf = ({ id }: Person, market: string | undefined) =>
@@ -158,5 +205,5 @@ export const accountIn = ({ id, person, signedInAt }: OpenSession) =>
     ? `${accountOf(person, signedInAt)}/${id}`
     : accountOf(person, signedInAt);
 
-export const tooMany = () =>
-  new HttpError(429, 'Too many attempts. Try again later');
+/** Never which part of it was wrong. */
+export const noMatch = () => new Invalid({ message: "That doesn't match" });

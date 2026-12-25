@@ -1,61 +1,87 @@
 // @vitest-environment node
-import { MediaStore } from './media-store';
+import { Effect, Layer } from 'effect';
+import { TestClock } from 'effect/testing';
+import { it } from '@effect/vitest';
+import { KeptData } from '@marketplace/server/storage';
+import { MediaStore, MediaStoreOptions } from './media-store';
+
+const withStore = (options?: MediaStoreOptions) =>
+  Effect.provide(
+    MediaStore.layer(options).pipe(Layer.provide(KeptData.layerMemory)),
+  );
 
 describe(MediaStore, () => {
-  it('shows a picture once its upload is finished', () => {
-    const store = new MediaStore();
-    const { id } = store.prepare('ada', request());
-    store.receive(id, png());
-    expect(store.find(id)).toBeUndefined();
+  it.effect('shows a picture once its upload is finished', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
+      const { id } = yield* store.prepare('ada', request());
+      yield* store.receive(id, png());
+      expect(yield* store.find(id)).toBeUndefined();
 
-    const picture = store.finish('ada', id);
+      const picture = yield* store.finish('ada', id);
 
-    expect(picture).toMatchObject({ width: 2, height: 3 });
-    expect(store.find(id)?.type).toBe('image/png');
-  });
+      expect(picture).toMatchObject({ width: 2, height: 3 });
+      expect((yield* store.find(id))?.type).toBe('image/png');
+    }).pipe(withStore()),
+  );
 
-  it('finishes only what somebody started themselves', () => {
-    const store = new MediaStore();
-    const { id } = store.prepare('ada', request());
-    store.receive(id, png());
+  it.effect('finishes only what somebody started themselves', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
+      const { id } = yield* store.prepare('ada', request());
+      yield* store.receive(id, png());
 
-    expect(() => store.finish('ben', id)).toThrow('Start the upload again');
-  });
+      const { message } = yield* Effect.flip(store.finish('ben', id));
 
-  it('takes one file for a ticket, no larger than announced', () => {
-    const store = new MediaStore();
-    const { id } = store.prepare('ada', request());
-    expect(() => store.receive(id, png(500))).toThrow("isn't an image");
+      expect(message).toBe('Start the upload again');
+    }).pipe(withStore()),
+  );
 
-    store.receive(id, png());
+  it.effect('takes one file for a ticket, no larger than announced', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
+      const { id } = yield* store.prepare('ada', request());
+      const large = yield* Effect.flip(store.receive(id, png(500)));
+      expect(large.message).toContain("isn't an image");
 
-    expect(() => store.receive(id, png())).toThrow('Start the upload again');
-  });
+      yield* store.receive(id, png());
 
-  it('forgets a ticket after ten minutes', () => {
-    let now = 0;
-    const store = new MediaStore(1000, () => now);
-    const { id } = store.prepare('ada', request());
+      const again = yield* Effect.flip(store.receive(id, png()));
+      expect(again.message).toBe('Start the upload again');
+    }).pipe(withStore()),
+  );
 
-    now += 10 * 60 * 1000;
+  it.effect('forgets a ticket after ten minutes', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
+      const { id } = yield* store.prepare('ada', request());
 
-    expect(() => store.receive(id, png())).toThrow('Start the upload again');
-  });
+      yield* TestClock.adjust('10 minutes');
 
-  it('lets go of the oldest when it is full', () => {
-    const store = new MediaStore(250);
+      const { message } = yield* Effect.flip(store.receive(id, png()));
+      expect(message).toBe('Start the upload again');
+    }).pipe(withStore()),
+  );
 
-    const [first, second, third] = [1, 2, 3].map(() => {
-      const { id } = store.prepare('ada', request());
-      store.receive(id, png());
-      store.finish('ada', id);
-      return id;
-    });
+  it.effect('lets go of the oldest when it is full', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
 
-    expect(store.find(first)).toBeUndefined();
-    expect(store.find(second)).toBeDefined();
-    expect(store.find(third)).toBeDefined();
-  });
+      const [first, second, third] = yield* Effect.forEach(
+        [1, 2, 3],
+        Effect.fnUntraced(function* () {
+          const { id } = yield* store.prepare('ada', request());
+          yield* store.receive(id, png());
+          yield* store.finish('ada', id);
+          return id;
+        }),
+      );
+
+      expect(yield* store.find(first)).toBeUndefined();
+      expect(yield* store.find(second)).toBeDefined();
+      expect(yield* store.find(third)).toBeDefined();
+    }).pipe(withStore({ maxBytes: 250 })),
+  );
 
   const request = () => ({ name: 'shoe.png', type: 'image/png', size: 100 });
 

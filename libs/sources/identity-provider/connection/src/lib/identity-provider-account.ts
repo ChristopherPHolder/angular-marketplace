@@ -1,8 +1,10 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Effect } from 'effect';
 import {
   PageRequest,
   ProviderPage,
   ProviderRecords,
+  ProviderResponse,
+  SourceError,
   secondsIn,
 } from '@marketplace/core/sources/util';
 import type {
@@ -36,8 +38,8 @@ export class IdentityProviderAccount extends ProviderRecords<
   protected readonly firstPage = 'startIndex=1&count=50';
   protected override readonly contentType = 'application/scim+json';
 
-  protected headersOf() {
-    return { Authorization: `Bearer ${this.reach.key}` };
+  protected headersOf(key: string) {
+    return { Authorization: `Bearer ${key}` };
   }
 
   protected reasonIn({ detail, error }: { detail?: string; error?: string }) {
@@ -53,7 +55,7 @@ export class IdentityProviderAccount extends ProviderRecords<
     return { items, next: isMore && ask(`startIndex=${count + 1}&count=50`) };
   }
 
-  protected override pauseIn(response: Response): number {
+  protected override pauseIn(response: ProviderResponse): number {
     return secondsIn(response, 5);
   }
 
@@ -61,33 +63,28 @@ export class IdentityProviderAccount extends ProviderRecords<
    * `undefined` when the two don't match. They don't say which one was wrong.
    * @param username an email address, or the id somebody has with us
    */
-  async signIn(
+  signIn(
     username: string,
     password: string,
     scope = 'openid offline_access',
-  ): Promise<Tokens | undefined> {
+  ): Effect.Effect<Tokens | undefined, SourceError> {
     const form = new URLSearchParams({
       grant_type: 'password',
       scope,
       username,
       password,
     });
-    try {
-      const response = await this.send('POST', `/${this.market}/token`, form);
-      return (await response.json()) as Tokens;
-    } catch (error) {
-      if (error instanceof ApiError && error.message === 'invalid_grant')
-        return undefined;
-      throw error;
-    }
+    return this.ask<Tokens>('POST', `/${this.market}/token`, form).pipe(
+      Effect.catchIf(
+        ({ message }) => message === 'invalid_grant',
+        () => Effect.undefined,
+      ),
+    );
   }
 
   /** From now on, this token opens nothing. */
-  async revoke(token: string): Promise<void> {
-    await this.send(
-      'POST',
-      `/${this.market}/revoke`,
-      new URLSearchParams({ token }),
-    );
+  revoke(token: string): Effect.Effect<void, SourceError> {
+    const form = new URLSearchParams({ token });
+    return Effect.asVoid(this.send('POST', `/${this.market}/revoke`, form));
   }
 }

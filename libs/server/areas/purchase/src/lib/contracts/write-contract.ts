@@ -1,3 +1,5 @@
+import { Effect } from 'effect';
+import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { Address } from '@marketplace/entities/address/model';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Order } from '@marketplace/entities/order/model';
@@ -12,20 +14,25 @@ import { AreaMarket } from '@marketplace/server/plugins';
 import { KeptContract } from './contract-drawer';
 
 /** Puts together what an order, its things and its people say. */
-export async function writeContract(
-  { data, configuration }: AreaMarket,
+export const writeContract = Effect.fn('writeContract')(function* (
+  market: AreaMarket,
   order: Order,
   { additions, signatures }: KeptContract,
   side: ContractSide,
-): Promise<MyContract> {
-  const [listings, [seller], [address]] = await Promise.all([
-    data.find(
-      'listing',
-      order.lines.map(({ listingId }) => listingId),
-    ),
-    data.find('seller', [order.sellerId]),
-    data.find('address', [order.addressId]),
-  ]);
+): Effect.fn.Return<MyContract> {
+  const { data } = market;
+  const configuration = yield* market.configuration;
+  const [listings, [seller], [address]] = yield* Effect.all(
+    [
+      data.find(
+        'listing',
+        order.lines.map(({ listingId }) => listingId),
+      ),
+      data.find('seller', [order.sellerId]),
+      data.find('address', [order.addressId]),
+    ],
+    { concurrency: 'unbounded' },
+  );
   const factsOf = (listingId: string): readonly ContractFact[] => {
     const listing = listings.find(({ id }) => id === listingId);
     return listing
@@ -63,7 +70,7 @@ export async function writeContract(
     isOpen: !['cancelled', 'returned'].includes(order.status),
     side,
   };
-}
+});
 
 const linesOf = ({ street, extra, postalCode, city, country }: Address) =>
   [street, extra, `${postalCode} ${city}`, country].filter(
@@ -72,7 +79,7 @@ const linesOf = ({ street, extra, postalCode, city, country }: Address) =>
 
 /** What the market shows on its cards matters most, so it belongs in writing. */
 function cardFacts(
-  { catalog }: AreaMarket['configuration'],
+  { catalog }: MarketConfiguration,
   { type, attributes }: Listing,
 ): readonly ContractFact[] {
   return (catalog[type]?.attributes ?? [])

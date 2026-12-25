@@ -2,6 +2,7 @@ import {
   PageRequest,
   ProviderPage,
   ProviderRecords,
+  ProviderResponse,
   secondsIn,
 } from '@marketplace/core/sources/util';
 import type {
@@ -21,8 +22,8 @@ export class SupportToolAccount extends ProviderRecords<
   protected readonly address = 'https://support.invalid/api/v2';
   protected readonly firstPage = 'per_page=40';
 
-  protected headersOf() {
-    return { Authorization: `Basic ${btoa(`${this.reach.key}:x`)}` };
+  protected headersOf(key: string) {
+    return { Authorization: `Basic ${btoa(`${key}:x`)}` };
   }
 
   protected reasonIn({ description }: { description?: string }) {
@@ -33,14 +34,14 @@ export class SupportToolAccount extends ProviderRecords<
   protected pageIn(
     items: readonly unknown[],
     _request: PageRequest,
-    { headers }: Response,
+    { headers }: ProviderResponse,
   ): ProviderPage<unknown> {
-    const link = headers.get('Link') ?? '';
+    const link = headers['link'] ?? '';
     const [, address] = /<([^>]+)>;\s*rel="next"/.exec(link) ?? [];
     return { items, next: address?.replace(this.address, '') };
   }
 
-  protected override pauseIn(response: Response): number {
+  protected override pauseIn(response: ProviderResponse): number {
     return secondsIn(response, 60);
   }
 }

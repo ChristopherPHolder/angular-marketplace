@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Review,
@@ -29,11 +29,11 @@ export function createDemoReviewSource(
   return demoSource<Review, ReviewDraft, ReviewRecord>({
     kind: REVIEW_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'pending',
       verified: false,
       helpful: 0,
-      writtenAt: demo.at(0),
+      writtenAt: now,
       ...draft,
       id,
     }),

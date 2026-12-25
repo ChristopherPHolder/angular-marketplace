@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { storagePlaceProblem } from '@marketplace/entities/storage-place/model';
@@ -24,24 +26,26 @@ const harbour = mergeConfiguration({
 });
 
 describe(createDemoStoragePlaceSource, () => {
-  it('knows how much is in each', async () => {
-    const { world } = createDemoConnection({ now: fixedClock().now }).market(
-      harbour,
-    );
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('knows how much is in each', () =>
+    Effect.gen(function* () {
+      const { world } = createDemoConnection({
+        firstDay: fixedClock().now(),
+      }).market(harbour);
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    const inAll = world.company.stock.reduce(
-      (sum, { quantity }) => sum + quantity,
-      0,
-    );
-    expect(items.reduce((sum, { used }) => sum + used, 0)).toBe(inAll);
-    expect(items.map(storagePlaceProblem).filter(Boolean)).toEqual([]);
-  });
+      const inAll = world.company.stock.reduce(
+        (sum, { quantity }) => sum + quantity,
+        0,
+      );
+      expect(items.reduce((sum, { used }) => sum + used, 0)).toBe(inAll);
+      expect(items.map(storagePlaceProblem).filter(Boolean)).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoStoragePlaceSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

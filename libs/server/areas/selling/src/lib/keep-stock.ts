@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Order, OrderStatus } from '@marketplace/entities/order/model';
 import type { AreaMarket, MarketChange } from '@marketplace/server/plugins';
@@ -47,27 +48,27 @@ export function afterArrival({ quantity, status }: Stock): Left | undefined {
 }
 
 /** Follows an order through what the seller has left of everything in it. */
-export async function keepStock(
+export const keepStock = Effect.fn('keepStock')(function* (
   { item, before }: MarketChange,
   market: AreaMarket,
-): Promise<void> {
+) {
   const order = item as unknown as Order;
   if (order.deliveryMode === 'digital') return;
   const move = moveFor(before?.['status'] as OrderStatus | undefined, order);
   if (!move) return;
   const { data } = market;
   for (const { listingId, quantity } of order.lines) {
-    const [found] = await data.find('listing', [listingId]);
+    const [found] = yield* data.find('listing', [listingId]);
     if (!found) continue;
     const listing = found as unknown as Listing;
     const left = move(listing, quantity);
     if (!left) continue;
     // Nobody did this on a page. It follows from the order.
-    await data.change('listing', listingId, left, {});
+    yield* data.change('listing', listingId, left, {});
     if (!before && !left.quantity && listing.quantity)
-      await tellSeller(market, listing);
+      yield* tellSeller(market, listing);
   }
-}
+});
 
 function moveFor(before: OrderStatus | undefined, { status }: Order) {
   if (!before) return status === 'cancelled' ? undefined : afterSale;
@@ -76,16 +77,16 @@ function moveFor(before: OrderStatus | undefined, { status }: Order) {
   return status === 'delivered' ? afterArrival : undefined;
 }
 
-async function tellSeller(
+const tellSeller = Effect.fnUntraced(function* (
   { data, people }: AreaMarket,
   { title, sellerId }: Listing,
-): Promise<void> {
-  const [seller] = await data.find('seller', [sellerId]);
+) {
+  const [seller] = yield* data.find('seller', [sellerId]);
   const personId = seller?.['userId'];
   if (typeof personId !== 'string') return;
-  await people.tell(personId, {
+  yield* people.tell(personId, {
     topic: 'listing.sold-out',
     text: 'That was the last one: {title}',
     values: { title },
   });
-}
+});
