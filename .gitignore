@@ -56,4 +56,4 @@ __screenshots__/
 # What was copied for a market of your own
 /markets/*/
 !/markets/north-pier/
-/markets/mexico-marino.json
+!/markets/mexico-marino/

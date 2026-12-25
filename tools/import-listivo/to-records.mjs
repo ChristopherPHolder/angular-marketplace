@@ -1,4 +1,11 @@
-import { decode, toNumber, toText, unwrap, withoutContacts } from './words.mjs';
+import {
+  decode,
+  openNumberIn,
+  toNumber,
+  toText,
+  unwrap,
+  withoutContacts,
+} from './words.mjs';
 
 const DAY = 86_400_000;
 /** In Spanish, as the site says how long somebody is a member. */
@@ -55,8 +62,10 @@ export function toRecords(plan, site, now = new Date()) {
       answersWithin: 24,
       verified: false,
       joinedAt: memberSince(page, now),
-      // Nobody has this number. The real one stays on the site.
-      contactPhone: `+${plan.callingCode} 000 000 ${String(1000 + sellers.size)}`,
+      // Nobody has the other number. The real one stays on the site.
+      contactPhone:
+        (plan.withPhoneNumbers && openNumberIn(page)) ||
+        `+${plan.callingCode} 000 000 ${String(1000 + sellers.size)}`,
       contactByChat: page.includes('Contactar por WhatsApp'),
     };
     sellers.set(listing.author, seller);

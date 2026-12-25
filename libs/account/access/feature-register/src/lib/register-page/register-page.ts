@@ -119,7 +119,12 @@ export class RegisterPage {
     return {
       fields: [
         ...(this.shop.comesWithAccount() ? SHOP_FIELDS : FIELDS),
-        { ...AGREES, readMore: termsAt || undefined },
+        {
+          ...AGREES,
+          ...(termsAt && {
+            readMore: { path: termsAt, label: 'I agree to the [terms]' },
+          }),
+        },
         ...(asksForNews ? [NEWS] : []),
       ],
     };

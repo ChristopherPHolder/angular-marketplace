@@ -39,7 +39,18 @@
         @if (work.problem(); as problem) {
           <ds-alert tone="danger">{{ problem | text }}</ds-alert>
         }
-        @if (shown.status === 'open') {
+        @if (shown.guest; as guest) {
+          <p class="guest">
+            {{
+              '{name} has no account here. Answer by e-mail or phone.'
+                | text: { name: guest.name }
+            }}
+            <a [href]="'mailto:' + guest.email">{{ guest.email }}</a>
+            @if (guest.phone; as phone) {
+              <a [href]="'tel:' + phone">{{ phone }}</a>
+            }
+          </p>
+        } @else if (shown.status === 'open') {
           <communication-message-composer
             [(text)]="written"
             [suggestions]="chat.isSeller() ? answers : []"

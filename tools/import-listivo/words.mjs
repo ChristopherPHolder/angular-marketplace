@@ -50,6 +50,15 @@ export function withoutContacts(text) {
     .trim();
 }
 
+/**
+ * The number behind the WhatsApp button, which the site shows to everybody.
+ * Those behind "show the number" aren't asked for.
+ */
+export function openNumberIn(page) {
+  const [, number] = /https?:\/\/wa\.me\/(\d{10,15})\b/.exec(page) ?? [];
+  return number && `+${number}`;
+}
+
 /** `1,000` → 1000, `300 por motor` → 300 */
 export function toNumber(text = '') {
   const [found] = /\d[\d,]*(\.\d+)?/.exec(text) ?? [];

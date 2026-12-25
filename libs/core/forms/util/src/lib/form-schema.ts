@@ -27,6 +27,13 @@ export interface FieldOption {
   readonly label: string;
 }
 
+export interface ReadMore {
+  /** The page in this market. */
+  readonly path: string;
+  /** The question with the link in brackets, such as `I agree to the [terms]`. */
+  readonly label: string;
+}
+
 /** One question in a form. Data only, so it can come from the configuration. */
 export interface FieldSchema {
   readonly name: string;
@@ -51,8 +58,8 @@ export interface FieldSchema {
   /** On the button for one more of a `group`, such as `Add a passenger`. */
   readonly addLabel?: string;
   readonly help?: string;
-  /** The page to read before ticking a `yes-no`, such as the terms. Opens in a new tab. */
-  readonly readMore?: string;
+  /** What to read before ticking a `yes-no`, such as the terms. Opens in a new tab. */
+  readonly readMore?: ReadMore;
   /** Shown after the input, such as `m²`. */
   readonly unit?: string;
   /** What the two ends of a `scale` mean, such as "Not at all" and "Very". */

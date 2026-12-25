@@ -54,6 +54,8 @@ export interface ApiOptions {
   readonly demoPeople?: readonly DemoPerson[];
   /** Others bid, buy and answer while somebody looks. Never where people do that themselves. */
   readonly isLively?: boolean;
+  /** Markets with real people in them. Nobody made up does anything there. */
+  readonly hasRealPeople?: (market: string) => boolean;
   /** Keeps what people did. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
@@ -92,6 +94,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     sourcesFor,
     demoPeople = [],
     isLively = false,
+    hasRealPeople,
     storage = memoryStorage(),
     sessions: sessionLimits,
     personalOf,
@@ -172,6 +175,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
       onChange,
       report: (error, what) => app.log.error(error, what),
       played: demoPeople.map(({ id }) => id),
+      staysOutOf: hasRealPeople,
     });
     listeners.add((change) => others.hear(change));
     noticeWhoLooks(app, others);

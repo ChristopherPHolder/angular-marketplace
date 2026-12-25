@@ -7,8 +7,10 @@
  * The first is a plan like example.json: where the site keeps what. It names
  * real people, so it stays with what was copied, out of git.
  *
- * It asks the site's public API and reads its public pages. Phone numbers and
- * e-mail addresses are never copied, also not out of descriptions.
+ * It asks the site's public API and reads its public pages. E-mail addresses are
+ * never copied, also not out of descriptions. Phone numbers are only with
+ * `"withPhoneNumbers": true` in the plan, and only those behind an open WhatsApp
+ * link. Ask the people first.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';

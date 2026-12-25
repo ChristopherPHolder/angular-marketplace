@@ -62,15 +62,15 @@ export class SellerCardLetterForm {
   readonly privacyAt = input('');
 
   protected readonly questions = computed((): FormSchema => {
-    const readMore = this.privacyAt();
+    const path = this.privacyAt();
     const accepts: FieldSchema = {
       name: 'accepts',
       label: 'I accept the privacy policy',
       type: 'yes-no',
       required: true,
-      readMore,
+      readMore: { path, label: 'I accept the [privacy policy]' },
     };
-    return { fields: readMore ? [...QUESTIONS, accepts] : QUESTIONS };
+    return { fields: path ? [...QUESTIONS, accepts] : QUESTIONS };
   });
   protected readonly isSent = signal(false);
   protected readonly work = new Attempt();

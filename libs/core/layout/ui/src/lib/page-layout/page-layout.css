@@ -61,6 +61,14 @@ core-page-layout
     ) {
     display: none !important;
   }
+
+  /* One that disappeared doesn't stand between its neighbours either. */
+  core-page-layout
+    core-section:has(> core-section-frame)
+    + core-section.core-only-desktop
+    + core-section:has(> core-section-frame) {
+    margin-top: 0;
+  }
 }
 
 @media (width >= 48rem) {
@@ -74,6 +82,13 @@ core-page-layout
       :has(> :not(core-section.core-only-phone))
     ) {
     display: none !important;
+  }
+
+  core-page-layout
+    core-section:has(> core-section-frame)
+    + core-section.core-only-phone
+    + core-section:has(> core-section-frame) {
+    margin-top: 0;
   }
 }
 

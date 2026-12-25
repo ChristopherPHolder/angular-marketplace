@@ -277,7 +277,7 @@ Getting in has a few choices as well, in `rules` below `account/access`:
 ```
 
 - `rememberDays` adds "Remember me" to the sign-in form. Ticked, somebody stays signed in that long. Otherwise it ends with the browser, or after the usual time. The server decides, whatever a browser asks for.
-- `termsAt` is the page behind "I agree to the terms".
+- `termsAt` is the page behind "I agree to the terms". A text of your own says in brackets what to click on: `"I agree to the [terms]": "I accept all [rules]"`.
 - `asksForNews` adds a box for news by e-mail. The answer goes to the person's own notification settings, where they can take it back. Nobody gets any without it.
 
 Every process pays through the same checkout, which is told what is being paid for. A market without a bag can still take a deposit or settle an auction.

@@ -62,6 +62,7 @@ export const listing: Words = {
   'High price': 'Hoher Preis',
   'How good is this price?': 'Wie gut ist dieser Preis?',
   'How we compare': 'Wie wir vergleichen',
+  'I accept the [privacy policy]': 'Ich akzeptiere die [Datenschutzerklärung]',
   'I accept the privacy policy': 'Ich akzeptiere die Datenschutzerklärung',
   Inspected: 'Geprüft',
   'Key facts': 'Das Wichtigste',

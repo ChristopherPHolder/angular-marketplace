@@ -207,7 +207,7 @@ describe(SellerCardWidget, () => {
     await screen.findByText('Some answers need another look');
     expect(api.writes).toEqual([]);
     expect(
-      screen.getByRole('link', { name: 'Read it first' }).getAttribute('href'),
+      screen.getByRole('link', { name: 'privacy policy' }).getAttribute('href'),
     ).toBe('/wheels/help/privacy');
 
     await fillInForm({ 'I accept the privacy policy': true });

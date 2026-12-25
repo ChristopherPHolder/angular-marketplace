@@ -155,6 +155,22 @@ describe(MadeUpPeople, () => {
     expect(await all('offer')).toHaveLength(2);
   });
 
+  it('leaves a market with real people in it alone', async () => {
+    const { people, say, offer, all, pass } = await setup(
+      { saleMode: 'offers', status: 'live' },
+      { isSellerHere: true, hasRealPeople: true },
+    );
+
+    people.seen('sneakers', 'demo:1');
+    await say('Is it still available?');
+    await offer(100);
+    await pass(1200);
+
+    expect(await all('conversation')).toHaveLength(1);
+    expect((await talk(all)).messages).toHaveLength(1);
+    expect(await all('offer')).toMatchObject([{ status: 'open' }]);
+  });
+
   const talk = async (all: (kind: string) => Promise<readonly Item[]>) =>
     (await all('conversation'))[0] as unknown as Conversation;
 
@@ -162,6 +178,7 @@ describe(MadeUpPeople, () => {
     listing: Partial<Listing> = {},
     {
       isSellerHere = false,
+      hasRealPeople = false,
       sellerAddress = undefined as string | undefined,
     } = {},
   ) {
@@ -224,6 +241,7 @@ describe(MadeUpPeople, () => {
         throw error;
       },
       played: [VISITOR, SELLER],
+      staysOutOf: () => hasRealPeople,
       random: () => 0.5,
     });
     onTestFinished(people.start());

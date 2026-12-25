@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What only `account` says, in Spanish. */
 export const account: Words = {
+  'I agree to the [terms]': 'Acepto las [condiciones]',
   '5 off your next order': '5 menos en tu próximo pedido',
   'A break': 'Una pausa',
   'A button': 'Un botón',

@@ -664,7 +664,6 @@ export const shared: Words = {
   'Name of the test': 'Name des Tests',
   'Not for companies': 'Nicht für Firmen',
   'Only who may do this': 'Nur wer das darf',
-  'Read it first': 'Erst lesen',
   'Signed-in people only': 'Nur wer angemeldet ist',
   'Such as listing.publish': 'Zum Beispiel listing.publish',
   'Those who see it as before': 'Wer es wie bisher sieht',

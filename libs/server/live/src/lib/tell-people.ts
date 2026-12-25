@@ -122,8 +122,9 @@ export async function tellPeople(
 ): Promise<void> {
   const { data } = market;
   const tell = async (personId: unknown, told: Told | undefined) => {
+    // A guest has no id. They hear by email, from whoever answers.
+    if (!told || typeof personId !== 'string' || !personId) return;
     // Nobody needs to hear what they did themselves.
-    if (!told || typeof personId !== 'string') return;
     if (personId === visitor.user?.id) return;
     const { action, ...said } = told;
     const about = { about: item.id };

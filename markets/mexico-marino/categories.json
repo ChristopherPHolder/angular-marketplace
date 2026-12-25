@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo:1",
+    "name": "Venta embarcaciones",
+    "type": "boat"
+  },
+  {
+    "id": "demo:2",
+    "name": "Lancha",
+    "type": "boat",
+    "parentId": "demo:1"
+  },
+  {
+    "id": "demo:3",
+    "name": "Yate",
+    "type": "boat",
+    "parentId": "demo:1"
+  },
+  {
+    "id": "demo:4",
+    "name": "Velero",
+    "type": "boat",
+    "parentId": "demo:1"
+  },
+  {
+    "id": "demo:5",
+    "name": "Moto Acuatica",
+    "type": "boat",
+    "parentId": "demo:1"
+  },
+  {
+    "id": "demo:6",
+    "name": "Menores",
+    "type": "boat",
+    "parentId": "demo:1"
+  },
+  {
+    "id": "demo:11",
+    "name": "Motores",
+    "type": "engine"
+  },
+  {
+    "id": "demo:21",
+    "name": "Artículos marinos",
+    "type": "accessory"
+  }
+]

@@ -23,7 +23,7 @@ A part with `origin:generated` in its `README.md` has code written by the genera
 - Selectors start with the library's prefix: `ds-button`, `core-widget-host`, `listing-gallery`.
 - Between 50 and 600 lines per part, tests included. No filler: every line does something a real app needs.
 - Never import another library through a relative path.
-- Made-up names and data only. Nothing from a real person, client or listing.
+- Made-up names and data only. Nothing from a real person, client or listing. The one exception is `markets/mexico-marino`, a copy of a site whose owner is a friend of this project. Its texts, photos and logos belong to that site and its sellers, not to this repository.
 
 ## Colors, sizes and movement
 

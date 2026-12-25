@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { toNumber, toText, unwrap, withoutContacts } from './words.mjs';
+import {
+  openNumberIn,
+  toNumber,
+  toText,
+  unwrap,
+  withoutContacts,
+} from './words.mjs';
 
 test('leaves out how to reach somebody', () => {
   assert.equal(
@@ -13,6 +19,17 @@ test('leaves out how to reach somebody', () => {
     ),
     'Escribe a o',
   );
+});
+
+test('knows only the number that everybody can see', () => {
+  const open = '<a href="https://wa.me/529991234567?text=Hola">WhatsApp</a>';
+
+  assert.equal(openNumberIn(open), '+529991234567');
+  assert.equal(
+    openNumberIn('<a href="https://wa.me/52">WhatsApp</a>'),
+    undefined,
+  );
+  assert.equal(openNumberIn('<lst-phone :user-id="91">'), undefined);
 });
 
 test('keeps prices, years and sizes', () => {

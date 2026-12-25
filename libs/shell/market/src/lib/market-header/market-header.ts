@@ -57,21 +57,20 @@ export class MarketHeader {
   );
 
   private readonly injector = inject(Injector);
-  private readonly field = viewChild.required(SearchField);
-  private readonly opener =
-    viewChild.required<ElementRef<HTMLElement>>('opener');
+  private readonly field = viewChild(SearchField);
+  private readonly opener = viewChild<ElementRef<HTMLElement>>('opener');
   /** Where the field has no place of its own, it opens over the header. */
   protected readonly isSearching = signal(false);
 
   protected openSearch(): void {
     this.isSearching.set(true);
-    afterNextRender(() => this.field().focus(), { injector: this.injector });
+    afterNextRender(() => this.field()?.focus(), { injector: this.injector });
   }
 
   protected closeSearch(): void {
     if (!this.isSearching()) return;
     this.isSearching.set(false);
-    afterNextRender(() => this.opener().nativeElement.focus(), {
+    afterNextRender(() => this.opener()?.nativeElement.focus(), {
       injector: this.injector,
     });
   }

@@ -103,7 +103,7 @@ describe(RegisterPage, () => {
   it('leads to the terms before somebody agrees to them', async () => {
     openPage({ rules: { 'account/access': { termsAt: 'help/terms' } } });
 
-    const link = await screen.findByRole('link', { name: 'Read it first' });
+    const link = await screen.findByRole('link', { name: 'terms' });
     await expect
       .poll(() => link.getAttribute('href'))
       .toBe('/wheels/help/terms');

@@ -1,0 +1,2212 @@
+{
+  "market": "mexico-marino",
+  "name": "México Marino",
+  "description": "Compra y venta de embarcaciones, motores y artículos marinos en México.",
+  "language": "es-MX",
+  "currency": "MXN",
+  "preset": "dense marketplace",
+  "like": "harbour-lane",
+  "seeds": {
+    "listings": "./mexico-marino/listings.json",
+    "sellers": "./mexico-marino/sellers.json",
+    "categories": "./mexico-marino/categories.json",
+    "guides": "./mexico-marino/guides.json",
+    "comments": "./mexico-marino/comments.json",
+    "users": "./mexico-marino/people.json",
+    "articles": "./mexico-marino/pages.json",
+    "towns": "./mexico-marino/towns.json"
+  },
+  "configuration": {
+    "theme": {
+      "color-primary": "#003eaa",
+      "color-on-primary": "#ffffff",
+      "color-button": "#ffd200",
+      "color-on-button": "#122562",
+      "color-strong": "#122562",
+      "color-on-strong": "#ffffff",
+      "color-tint": "#d5e3ee",
+      "color-background": "#ffffff",
+      "color-surface": "#fdfdfe",
+      "color-text": "#122562",
+      "color-heading": "#333333",
+      "heading-tracking": "-0.04em",
+      "color-text-muted": "#5b6275",
+      "color-border": "#dfe7f1",
+      "color-focus": "#b07a00",
+      "radius": "6px",
+      "shadow": "0 2px 8px rgb(18 37 98 / 8%)",
+      "font-body": "\"Lexend Deca\", \"Segoe UI\", system-ui, sans-serif",
+      "font-heading": "\"Lexend Deca\", \"Segoe UI\", system-ui, sans-serif"
+    },
+    "identity": {
+      "logo": "/market-files/mexico-marino/logo.svg",
+      "phone": "+52 992973864",
+      "place": "Online",
+      "email": "contacto.mexicomarino@gmail.com",
+      "profiles": [
+        {
+          "label": "Facebook",
+          "address": "https://www.facebook.com/mexicomarinomx",
+          "icon": "facebook"
+        },
+        {
+          "label": "Instagram",
+          "address": "https://www.instagram.com/mexicomarino",
+          "icon": "instagram"
+        }
+      ],
+      "header": {
+        "search": false,
+        "profiles": true,
+        "signUp": true,
+        "action": {
+          "label": "¡Anunciate!",
+          "path": "selling/editor"
+        }
+      },
+      "footer": {
+        "text": "¡Siguenos en nuestras redes!",
+        "columns": [
+          {
+            "title": "Paginas Frequentes",
+            "links": [
+              {
+                "label": "Términos y Condiciones | Aviso de Privacidad",
+                "path": "content/pages/page/terminos-aviso"
+              },
+              {
+                "label": "Panel",
+                "path": "selling/overview"
+              },
+              {
+                "label": "Login y Registro",
+                "path": "account/access"
+              }
+            ]
+          },
+          {
+            "title": "Categorias",
+            "links": [
+              {
+                "label": "Lancha",
+                "path": "search/results?f.type=boat&f.kind=Lancha"
+              },
+              {
+                "label": "Velero",
+                "path": "search/results?f.type=boat&f.kind=Velero"
+              },
+              {
+                "label": "Moto Acuatica",
+                "path": "search/results?f.type=boat&f.kind=Moto%20Acuatica"
+              },
+              {
+                "label": "Yate",
+                "path": "search/results?f.type=boat&f.kind=Yate"
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "widget": "blocks/listings/listing-grid",
+            "design": "small-rows",
+            "options": {
+              "title": "Newest Listings",
+              "show": "newest",
+              "count": 4
+            }
+          }
+        ]
+      },
+      "entrance": {
+        "picture": "/market-files/mexico-marino/hero.jpg",
+        "tabs": true
+      },
+      "languages": ["es-MX"],
+      "fonts": [
+        {
+          "family": "Lexend Deca",
+          "file": "/market-files/mexico-marino/fonts/lexend-deca.woff2",
+          "weights": "100 900"
+        },
+        {
+          "family": "Red Hat Display",
+          "file": "/market-files/mexico-marino/fonts/red-hat-display.woff2",
+          "weights": "300 900"
+        }
+      ]
+    },
+    "rules": {
+      "account/access": {
+        "rememberDays": 14,
+        "termsAt": "content/pages/page/terminos-aviso",
+        "asksForNews": true
+      }
+    },
+    "search": {
+      "ranking": {
+        "sponsored": 1,
+        "newListings": 1
+      },
+      "findsSold": true
+    },
+    "texts": {
+      "Brokers": "Brokers",
+      "Sign in as one of these. Everything here is made up.": "Entra como una de estas personas de prueba.",
+      "A demo market. Everything in it is made up.": "El mercado náutico de México: embarcaciones, motores y artículos marinos.",
+      "Price on request": "Solicitar Precio",
+      "Featured": "Destacado",
+      "Sold": "Vendido",
+      "Sign in": "Log In",
+      "I agree to the terms": "Acepto todas las Políticas de privacidad",
+      "I agree to the [terms]": "Acepto todas las [Políticas de privacidad]",
+      "Create an account": "Regístrate",
+      "Best match": "Lo más relevante",
+      "Newest first": "Más nuevos",
+      "Oldest first": "Más antiguos",
+      "Cheapest first": "Precio (menor a mayor)",
+      "Most expensive first": "Precio (mayor a menor)",
+      "{count} results": "{count} Resultados",
+      "{from} to {to} of {total} results": "Mostrando {from} a {to} de {total} resultados",
+      "Results": "Resultados de Busqueda",
+      "What": "Tipo de Anuncio",
+      "Currency": "Tipo de divisa",
+      "Currency: {currency}": "Tipo de divisa: ({currency})",
+      "Where exactly: {place}": "Ubicacion detallada: {place}",
+      "Contact": "Contactar",
+      "See everything": "Ver todos",
+      "Member for {time}": "Miembro hace: {time}",
+      "Private": "Particular",
+      "Professional": "Empresarial",
+      "Seen {count} times": "{count} Vistas",
+      "Contact on WhatsApp": "Contactar por WhatsApp",
+      "Email": "E-mail"
+    },
+    "modules": [
+      "blocks/*",
+      "discovery/categories",
+      "account/addresses",
+      "discovery/recommendations",
+      "discovery/guides",
+      "discovery/saved",
+      "discovery/compare",
+      "communication/messages",
+      "communication/abuse-reports",
+      "company-site/contact",
+      "advertising/boosts",
+      "selling/onboarding",
+      "selling/editor",
+      "selling/overview",
+      "insights/summary",
+      "studio/*",
+      "content/pages",
+      "content/media",
+      "operations/*"
+    ],
+    "selling": {
+      "asks": {
+        "quantity": false,
+        "versions": false,
+        "shipping": false
+      },
+      "shops": {
+        "review": false,
+        "withAccount": true
+      },
+      "ways": {
+        "fixed-price": {},
+        "contact": {}
+      },
+      "currencies": ["MXN", "USD", "EUR"],
+      "fees": []
+    },
+    "catalog": {
+      "boat": {
+        "label": "Venta embarcaciones",
+        "attributes": [
+          {
+            "name": "kind",
+            "label": "Categoria",
+            "type": "single-choice",
+            "options": ["Lancha", "Yate", "Velero", "Moto Acuatica", "Menores"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true,
+            "icon": "tag"
+          },
+          {
+            "name": "condition",
+            "label": "Condicion",
+            "type": "single-choice",
+            "options": ["Nuevo", "Usado"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "state",
+            "label": "Ubicación",
+            "type": "single-choice",
+            "options": [
+              "Aguascalientes",
+              "Todo Mexico",
+              "Baja California",
+              "Baja California Sur",
+              "Campeche",
+              "CDMX",
+              "Chiapas",
+              "Chihuahua",
+              "Choahuila",
+              "Colima",
+              "Durango",
+              "Edo. Mexico",
+              "Guanajuato",
+              "Guerrero",
+              "Hidalgo",
+              "Jalisco",
+              "Michoacan",
+              "Morelos",
+              "Nayarit",
+              "Nuevo Leon",
+              "Oaxaca",
+              "Puebla",
+              "Queretaro",
+              "Quintana Roo",
+              "San Luis Potosi",
+              "Sinaloa",
+              "Sonora",
+              "Tabasco",
+              "Tamaulipas",
+              "Veracruz",
+              "Yucatan",
+              "Zacatecas"
+            ],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "boat-type",
+            "label": "Tipo de Embarcacion",
+            "type": "single-choice",
+            "options": [
+              "Consola Central",
+              "Lancha Costera",
+              "Borda baja",
+              "Lancha de Bahia",
+              "Consola Lateral",
+              "Doble Consola",
+              "Walkaround",
+              "Velero Yawal",
+              "Ferry",
+              "Lancha con camarote",
+              "Velero Schooner",
+              "Barco de trabajo",
+              "Lancha de recreo",
+              "Velero Catamarán",
+              "Chalana",
+              "Lancha de trabajo",
+              "Velero Trimarán",
+              "Remolcador",
+              "Pontoon",
+              "Velero Deportivo",
+              "Draga",
+              "Yate de pesca deportiva",
+              "Velero de Recreo",
+              "Yate de recreo",
+              "Hobie Cat (16ft)",
+              "Jet ski",
+              "Yate multicasco",
+              "Hobie Wave (13ft)",
+              "Moto Acuatica Monoplaza",
+              "Yate de crucero",
+              "Hobie Getaway (17ft)",
+              "Moto Acuatica Biplaza",
+              "Yate deportivo",
+              "Laser",
+              "Moto Acuatica Triplaza",
+              "Deportiva",
+              "Yate de proa abierta",
+              "Kayak",
+              "Lancha catamaran",
+              "Mini yate",
+              "Windsurf",
+              "Inflable Dinghy",
+              "Yate catamaran",
+              "Padel board",
+              "Cayuco/ Panga",
+              "Velero Sloop",
+              "Canoa",
+              "Lancha/ Pesca",
+              "Velero Cutter",
+              "Kitesurf",
+              "Casco sin motor",
+              "Velero Ketch",
+              "Bote de remos",
+              "Otro"
+            ],
+            "filter": "menu"
+          },
+          {
+            "name": "make",
+            "label": "Marca Embarcacion",
+            "type": "single-choice",
+            "options": [
+              "Absolute",
+              "Aicon",
+              "Airon Marine",
+              "Albemarle",
+              "Albury Brothers",
+              "Alen",
+              "Alia",
+              "Alumacraft",
+              "Angler",
+              "Apreamare",
+              "Aquanaut",
+              "Aquila",
+              "Arcadia",
+              "Argos",
+              "Arksen",
+              "ArrowCat",
+              "Atlantis",
+              "Avalon Pontoon",
+              "Axis Wake Research",
+              "Axopar",
+              "Azimut",
+              "Back Cove",
+              "Bavaria",
+              "Bayliner",
+              "Beelitz",
+              "Belassi",
+              "Belzona",
+              "Beneteau",
+              "Bering",
+              "Bertram",
+              "Bluegame",
+              "Bluewater",
+              "Boesch",
+              "Boston Whaler",
+              "Brava",
+              "Brig Inflatables",
+              "C-Yacht",
+              "Cantiere delle Marche",
+              "Cantieri Estensi",
+              "Cape Horn",
+              "Capelli",
+              "Carver",
+              "Catalina",
+              "Catamaran",
+              "Catamaran artesanal",
+              "Catamaran sin marca",
+              "Cayuco",
+              "Centurion",
+              "Chaparral",
+              "Chesapeake Light Craft",
+              "Chris-Craft",
+              "Cigarette",
+              "Coastal Craft",
+              "Cobalt",
+              "Cobia",
+              "Comitti",
+              "Contender",
+              "Cooperyacht",
+              "Cranchi",
+              "Crest Pontoon",
+              "Crestliner",
+              "Dahm",
+              "De Antonio",
+              "Dehler",
+              "Delphia",
+              "Delta",
+              "Dickey",
+              "Duffy",
+              "Dufour",
+              "Dynamiq",
+              "Eagle",
+              "Eastern",
+              "EdgeWater",
+              "Eduardoño",
+              "Elan",
+              "Elandra",
+              "Elling",
+              "Emerald Pacific",
+              "Esse",
+              "Everglades",
+              "Evo",
+              "F&S",
+              "Fairline",
+              "Feadship",
+              "Ferretti",
+              "Fiart Mare",
+              "Fjord",
+              "Fleming",
+              "Formula",
+              "Fountain",
+              "Fountaine Pajot",
+              "Four Winns",
+              "Galeon",
+              "Ganz",
+              "Gillikin Custom",
+              "Glastron",
+              "Godfrey",
+              "Grady-White",
+              "Grand Banks",
+              "Grand Soleil",
+              "Grandezza",
+              "Granocean",
+              "Green",
+              "Greenline",
+              "Greenline Hybrid",
+              "Gulf Craft",
+              "H2X",
+              "Hallberg-Rassy",
+              "Hampton",
+              "Hanse",
+              "Hatteras",
+              "HCB",
+              "Heliotrope",
+              "Heritage",
+              "Highfield",
+              "Hinckley",
+              "Hobie",
+              "Holland Jachtbouw",
+              "Honda",
+              "Hunter Marine",
+              "Hurricane",
+              "Hydra-Sports",
+              "Hylas",
+              "IAG",
+              "Ice",
+              "Iceberg",
+              "Iguana",
+              "Imemsa",
+              "Inace",
+              "Incat Crowther",
+              "Integrity",
+              "Intrepid",
+              "Invictus",
+              "Invincible",
+              "Jarrett Bay",
+              "Jeanneau",
+              "JFA",
+              "Johnson",
+              "Jonmeri",
+              "Jupiter",
+              "Ka",
+              "Kadey-Krogen",
+              "Kasten",
+              "Kawasak",
+              "Kral",
+              "Krogen Express",
+              "Lagoon",
+              "Lancha",
+              "Lancha artesanal",
+              "Lancha sin marca",
+              "Larson",
+              "Lazzara",
+              "Leopard",
+              "Liberty",
+              "Limestone",
+              "Lomac",
+              "Long Bay",
+              "Lowe",
+              "Luhrs",
+              "Lund",
+              "Mag Bay",
+              "Mako",
+              "Malibu",
+              "Mangusta",
+              "Manitou",
+              "Mansory",
+              "Mares",
+              "Maritimo",
+              "Maritimo Offshore",
+              "Marlow",
+              "Marlow Explorer",
+              "MasterCraft",
+              "Matrix",
+              "McConaghy",
+              "Mimsa",
+              "MMM",
+              "Mochi",
+              "Monte Carlo",
+              "Monte Fino",
+              "Monterey",
+              "Morris",
+              "NauticStar",
+              "Nautilus",
+              "Nautique",
+              "Nautor's Swan",
+              "Neel",
+              "Nimbus",
+              "Nisi",
+              "Nord West",
+              "Ocean Alexander",
+              "Ocean Pro",
+              "Ocean Voyager",
+              "Oceanfast",
+              "Oceanic",
+              "Orkney",
+              "Otam",
+              "Outer Reef",
+              "Overblue",
+              "Oyster",
+              "Pama",
+              "Panga",
+              "Paragon",
+              "Pardo",
+              "Parker",
+              "Pearl",
+              "Pearson",
+              "Pirelli",
+              "Polar",
+              "Polar Kraft",
+              "Polaris",
+              "Poseidon",
+              "Prestige",
+              "Princess",
+              "Privilege",
+              "Pro-LIne",
+              "Pursuit",
+              "Q-West",
+              "Queen Long Marine",
+              "Questus",
+              "Quicksilver",
+              "R&R",
+              "Regal",
+              "Regulator",
+              "Rhea",
+              "Rinker",
+              "Riva",
+              "Riviera",
+              "Rivolta",
+              "Robalo",
+              "Rosborough",
+              "Rossiter",
+              "Roswell Marine",
+              "Sabre",
+              "Salona",
+              "Sanlorenzo",
+              "Sargo",
+              "Scarab",
+              "Scout",
+              "Sea Fox",
+              "Sea Hunt",
+              "Sea Ray",
+              "Sea Sport",
+              "Sea-Doo",
+              "SeaVee",
+              "Selene",
+              "Sessa",
+              "Silvertone",
+              "Sirena",
+              "Solaris",
+              "Southport",
+              "Spirit",
+              "Stamas",
+              "Starcraft",
+              "Sun Tracker",
+              "Sunfast",
+              "Sunreef",
+              "Sunseeker",
+              "Supra",
+              "Supreme",
+              "Sylvan",
+              "Ta Shing",
+              "Tahoe",
+              "Tayana",
+              "Technohull",
+              "Tiara",
+              "Tofinou",
+              "Tracker",
+              "Transworld",
+              "Triple M",
+              "Trophy",
+              "Uniesse",
+              "Uniflite",
+              "Unity",
+              "USMI Marine",
+              "Vandal",
+              "VanDutch",
+              "Velero artesanal",
+              "Velero sin marca",
+              "Viking",
+              "Wellcraft",
+              "Yamaha",
+              "Yate artesanal",
+              "Yate sin marca"
+            ],
+            "filter": "list"
+          },
+          {
+            "name": "model",
+            "label": "Modelo",
+            "type": "text"
+          },
+          {
+            "name": "year",
+            "label": "Año",
+            "type": "number",
+            "settings": {
+              "format": "year"
+            },
+            "filter": "range",
+            "required": true,
+            "icon": "calendar"
+          },
+          {
+            "name": "length",
+            "label": "Eslora",
+            "type": "measurement",
+            "unit": "ft",
+            "filter": "range",
+            "icon": "ruler"
+          },
+          {
+            "name": "fuel",
+            "label": "Combustible",
+            "type": "single-choice",
+            "options": ["Gasolina", "Diesel"],
+            "group": "Motor",
+            "icon": "fuel"
+          },
+          {
+            "name": "engine-make",
+            "label": "Marca de Motor",
+            "type": "text",
+            "group": "Motor"
+          },
+          {
+            "name": "engine-hours",
+            "label": "Horas",
+            "type": "measurement",
+            "unit": "h",
+            "group": "Motor"
+          },
+          {
+            "name": "power",
+            "label": "Caballos de Fuerza",
+            "type": "text",
+            "group": "Motor"
+          },
+          {
+            "name": "equipment",
+            "label": "Equipamiento",
+            "type": "multiple-choice",
+            "options": [
+              "Ancla y sistema de anclaje",
+              "Baño o instalaciones sanitarias",
+              "Bodega o espacio de almacenamiento",
+              "Equipamiento de pesca",
+              "Equipo de Audio",
+              "Equipo de primeros auxilios",
+              "Equipo de seguridad (salvavidas, extintores)",
+              "Flaps",
+              "GPS",
+              "Luces de navegación",
+              "Planta electrica",
+              "Sistema de Audio, Bluetooth",
+              "Sistema de Navegacion",
+              "Sistema de Radio",
+              "Sonda o equipo de sonar",
+              "Toldo o cubierta"
+            ],
+            "group": "Equipamiento"
+          },
+          {
+            "name": "offer",
+            "label": "Tipo de anuncio",
+            "type": "single-choice",
+            "options": ["En venta", "Vendido"],
+            "onPicture": true
+          },
+          {
+            "name": "place",
+            "label": "Ubicacion detallada",
+            "type": "text"
+          }
+        ]
+      },
+      "engine": {
+        "label": "Motores",
+        "attributes": [
+          {
+            "name": "engine-kind",
+            "label": "Categoria (Motor)",
+            "type": "single-choice",
+            "options": ["Fuera de Borda", "Dentro de Borda", "Otro"],
+            "filter": "menu",
+            "onCard": true
+          },
+          {
+            "name": "condition",
+            "label": "Condicion",
+            "type": "single-choice",
+            "options": ["Nuevo", "Usado"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "state",
+            "label": "Ubicación",
+            "type": "single-choice",
+            "options": [
+              "Aguascalientes",
+              "Todo Mexico",
+              "Baja California",
+              "Baja California Sur",
+              "Campeche",
+              "CDMX",
+              "Chiapas",
+              "Chihuahua",
+              "Choahuila",
+              "Colima",
+              "Durango",
+              "Edo. Mexico",
+              "Guanajuato",
+              "Guerrero",
+              "Hidalgo",
+              "Jalisco",
+              "Michoacan",
+              "Morelos",
+              "Nayarit",
+              "Nuevo Leon",
+              "Oaxaca",
+              "Puebla",
+              "Queretaro",
+              "Quintana Roo",
+              "San Luis Potosi",
+              "Sinaloa",
+              "Sonora",
+              "Tabasco",
+              "Tamaulipas",
+              "Veracruz",
+              "Yucatan",
+              "Zacatecas"
+            ],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "make",
+            "label": "Marca (Motor)",
+            "type": "single-choice",
+            "options": ["Mercury"],
+            "filter": "list"
+          },
+          {
+            "name": "model",
+            "label": "Modelo (Motor)",
+            "type": "text"
+          },
+          {
+            "name": "engine-type",
+            "label": "Tipo (Motor)",
+            "type": "single-choice",
+            "options": [
+              "2 Tiempos",
+              "4 Tiempos",
+              "Diesel",
+              "Eléctrico",
+              "Otros"
+            ],
+            "filter": "menu"
+          },
+          {
+            "name": "year",
+            "label": "Año",
+            "type": "number",
+            "settings": {
+              "format": "year"
+            },
+            "filter": "range",
+            "icon": "calendar"
+          },
+          {
+            "name": "power",
+            "label": "Potencia",
+            "type": "measurement",
+            "unit": "hp",
+            "filter": "range"
+          },
+          {
+            "name": "engine-hours",
+            "label": "Horas",
+            "type": "measurement",
+            "unit": "h",
+            "filter": "range"
+          },
+          {
+            "name": "offer",
+            "label": "Tipo de anuncio",
+            "type": "single-choice",
+            "options": ["En venta", "Vendido"],
+            "onPicture": true
+          },
+          {
+            "name": "place",
+            "label": "Ubicacion detallada",
+            "type": "text"
+          }
+        ]
+      },
+      "accessory": {
+        "label": "Articulos Marinos",
+        "attributes": [
+          {
+            "name": "goods",
+            "label": "Categoria (Articulos Marinos)",
+            "type": "single-choice",
+            "options": [
+              "Anzuelos Comerciales",
+              "Lentes y Accesorios",
+              "Playeras, Camisas y Blusas",
+              "Trajes de Baño",
+              "Vasos, Hieleras y Porta Vasos",
+              "Sudaderas",
+              "Vestidos",
+              "Varios Life Style",
+              "Ganchos y Bicheros",
+              "Shorts y Bermudas",
+              "Cañas y Combos",
+              "Carretes",
+              "Señuelos",
+              "Anzuelos Deportivos",
+              "Jamos y Atarrayas",
+              "Redes",
+              "Hilos y lineas",
+              "Electrónica/​GPS/​Navegación",
+              "Gorras y Viseras",
+              "Guantes",
+              "Cuchillos y navajas",
+              "Bolsos, maletas y cajas",
+              "Buceo",
+              "Aletas",
+              "Arpones",
+              "Electricidad",
+              "Refacciones",
+              "Cubierta",
+              "Bombas/​Tubos/​Inodoros",
+              "Fondeo/Amarre",
+              "Cabuyeria",
+              "Sistema de sonido",
+              "Equipamiento"
+            ],
+            "filter": "menu",
+            "onCard": true
+          },
+          {
+            "name": "condition",
+            "label": "Condicion",
+            "type": "single-choice",
+            "options": ["Nuevo", "Usado"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "state",
+            "label": "Ubicación",
+            "type": "single-choice",
+            "options": [
+              "Aguascalientes",
+              "Todo Mexico",
+              "Baja California",
+              "Baja California Sur",
+              "Campeche",
+              "CDMX",
+              "Chiapas",
+              "Chihuahua",
+              "Choahuila",
+              "Colima",
+              "Durango",
+              "Edo. Mexico",
+              "Guanajuato",
+              "Guerrero",
+              "Hidalgo",
+              "Jalisco",
+              "Michoacan",
+              "Morelos",
+              "Nayarit",
+              "Nuevo Leon",
+              "Oaxaca",
+              "Puebla",
+              "Queretaro",
+              "Quintana Roo",
+              "San Luis Potosi",
+              "Sinaloa",
+              "Sonora",
+              "Tabasco",
+              "Tamaulipas",
+              "Veracruz",
+              "Yucatan",
+              "Zacatecas"
+            ],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "offer",
+            "label": "Tipo de anuncio",
+            "type": "single-choice",
+            "options": ["En venta", "Vendido"],
+            "onPicture": true
+          },
+          {
+            "name": "place",
+            "label": "Ubicacion detallada",
+            "type": "text"
+          }
+        ]
+      }
+    },
+    "navigation": [
+      {
+        "label": "Buscar",
+        "path": "search/results?f.type=boat",
+        "children": [
+          {
+            "label": "Embarcaciones en venta",
+            "path": "search/results?f.type=boat"
+          },
+          {
+            "label": "Lanchas",
+            "path": "search/results?f.type=boat&f.kind=Lancha"
+          },
+          {
+            "label": "Yates",
+            "path": "search/results?f.type=boat&f.kind=Yate"
+          },
+          {
+            "label": "Motos Acuaticas",
+            "path": "search/results?f.type=boat&f.kind=Moto%20Acuatica"
+          },
+          {
+            "label": "Veleros",
+            "path": "search/results?f.type=boat&f.kind=Velero"
+          },
+          {
+            "label": "Motores",
+            "path": "search/results?f.type=engine"
+          }
+        ]
+      },
+      {
+        "label": "Brokers y Distribuidores",
+        "path": "listing/sellers/seller-directory"
+      },
+      {
+        "label": "Articulos Marinos",
+        "path": "search/results?f.type=accessory"
+      },
+      {
+        "label": "Blog",
+        "path": "discovery/guides",
+        "module": "discovery/guides"
+      }
+    ],
+    "pages": {
+      "account/access/sign-in": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide"
+        },
+        "slots": {}
+      },
+      "account/access/register": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide"
+        },
+        "slots": {}
+      },
+      "account/access/reset-password": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide"
+        },
+        "slots": {}
+      },
+      "account/access/sign-in-with-a-code": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide"
+        },
+        "slots": {}
+      },
+      "discovery/landing/landing": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["hero", "main", "extra"],
+        "slots": {
+          "extra": [],
+          "hero": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/heroes/search-hero",
+                  "design": "with-picture",
+                  "options": {
+                    "title": "Embarcaciones en venta en México",
+                    "tab": "Venta embarcaciones",
+                    "picture": "/market-files/mexico-marino/hero-small.jpg",
+                    "asks": ["make", "boat-type", "state"],
+                    "placeholder": "",
+                    "linksTitle": "En venta:",
+                    "links": [
+                      {
+                        "label": "Lancha",
+                        "link": "search/results?f.type=boat&f.kind=Lancha"
+                      },
+                      {
+                        "label": "Yate",
+                        "link": "search/results?f.type=boat&f.kind=Yate"
+                      },
+                      {
+                        "label": "Velero",
+                        "link": "search/results?f.type=boat&f.kind=Velero"
+                      },
+                      {
+                        "label": "Moto Acuatica",
+                        "link": "search/results?f.type=boat&f.kind=Moto%20Acuatica"
+                      },
+                      {
+                        "label": "Menores",
+                        "link": "search/results?f.type=boat&f.kind=Menores"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": [
+                      {
+                        "label": "¡Anuncia tu embarcacion Sin Costo!",
+                        "link": "selling/editor",
+                        "icon": "plus"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "tinted",
+                "space": "none"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/media/image-block",
+                  "options": {
+                    "pictures": [
+                      {
+                        "address": "/market-files/mexico-marino/anuncia-aqui.png",
+                        "shows": "Anuncia aquí tu banner",
+                        "width": 420,
+                        "height": 100
+                      }
+                    ],
+                    "link": "company-site/contact"
+                  },
+                  "only": "phone"
+                }
+              ]
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "advertising/boosts/sponsored-listings",
+                  "design": "in-a-grid",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "order": "by-chance",
+                    "card": "with-chips"
+                  }
+                }
+              ],
+              "look": {
+                "ground": "soft",
+                "space": "much",
+                "badge": "Destacados",
+                "title": "Embarcaciones en venta que te pueden interesar",
+                "link": {
+                  "label": "Buscar Embarcacion",
+                  "path": "search/results?f.type=boat",
+                  "as": "button",
+                  "at": "end"
+                }
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/showcases/seller-grid",
+                  "design": "logos",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "link": "",
+                    "specialties": ["Broker", "Distribuidor"]
+                  }
+                }
+              ],
+              "look": {
+                "heading": "beside",
+                "badge": "Los Mejores Brokers y Distribuidores!",
+                "title": "Brokers y Distribuidores",
+                "text": "Nuestros Brokers te ayudaran a encontrar la embarcacion en venta ideal para ti!",
+                "link": {
+                  "label": "Ver Todo",
+                  "path": "listing/sellers/seller-directory",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            },
+            {
+              "arrange": "tabs",
+              "widgets": [
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "count": 10,
+                    "card": "with-chips"
+                  },
+                  "label": "Todo"
+                },
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "count": 10,
+                    "card": "with-chips",
+                    "category": "demo:2"
+                  },
+                  "label": "Lancha"
+                },
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "count": 10,
+                    "card": "with-chips",
+                    "category": "demo:3"
+                  },
+                  "label": "Yate"
+                },
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "count": 10,
+                    "card": "with-chips",
+                    "category": "demo:11"
+                  },
+                  "label": "Motores"
+                },
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "count": 10,
+                    "card": "with-chips",
+                    "category": "demo:4"
+                  },
+                  "label": "Velero"
+                }
+              ],
+              "options": {
+                "look": "filled"
+              },
+              "look": {
+                "ground": "soft",
+                "heading": "beside-tabs",
+                "badge": "Publicaciones recien agregadas",
+                "title": "Lo más reciente",
+                "link": {
+                  "label": "Ver todo",
+                  "path": "search/results?sort=-publishedAt",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            },
+            {
+              "arrange": "tabs",
+              "widgets": [
+                {
+                  "widget": "blocks/listings/listing-grid",
+                  "options": {
+                    "title": "",
+                    "link": "",
+                    "columns": 5,
+                    "show": "newest",
+                    "category": "demo:21",
+                    "count": 6,
+                    "card": "with-chips"
+                  },
+                  "label": "Articulos Marinos"
+                }
+              ],
+              "options": {
+                "look": "filled"
+              },
+              "look": {
+                "ground": "tinted",
+                "heading": "beside-tabs",
+                "badge": "Articulos",
+                "title": "Market Marino",
+                "link": {
+                  "label": "Ver todo",
+                  "path": "search/results?f.type=accessory",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": [
+                      {
+                        "label": "Contactar",
+                        "link": "company-site/contact"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "heading": "centred",
+                "space": "much",
+                "badge": "Contactanos",
+                "title": "Contactanos! Con gusto respondemos cualquier duda",
+                "mark": "Con gusto",
+                "text": "Todo lo que necesitas saber para tu nueva embarcacion!"
+              }
+            }
+          ]
+        }
+      },
+      "search/results/results": {
+        "template": "filters-beside",
+        "options": {
+          "filters": "along",
+          "top": "none"
+        },
+        "replaces": ["summary"],
+        "slots": {
+          "summary": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "search/results/search-trail",
+                  "options": {
+                    "results": "Resultados de Busqueda"
+                  }
+                }
+              ],
+              "look": {
+                "ground": "strong",
+                "space": "little"
+              }
+            }
+          ],
+          "filters": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "search/filters/filter-panel",
+                  "options": {
+                    "title": "",
+                    "counts": true,
+                    "asks": [
+                      "state",
+                      "kind",
+                      "engine-kind",
+                      "goods",
+                      "boat-type",
+                      "engine-type",
+                      "make",
+                      "condition",
+                      "currency",
+                      "price",
+                      "length",
+                      "power",
+                      "engine-hours",
+                      "year"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "search/results/sort-menu",
+                  "options": {
+                    "label": "Ver por:",
+                    "looks": true,
+                    "oldest": true,
+                    "count": "heading"
+                  }
+                },
+                {
+                  "widget": "search/filters/active-filters"
+                },
+                {
+                  "widget": "search/results/result-grid",
+                  "options": {
+                    "count": "below",
+                    "card": "with-chips"
+                  }
+                },
+                {
+                  "widget": "search/results/no-results"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "listing/details/listing-details": {
+        "template": "sticky-summary",
+        "options": {
+          "card": "none",
+          "aside": "above"
+        },
+        "replaces": ["summary", "media", "main", "side"],
+        "slots": {
+          "side": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/details/way-back",
+                  "options": {
+                    "attributes": [
+                      "kind",
+                      "make",
+                      "boat-type",
+                      "condition",
+                      "state"
+                    ],
+                    "share": ["facebook", "x"]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "soft",
+                "space": "little"
+              }
+            }
+          ],
+          "media": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/details/gallery",
+                  "design": "one-by-one",
+                  "options": {
+                    "ratio": "3 / 2"
+                  }
+                },
+                {
+                  "widget": "listing/details/listing-heading",
+                  "design": "in-a-band",
+                  "options": {
+                    "account": true,
+                    "views": true
+                  }
+                },
+                {
+                  "widget": "listing/details/price-box",
+                  "options": {
+                    "attributes": ["kind", "offer", "state"]
+                  }
+                }
+              ],
+              "options": {
+                "gap": "none"
+              }
+            }
+          ],
+          "summary": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/sellers/seller-card",
+                  "design": "contact-box",
+                  "options": {
+                    "contact": "phone-and-whatsapp",
+                    "letters": true,
+                    "privacyAt": "content/pages/page/terminos-aviso",
+                    "callingCode": "52",
+                    "greeting": "Hola, vi en México Marino tu publicación, me interesan más detalles de:"
+                  }
+                },
+                {
+                  "widget": "listing/details/quick-actions"
+                },
+                {
+                  "widget": "advertising/boosts/sponsored-listings",
+                  "design": "one-by-one",
+                  "options": {
+                    "title": "Destacados",
+                    "count": 6,
+                    "order": "by-chance"
+                  }
+                }
+              ]
+            }
+          ],
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/details/key-facts",
+                  "design": "chips",
+                  "options": {
+                    "title": "Caracteristicas",
+                    "attributes": [
+                      "year",
+                      "condition",
+                      "kind",
+                      "length",
+                      "fuel",
+                      "engine-make",
+                      "engine-hours",
+                      "power",
+                      "boat-type",
+                      "engine-kind",
+                      "engine-type",
+                      "goods"
+                    ],
+                    "labelled": [
+                      "condition",
+                      "engine-make",
+                      "engine-hours",
+                      "power"
+                    ]
+                  }
+                },
+                {
+                  "widget": "listing/details/description",
+                  "options": {
+                    "title": "Descripción",
+                    "lines": 0
+                  }
+                },
+                {
+                  "widget": "listing/details/specifications",
+                  "design": "checklist",
+                  "options": {
+                    "title": "Equipamiento",
+                    "attributes": ["equipment"]
+                  }
+                },
+                {
+                  "widget": "listing/details/documents",
+                  "options": {
+                    "title": "Adjuntos"
+                  }
+                }
+              ]
+            }
+          ],
+          "related": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/sellers/more-from-this-seller",
+                  "design": "grid",
+                  "options": {
+                    "title": "Publicaciones del usuario",
+                    "count": 6,
+                    "card": "with-chips"
+                  }
+                }
+              ]
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "discovery/recommendations/similar-listings",
+                  "design": "carousel",
+                  "options": {
+                    "title": "",
+                    "card": "with-chips"
+                  }
+                }
+              ],
+              "look": {
+                "heading": "beside-arrows",
+                "title": "También te puede interesar...",
+                "link": {
+                  "label": "Iniciar una nueva búsqueda",
+                  "path": "search/results?f.type=boat",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "discovery/guides/guide-index": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["hero", "main"],
+        "slots": {
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": []
+                  }
+                }
+              ],
+              "look": {
+                "ground": "strong",
+                "title": "Últimas noticias"
+              }
+            },
+            {
+              "arrange": "sidebar",
+              "widgets": [
+                {
+                  "widget": "discovery/guides/related-guides",
+                  "design": "magazine",
+                  "options": {
+                    "title": "",
+                    "count": 12,
+                    "order": "newest first",
+                    "found": true,
+                    "all": false,
+                    "whenEmpty": "say"
+                  }
+                },
+                {
+                  "widget": "discovery/guides/guide-finder",
+                  "options": {
+                    "title": "Categorías"
+                  },
+                  "label": "Buscar"
+                },
+                {
+                  "widget": "discovery/guides/related-guides",
+                  "design": "panel",
+                  "options": {
+                    "title": "Publicaciones populares",
+                    "count": 3,
+                    "all": false
+                  }
+                },
+                {
+                  "widget": "discovery/guides/guide-tags",
+                  "options": {
+                    "title": "Tag Cloud"
+                  },
+                  "label": "Tag Cloud"
+                }
+              ],
+              "options": {
+                "width": "wide",
+                "openOnPhone": true
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": [
+                      {
+                        "label": "Contactar",
+                        "link": "company-site/contact"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "heading": "centred",
+                "space": "much",
+                "badge": "Contactanos",
+                "title": "Contactanos! Con gusto respondemos cualquier duda",
+                "mark": "Con gusto",
+                "text": "Todo lo que necesitas saber para tu nueva embarcacion!"
+              }
+            }
+          ]
+        }
+      },
+      "company-site/contact/contact": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["hero", "main"],
+        "slots": {
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": []
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "space": "much",
+                "title": "Contactanos",
+                "mark": "Contactanos"
+              }
+            },
+            {
+              "arrange": "columns",
+              "widgets": [
+                {
+                  "widget": "blocks/text/rich-text",
+                  "options": {
+                    "title": "",
+                    "lines": [
+                      "## ¿Te gustaría anunciarte en México Marino?",
+                      "Contamos con espacios publicitarios en el banner principal del sitio, ideales para:",
+                      "- Marinas",
+                      "- Servicios náuticos",
+                      "- Brokers",
+                      "- Marcas y productos relacionados con el mar",
+                      "Aumenta tu visibilidad y llega a miles de usuarios interesados en el mundo náutico.",
+                      "Escríbenos a contacto.mexicomarino@gmail.com para conocer tarifas y disponibilidad."
+                    ]
+                  }
+                },
+                {
+                  "widget": "blocks/questionnaires/enquiry",
+                  "options": {
+                    "title": "Envía un mensaje",
+                    "text": "",
+                    "submit": "Enviar mensaje",
+                    "thanks": "Tu mensaje está en camino"
+                  }
+                }
+              ],
+              "look": {
+                "badge": "Banner publicitario",
+                "title": ""
+              }
+            }
+          ]
+        }
+      },
+      "listing/sellers/seller-profile": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["hero", "main", "extra"],
+        "slots": {
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": []
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero-small.jpg",
+                "space": "much"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "listing/sellers/seller-card",
+                  "design": "centred",
+                  "options": {
+                    "overlap": true
+                  }
+                }
+              ],
+              "look": {
+                "ground": "soft"
+              }
+            },
+            {
+              "arrange": "sidebar",
+              "widgets": [
+                {
+                  "widget": "listing/sellers/more-from-this-seller",
+                  "design": "grid",
+                  "options": {
+                    "title": "Publicaciones de Usuario",
+                    "count": 24,
+                    "counted": true,
+                    "whenEmpty": "say",
+                    "card": "with-chips"
+                  }
+                },
+                {
+                  "widget": "listing/sellers/seller-card",
+                  "design": "form",
+                  "options": {
+                    "privacyAt": "content/pages/page/terminos-aviso"
+                  },
+                  "label": "Contactar"
+                }
+              ],
+              "options": {
+                "side": "start",
+                "width": "wide",
+                "openOnPhone": true,
+                "sticky": false
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "advertising/boosts/sponsored-listings",
+                  "design": "carousel",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "order": "by-chance",
+                    "card": "with-chips"
+                  }
+                }
+              ],
+              "look": {
+                "heading": "beside-arrows",
+                "badge": "Destacados",
+                "title": "",
+                "link": {
+                  "label": "Ver todo",
+                  "path": "search/results?f.type=boat",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "discovery/guides/guide": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["hero", "main", "extra"],
+        "slots": {
+          "main": [
+            {
+              "arrange": "sidebar",
+              "widgets": [
+                {
+                  "widget": "discovery/guides/guide-article",
+                  "options": {
+                    "share": ["facebook", "x"],
+                    "summary": false
+                  }
+                },
+                {
+                  "widget": "discovery/guides/guide-comments"
+                },
+                {
+                  "widget": "discovery/guides/guide-finder",
+                  "options": {
+                    "title": "Categorías"
+                  },
+                  "label": "Buscar"
+                },
+                {
+                  "widget": "discovery/guides/related-guides",
+                  "design": "panel",
+                  "options": {
+                    "title": "Publicaciones populares",
+                    "count": 3,
+                    "all": false
+                  }
+                },
+                {
+                  "widget": "discovery/guides/guide-tags",
+                  "options": {
+                    "title": "Tag Cloud"
+                  },
+                  "label": "Tag Cloud"
+                }
+              ],
+              "options": {
+                "main": 2,
+                "width": "wide",
+                "openOnPhone": true,
+                "sticky": false
+              },
+              "look": {
+                "space": "little"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "discovery/guides/related-guides",
+                  "design": "carousel",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "order": "newest first",
+                    "all": false
+                  }
+                }
+              ],
+              "look": {
+                "heading": "beside-arrows",
+                "badge": "Leer más",
+                "title": "Publicaciones relacionadas"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": []
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "heading": "centred",
+                "badge": "Suscríbete",
+                "title": "Regístrate para recibir las últimas noticias",
+                "mark": "las últimas",
+                "text": "Todo lo que necesitas saber sobre lo que importa"
+              }
+            }
+          ]
+        }
+      },
+      "listing/sellers/seller-directory": {
+        "template": "landing/story",
+        "options": {
+          "rhythm": "none",
+          "width": "wide",
+          "extra": "plain"
+        },
+        "replaces": ["main"],
+        "slots": {
+          "main": [
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": []
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/brokers.jpg",
+                "space": "much",
+                "title": "Brokers y Distribuidores"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/showcases/seller-grid",
+                  "design": "logos",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "link": "",
+                    "columns": 5,
+                    "specialties": ["Distribuidor"]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "tinted",
+                "badge": "Destacados",
+                "title": "Distribuidores"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/showcases/seller-grid",
+                  "design": "logos",
+                  "options": {
+                    "title": "",
+                    "count": 8,
+                    "link": "",
+                    "columns": 5,
+                    "specialties": ["Broker"]
+                  }
+                }
+              ],
+              "look": {
+                "badge": "Destacados",
+                "title": "Brokers"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/calls-to-action/button-row",
+                  "design": "centred",
+                  "options": {
+                    "title": "",
+                    "text": "",
+                    "buttons": [
+                      {
+                        "label": "¡Registrate!",
+                        "link": "account/access/register"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "look": {
+                "ground": "picture",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "heading": "centred",
+                "badge": "Contactanos",
+                "title": "Contactanos y haste Broker/Distribuidor"
+              }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "advertising/boosts/sponsored-listings",
+                  "design": "carousel",
+                  "options": {
+                    "title": "",
+                    "count": 10,
+                    "whenEmpty": "hide",
+                    "card": "with-chips"
+                  }
+                }
+              ],
+              "look": {
+                "heading": "beside-arrows",
+                "title": "Publicaciones relacionadas",
+                "link": {
+                  "label": "Ver todo",
+                  "path": "search/results?f.type=boat",
+                  "as": "button",
+                  "at": "title"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "frameOptions": {
+      "header": "coloured",
+      "width": "full",
+      "navigation": "between",
+      "footer": "strong"
+    },
+    "addresses": {
+      "redirects": [
+        {
+          "from": "clasificados",
+          "to": "search/results"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta",
+          "to": "search/results?f.type=boat"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta/lancha",
+          "to": "search/results?f.type=boat&f.kind=Lancha"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta/yate",
+          "to": "search/results?f.type=boat&f.kind=Yate"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta/velero",
+          "to": "search/results?f.type=boat&f.kind=Velero"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta/moto-acuatica",
+          "to": "search/results?f.type=boat&f.kind=Moto%20Acuatica"
+        },
+        {
+          "from": "clasificados/embarcaciones-venta/menores",
+          "to": "search/results?f.type=boat&f.kind=Menores"
+        },
+        {
+          "from": "clasificados/motores",
+          "to": "search/results?f.type=engine"
+        },
+        {
+          "from": "clasificados/articulos-marinos",
+          "to": "search/results?f.type=accessory"
+        },
+        {
+          "from": "brokers",
+          "to": "listing/sellers/seller-directory"
+        },
+        {
+          "from": "blog",
+          "to": "discovery/guides"
+        },
+        {
+          "from": "terminos-aviso",
+          "to": "content/pages/page/terminos-aviso"
+        },
+        {
+          "from": "login-and-register",
+          "to": "account/access"
+        },
+        {
+          "from": "panel",
+          "to": "selling/overview"
+        },
+        {
+          "from": "panel/create",
+          "to": "selling/editor"
+        },
+        {
+          "from": "contacto-banner",
+          "to": "company-site/contact"
+        }
+      ]
+    },
+    "interactions": {
+      "opening-a-listing": "go-to-the-page",
+      "pointing-at-a-card": "show-buttons",
+      "loading-more": "pages"
+    },
+    "notifications": [
+      {
+        "topic": "search.new-match",
+        "show": "inbox"
+      },
+      {
+        "topic": "listing.price-dropped",
+        "show": "inbox"
+      }
+    ]
+  }
+}

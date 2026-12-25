@@ -52,7 +52,7 @@ describe(GuideCommentsWidget, () => {
   it('asks people to sign in first, and brings them back', async () => {
     mountGuideComments();
 
-    const link = await screen.findByRole('link', { name: 'Sign in' });
+    const link = await screen.findByRole('link', { name: 'signed in' });
     expect(link.getAttribute('href')).toBe('/wheels/sign-in?returnTo=%2F');
     expect(screen.queryByRole('textbox')).toBeNull();
   });

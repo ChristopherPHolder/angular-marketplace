@@ -17,13 +17,16 @@
         [attr.aria-invalid]="problem() ? true : null"
         [attr.aria-describedby]="describedBy()"
       />
-      {{ field().label | text }}
+      @if (field().readMore; as page) {
+        <core-linked-text
+          [newTab]="true"
+          [text]="page.label | text"
+          [link]="page.path"
+        />
+      } @else {
+        {{ field().label | text }}
+      }
     </label>
-    @if (field().readMore; as page) {
-      <a class="read" target="_blank" [coreMarketLink]="page">{{
-        'Read it first' | text
-      }}</a>
-    }
   } @else {
     <label class="name" [id]="id + '-label'" [attr.for]="isGroup() ? null : id">
       {{ field().label | text }}

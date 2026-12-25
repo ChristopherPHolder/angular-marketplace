@@ -61,6 +61,8 @@ A site that runs on WordPress with the Listivo theme can be copied into a folder
 npm run import-listivo -- markets/boats/import.json markets/boats
 ```
 
+Sellers get a number that nobody has. With `"withPhoneNumbers": true` in the plan they keep the one behind their WhatsApp button, if the site shows it to everybody. Ask them first: whoever tries the market can call them.
+
 It also writes `addresses.json`: where the site had each listing, seller and article. Whoever follows an old link ends up at the new page. For anything else, name it in `addresses.redirects` of the market file. An address without a market in it belongs to the market with that domain in `addresses.domains`, or to the only one the server has.
 
 ### What it starts with
@@ -86,7 +88,7 @@ A new market is filled with made-up listings, people, reviews and orders. `seeds
 | `"made-up"`               | Invented ones, about the listings and sellers the market really has |
 | `"empty"`                 | None                                                                |
 
-**What you don't name** is made up, as without `seeds`. As soon as one kind comes from a file, it is empty instead: nobody should find invented reviews next to real things. Seeds always come from the `demo` source, also where the market this one is like asks another system.
+**What you don't name** is made up, as without `seeds`. As soon as one kind comes from a file, it is empty instead: nobody should find invented reviews next to real things. Nor does anybody invented bid, buy or answer there, whatever `LIVELY` says. Seeds always come from the `demo` source, also where the market this one is like asks another system.
 
 - The names are those of the API: `listings`, `conversations`, `media-assets`. Any kind can come from a file.
 - Every record has an `id` like `demo:12` and all that its model in `libs/entities/<kind>/model` asks for. Names of other things, such as `sellerName`, follow from the ids and can be left out.
@@ -101,7 +103,7 @@ A new market is filled with made-up listings, people, reviews and orders. `seeds
 [`markets/north-pier.json`](../markets/north-pier.json) is a small market with seeds, to try and to copy from:
 
 ```sh
-MARKETS_DIR=markets MARKETS=north-pier node dist/apps/marketplace/server/server.mjs
+MARKETS_DIR=markets MARKETS=north-pier node dist/apps/marketplace/server/server.js
 ```
 
 Seeds are the first day. With `DATA_FILE`, what people changed since wins over them.

@@ -1,0 +1,810 @@
+[
+  {
+    "id": "town:la-paz-baja-california-sur",
+    "label": "La Paz, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 24.14,
+      "longitude": -110.31
+    }
+  },
+  {
+    "id": "town:cabo-san-lucas-baja-california-sur",
+    "label": "Cabo San Lucas, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 22.89,
+      "longitude": -109.92
+    }
+  },
+  {
+    "id": "town:san-jose-del-cabo-baja-california-sur",
+    "label": "San José del Cabo, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 23.06,
+      "longitude": -109.7
+    }
+  },
+  {
+    "id": "town:loreto-baja-california-sur",
+    "label": "Loreto, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 26.01,
+      "longitude": -111.35
+    }
+  },
+  {
+    "id": "town:ciudad-constitucion-baja-california-sur",
+    "label": "Ciudad Constitución, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 25.03,
+      "longitude": -111.66
+    }
+  },
+  {
+    "id": "town:santa-rosalia-baja-california-sur",
+    "label": "Santa Rosalía, Baja California Sur, MX",
+    "coordinates": {
+      "latitude": 27.34,
+      "longitude": -112.27
+    }
+  },
+  {
+    "id": "town:tijuana-baja-california",
+    "label": "Tijuana, Baja California, MX",
+    "coordinates": {
+      "latitude": 32.51,
+      "longitude": -117.04
+    }
+  },
+  {
+    "id": "town:ensenada-baja-california",
+    "label": "Ensenada, Baja California, MX",
+    "coordinates": {
+      "latitude": 31.87,
+      "longitude": -116.6
+    }
+  },
+  {
+    "id": "town:mexicali-baja-california",
+    "label": "Mexicali, Baja California, MX",
+    "coordinates": {
+      "latitude": 32.62,
+      "longitude": -115.45
+    }
+  },
+  {
+    "id": "town:rosarito-baja-california",
+    "label": "Rosarito, Baja California, MX",
+    "coordinates": {
+      "latitude": 32.34,
+      "longitude": -117.06
+    }
+  },
+  {
+    "id": "town:san-felipe-baja-california",
+    "label": "San Felipe, Baja California, MX",
+    "coordinates": {
+      "latitude": 31.02,
+      "longitude": -114.84
+    }
+  },
+  {
+    "id": "town:cancun-quintana-roo",
+    "label": "Cancún, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 21.16,
+      "longitude": -86.85
+    }
+  },
+  {
+    "id": "town:playa-del-carmen-quintana-roo",
+    "label": "Playa del Carmen, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 20.63,
+      "longitude": -87.08
+    }
+  },
+  {
+    "id": "town:puerto-morelos-quintana-roo",
+    "label": "Puerto Morelos, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 20.85,
+      "longitude": -86.88
+    }
+  },
+  {
+    "id": "town:cozumel-quintana-roo",
+    "label": "Cozumel, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 20.51,
+      "longitude": -86.95
+    }
+  },
+  {
+    "id": "town:isla-mujeres-quintana-roo",
+    "label": "Isla Mujeres, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 21.23,
+      "longitude": -86.73
+    }
+  },
+  {
+    "id": "town:tulum-quintana-roo",
+    "label": "Tulum, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 20.21,
+      "longitude": -87.47
+    }
+  },
+  {
+    "id": "town:bacalar-quintana-roo",
+    "label": "Bacalar, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 18.68,
+      "longitude": -88.39
+    }
+  },
+  {
+    "id": "town:chetumal-quintana-roo",
+    "label": "Chetumal, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 18.5,
+      "longitude": -88.3
+    }
+  },
+  {
+    "id": "town:holbox-quintana-roo",
+    "label": "Holbox, Quintana Roo, MX",
+    "coordinates": {
+      "latitude": 21.52,
+      "longitude": -87.38
+    }
+  },
+  {
+    "id": "town:merida-yucatan",
+    "label": "Mérida, Yucatán, MX",
+    "coordinates": {
+      "latitude": 20.97,
+      "longitude": -89.62
+    }
+  },
+  {
+    "id": "town:progreso-yucatan",
+    "label": "Progreso, Yucatán, MX",
+    "coordinates": {
+      "latitude": 21.28,
+      "longitude": -89.66
+    }
+  },
+  {
+    "id": "town:telchac-puerto-yucatan",
+    "label": "Telchac Puerto, Yucatán, MX",
+    "coordinates": {
+      "latitude": 21.34,
+      "longitude": -89.26
+    }
+  },
+  {
+    "id": "town:celestun-yucatan",
+    "label": "Celestún, Yucatán, MX",
+    "coordinates": {
+      "latitude": 20.86,
+      "longitude": -90.4
+    }
+  },
+  {
+    "id": "town:valladolid-yucatan",
+    "label": "Valladolid, Yucatán, MX",
+    "coordinates": {
+      "latitude": 20.69,
+      "longitude": -88.2
+    }
+  },
+  {
+    "id": "town:campeche-campeche",
+    "label": "Campeche, Campeche, MX",
+    "coordinates": {
+      "latitude": 19.85,
+      "longitude": -90.53
+    }
+  },
+  {
+    "id": "town:ciudad-del-carmen-campeche",
+    "label": "Ciudad del Carmen, Campeche, MX",
+    "coordinates": {
+      "latitude": 18.65,
+      "longitude": -91.81
+    }
+  },
+  {
+    "id": "town:champoton-campeche",
+    "label": "Champotón, Campeche, MX",
+    "coordinates": {
+      "latitude": 19.35,
+      "longitude": -90.72
+    }
+  },
+  {
+    "id": "town:villahermosa-tabasco",
+    "label": "Villahermosa, Tabasco, MX",
+    "coordinates": {
+      "latitude": 17.99,
+      "longitude": -92.93
+    }
+  },
+  {
+    "id": "town:paraiso-tabasco",
+    "label": "Paraíso, Tabasco, MX",
+    "coordinates": {
+      "latitude": 18.4,
+      "longitude": -93.21
+    }
+  },
+  {
+    "id": "town:veracruz-veracruz",
+    "label": "Veracruz, Veracruz, MX",
+    "coordinates": {
+      "latitude": 19.17,
+      "longitude": -96.13
+    }
+  },
+  {
+    "id": "town:boca-del-rio-veracruz",
+    "label": "Boca del Río, Veracruz, MX",
+    "coordinates": {
+      "latitude": 19.1,
+      "longitude": -96.11
+    }
+  },
+  {
+    "id": "town:coatzacoalcos-veracruz",
+    "label": "Coatzacoalcos, Veracruz, MX",
+    "coordinates": {
+      "latitude": 18.14,
+      "longitude": -94.43
+    }
+  },
+  {
+    "id": "town:tuxpan-veracruz",
+    "label": "Tuxpan, Veracruz, MX",
+    "coordinates": {
+      "latitude": 20.96,
+      "longitude": -97.4
+    }
+  },
+  {
+    "id": "town:alvarado-veracruz",
+    "label": "Alvarado, Veracruz, MX",
+    "coordinates": {
+      "latitude": 18.77,
+      "longitude": -95.76
+    }
+  },
+  {
+    "id": "town:xalapa-veracruz",
+    "label": "Xalapa, Veracruz, MX",
+    "coordinates": {
+      "latitude": 19.54,
+      "longitude": -96.91
+    }
+  },
+  {
+    "id": "town:tampico-tamaulipas",
+    "label": "Tampico, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 22.23,
+      "longitude": -97.86
+    }
+  },
+  {
+    "id": "town:ciudad-madero-tamaulipas",
+    "label": "Ciudad Madero, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 22.25,
+      "longitude": -97.84
+    }
+  },
+  {
+    "id": "town:reynosa-tamaulipas",
+    "label": "Reynosa, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 26.09,
+      "longitude": -98.28
+    }
+  },
+  {
+    "id": "town:matamoros-tamaulipas",
+    "label": "Matamoros, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 25.87,
+      "longitude": -97.5
+    }
+  },
+  {
+    "id": "town:nuevo-laredo-tamaulipas",
+    "label": "Nuevo Laredo, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 27.48,
+      "longitude": -99.52
+    }
+  },
+  {
+    "id": "town:ciudad-victoria-tamaulipas",
+    "label": "Ciudad Victoria, Tamaulipas, MX",
+    "coordinates": {
+      "latitude": 23.74,
+      "longitude": -99.14
+    }
+  },
+  {
+    "id": "town:acapulco-guerrero",
+    "label": "Acapulco, Guerrero, MX",
+    "coordinates": {
+      "latitude": 16.85,
+      "longitude": -99.88
+    }
+  },
+  {
+    "id": "town:ixtapa-zihuatanejo-guerrero",
+    "label": "Ixtapa Zihuatanejo, Guerrero, MX",
+    "coordinates": {
+      "latitude": 17.64,
+      "longitude": -101.55
+    }
+  },
+  {
+    "id": "town:chilpancingo-guerrero",
+    "label": "Chilpancingo, Guerrero, MX",
+    "coordinates": {
+      "latitude": 17.55,
+      "longitude": -99.5
+    }
+  },
+  {
+    "id": "town:puerto-vallarta-jalisco",
+    "label": "Puerto Vallarta, Jalisco, MX",
+    "coordinates": {
+      "latitude": 20.65,
+      "longitude": -105.23
+    }
+  },
+  {
+    "id": "town:guadalajara-jalisco",
+    "label": "Guadalajara, Jalisco, MX",
+    "coordinates": {
+      "latitude": 20.67,
+      "longitude": -103.35
+    }
+  },
+  {
+    "id": "town:zapopan-jalisco",
+    "label": "Zapopan, Jalisco, MX",
+    "coordinates": {
+      "latitude": 20.72,
+      "longitude": -103.39
+    }
+  },
+  {
+    "id": "town:chapala-jalisco",
+    "label": "Chapala, Jalisco, MX",
+    "coordinates": {
+      "latitude": 20.3,
+      "longitude": -103.19
+    }
+  },
+  {
+    "id": "town:barra-de-navidad-jalisco",
+    "label": "Barra de Navidad, Jalisco, MX",
+    "coordinates": {
+      "latitude": 19.2,
+      "longitude": -104.68
+    }
+  },
+  {
+    "id": "town:nuevo-vallarta-nayarit",
+    "label": "Nuevo Vallarta, Nayarit, MX",
+    "coordinates": {
+      "latitude": 20.7,
+      "longitude": -105.3
+    }
+  },
+  {
+    "id": "town:la-cruz-de-huanacaxtle-nayarit",
+    "label": "La Cruz de Huanacaxtle, Nayarit, MX",
+    "coordinates": {
+      "latitude": 20.75,
+      "longitude": -105.38
+    }
+  },
+  {
+    "id": "town:punta-mita-nayarit",
+    "label": "Punta Mita, Nayarit, MX",
+    "coordinates": {
+      "latitude": 20.77,
+      "longitude": -105.52
+    }
+  },
+  {
+    "id": "town:san-blas-nayarit",
+    "label": "San Blas, Nayarit, MX",
+    "coordinates": {
+      "latitude": 21.54,
+      "longitude": -105.28
+    }
+  },
+  {
+    "id": "town:tepic-nayarit",
+    "label": "Tepic, Nayarit, MX",
+    "coordinates": {
+      "latitude": 21.5,
+      "longitude": -104.89
+    }
+  },
+  {
+    "id": "town:mazatlan-sinaloa",
+    "label": "Mazatlán, Sinaloa, MX",
+    "coordinates": {
+      "latitude": 23.25,
+      "longitude": -106.41
+    }
+  },
+  {
+    "id": "town:culiacan-sinaloa",
+    "label": "Culiacán, Sinaloa, MX",
+    "coordinates": {
+      "latitude": 24.81,
+      "longitude": -107.39
+    }
+  },
+  {
+    "id": "town:los-mochis-sinaloa",
+    "label": "Los Mochis, Sinaloa, MX",
+    "coordinates": {
+      "latitude": 25.79,
+      "longitude": -108.99
+    }
+  },
+  {
+    "id": "town:topolobampo-sinaloa",
+    "label": "Topolobampo, Sinaloa, MX",
+    "coordinates": {
+      "latitude": 25.6,
+      "longitude": -109.05
+    }
+  },
+  {
+    "id": "town:guaymas-sonora",
+    "label": "Guaymas, Sonora, MX",
+    "coordinates": {
+      "latitude": 27.92,
+      "longitude": -110.9
+    }
+  },
+  {
+    "id": "town:san-carlos-sonora",
+    "label": "San Carlos, Sonora, MX",
+    "coordinates": {
+      "latitude": 27.96,
+      "longitude": -111.04
+    }
+  },
+  {
+    "id": "town:puerto-penasco-sonora",
+    "label": "Puerto Peñasco, Sonora, MX",
+    "coordinates": {
+      "latitude": 31.32,
+      "longitude": -113.54
+    }
+  },
+  {
+    "id": "town:hermosillo-sonora",
+    "label": "Hermosillo, Sonora, MX",
+    "coordinates": {
+      "latitude": 29.07,
+      "longitude": -110.96
+    }
+  },
+  {
+    "id": "town:ciudad-obregon-sonora",
+    "label": "Ciudad Obregón, Sonora, MX",
+    "coordinates": {
+      "latitude": 27.49,
+      "longitude": -109.94
+    }
+  },
+  {
+    "id": "town:manzanillo-colima",
+    "label": "Manzanillo, Colima, MX",
+    "coordinates": {
+      "latitude": 19.05,
+      "longitude": -104.32
+    }
+  },
+  {
+    "id": "town:colima-colima",
+    "label": "Colima, Colima, MX",
+    "coordinates": {
+      "latitude": 19.24,
+      "longitude": -103.72
+    }
+  },
+  {
+    "id": "town:lazaro-cardenas-michoacan",
+    "label": "Lázaro Cárdenas, Michoacán, MX",
+    "coordinates": {
+      "latitude": 17.96,
+      "longitude": -102.2
+    }
+  },
+  {
+    "id": "town:morelia-michoacan",
+    "label": "Morelia, Michoacán, MX",
+    "coordinates": {
+      "latitude": 19.7,
+      "longitude": -101.19
+    }
+  },
+  {
+    "id": "town:patzcuaro-michoacan",
+    "label": "Pátzcuaro, Michoacán, MX",
+    "coordinates": {
+      "latitude": 19.51,
+      "longitude": -101.61
+    }
+  },
+  {
+    "id": "town:huatulco-oaxaca",
+    "label": "Huatulco, Oaxaca, MX",
+    "coordinates": {
+      "latitude": 15.77,
+      "longitude": -96.13
+    }
+  },
+  {
+    "id": "town:puerto-escondido-oaxaca",
+    "label": "Puerto Escondido, Oaxaca, MX",
+    "coordinates": {
+      "latitude": 15.86,
+      "longitude": -97.07
+    }
+  },
+  {
+    "id": "town:salina-cruz-oaxaca",
+    "label": "Salina Cruz, Oaxaca, MX",
+    "coordinates": {
+      "latitude": 16.18,
+      "longitude": -95.2
+    }
+  },
+  {
+    "id": "town:oaxaca-oaxaca",
+    "label": "Oaxaca, Oaxaca, MX",
+    "coordinates": {
+      "latitude": 17.07,
+      "longitude": -96.72
+    }
+  },
+  {
+    "id": "town:tuxtla-gutierrez-chiapas",
+    "label": "Tuxtla Gutiérrez, Chiapas, MX",
+    "coordinates": {
+      "latitude": 16.75,
+      "longitude": -93.12
+    }
+  },
+  {
+    "id": "town:tapachula-chiapas",
+    "label": "Tapachula, Chiapas, MX",
+    "coordinates": {
+      "latitude": 14.9,
+      "longitude": -92.26
+    }
+  },
+  {
+    "id": "town:puerto-chiapas-chiapas",
+    "label": "Puerto Chiapas, Chiapas, MX",
+    "coordinates": {
+      "latitude": 14.7,
+      "longitude": -92.4
+    }
+  },
+  {
+    "id": "town:ciudad-de-mexico-cdmx",
+    "label": "Ciudad de México, CDMX, MX",
+    "coordinates": {
+      "latitude": 19.43,
+      "longitude": -99.13
+    }
+  },
+  {
+    "id": "town:valle-de-bravo-estado-de-mexico",
+    "label": "Valle de Bravo, Estado de México, MX",
+    "coordinates": {
+      "latitude": 19.19,
+      "longitude": -100.13
+    }
+  },
+  {
+    "id": "town:toluca-estado-de-mexico",
+    "label": "Toluca, Estado de México, MX",
+    "coordinates": {
+      "latitude": 19.29,
+      "longitude": -99.66
+    }
+  },
+  {
+    "id": "town:tequesquitengo-morelos",
+    "label": "Tequesquitengo, Morelos, MX",
+    "coordinates": {
+      "latitude": 18.61,
+      "longitude": -99.26
+    }
+  },
+  {
+    "id": "town:cuernavaca-morelos",
+    "label": "Cuernavaca, Morelos, MX",
+    "coordinates": {
+      "latitude": 18.92,
+      "longitude": -99.23
+    }
+  },
+  {
+    "id": "town:puebla-puebla",
+    "label": "Puebla, Puebla, MX",
+    "coordinates": {
+      "latitude": 19.04,
+      "longitude": -98.2
+    }
+  },
+  {
+    "id": "town:tlaxcala-tlaxcala",
+    "label": "Tlaxcala, Tlaxcala, MX",
+    "coordinates": {
+      "latitude": 19.32,
+      "longitude": -98.24
+    }
+  },
+  {
+    "id": "town:pachuca-hidalgo",
+    "label": "Pachuca, Hidalgo, MX",
+    "coordinates": {
+      "latitude": 20.1,
+      "longitude": -98.76
+    }
+  },
+  {
+    "id": "town:queretaro-queretaro",
+    "label": "Querétaro, Querétaro, MX",
+    "coordinates": {
+      "latitude": 20.59,
+      "longitude": -100.39
+    }
+  },
+  {
+    "id": "town:tequisquiapan-queretaro",
+    "label": "Tequisquiapan, Querétaro, MX",
+    "coordinates": {
+      "latitude": 20.52,
+      "longitude": -99.89
+    }
+  },
+  {
+    "id": "town:leon-guanajuato",
+    "label": "León, Guanajuato, MX",
+    "coordinates": {
+      "latitude": 21.12,
+      "longitude": -101.68
+    }
+  },
+  {
+    "id": "town:guanajuato-guanajuato",
+    "label": "Guanajuato, Guanajuato, MX",
+    "coordinates": {
+      "latitude": 21.02,
+      "longitude": -101.26
+    }
+  },
+  {
+    "id": "town:celaya-guanajuato",
+    "label": "Celaya, Guanajuato, MX",
+    "coordinates": {
+      "latitude": 20.52,
+      "longitude": -100.81
+    }
+  },
+  {
+    "id": "town:san-luis-potosi-san-luis-potosi",
+    "label": "San Luis Potosí, San Luis Potosí, MX",
+    "coordinates": {
+      "latitude": 22.16,
+      "longitude": -100.98
+    }
+  },
+  {
+    "id": "town:aguascalientes-aguascalientes",
+    "label": "Aguascalientes, Aguascalientes, MX",
+    "coordinates": {
+      "latitude": 21.88,
+      "longitude": -102.29
+    }
+  },
+  {
+    "id": "town:zacatecas-zacatecas",
+    "label": "Zacatecas, Zacatecas, MX",
+    "coordinates": {
+      "latitude": 22.77,
+      "longitude": -102.58
+    }
+  },
+  {
+    "id": "town:durango-durango",
+    "label": "Durango, Durango, MX",
+    "coordinates": {
+      "latitude": 24.02,
+      "longitude": -104.66
+    }
+  },
+  {
+    "id": "town:torreon-coahuila",
+    "label": "Torreón, Coahuila, MX",
+    "coordinates": {
+      "latitude": 25.54,
+      "longitude": -103.42
+    }
+  },
+  {
+    "id": "town:saltillo-coahuila",
+    "label": "Saltillo, Coahuila, MX",
+    "coordinates": {
+      "latitude": 25.43,
+      "longitude": -101.0
+    }
+  },
+  {
+    "id": "town:ciudad-acuna-coahuila",
+    "label": "Ciudad Acuña, Coahuila, MX",
+    "coordinates": {
+      "latitude": 29.32,
+      "longitude": -100.93
+    }
+  },
+  {
+    "id": "town:monterrey-nuevo-leon",
+    "label": "Monterrey, Nuevo León, MX",
+    "coordinates": {
+      "latitude": 25.69,
+      "longitude": -100.32
+    }
+  },
+  {
+    "id": "town:santiago-nuevo-leon",
+    "label": "Santiago, Nuevo León, MX",
+    "coordinates": {
+      "latitude": 25.43,
+      "longitude": -100.15
+    }
+  },
+  {
+    "id": "town:san-pedro-garza-garcia-nuevo-leon",
+    "label": "San Pedro Garza García, Nuevo León, MX",
+    "coordinates": {
+      "latitude": 25.66,
+      "longitude": -100.4
+    }
+  },
+  {
+    "id": "town:chihuahua-chihuahua",
+    "label": "Chihuahua, Chihuahua, MX",
+    "coordinates": {
+      "latitude": 28.63,
+      "longitude": -106.08
+    }
+  },
+  {
+    "id": "town:ciudad-juarez-chihuahua",
+    "label": "Ciudad Juárez, Chihuahua, MX",
+    "coordinates": {
+      "latitude": 31.69,
+      "longitude": -106.42
+    }
+  }
+]

@@ -4,7 +4,7 @@
   @if (!label) {
     <h2>{{ options.title | text }}</h2>
   }
-  @if (!isKnown()) {
+  @if (!isKnown() && design !== 'chat') {
     <button type="button" dsButton variant="secondary" (click)="signIn()">
       {{ 'Sign in to write a message' | text }}
     </button>

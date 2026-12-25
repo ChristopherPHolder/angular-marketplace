@@ -41,7 +41,7 @@ describe(HeaderAndFooter, () => {
       .poll(
         () =>
           document.querySelector<HTMLElement>('layout-frame-header-and-footer')
-            ?.dataset['header'],
+            ?.dataset['headerLook'],
       )
       .toBe('coloured');
   });

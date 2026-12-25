@@ -10,6 +10,8 @@ const EVERY = 10_000;
 
 export interface MadeUpPeopleOptions extends StageOptions {
   readonly markets: ReadonlyMap<string, OpenMarket>;
+  /** Markets with real people in them: nobody may speak or act for those. */
+  readonly staysOutOf?: (market: string) => boolean;
 }
 
 /**
@@ -35,7 +37,9 @@ export class MadeUpPeople {
   start(): () => void {
     const timer = setInterval(() => {
       for (const market of this.options.markets.values()) {
-        if (!this.stage.hub.isAnybodyIn(market.configuration.market)) continue;
+        const { market: name } = market.configuration;
+        if (this.staysOutOf(name) || !this.stage.hub.isAnybodyIn(name))
+          continue;
         this.try(this.customers.visit(market), 'visiting a seller');
         if (market.configuration.modules.includes('purchase/auctions')) {
           this.try(this.others.bidSomewhere(market), 'bidding somewhere');
@@ -52,13 +56,15 @@ export class MadeUpPeople {
   /** Somebody opened this listing. */
   seen(marketName: string, listingId: string): void {
     const market = this.options.markets.get(marketName);
-    if (market) this.try(this.others.seen(market, listingId), 'looking too');
+    if (!market || this.staysOutOf(marketName)) return;
+    this.try(this.others.seen(market, listingId), 'looking too');
   }
 
   /** What somebody did. What they did themselves is no news to them. */
   hear(change: EntityChange): void {
-    if (this.stage.didIt(change)) return;
     const { kind, market, item, before } = change;
+    if (this.stage.didIt(change)) return;
+    if (this.staysOutOf(market.configuration.market)) return;
     if (kind === 'conversation') {
       this.try(this.atHome.hearMessage(change), 'answering a message');
     } else if (kind === 'offer') {
@@ -67,6 +73,10 @@ export class MadeUpPeople {
       const listingId = String(item['listingId']);
       this.try(this.others.bidAgainst(market, listingId), 'bidding against');
     }
+  }
+
+  private staysOutOf(market: string): boolean {
+    return this.options.staysOutOf?.(market) ?? false;
   }
 
   private try(work: Promise<void>, what: string): void {

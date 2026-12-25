@@ -5,13 +5,12 @@ import { Attempt } from '@marketplace/core/errors/util';
 import { SchemaForm } from '@marketplace/core/forms/ui';
 import { FormSchema, FormValues } from '@marketplace/core/forms/util';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { LinkedText } from '@marketplace/core/navigation/ui';
 import { Session } from '@marketplace/core/session/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { Link } from '@marketplace/design-system/link';
 import { GuideCommentsStore } from '@marketplace/discovery/guides/data-access';
 import { COMMENT_LENGTH } from '@marketplace/entities/comment/model';
 import { GuideCommentsEntry } from '../guide-comments-entry/guide-comments-entry';
@@ -41,8 +40,7 @@ const QUESTIONS: FormSchema = {
     EmptyState,
     ErrorMessage,
     GuideCommentsEntry,
-    Link,
-    MarketLink,
+    LinkedText,
     NumberPipe,
     SchemaForm,
     TextPipe,

@@ -1,0 +1,319 @@
+{
+  "site": "https://mexicomarino.com",
+  "filesAt": "/market-files/mexico-marino",
+  "country": "MX",
+  "language": "es",
+  "pages": ["terminos-aviso"],
+  "callingCode": "52",
+  "currency": "MXN",
+  "photoSize": [750, 500],
+  "soldWord": "Vendido",
+  "signInAs": "marina-silcer",
+  "featuredOn": "/clasificados/embarcaciones-venta/",
+  "profilesOn": "/brokers/",
+  "fields": {
+    "type": "listivo_8505",
+    "offer": "listivo_15675",
+    "price": "listivo_130",
+    "currency": "listivo_9499",
+    "state": "listivo_8642",
+    "place": "listivo_9504",
+    "photos": "listivo_145"
+  },
+  "types": {
+    "Venta embarcaciones": {
+      "type": "boat",
+      "label": "Venta embarcaciones",
+      "id": "demo:1",
+      "kind": "kind",
+      "below": {
+        "Lancha": "demo:2",
+        "Yate": "demo:3",
+        "Velero": "demo:4",
+        "Moto Acuatica": "demo:5",
+        "Menores": "demo:6"
+      },
+      "attributes": {
+        "kind": {
+          "from": "listivo_5663"
+        },
+        "boat-type": {
+          "from": "listivo_9072"
+        },
+        "make": {
+          "from": "listivo_945"
+        },
+        "model": {
+          "from": "listivo_8646"
+        },
+        "year": {
+          "from": "listivo_4316",
+          "as": "number"
+        },
+        "length": {
+          "from": "listivo_4686",
+          "as": "measurement",
+          "unit": "ft"
+        },
+        "condition": {
+          "from": "listivo_8280"
+        },
+        "state": {
+          "from": "listivo_8642"
+        },
+        "place": {
+          "from": "listivo_9504"
+        },
+        "fuel": {
+          "from": "listivo_5667"
+        },
+        "engine-make": {
+          "from": "listivo_8278"
+        },
+        "engine-hours": {
+          "from": "listivo_8645",
+          "as": "measurement",
+          "unit": "h"
+        },
+        "power": {
+          "from": "listivo_8279"
+        },
+        "equipment": {
+          "from": "listivo_4318",
+          "as": "list"
+        },
+        "offer": {
+          "from": "listivo_15675"
+        }
+      }
+    },
+    "Motores": {
+      "type": "engine",
+      "label": "Motores",
+      "id": "demo:11",
+      "attributes": {
+        "engine-kind": {
+          "from": "listivo_8670"
+        },
+        "make": {
+          "from": "listivo_8671"
+        },
+        "model": {
+          "from": "listivo_8672"
+        },
+        "engine-type": {
+          "from": "listivo_8920"
+        },
+        "year": {
+          "from": "listivo_4316",
+          "as": "number"
+        },
+        "power": {
+          "from": "listivo_8673",
+          "as": "measurement",
+          "unit": "hp"
+        },
+        "engine-hours": {
+          "from": "listivo_9081",
+          "as": "measurement",
+          "unit": "h"
+        },
+        "condition": {
+          "from": "listivo_8280"
+        },
+        "state": {
+          "from": "listivo_8642"
+        },
+        "place": {
+          "from": "listivo_9504"
+        },
+        "offer": {
+          "from": "listivo_15675"
+        }
+      }
+    },
+    "Articulos Marinos": {
+      "type": "accessory",
+      "label": "Artículos marinos",
+      "id": "demo:21",
+      "attributes": {
+        "goods": {
+          "from": "listivo_9084"
+        },
+        "condition": {
+          "from": "listivo_8280"
+        },
+        "state": {
+          "from": "listivo_8642"
+        },
+        "place": {
+          "from": "listivo_9504"
+        },
+        "offer": {
+          "from": "listivo_15675"
+        }
+      }
+    }
+  },
+  "groups": {
+    "Distribuidor": [
+      "eduardono-mexico",
+      "marina-silcer",
+      "gulfmarine",
+      "imemsa-yamaha-mkt",
+      "export-water-sports"
+    ],
+    "Broker": [
+      "marina-palmeras",
+      "pablo-silveira",
+      "marcelo-peon",
+      "moisesmedina"
+    ]
+  },
+  "files": {
+    "logo.svg": "/wp-content/uploads/2023/11/mm-logo.svg",
+    "badge.svg": "/wp-content/uploads/2023/11/logo-redondo-amarillo.svg",
+    "hero.jpg": "/wp-content/uploads/2023/12/velero-2-scaled.jpg",
+    "hero-small.jpg": "/wp-content/uploads/2022/06/yates-en-cancun-1.jpg",
+    "brokers.jpg": "/wp-content/uploads/2023/12/boat-3-scaled.jpg"
+  },
+  "places": {
+    "Aguascalientes": {
+      "latitude": 21.88,
+      "longitude": -102.29
+    },
+    "Baja California": {
+      "latitude": 31.87,
+      "longitude": -116.6
+    },
+    "Baja California Sur": {
+      "latitude": 24.14,
+      "longitude": -110.31
+    },
+    "Campeche": {
+      "latitude": 19.85,
+      "longitude": -90.53
+    },
+    "CDMX": {
+      "latitude": 19.43,
+      "longitude": -99.13
+    },
+    "Chiapas": {
+      "latitude": 14.7,
+      "longitude": -92.4
+    },
+    "Chihuahua": {
+      "latitude": 28.63,
+      "longitude": -106.08
+    },
+    "Coahuila": {
+      "latitude": 25.43,
+      "longitude": -101.0
+    },
+    "Colima": {
+      "latitude": 19.05,
+      "longitude": -104.32
+    },
+    "Durango": {
+      "latitude": 24.02,
+      "longitude": -104.66
+    },
+    "Edo. Mexico": {
+      "latitude": 19.19,
+      "longitude": -100.13
+    },
+    "Guanajuato": {
+      "latitude": 20.92,
+      "longitude": -101.5
+    },
+    "Guerrero": {
+      "latitude": 16.85,
+      "longitude": -99.88
+    },
+    "Hidalgo": {
+      "latitude": 20.1,
+      "longitude": -98.76
+    },
+    "Jalisco": {
+      "latitude": 20.65,
+      "longitude": -105.23
+    },
+    "Michoacan": {
+      "latitude": 17.96,
+      "longitude": -102.2
+    },
+    "Morelos": {
+      "latitude": 18.75,
+      "longitude": -99.29
+    },
+    "Nayarit": {
+      "latitude": 20.76,
+      "longitude": -105.33
+    },
+    "Nuevo Leon": {
+      "latitude": 25.67,
+      "longitude": -100.31
+    },
+    "Oaxaca": {
+      "latitude": 15.86,
+      "longitude": -97.07
+    },
+    "Puebla": {
+      "latitude": 19.04,
+      "longitude": -98.2
+    },
+    "Queretaro": {
+      "latitude": 20.59,
+      "longitude": -100.39
+    },
+    "Quintana Roo": {
+      "latitude": 21.16,
+      "longitude": -86.82
+    },
+    "San Luis Potosi": {
+      "latitude": 22.15,
+      "longitude": -100.98
+    },
+    "Sinaloa": {
+      "latitude": 23.24,
+      "longitude": -106.42
+    },
+    "Sonora": {
+      "latitude": 27.92,
+      "longitude": -110.9
+    },
+    "Tabasco": {
+      "latitude": 18.53,
+      "longitude": -92.65
+    },
+    "Tamaulipas": {
+      "latitude": 22.26,
+      "longitude": -97.84
+    },
+    "Tlaxcala": {
+      "latitude": 19.32,
+      "longitude": -98.24
+    },
+    "Veracruz": {
+      "latitude": 19.19,
+      "longitude": -96.13
+    },
+    "Yucatan": {
+      "latitude": 21.28,
+      "longitude": -89.66
+    },
+    "Zacatecas": {
+      "latitude": 22.77,
+      "longitude": -102.57
+    },
+    "Todo Mexico": {
+      "latitude": 19.43,
+      "longitude": -99.13
+    },
+    "": {
+      "latitude": 19.43,
+      "longitude": -99.13
+    }
+  },
+  "withPhoneNumbers": true
+}

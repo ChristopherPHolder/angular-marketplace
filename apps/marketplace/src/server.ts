@@ -17,6 +17,7 @@ import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
 import { checkSeeds } from './server/markets/check-seeds';
 import { readEnvironment } from './server/environment';
 import { sqliteStorage } from '@marketplace/server/storage';
+import { bringsRecords } from '@marketplace/sources/demo/connection';
 import { memoryStorage } from '@marketplace/toolkit/storage';
 
 const angularApp = new AngularNodeAppEngine();
@@ -56,6 +57,10 @@ const app = createServer({
     ? DEMO_PEOPLE.map((person) => ({ ...person, password: DEMO_PASSWORD }))
     : [],
   isLively: environment.isLively,
+  hasRealPeople: (market) => {
+    const seeds = chosenBy.get(market)?.seeds;
+    return seeds !== undefined && bringsRecords(seeds);
+  },
   logger: { level: environment.logLevel },
   pages: {
     files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),

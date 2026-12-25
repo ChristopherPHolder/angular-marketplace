@@ -32,7 +32,7 @@ header {
 }
 
 /* What stands in it takes its colors from the market, so those swap in here. */
-:host([data-header='coloured']) {
+:host([data-header-look='coloured']) {
   --header-color: var(--color-primary);
   --header-text: var(--color-on-primary);
 

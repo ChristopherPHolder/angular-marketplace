@@ -59,13 +59,13 @@
         }
       } @else {
         <p>
-          {{ 'Sorry, you have to be signed in to write a comment.' | text }}
-          <a
-            dsLink
-            coreMarketLink="sign-in"
-            [marketLinkParams]="{ returnTo: router.url }"
-            >{{ 'Sign in' | text }}</a
-          >
+          <core-linked-text
+            link="sign-in"
+            [text]="
+              'Sorry, you have to be [signed in] to write a comment.' | text
+            "
+            [params]="{ returnTo: router.url }"
+          />
         </p>
       }
     </section>

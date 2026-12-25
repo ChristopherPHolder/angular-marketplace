@@ -40,8 +40,8 @@ export const discovery: Words = {
   'Open a guide to see this': 'Abre una guía para ver esto',
   'Publish comment': 'Publicar comentario',
   'Really delete it': 'Eliminar de verdad',
-  'Sorry, you have to be signed in to write a comment.':
-    'Lo siento, debes estar conectado para publicar un comentario.',
+  'Sorry, you have to be [signed in] to write a comment.':
+    'Lo siento, debes estar [conectado] para publicar un comentario.',
   'We couldn’t load the comments': 'No hemos podido cargar los comentarios',
   'We couldn’t load this guide': 'No pudimos cargar esta guía',
   'Guides and advice': 'Guías y consejos',
