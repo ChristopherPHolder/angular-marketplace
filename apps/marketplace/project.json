@@ -4,12 +4,17 @@
   "projectType": "application",
   "prefix": "mkt",
   "sourceRoot": "apps/marketplace/src",
-  "tags": ["layer:app", "type:app"],
+  "tags": [
+    "layer:app",
+    "type:app"
+  ],
   "targets": {
     "build": {
       "cache": true,
       "executor": "nx:run-commands",
-      "outputs": ["{workspaceRoot}/dist/apps/marketplace"],
+      "outputs": [
+        "{workspaceRoot}/dist/apps/marketplace"
+      ],
       "inputs": [
         "production",
         "^production",
@@ -28,65 +33,6 @@
         "cwd": "apps/marketplace"
       }
     },
-    "build-legacy": {
-      "executor": "@nx/angular:application",
-      "dependsOn": [],
-      "outputs": ["{options.outputPath}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "outputPath": "dist/apps/marketplace",
-        "browser": "apps/marketplace/src/main.ts",
-        "tsConfig": "apps/marketplace/tsconfig.app.json",
-        "inlineStyleLanguage": "scss",
-        "assets": [
-          {
-            "glob": "**/*",
-            "input": "apps/marketplace/public"
-          }
-        ],
-        "styles": ["apps/marketplace/src/styles.scss"],
-        "server": "apps/marketplace/src/main.server.ts",
-        "ssr": {
-          "entry": "apps/marketplace/src/server.ts"
-        },
-        "outputMode": "server",
-        "security": {
-          "allowedHosts": ["localhost"]
-        }
-      },
-      "configurations": {
-        "production": {
-          "budgets": [
-            {
-              "type": "initial",
-              "maximumWarning": "680kb",
-              "maximumError": "720kb"
-            },
-            {
-              "type": "anyComponentStyle",
-              "maximumWarning": "4kb",
-              "maximumError": "8kb"
-            }
-          ],
-          "outputHashing": "all"
-        },
-        "development": {
-          "optimization": false,
-          "extractLicenses": false,
-          "sourceMap": true
-        },
-        "incremental": {
-          "tsConfig": "apps/marketplace/tsconfig.app.incremental.json"
-        }
-      }
-    },
-    "build-legacy-incremental": {
-      "dependsOn": ["^build"],
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "nx build-legacy marketplace --buildLibsFromSource=false --tsConfig=apps/marketplace/tsconfig.app.incremental.json --outputStyle=static"
-      }
-    },
     "serve": {
       "continuous": true,
       "executor": "nx:run-commands",
@@ -95,64 +41,30 @@
         "cwd": "apps/marketplace"
       }
     },
-    "serve-legacy": {
-      "continuous": true,
-      "readyWhen": {
-        "signal": true
-      },
-      "executor": "@angular/build:dev-server",
-      "defaultConfiguration": "development",
-      "configurations": {
-        "production": {
-          "buildTarget": "marketplace:build-legacy:production"
-        },
-        "development": {
-          "buildTarget": "marketplace:build-legacy:development"
-        }
-      }
-    },
-    "serve-legacy-incremental": {
-      "continuous": true,
-      "readyWhen": {
-        "signal": true
-      },
-      "dependsOn": ["^build", "watch-libs-legacy"],
-      "executor": "@angular/build:dev-server",
-      "options": {
-        "buildTarget": "marketplace:build-legacy:development,incremental"
-      }
-    },
     "test": {},
-    "test-legacy": {
-      "options": {
-        "buildTarget": "marketplace:build-legacy:development",
-        "tsConfig": "apps/marketplace/tsconfig.spec.json"
-      }
-    },
     "test-ssr": {
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "nx:run-commands",
       "options": {
         "command": "node --test apps/marketplace/ssr-tests/*.test.mjs"
       }
     },
     "test-browser": {
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "nx:run-commands",
       "options": {
         "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
       }
     },
-    "watch-libs-legacy": {
-      "continuous": true,
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "nx watch --projects=marketplace --includeDependencies -- node tools/serve/rebuild-libraries.mjs"
-      }
-    },
     "serve-ssr": {
       "continuous": true,
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "nx:run-commands",
       "options": {
         "command": "node dist/apps/marketplace/server/server.js"

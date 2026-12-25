@@ -2,7 +2,10 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "analytics": false,
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
     "production": [
       "default",
       "!{projectRoot}/.eslintrc.json",
@@ -14,22 +17,6 @@
     "sharedGlobals": []
   },
   "targetDefaults": {
-    "@nx/angular:ng-packagr-lite": {
-      "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": [
-        "production",
-        {
-          "dependentTasksOutputFiles": "**/*.d.ts",
-          "transitive": true
-        }
-      ]
-    },
-    "@nx/angular:application": {
-      "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
-    },
     "test": {
       "cache": true,
       "executor": "nx:run-commands",
@@ -53,20 +40,6 @@
           ]
         }
       ]
-    },
-    "test-legacy": {
-      "cache": true,
-      "executor": "@nx/angular:unit-test",
-      "inputs": [
-        "default",
-        "^production",
-        "{workspaceRoot}/tools/testing/setup.ts"
-      ],
-      "options": {
-        "isolate": true,
-        "setupFiles": ["tools/testing/setup.ts"],
-        "watch": false
-      }
     }
   },
   "plugins": [
@@ -76,22 +49,5 @@
         "targetName": "lint"
       }
     }
-  ],
-  "generators": {
-    "@nx/angular:application": {
-      "e2eTestRunner": "none",
-      "linter": "eslint",
-      "style": "scss",
-      "unitTestRunner": "vitest-angular"
-    },
-    "@nx/angular:library": {
-      "buildable": true,
-      "linter": "eslint",
-      "style": "scss",
-      "unitTestRunner": "vitest-angular"
-    },
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  }
+  ]
 }

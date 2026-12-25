@@ -8,8 +8,6 @@
     "libraries": "node tools/libraries/sync.mjs",
     "generate": "node tools/generate/index.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
-    "measure": "node tools/measure/index.mjs",
-    "compare": "node tools/measure/compare.mjs",
     "new-market": "node tools/new-market/index.mjs"
   },
   "private": true,
